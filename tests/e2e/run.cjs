@@ -392,7 +392,7 @@ const TABLES = [
     const kb = await p.evaluate(() => { const el = document.querySelector(".kumbara-balance"); return { icon: !!el?.querySelector(".kumbara-icon"), label: el?.querySelector(".kumbara-label")?.textContent ?? "" }; });
     const KB = { tr: "Kumbara", en: "Money box", de: "Spardose", fr: "Tirelire", es: "Hucha", it: "Salvadanaio", pt: "Cofrinho" };
     check(`Menü (${lang}): çipler kumbarada — resim ve "${KB[lang]}" yazısı`, kb.icon && kb.label === KB[lang], JSON.stringify(kb));
-    check(`Kurallar (${lang}): 23 madde, 14 satırlık masa tablosu, taşma yok`, r.rows === 14 && r.items === 23 && !r.hscroll && !r.raw, JSON.stringify(r));
+    check(`Kurallar (${lang}): 24 madde (liderlik dahil), 14 satırlık masa tablosu, taşma yok`, r.rows === 14 && r.items === 24 && !r.hscroll && !r.raw, JSON.stringify(r));
     await p.context().close();
   }
   }
@@ -656,6 +656,34 @@ const TABLES = [
       await h.locator(".leave-round").tap(); await W(h, 300);
       const pos = await h.evaluate(() => { const b = document.querySelector(".usta-hub").getBoundingClientRect(); const c = (q) => { const r = document.querySelector(q).getBoundingClientRect(); return Math.round(r.left + r.width / 2 - (b.left + b.width / 2)); }; return { chatText: c(".usta-hub .chat-text"), name: c(".usta-hub .sosyete-name") }; });
       check("Sosyete düğmesi: 'Ücretsiz sohbet' yazısı tam ortada, 'Sosyete' yazısı ortaya yakın", Math.abs(pos.chatText) <= 2 && Math.abs(pos.name) <= 8, JSON.stringify(pos));
+      await h.context().close();
+    }
+    // Liderlik: Profilim ve Kumbara'nın hemen altında iki düğme (alt alta); oran listesinde 100 oyun şartı
+    for (const d of ["Pixel 7 landscape", "iPhone SE landscape", "Galaxy S8 landscape"]) {
+      const h = await fresh(browser, d, { played: 37, won: 21 });
+      const r = await h.evaluate(() => {
+        const g = (s) => document.querySelector(s)?.getBoundingClientRect();
+        const me = g(".hub-me"), a = g(".hub-leaders .leader-chips"), b = g(".hub-leaders .leader-rate");
+        return { ok: !!(me && a && b), below: a && me ? Math.round(a.top - me.bottom) : null, stacked: a && b ? b.top >= a.bottom - 1 && Math.abs(a.left - b.left) < 2 : false,
+          texts: [...document.querySelectorAll(".hub-leaders .leader-btn")].map((x) => x.textContent.trim()),
+          // Sol sütun (liderlik düğmeleri dahil) sağdaki masa düğmelerinden uzun olmamalı: menünün boyunu düğmeler belirler
+          leftFits: g(".hub-left").bottom <= g(".hub-right").bottom + 2 || document.documentElement.scrollHeight - innerHeight <= 1 };
+      });
+      check(`Liderlik düğmeleri (${d}): Profilim ve Kumbara'nın hemen altında, alt alta; menüyü uzatmıyor`, r.ok && r.below >= 0 && r.below < 20 && r.stacked && r.leftFits && /En çok çip kazananlar/.test(r.texts[0]) && /Başarı oranı en yüksekler/.test(r.texts[1]), JSON.stringify(r));
+      if (d === "Pixel 7 landscape") {
+        await h.locator(".leader-rate").tap(); await W(h, 300);
+        const m = await h.locator(".leaders-modal").innerText();
+        check("oran listesi açılır: 100 oyun şartı yazılı, oyuncunun durumu 37/100 oyun", /en az 100 oyun/.test(m) && /37\/100 oyun/.test(m), m.replace(/\n/g, " · ").slice(0, 200));
+        await h.locator(".leaders-modal .primary").tap(); await W(h, 200);
+        await h.locator(".leader-chips").tap(); await W(h, 300);
+        const c = await h.locator(".leaders-modal").innerText();
+        check("çip listesi açılır (çevrimiçi kapalıyken kendi durumunu gösterir)", /En çok çip kazananlar/.test(c) && /sen/.test(c) && !/100 oyun/.test(c), c.replace(/\n/g, " · ").slice(0, 160));
+        await h.locator(".leaders-modal .primary").tap(); await W(h, 200);
+        await h.locator(".rules-hub, button:has-text('Kurallar')").first().tap(); await W(h, 400);
+        const rules = await h.locator(".page").innerText();
+        check("Kurallar: oran listesine girmek için en az 100 oyun tamamlanması gerekir", /Başarı oranı en yüksekler listesine girebilmek için en az 100 oyun tamamlanması gerekir/.test(rules));
+      }
+      check(`liderlik testinde tarayıcı hatası yok (${d})`, !h.errors.length, h.errors.slice(0, 2).join(" | "));
       await h.context().close();
     }
     // Sosyete düğmesinde "PROF." (Profesyonel kısaltıldı)

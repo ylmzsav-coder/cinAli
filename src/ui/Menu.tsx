@@ -29,6 +29,7 @@ import { CLOUD } from "../online/cloud";
 import { type TableInvite, blockPlayer, declineInvite, friendsStatus } from "../online/social";
 import { Avatar, MyStatsModal } from "./Profile";
 import { TopHatIcon } from "./TopHat";
+import { LeaderButtons, type LeaderKind, LeadersModal } from "./Leaders";
 
 interface HubProps {
   settings: Settings;
@@ -137,6 +138,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   }, [refillAt, now, refillFailed]);
   const [closeAsk, setCloseAsk] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  // Liderlik tabloları (Profilim ve Kumbara'nın altındaki iki düğme)
+  const [leaders, setLeaders] = useState<LeaderKind | null>(null);
   // Yeni oyuncuya hoş geldin hediyesi (bir kez gösterilir)
   const [welcomeSeen, setWelcomeSeen] = useState(() => {
     try {
@@ -221,6 +224,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="plus-chip">+</span>
             </button>
           </div>
+          <LeaderButtons onOpen={setLeaders} />
+          {leaders && <LeadersModal kind={leaders} name={settings.name || t("defaultName")} onClose={() => setLeaders(null)} />}
           {sosyeteOpen && (
             <SosyeteLobby name={settings.name || t("defaultName")} onClose={() => setSosyeteOpen(false)}
               onPick={(tb, mode) => { setSosyeteOpen(false); if (mode === "friend") onTwo(sosyetePrivateOf(tb), "friend"); else onSitTable(tb); }} />
