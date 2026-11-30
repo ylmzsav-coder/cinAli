@@ -1897,3 +1897,30 @@ button.next-continue { min-width: 12em; }
 .hub-top .lang-bar { flex-wrap: nowrap; }
 .hub-top button.admin-top { width: auto; flex: none; padding: 5px 10px; font-size: 0.85rem; min-height: 34px; border-radius: 10px; background: #263238; color: #fff; border: 1px solid #ffd54f; white-space: nowrap; }
 @media (max-width: 800px) { .hub-top button.admin-top { padding: 4px 7px; font-size: 0.76rem; } }
+/* Üst satır: dil seçicileri, (sahip modunda) Yönetici paneli ve ses düğmeleri tek satırda */
+.hub-top .toggles { flex-basis: auto !important; margin-left: auto; }
+/* Alt sıra: Şikayet / Öneri · Günlük ödül · Kapat (Pratik, Mağaza, Kurallar'ın altında) */
+.hub .hub-right .hub-util .util-btn { padding: 6px 6px !important; font-size: 0.9rem !important; min-height: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
+.hub .hub-right .hub-util .refill-wait { margin: 0; font-size: 0.75rem; align-self: center; text-align: center; }
+/* Alçak yatay ekranlar (telefonda tarayıcı çubukları açıkken): düğmeler sıkışır, menü tek ekrana sığar */
+@media (orientation: landscape) and (max-height: 430px) {
+  .hub { gap: 4px; padding-top: max(4px, env(safe-area-inset-top)); padding-bottom: 4px; }
+  .hub-right { gap: 5px; }
+  .hub-right .hub-row { gap: 6px; }
+  .hub .hub-right .big { padding: 5px 6px !important; font-size: 0.92rem; line-height: 1.15; }
+  .hub .hub-right .caylak-sub { font-size: 0.58em; }
+  .hub .hub-right .tier-rate { font-size: 0.74em; }
+  .hub .hub-right .ozel-hub .ozel-rate, .hub .hub-right .ozel-hub .ozel-top { font-size: 0.9em !important; }
+  .hub .usta-hub .pro-tag { font-size: 0.55rem; padding: 0 6px; }
+  .hub .hub-right .hub-util .util-btn { padding: 4px 6px !important; font-size: 0.82rem !important; }
+  .hub-left { gap: 6px; }
+  .hub-left .brand-lg .brand-tile { --s: clamp(28px, 9vh, 44px); }
+  .hub .legal-links.terms-link { margin-top: 2px; }
+  .hub .legal { font-size: 0.68rem; }
+}
+@media (orientation: landscape) and (max-height: 370px) {
+  .hub .hub-right .big { padding: 3px 6px !important; font-size: 0.85rem; }
+  .hub .usta-hub .pro-tag { font-size: 0.5rem; line-height: 1.2; padding: 0 5px; }
+  .hub .hub-right .tier-rate { font-size: 0.7em; }
+  .hub-left .tagline { display: none; }
+}

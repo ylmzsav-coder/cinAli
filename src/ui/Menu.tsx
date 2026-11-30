@@ -194,40 +194,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Yönetici paneli (yalnızca sahip modunda): üstte, dil seçicilerin yanında */}
           {isOwner() && <button type="button" className="admin-top" onClick={onAdmin}>🛡️ Yönetici paneli</button>}
         </div>
-        <div className="daily-slot">
-        <button type="button" className="big feedback-top" onClick={() => setFeedbackOpen(true)}>✉️ {t("feedback")}</button>
-        {wallet.canClaimDaily() && (
-          <button type="button" className="gift big daily-top" onClick={async () => {
-            try {
-              await wallet.claimDaily();
-              setToast(t("dailyToast", { n: DAILY_BONUS }));
-            } catch (e) {
-              setToast(errorText(e));
-            }
-          }}>
-            {t("dailyClaim")}
-          </button>
-        )}
-        {refillAt !== null && (refillAt <= now ? (refillFailed && (
-          // Otomatik yükleme bağlantı yüzünden olmadıysa elle denenebilir
-          <button type="button" className="gift big daily-top" onClick={async () => {
-            try {
-              await wallet.claimRefill();
-              setRefillFailed(false);
-              setToast(t("refillToast", { n: REFILL_CHIPS, games: Math.floor(REFILL_CHIPS / (tableById("caylak25")?.entry ?? 25)) }));
-            } catch (e) {
-              setToast(errorText(e));
-            }
-          }}>
-            {t("refillClaim", { n: REFILL_CHIPS })}
-          </button>
-        )) : (
-          <p className="muted refill-wait">{t("refillWait", { n: REFILL_CHIPS, t: refillLeft(refillAt - now) })}</p>
-        ))}
-        </div>
-        {canCloseGame() && (
-          <button type="button" className="close-game close-top" onClick={() => setCloseAsk(true)} aria-label={t("closeGame")}><svg className="power-ico" viewBox="0 0 24 24" aria-hidden><path d="M12 3v8" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /><path d="M6.3 6.8a8 8 0 1 0 11.4 0" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /></svg> {t("close")}</button>
-        )}
         <div className="toggles">
           {([
             ["music", "🎵", "🎵"],
@@ -394,6 +360,41 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <button type="button" className="big shop-hub" onClick={onShop}><CartIcon /> {t("shop")}</button>
             <button type="button" className="big rules-hub" onClick={onRules}>📖 {t("rules")}</button>
           </div>
+          {/* Şikayet / Öneri · Günlük ödül · Kapat: Pratik, Mağaza, Kurallar sırasının altında */}
+            <div className="hub-row hub-row3 hub-util">
+            <button type="button" className="big util-btn feedback-top" onClick={() => setFeedbackOpen(true)}>✉️ {t("feedback")}</button>
+            {wallet.canClaimDaily() && (
+              <button type="button" className="gift big util-btn daily-top" onClick={async () => {
+                try {
+                  await wallet.claimDaily();
+                  setToast(t("dailyToast", { n: DAILY_BONUS }));
+                } catch (e) {
+                  setToast(errorText(e));
+                }
+              }}>
+                {t("dailyClaim")}
+              </button>
+            )}
+            {refillAt !== null && (refillAt <= now ? (refillFailed && (
+              // Otomatik yükleme bağlantı yüzünden olmadıysa elle denenebilir
+              <button type="button" className="gift big util-btn daily-top" onClick={async () => {
+                try {
+                  await wallet.claimRefill();
+                  setRefillFailed(false);
+                  setToast(t("refillToast", { n: REFILL_CHIPS, games: Math.floor(REFILL_CHIPS / (tableById("caylak25")?.entry ?? 25)) }));
+                } catch (e) {
+                  setToast(errorText(e));
+                }
+              }}>
+                {t("refillClaim", { n: REFILL_CHIPS })}
+              </button>
+            )) : (
+              <p className="muted refill-wait">{t("refillWait", { n: REFILL_CHIPS, t: refillLeft(refillAt - now) })}</p>
+            ))}
+            {canCloseGame() && (
+              <button type="button" className="big util-btn close-game close-top" onClick={() => setCloseAsk(true)} aria-label={t("closeGame")}><svg className="power-ico" viewBox="0 0 24 24" aria-hidden><path d="M12 3v8" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /><path d="M6.3 6.8a8 8 0 1 0 11.4 0" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /></svg> {t("close")}</button>
+            )}
+            </div>
         </div>
       </div>
       {!LANGS[settings.uiLang].playable && (
