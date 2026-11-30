@@ -13,7 +13,7 @@ async function client(name) {
   const { user } = await signInAnonymously(auth);
   const call = (n, d) => httpsCallable(fns, n)(d).then((r) => r.data);
   await call("bootstrap", { name }); await call("heartbeat", { name });
-  await call("testSetStats", { played: 10, won: 9 }); // Teke Tek (%50) ve Sosyete (%76) giriş şartı
+  await call("testSetStats", { played: 9, won: 8 }); // Teke Tek (%50) ve Sosyete (%76) giriş şartı
   const wallet = async () => (await getDoc(doc(db, "wallets", user.uid))).data();
   return { uid: user.uid, db, call, wallet };
 }
@@ -41,7 +41,7 @@ const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
 {
   // Tam sıra: Fifty Cent → Sosyete → Çarli → Çayhane
   const O = await client("Oya"), S = await client("Sami"), R = await client("Rıfat"), C = await client("Cansel");
-  for (const c of [O, S, R]) await c.call("testSetStats", { played: 10, won: 9 });
+  for (const c of [O, S, R]) await c.call("testSetStats", { played: 9, won: 8 });
   const V = [await client("Vahit"), await client("Vasfiye"), await client("Vedat"), await client("Vicdan")];
   for (const v of V) await v.call("testSubscribeVip");
   const cj = await C.call("joinTable", { type: "caylak", lang: "pt", name: "Cansel" });
@@ -75,7 +75,7 @@ const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
 {
   // Arkadaş önceliği: VIP oyuncu, ekli arkadaşı Çayhane'de bekliyorsa Fifty Cent'teki yabancı yerine onunla eşleşir
   const F = await client("Fadime"), O = await client("Orhan");
-  await F.call("testSetStats", { played: 10, won: 5 });
+  await F.call("testSetStats", { played: 10, won: 4 }); // %40 Çarli oyuncusu: Çayhane'de oturabilir (seviye sınırı)
   const V = await client("Vural");
   await V.call("testSubscribeVip");
   check("Vural, Fadime'yi arkadaş listesine ekler", (await V.call("sendFriendRequest", { targetUid: F.uid })).status === "friends");

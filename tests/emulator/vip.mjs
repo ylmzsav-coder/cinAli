@@ -11,7 +11,7 @@ async function client(name) {
   const { user } = await signInAnonymously(auth);
   const call = (n, d) => httpsCallable(fns, n)(d).then((r) => r.data);
   await call("bootstrap", { name }); await call("heartbeat", { name });
-  await call("testSetStats", { played: 10, won: 9 }); // Teke Tek (%50) ve Sosyete (%76) giriş şartı
+  await call("testSetStats", { played: 9, won: 8 }); // Teke Tek (%50) ve Sosyete (%76) giriş şartı
   const wallet = async () => (await getDoc(doc(db, "wallets", user.uid))).data();
   return { uid: user.uid, db, call, wallet };
 }
@@ -168,7 +168,7 @@ const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
   // Yüksek girişli masada (Sosyete 1.000) bekleyen oyuncu VIP (100) ile eşleşmez
   await H1.call("testPurchase", { chips: 5000, productId: "wordokey_cip_5k" });
   const h0 = (await H1.wallet()).balance;
-  await H1.call("testSetStats", { played: 10, won: 9 }); await S1.call("testSetStats", { played: 10, won: 9 });
+  await H1.call("testSetStats", { played: 9, won: 8 }); await S1.call("testSetStats", { played: 9, won: 8 });
   const hj = await H1.call("joinTable", { type: "usta2", lang: "de", name: "Hakan" });
   const T1 = await client("Tamer");
   await T1.call("testPurchase", { chips: 5000, productId: "wordokey_cip_5k" });
@@ -200,7 +200,7 @@ const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
   const VA = await client("Vusat"), VB = await client("Vildan"), VC = await client("Vecdi");
   for (const v of [VA, VB, VC]) await v.call("testSubscribeVip");
   const cj = await P3.call("joinTable", { type: "caylak", lang: "es", name: "Peri" });
-  await P2.call("testSetStats", { played: 10, won: 9 });
+  await P2.call("testSetStats", { played: 9, won: 8 });
   const sj = await P2.call("joinTable", { type: "usta", lang: "es", name: "Polat" });
   const oj = await P1.call("joinTable", { type: "ozel2", lang: "es", name: "Pelin" });
   const a = await VA.call("joinTable", { type, lang: "es", name: "Vusat" });
