@@ -1962,8 +1962,8 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 /* Liderlik düğmeleri: Profilim ve Kumbara'nın hemen altında, alt alta */
 .hub-leaders { display: flex; flex-direction: column; gap: 6px; width: min(100%, 420px); }
 .hub-leaders .leader-btn { width: 100%; padding: 7px 12px; border-radius: 12px; font-weight: 900; font-size: 0.95rem; border: 2px solid rgba(0,0,0,0.25); box-shadow: 0 3px 0 rgba(0,0,0,0.25); }
-.hub-leaders .leader-chips { background: linear-gradient(#ffe27a, #e0a800); color: #3b2500; }
-.hub-leaders .leader-rate { background: linear-gradient(#b39ddb, #7e57c2); color: #fff; }
+.hub-leaders .leader-chips { background: linear-gradient(#64b5f6, #1e88e5); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,0.35); }
+.hub-leaders .leader-rate { background: linear-gradient(#ef5350, #c62828); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,0.35); }
 @media (max-height: 430px) { .hub-leaders { gap: 4px; } .hub-leaders .leader-btn { padding: 4px 10px; font-size: 0.85rem; } }
 @media (max-height: 370px) { .hub-leaders .leader-btn { padding: 3px 10px; font-size: 0.8rem; } }
 /* Liderlik tablosu */
