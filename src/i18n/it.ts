@@ -655,7 +655,7 @@ const it: Messages = {
   rateBlockTitleCarli: "Non puoi sederti al tavolo Çarli",
   rateBlockTextCarli: "Al Çarli possono sedersi solo i giocatori con una percentuale di vittorie di almeno il {need}%. La tua è {rate}% ({won} vittorie su {played} partite). Sotto il 31% si gioca alla Sala da tè; vinci lì per aumentarla.",
   rule_rate_carli: "Requisito del Çarli: ai tavoli Çarli (4 giocatori) possono sedersi solo i giocatori con una percentuale di vittorie di almeno il 31%. Sotto questa soglia si gioca alla Sala da tè; il motivo appare sullo schermo.",
-  rule_rate_high: "Limite di livello: ognuno gioca solo ai tavoli del proprio livello e un gruppo sotto. Il giocatore Alta Società (76% o più) gioca in Alta Società e Fifty Cent, non al Çarli né alla Sala da tè; il giocatore Fifty Cent (50% o più) gioca al Fifty Cent e al Çarli, non alla Sala da tè. Allenamento e Sala VIP sono aperti a tutti.",
+  rule_rate_high: "Limite di livello: ognuno gioca solo ai tavoli del proprio livello e un gruppo sotto. Il giocatore Alta Società (76% o più) gioca in Alta Società e Fifty Cent, non al Çarli né alla Sala da tè; il giocatore Fifty Cent (50% o più) gioca al Fifty Cent e al Çarli, non alla Sala da tè. Allenamento e Sala VIP sono aperti a tutti. Questo limite inizia dopo almeno 10 partite completate; i nuovi giocatori possono giocare a tutti i tavoli inferiori nelle prime 10 partite.",
   leadersChips: "Più fiche vinte",
   leadersRate: "Migliori percentuali di vittoria",
   leadersTop: "primi {n}",

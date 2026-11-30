@@ -221,7 +221,7 @@ export function App() {
   /** Başarı oranı şartı (Sosyete %76, Teke Tek %50): karşılanmıyorsa nedeni uyarıyla söylenir. */
   const blockedByRate = (tb: TableConfig) => {
     const me = myRate();
-    if (rateAllows(tb, me.rate)) return false;
+    if (rateAllows(tb, me.rate, me.played)) return false;
     setRateBlock(rateBlockMessage(tb, me));
     return true;
   };

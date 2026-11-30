@@ -675,12 +675,13 @@ for (const tb of TABLES) {
       [10, 6, ".cayhane-hub", ".cayhane-lobby", true, /Çayhane masasına oturamazsın[\s\S]*Fifty Cent oyuncususun[\s\S]*Fifty Cent ve Çarli/],
       [10, 6, ".carli-hub", ".carli-lobby", false, null],
       [10, 4, ".cayhane-hub", ".cayhane-lobby", false, null],
+      [3, 3, ".cayhane-hub", ".cayhane-lobby", false, null], // yeni oyuncu koruması: 3 oyunda %100, sınır 10 oyundan sonra
     ]) {
       const h = await fresh(browser, "Pixel 7 landscape", { played: pl, won: w });
       await h.locator(hub).tap(); await W(h, 400);
       const block = await h.locator(`${lobby} .rate-block`).innerText().catch(() => "");
       const sit = await h.locator(`${lobby} .sosyete-sit`).count();
-      const who = w === 9 ? "Sosyete oyuncusu (%90)" : w === 6 ? "Fifty Cent oyuncusu (%60)" : "Çarli oyuncusu (%40)";
+      const who = pl < 10 ? `yeni oyuncu (${pl} oyunda %${Math.round((w / pl) * 100)})` : w === 9 ? "Sosyete oyuncusu (%90)" : w === 6 ? "Fifty Cent oyuncusu (%60)" : "Çarli oyuncusu (%40)";
       const where = hub.includes("cayhane") ? "Çayhane" : "Çarli";
       check(blocked ? `Seviye sınırı: ${who} ${where} masasına oturamaz, uyarı çıkar` : `Seviye sınırı: ${who} ${where} masasına oturabilir`,
         blocked ? want.test(block) && sit === 0 : !block && sit === 1, block.replace(/\n/g, " · ").slice(0, 200));

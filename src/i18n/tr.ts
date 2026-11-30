@@ -659,7 +659,7 @@ const tr = {
   rateBlockTitleCarli: "Çarli masasına oturamazsın",
   rateBlockTextCarli: "Çarli masasına yalnızca başarı oranı %{need} ve üzeri olan oyuncular oturabilir. Senin başarı oranın %{rate} ({played} oyunda {won} galibiyet). Başarı oranı %31'in altında olan oyuncular Çayhane'de oynar; orada kazanarak oranını yükseltebilirsin.",
   rule_rate_carli: "Çarli giriş şartı: Çarli (4 kişilik) masalarına yalnızca başarı oranı %31 ve üzeri olan oyuncular oturabilir. Oranı %31'in altında olan oyuncular Çayhane'de oynar; girişi engellenen oyuncuya nedeni ekranda yazılır.",
-  rule_rate_high: "Seviye sınırı: Her oyuncu yalnızca kendi seviyesinin masasında ve bir alt grupta oynayabilir. Başarı oranı %76 ve üzeri olan Sosyete oyuncusu Sosyete ve Fifty Cent'te oynar, Çarli ve Çayhane'ye oturamaz; %50 ve üzeri olan Fifty Cent oyuncusu Fifty Cent ve Çarli'de oynar, Çayhane'ye oturamaz. Pratik ve VIP Oda herkese açıktır.",
+  rule_rate_high: "Seviye sınırı: Her oyuncu yalnızca kendi seviyesinin masasında ve bir alt grupta oynayabilir. Başarı oranı %76 ve üzeri olan Sosyete oyuncusu Sosyete ve Fifty Cent'te oynar, Çarli ve Çayhane'ye oturamaz; %50 ve üzeri olan Fifty Cent oyuncusu Fifty Cent ve Çarli'de oynar, Çayhane'ye oturamaz. Pratik ve VIP Oda herkese açıktır. Bu sınır en az 10 oyun tamamlandıktan sonra başlar; yeni oyuncular ilk 10 oyunda bütün alt masalarda oynayabilir.",
   leadersChips: "En çok çip kazananlar",
   leadersRate: "Başarı oranı en yüksekler",
   leadersTop: "ilk {n}",

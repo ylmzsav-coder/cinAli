@@ -769,6 +769,13 @@ describe("Sosyete giriş şartı (başarı oranı)", () => {
       expect(rateAllows(tb, 30), tb.id).toBe(!pro && !teke && !carli); // Çayhane oyuncusu: yalnızca Çayhane
       expect(rateAllows(tb, 0), tb.id).toBe(!pro && !teke && !carli);
     }
+    // Yeni oyuncu koruması: ilk 10 oyunda üst sınır yok (1 oyunda %100 olan oyuncu Çayhane'de kalabilir)
+    const cay = TABLES.find((x) => x.id === "caylak25")!, car = TABLES.find((x) => x.id === "carli")!;
+    expect(rateAllows(cay, 100, 1)).toBe(true);
+    expect(rateAllows(cay, 100, 9)).toBe(true);
+    expect(rateAllows(cay, 100, 10)).toBe(false);
+    expect(rateAllows(car, 60, 9)).toBe(true);
+    expect(rateAllows(cay, 60, 10)).toBe(false);
     expect(allowedTierTables(90)).toEqual(["usta", "ozel2"]);
     expect(allowedTierTables(60)).toEqual(["ozel2", "carli"]);
     expect(allowedTierTables(40)).toEqual(["carli", "caylak"]);
