@@ -70,7 +70,7 @@ async function topbarOverlaps(p) {
 const TABLES = [
   { name: "Çayhane", entry: 100, prize: 400, n: 4, open: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 300); await p.locator(".cayhane-lobby .vip-stake button").nth(2).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } },
   ...[0, 1].map((i) => ({ name: `Çayhane ${[25, 50][i]}`, entry: [25, 50][i], prize: [100, 200][i], n: 4, open: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 300); await p.locator(".cayhane-lobby .vip-stake button").nth(i).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
-  ...[0, 1, 2].map((i) => ({ name: `Çarli ${[100, 200, 300][i]}`, entry: [100, 200, 300][i], prize: [400, 800, 1200][i], n: 4, open: async (p) => { await p.locator(".carli-hub").tap(); await W(p, 300); await p.locator(".carli-lobby .vip-stake button").nth(i).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
+  ...[0, 1, 2].map((i) => ({ name: `Çarli ${[100, 500, 1000][i]}`, entry: [100, 500, 1000][i], prize: [400, 2000, 4000][i], n: 4, open: async (p) => { await p.locator(".carli-hub").tap(); await W(p, 300); await p.locator(".carli-lobby .vip-stake button").nth(i).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
   ...[0, 1, 2].map((i) => ({ name: `Sosyete ${[100, 1000, 10000][i]}`, entry: [100, 1000, 10000][i], prize: [400, 4000, 40000][i], n: 4, open: async (p) => { await p.locator(".usta-hub").tap(); await W(p, 300); await p.locator(".sosyete-lobby .vip-stake button").nth(i).tap(); await p.locator(".sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
   ...[0, 1, 2].map((i) => ({ name: `Fifty Cent ${[100, 1000, 10000][i]}`, entry: [100, 1000, 10000][i], prize: [200, 2000, 20000][i], n: 2, open: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 300); await p.locator(".ozel-stake button").nth(i).tap(); await p.locator(".two-choices button").nth(2).tap(); } })),
   { name: "VIP", entry: 100, prize: 200, n: 2, open: async (p) => { await p.locator(".vip-hub").tap(); await W(p, 300); await p.locator(".two-choices button").nth(2).tap(); } },
@@ -325,7 +325,7 @@ const TABLES = [
     const WORDS = [["EK", 20], ["SÜT", 72], ["KUZU", 93], ["KZAL", null]];
     // İki harfli kelime yalnızca Çayhane ve Pratik (çipsiz) masada geçerli
     const pratik = { name: "Pratik", open: async (p) => { await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".page .primary.big").last().tap(); } };
-    const all = [pick("VIP"), pick("Fifty Cent 100"), pick("Fifty Cent 1000"), pick("Fifty Cent 10000"), pick("Çayhane 25"), pick("Çayhane 50"), pick("Çayhane"), pratik, pick("Çarli 100"), pick("Çarli 200"), pick("Çarli 300"), pick("Sosyete 100"), pick("Sosyete 1000"), pick("Sosyete 10000")];
+    const all = [pick("VIP"), pick("Fifty Cent 100"), pick("Fifty Cent 1000"), pick("Fifty Cent 10000"), pick("Çayhane 25"), pick("Çayhane 50"), pick("Çayhane"), pratik, pick("Çarli 100"), pick("Çarli 500"), pick("Çarli 1000"), pick("Sosyete 100"), pick("Sosyete 1000"), pick("Sosyete 10000")];
     for (const tb of all) {
       const pro = !(tb.name.startsWith("Çayhane") || tb.name === "Pratik");
       for (const [word, value] of WORDS) {
@@ -788,7 +788,7 @@ const TABLES = [
 
   if (want("9")) {
   console.log("\n== 9. Hamle süresi: bütün masalarda (VIP dahil) 60 sn");
-  for (const [name, secs] of [["Çayhane 25", 60], ["Çayhane 50", 60], ["Çayhane", 60], ["Çarli 100", 60], ["Çarli 200", 60], ["Çarli 300", 60], ["Fifty Cent 100", 60], ["Fifty Cent 1000", 60], ["Fifty Cent 10000", 60], ["Sosyete 100", 60], ["Sosyete 1000", 60], ["Sosyete 10000", 60], ["VIP", 60]]) {
+  for (const [name, secs] of [["Çayhane 25", 60], ["Çayhane 50", 60], ["Çayhane", 60], ["Çarli 100", 60], ["Çarli 500", 60], ["Çarli 1000", 60], ["Fifty Cent 100", 60], ["Fifty Cent 1000", 60], ["Fifty Cent 10000", 60], ["Sosyete 100", 60], ["Sosyete 1000", 60], ["Sosyete 10000", 60], ["VIP", 60]]) {
     const ctx = await browser.newContext({ ...devices["Pixel 7 landscape"] });
     const p = await ctx.newPage(); p.errors = []; p.on("pageerror", (e) => p.errors.push(e.message));
     await p.clock.install();
