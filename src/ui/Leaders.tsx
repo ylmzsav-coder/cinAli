@@ -9,8 +9,6 @@ import { Avatar } from "./Profile";
 
 export type LeaderKind = "chips" | "rate";
 const MEDALS = ["🥇", "🥈", "🥉"];
-/** Oyuncunun profil rengi her listede aynı olsun (kimliğinden türetilir). */
-const colorSeat = (uid: string) => 1 + ([...uid].reduce((h, c) => (h * 31 + c.charCodeAt(0)) >>> 0, 7) % 3);
 
 /** Ana menüdeki iki liste düğmesi (Profilim ve Kumbara'nın altında, alt alta). */
 export function LeaderButtons({ onOpen }: { onOpen: (k: LeaderKind) => void }) {
@@ -56,7 +54,7 @@ export function LeadersModal({ kind, name, onClose }: { kind: LeaderKind; name: 
             {list.map((p, i) => (
               <li key={p.uid} className={`leader-row${p.uid === myUid ? " me" : ""}`}>
                 <span className="leader-rank">{MEDALS[i] ?? i + 1}</span>
-                <Avatar name={p.name} seat={colorSeat(p.uid)} size="sm" photo={null} rate={p.rate} />
+                <Avatar name={p.name} seat={0} size="sm" photo={null} rate={p.rate} tierColor />
                 <span className="leader-name">{p.name}{p.uid === myUid && <small> · {t("leadersYou")}</small>}</span>
                 <span className="leader-value">
                   {kind === "chips" ? <Chips amount={p.chipsWon} /> : <><b>%{p.rate}</b><small className="muted"> · {t("leadersGames", { n: formatNumber(p.played) })}</small></>}
@@ -68,7 +66,7 @@ export function LeadersModal({ kind, name, onClose }: { kind: LeaderKind; name: 
         {/* Oyuncunun kendi durumu (listede değilse) */}
         {!(list && myUid && list.some((p) => p.uid === myUid)) && <div className="leader-row leader-self">
           <span className="leader-rank">👤</span>
-          <Avatar name={name} seat={0} size="sm" rate={me.rate} />
+          <Avatar name={name} seat={0} size="sm" rate={me.rate} tierColor />
           <span className="leader-name">{name} <small>· {t("leadersYou")}</small></span>
           <span className="leader-value">
             {kind === "chips" ? <Chips amount={myChipsWon()} />
