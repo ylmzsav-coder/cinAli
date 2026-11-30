@@ -14,7 +14,7 @@ export {
 export { reportPlayer, sendText } from "./chat";
 export { sendFeedback } from "./feedback";
 export { declineInvite, friendsStatus, heartbeat, inviteFriend, removeFriend, respondFriendRequest, sendFriendRequest } from "./social";
-export { convertAllGifts, convertGift, sendGift } from "./gifts";
+export { convertAllGifts, convertGift, sendGift, tableGifts } from "./gifts";
 export { deleteAccount } from "./account";
 export { blockPlayer, blockedList, unblockPlayer } from "./blocks";
 export { adminChatLog, adminOverview, adminResolve, adminSetBan, adminTableReport, adminWhoAmI } from "./admin";

@@ -441,6 +441,8 @@ const de: Messages = {
   giftsSoon: "Erhaltene Geschenke erscheinen hier, sobald der Spielserver online ist.",
   giftConverted: "Geschenk umgewandelt: +{n} Chips!",
   giftsEmpty: "Noch keine Geschenke.",
+  giftsOfPlayer: "Geschenke",
+  giftsNoneOther: "Noch keine Geschenke.",
   giftsConvertAll: "Geschenke in Chips umwandeln (+{n} Chips)",
   giftsAllConverted: "{count} Geschenke umgewandelt: +{n} Chips in dein Sparschwein.",
   giftFrom: "Von {name}",

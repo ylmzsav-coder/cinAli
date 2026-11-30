@@ -13,6 +13,8 @@ export interface ReceivedGift {
 
 export const sendGiftTo = (toUid: string, giftId: string, tableId?: string) => call("sendGift", { toUid, giftId, tableId });
 export const convertGift = (id: string) => call<{ ok: boolean; chips: number }>("convertGift", { id });
+/** Masadaki oyuncunun (dönüştürülmemiş) hediyeleri, adetleriyle. */
+export const tableGifts = (tableId: string, targetUid: string) => call<{ gifts: { giftId: string; count: number }[] }>("tableGifts", { tableId, targetUid });
 export const convertAllGifts = () => call<{ ok: boolean; chips: number; count: number }>("convertAllGifts", {});
 
 export async function myGifts(): Promise<ReceivedGift[]> {

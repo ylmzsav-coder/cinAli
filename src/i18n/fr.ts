@@ -441,6 +441,8 @@ const fr: Messages = {
   giftsSoon: "Tes cadeaux reçus apparaîtront ici à l'ouverture du serveur.",
   giftConverted: "Cadeau converti : +{n} jetons !",
   giftsEmpty: "Pas encore de cadeaux.",
+  giftsOfPlayer: "Cadeaux",
+  giftsNoneOther: "Pas encore de cadeaux.",
   giftsConvertAll: "Convertir les cadeaux en jetons (+{n} jetons)",
   giftsAllConverted: "{count} cadeaux convertis : +{n} jetons ajoutés à ta tirelire.",
   giftFrom: "De {name}",

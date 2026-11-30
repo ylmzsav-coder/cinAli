@@ -445,6 +445,8 @@ const tr = {
   giftsSoon: "Gelen hediyelerin, oyun sunucusu açıldığında burada görünecek.",
   giftConverted: "Hediye çipe dönüştürüldü: +{n} çip!",
   giftsEmpty: "Henüz hediye gelmedi.",
+  giftsOfPlayer: "Hediyeleri",
+  giftsNoneOther: "Henüz hediyesi yok.",
   giftsConvertAll: "Hediyeleri çipe dönüştür (+{n} çip)",
   giftsAllConverted: "{count} hediye çipe dönüştü: +{n} çip kumbarana eklendi.",
   giftFrom: "{name} gönderdi",

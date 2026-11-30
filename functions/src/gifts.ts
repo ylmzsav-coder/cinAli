@@ -110,3 +110,24 @@ export const convertAllGifts = onCall(async (req) => {
     return { ok: true, chips, count: snap.size };
   });
 });
+
+/**
+ * Masadaki oyuncunun hediyeleri (rakibin profil kartı için): çipe dönüştürülmemiş hediyeler, adetleriyle.
+ * Yalnızca aynı masada oturan oyuncular birbirininkini görebilir.
+ */
+export const tableGifts = onCall(async (req) => {
+  const uid = uidOf(req);
+  const tableId = str(req.data?.tableId);
+  const target = str(req.data?.targetUid);
+  if (!tableId || !target) fail("badRequest", {}, "invalid-argument");
+  const table = (await db.collection("tables").doc(tableId).get()).data();
+  const uids = (table?.uids as string[] | undefined) ?? [];
+  if (!uids.includes(uid) || !uids.includes(target)) fail("notAtTable", {}, "permission-denied");
+  const snap = await userRef(target).collection("gifts").where("converted", "==", false).limit(200).get();
+  const counts = new Map<string, number>();
+  for (const d of snap.docs) {
+    const id = String(d.data().giftId);
+    counts.set(id, (counts.get(id) ?? 0) + 1);
+  }
+  return { gifts: [...counts.entries()].map(([giftId, count]) => ({ giftId, count })) };
+});

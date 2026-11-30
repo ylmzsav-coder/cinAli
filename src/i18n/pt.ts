@@ -441,6 +441,8 @@ const pt: Messages = {
   giftsSoon: "Seus presentes recebidos aparecerão aqui quando o servidor abrir.",
   giftConverted: "Presente convertido: +{n} fichas!",
   giftsEmpty: "Nenhum presente ainda.",
+  giftsOfPlayer: "Presentes",
+  giftsNoneOther: "Ainda sem presentes.",
   giftsConvertAll: "Converter presentes em fichas (+{n} fichas)",
   giftsAllConverted: "{count} presentes convertidos: +{n} fichas adicionadas ao seu cofrinho.",
   giftFrom: "De {name}",

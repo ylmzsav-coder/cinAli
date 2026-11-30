@@ -53,6 +53,11 @@ await C.call("sendGift", { toUid: D.uid, giftId: "abakus_h", tableId: room.table
 check("masadaki oyuncuya hediye", (await getDocs(collection(D.db, "users", D.uid, "gifts"))).size === 1);
 const chat = (await getDocs(collection(D.db, "tables", room.tableId, "chat"))).docs.map((d) => d.data());
 check("masada hediye görünür", chat.some((m) => m.kind === "gift" && m.id === `abakus_h:${D.uid}`));
+{
+  const tg = await C.call("tableGifts", { tableId: room.tableId, targetUid: D.uid });
+  check("rakibin profil kartı: masadaki oyuncunun hediyeleri görünür (abaküs ×1)", tg.gifts.length === 1 && tg.gifts[0].giftId === "abakus_h" && tg.gifts[0].count === 1, JSON.stringify(tg));
+  check("masada olmayan, başkasının hediyelerini göremez", (await errCode(A.call("tableGifts", { tableId: room.tableId, targetUid: D.uid }))) === "notAtTable");
+}
 check("geçersiz hediye", (await errCode(A.call("sendGift", { toUid: B.uid, giftId: "uzayGemisi" }))) === "badRequest");
 // Aynı kişiye 24 saatte en fazla 3 hediye; farklı kişiye sınır yok
 const E = await client("Ece"), F = await client("Fuat"), G = await client("Gaye");

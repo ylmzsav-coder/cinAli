@@ -441,6 +441,8 @@ const es: Messages = {
   giftsSoon: "Tus regalos recibidos aparecerán aquí cuando abra el servidor.",
   giftConverted: "Regalo convertido: ¡+{n} fichas!",
   giftsEmpty: "Aún no tienes regalos.",
+  giftsOfPlayer: "Regalos",
+  giftsNoneOther: "Aún no tiene regalos.",
   giftsConvertAll: "Convertir regalos en fichas (+{n} fichas)",
   giftsAllConverted: "{count} regalos convertidos: +{n} fichas añadidas a tu hucha.",
   giftFrom: "De {name}",

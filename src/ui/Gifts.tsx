@@ -241,3 +241,36 @@ export function ProfileGifts() {
     </section>
   );
 }
+
+/** Rakibin profil kartında hediyeleri (yalnızca görüntü, adetleriyle). */
+export function SeatGifts({ load }: { load: () => Promise<{ giftId: string; count: number }[]> }) {
+  const [list, setList] = useState<{ giftId: string; count: number }[] | null>(null);
+  useEffect(() => {
+    let live = true;
+    load().then((g) => live && setList(g), () => live && setList([]));
+    return () => { live = false; };
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  const total = (list ?? []).reduce((n, g) => n + g.count, 0);
+  return (
+    <section className="profile-gifts seat-gifts" aria-label={t("giftsOfPlayer")}>
+      <div className="profile-gifts-head">🎁 {t("giftsOfPlayer")} {total > 0 && <span className="muted">({total})</span>}</div>
+      {list === null ? (
+        <p className="muted small">…</p>
+      ) : list.length === 0 ? (
+        <p className="muted small">{t("giftsNoneOther")}</p>
+      ) : (
+        <div className="profile-gifts-row">
+          {list.map(({ giftId, count }) => {
+            const def = giftById(giftId);
+            return (
+              <span key={giftId} className="profile-gift" title={def ? t(`gift_${def.id}` as "gift_gul") : giftId}>
+                <GiftIcon id={giftId} size="1.6em" />
+                {count > 1 && <b>×{count}</b>}
+              </span>
+            );
+          })}
+        </div>
+      )}
+    </section>
+  );
+}
