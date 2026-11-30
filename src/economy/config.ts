@@ -54,9 +54,9 @@ export const VIP_ENTRY = 100;
 export const VIP_PRIZE = 200;
 /**
  * Ücretsiz destek: çipi biten (en küçük masanın girişi 25'in altına düşen) oyuncunun kumbarasına
- * 12 saat sonra 99 çip otomatik yüklenir: Çayhane'nin 25'lik masasında 3 oyun hakkı.
+ * 12 saat sonra 100 çip otomatik yüklenir: Çayhane'nin 25'lik masasında 4 oyun hakkı.
  */
-export const REFILL_CHIPS = 99;
+export const REFILL_CHIPS = 100;
 export const REFILL_HOURS = 12;
 export const REFILL_BELOW = CAYHANE_KUCUK_ENTRY;
 export const REFILL_MS = REFILL_HOURS * 3_600_000;

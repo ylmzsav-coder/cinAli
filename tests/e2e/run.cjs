@@ -634,17 +634,17 @@ for (const tb of TABLES) {
       check("hazır mesajlarda 'Seri olalım lütfen' yok (11 mesaj)", !msgs.some((m) => m.includes("Seri olalım")) && msgs.length === 11, msgs.join(" | "));
       await h.context().close();
     }
-    // Ücretsiz destek: çipi biten oyuncuya 12 saat sonra 99 çip kendiliğinden yüklenir (düğme yok)
+    // Ücretsiz destek: çipi biten oyuncuya 12 saat sonra 100 çip kendiliğinden yüklenir (düğme yok)
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 4 });
       await h.evaluate(() => { const w = JSON.parse(localStorage.getItem("cinali.wallet")); w.balance = 10; w.brokeSince = Date.now() - 3 * 3600_000; localStorage.setItem("cinali.wallet", JSON.stringify(w)); });
       await h.reload(); await W(h, 800); if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 500);
       const wait = await h.locator(".refill-wait").innerText().catch(() => "");
-      check("çipi biten oyuncu: '9 sa .. dk sonra kumbarana 99 çip ücretsiz yüklenecek' yazıyor", /99 çip ücretsiz yüklenecek/.test(wait) && /8 sa|9 sa/.test(wait), wait);
+      check("çipi biten oyuncu: '9 sa .. dk sonra kumbarana 100 çip ücretsiz yüklenecek' yazıyor", /100 çip ücretsiz yüklenecek/.test(wait) && /8 sa|9 sa/.test(wait), wait);
       await h.evaluate(() => { const w = JSON.parse(localStorage.getItem("cinali.wallet")); w.brokeSince = Date.now() - 12.1 * 3600_000; localStorage.setItem("cinali.wallet", JSON.stringify(w)); });
       await h.reload(); await W(h, 800); if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 900);
       const r = await h.evaluate(() => ({ bal: JSON.parse(localStorage.getItem("cinali.wallet")).balance, toast: document.querySelector(".toast")?.textContent ?? "", button: [...document.querySelectorAll("button")].some((b) => /Ücretsiz çipini al/.test(b.textContent)) }));
-      check("12 saat dolunca düğmeye basmadan kumbaraya 99 çip yüklendi (10 → 109), '3 oyun hakkın var' bildirimi", r.bal === 109 && /99 çip yüklendi/.test(r.toast) && /3 oyun/.test(r.toast) && !r.button, JSON.stringify(r));
+      check("12 saat dolunca düğmeye basmadan kumbaraya 100 çip yüklendi (10 → 110), '4 oyun hakkın var' bildirimi", r.bal === 110 && /100 çip yüklendi/.test(r.toast) && /4 oyun/.test(r.toast) && !r.button, JSON.stringify(r));
       await h.context().close();
     }
     // VIP üyelik fiyatı: haftalık 399 ₺ (mağaza kartı ve otomatik yenileme notu)

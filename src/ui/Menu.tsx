@@ -125,7 +125,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
     const id = setInterval(() => setNow(Date.now()), 20_000);
     return () => clearInterval(id);
   }, [refillAt]);
-  // 12 saat dolunca 99 çip kumbaraya kendiliğinden yüklenir (düğmeye basmak gerekmez)
+  // 12 saat dolunca 100 çip kumbaraya kendiliğinden yüklenir (düğmeye basmak gerekmez)
   const [refillFailed, setRefillFailed] = useState(false);
   const refillBusy = useRef(false);
   useEffect(() => {
