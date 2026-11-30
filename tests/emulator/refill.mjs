@@ -1,4 +1,4 @@
-// Emülatöre karşı ücretsiz destek: çipi biten (kumbarası 25'in altına düşen) oyuncuya 12 saat sonra 99 çip.
+// Emülatöre karşı ücretsiz destek: çipi biten (kumbarası 25'in altına düşen) oyuncuya 12 saat sonra 100 çip.
 // node tests/emulator/refill.mjs
 import { initializeApp } from "firebase/app";
 import { connectAuthEmulator, getAuth, signInAnonymously } from "firebase/auth";
@@ -34,7 +34,7 @@ check("11 sa 54 dk'da da yapılmaz", (await errCode(B.call("claimRefill"))) === 
 await B.call("testSetWallet", { brokeHoursAgo: 12.01 });
 await B.call("claimRefill");
 w = await B.w();
-check("12 saat dolunca kumbaraya 99 çip yüklenir (24 → 123)", w.balance === 123 && !w.brokeSince, JSON.stringify({ balance: w.balance }));
+check("12 saat dolunca kumbaraya 100 çip yüklenir (24 → 124)", w.balance === 124 && !w.brokeSince, JSON.stringify({ balance: w.balance }));
 check("ikinci kez alınamaz", (await errCode(B.call("claimRefill"))) === "refillNotReady");
 // Kumbarası 25 ve üstünde kalan oyuncu "çipi bitti" sayılmaz
 const C = await client("Cihan");
