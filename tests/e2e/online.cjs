@@ -257,6 +257,30 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   check("engellenen Gül bir daha davet gönderemez", again !== "BAŞARI", again);
   check("davet testinde tarayıcı hatası yok", !G.errors.length && !H.errors.length, [...G.errors, ...H.errors].slice(0, 2).join(" | "));
 
+  // Profil kartında hediyeler ve "Hediyeleri çipe dönüştür"
+  console.log("\n== Çevrimiçi: profil kartında hediyeler, hepsini çipe dönüştür");
+  const I = await player(browser, "İpek"), J = await player(browser, "Jale");
+  const jUid = await J.evaluate(() => window.__woTest.uid());
+  const iUid = await I.evaluate(() => window.__woTest.uid());
+  await J.evaluate(async (i) => window.__woTest.call("sendFriendRequest", { targetUid: i }), iUid);
+  await I.evaluate(async (j) => {
+    await window.__woTest.call("sendFriendRequest", { targetUid: j });
+    await window.__woTest.call("sendGift", { toUid: j, giftId: "kalem" });
+    await window.__woTest.call("sendGift", { toUid: j, giftId: "kalem" });
+  }, jUid);
+  const k0 = await kumbara(J);
+  await J.locator(".profile-chip").tap(); await W(J, 800);
+  const shown = await until(async () => (await J.locator(".profile-gifts .profile-gift").count()) === 1, 10000);
+  check("Jale'nin profil kartında hediyeler görünüyor (dolma kalem ×2)", shown && /×2/.test(await J.locator(".profile-gifts").innerText()), (await J.locator(".profile-gifts").innerText().catch(() => "")).replace(/\n/g, " · "));
+  check("profil kartında 'Hediyeleri çipe dönüştür (+480 çip)' düğmesi", /480/.test(await J.locator(".profile-gifts-convert").innerText().catch(() => "")));
+  await J.locator(".profile-gifts-convert").tap();
+  const conv = await until(async () => (await J.locator(".profile-gifts .profile-gift").count()) === 0 && /480/.test(await J.locator(".profile-gifts .toast").innerText().catch(() => "")), 10000);
+  check("hediyeler çipe döndü: vitrin boşaldı, '+480 çip' yazdı", conv);
+  await J.locator(".profile-close").tap(); await W(J, 600);
+  const k1 = await kumbara(J);
+  check("kumbaraya 480 çip eklendi", k1 === k0 + 480, `${k0} → ${k1}`);
+  check("hediye testinde tarayıcı hatası yok", !I.errors.length && !J.errors.length, [...I.errors, ...J.errors].slice(0, 2).join(" | "));
+
   await browser.close();
   console.log(fails ? `\n✗ ${fails} DENETİM BAŞARISIZ` : "\nHEPSİ GEÇTİ");
   process.exit(fails ? 1 : 0);

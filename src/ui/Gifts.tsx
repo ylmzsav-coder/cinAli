@@ -3,7 +3,7 @@ import { GIFTS, GIFT_CONVERT_RATE, type Gift, type GiftCategory, convertValue, g
 import { useWallet } from "../economy/useWallet";
 import { errorText, formatNumber, t } from "../i18n";
 import { CLOUD } from "../online/cloud";
-import { type ReceivedGift, convertGift, myGifts, sendGiftTo } from "../online/gifts";
+import { type ReceivedGift, convertAllGifts, convertGift, myGifts, sendGiftTo } from "../online/gifts";
 import { type FriendStatus, friendsStatus } from "../online/social";
 import { Avatar } from "./Profile";
 import { KumbaraIcon } from "./Kumbara";
@@ -180,5 +180,64 @@ export function MyGiftsPanel() {
         </div>
       )}
     </div>
+  );
+}
+
+/**
+ * Profil kartındaki hediye vitrini: çipe dönüştürülmemiş hediyeler (aynı hediyeden kaç tane
+ * olduğu) ve "Hediyeleri çipe dönüştür" düğmesi (hepsi birden, her biri değerinin %80'i).
+ */
+export function ProfileGifts() {
+  const [list, setList] = useState<ReceivedGift[] | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [msg, setMsg] = useState<{ text: string; error?: boolean } | null>(null);
+  const load = () => {
+    if (CLOUD) myGifts().then(setList, (e) => setMsg({ text: errorText(e), error: true }));
+  };
+  useEffect(load, []);
+  if (!CLOUD) return null;
+  const kept = (list ?? []).filter((g) => !g.converted);
+  const groups = new Map<string, number>();
+  for (const g of kept) groups.set(g.giftId, (groups.get(g.giftId) ?? 0) + 1);
+  const total = kept.reduce((n, g) => n + convertValue(g), 0);
+  const convertAll = async () => {
+    setBusy(true);
+    try {
+      const r = await convertAllGifts();
+      setMsg({ text: t("giftsAllConverted", { count: r.count, n: formatNumber(r.chips) }) });
+      load();
+    } catch (e) {
+      setMsg({ text: errorText(e), error: true });
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <section className="profile-gifts" aria-label={t("myGifts")}>
+      <div className="profile-gifts-head">🎁 {t("myGifts")} {kept.length > 0 && <span className="muted">({kept.length})</span>}</div>
+      {list === null ? (
+        <p className="muted small">…</p>
+      ) : kept.length === 0 ? (
+        <p className="muted small">{t("giftsEmpty")}</p>
+      ) : (
+        <>
+          <div className="profile-gifts-row">
+            {[...groups.entries()].map(([id, n]) => {
+              const def = giftById(id);
+              return (
+                <span key={id} className="profile-gift" title={def ? t(`gift_${def.id}` as "gift_gul") : id}>
+                  <GiftIcon id={id} size="1.6em" />
+                  {n > 1 && <b>×{n}</b>}
+                </span>
+              );
+            })}
+          </div>
+          <button type="button" className="primary profile-gifts-convert" disabled={busy} onClick={() => void convertAll()}>
+            🪙 {t("giftsConvertAll", { n: formatNumber(total) })}
+          </button>
+        </>
+      )}
+      {msg && <p className={msg.error ? "error small" : "toast"}>{msg.text}</p>}
+    </section>
   );
 }

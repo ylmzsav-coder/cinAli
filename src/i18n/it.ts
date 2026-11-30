@@ -441,6 +441,8 @@ const it: Messages = {
   giftsSoon: "I regali ricevuti appariranno qui quando aprirà il server.",
   giftConverted: "Regalo convertito: +{n} fiches!",
   giftsEmpty: "Ancora nessun regalo.",
+  giftsConvertAll: "Converti i regali in fiches (+{n} fiches)",
+  giftsAllConverted: "{count} regali convertiti: +{n} fiches aggiunte al salvadanaio.",
   giftFrom: "Da {name}",
   giftWasConverted: "Convertito in fiches",
   giftConvertBtn: "Converti (+{n})",

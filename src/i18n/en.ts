@@ -441,6 +441,8 @@ const en: Messages = {
   giftsSoon: "Your received gifts will appear here when the game server opens.",
   giftConverted: "Gift converted: +{n} chips!",
   giftsEmpty: "No gifts yet.",
+  giftsConvertAll: "Convert gifts to chips (+{n} chips)",
+  giftsAllConverted: "{count} gifts converted: +{n} chips added to your piggy bank.",
   giftFrom: "From {name}",
   giftWasConverted: "Converted to chips",
   giftConvertBtn: "Convert (+{n})",

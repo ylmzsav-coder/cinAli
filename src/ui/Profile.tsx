@@ -18,7 +18,7 @@ import { loadAccount } from "../account";
 import { rateTier } from "../economy/tables";
 import { TileView } from "./TileView";
 import { FriendsPanel } from "./Friends";
-import { MyGiftsPanel } from "./Gifts";
+import { MyGiftsPanel, ProfileGifts } from "./Gifts";
 
 const AVATAR_COLORS = ["#C62828", "#1565C0", "#E09100", "#2E7D32", "#6A1B9A", "#00838F"];
 const PHOTO_KEY = "wordokey.avatar";
@@ -190,6 +190,7 @@ export function MyStatsModal({ name, onClose, onJoin, gender: genderProp, onGend
           <div className="profile-summary">
             {(() => { const me = myRate(); return <RateCard rate={me.rate} won={me.won} played={me.played} />; })()}
             <TotalChips value={myChipsWon()} />
+            <ProfileGifts />
             <div className="stats-row2">
               <Box label={t("stWins")} value={s.gamesWon} />
               <Box label={t("stLosses")} value={s.gamesLost} />
