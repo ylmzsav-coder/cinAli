@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-/** Sosyete simgesi: tamamen siyah fötr silindir şapka (özgün çizim, kırmızı kuşak yok). */
+/** Sosyete simgesi: siyah silindir şapka, mavi kuşaklı (özgün çizim). */
 export function TopHatIcon({ size = "1.2em" }: { size?: string }) {
   const g = `hat-${useId().replace(/:/g, "")}`;
   return (
@@ -17,9 +17,9 @@ export function TopHatIcon({ size = "1.2em" }: { size?: string }) {
       <path d="M15 8 Q15 4 32 4 Q49 4 49 8 L47 44 L17 44 Z" fill={`url(#${g})`} stroke="#000" strokeWidth="1.2" />
       {/* Tepe */}
       <ellipse cx="32" cy="7" rx="17" ry="3.6" fill="#3a3a40" stroke="#000" strokeWidth="1" />
-      {/* Siyah ipek kuşak (hafif parlak) */}
-      <path d="M17.5 34 L46.5 34 L46 42 L18 42 Z" fill="#111" />
-      <path d="M18 35 L46 35" stroke="#555" strokeWidth="0.9" opacity="0.7" />
+      {/* Mavi kuşak (hafif parlak) */}
+      <path d="M17.5 33 L46.5 33 L46 42 L18 42 Z" fill="#1e6fd9" stroke="#0b3f86" strokeWidth="0.8" />
+      <path d="M18 34.3 L46 34.3" stroke="#8cc4ff" strokeWidth="1" opacity="0.8" />
       {/* Kenar (siperlik) */}
       <path d="M3 46 Q8 41 17 42.5 L47 42.5 Q56 41 61 46 Q56 52 32 52 Q8 52 3 46 Z" fill={`url(#${g})`} stroke="#000" strokeWidth="1.2" />
       {/* Parlama */}
