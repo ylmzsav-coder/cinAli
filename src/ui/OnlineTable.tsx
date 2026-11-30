@@ -202,7 +202,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
     return {
       events,
       send: (kind, id) => addDoc(collection(firestore(), "tables", tableId, "chat"), { uid, kind, id, at: serverTimestamp() }),
-      // Oyuncular arası serbest yazışma: yalnızca Sosyete (küfür filtresi sunucuda); 18 yaş altına kapalı. VIP Oda'da sesli sohbet var
+      // Oyuncular arası serbest yazışma: VIP Oda ve Sosyete (küfür filtresi sunucuda); 18 yaş altına kapalı. VIP'te ayrıca sesli sohbet var
       sendText: isTextChatType(doc_.type) && isAdult()
         ? (text: string) => call<SendTextResult>("sendText", { tableId, text, uiLang: uiLang() })
         : undefined,

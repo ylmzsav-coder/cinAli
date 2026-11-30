@@ -823,12 +823,21 @@ const TABLES = [
     check("Sosyete oyununda serbest yazı kutusu var (yetişkin)", (await p.locator(".chat-panel input, .chat-text input, input[type=text]").count()) > 0);
     check("tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
     await p.context().close();
-    // Fifty Cent, Çayhane ve VIP Oda'da serbest yazı yok (yalnızca hazır mesaj ve emoji; VIP'te sesli sohbet)
-    for (const tb of [TABLES.find((x) => x.name === "Fifty Cent 100"), TABLES[0], TABLES.find((x) => x.name === "VIP")]) {
+    // Fifty Cent ve Çayhane'de serbest yazı yok (yalnızca hazır mesaj ve emoji)
+    for (const tb of [TABLES.find((x) => x.name === "Fifty Cent 100"), TABLES[0]]) {
       const q = await fresh(browser, "Pixel 7 landscape");
       await tb.open(q); await W(q, 1500);
       await q.locator(".chat-room-btn").first().tap().catch(() => {}); await W(q, 400);
       check(`${tb.name}: serbest yazı kutusu yok`, (await q.locator("input[type=text]").count()) === 0);
+      await q.context().close();
+    }
+    // VIP Oda: yazı kutusu ve emoji var, hazır mesaj yok (ayrıca çevrimiçi rakiple sesli sohbet)
+    {
+      const q = await fresh(browser, "Pixel 7 landscape");
+      await TABLES.find((x) => x.name === "VIP").open(q); await W(q, 1500);
+      if (await q.locator(".vip-terms .primary").count()) { await q.locator(".vip-terms .primary").tap(); await W(q, 300); }
+      await q.locator(".chat-room-btn").first().tap().catch(() => {}); await W(q, 400);
+      check("VIP: yazılı sohbet kutusu var, emoji var, hazır mesaj yok", (await q.locator(".chat-input input").count()) === 1 && (await q.locator(".chat-emojis button").count()) > 0 && (await q.locator(".chat-msgs").count()) === 0);
       await q.context().close();
     }
     // 18 yaş altı: Sosyete'de oynar ama yazamaz

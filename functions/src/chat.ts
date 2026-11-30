@@ -95,8 +95,8 @@ export const sendText = onCall(async (req) => {
     const [tSnap, mSnap] = await Promise.all([t.get(tableRef), t.get(metaRef)]);
     const table = tSnap.data();
     if (!table || !(table.uids as string[]).includes(uid)) fail("notAtTable", {}, "permission-denied");
-    // Oyuncular arası serbest yazışma yalnızca Sosyete'de (başarı oranı %76+ oyuncuların masası);
-    // VIP Oda'da yazı yok, sesli sohbet var. Küfür ve yasa dışı içerik filtresi uygulanır.
+    // Oyuncular arası serbest yazışma: VIP Oda ve Sosyete (başarı oranı %76+ oyuncuların masası).
+    // Küfür ve yasa dışı içerik filtresi ikisinde de uygulanır. VIP'te ayrıca sesli sohbet var.
     if (!isTextChatType(table.type as string)) fail("chatVipOnly");
     const now = Date.now();
     const meta: ChatMeta = (mSnap.data() as ChatMeta) ?? { last: 0, windowStart: now, windowCount: 0, strikes: 0, mutedUntil: 0 };

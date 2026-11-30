@@ -689,7 +689,7 @@ const en: Messages = {
   "err.tableOver": "The game at this table is over.",
   "err.alreadySeated": "You're already seated at a table.",
   "err.vipOnly": "This room is for VIP members only.",
-  "err.chatVipOnly": "Written chat between players is only at High Society tables; the VIP Room has voice chat.",
+  "err.chatVipOnly": "Written chat between players is only in the VIP Room and at High Society tables.",
   "err.notFriend": "Not your friend.",
   "err.giftNotAllowed": "Gifts can only be sent to friends and players at your table.",
   "err.giftNotFound": "Gift not found.",

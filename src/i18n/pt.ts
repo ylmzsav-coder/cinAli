@@ -689,7 +689,7 @@ const pt: Messages = {
   "err.tableOver": "A partida desta mesa terminou.",
   "err.alreadySeated": "Você já está sentado numa mesa.",
   "err.vipOnly": "Esta sala é só para membros VIP.",
-  "err.chatVipOnly": "O chat escrito entre jogadores só existe nas mesas Alta Sociedade; a Sala VIP tem chat de voz.",
+  "err.chatVipOnly": "O chat escrito entre jogadores só existe na Sala VIP e nas mesas Alta Sociedade.",
   "err.notFriend": "Não é seu amigo.",
   "err.giftNotAllowed": "Presentes só podem ser enviados a amigos e jogadores da sua mesa.",
   "err.giftNotFound": "Presente não encontrado.",

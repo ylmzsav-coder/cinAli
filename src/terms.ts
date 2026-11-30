@@ -42,7 +42,7 @@ const TR: TermsDoc = {
       "Oyuncuları profillerinden şikâyet edebilirsin; şikâyetler yönetici tarafından incelenir.",
     ] },
     { h: "4. Sohbet kayıtları ve yetkili makamlar", items: [
-      `Sosyete masalarındaki yazılı mesajlar; gönderen hesap, oyuncu adı, masa, zaman ve IP adresiyle birlikte ${CHAT_LOG_YEARS} yıl saklanır, süre sonunda otomatik silinir.`,
+      `VIP Oda ve Sosyete masalarındaki yazılı mesajlar; gönderen hesap, oyuncu adı, masa, zaman ve IP adresiyle birlikte ${CHAT_LOG_YEARS} yıl saklanır, süre sonunda otomatik silinir.`,
       "VIP Oda'daki sesli sohbet kaydedilmez ve sunucumuzdan geçmez; ses, iki oyuncu da mikrofonunu açtığında doğrudan iki cihaz arasında şifreli iletilir. Uygunsuz konuşan oyuncuyu susturabilir, şikâyet edebilir ve engelleyebilirsin; şikâyetler incelenir.",
       "Bu kayıtlar yalnızca yönetici tarafından ve şikâyet/ihlal incelemesi için görülür.",
       "5651 sayılı Kanun ve ilgili mevzuat gereği, mahkeme, savcılık veya yetkili kurumların talebi üzerine bu kayıtlar ilgili makamlarla paylaşılır.",
@@ -77,7 +77,7 @@ const EN: TermsDoc = {
       "You can report players from their profile; reports are reviewed by an administrator.",
     ] },
     { h: "4. Chat logs and authorities", items: [
-      `Written messages at High Society tables are stored for ${CHAT_LOG_YEARS} years with the sending account, player name, table, time and IP address, then deleted automatically.`,
+      `Written messages in the VIP Room and at High Society tables are stored for ${CHAT_LOG_YEARS} years with the sending account, player name, table, time and IP address, then deleted automatically.`,
       "Voice chat in the VIP Room is not recorded and does not pass through our servers; audio goes directly and encrypted between the two devices once both players turn on their microphones. You can mute, report and block a player who talks inappropriately; reports are reviewed.",
       "These logs are seen only by the administrator, for reviewing reports and violations.",
       "Where required by law (including Turkish Law No. 5651), logs are shared with courts, prosecutors or competent authorities on their request.",
@@ -109,7 +109,7 @@ const DE: TermsDoc = {
       "Du kannst Spieler über ihr Profil melden; Meldungen werden von einem Administrator geprüft.",
     ] },
     { h: "4. Chatprotokolle und Behörden", items: [
-      `Schriftliche Nachrichten an den Schickeria-Tischen werden mit Konto, Spielername, Tisch, Zeit und IP-Adresse ${CHAT_LOG_YEARS} Jahre gespeichert und danach automatisch gelöscht.`,
+      `Schriftliche Nachrichten im VIP-Raum und an den Schickeria-Tischen werden mit Konto, Spielername, Tisch, Zeit und IP-Adresse ${CHAT_LOG_YEARS} Jahre gespeichert und danach automatisch gelöscht.`,
       "Der Sprachchat im VIP-Raum wird nicht aufgezeichnet und läuft nicht über unsere Server; der Ton geht direkt und verschlüsselt zwischen den beiden Geräten, sobald beide Spieler ihr Mikrofon einschalten. Du kannst Spieler stummschalten, melden und blockieren; Meldungen werden geprüft.",
       "Nur der Administrator sieht diese Protokolle, zur Prüfung von Meldungen und Verstößen.",
       "Soweit gesetzlich vorgeschrieben (u. a. türkisches Gesetz Nr. 5651), werden die Protokolle auf Anfrage an Gerichte, Staatsanwaltschaften oder zuständige Behörden weitergegeben.",
@@ -141,7 +141,7 @@ const FR: TermsDoc = {
       "Tu peux signaler un joueur depuis son profil ; les signalements sont examinés par un administrateur.",
     ] },
     { h: "4. Journaux de chat et autorités", items: [
-      `Les messages écrits des tables Haute Société sont conservés ${CHAT_LOG_YEARS} ans avec le compte, le nom, la table, l’heure et l’adresse IP, puis supprimés automatiquement.`,
+      `Les messages écrits du salon VIP et des tables Haute Société sont conservés ${CHAT_LOG_YEARS} ans avec le compte, le nom, la table, l’heure et l’adresse IP, puis supprimés automatiquement.`,
       "Le chat vocal du salon VIP n’est pas enregistré et ne passe pas par nos serveurs ; le son circule directement et chiffré entre les deux appareils lorsque les deux joueurs activent leur micro. Tu peux rendre muet, signaler et bloquer un joueur ; les signalements sont examinés.",
       "Seul l’administrateur consulte ces journaux, pour examiner les signalements et infractions.",
       "Lorsque la loi l’exige (notamment la loi turque n° 5651), ils sont transmis aux tribunaux, parquets ou autorités compétentes sur demande.",
@@ -173,7 +173,7 @@ const ES: TermsDoc = {
       "Puedes denunciar a un jugador desde su perfil; un administrador revisa las denuncias.",
     ] },
     { h: "4. Registros de chat y autoridades", items: [
-      `Los mensajes escritos de las mesas de Alta Sociedad se guardan ${CHAT_LOG_YEARS} años con la cuenta, el nombre, la mesa, la hora y la IP, y luego se borran automáticamente.`,
+      `Los mensajes escritos de la Sala VIP y de las mesas de Alta Sociedad se guardan ${CHAT_LOG_YEARS} años con la cuenta, el nombre, la mesa, la hora y la IP, y luego se borran automáticamente.`,
       "El chat de voz de la Sala VIP no se graba ni pasa por nuestros servidores; el audio va directo y cifrado entre los dos dispositivos cuando ambos jugadores activan el micrófono. Puedes silenciar, denunciar y bloquear a un jugador; las denuncias se revisan.",
       "Solo el administrador ve estos registros, para revisar denuncias e infracciones.",
       "Cuando la ley lo exija (incluida la Ley turca n.º 5651), se comparten con tribunales, fiscalías o autoridades competentes a petición de estas.",
@@ -205,7 +205,7 @@ const IT: TermsDoc = {
       "Puoi segnalare un giocatore dal suo profilo; le segnalazioni sono esaminate da un amministratore.",
     ] },
     { h: "4. Registri della chat e autorità", items: [
-      `I messaggi scritti dei tavoli Alta Società sono conservati ${CHAT_LOG_YEARS} anni con account, nome, tavolo, ora e indirizzo IP, poi cancellati automaticamente.`,
+      `I messaggi scritti della Sala VIP e dei tavoli Alta Società sono conservati ${CHAT_LOG_YEARS} anni con account, nome, tavolo, ora e indirizzo IP, poi cancellati automaticamente.`,
       "La chat vocale della Sala VIP non viene registrata e non passa dai nostri server; l’audio va direttamente e cifrato tra i due dispositivi quando entrambi i giocatori attivano il microfono. Puoi silenziare, segnalare e bloccare un giocatore; le segnalazioni vengono esaminate.",
       "Solo l’amministratore vede questi registri, per esaminare segnalazioni e violazioni.",
       "Quando la legge lo richiede (inclusa la legge turca n. 5651), sono condivisi con tribunali, procure o autorità competenti su loro richiesta.",
@@ -237,7 +237,7 @@ const PT: TermsDoc = {
       "Podes denunciar um jogador a partir do perfil; as denúncias são analisadas por um administrador.",
     ] },
     { h: "4. Registos do chat e autoridades", items: [
-      `As mensagens escritas das mesas Alta Sociedade são guardadas ${CHAT_LOG_YEARS} anos com a conta, o nome, a mesa, a hora e o IP, sendo depois apagadas automaticamente.`,
+      `As mensagens escritas da Sala VIP e das mesas Alta Sociedade são guardadas ${CHAT_LOG_YEARS} anos com a conta, o nome, a mesa, a hora e o IP, sendo depois apagadas automaticamente.`,
       "O chat de voz da Sala VIP não é gravado nem passa pelos nossos servidores; o som vai diretamente e cifrado entre os dois dispositivos quando ambos os jogadores ligam o microfone. Podes silenciar, denunciar e bloquear um jogador; as denúncias são analisadas.",
       "Só o administrador vê estes registos, para analisar denúncias e infrações.",
       "Quando a lei o exigir (incluindo a Lei turca n.º 5651), são partilhados com tribunais, Ministério Público ou autoridades competentes a pedido destes.",

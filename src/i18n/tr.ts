@@ -694,7 +694,7 @@ const tr = {
   "err.tableOver": "Bu masadaki oyun bitti.",
   "err.alreadySeated": "Zaten bir masada oturuyorsun.",
   "err.vipOnly": "Bu oda yalnızca VIP abonelere açık.",
-  "err.chatVipOnly": "Oyuncular arası yazılı sohbet yalnızca Sosyete masalarında; VIP Oda'da sesli sohbet var.",
+  "err.chatVipOnly": "Oyuncular arası yazılı sohbet yalnızca VIP Oda ve Sosyete masalarında.",
   "err.notFriend": "Arkadaşınız değil.",
   "err.giftNotAllowed": "Hediye yalnızca arkadaşlarına ve masadaki oyunculara gönderilebilir.",
   "err.giftNotFound": "Hediye bulunamadı.",

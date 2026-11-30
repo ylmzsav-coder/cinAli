@@ -498,7 +498,7 @@ export function App() {
             vibration={settings.vibration}
             chatEnabled={settings.chat}
             onChatEnabled={(on) => changeSettings({ ...settings, chat: on })}
-            chatRoom={!!activeTable?.chat && !activeTable?.vip && isAdult()}
+            chatRoom={!!(activeTable?.vip || activeTable?.chat) && isAdult()}
             onChange={update}
             onExit={() => setScreen("hub")}
             onNewGame={finishGame}
