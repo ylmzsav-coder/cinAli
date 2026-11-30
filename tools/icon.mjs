@@ -19,7 +19,7 @@ const content = `
   <text x="256" y="172" font-family="${FONT}" font-size="118" font-weight="900" text-anchor="middle" fill="#e8a000">B</text>
   <text x="357" y="172" font-family="${FONT}" font-size="118" font-weight="900" text-anchor="middle" fill="#c62828">C</text>
   <!-- WORD (beyaz), altında OKEY (altın) -->
-  <text x="256" y="322" font-family="${FONT}" font-size="104" font-weight="900" letter-spacing="8" text-anchor="middle" fill="#ffffff" stroke="#0a3a24" stroke-width="6" paint-order="stroke">WORD</text>
+  <text x="256" y="314" font-family="${FONT}" font-size="88" font-weight="900" letter-spacing="7" text-anchor="middle" fill="#ffffff" stroke="#0a3a24" stroke-width="6" paint-order="stroke">WORD</text>
   <text x="258" y="448" font-family="${FONT}" font-size="112" font-weight="900" letter-spacing="10" text-anchor="middle" fill="url(#g)" stroke="#7a4b00" stroke-width="5" paint-order="stroke">OKEY</text>`;
 const BG = "#0f5132";
 const full = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="96" fill="${BG}"/>${content}</svg>`;
