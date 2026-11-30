@@ -31,6 +31,8 @@ export const GIFTS: Gift[] = [
   { id: "yuzuk", emoji: "💍", category: "kadin", value: 500 },
   // Herkese
   { id: "abakus_h", emoji: "🧮", category: "herkes", value: 100, joke: true },
+  { id: "buyutec", emoji: "🔍", category: "herkes", value: 200 },
+  { id: "kalem", emoji: "✒️", category: "herkes", value: 300 },
   { id: "kupa", emoji: "🏆", category: "herkes", value: 500 },
   { id: "tac", emoji: "👑", category: "herkes", value: 1000 },
 ];
