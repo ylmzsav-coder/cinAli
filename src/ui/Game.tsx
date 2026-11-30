@@ -1066,7 +1066,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           </button>
           {/* VIP Oda: sesli sohbet (iki oyuncu da açınca konuşulur) */}
           {voice && <VoiceButton voice={voice} onNote={(text, error) => setMessage({ text, error })} />}
-          {/* Sarı mesaj düğmesi: bütün masalarda aynı (Sosyete'de serbest yazı, diğerlerinde hazır mesaj ve emoji) */}
+          {/* Sarı mesaj düğmesi: bütün masalarda aynı (VIP ve Sosyete'de serbest yazı, diğerlerinde hazır mesaj ve emoji) */}
           <button type="button" className={`chat-btn chat-room-btn ${chatOpen ? "on" : ""}`} onClick={() => setChatOpen((v) => !v)}
             aria-label={t("chatOpen")} aria-expanded={chatOpen}>💬<span className="chat-room-label"> {t("chatNow")}</span></button>
           {onLeave && !handOver && (
@@ -1168,12 +1168,13 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   <button type="button" key={e} onClick={() => sendChat("emoji", e)}>{e}</button>
                 ))}
               </div>
-              <div className="chat-msgs">
+              {/* VIP Oda'da hazır mesaj yok: yazılı sohbet (yazı kutusu) ve sesli sohbet var */}
+              {!tableId?.startsWith("vip") && <div className="chat-msgs">
                 {/* Masaya selam (yalnızca bu masanınki) en başta, ardından genel hazır mesajlar */}
                 {[...(helloFor(tableId) ? [helloFor(tableId)!] : []), ...CHAT_MESSAGES.filter((m) => !HELLO_MESSAGES.includes(m))].map((m) => (
                   <button type="button" key={m} className={HELLO_MESSAGES.includes(m) ? "chat-hello" : undefined} onClick={() => sendChat("msg", m)}>{t(`chat_${m}`)}{HELLO_MESSAGES.includes(m) && <> <HelloFace /></>}</button>
                 ))}
-              </div>
+              </div>}
               {chatRoom && (
                 <>
                   {textHistory.length > 0 && (

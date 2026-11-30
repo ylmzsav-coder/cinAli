@@ -689,7 +689,7 @@ const de: Messages = {
   "err.tableOver": "Das Spiel an diesem Tisch ist beendet.",
   "err.alreadySeated": "Du sitzt bereits an einem Tisch.",
   "err.vipOnly": "Dieser Raum ist nur für VIP-Mitglieder.",
-  "err.chatVipOnly": "Schriftlicher Chat zwischen Spielern gibt es nur an den Schickeria-Tischen; im VIP-Raum gibt es Sprachchat.",
+  "err.chatVipOnly": "Schriftlicher Chat zwischen Spielern gibt es nur im VIP-Raum und an den Schickeria-Tischen.",
   "err.notFriend": "Nicht dein Freund.",
   "err.giftNotAllowed": "Geschenke nur an Freunde und Mitspieler am Tisch.",
   "err.giftNotFound": "Geschenk nicht gefunden.",

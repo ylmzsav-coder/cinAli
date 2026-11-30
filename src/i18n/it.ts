@@ -689,7 +689,7 @@ const it: Messages = {
   "err.tableOver": "La partita a questo tavolo è finita.",
   "err.alreadySeated": "Sei già seduto a un tavolo.",
   "err.vipOnly": "Questa sala è solo per i membri VIP.",
-  "err.chatVipOnly": "La chat scritta tra giocatori c’è solo ai tavoli Alta Società; la Sala VIP ha la chat vocale.",
+  "err.chatVipOnly": "La chat scritta tra giocatori c’è solo nella Sala VIP e ai tavoli Alta Società.",
   "err.notFriend": "Non è tuo amico.",
   "err.giftNotAllowed": "Puoi fare regali solo ad amici e giocatori al tuo tavolo.",
   "err.giftNotFound": "Regalo non trovato.",
