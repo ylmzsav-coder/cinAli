@@ -655,7 +655,7 @@ const pt: Messages = {
   rateBlockTitleCarli: "Você não pode sentar na mesa Çarli",
   rateBlockTextCarli: "Só podem sentar no Çarli jogadores com taxa de vitórias de pelo menos {need}%. A sua é {rate}% ({won} vitórias em {played} jogos). Abaixo de 31% joga-se na Casa de chá; vença lá para aumentá-la.",
   rule_rate_carli: "Requisito do Çarli: só podem sentar nas mesas Çarli (4 jogadores) jogadores com taxa de vitórias de pelo menos 31%. Abaixo disso joga-se na Casa de chá; o motivo aparece na tela.",
-  rule_rate_high: "Limite de nível: cada jogador só joga nas mesas do seu nível e um grupo abaixo. O jogador Alta Sociedade (76% ou mais) joga em Alta Sociedade e Fifty Cent, não no Çarli nem na Casa de chá; o jogador Fifty Cent (50% ou mais) joga no Fifty Cent e no Çarli, não na Casa de chá. O treino e a Sala VIP estão abertos a todos.",
+  rule_rate_high: "Limite de nível: cada jogador só joga nas mesas do seu nível e um grupo abaixo. O jogador Alta Sociedade (76% ou mais) joga em Alta Sociedade e Fifty Cent, não no Çarli nem na Casa de chá; o jogador Fifty Cent (50% ou mais) joga no Fifty Cent e no Çarli, não na Casa de chá. O treino e a Sala VIP estão abertos a todos. Este limite começa após pelo menos 10 jogos concluídos; os jogadores novos podem jogar em todas as mesas inferiores nos primeiros 10 jogos.",
   leadersChips: "Mais fichas ganhas",
   leadersRate: "Melhores taxas de vitória",
   leadersTop: "top {n}",

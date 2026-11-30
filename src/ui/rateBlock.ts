@@ -6,7 +6,7 @@ import type { myRate } from "../stats";
 export function rateBlockMessage(tb: TableConfig, me: ReturnType<typeof myRate>): { title: string; text: string } {
   const p = { need: tb.minRate ?? 0, rate: me.rate, won: me.won, played: me.played };
   // Üst sınır: oyuncu yalnızca kendi seviyesinin masasında ve bir alt grupta oynar
-  if (rateTooHigh(tb, me.rate)) {
+  if (rateTooHigh(tb, me.rate, me.played)) {
     const [own, below] = allowedTierTables(me.rate).map((x) => t(`table_${x}` as "table_vip"));
     const table = t(`table_${RATE_TIERS[tableTierIndex(tb) ?? 0].table}` as "table_vip");
     return { title: t("rateHighTitle", { table }), text: t("rateHighText", { ...p, tier: own, own, below: below ?? own, table }) };

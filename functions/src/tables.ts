@@ -128,8 +128,8 @@ function requireRate(cfg: TableConfig, user: FirebaseFirestore.DocumentData) {
   const rate = ratePercent(won, played);
   // Teke Tek ve Sosyete için ayrı uyarı metni (masa adı ve şart)
   // Üst sınır: Sosyete oyuncusu Çarli/Çayhane'ye, Fifty Cent oyuncusu Çayhane'ye oturamaz
-  if (rateTooHigh(cfg, rate)) fail("rateTooHigh", { rate, won, played });
-  if (!rateAllows(cfg, rate)) fail(cfg.id.startsWith("ozel") ? "rateTooLowOzel" : cfg.id.startsWith("carli") ? "rateTooLowCarli" : "rateTooLow", { need: cfg.minRate ?? 0, rate, won, played });
+  if (rateTooHigh(cfg, rate, played)) fail("rateTooHigh", { rate, won, played });
+  if (!rateAllows(cfg, rate, played)) fail(cfg.id.startsWith("ozel") ? "rateTooLowOzel" : cfg.id.startsWith("carli") ? "rateTooLowCarli" : "rateTooLow", { need: cfg.minRate ?? 0, rate, won, played });
 }
 
 function requireVip(cfg: TableConfig, w: WalletDoc) {

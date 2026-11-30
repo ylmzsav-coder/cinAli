@@ -219,6 +219,15 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
   check("Çarli oyuncusu kendi masası Çarli'ye oturur", !!kk.tableId);
   await K.call("leaveTable", { tableId: kk.tableId });
 
+  // Yeni oyuncu koruması: ilk 10 oyunda sınır yok
+  const N1 = await client("Nevin");
+  await N1.call("testSetStats", { played: 9, won: 9 }); // %100 ama 9 oyun
+  const n1 = await N1.call("joinTable", { type: "caylak25", lang: "tr", name: "Nevin" });
+  check("yeni oyuncu koruması: 9 oyunda %100 olan oyuncu Çayhane'ye oturur (sınır 10 oyundan sonra)", !!n1.tableId);
+  await N1.call("leaveTable", { tableId: n1.tableId });
+  await N1.call("testSetStats", { played: 10, won: 10 });
+  const e10 = await err(N1.call("joinTable", { type: "caylak25", lang: "tr", name: "Nevin" }));
+  check("10. oyundan sonra sınır başlar: %100 oyuncu Çayhane'ye oturamaz", e10.code === "rateTooHigh", JSON.stringify(e10));
   // Oran düşünce alt masalar yeniden açılır
   await S.call("testSetStats", { played: 100, won: 20 });
   const sc = await S.call("joinTable", { type: "caylak", lang: "tr", name: "Sedat" });

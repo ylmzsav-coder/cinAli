@@ -655,7 +655,7 @@ const en: Messages = {
   rateBlockTitleCarli: "You can't sit at the Çarli table",
   rateBlockTextCarli: "Only players with a win rate of {need}% or more can sit at Çarli. Your win rate is {rate}% ({won} wins in {played} games). Players below 31% play at the Tea House; win there to raise your rate.",
   rule_rate_carli: "Çarli entry requirement: only players with a win rate of 31% or more can sit at Çarli (4-player) tables. Players below 31% play at the Tea House; blocked players are told why on screen.",
-  rule_rate_high: "Level limit: each player can only play at their own level's tables and one group below. A High Society player (win rate 76% or more) plays at High Society and Fifty Cent, not at Çarli or the Tea House; a Fifty Cent player (50% or more) plays at Fifty Cent and Çarli, not at the Tea House. Practice and the VIP Room are open to everyone.",
+  rule_rate_high: "Level limit: each player can only play at their own level's tables and one group below. A High Society player (win rate 76% or more) plays at High Society and Fifty Cent, not at Çarli or the Tea House; a Fifty Cent player (50% or more) plays at Fifty Cent and Çarli, not at the Tea House. Practice and the VIP Room are open to everyone. This limit starts after at least 10 completed games; new players can play at all lower tables during their first 10 games.",
   leadersChips: "Top chip winners",
   leadersRate: "Highest win rates",
   leadersTop: "top {n}",

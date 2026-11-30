@@ -134,7 +134,7 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
   const tb = tableById(id)!;
   // Giriş şartı: başarı oranı en az %76 (altındaki oyuncu bu masada oynayamaz)
   const me = myRate();
-  const allowed = rateAllows(tb, me.rate);
+  const allowed = rateAllows(tb, me.rate, me.played);
   return (
     <div className={`lobby ozel-lobby sosyete-lobby ${cayhane ? "cayhane-lobby" : carli ? "carli-lobby" : ""}`}>
       <div className="lobby-felt">
@@ -202,7 +202,7 @@ export function TwoLobby({ vip = false, name, gender, onGender, onClose, onPick,
   const tb = tableById(id)!;
   // Teke Tek giriş şartı: başarı oranı en az %50 (VIP'te şart yok)
   const me = myRate();
-  const allowed = rateAllows(tb, me.rate);
+  const allowed = rateAllows(tb, me.rate, me.played);
   const seek = (want: Gender) => (gender ? onSeek?.(tb, want) : setAskFor(want));
   return (
     <div className={`lobby ozel-lobby ${vip ? "vip-lobby" : ""}`}>

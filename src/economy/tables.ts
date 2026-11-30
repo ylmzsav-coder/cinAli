@@ -65,11 +65,16 @@ export function tableTierIndex(t: TableConfig): number | null {
   if (t.id.startsWith("usta")) return 3;
   return null;
 }
+/** Seviye sınırı (üst sınır) bu kadar oyun tamamlandıktan sonra başlar. */
+export const LEVEL_LIMIT_MIN_GAMES = 10;
 /**
  * Üst sınır: oyuncu yalnızca kendi seviyesinin masasında ve bir alt grupta oynar.
  * Sosyete (%76+) oyuncusu Çarli ve Çayhane'ye, Fifty Cent (%50+) oyuncusu Çayhane'ye oturamaz.
  */
-export function rateTooHigh(t: TableConfig, rate: number): boolean {
+export function rateTooHigh(t: TableConfig, rate: number, played = Number.POSITIVE_INFINITY): boolean {
+  // Yeni oyuncu koruması: ilk LEVEL_LIMIT_MIN_GAMES oyunda sınır yok (1 oyun kazanıp %100 olan oyuncu
+  // ucuz masalardan atılmasın)
+  if (played < LEVEL_LIMIT_MIN_GAMES) return false;
   const ti = tableTierIndex(t);
   return ti !== null && ti < rateTierIndex(rate) - 1;
 }
@@ -80,8 +85,8 @@ export function allowedTierTables(rate: number): RateTier["table"][] {
 }
 
 /** Oyuncunun başarı oranı masanın şartını karşılıyor mu (alt sınır ve üst sınır). */
-export function rateAllows(t: TableConfig, rate: number): boolean {
-  return (!t.minRate || rate >= t.minRate) && !rateTooHigh(t, rate);
+export function rateAllows(t: TableConfig, rate: number, played = Number.POSITIVE_INFINITY): boolean {
+  return (!t.minRate || rate >= t.minRate) && !rateTooHigh(t, rate, played);
 }
 
 /** Başarı oranı (yüzde): kazanılan / oynanan oyun. Hiç oyun yoksa 0. */
