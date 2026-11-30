@@ -1930,3 +1930,5 @@ button.next-continue { min-width: 12em; }
 .hub-left .hub-top .lang-bar { flex-wrap: nowrap; }
 .hub-left .hub-top .toggles { margin-left: 0 !important; flex-basis: auto !important; justify-content: flex-start; }
 .hub-left { justify-content: flex-start; }
+/* Sosyete: fötr şapka simgesi */
+.hub .usta-hub .top-hat { font-size: 1.15em; line-height: 1; }

@@ -16,7 +16,7 @@ const CAT: Record<string, string> = { drugs: "💊 Uyuşturucu", weapons: "🔫 
 const when = (n: number | null) => (n ? new Date(n).toLocaleString("tr-TR") : "–");
 type Tab = "moderation" | "reports" | "review" | "banned" | "rooms";
 interface RoomReport { days: number; since: number; rooms: { room: string; games: number; players: number; byType: Record<string, number> }[]; rated: { players: number; carli: number; teketek: number; sosyete: number } }
-const ROOM: Record<string, string> = { caylak: "🫖 Çayhane", carli: "🎲 Çarli", sosyete: "🚘 Sosyete", teketek: "🎲 Fifty Cent", vip: "👑 VIP Oda" };
+const ROOM: Record<string, string> = { caylak: "🫖 Çayhane", carli: "🎲 Çarli", sosyete: "🎩 Sosyete", teketek: "🎲 Fifty Cent", vip: "👑 VIP Oda" };
 
 export function Admin({ onBack }: { onBack: () => void }) {
   const [me, setMe] = useState<{ uid: string; admin: boolean } | null>(null);

@@ -23,7 +23,6 @@ import { Chips } from "./Chips";
 import { type TableConfig, isVipType, rateTier, sosyetePrivateOf, tableById, winnerPrize } from "../economy/tables";
 import { RateRing, tierName } from "./RateRing";
 import { TeapotIcon } from "./Teapot";
-import { BlackCarIcon } from "./CarIcon";
 import { myRate } from "../stats";
 import { VipModal } from "./Vip";
 import { CLOUD } from "../online/cloud";
@@ -347,7 +346,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub usta-hub`} onClick={() => openSosyete()}>
               {/* Sohbet etiketi: yazı tam ortada (simgenin karşısında görünmez bir eş boşluk) */}
               <span className="sosyete-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden>💬</span><span className="chat-text">{t("sosyeteChatTag")}</span><span className="chat-ico ghost" aria-hidden>💬</span></small></span>
-              <span className="sosyete-top"><BlackCarIcon /> <span className="sosyete-name">{t("playUsta")}</span></span>
+              <span className="sosyete-top"><span className="top-hat" aria-hidden>🎩</span> <span className="sosyete-name">{t("playUsta")}</span></span>
               <span className="tier-rate">{t("rateTag", { n: tableById("usta")!.minRate ?? 76 })}</span>
               <span className="sosyete-tags"><small className="pro-tag">{t("proLabel")}</small></span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>

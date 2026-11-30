@@ -617,13 +617,13 @@ const TABLES = [
       check("VIP üyelik haftalık ₺ 399 (eski ₺ 299 yok)", /₺ 399/.test(txt) && !/₺ 299(?![,.]\d)/.test(txt) && /399 \/ hafta/.test(txt), (txt.match(/[^\n]*399[^\n]*/g) || []).slice(0, 2).join(" | "));
       await h.context().close();
     }
-    // Sosyete düğmesinde siyah araba (çizim); Sosyete lobisinde kırmızı araba kalır
+    // Sosyete simgesi fötr şapka (🎩): menüdeki düğmede ve lobide; araba hiçbir yerde yok
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 9 });
-      const btn = await h.evaluate(() => ({ svg: !!document.querySelector(".usta-hub .car-icon"), emoji: document.querySelector(".usta-hub").textContent.includes("🚘") }));
+      const btn = await h.evaluate(() => ({ hat: document.querySelector(".usta-hub").textContent.includes("🎩"), car: !!document.querySelector(".usta-hub .car-icon") || document.querySelector(".usta-hub").textContent.includes("🚘") }));
       await h.locator(".usta-hub").tap(); await W(h, 400);
       const lobby = (await h.locator(".sosyete-lobby .vip-search-seat").innerText().catch(() => ""));
-      check("Sosyete düğmesinde siyah araba, lobide kırmızı araba (🚘)", btn.svg && !btn.emoji && lobby.includes("🚘"), JSON.stringify({ btn, lobby }));
+      check("Sosyete düğmesinde ve lobisinde fötr şapka (🎩), araba yok", btn.hat && !btn.car && lobby.includes("🎩") && !lobby.includes("🚘"), JSON.stringify({ btn, lobby }));
       await h.locator(".leave-round").tap(); await W(h, 300);
       const pos = await h.evaluate(() => { const b = document.querySelector(".usta-hub").getBoundingClientRect(); const c = (q) => { const r = document.querySelector(q).getBoundingClientRect(); return Math.round(r.left + r.width / 2 - (b.left + b.width / 2)); }; return { chatText: c(".usta-hub .chat-text"), name: c(".usta-hub .sosyete-name") }; });
       check("Sosyete düğmesi: 'Ücretsiz sohbet' yazısı tam ortada, 'Sosyete' yazısı ortaya yakın", Math.abs(pos.chatText) <= 2 && Math.abs(pos.name) <= 8, JSON.stringify(pos));
