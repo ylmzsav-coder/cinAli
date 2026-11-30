@@ -52,9 +52,36 @@ export function rateTier(rate: number): { tier: RateTier; next: RateTier | null 
   return { tier: RATE_TIERS[i], next: RATE_TIERS[i + 1] ?? null };
 }
 
-/** Oyuncunun başarı oranı masanın şartını karşılıyor mu. */
+/** Başarı oranının seviye sırası: 0 Çayhane, 1 Çarli, 2 Fifty Cent, 3 Sosyete. */
+export function rateTierIndex(rate: number): number {
+  return RATE_TIERS.indexOf(rateTier(rate).tier);
+}
+/** Masa türünün seviye sırası; VIP Oda ve seviyesiz masalar için null (sınır yok). */
+export function tableTierIndex(t: TableConfig): number | null {
+  if (t.vip) return null;
+  if (t.id.startsWith("caylak")) return 0;
+  if (t.id.startsWith("carli")) return 1;
+  if (t.id.startsWith("ozel")) return 2;
+  if (t.id.startsWith("usta")) return 3;
+  return null;
+}
+/**
+ * Üst sınır: oyuncu yalnızca kendi seviyesinin masasında ve bir alt grupta oynar.
+ * Sosyete (%76+) oyuncusu Çarli ve Çayhane'ye, Fifty Cent (%50+) oyuncusu Çayhane'ye oturamaz.
+ */
+export function rateTooHigh(t: TableConfig, rate: number): boolean {
+  const ti = tableTierIndex(t);
+  return ti !== null && ti < rateTierIndex(rate) - 1;
+}
+/** Oyuncunun seviyesinde oturabileceği masa grupları (kendi ve bir alt grup), yüksekten alçağa. */
+export function allowedTierTables(rate: number): RateTier["table"][] {
+  const i = rateTierIndex(rate);
+  return [RATE_TIERS[i].table, ...(i > 0 ? [RATE_TIERS[i - 1].table] : [])];
+}
+
+/** Oyuncunun başarı oranı masanın şartını karşılıyor mu (alt sınır ve üst sınır). */
 export function rateAllows(t: TableConfig, rate: number): boolean {
-  return !t.minRate || rate >= t.minRate;
+  return (!t.minRate || rate >= t.minRate) && !rateTooHigh(t, rate);
 }
 
 /** Başarı oranı (yüzde): kazanılan / oynanan oyun. Hiç oyun yoksa 0. */

@@ -750,23 +750,29 @@ describe("kimse bitiremedi (deste bitti)", () => {
   });
 });
 
-import { CARLI_MIN_RATE, SOSYETE_MIN_RATE, TEKE_TEK_MIN_RATE, isChatType, rateAllows, turnSecondsFor as turnFor } from "../src/economy/tables";
+import { CARLI_MIN_RATE, SOSYETE_MIN_RATE, TEKE_TEK_MIN_RATE, isChatType, rateAllows, allowedTierTables, turnSecondsFor as turnFor } from "../src/economy/tables";
 describe("Sosyete giriş şartı (başarı oranı)", () => {
-  it("Sosyete %76, Fifty Cent %50, Çarli %31; Çayhane ve VIP'te şart yok", () => {
+  it("Sosyete %76, Fifty Cent %50, Çarli %31; üst sınır: kendi seviyesi ve bir alt grup; VIP'te şart yok", () => {
     expect(SOSYETE_MIN_RATE).toBe(76);
     expect(TEKE_TEK_MIN_RATE).toBe(50);
     expect(CARLI_MIN_RATE).toBe(31);
     expect(TABLES.filter((x) => x.minRate).map((x) => [x.id, x.minRate])).toEqual([["carli", 31], ["carli2", 31], ["carli3", 31], ["usta", 76], ["usta2", 76], ["usta5", 76], ["ozel2", 50], ["ozel2u", 50], ["ozel2b", 50]]);
+    // Alt sınır (masanın şartı) ve üst sınır (oyuncu kendi seviyesinde ve bir alt grupta oynar)
     for (const tb of TABLES) {
-      const pro = tb.id.startsWith("usta"), teke = tb.id.startsWith("ozel"), carli = tb.id.startsWith("carli");
-      expect(rateAllows(tb, 75), tb.id).toBe(!pro);
-      expect(rateAllows(tb, 76), tb.id).toBe(true);
-      expect(rateAllows(tb, 49), tb.id).toBe(!pro && !teke);
-      expect(rateAllows(tb, 50), tb.id).toBe(!pro);
+      const pro = tb.id.startsWith("usta"), teke = tb.id.startsWith("ozel"), carli = tb.id.startsWith("carli"), cay = tb.id.startsWith("caylak");
+      expect(rateAllows(tb, 100), tb.id).toBe(!carli && !cay); // Sosyete oyuncusu: Sosyete, Fifty Cent (ve VIP)
+      expect(rateAllows(tb, 76), tb.id).toBe(!carli && !cay);
+      expect(rateAllows(tb, 75), tb.id).toBe(!pro && !cay); // Fifty Cent oyuncusu: Fifty Cent, Çarli (ve VIP)
+      expect(rateAllows(tb, 50), tb.id).toBe(!pro && !cay);
+      expect(rateAllows(tb, 49), tb.id).toBe(!pro && !teke); // Çarli oyuncusu: Çarli, Çayhane
       expect(rateAllows(tb, 31), tb.id).toBe(!pro && !teke);
-      expect(rateAllows(tb, 30), tb.id).toBe(!pro && !teke && !carli);
+      expect(rateAllows(tb, 30), tb.id).toBe(!pro && !teke && !carli); // Çayhane oyuncusu: yalnızca Çayhane
       expect(rateAllows(tb, 0), tb.id).toBe(!pro && !teke && !carli);
     }
+    expect(allowedTierTables(90)).toEqual(["usta", "ozel2"]);
+    expect(allowedTierTables(60)).toEqual(["ozel2", "carli"]);
+    expect(allowedTierTables(40)).toEqual(["carli", "caylak"]);
+    expect(allowedTierTables(10)).toEqual(["caylak"]);
     // Çarli: 4 kişi, en az 3 harf, serbest sohbet yok, 60 sn
     for (const id of ["carli", "carli2", "carli3"]) {
       const tb = TABLES.find((x) => x.id === id)!;

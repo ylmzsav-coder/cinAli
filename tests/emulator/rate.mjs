@@ -48,7 +48,8 @@ await H.call("leaveTable", { tableId: hj.tableId }); // başlamamış masadan ka
 check("başlamamış masadan kalkmak oyun sayılmaz", JSON.stringify(await H.counts()) === "[25,19]", JSON.stringify(await H.counts()));
 
 // 4) Oyun sürerken masadan kalkan yenilmiş sayılır: 25/19 → 26/19 (%73) → Sosyete kapanır
-const cj = await H.call("joinTable", { type: "caylak", lang, name: "Hande" });
+// (%76 Sosyete oyuncusu Çayhane'ye oturamaz; bir alt grup Fifty Cent'te oynar)
+const cj = await H.call("joinTable", { type: "ozel2", lang, name: "Hande" });
 await H.call("startTable", { tableId: cj.tableId });
 await H.call("leaveTable", { tableId: cj.tableId });
 check("oyun sürerken kalkmak yenilgi sayılır (26 oyun, 19 galibiyet)", JSON.stringify(await H.counts()) === "[26,19]", JSON.stringify(await H.counts()));
@@ -106,14 +107,14 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
   check("18 yaş altı Sosyete'de oynar ama yazamaz", !!kj.tableId && r4.code === "vipAdultOnly", JSON.stringify(r4));
   // Çayhane ve Teke Tek'te serbest yazışma yok
   for (const type of ["caylak", "ozel2"]) {
-    // Sosyete oyuncusu (%90) Teke Tek ve Çayhane'de de yazışamaz
+    // Yetişkin oyuncu Teke Tek ve Çayhane'de de yazışamaz (seviye sınırı: Çayhane için %20, Fifty Cent için %60)
     const C = await client("Cem" + type);
     await C.call("heartbeat", { name: "Cem", adult: true });
-    await C.call("testSetStats", { played: 10, won: 9 });
+    await C.call("testSetStats", type === "caylak" ? { played: 10, won: 2 } : { played: 10, won: 6 });
     const cj = await C.call("joinTable", { type, lang: "fr", name: "Cem" });
     await C.call("startTable", { tableId: cj.tableId });
     const r = await err(C.call("sendText", { tableId: cj.tableId, text: "merhaba", uiLang: "tr" }));
-    check(`Sosyete oyuncusu (%90) ${type === "caylak" ? "Çayhane'de" : "Teke Tek'te"} yazışamaz (sohbet yok)`, r.code === "chatVipOnly", JSON.stringify(r));
+    check(`Yetişkin oyuncu ${type === "caylak" ? "Çayhane'de" : "Teke Tek'te"} yazışamaz (sohbet yok)`, r.code === "chatVipOnly", JSON.stringify(r));
   }
 }
 // 8) Teke Tek giriş şartı: başarı oranı en az %50 (açık masa, özel masa kurma ve davetle katılma)
@@ -150,7 +151,8 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
 {
   for (const type of ["caylak", "ozel2", "usta"]) {
     const U = await client("Süre" + type);
-    await U.call("testSetStats", { played: 10, won: 9 });
+    // Seviye sınırı: masaya uygun oran (Çayhane %20, Fifty Cent %60, Sosyete %90)
+    await U.call("testSetStats", type === "caylak" ? { played: 10, won: 2 } : type === "ozel2" ? { played: 10, won: 6 } : { played: 10, won: 9 });
     const j = await U.call("joinTable", { type, lang: "en", name: "Süre" });
     await U.call("startTable", { tableId: j.tableId });
     const tb = (await getDoc(doc(U.db, "tables", j.tableId))).data();
@@ -174,6 +176,53 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
   const hb2 = await H2.balance();
   const hj2 = await H2.call("joinTable", { type: "carli2", lang: "pt", name: "Hilal" });
   check("%31 oyuncu Çarli 500'e oturur, 500 giriş alınır", !!hj2.tableId && (await H2.balance()) === hb2 - 500);
+}
+// Seviye sınırı (üst sınır): oyuncu yalnızca kendi seviyesinin masasında ve bir alt grupta oynar
+{
+  const S = await client("Sedat"); // Sosyete oyuncusu (%90)
+  await S.call("testPurchase", { chips: 15000, productId: "wordokey_cip_15k" });
+  await S.call("testSetStats", { played: 100, won: 90 });
+  const sb = await S.balance();
+  for (const type of ["caylak", "caylak25", "caylak50", "carli", "carli2", "carli3"]) {
+    const e = await err(S.call("joinTable", { type, lang: "tr", name: "Sedat" }));
+    check(`Sosyete oyuncusu (%90) ${type} masasına oturamaz: rateTooHigh`, e.code === "rateTooHigh" && e.params.rate === 90, JSON.stringify(e));
+  }
+  check("reddedilince Sosyete oyuncusunun çipi kesilmez", (await S.balance()) === sb);
+  const so = await S.call("joinTable", { type: "ozel2", lang: "tr", name: "Sedat" });
+  check("Sosyete oyuncusu bir alt grup Fifty Cent'e oturur", !!so.tableId);
+  await S.call("leaveTable", { tableId: so.tableId });
+  const su = await S.call("joinTable", { type: "usta", lang: "tr", name: "Sedat" });
+  check("Sosyete oyuncusu kendi masası Sosyete'ye oturur", !!su.tableId);
+  await S.call("leaveTable", { tableId: su.tableId });
+
+  const F = await client("Fikret"); // Fifty Cent oyuncusu (%60)
+  await F.call("testPurchase", { chips: 15000, productId: "wordokey_cip_15k" });
+  await F.call("testSetStats", { played: 100, won: 60 });
+  for (const type of ["caylak", "caylak25", "caylak50"]) {
+    const e = await err(F.call("joinTable", { type, lang: "tr", name: "Fikret" }));
+    check(`Fifty Cent oyuncusu (%60) ${type} masasına oturamaz: rateTooHigh`, e.code === "rateTooHigh" && e.params.rate === 60, JSON.stringify(e));
+  }
+  const fc = await F.call("joinTable", { type: "carli", lang: "tr", name: "Fikret" });
+  check("Fifty Cent oyuncusu bir alt grup Çarli'ye oturur", !!fc.tableId);
+  await F.call("leaveTable", { tableId: fc.tableId });
+  const fo = await F.call("joinTable", { type: "ozel2", lang: "tr", name: "Fikret" });
+  check("Fifty Cent oyuncusu kendi masası Fifty Cent'e oturur", !!fo.tableId);
+  await F.call("leaveTable", { tableId: fo.tableId });
+  check("Fifty Cent oyuncusu Sosyete'ye oturamaz (alt sınır %76)", (await err(F.call("joinTable", { type: "usta", lang: "tr", name: "Fikret" }))).code === "rateTooLow");
+
+  const K = await client("Kamil"); // Çarli oyuncusu (%40)
+  await K.call("testSetStats", { played: 100, won: 40 });
+  const kc = await K.call("joinTable", { type: "caylak", lang: "tr", name: "Kamil" });
+  check("Çarli oyuncusu bir alt grup Çayhane'ye oturur", !!kc.tableId);
+  await K.call("leaveTable", { tableId: kc.tableId });
+  const kk = await K.call("joinTable", { type: "carli", lang: "tr", name: "Kamil" });
+  check("Çarli oyuncusu kendi masası Çarli'ye oturur", !!kk.tableId);
+  await K.call("leaveTable", { tableId: kk.tableId });
+
+  // Oran düşünce alt masalar yeniden açılır
+  await S.call("testSetStats", { played: 100, won: 20 });
+  const sc = await S.call("joinTable", { type: "caylak", lang: "tr", name: "Sedat" });
+  check("oranı %20'ye düşen eski Sosyete oyuncusu Çayhane'ye yeniden oturur", !!sc.tableId);
 }
 console.log(ok ? "\nHEPSİ GEÇTİ" : "\nHATA VAR");
 process.exit(ok ? 0 : 1);

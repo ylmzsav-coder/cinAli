@@ -81,6 +81,16 @@ const TABLES = [
   ...[0, 1, 2].map((i) => ({ name: `Fifty Cent ${[100, 1000, 10000][i]}`, entry: [100, 1000, 10000][i], prize: [200, 2000, 20000][i], n: 2, open: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 300); await p.locator(".ozel-stake button").nth(i).tap(); await p.locator(".two-choices button").nth(2).tap(); } })),
   { name: "VIP", entry: 100, prize: 200, n: 2, open: async (p) => { await p.locator(".vip-hub").tap(); await W(p, 300); await p.locator(".two-choices button").nth(2).tap(); } },
 ];
+// Seviye sınırı: oyuncu kendi seviyesinde ve bir alt grupta oynar. Masayı açmadan önce başarı oranı o masaya uygun
+// yapılır (Çayhane %20, Çarli %40, Fifty Cent %60, Sosyete %90; VIP herkese açık)
+const RATE_FOR = (name) => (name.startsWith("Çayhane") ? [10, 2] : name.startsWith("Çarli") ? [10, 4] : name.startsWith("Fifty") ? [10, 6] : name.startsWith("Sosyete") ? [10, 9] : null);
+for (const tb of TABLES) {
+  const open = tb.open, r = RATE_FOR(tb.name);
+  if (r) tb.open = async (p) => {
+    await p.evaluate(([pl, w]) => { const s = JSON.parse(localStorage.getItem("wordokey.stats") || "{}"); localStorage.setItem("wordokey.stats", JSON.stringify({ ...s, gamesPlayed: pl, gamesWon: w, gamesLost: pl - w })); }, r);
+    await open(p);
+  };
+}
 
 (async () => {
   const browser = await chromium.launch();
@@ -656,6 +666,24 @@ const TABLES = [
       await h.locator(".leave-round").tap(); await W(h, 300);
       const pos = await h.evaluate(() => { const b = document.querySelector(".usta-hub").getBoundingClientRect(); const c = (q) => { const r = document.querySelector(q).getBoundingClientRect(); return Math.round(r.left + r.width / 2 - (b.left + b.width / 2)); }; return { chatText: c(".usta-hub .chat-text"), name: c(".usta-hub .sosyete-name") }; });
       check("Sosyete düğmesi: 'Ücretsiz sohbet' yazısı tam ortada, 'Sosyete' yazısı ortaya yakın", Math.abs(pos.chatText) <= 2 && Math.abs(pos.name) <= 8, JSON.stringify(pos));
+      await h.context().close();
+    }
+    // Seviye sınırı: oyuncu kendi seviyesinin masasında ve bir alt grupta oynar
+    for (const [pl, w, hub, lobby, blocked, want] of [
+      [10, 9, ".cayhane-hub", ".cayhane-lobby", true, /Çayhane masasına oturamazsın[\s\S]*Sosyete oyuncususun[\s\S]*Sosyete ve Fifty Cent/],
+      [10, 9, ".carli-hub", ".carli-lobby", true, /Çarli masasına oturamazsın/],
+      [10, 6, ".cayhane-hub", ".cayhane-lobby", true, /Çayhane masasına oturamazsın[\s\S]*Fifty Cent oyuncususun[\s\S]*Fifty Cent ve Çarli/],
+      [10, 6, ".carli-hub", ".carli-lobby", false, null],
+      [10, 4, ".cayhane-hub", ".cayhane-lobby", false, null],
+    ]) {
+      const h = await fresh(browser, "Pixel 7 landscape", { played: pl, won: w });
+      await h.locator(hub).tap(); await W(h, 400);
+      const block = await h.locator(`${lobby} .rate-block`).innerText().catch(() => "");
+      const sit = await h.locator(`${lobby} .sosyete-sit`).count();
+      const who = w === 9 ? "Sosyete oyuncusu (%90)" : w === 6 ? "Fifty Cent oyuncusu (%60)" : "Çarli oyuncusu (%40)";
+      const where = hub.includes("cayhane") ? "Çayhane" : "Çarli";
+      check(blocked ? `Seviye sınırı: ${who} ${where} masasına oturamaz, uyarı çıkar` : `Seviye sınırı: ${who} ${where} masasına oturabilir`,
+        blocked ? want.test(block) && sit === 0 : !block && sit === 1, block.replace(/\n/g, " · ").slice(0, 200));
       await h.context().close();
     }
     // Liderlik: Profilim ve Kumbara'nın hemen altında iki düğme (alt alta); oran listesinde 100 oyun şartı

@@ -37,7 +37,7 @@ import {
 import { LANGS, LangCode, setGameLang } from "../../src/game/lang";
 import { assertNotBanned } from "./admin";
 import { blockedWithAny } from "./blocks";
-import { TABLES, TableConfig, idleRefundDenied, isChatType, privateTableById, turnSecondsFor, gameOutcome, noWinnerGame, payout, rateAllows, ratePercent, tableById } from "../../src/economy/tables";
+import { TABLES, TableConfig, idleRefundDenied, isChatType, privateTableById, turnSecondsFor, gameOutcome, noWinnerGame, payout, rateAllows, rateTooHigh, ratePercent, tableById } from "../../src/economy/tables";
 import { IS_EMULATOR, WalletDoc, applyTx, db, fail, uidOf, walletRef } from "./common";
 import { cleanName } from "./profanity";
 import { publicView, type Action, type PublicView, type SeatInfo } from "../../src/online/view";
@@ -127,6 +127,8 @@ function requireRate(cfg: TableConfig, user: FirebaseFirestore.DocumentData) {
   const played = Number(user.gamesPlayed ?? 0), won = Number(user.gamesWon ?? 0);
   const rate = ratePercent(won, played);
   // Teke Tek ve Sosyete için ayrı uyarı metni (masa adı ve şart)
+  // Üst sınır: Sosyete oyuncusu Çarli/Çayhane'ye, Fifty Cent oyuncusu Çayhane'ye oturamaz
+  if (rateTooHigh(cfg, rate)) fail("rateTooHigh", { rate, won, played });
   if (!rateAllows(cfg, rate)) fail(cfg.id.startsWith("ozel") ? "rateTooLowOzel" : cfg.id.startsWith("carli") ? "rateTooLowCarli" : "rateTooLow", { need: cfg.minRate ?? 0, rate, won, played });
 }
 
@@ -323,7 +325,7 @@ export const createPrivateTable = onCall(async (req) => {
       if (!w) return fail("noWallet");
       requireVip(cfg, w);
       const me = (await t.get(userRef(uid))).data() ?? {};
-      if (cfg.minRate) requireRate(cfg, me);
+      requireRate(cfg, me); // alt sınır (masanın şartı) ve üst sınır (seviye)
       if (w.balance < cfg.entry) fail("notEnoughChips", { need: cfg.entry, have: w.balance });
       applyTx(t, uid, w, -cfg.entry, "masa-giris", cfg.id);
       const id = db.collection("tables").doc().id;
@@ -365,7 +367,7 @@ export const joinPrivateTable = onCall(async (req) => {
     const guest = !!cfg.vip;
     const me = (await t.get(userRef(uid))).data() ?? {};
     if (guest && me.adult === false) fail("vipAdultOnly", {}, "permission-denied");
-    if (cfg.minRate) requireRate(cfg, me);
+    requireRate(cfg, me); // alt sınır (masanın şartı) ve üst sınır (seviye)
     if (!guest) {
       if (w.balance < cfg.entry) fail("notEnoughChips", { need: cfg.entry, have: w.balance });
       applyTx(t, uid, w, -cfg.entry, "masa-giris", cfg.id);
