@@ -1,5 +1,7 @@
 import { setFacebookPhoto } from "./Profile";
 import { AgeGate } from "./AgeGate";
+import { ConsentGate } from "./ConsentGate";
+import { hasConsent } from "../consent";
 import { birthYear, tooYoung } from "../age";
 import { LegalOverlay } from "./Terms";
 import { useState } from "react";
@@ -25,11 +27,17 @@ export function Splash({ onStart }: { onStart: () => void }) {
 
   // Yaş kapısı: doğum yılı bilinmiyorsa önce sorulur; 13 yaş altı devam edemez
   const [ageNext, setAgeNext] = useState<null | (() => void)>(null);
+  // Ardından Gizlilik Politikası ve Hizmet Şartları onayı: kabul edilmeden oyuna geçilmez
+  const [consentNext, setConsentNext] = useState<null | (() => void)>(null);
   const gated = (go: () => void) => {
     if (tooYoung()) return setAgeNext(() => () => {});
-    if (birthYear() === null) return setAgeNext(() => go);
+    if (birthYear() === null) return setAgeNext(() => () => gated(go));
+    if (!hasConsent()) return setConsentNext(() => go);
     go();
   };
+  const consentGate = consentNext && (
+    <ConsentGate onDone={() => { const go = consentNext; setConsentNext(null); go(); }} onClose={() => setConsentNext(null)} />
+  );
   const finish = (a: Account) =>
     gated(() => {
       saveAccount(a);
@@ -89,6 +97,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
           <button type="button" className="link" onClick={() => { saveAccount(null); setAccount(null); }}>{t("changeAccount")}</button>
         </div>
         {ageNext && <AgeGate onDone={() => { const go = ageNext; setAgeNext(null); go(); }} onClose={() => setAgeNext(null)} />}
+        {consentGate}
       </div>
     );
 
@@ -119,6 +128,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
       )}
       {legal && <LegalOverlay kind={legal} onClose={() => setLegal(null)} />}
       {ageNext && <AgeGate onDone={() => { const go = ageNext; setAgeNext(null); go(); }} onClose={() => setAgeNext(null)} />}
+      {consentGate}
 
       {panel === "soon" && (
         <div className="login-panel">
