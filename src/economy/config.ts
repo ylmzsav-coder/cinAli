@@ -1,9 +1,9 @@
 /** Çip ekonomisi sabitleri: istemci ve sunucu (functions/) aynı değerleri kullanır. */
 /** Masa giriş ücreti ve birinciye ödenen çip. */
 /** Hamle süresi (saniye): bütün masalarda ve Pratik'te 60 sn. */
-export const TABLE_TURN_SECONDS = 60;
-/** VIP Oda hamle süresi: artık bütün masalar gibi 60 saniye. */
-export const VIP_TURN_SECONDS = 60;
+export const TABLE_TURN_SECONDS = 38;
+/** VIP Oda hamle süresi: bütün masalar gibi 38 saniye. */
+export const VIP_TURN_SECONDS = 38;
 /** Çayhane (4 kişi, şart yok): 25 → 100, 50 → 200, 100 → 400. */
 export const CAYHANE_KUCUK_ENTRY = 25;
 export const CAYHANE_KUCUK_PRIZE = 100;
