@@ -93,8 +93,8 @@ export const TABLES: TableConfig[] = [
   { id: "caylak", name: "Çayhane", entry: TABLE_ENTRY, hands: 1, level: "orta", prize: TABLE_PRIZE },
   // Çarli: dört kişilik, başarı oranı %31+; iki harfli kelime yok
   { id: "carli", name: "Çarli", entry: CARLI_ENTRY, hands: 1, level: "orta", prize: CARLI_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE },
-  { id: "carli2", name: "Çarli 200", entry: CARLI_ORTA_ENTRY, hands: 1, level: "orta", prize: CARLI_ORTA_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE },
-  { id: "carli3", name: "Çarli 300", entry: CARLI_BUYUK_ENTRY, hands: 1, level: "orta", prize: CARLI_BUYUK_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE },
+  { id: "carli2", name: "Çarli 500", entry: CARLI_ORTA_ENTRY, hands: 1, level: "orta", prize: CARLI_ORTA_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE },
+  { id: "carli3", name: "Çarli 1000", entry: CARLI_BUYUK_ENTRY, hands: 1, level: "orta", prize: CARLI_BUYUK_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE },
   // Sosyete: dört kişilik profesyonel masalar (100 → 400, 1.000 → 4.000, 10.000 → 40.000)
   { id: "usta", name: "Sosyete", entry: USTA_ENTRY, hands: 1, level: "zor", prize: USTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true },
   { id: "usta2", name: "Sosyete 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "zor", prize: SOSYETE_ORTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true },

@@ -39,10 +39,10 @@ const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
   await M.call("leaveTable", { tableId: j.tableId }).catch(() => {});
 }
 
-for (const [type, entry, prize] of [["carli", 100, 400], ["carli2", 200, 800], ["carli3", 300, 1200]]) {
+for (const [type, entry, prize] of [["carli", 100, 400], ["carli2", 500, 2000], ["carli3", 1000, 4000]]) {
   const A = await client(`Asaf${entry}`), B = await client(`Burcu${entry}`);
-  // 1.200'lük masa için kumbaraya çip
-  if (entry === 300) for (const c of [A, B]) await c.call("testPurchase", { chips: 5000, productId: "wordokey_cip_5k" });
+  // 500 ve 1.000'lik masalarda iki oyun için kumbaraya çip
+  if (entry >= 500) for (const c of [A, B]) await c.call("testPurchase", { chips: 5000, productId: "wordokey_cip_5k" });
   const a0 = await A.balance(), b0 = await B.balance();
   const ja = await A.call("joinTable", { type, lang, name: A.name });
   const jb = await B.call("joinTable", { type, lang, name: B.name });
@@ -69,7 +69,7 @@ for (const [type, entry, prize] of [["carli", 100, 400], ["carli2", 200, 800], [
   const X = await client("Xanthe"), Y = await client("Yaman");
   const jx = await X.call("joinTable", { type: "carli", lang, name: "Xanthe" });
   const jy = await Y.call("joinTable", { type: "carli2", lang, name: "Yaman" });
-  check("Çarli 100 ve 200 oyuncuları farklı masalarda bekler", jx.tableId !== jy.tableId && (await tbl(X, jx.tableId)).type === "carli" && (await tbl(Y, jy.tableId)).type === "carli2");
+  check("Çarli 100 ve 500 oyuncuları farklı masalarda bekler", jx.tableId !== jy.tableId && (await tbl(X, jx.tableId)).type === "carli" && (await tbl(Y, jy.tableId)).type === "carli2");
 }
 
 console.log(ok ? "\nHEPSİ GEÇTİ" : "\nHATA VAR");

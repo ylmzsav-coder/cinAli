@@ -173,7 +173,7 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
   await H2.call("testSetStats", { played: 100, won: 31 });
   const hb2 = await H2.balance();
   const hj2 = await H2.call("joinTable", { type: "carli2", lang: "pt", name: "Hilal" });
-  check("%31 oyuncu Çarli 200'e oturur, 200 giriş alınır", !!hj2.tableId && (await H2.balance()) === hb2 - 200);
+  check("%31 oyuncu Çarli 500'e oturur, 500 giriş alınır", !!hj2.tableId && (await H2.balance()) === hb2 - 500);
 }
 console.log(ok ? "\nHEPSİ GEÇTİ" : "\nHATA VAR");
 process.exit(ok ? 0 : 1);

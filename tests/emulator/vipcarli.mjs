@@ -24,7 +24,7 @@ const type = "vip2";
 const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
 {
   // Çarli: Fifty Cent ve Sosyete boşsa VIP, Çarli'de (giriş 100) bekleyen oyuncuyla eşleşir;
-  // Çarli 200/300 oyuncusu alınmaz, masası bozulmaz
+  // Çarli 500/1000 oyuncusu alınmaz, masası bozulmaz
   const R1 = await client("Rana"), H2 = await client("Hilmi"), V3 = await client("Vedia");
   for (const c of [R1, H2]) await c.call("testSetStats", { played: 10, won: 5 });
   await V3.call("testSubscribeVip");
@@ -34,8 +34,8 @@ const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
   const vj = await V3.call("joinTable", { type, lang: "de", name: "Vedia" });
   const rt = await tbl(R1, rj.tableId), ht = await tbl(H2, hj.tableId);
   check("Fifty Cent ve Sosyete boşsa VIP, Çarli'de (giriş 100) bekleyen oyuncuyla eşleşir", vj.tableId === rj.tableId && rt.type === "vip2" && rt.status === "playing" && rt.seats.length === 2 && rt.seats.every((x) => !x.bot), `${rt.type} · ${rt.seats.map((x) => x.name).join(" vs ")}`);
-  check("Çarli 200 oyuncusu VIP ile eşleşmez, masası bozulmaz", vj.tableId !== hj.tableId && ht.type === "carli2" && ht.seats.length === 1);
-  check("Çarli oyuncusundan fazladan çip alınmaz (giriş 100 = VIP 100), Çarli 200 oyuncusunun çipi yalnız kendi girişi", (await R1.wallet()).balance === r0 - 100 && (await H2.wallet()).balance === h0 - 200);
+  check("Çarli 500 oyuncusu VIP ile eşleşmez, masası bozulmaz", vj.tableId !== hj.tableId && ht.type === "carli2" && ht.seats.length === 1);
+  check("Çarli oyuncusundan fazladan çip alınmaz (giriş 100 = VIP 100), Çarli 500 oyuncusunun çipi yalnız kendi girişi", (await R1.wallet()).balance === r0 - 100 && (await H2.wallet()).balance === h0 - 500);
   check("Çarli'den gelen oyuncu (abonesiz) VIP odada sohbet edebilir", (await R1.call("sendText", { tableId: rj.tableId, text: "merhaba", uiLang: "tr" })).ok === true);
 }
 {
