@@ -31,6 +31,7 @@ const conv = await B.call("convertGift", { id: gifts[0].id });
 check("hediye %80 ile çipe döndü", conv.chips === 400 && (await B.bal()) === b0 + 400, `+${conv.chips}`);
 check("ikinci kez dönüştürülemez", (await errCode(B.call("convertGift", { id: gifts[0].id }))) === "giftConverted");
 check("başkasının hediyesi dönüştürülemez", (await errCode(A.call("convertGift", { id: gifts[0].id }))) === "giftNotFound");
+check("fötr şapka mağazadan kalktı, gönderilemez", (await errCode(A.call("sendGift", { toUid: B.uid, giftId: "sapka" }))) !== "BAŞARI");
 check("yetersiz çip", (await errCode(A.call("sendGift", { toUid: B.uid, giftId: "araba" }).then(() => A.call("sendGift", { toUid: B.uid, giftId: "araba" })))) === "notEnoughChips");
 // Masadaki oyuncuya (arkadaş değil) hediye
 await C.call("testSetStats", { played: 10, won: 9 });
