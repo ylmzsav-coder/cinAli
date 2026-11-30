@@ -38,11 +38,11 @@ export interface RateTier {
   min: number;
   color: string;
 }
-/** %0-30 turuncu Çayhane, %31-49 sarı Çarli, %50-75 yeşil Fifty Cent, %76+ kırmızı Sosyete. */
+/** %0-30 turuncu Çayhane, %31-49 sarı Çarli, %50-75 mavi Fifty Cent, %76+ kırmızı Sosyete. */
 export const RATE_TIERS: RateTier[] = [
   { table: "caylak", min: 0, color: "#ff7a1a" },
   { table: "carli", min: CARLI_MIN_RATE, color: "#f5c518" },
-  { table: "ozel2", min: TEKE_TEK_MIN_RATE, color: "#2ecc71" },
+  { table: "ozel2", min: TEKE_TEK_MIN_RATE, color: "#1e88e5" },
   { table: "usta", min: SOSYETE_MIN_RATE, color: "#e53935" },
 ];
 /** Oranın seviyesi ve (varsa) bir üst seviye. */

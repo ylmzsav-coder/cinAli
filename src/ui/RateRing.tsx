@@ -3,7 +3,7 @@ import { t } from "../i18n";
 
 /**
  * Başarı oranı halkası: yüzde, seviyesinin renginde dolan bir halka içinde gösterilir.
- * %0-30 turuncu (Çayhane), %31-49 sarı (Çarli), %50-75 yeşil (Fifty Cent), %76+ kırmızı (Sosyete).
+ * %0-30 turuncu (Çayhane), %31-49 sarı (Çarli), %50-75 mavi (Fifty Cent), %76+ kırmızı (Sosyete).
  */
 export function RateRing({ rate, size = 96 }: { rate: number; size?: number }) {
   const { tier } = rateTier(rate);
