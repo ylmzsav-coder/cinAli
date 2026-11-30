@@ -643,6 +643,7 @@ const es: Messages = {
   leadersGames: "{n} partidas",
   leadersProgress: "{played}/{n} partidas",
   leadersLoading: "Cargando la lista…",
+  leadersTierOf: "jugador de {tier}",
   rule_leaders: "Clasificaciones: el menú principal muestra los 7 mejores jugadores en «Más fichas ganadas» y «Mejores porcentajes de victoria». Para entrar en la lista de mejores porcentajes hay que completar al menos 100 partidas, así nadie se queda en la lista con 1 victoria al 100 % sin volver a jugar.",
   rule_pro: "Las palabras de dos letras solo se aceptan en la Casa de té y en Práctica (sin fichas). En Çarli, Alta Sociedad (mesa profesional), Fifty Cent y la Sala VIP no se aceptan; se abre y se juega con palabras de al menos 3 letras.",
   close: "Cerrar",

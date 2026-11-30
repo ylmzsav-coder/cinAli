@@ -643,6 +643,7 @@ const en: Messages = {
   leadersGames: "{n} games",
   leadersProgress: "{played}/{n} games",
   leadersLoading: "Loading the list…",
+  leadersTierOf: "{tier} player",
   rule_leaders: "Leaderboards: the main menu shows the top 7 players in \"Top chip winners\" and \"Highest win rates\". To enter the highest win rates list you must complete at least 100 games, so a player who wins 1 game, gets listed at 100% and never plays again cannot hold the list.",
   rule_pro: "Two-letter words are allowed only at the Tea House and in Practice (no chips). At Çarli, High Society (professional table), Fifty Cent and the VIP Room they are not allowed; you open and play with words of at least 3 letters.",
   close: "Close",
