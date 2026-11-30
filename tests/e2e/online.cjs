@@ -334,6 +334,29 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     }
   }
 
+  console.log("\n== Çevrimiçi: liderlik listeleri (kupa, altın, gümüş; seviye rengi ve etiketi)");
+  {
+    const R = [["Kaan", 900, 800, 950000], ["Lale2", 300, 210, 940000], ["Mira", 200, 90, 930000], ["Nur", 150, 30, 920000]];
+    const ps = [];
+    for (const [n, pl, w, c] of R) { const p = await player(browser, n); await p.evaluate(([pl, w, c]) => window.__woTest.call("testSetStats", { played: pl, won: w, chipsWon: c }), [pl, w, c]); ps.push(p); }
+    const V = ps[0];
+    for (const kind of ["chips", "rate"]) {
+      await V.locator(kind === "chips" ? ".leader-chips" : ".leader-rate").tap();
+      await until(async () => (await V.locator(".leaders-list .leader-row").count()) >= 2, 15000);
+      const rows = await V.locator(".leaders-list .leader-row").evaluateAll((es) => es.map((e) => ({ rank: e.querySelector(".leader-rank").textContent.trim(), name: e.querySelector(".leader-name").textContent.trim(), bg: getComputedStyle(e.querySelector(".avatar")).backgroundColor })));
+      const ranks = rows.map((r) => r.rank);
+      check(`${kind === "chips" ? "En çok çip kazananlar" : "Başarı oranı en yüksekler"}: 1. kupa 🏆, 2. altın 🥇, 3. gümüş 🥈, sonra sıra numarası`, ranks[0] === "🏆" && (ranks.length < 2 || ranks[1] === "🥇") && (ranks.length < 3 || ranks[2] === "🥈") && ranks.slice(3).every((x, i) => x === String(i + 4)), ranks.join(" "));
+      if (kind === "chips") {
+        const names = rows.map((r) => r.name);
+        check("çip listesinde sıra ve seviye etiketi: Kaan (Sosyete oyuncusu) birinci, Lale2 (Fifty Cent), Mira (Çarli), Nur (Çayhane)",
+          /^Kaan \(Sosyete oyuncusu\)/.test(names[0]) && /^Lale2 \(Fifty Cent oyuncusu\)/.test(names[1]) && /^Mira \(Çarli oyuncusu\)/.test(names[2]) && /^Nur \(Çayhane oyuncusu\)/.test(names[3]), names.slice(0, 4).join(" | "));
+        check("profil rengi seviyenin rengi: kırmızı, mavi, sarı, turuncu", rows[0].bg === "rgb(229, 57, 53)" && rows[1].bg === "rgb(30, 136, 229)" && rows[2].bg === "rgb(245, 197, 24)" && rows[3].bg === "rgb(255, 122, 26)", rows.slice(0, 4).map((r) => r.bg).join(" | "));
+      }
+      await V.locator(".leaders-modal .primary").tap(); await W(V, 200);
+    }
+    for (const p of ps) await p.context().close();
+  }
+
   await browser.close();
   console.log(fails ? `\n✗ ${fails} DENETİM BAŞARISIZ` : "\nHEPSİ GEÇTİ");
   process.exit(fails ? 1 : 0);
