@@ -194,28 +194,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 </select>
               </label>
             </div>
-            <div className="toggles">
-              {([
-                ["music", "🎵", "🎵"],
-                ["sound", "🔊", "🔇"],
-                ["vibration", "📳", "📴"],
-              ] as const).map(([key, onIco, offIco]) => {
-                const on = !!settings[key];
-                return (
-                  <button key={key} type="button" className={`toggle ${on ? "on" : "off"}`} aria-pressed={on} title={t(key)}
-                    onClick={() => {
-                      const next = !on;
-                      onSettings({ ...settings, [key]: next });
-                      // Menüde etkisi görünmeyen ayarlar için anında geri bildirim
-                      if (next && key === "sound") tileSound("drop");
-                      if (next && key === "vibration") buzz(true);
-                      setToast(t(next ? "toggleOn" : "toggleOff", { name: t(`${key}Setting` as "soundSetting") }));
-                    }}>
-                    {on ? onIco : offIco}<span className="toggle-label"> {t(key)}</span>
-                  </button>
-                );
-              })}
-            </div>
           </div>
           <Logo />
           <p className="muted tagline">{t("tagline")}</p>
@@ -431,6 +409,29 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
         <button type="button" className="link small" onClick={onPrivacy}>{t("privacyLink")}</button>
         {/* Yönetici paneli (yalnızca sahip modunda) */}
         {isOwner() && <><span aria-hidden>·</span><button type="button" className="link small admin-link" onClick={onAdmin}>🛡️ Yönetici paneli</button></>}
+        {/* Ses / müzik / titreşim: altta, yasal bağlantıların ve yönetici panelinin sağında */}
+        <div className="toggles legal-toggles">
+          {([
+            ["music", "🎵", "🎵"],
+            ["sound", "🔊", "🔇"],
+            ["vibration", "📳", "📴"],
+          ] as const).map(([key, onIco, offIco]) => {
+            const on = !!settings[key];
+            return (
+              <button key={key} type="button" className={`toggle ${on ? "on" : "off"}`} aria-pressed={on} title={t(key)}
+                onClick={() => {
+                  const next = !on;
+                  onSettings({ ...settings, [key]: next });
+                  // Menüde etkisi görünmeyen ayarlar için anında geri bildirim
+                  if (next && key === "sound") tileSound("drop");
+                  if (next && key === "vibration") buzz(true);
+                  setToast(t(next ? "toggleOn" : "toggleOff", { name: t(`${key}Setting` as "soundSetting") }));
+                }}>
+                {on ? onIco : offIco}<span className="toggle-label"> {t(key)}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
       <p className="muted small legal" onClick={() => {
         // Sahip (kontrol) modu: sürüm yazısına 7 kez dokun

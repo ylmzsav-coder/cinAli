@@ -1946,3 +1946,7 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 /* Sohbet et etiketi: Skorlar/Pes et gibi simgenin altında küçük yazı (düğmeden taşmaz) */
 .okey .topbar-actions .chat-room-btn { gap: 0 !important; overflow: hidden; }
 .okey .topbar-actions .chat-room-btn .chat-room-label { font-size: 0.6rem; font-weight: 800; line-height: 1.05; margin-top: 2px; white-space: nowrap; color: #3b2500; }
+/* Ses düğmeleri altta, Yönetici paneli bağlantısının sağında (küçük) */
+.hub .legal-links .legal-toggles { display: inline-flex; gap: 6px; margin-left: 10px; flex-basis: auto; }
+.hub .legal-links .legal-toggles .toggle { padding: 2px 8px !important; min-height: 0 !important; height: 30px; font-size: 1rem; }
+.hub .legal-links .legal-toggles .toggle-label { display: none; }
