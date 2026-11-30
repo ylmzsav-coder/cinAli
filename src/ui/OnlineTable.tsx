@@ -2,7 +2,7 @@ import { addDoc, collection, doc, limit, onSnapshot, orderBy, query, serverTimes
 import { EmptySeat, InviteSeat, shareInvite } from "./Lobby";
 import { type FriendStatus, friendsStatus, inviteFriend, sendFriendRequest, blockPlayer, blockedList, unblockPlayer } from "../online/social";
 import { Avatar } from "./Profile";
-import { sendGiftTo } from "../online/gifts";
+import { sendGiftTo, tableGifts } from "../online/gifts";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { friendsAllowed, isChatType, tableById, turnSecondsFor, winnerPrize, type TableConfig } from "../economy/tables";
 import { isAdult } from "../age";
@@ -229,6 +229,11 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
         const u = uidAt(seat);
         if (!u) throw new Error("userNotFound");
         await sendGiftTo(u, giftId, tableId);
+      },
+      loadGifts: async (seat) => {
+        const u = uidAt(seat);
+        if (!u) return [];
+        return (await tableGifts(tableId, u)).gifts;
       },
       addFriend: async (seat) => {
         const u = uidAt(seat);

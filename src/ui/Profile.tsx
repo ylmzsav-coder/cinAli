@@ -18,7 +18,7 @@ import { loadAccount } from "../account";
 import { rateTier } from "../economy/tables";
 import { TileView } from "./TileView";
 import { FriendsPanel } from "./Friends";
-import { MyGiftsPanel, ProfileGifts } from "./Gifts";
+import { MyGiftsPanel, ProfileGifts, SeatGifts } from "./Gifts";
 
 const AVATAR_COLORS = ["#C62828", "#1565C0", "#E09100", "#2E7D32", "#6A1B9A", "#00838F"];
 const PHOTO_KEY = "wordokey.avatar";
@@ -360,7 +360,7 @@ function GamesBar({ s }: { s: PlayerStats }) {
 }
 
 /** Masadaki bir oyuncunun bu oyundaki istatistikleri. */
-export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, vip = false, vipRoom = false, rate, chipsWon }: { state: GameState; seat: number; onClose: () => void; onAddFriend?: () => void; onGift?: () => void; vip?: boolean; vipRoom?: boolean; rate?: number | null; chipsWon?: number | null }) {
+export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, vip = false, vipRoom = false, rate, chipsWon, loadGifts }: { state: GameState; seat: number; onClose: () => void; onAddFriend?: () => void; onGift?: () => void; vip?: boolean; vipRoom?: boolean; rate?: number | null; chipsWon?: number | null; loadGifts?: () => Promise<{ giftId: string; count: number }[]> }) {
   if (seat === 0) return <MyStatsModal name={state.players[0].name} onClose={onClose} standalone />;
   const p = state.players[seat];
   const sums = totals(state);
@@ -387,6 +387,7 @@ export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, vip 
           </div>
           {/* Hayatı boyunca masalardan kazandığı çip (bilgisayar oyuncusunda yok) */}
           <TotalChips value={chipsWon ?? null} />
+          {loadGifts && <SeatGifts load={loadGifts} />}
           <div className="stats-row2">
             <Box label={t("stHandsWon")} value={`${handWinsOf(state, seat)} / ${state.results?.length ?? 0}`} />
             <Box label={t("stHandPoints")} value={active ? p.points ?? 0 : "–"} />

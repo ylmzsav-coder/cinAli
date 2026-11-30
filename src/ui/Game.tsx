@@ -123,6 +123,8 @@ export interface PlayerMenu {
   /** Oyuncu engelli mi / engelle-kaldır. */
   isBlocked?(seat: number): boolean;
   toggleBlock?(seat: number): Promise<unknown>;
+  /** Oyuncunun hediyeleri (rakibin profil kartı için). */
+  loadGifts?(seat: number): Promise<{ giftId: string; count: number }[]>;
 }
 
 interface Props {
@@ -1094,7 +1096,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         </div>
       </header>
       {profileSeat !== null && (
-        <SeatStatsModal state={state} seat={profileSeat} rate={rates[profileSeat]} chipsWon={chipsTotals[profileSeat]} vip={!!vipSeats[profileSeat]} vipRoom={!!tableId?.startsWith("vip")} onClose={() => setProfileSeat(null)}
+        <SeatStatsModal loadGifts={playerMenu?.loadGifts && playerMenu.available(profileSeat) ? () => playerMenu.loadGifts!(profileSeat) : undefined} state={state} seat={profileSeat} rate={rates[profileSeat]} chipsWon={chipsTotals[profileSeat]} vip={!!vipSeats[profileSeat]} vipRoom={!!tableId?.startsWith("vip")} onClose={() => setProfileSeat(null)}
           onAddFriend={playerMenu?.addFriend && playerMenu.available(profileSeat) ? () => addFriendAt(profileSeat) : undefined}
           onGift={canGift(profileSeat) ? () => setGiftSeat(profileSeat) : undefined} />
       )}
