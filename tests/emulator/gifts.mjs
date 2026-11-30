@@ -21,16 +21,17 @@ const A = await client("Ali"), B = await client("Bea"), C = await client("Can");
 check("yabancıya hediye gönderilemez", (await errCode(A.call("sendGift", { toUid: C.uid, giftId: "gul" }))) === "giftNotAllowed");
 await A.call("sendFriendRequest", { targetUid: B.uid }); await B.call("sendFriendRequest", { targetUid: A.uid });
 const a0 = await A.bal();
-await A.call("sendGift", { toUid: B.uid, giftId: "canta" }); // 500
+await A.call("sendGift", { toUid: B.uid, giftId: "yuzuk" }); // 500
 check("göndericiden çip düştü", (await A.bal()) === a0 - 500);
 let gifts = (await getDocs(collection(B.db, "users", B.uid, "gifts"))).docs;
-check("alıcının hediye kutusunda", gifts.length === 1 && gifts[0].data().giftId === "canta" && gifts[0].data().fromName === "Ali");
+check("alıcının hediye kutusunda", gifts.length === 1 && gifts[0].data().giftId === "yuzuk" && gifts[0].data().fromName === "Ali");
 check("başkasının hediyeleri okunamaz", (await getDocs(collection(A.db, "users", B.uid, "gifts")).then(() => "EVET", (e) => e.code)) === "permission-denied");
 const b0 = await B.bal();
 const conv = await B.call("convertGift", { id: gifts[0].id });
 check("hediye %80 ile çipe döndü", conv.chips === 400 && (await B.bal()) === b0 + 400, `+${conv.chips}`);
 check("ikinci kez dönüştürülemez", (await errCode(B.call("convertGift", { id: gifts[0].id }))) === "giftConverted");
 check("başkasının hediyesi dönüştürülemez", (await errCode(A.call("convertGift", { id: gifts[0].id }))) === "giftNotFound");
+check("ruj mağazadan kalktı, gönderilemez", (await errCode(A.call("sendGift", { toUid: B.uid, giftId: "ruj" }))) !== "BAŞARI");
 check("fötr şapka mağazadan kalktı, gönderilemez", (await errCode(A.call("sendGift", { toUid: B.uid, giftId: "sapka" }))) !== "BAŞARI");
 check("yetersiz çip", (await errCode(A.call("sendGift", { toUid: B.uid, giftId: "araba" }).then(() => A.call("sendGift", { toUid: B.uid, giftId: "araba" })))) === "notEnoughChips");
 // Masadaki oyuncuya (arkadaş değil) hediye
