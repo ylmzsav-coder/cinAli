@@ -428,8 +428,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
         <button type="button" className="link small" onClick={onCommunity}>{t("communityLink")}</button>
         <span aria-hidden>·</span>
         <button type="button" className="link small" onClick={onPrivacy}>{t("privacyLink")}</button>
+        {/* Yönetici paneli (yalnızca sahip modunda) yasal bağlantılarla aynı satırda */}
+        {isOwner() && <><span aria-hidden>·</span><button type="button" className="link small admin-link" onClick={onAdmin}>🛡️ Yönetici paneli</button></>}
       </div>
-      {isOwner() && <button type="button" className="link small terms-link" onClick={onAdmin}>🛡️ Yönetici paneli</button>}
       <p className="muted small legal" onClick={() => {
         // Sahip (kontrol) modu: sürüm yazısına 7 kez dokun
         const n = (ownerTaps.current = ownerTaps.current + 1);
