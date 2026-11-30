@@ -1924,3 +1924,9 @@ button.next-continue { min-width: 12em; }
   .hub .hub-right .tier-rate { font-size: 0.7em; }
   .hub-left .tagline { display: none; }
 }
+/* Dil seçicileri ve ses düğmeleri sol sütunun başında; ana menü düğmeleri sağda en üstten başlar */
+.hub-main { align-items: start; }
+.hub-left .hub-top { align-self: stretch; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.hub-left .hub-top .lang-bar { flex-wrap: nowrap; }
+.hub-left .hub-top .toggles { margin-left: 0 !important; flex-basis: auto !important; justify-content: flex-start; }
+.hub-left { justify-content: flex-start; }
