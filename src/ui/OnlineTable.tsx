@@ -54,7 +54,7 @@ interface TableDoc {
 
 /** Masaya nasıl girildiği. */
 export type OnlineEntry =
-  | { kind: "public"; table: TableConfig; want?: Gender; bot?: boolean }
+  | { kind: "public"; table: TableConfig; want?: Gender; bot?: boolean; again?: number }
   | { kind: "create"; table: TableConfig }
   | { kind: "join"; code: string };
 
@@ -67,9 +67,11 @@ interface Props {
   onExit: () => void;
   /** Oyun bitti ya da masadan kalkıldı. */
   onDone: () => void;
+  /** Oyun bitince aynı masa türünde yeni oyun (yalnızca herkese açık masalarda). */
+  onAgain?: (table: TableConfig) => void;
 }
 
-export function OnlineTable({ entry, settings, onChat, onExit, onDone }: Props) {
+export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }: Props) {
   const [uid, setUid] = useState<string | null>(null);
   const [tableId, setTableId] = useState<string | null>(null);
   const [doc_, setDoc] = useState<TableDoc | null>(null);
@@ -361,6 +363,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone }: Props) 
       onChange={() => {}}
       onExit={onExit}
       onNewGame={onDone}
+      onContinue={onAgain && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined}
       onLeave={doc_.status === "playing" ? leave : undefined}
       tableName={t(`table_${cfg.id}` as "table_vip")} tableId={cfg.id} prize={winnerPrize(cfg)}
       payout={doc_.payouts?.[uid]}
