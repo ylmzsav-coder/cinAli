@@ -10,7 +10,7 @@ const LANGS = ["tr", "en", "de", "fr", "es", "it", "pt"];
  * Paralel çalıştırma: E2E_PART=A|B|C|D ile yalnızca o parçanın bölümleri çalışır
  * (CI'da dört iş aynı anda). E2E_PART yoksa bütün bölümler sırayla çalışır.
  */
-const PARTS = { P: ["2p"], K: ["7"], A: ["3"], B: ["5"], C: ["1", "1b", "2", "2b", "2p"], D: ["4", "6", "7", "7b", "7c", "8", "9"] };
+const PARTS = { P: ["2p"], K: ["7"], G: ["2"], A: ["3"], B: ["5"], C: ["1", "1b", "2", "2b", "2p"], D: ["4", "6", "7", "7b", "7c", "8", "9"] };
 const PART = process.env.E2E_PART || "";
 const want = (id) => !PART || (PARTS[PART] || []).includes(id);
 let fails = 0;
@@ -174,6 +174,13 @@ const TABLES = [
     await W(p, 600);
     check("oyun bitti ve doğru ödendi", g.state.phase === "gameOver" && (await bal(p)) === 900 + expected, `bitiren ${g.state.lastResult?.winner ?? "yok"}, puanlar ${tot.join("/")}, bakiye ${await bal(p)}${carry ? " (kimse bitiremedi: ücret devreder)" : ""}`);
     check("sonuç ekranı göründü", (await p.locator(".modal").count()) > 0);
+    // Oyun sonu: "Oyuna devam et" ve "Masadan ayrıl"; 5 sn içinde ayrılmazsa aynı masada yeni oyun
+    const endBtns = await p.locator(".modal .next-continue, .modal .next-leave").allInnerTexts();
+    check("oyun sonunda iki seçenek: Oyuna devam et · Masadan ayrıl (5 sn sayaç)", endBtns.length === 2 && /devam|Yeni oyun/.test(endBtns[0]) && /ayrıl|çık/.test(endBtns[1]) && (await p.locator(".next-auto").count()) === 1, endBtns.join(" | ") + " · " + (await p.locator(".next-auto").innerText().catch(() => "")));
+    const bEnd = await bal(p);
+    await W(p, 6000);
+    const bNew = await bal(p);
+    check("5 sn sonra aynı masada yeni oyun kendiliğinden başladı (giriş yeniden alındı)", (await p.locator(".next-continue").count()) === 0 && (await p.locator(".okey-rack").count()) > 0 && bNew === bEnd - (carry ? 0 : 100), `${bEnd} → ${bNew}`);
     check("oyun sırasında tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
   }
   }

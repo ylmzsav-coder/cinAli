@@ -150,6 +150,8 @@ interface Props {
   onChange: (s: GameState) => void;
   onExit: () => void;
   onNewGame: () => void;
+  /** Oyun bitince aynı masada yeni oyun (5 sn içinde masadan ayrılmazsa kendiliğinden). */
+  onContinue?: () => void;
   /** Çevrimiçi masada "Masadan kalk". */
   onLeave?: () => void;
   /** Oyundan mağazayı aç (yerel oyunda). */
@@ -174,7 +176,10 @@ interface Props {
   idleStreak?: number;
 }
 
-export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onLeave, onShop, tableName, carry, tableId, vipSeats = [], seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
+/** Oyun bitince yeni oyuna kadar bekleme (sn). */
+export const AUTO_NEXT_SECONDS = 5;
+
+export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onShop, tableName, carry, tableId, vipSeats = [], seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
   // Başarı oranı rozetleri: sizinki her zaman (güncel), çevrimiçi rakiplerinki sunucudan
   const rates = state.players.map((p, i) => (i === ME && !p.isBot ? myRate().rate : seatRates?.[i] ?? null));
   const chipsTotals = state.players.map((p, i) => (i === ME && !p.isBot ? myChipsWon() : seatChips?.[i] ?? null));
@@ -372,6 +377,23 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const playBalanceRef = useRef<number | null>(null);
   if (state.phase === "draw" || state.phase === "play") playBalanceRef.current = w.balance;
   const winKumbara = state.phase === "gameOver" && !carry && !!tableName && !!payout && payout > 0 && gameWinners(state).includes(ME);
+  // Oyun bitince 5 sn sayaç: masadan ayrılmazsa aynı masada yeni oyun başlar
+  const autoNext = state.phase === "gameOver" ? (carry ? carry.onReplay : onContinue) : undefined;
+  const [autoLeft, setAutoLeft] = useState<number | null>(null);
+  const autoRef = useRef(autoNext);
+  autoRef.current = autoNext;
+  const hasAuto = !!autoNext;
+  useEffect(() => {
+    if (!hasAuto) { setAutoLeft(null); return; }
+    let n = AUTO_NEXT_SECONDS;
+    setAutoLeft(n);
+    const id = window.setInterval(() => {
+      n -= 1;
+      setAutoLeft(n);
+      if (n <= 0) { window.clearInterval(id); autoRef.current?.(); }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [hasAuto, state.seed]);
   const kumbaraBase = playBalanceRef.current ?? Math.max(0, w.balance - (payout ?? 0));
 
   // ---- Kazanana çip yağmuru: çipler rakiplerden ödül yazısına uçar, metal bardağa dökülme sesi ----
@@ -1428,9 +1450,10 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   <>
                     <div className="banner">{t("noWinnerCarry", { n: carry.entry })}</div>
                     <div className="modal-actions">
-                      <button type="button" className="primary" onClick={carry.onReplay}>🔁 {t("noWinnerReplay")}</button>
-                      <button type="button" onClick={carry.onLeave}>🚪 {t("noWinnerLeave", { n: carry.entry })}</button>
+                      <button type="button" className="primary next-continue" onClick={carry.onReplay}>🔁 {t("noWinnerReplay")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>
+                      <button type="button" className="next-leave" onClick={carry.onLeave}>🚪 {t("noWinnerLeave", { n: carry.entry })}</button>
                     </div>
+                    {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}
                   </>
                 ) : (
                   <>
@@ -1444,7 +1467,17 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                         {payout ? t("chipsWon", { n: shownPayout ?? payout }) : t("noChipsWon")}
                       </div>
                     )}
-                    <button type="button" className="primary" onClick={onNewGame}>{t("backToMenu")}</button>
+                    {onContinue ? (
+                      <>
+                        <div className="modal-actions">
+                          <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("continueGame")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>
+                          <button type="button" className="next-leave" onClick={onNewGame}>🚪 {t("leaveTableEnd")}</button>
+                        </div>
+                        {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}
+                      </>
+                    ) : (
+                      <button type="button" className="primary next-leave" onClick={onNewGame}>🚪 {t("leaveTableEnd")}</button>
+                    )}
                   </>
                 )}
               </>

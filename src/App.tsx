@@ -303,6 +303,28 @@ export function App() {
     setScreen("hub");
   };
 
+  /**
+   * Oyun bitti, oyuncu masadan ayrılmadı: aynı masada yeni oyun. Giriş ücreti yeniden alınır;
+   * çip yetmezse mağazaya, başarı oranı masanın şartının altına düştüyse uyarıyla menüye.
+   * Pratik (çipsiz) masada ücretsiz yeni Pratik oyunu.
+   */
+  const continueGame = () => {
+    const prev = saved;
+    if (!prev || prev.state.phase !== "gameOver") return;
+    const tb = tableOf(prev);
+    setSaved(null);
+    saveGame(null);
+    if (!tb) return startGame(prev.settings);
+    if (blockedByRate(tb)) return setScreen("hub");
+    if (!wallet.spend(tb.entry, "masa-giris", tb.id)) {
+      setShopNotice(t("needChipsTable", { table: t(`table_${tb.id}` as "table_vip"), need: tb.entry.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
+      setShopBack("hub");
+      setScreen("shop");
+      return;
+    }
+    startGame(settings, tb);
+  };
+
   const finishGame = () => {
     if (saved?.carry) return leaveCarry();
     // Çipli masada oyun bitmeden çıkılırsa yenilgi sayılır (Pratik masa işlenmez)
@@ -391,6 +413,7 @@ export function App() {
       if (online)
         return (
           <OnlineTable
+            key={online.kind === "public" ? `${online.table.id}-${online.again ?? 0}` : "x"}
             entry={online}
             settings={settings}
             onChat={(on, priv) => changeSettings(priv ? { ...settings, chatInvite: on } : { ...settings, chat: on })}
@@ -398,6 +421,11 @@ export function App() {
             onDone={() => {
               setOnline(null);
               setScreen("hub");
+            }}
+            onAgain={(tb) => {
+              // Aynı masa türünde yeni oyun: sunucu giriş ücretini yeniden alır
+              if (blockedByRate(tb)) { setOnline(null); setScreen("hub"); return; }
+              setOnline({ kind: "public", table: tb, again: Date.now() });
             }}
           />
         );
@@ -474,6 +502,7 @@ export function App() {
             onChange={update}
             onExit={() => setScreen("hub")}
             onNewGame={finishGame}
+            onContinue={saved.carry ? undefined : continueGame}
             carry={saved.carry ? { entry: activeTable?.entry ?? 0, onReplay: replayCarry, onLeave: leaveCarry } : undefined}
             onLeave={finishGame}
             onShop={() => { setShopBack("game"); setScreen("shop"); }}
