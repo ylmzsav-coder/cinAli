@@ -139,7 +139,7 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
       <div className="lobby-felt">
         <button type="button" className="leave-round" onClick={onClose}>{t("leaveTableShort")}</button>
         <div className="seat-top vip-search-seat">
-          {cayhane ? <><TeapotIcon size="1.5em" /> {t("playCaylak")}</> : carli ? <><DiceIcon size="1.5em" /> {t("carliTitle")}</> : <><span className="vip-radar small" aria-hidden><span>🚘</span></span> {t("playUsta")}</>}
+          {cayhane ? <><TeapotIcon size="1.5em" /> {t("playCaylak")}</> : carli ? <><DiceIcon size="1.5em" /> {t("carliTitle")}</> : <><span className="vip-radar small" aria-hidden><span>🎩</span></span> {t("playUsta")}</>}
         </div>
         <div className="lobby-me">
           <Avatar name={name} seat={0} size="md" vip={wallet.isVip()} rate={myRate().rate} />

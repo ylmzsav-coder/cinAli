@@ -168,7 +168,7 @@ interface Props {
   seatChips?: (number | null)[];
   /** Masanın birinciye ödülü (eşitlikte paylaşılır). */
   prize?: number;
-  /** Masa kimliği: başlıkta simge (Çayhane çay, Sosyete araba) */
+  /** Masa kimliği: başlıkta simge (Çayhane çay, Sosyete fötr şapka) */
   tableId?: string;
   /** Oyun sonunda kazanılan çip. */
   payout?: number;
@@ -1056,7 +1056,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         {/* Menü bağlantısı yalnızca "Oyundan çık" yokken (el bittiğinde, izlerken) */}
         {!(onLeave && !handOver) && <button type="button" className="link" onClick={onExit}>{t("menu")}</button>}
         <div className="title">
-          {tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && "🚘 "}{tableId?.startsWith("vip") && "👑 "}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}
+          {tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && "🎩 "}{tableId?.startsWith("vip") && "👑 "}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}
         </div>
         <div className="topbar-center">
           {onLeave && !handOver && (
