@@ -1983,3 +1983,6 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 /* Seviye renkli profil: rozet beyaz çerçeveli (aynı renk zeminde kaybolmasın) */
 .avatar-tier .avatar-rate { border-color: #fff; }
 .leader-tier { font-weight: 800; font-size: 0.85em; text-shadow: 0 1px 0 rgba(0,0,0,0.5); }
+/* Birinciye kupa: biraz daha büyük */
+.leaders-list li:first-child .leader-rank { font-size: 1.35rem; }
+.leader-rank { width: 2.2rem; }

@@ -15,7 +15,8 @@ function TierTag({ rate }: { rate: number }) {
 }
 
 export type LeaderKind = "chips" | "rate";
-const MEDALS = ["🥇", "🥈", "🥉"];
+// 1. kupa (çok özel), 2. altın madalya, 3. gümüş madalya
+const MEDALS = ["🏆", "🥇", "🥈"];
 
 /** Ana menüdeki iki liste düğmesi (Profilim ve Kumbara'nın altında, alt alta). */
 export function LeaderButtons({ onOpen }: { onOpen: (k: LeaderKind) => void }) {
