@@ -1980,3 +1980,5 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .leader-value { flex: none; white-space: nowrap; }
 .leader-progress { font-weight: 700; color: #ffd54f; white-space: normal; }
 @media (max-height: 370px) { .hub-leaders { gap: 3px; } .hub-leaders .leader-btn { padding: 1px 10px; font-size: 0.78rem; border-width: 1px; box-shadow: 0 2px 0 rgba(0,0,0,0.25); } .hub-left { gap: 4px !important; } }
+/* Seviye renkli profil: rozet beyaz çerçeveli (aynı renk zeminde kaybolmasın) */
+.avatar-tier .avatar-rate { border-color: #fff; }

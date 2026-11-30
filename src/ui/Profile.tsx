@@ -57,11 +57,13 @@ export function setFacebookPhoto(url: string | null) {
 /** VIP rozeti: üyelik sürerken avatarda altın çerçeve ve taç; üyelik bitince kendiliğinden kalkar. */
 export const vipActive = (until: number | null | undefined) => !!until && until > Date.now();
 
-export function Avatar({ name, seat, size = "md", onClick, photo, vip = false, rate }: { name: string; seat: number; size?: "sm" | "md" | "lg"; onClick?: () => void; photo?: string | null; vip?: boolean; rate?: number | null }) {
+export function Avatar({ name, seat, size = "md", onClick, photo, vip = false, rate, tierColor = false }: { name: string; seat: number; size?: "sm" | "md" | "lg"; onClick?: () => void; photo?: string | null; vip?: boolean; rate?: number | null; tierColor?: boolean }) {
   const pic = photo !== undefined ? photo : seat === 0 ? loadPhoto() : null;
   const letter = ([...name.trim()][0] ?? "?").toLocaleUpperCase();
-  const style = pic ? { backgroundImage: `url(${pic})` } : { background: AVATAR_COLORS[seat % AVATAR_COLORS.length] };
-  const cls = `avatar avatar-${size} ${pic ? "avatar-photo" : ""} ${vip ? "avatar-vip" : ""} ${rate != null ? "avatar-rated" : ""}`;
+  // tierColor: profil rengi oyuncunun seviyesinin (masasının) rengi: Çayhane turuncu, Çarli sarı, Fifty Cent mavi, Sosyete kırmızı
+  const tier = tierColor && rate != null ? rateTier(rate).tier : null;
+  const style = pic ? { backgroundImage: `url(${pic})` } : tier ? { background: tier.color, color: tier.table === "carli" ? "#3b2500" : "#fff" } : { background: AVATAR_COLORS[seat % AVATAR_COLORS.length] };
+  const cls = `avatar avatar-${size} ${pic ? "avatar-photo" : ""} ${vip ? "avatar-vip" : ""} ${rate != null ? "avatar-rated" : ""} ${tier ? "avatar-tier" : ""}`;
   const crown = vip ? <span className="vip-crown" title={t("vipBadge")}>👑</span> : null;
   // Başarı oranı: avatarın altında, seviyesinin renginde (Çayhane turuncu … Sosyete kırmızı)
   const badge = rate != null ? <span className="avatar-rate" style={{ background: rateTier(rate).tier.color, color: rateTier(rate).tier.table === "usta" ? "#fff" : "#111" }} title={t("stWinRate")}>{rate}</span> : null;
