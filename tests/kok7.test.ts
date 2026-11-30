@@ -6,9 +6,10 @@ describe("Kelimelerin Kök Değeri", () => {
   it("uzay altılısı: hepsi 16 hareket, kök değeri 7", () => {
     for (const w of SPACE_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
   });
-  it("ışık 13'lüsü: hepsinin kök değeri 7; uzayla birlikte 19 kelime", () => {
-    expect(LIGHT_WORDS.length).toBe(13);
-    expect(SPACE_WORDS.length + LIGHT_WORDS.length).toBe(19);
+  it("ışık 12'lisi: hepsinin kök değeri 7; uzayla birlikte 18 kelime (GÜNEŞ yalnızca uzayda)", () => {
+    expect(LIGHT_WORDS.length).toBe(12);
+    expect(LIGHT_WORDS).not.toContain("GÜNEŞ");
+    expect(SPACE_WORDS.length + LIGHT_WORDS.length).toBe(18);
     for (const w of LIGHT_WORDS) expect([w, wordNumber(w).root]).toEqual([w, 7]);
   });
   it("Ü 5 hareket: AMPÜL 16 → 7; ELEKTİRİK 25 → 7; küçük harf Türkçe büyütülür", () => {

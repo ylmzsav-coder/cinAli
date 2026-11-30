@@ -429,14 +429,14 @@ const TABLES = [
       const rows = await h.locator(".wordnum-table tbody tr:not(.wordnum-group)").allInnerTexts();
       const groups = await h.locator(".wordnum-table tbody tr.wordnum-group").allInnerTexts();
       check("Kelimelerin Kök Değeri: KAİNAT = 3+3+2+3+3+2 = 16 → 7", root === "7" && sum.includes("16"), `${sum} → ${root}`);
-      check("Kelimelerin Kök Değeri: uzay ve ışık kartı 19 kelime (6 + 13), hepsi 7", rows.length === 19 && groups.length === 2 && rows.slice(0, 6).every((r) => /16\s+7/.test(r)) && rows.every((r) => /\s7 ✅/.test(r)), rows.join(" | "));
+      check("Kelimelerin Kök Değeri: uzay ve ışık kartı 18 kelime (6 + 12), hepsi 7", rows.length === 18 && groups.length === 2 && rows.slice(0, 6).every((r) => /16\s+7/.test(r)) && rows.every((r) => /\s7 ✅/.test(r)), rows.join(" | "));
       await h.locator(".wordnum-input").fill("ampül"); await W(h, 150);
       check("Kelimelerin Kök Değeri: Ü 5 hareket (AMPÜL = 16 → 7)", (await h.locator(".wordnum-sum").innerText()).includes("16"));
       await h.locator(".wordnum-all-btn").tap(); await W(h, 800);
       const chips = await h.locator(".wordnum-chip").evaluateAll((es) => es.slice(0, 20).map((e) => `${e.classList.contains("space") ? "*" : ""}${e.textContent}`));
       const lens = await h.locator(".wordnum-chip:not(.space):not(.light)").evaluateAll((es) => es.map((e) => [...e.textContent].length));
       const cnt = await h.locator(".wordnum-count").innerText();
-      check("Kelimelerin Kök Değeri: bütün yediler (sayısıyla), ilk altı uzay altılısı ayrı renkte", /84\.775 kelimeden \d\.\d{3} tanesinin/.test(cnt) && chips.slice(0, 6).every((c) => c.startsWith("*")) && !chips[6].startsWith("*") && (await h.locator(".wordnum-chip.light").count()) === 13 && chips[0].includes("ZAMAN") && chips[5].includes("KAİNAT"), `${cnt} | ${chips.join(" ")}`);
+      check("Kelimelerin Kök Değeri: bütün yediler (sayısıyla), ilk altı uzay altılısı ayrı renkte", /84\.775 kelimeden \d\.\d{3} tanesinin/.test(cnt) && chips.slice(0, 6).every((c) => c.startsWith("*")) && !chips[6].startsWith("*") && (await h.locator(".wordnum-chip.light").count()) === 12 && chips[0].includes("ZAMAN") && chips[5].includes("KAİNAT"), `${cnt} | ${chips.join(" ")}`);
       check("Kelimelerin Kök Değeri: yediler en uzundan en kısaya sıralı", lens.length > 100 && lens.every((n, i) => i === 0 || lens[i - 1] >= n), `ilk ${lens.slice(0, 5)} son ${lens.slice(-3)}`);
       await h.locator(".wordnum-chip:not(.space):not(.light)").first().tap(); await W(h, 200);
       check("Kelimelerin Kök Değeri: listedeki kelimeye dokununca hesabı açılır (7)", (await h.locator(".wordnum-card .wordnum-root b").innerText()).trim() === "7");
