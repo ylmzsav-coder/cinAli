@@ -56,7 +56,7 @@ export function Tables({ onPick, onTwo, gender, onGender, onCreatePrivate, onJoi
             return (
               <div key="vip" className="table-card tc-vip2">
                 <div className="tc-name">👑 {t("table_vip2")}</div>
-                <div className="vip-chat-tag">💬 {t("vipChatGame")}</div>
+                <div className="vip-chat-tag">🎙️ {t("vipVoiceTag")}</div>
                 <div className="muted small">{t("vipTableDesc")}</div>
                 <div className="muted small vip-stake-label">{t("vipStake")}</div>
                 <div className="vip-stake" role="radiogroup" aria-label={t("vipStake")}>

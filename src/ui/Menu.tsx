@@ -261,7 +261,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           <div className="hub-row">
             <button type="button" className="big vip-hub caylak-hub" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>
               <span>👑 {t("vipShort")}</span>
-              <span className="caylak-sub">💬 {t("vipChatGame")} · {t("twoPlayers")}</span>
+              <span className="caylak-sub">🎙️ {t("vipVoiceTag")}</span>
             </button>
             {onWordNum && <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>}
           </div>

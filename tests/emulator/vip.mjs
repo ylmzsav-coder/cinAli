@@ -1,7 +1,7 @@
 // Emülatöre karşı VIP oda testi: node tests/emulator/vip.mjs
 import { initializeApp } from "firebase/app";
 import { connectAuthEmulator, getAuth, signInAnonymously } from "firebase/auth";
-import { collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore } from "firebase/firestore";
+import { collection, connectFirestoreEmulator, doc, getDoc, getDocs, getFirestore, serverTimestamp, setDoc } from "firebase/firestore";
 import { connectFunctionsEmulator, getFunctions, httpsCallable } from "firebase/functions";
 async function client(name) {
   const app = initializeApp({ projectId: "demo-cinali", apiKey: "demo-key" }, name);
@@ -36,25 +36,43 @@ check("giriş 100 çip alındı", (await A.wallet()).balance === wa.balance - 10
 await C.call("sendFriendRequest", { targetUid: A.uid }); await A.call("sendFriendRequest", { targetUid: C.uid });
 const fs = (await C.call("friendsStatus")).friends.find((f) => f.uid === A.uid);
 check("arkadaş listesinde masada görünür", fs && fs.tableStatus === "playing");
-const txt = await A.call("sendText", { tableId: ja.tableId, text: "merhaba, iyi oyunlar", uiLang: "tr" });
-check("VIP odada serbest yazışma", !!txt && txt.ok !== false, JSON.stringify(txt));
+// VIP Oda'da yazılı sohbet yok, sesli sohbet var
+check("VIP odada serbest yazı gönderilemez (sesli sohbet var)", (await errCode(A.call("sendText", { tableId: ja.tableId, text: "merhaba, iyi oyunlar", uiLang: "tr" }))) === "chatVipOnly");
+{
+  const vref = (c, owner) => doc(c.db, "tables", ja.tableId, "voice", owner);
+  const vset = (c, owner, data) => setDoc(vref(c, owner), data).then(() => "BAŞARI", (e) => e.code);
+  const vdoc = { on: true, gen: 0, type: null, sdp: null, at: serverTimestamp() };
+  check("sesli sohbet: oyuncu kendi ses belgesini yazar", (await vset(A, A.uid, vdoc)) === "BAŞARI");
+  check("sesli sohbet: rakip belgesi okunur (bağlantı için)", await getDoc(vref(B, A.uid)).then((d) => d.data()?.on === true, () => false));
+  check("sesli sohbet: başkasının ses belgesine yazılamaz", (await vset(A, B.uid, vdoc)) === "permission-denied");
+  check("sesli sohbet: masada olmayan okuyamaz", (await getDoc(vref(C, A.uid)).then(() => "BAŞARI", (e) => e.code)) === "permission-denied");
+  check("sesli sohbet: izin verilmeyen alan yazılamaz", (await vset(A, A.uid, { ...vdoc, text: "selam" })) === "permission-denied");
+}
+// Yazılı sohbet filtreleri Sosyete masasında (yazışma yalnızca orada)
+const D = await client("Dora"), E = await client("Ece");
+const so = await D.call("joinTable", { type: "usta", lang, name: "Dora" });
+const soE = await E.call("joinTable", { type: "usta", lang, name: "Ece" });
+check("Sosyete masası: Dora ve Ece aynı masada", so.tableId === soE.tableId);
+check("Sosyete'de ses belgesi yazılamaz (sesli sohbet yalnızca VIP)", await setDoc(doc(D.db, "tables", so.tableId, "voice", D.uid), { on: true, gen: 0, type: null, sdp: null, at: serverTimestamp() }).then(() => false, (e) => e.code === "permission-denied"));
+const txt = await D.call("sendText", { tableId: so.tableId, text: "merhaba, iyi oyunlar", uiLang: "tr" });
+check("Sosyete'de serbest yazışma", !!txt && txt.ok !== false, JSON.stringify(txt));
 // Yasa dışı içerik: gönderilmez; 2. ihlalde 24 saat sohbet yasağı
 const sleepMs = (ms) => new Promise((r) => setTimeout(r, ms));
-// Küfür ve hakaret filtresi: B kullanır, A'nın yasa dışı testini etkilemesin
+// Küfür ve hakaret filtresi: Ece kullanır, Dora'nın yasa dışı testini etkilemesin
 await sleepMs(1600);
-const kf = await B.call("sendText", { tableId: ja.tableId, text: "s1kt1r git", uiLang: "tr" });
-check("VIP odada küfür gönderilmez", kf.ok === false && kf.blocked === true && kf.strikesLeft === 2, JSON.stringify(kf));
+const kf = await E.call("sendText", { tableId: so.tableId, text: "s1kt1r git", uiLang: "tr" });
+check("Sosyete'de küfür gönderilmez", kf.ok === false && kf.blocked === true && kf.strikesLeft === 2, JSON.stringify(kf));
 await sleepMs(1600);
-const hk = await B.call("sendText", { tableId: ja.tableId, text: "şerefsiz hamle yaptın", uiLang: "tr" });
-check("VIP odada hakaret de gönderilmez", hk.ok === false && hk.blocked === true && hk.strikesLeft === 1, JSON.stringify(hk));
+const hk = await E.call("sendText", { tableId: so.tableId, text: "şerefsiz hamle yaptın", uiLang: "tr" });
+check("Sosyete'de hakaret de gönderilmez", hk.ok === false && hk.blocked === true && hk.strikesLeft === 1, JSON.stringify(hk));
 await sleepMs(1600);
-const km = await B.call("sendText", { tableId: ja.tableId, text: "amk", uiLang: "tr" });
+const km = await E.call("sendText", { tableId: so.tableId, text: "amk", uiLang: "tr" });
 check("3. denemede (küfür ya da hakaret) 10 dk susturma", km.ok === false && km.muted === true, JSON.stringify(km));
-check("susturulmuşken yazamaz", (await errCode(B.call("sendText", { tableId: ja.tableId, text: "merhaba", uiLang: "tr" }))) === "chatMuted");
+check("susturulmuşken yazamaz", (await errCode(E.call("sendText", { tableId: so.tableId, text: "merhaba", uiLang: "tr" }))) === "chatMuted");
 await sleepMs(1600);
-check("uyuşturucu mesajı engellenir", (await errCode(A.call("sendText", { tableId: ja.tableId, text: "k0kain var mı", uiLang: "tr" }))) === "illegalContent");
-check("iletişim bilgisi engellenir (2. ihlal: yasak)", (await errCode(A.call("sendText", { tableId: ja.tableId, text: "telegramdan yaz 0532 123 45 67", uiLang: "tr" }))) === "illegalBanned");
-check("yasaklıyken normal mesaj da gitmez", (await errCode(A.call("sendText", { tableId: ja.tableId, text: "merhaba", uiLang: "tr" }))) === "chatBanned");
+check("uyuşturucu mesajı engellenir", (await errCode(D.call("sendText", { tableId: so.tableId, text: "k0kain var mı", uiLang: "tr" }))) === "illegalContent");
+check("iletişim bilgisi engellenir (2. ihlal: yasak)", (await errCode(D.call("sendText", { tableId: so.tableId, text: "telegramdan yaz 0532 123 45 67", uiLang: "tr" }))) === "illegalBanned");
+check("yasaklıyken normal mesaj da gitmez", (await errCode(D.call("sendText", { tableId: so.tableId, text: "merhaba", uiLang: "tr" }))) === "chatBanned");
 // Sohbet kaydı: sunucuda saklanır (2 yıl), istemciler okuyamaz
 const logs = await fetch("http://127.0.0.1:8080/v1/projects/demo-cinali/databases/(default)/documents/chatLogs?pageSize=50", { headers: { Authorization: "Bearer owner" } }).then((r) => r.json());
 const logTexts = (logs.documents ?? []).map((d) => d.fields.text.stringValue);
@@ -88,7 +106,7 @@ await G.call("joinPrivateTable", { code: room.code, name: "Gül" });
 await A.call("startTable", { tableId: room.tableId });
 const ts = (await getDoc(doc(A.db, "tables", room.tableId))).data();
 check("VIP oda abone + misafir ile başladı", ts.status === "playing" && ts.seats.length === 2 && ts.seats.every((s) => !s.bot));
-check("misafir sohbet edebilir", (await G.call("sendText", { tableId: room.tableId, text: "davetin için sağ ol", uiLang: "tr" })).ok === true);
+check("VIP odada misafir de yazamaz (sesli sohbet var)", (await errCode(G.call("sendText", { tableId: room.tableId, text: "davetin için sağ ol", uiLang: "tr" }))) === "chatVipOnly");
 const H = await client("Hale");
 check("davetsiz ve abonesiz kişi VIP masaya oturamaz", (await errCode(H.call("joinTable", { type, lang, name: "Hale" }))) === "vipOnly");
 check("arkadaş olmayana davet gönderilemez", (await errCode(A.call("inviteFriend", { tableId: room.tableId, friendUid: B.uid }))) !== "BAŞARI");
@@ -142,7 +160,7 @@ await Z2.call("testSubscribeVip");
 const zv = await Z2.call("joinTable", { type, lang: "en", name: "Zara", gender: "kadin", want: "erkek" });
 const zt = (await getDoc(doc(Z1.db, "tables", zo.tableId))).data();
 check("VIP yoksa Özel Oda oyuncusuyla eşleşir", zv.tableId === zo.tableId && zt.status === "playing" && zt.type === "vip2" && zt.deadline - Date.now() > 50_000, zt.seats.map((x) => x.name).join(" vs ") + " · " + zt.type);
-check("Özel Oda oyuncusu (abonesiz) sohbet edebilir", (await Z1.call("sendText", { tableId: zo.tableId, text: "merhaba", uiLang: "tr" })).ok === true);
+check("VIP masasında Özel Oda oyuncusu da yazamaz (sesli sohbet var)", (await errCode(Z1.call("sendText", { tableId: zo.tableId, text: "merhaba", uiLang: "tr" }))) === "chatVipOnly");
 // VIP ve Teke Tek boşsa: Sosyete'de, o da yoksa Çayhane'de tek başına bekleyen oyuncuyla eşleşir
 const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
 {
@@ -165,7 +183,7 @@ const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
   const tt = await tbl(T1, tj.tableId);
   check("Teke Tek 1000 oyuncusu VIP ile eşleşmez (yalnızca giriş 100 olan masalar)", vj.tableId !== tj.tableId && tt.type === "ozel2u" && tt.seats.length === 1);
   check("çip iadesi yok: Sosyete 100 oyuncusu yalnızca 100 öder, 1.000'lik oyuncunun çipi değişmez", (await S1.wallet()).balance === s0 - 100 && (await H1.wallet()).balance === h0 - 1000);
-  check("Sosyete'den gelen oyuncu (abonesiz) sohbet edebilir", (await S1.call("sendText", { tableId: sj.tableId, text: "merhaba", uiLang: "tr" })).ok === true);
+  check("VIP masasında Sosyete'den gelen oyuncu da yazamaz (sesli sohbet var)", (await errCode(S1.call("sendText", { tableId: sj.tableId, text: "merhaba", uiLang: "tr" }))) === "chatVipOnly");
 }
 {
   const C1 = await client("Cemre"), V2 = await client("Veli");

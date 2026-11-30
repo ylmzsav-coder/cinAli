@@ -150,6 +150,10 @@ export const isVipType = (type: string | undefined) => !!tableById(type)?.vip;
 
 /** Oyuncular arası serbest sohbet açık mı: VIP Oda ve Sosyete (küfür filtreli). */
 export const isChatType = (type: string | undefined) => { const tb = tableById(type); return !!(tb?.vip || tb?.chat); };
+/** Serbest yazılı sohbet olan masa: yalnızca Sosyete (VIP Oda'da yazı yok, sesli sohbet var). */
+export const isTextChatType = (type: string | undefined) => { const tb = tableById(type); return !!tb?.chat && !tb?.vip; };
+/** Sesli sohbet olan masa: VIP Oda (firestore.rules'taki liste ile aynı: vip2, vip2m, vip2u). */
+export const isVoiceType = (type: string | undefined) => !!tableById(type)?.vip;
 
 /** Eski masalar: yalnızca önceki sürümde başlamış oyunların ödemesi için. */
 const LEGACY_TABLES: TableConfig[] = [

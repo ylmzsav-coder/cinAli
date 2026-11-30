@@ -55,7 +55,8 @@ const myTurn = async (p) => (await p.locator(".timer-badge").count()) > 0;
 const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
 
 (async () => {
-  const browser = await chromium.launch();
+  // Sahte mikrofon (VIP sesli sohbet testi): izin sorusu otomatik onaylanır, cihaz bip sesi üretir
+  const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"] });
   console.log("\n== Çevrimiçi: iki oyuncu aynı Çayhane masasında (sunucu üzerinden)");
   const A = await player(browser, "Ali");
   const B = await player(browser, "Bea");
@@ -156,8 +157,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
     await W(p, 800);
   }
-  await C.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-24"));
-  await D.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-24"));
+  await C.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-30"));
+  await D.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-30"));
   for (const p of [C, D]) {
     await p.locator(".usta-hub").tap(); await W(p, 400);
     await p.locator(".sosyete-sit").tap();
@@ -194,7 +195,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   for (const p of [E, F]) {
     await p.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
     await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-    await p.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-24"));
+    await p.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-30"));
     await W(p, 800);
   }
   await E.locator(".usta-hub").tap(); await W(E, 400);
@@ -304,7 +305,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
         // Çarli %31, Fifty Cent %50, Sosyete %76 şartı için başarı oranı %90
         await p.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
         await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-        await p.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-24"));
+        await p.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-30"));
         await W(p, 800);
       }
       for (const p of [L, M]) { await room.sit(p); await until(async () => (await p.locator(".waiting-seats, .okey-rack").count()) > 0, 20000); }
@@ -355,6 +356,58 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       await V.locator(".leaders-modal .primary").tap(); await W(V, 200);
     }
     for (const p of ps) await p.context().close();
+  }
+
+  console.log("\n== Çevrimiçi: VIP Oda sesli sohbet (iki oyuncu da açınca ses akar; yazı kutusu yok)");
+  {
+    const X = await player(browser, "Oya"), Y = await player(browser, "Ümit");
+    for (const p of [X, Y]) {
+      await p.evaluate(() => window.__woTest.call("testSubscribeVip", {}));
+      await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
+      await p.reload(); await W(p, 800); if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap();
+      await until(async () => /\d/.test(await p.locator(".kumbara-balance").innerText()), 20000);
+      const w = p.locator(".modal .primary").first(); if (await w.count()) await w.tap().catch(() => {});
+      await W(p, 600);
+    }
+    for (const p of [X, Y]) {
+      await p.locator(".vip-hub").tap(); await W(p, 500);
+      if (await p.locator(".vip-terms").count()) {
+        const vt = await p.locator(".vip-terms").innerText();
+        check("VIP kurallarında sesli sohbet maddesi (kaydedilmez)", /sesli sohbet/.test(vt) && /kaydedilmez/.test(vt));
+        await p.locator(".vip-terms .primary").tap(); await W(p, 500);
+      }
+      await p.locator(".vip-lobby .two-choices button").nth(0).tap();
+      await W(p, 800);
+    }
+    const started = await until(async () => (await X.locator(".okey-rack").count()) > 0 && (await Y.locator(".okey-rack").count()) > 0, 40000);
+    check("VIP: Oya ve Ümit aynı VIP masasında oyuna başladı", started);
+    check("VIP: masada 🎤 Sesli sohbet düğmesi var", (await X.locator(".voice-btn").count()) === 1 && (await Y.locator(".voice-btn").count()) === 1);
+    await X.locator(".chat-room-btn").first().tap(); await W(X, 300);
+    check("VIP: serbest yazı kutusu yok (yalnızca hazır mesaj, emoji ve sesli sohbet)", (await X.locator(".chat-input").count()) === 0);
+    await X.locator(".chat-room-btn").first().tap(); await W(X, 200);
+    // Oya açar: önce kurallar, sonra rakip bekleniyor
+    await X.locator(".voice-btn").tap(); await W(X, 300);
+    const rules = await X.locator(".voice-terms").innerText().catch(() => "");
+    check("VIP: ilk açılışta sesli sohbet kuralları (kaydedilmez, iki taraf da açmalı, susturma/şikâyet/engelleme)", /kaydedilmez/.test(rules) && /iki oyuncu da/.test(rules) && /susturabilir/.test(rules), rules.replace(/\n/g, " · ").slice(0, 160));
+    await X.locator(".voice-accept").tap();
+    check("VIP: Oya açtı, rakip açmadığı için 'Bekleniyor'", await until(async () => (await X.locator(".voice-btn.voice-waiting").count()) === 1, 10000));
+    check("VIP: Ümit'in düğmesi yanıp sönerek 'Katıl' diyor", await until(async () => (await Y.locator(".voice-btn.voice-invite").count()) === 1 && /Katıl/.test(await Y.locator(".voice-btn").innerText()), 10000));
+    await Y.locator(".voice-btn").tap(); await W(Y, 300);
+    await Y.locator(".voice-accept").tap();
+    const both = await until(async () => (await X.locator(".voice-btn.voice-on").count()) === 1 && (await Y.locator(".voice-btn.voice-on").count()) === 1, 30000);
+    check("VIP: ikisi de açınca sesli bağlantı kuruldu (iki ekranda 'Açık')", both);
+    // Ses gerçekten akıyor mu: iki tarafta da gelen ses baytları artıyor
+    const bytes = async (p) => p.evaluate(async () => { const pc = window.__woVoicePc; if (!pc) return 0; let n = 0; (await pc.getStats()).forEach((r) => { if (r.type === "inbound-rtp" && r.kind === "audio") n += r.bytesReceived || 0; }); return n; });
+    const x1 = await bytes(X), y1 = await bytes(Y); await W(X, 2500); const x2 = await bytes(X), y2 = await bytes(Y);
+    check("VIP: ses iki yönde de akıyor (gelen ses baytları artıyor)", x2 > x1 && y2 > y1 && x2 > 0 && y2 > 0, `Oya ${x1}→${x2} · Ümit ${y1}→${y2}`);
+    // Ümit kapatır: Oya'nın bağlantısı düşer, yeniden bekler
+    await Y.locator(".voice-btn").tap();
+    check("VIP: Ümit kapatınca kendi düğmesi kapalı, Oya'da 'Bekleniyor'", await until(async () => (await Y.locator(".voice-btn.voice-off").count()) === 1 && (await X.locator(".voice-btn.voice-waiting").count()) === 1, 15000));
+    // Yeniden açınca yeniden bağlanır (kurallar bir daha sorulmaz)
+    await Y.locator(".voice-btn").tap();
+    check("VIP: Ümit yeniden açınca kurallar sorulmadan tekrar bağlandı", (await Y.locator(".voice-terms").count()) === 0 && await until(async () => (await X.locator(".voice-btn.voice-on").count()) === 1 && (await Y.locator(".voice-btn.voice-on").count()) === 1, 30000));
+    check("VIP sesli sohbet testinde tarayıcı hatası yok", !X.errors.length && !Y.errors.length, [...X.errors, ...Y.errors].slice(0, 2).join(" | "));
+    await X.context().close(); await Y.context().close();
   }
 
   await browser.close();
