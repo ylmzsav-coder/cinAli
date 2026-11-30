@@ -34,6 +34,7 @@ async function fresh(browser, device, opts = {}) {
     localStorage.setItem("wordokey.birthYear", "1980");
     localStorage.setItem("wordokey.vipTerms", "2026-11-24");
     localStorage.setItem("wordokey.welcomeSeen", "1");
+    localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
     localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: o.lang || "tr", gameLang: o.lang || "tr", music: false, sound: false, gender: "erkek", speed: "hizli" }));
     // Başarı oranı (Sosyete şartı %76): varsayılan 10 oyunda 9 galibiyet (%90)
     localStorage.setItem("wordokey.stats", JSON.stringify({ gamesPlayed: o.played ?? 10, gamesWon: o.won ?? 9, gamesLost: (o.played ?? 10) - (o.won ?? 9) }));
@@ -310,6 +311,27 @@ const TABLES = [
     await p.evaluate(() => { localStorage.setItem("wordokey.birthYear", "2016"); localStorage.removeItem("wordokey.account"); sessionStorage.clear(); }); await p.reload(); await W(p, 500);
     await p.locator(".login-guest").tap(); await W(p, 300);
     check("13 yaş altı oyuna giremez", (await p.locator(".age-gate").count()) === 1 && (await p.locator(".hub-right").count()) === 0);
+    // Yeni oyuncu: giriş → yaş → Gizlilik Politikası ve Hizmet Şartları onayı → oyun
+    await p.evaluate(() => { localStorage.removeItem("wordokey.birthYear"); localStorage.removeItem("wordokey.account"); localStorage.removeItem("wordokey.legalConsent"); sessionStorage.clear(); }); await p.reload(); await W(p, 500);
+    await p.locator(".login-guest").tap(); await W(p, 300);
+    await p.locator(".age-gate select").selectOption("1990"); await p.locator(".age-gate .primary").tap(); await W(p, 300);
+    const cg = p.locator(".consent-gate");
+    const docs = await cg.locator(".consent-doc").allInnerTexts().catch(() => []);
+    check("yaş sorusundan sonra onay paneli açılır: Gizlilik Politikası ve Hizmet Şartları", (await cg.count()) === 1 && docs.length === 2 && /Gizlilik Politikası/.test(docs[0]) && /Hizmet Şartları/.test(docs[1]) && (await p.locator(".hub-right").count()) === 0, docs.join(" | "));
+    await cg.locator(".consent-doc").nth(0).tap(); await W(p, 300);
+    const lo = await p.locator(".legal-overlay").innerText().catch(() => "");
+    check("panelden Gizlilik Politikası metni açılır", /Gizlilik/.test(lo), lo.slice(0, 60).replace(/\n/g, " "));
+    await p.locator(".legal-overlay .page-head .link, .legal-overlay button.link").first().tap(); await W(p, 300);
+    check("metin kapanınca onay paneli yerinde (kabul edilmeden geçilmez)", (await p.locator(".consent-gate").count()) === 1 && (await p.locator(".hub-right").count()) === 0);
+    await p.locator(".consent-cancel").tap(); await W(p, 300);
+    check("Vazgeç: oyun açılmaz, giriş ekranında kalır", (await p.locator(".hub-right").count()) === 0 && (await p.locator(".login-guest").count()) === 1 && !(await p.evaluate(() => localStorage.getItem("wordokey.legalConsent"))));
+    await p.locator(".login-guest").tap(); await W(p, 300);
+    await p.locator(".consent-accept").tap(); await W(p, 700);
+    if (await p.locator(".modal .primary").count()) await p.locator(".modal .primary").first().tap().catch(() => {});
+    check("'Okudum, kabul ediyorum' → oyun açılır", (await p.locator(".hub-right").count()) === 1);
+    await p.evaluate(() => sessionStorage.clear()); await p.reload(); await W(p, 500);
+    await p.locator(".splash-hit").tap(); await W(p, 500);
+    check("kabul eden oyuncuya onay bir daha sorulmaz", (await p.locator(".consent-gate").count()) === 0 && (await p.locator(".hub-right").count()) === 1);
     check("tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
   }
   }
@@ -803,6 +825,7 @@ const TABLES = [
     await p.evaluate(() => {
       localStorage.clear();
       localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980"); localStorage.setItem("wordokey.vipTerms", "2026-11-24"); localStorage.setItem("wordokey.welcomeSeen", "1");
+    localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
       localStorage.setItem("wordokey.stats", JSON.stringify({ gamesPlayed: 10, gamesWon: 9, gamesLost: 1 }));
       localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: "tr", gameLang: "tr", music: false, sound: false, gender: "erkek" }));
       localStorage.setItem("cinali.wallet", JSON.stringify({ balance: 50000, vipUntil: Date.now() + 864e5 * 5, lastDaily: new Date().toISOString().slice(0, 10) }));

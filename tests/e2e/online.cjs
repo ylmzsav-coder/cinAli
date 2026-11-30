@@ -36,6 +36,7 @@ async function player(browser, name) {
     localStorage.setItem("wordokey.account", '{"method":"guest"}');
     localStorage.setItem("wordokey.birthYear", "1980");
     localStorage.setItem("wordokey.welcomeSeen", "1");
+    localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
     localStorage.setItem("cinali.settings", JSON.stringify({ name, uiLang: "tr", gameLang: "tr", music: false, sound: false, vibration: false }));
   }, name);
   await p.reload();
