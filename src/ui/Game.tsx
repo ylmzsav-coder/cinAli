@@ -333,7 +333,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       setChatNote(errorText(e));
     }
   };
-  const [menuSeat, setMenuSeat] = useState<number | null>(null);
   const textHistory = chatEvents.filter((e) => e.kind === "text" && (e.seat === ME || chatEnabled)).sort((a, b) => a.at - b.at).slice(-8);
 
   const sendChat = (kind: "msg" | "emoji", id: string) => {
@@ -993,8 +992,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         <div className="opp-name">
           <Avatar name={p.name} seat={i} size="sm" vip={!!vipSeats[i]} rate={rates[i]} onClick={() => setProfileSeat(i)} />{" "}
           {playerMenu?.available(i) ? (
-            <button type="button" className="name-btn" onClick={() => setMenuSeat(menuSeat === i ? null : i)}
-              aria-haspopup="menu" aria-expanded={menuSeat === i}>
+            <button type="button" className="name-btn" onClick={() => setProfileSeat(i)}
+              aria-label={t("profileOf", { name: p.name })}>
               {p.name} {playerMenu.isMuted(i) && <span aria-label={t("mutedTag")}>🔇</span>}{playerMenu.isBlocked?.(i) && <span aria-label={t("blockedTag")}>🚫</span>}
             </button>
           ) : (
@@ -1005,32 +1004,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             <span className={`opp-vip ${vipSeats[i] ? "on" : ""}`}>{vipSeats[i] ? `👑 ${t("oppVip")}` : t("oppNotVip")}</span>
           )}
         </div>
-        {menuSeat === i && playerMenu && (
-          <div className="player-menu" role="menu">
-            <button type="button" role="menuitem" onClick={() => { playerMenu.toggleMute(i); setMenuSeat(null); }}>
-              {playerMenu.isMuted(i) ? `🔈 ${t("unmute")}` : `🔇 ${t("mute")}`}
-            </button>
-            <button type="button" role="menuitem" onClick={() => {
-              setMenuSeat(null);
-              if (!confirm(t("reportConfirm", { name: p.name }))) return;
-              playerMenu.report(i).then(() => setMessage({ text: t("reported") }), (e) => setMessage({ text: errorText(e), error: true }));
-            }}>⚠️ {t("report")}</button>
-            {canGift(i) && (
-              <button type="button" role="menuitem" onClick={() => { setMenuSeat(null); setGiftSeat(i); }}>🎁 {t("giftSendShort")}</button>
-            )}
-            {playerMenu.addFriend && !playerMenu.isBlocked?.(i) && (
-              <button type="button" role="menuitem" onClick={() => { setMenuSeat(null); addFriendAt(i); }}>👥 {t("addFriend")}</button>
-            )}
-            {playerMenu.toggleBlock && (
-              <button type="button" role="menuitem" className="danger-item" onClick={() => {
-                setMenuSeat(null);
-                const isB = !!playerMenu.isBlocked?.(i);
-                if (!isB && !confirm(t("blockConfirm", { name: p.name }))) return;
-                playerMenu.toggleBlock!(i).then(() => setMessage({ text: t(isB ? "unblocked" : "blockedDone", { name: p.name }) }), (e) => setMessage({ text: errorText(e), error: true }));
-              }}>{playerMenu.isBlocked?.(i) ? `✅ ${t("unblock")}` : `🚫 ${t("block")}`}</button>
-            )}
-          </div>
-        )}
         <div className="opp-info">
           <span className="badge">{t("tilesN", { n: p.rack.length })}</span>
           {p.opened && <span className="badge ok">{t("openedBadge")}</span>}
@@ -1098,7 +1071,23 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       {profileSeat !== null && (
         <SeatStatsModal loadGifts={playerMenu?.loadGifts && playerMenu.available(profileSeat) ? () => playerMenu.loadGifts!(profileSeat) : undefined} state={state} seat={profileSeat} rate={rates[profileSeat]} chipsWon={chipsTotals[profileSeat]} vip={!!vipSeats[profileSeat]} vipRoom={!!tableId?.startsWith("vip")} onClose={() => setProfileSeat(null)}
           onAddFriend={playerMenu?.addFriend && playerMenu.available(profileSeat) ? () => addFriendAt(profileSeat) : undefined}
-          onGift={canGift(profileSeat) ? () => setGiftSeat(profileSeat) : undefined} />
+          onGift={canGift(profileSeat) ? () => setGiftSeat(profileSeat) : undefined}
+          actions={playerMenu && playerMenu.available(profileSeat) ? (() => {
+            const i = profileSeat;
+            const name = state.players[i].name;
+            const blocked = !!playerMenu.isBlocked?.(i);
+            return [
+              { key: "mute", label: playerMenu.isMuted(i) ? `🔈 ${t("unmute")}` : `🔇 ${t("mute")}`, onClick: () => playerMenu.toggleMute(i) },
+              { key: "report", label: `⚠️ ${t("report")}`, onClick: () => {
+                if (!confirm(t("reportConfirm", { name }))) return;
+                playerMenu.report(i).then(() => setMessage({ text: t("reported") }), (e) => setMessage({ text: errorText(e), error: true }));
+              } },
+              ...(playerMenu.toggleBlock ? [{ key: "block", danger: !blocked, label: blocked ? `✅ ${t("unblock")}` : `🚫 ${t("block")}`, onClick: () => {
+                if (!blocked && !confirm(t("blockConfirm", { name }))) return;
+                playerMenu.toggleBlock!(i).then(() => setMessage({ text: t(blocked ? "unblocked" : "blockedDone", { name }) }), (e) => setMessage({ text: errorText(e), error: true }));
+              } }] : []),
+            ];
+          })() : undefined} />
       )}
       {giftSeat !== null && (
         <GiftSendModal toName={state.players[giftSeat].name} onSend={(g) => giftTo(giftSeat, g)} onClose={() => setGiftSeat(null)} />

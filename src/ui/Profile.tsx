@@ -360,7 +360,7 @@ function GamesBar({ s }: { s: PlayerStats }) {
 }
 
 /** Masadaki bir oyuncunun bu oyundaki istatistikleri. */
-export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, vip = false, vipRoom = false, rate, chipsWon, loadGifts }: { state: GameState; seat: number; onClose: () => void; onAddFriend?: () => void; onGift?: () => void; vip?: boolean; vipRoom?: boolean; rate?: number | null; chipsWon?: number | null; loadGifts?: () => Promise<{ giftId: string; count: number }[]> }) {
+export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, vip = false, vipRoom = false, rate, chipsWon, loadGifts, actions }: { state: GameState; seat: number; onClose: () => void; onAddFriend?: () => void; onGift?: () => void; vip?: boolean; vipRoom?: boolean; rate?: number | null; chipsWon?: number | null; loadGifts?: () => Promise<{ giftId: string; count: number }[]>; actions?: { key: string; label: string; danger?: boolean; onClick: () => void }[] }) {
   if (seat === 0) return <MyStatsModal name={state.players[0].name} onClose={onClose} standalone />;
   const p = state.players[seat];
   const sums = totals(state);
@@ -402,6 +402,14 @@ export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, vip 
         )}
         {onAddFriend && (
           <button type="button" className="primary add-friend-btn" onClick={() => { onAddFriend(); onClose(); }}>👥 {t("addFriend")}</button>
+        )}
+        {/* Oyuncu işlemleri (adına ya da avatarına dokununca açılan kartta) */}
+        {actions && actions.length > 0 && (
+          <div className="seat-actions">
+            {actions.map((a) => (
+              <button key={a.key} type="button" className={a.danger ? "danger-item" : ""} onClick={() => { onClose(); a.onClick(); }}>{a.label}</button>
+            ))}
+          </div>
         )}
       </div>
     </div>
