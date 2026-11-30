@@ -411,12 +411,12 @@ const TABLES = [
       check(`Sosyete (${d}) arkadaşla: tarayıcı hatası yok`, !q.errors.length, q.errors.slice(0, 2).join(" | "));
       await q.context().close();
     }
-    // Ana menüde oyun düğmeleri seviye renklerinde: Çayhane turuncu, Çarli sarı, Fifty Cent yeşil, Sosyete kırmızı
+    // Ana menüde oyun düğmeleri seviye renklerinde: Çayhane turuncu, Çarli sarı, Fifty Cent mavi, Sosyete kırmızı
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
       const bg = await h.evaluate(() => Object.fromEntries([".cayhane-hub", ".carli-hub", ".ozel-hub", ".usta-hub", ".close-game"].map((k) => [k, getComputedStyle(document.querySelector(k)).backgroundImage])));
-      check("menü düğmeleri: Çayhane turuncu, Çarli sarı, Fifty Cent yeşil, Sosyete kırmızı (Oyunu kapat ile aynı ton)",
-        bg[".cayhane-hub"].includes("rgb(239, 108, 0)") && bg[".carli-hub"].includes("rgb(245, 197, 24)") && bg[".ozel-hub"].includes("rgb(19, 235, 4)") && bg[".usta-hub"] === bg[".close-game"], JSON.stringify(bg).slice(0, 200));
+      check("menü düğmeleri: Çayhane turuncu, Çarli sarı, Fifty Cent mavi, Sosyete kırmızı (Oyunu kapat ile aynı ton)",
+        bg[".cayhane-hub"].includes("rgb(239, 108, 0)") && bg[".carli-hub"].includes("rgb(245, 197, 24)") && bg[".ozel-hub"].includes("rgb(30, 136, 229)") && bg[".usta-hub"] === bg[".close-game"], JSON.stringify(bg).slice(0, 200));
       await h.context().close();
     }
     // Çarli ve Sosyete düğmelerinde başarı oranı şartı siyah yazıyla (Fifty Cent'teki gibi)
@@ -637,7 +637,7 @@ const TABLES = [
       await h.context().close();
     }
     // Başarı oranı halkası: ana menüde ve profilde, seviyesinin renginde
-    for (const [won, tier, color] of [[2, "Çayhane", "#ff7a1a"], [4, "Çarli", "#f5c518"], [6, "Fifty Cent", "#2ecc71"], [8, "Sosyete", "#e53935"]]) {
+    for (const [won, tier, color] of [[2, "Çayhane", "#ff7a1a"], [4, "Çarli", "#f5c518"], [6, "Fifty Cent", "#1e88e5"], [8, "Sosyete", "#e53935"]]) {
       const h = await fresh(browser, "iPhone SE landscape", { played: 10, won });
       const r = await h.evaluate(() => { const b = document.querySelector(".hub-rate"); const c = b?.querySelectorAll("circle")[1]; const x = b?.getBoundingClientRect(); return { text: b?.textContent ?? "", stroke: c?.getAttribute("stroke"), fit: x ? x.right <= innerWidth && x.bottom <= innerHeight : false }; });
       check(`menüde (Profilim düğmesinde) başarı oranı halkası %${won * 10}: ${tier}, renk ${color}, "oyuncusu" yazmıyor`, r.text.includes(`%${won * 10}`) && r.text.includes(tier) && !r.text.includes("oyuncusu") && r.stroke === color && r.fit, JSON.stringify(r));
