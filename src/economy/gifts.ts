@@ -26,10 +26,9 @@ export const GIFTS: Gift[] = [
   // Kimlik "gul" korunur (eski hediyeler bozulmasın); artık gülen kahve fincanı
   { id: "gul", emoji: "☕", category: "kadin", value: 100 },
   { id: "buket", emoji: "💐", category: "kadin", value: 200 },
-  { id: "ruj", emoji: "💄", category: "kadin", value: 300 },
-  { id: "elbise", emoji: "👗", category: "kadin", value: 400 },
-  { id: "canta", emoji: "👜", category: "kadin", value: 500 },
-  { id: "yuzuk", emoji: "💍", category: "kadin", value: 1000 },
+  { id: "elbise", emoji: "👗", category: "kadin", value: 300 },
+  { id: "canta", emoji: "👜", category: "kadin", value: 400 },
+  { id: "yuzuk", emoji: "💍", category: "kadin", value: 500 },
   // Herkese
   { id: "abakus_h", emoji: "🧮", category: "herkes", value: 100, joke: true },
   { id: "kupa", emoji: "🏆", category: "herkes", value: 500 },
@@ -41,7 +40,8 @@ export const GIFT_CONVERT_RATE = 0.8;
 
 /** Mağazadan kaldırılan hediyeler: önceden alınmış olanlar görünmeye ve çipe dönüşmeye devam eder. */
 const RETIRED_GIFTS: Gift[] = [
-  // Fötr şapka artık Sosyete'nin simgesi
+  // Fötr şapka artık Sosyete'nin simgesi; ruj mağazadan kaldırıldı
+  { id: "ruj", emoji: "💄", category: "kadin", value: 300 },
   { id: "sapka", emoji: "🎩", category: "erkek", value: 300 },
   { id: "gozluk", emoji: "🕶️", category: "erkek", value: 300 },
   { id: "kahve", emoji: "☕", category: "herkes", value: 100 },
