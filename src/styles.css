@@ -1959,3 +1959,24 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .consent-gate .modal-actions { justify-content: center; }
 .consent-accept { font-weight: 900; }
 .consent-gate .modal-actions { gap: 10px; }
+/* Liderlik düğmeleri: Profilim ve Kumbara'nın hemen altında, alt alta */
+.hub-leaders { display: flex; flex-direction: column; gap: 6px; width: min(100%, 420px); }
+.hub-leaders .leader-btn { width: 100%; padding: 7px 12px; border-radius: 12px; font-weight: 900; font-size: 0.95rem; border: 2px solid rgba(0,0,0,0.25); box-shadow: 0 3px 0 rgba(0,0,0,0.25); }
+.hub-leaders .leader-chips { background: linear-gradient(#ffe27a, #e0a800); color: #3b2500; }
+.hub-leaders .leader-rate { background: linear-gradient(#b39ddb, #7e57c2); color: #fff; }
+@media (max-height: 430px) { .hub-leaders { gap: 4px; } .hub-leaders .leader-btn { padding: 4px 10px; font-size: 0.85rem; } }
+@media (max-height: 370px) { .hub-leaders .leader-btn { padding: 3px 10px; font-size: 0.8rem; } }
+/* Liderlik tablosu */
+.leaders-modal { max-width: 520px; width: min(94vw, 520px); max-height: 92vh; overflow-y: auto; }
+.leaders-modal h3 { margin-top: 0; }
+.leaders-rule { background: rgba(126,87,194,0.18); border: 1px solid rgba(179,157,219,0.6); border-radius: 10px; padding: 6px 10px; font-size: 0.85rem; margin: 4px 0 8px; }
+.leaders-list { list-style: none; padding: 0; margin: 0 0 8px; display: flex; flex-direction: column; gap: 4px; }
+.leader-row { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 10px; background: rgba(255,255,255,0.06); text-align: left; }
+.leader-row.me { outline: 2px solid #ffd54f; }
+.leader-self { margin-top: 6px; background: rgba(255,213,79,0.12); border: 1px dashed rgba(255,213,79,0.6); }
+.leader-rank { width: 1.8em; text-align: center; font-weight: 900; font-size: 1.05rem; flex: none; }
+.leader-name { flex: 1; min-width: 0; font-weight: 800; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.leader-name small { font-weight: 600; opacity: 0.8; }
+.leader-value { flex: none; white-space: nowrap; }
+.leader-progress { font-weight: 700; color: #ffd54f; white-space: normal; }
+@media (max-height: 370px) { .hub-leaders { gap: 3px; } .hub-leaders .leader-btn { padding: 1px 10px; font-size: 0.78rem; border-width: 1px; box-shadow: 0 2px 0 rgba(0,0,0,0.25); } .hub-left { gap: 4px !important; } }

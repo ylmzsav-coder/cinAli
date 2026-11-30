@@ -99,7 +99,11 @@ export const testSetStats = onCall(async (req) => {
   if (!IS_EMULATOR) fail("storeSoon");
   const played = Math.max(0, Math.floor(Number(req.data?.played ?? 0)));
   const won = Math.min(played, Math.max(0, Math.floor(Number(req.data?.won ?? 0))));
-  await db.collection("users").doc(uid).set({ gamesPlayed: played, gamesWon: won }, { merge: true });
+  // İsteğe bağlı (liderlik testleri): toplam kazanılan çip ve engelli hesap
+  const extra: Record<string, unknown> = {};
+  if (req.data?.chipsWon !== undefined) extra.chipsWon = Math.max(0, Math.floor(Number(req.data.chipsWon) || 0));
+  if (req.data?.banned !== undefined) extra.banned = !!req.data.banned;
+  await db.collection("users").doc(uid).set({ gamesPlayed: played, gamesWon: won, ...extra }, { merge: true });
   return { ok: true };
 });
 
