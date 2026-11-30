@@ -30,7 +30,7 @@ const ja = await A.call("joinTable", { type, lang, name: "Ali", gender: "erkek",
 const jb = await B.call("joinTable", { type, lang, name: "Bea", gender: "kadin", want: "erkek" });
 const t1 = (await getDoc(doc(A.db, "tables", ja.tableId))).data();
 check("iki VIP aynı masada, oyun hemen başladı", ja.tableId === jb.tableId && t1.status === "playing" && t1.seats.length === 2 && t1.seats.every((s) => !s.bot), t1.seats.map((s) => s.name).join(" vs "));
-{ const left = Math.round((t1.deadline - Date.now()) / 1000); check("VIP odada hamle süresi 1 dakika", left > 50 && left <= 60, `${left} sn`); }
+{ const left = Math.round((t1.deadline - Date.now()) / 1000); check("VIP odada hamle süresi 38 sn", left > 30 && left <= 38, `${left} sn`); }
 check("VIP üyelerin koltuğunda rozet (bitiş anı)", t1.seats.every((x) => x.vipUntil > Date.now()), JSON.stringify(t1.seats.map((x) => x.vipUntil)));
 check("giriş 100 çip alındı", (await A.wallet()).balance === wa.balance - 100);
 await C.call("sendFriendRequest", { targetUid: A.uid }); await A.call("sendFriendRequest", { targetUid: C.uid });
@@ -158,7 +158,7 @@ const zo = await Z1.call("joinTable", { type: "ozel2", lang: "en", name: "Zeki" 
 await Z2.call("testSubscribeVip");
 const zv = await Z2.call("joinTable", { type, lang: "en", name: "Zara", gender: "kadin", want: "erkek" });
 const zt = (await getDoc(doc(Z1.db, "tables", zo.tableId))).data();
-check("VIP yoksa Özel Oda oyuncusuyla eşleşir", zv.tableId === zo.tableId && zt.status === "playing" && zt.type === "vip2" && zt.deadline - Date.now() > 50_000, zt.seats.map((x) => x.name).join(" vs ") + " · " + zt.type);
+check("VIP yoksa Özel Oda oyuncusuyla eşleşir", zv.tableId === zo.tableId && zt.status === "playing" && zt.type === "vip2" && zt.deadline - Date.now() > 30_000, zt.seats.map((x) => x.name).join(" vs ") + " · " + zt.type);
 check("Özel Oda oyuncusu (abonesiz) sohbet edebilir", (await Z1.call("sendText", { tableId: zo.tableId, text: "merhaba", uiLang: "tr" })).ok === true);
 // VIP ve Teke Tek boşsa: Sosyete'de, o da yoksa Çayhane'de tek başına bekleyen oyuncuyla eşleşir
 const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();

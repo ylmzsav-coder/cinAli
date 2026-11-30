@@ -892,8 +892,8 @@ for (const tb of TABLES) {
   }
 
   if (want("9")) {
-  console.log("\n== 9. Hamle süresi: bütün masalarda (VIP dahil) 60 sn");
-  for (const [name, secs] of [["Çayhane 25", 60], ["Çayhane 50", 60], ["Çayhane", 60], ["Çarli 100", 60], ["Çarli 500", 60], ["Çarli 1000", 60], ["Fifty Cent 100", 60], ["Fifty Cent 1000", 60], ["Fifty Cent 10000", 60], ["Sosyete 100", 60], ["Sosyete 1000", 60], ["Sosyete 10000", 60], ["VIP", 60]]) {
+  console.log("\n== 9. Hamle süresi: bütün masalarda (VIP dahil) 38 sn");
+  for (const [name, secs] of [["Çayhane 25", 38], ["Çayhane 50", 38], ["Çayhane", 38], ["Çarli 100", 38], ["Çarli 500", 38], ["Çarli 1000", 38], ["Fifty Cent 100", 38], ["Fifty Cent 1000", 38], ["Fifty Cent 10000", 38], ["Sosyete 100", 38], ["Sosyete 1000", 38], ["Sosyete 10000", 38], ["VIP", 38]]) {
     const ctx = await browser.newContext({ ...devices["Pixel 7 landscape"] });
     const p = await ctx.newPage(); p.errors = []; p.on("pageerror", (e) => p.errors.push(e.message));
     await p.clock.install();
