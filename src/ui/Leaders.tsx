@@ -6,6 +6,13 @@ import { type Leader, fetchLeaders } from "../online/leaders";
 import { myChipsWon, myRate } from "../stats";
 import { Chips } from "./Chips";
 import { Avatar } from "./Profile";
+import { rateTier } from "../economy/tables";
+import { tierName } from "./RateRing";
+
+/** Adın yanında parantez içinde seviyesi (masasının renginde): "(Sosyete oyuncusu)". */
+function TierTag({ rate }: { rate: number }) {
+  return <span className="leader-tier" style={{ color: rateTier(rate).tier.color }}>({t("leadersTierOf", { tier: tierName(rate) })})</span>;
+}
 
 export type LeaderKind = "chips" | "rate";
 const MEDALS = ["🥇", "🥈", "🥉"];
@@ -55,7 +62,7 @@ export function LeadersModal({ kind, name, onClose }: { kind: LeaderKind; name: 
               <li key={p.uid} className={`leader-row${p.uid === myUid ? " me" : ""}`}>
                 <span className="leader-rank">{MEDALS[i] ?? i + 1}</span>
                 <Avatar name={p.name} seat={0} size="sm" photo={null} rate={p.rate} tierColor />
-                <span className="leader-name">{p.name}{p.uid === myUid && <small> · {t("leadersYou")}</small>}</span>
+                <span className="leader-name">{p.name} <TierTag rate={p.rate} />{p.uid === myUid && <small> · {t("leadersYou")}</small>}</span>
                 <span className="leader-value">
                   {kind === "chips" ? <Chips amount={p.chipsWon} /> : <><b>%{p.rate}</b><small className="muted"> · {t("leadersGames", { n: formatNumber(p.played) })}</small></>}
                 </span>
@@ -67,7 +74,7 @@ export function LeadersModal({ kind, name, onClose }: { kind: LeaderKind; name: 
         {!(list && myUid && list.some((p) => p.uid === myUid)) && <div className="leader-row leader-self">
           <span className="leader-rank">👤</span>
           <Avatar name={name} seat={0} size="sm" rate={me.rate} tierColor />
-          <span className="leader-name">{name} <small>· {t("leadersYou")}</small></span>
+          <span className="leader-name">{name} <TierTag rate={me.rate} /> <small>· {t("leadersYou")}</small></span>
           <span className="leader-value">
             {kind === "chips" ? <Chips amount={myChipsWon()} />
               : me.played >= LEADER_MIN_GAMES ? <><b>%{me.rate}</b><small className="muted"> · {t("leadersGames", { n: formatNumber(me.played) })}</small></>

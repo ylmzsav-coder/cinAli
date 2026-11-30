@@ -643,6 +643,7 @@ const it: Messages = {
   leadersGames: "{n} partite",
   leadersProgress: "{played}/{n} partite",
   leadersLoading: "Caricamento della lista…",
+  leadersTierOf: "giocatore {tier}",
   rule_leaders: "Classifiche: il menu principale mostra i 7 migliori giocatori in «Più fiche vinte» e «Migliori percentuali di vittoria». Per entrare nella lista delle migliori percentuali servono almeno 100 partite completate, così chi vince 1 partita al 100% e poi smette non può occupare la lista.",
   rule_pro: "Le parole di due lettere sono valide solo alla Sala da tè e in Allenamento (senza fiches). Al Çarli, all’Alta Società (tavolo pro), al Fifty Cent e nella Sala VIP non sono valide; si apre e si gioca con parole di almeno 3 lettere.",
   close: "Chiudi",
