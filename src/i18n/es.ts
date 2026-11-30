@@ -420,6 +420,8 @@ const es: Messages = {
   gift_pasta: "Pastel",
   gift_ayicik: "Osito de peluche",
   gift_kupa: "Trofeo",
+  gift_buyutec: "Lupa",
+  gift_kalem: "Pluma estilográfica",
   gift_tac: "Corona",
   giftCat_erkek: "Para él",
   giftCat_kadin: "Para ella",

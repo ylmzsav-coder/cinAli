@@ -424,6 +424,8 @@ const tr = {
   gift_pasta: "Pasta",
   gift_ayicik: "Oyuncak ayı",
   gift_kupa: "Kupa",
+  gift_buyutec: "Büyüteç",
+  gift_kalem: "Dolma kalem",
   gift_tac: "Taç",
   giftCat_erkek: "Erkeklere",
   giftCat_kadin: "Kadınlara",

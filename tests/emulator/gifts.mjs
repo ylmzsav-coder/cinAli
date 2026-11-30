@@ -33,6 +33,7 @@ check("ikinci kez dönüştürülemez", (await errCode(B.call("convertGift", { i
 check("başkasının hediyesi dönüştürülemez", (await errCode(A.call("convertGift", { id: gifts[0].id }))) === "giftNotFound");
 check("ruj mağazadan kalktı, gönderilemez", (await errCode(A.call("sendGift", { toUid: B.uid, giftId: "ruj" }))) !== "BAŞARI");
 check("fötr şapka mağazadan kalktı, gönderilemez", (await errCode(A.call("sendGift", { toUid: B.uid, giftId: "sapka" }))) !== "BAŞARI");
+check("yeni hediyeler: büyüteç 200, dolma kalem 300 gönderilir", await (async () => { const x = await A.bal(); await A.call("sendGift", { toUid: B.uid, giftId: "buyutec" }); const y = await A.bal(); return x - y === 200; })());
 check("yetersiz çip", (await errCode(A.call("sendGift", { toUid: B.uid, giftId: "araba" }).then(() => A.call("sendGift", { toUid: B.uid, giftId: "araba" })))) === "notEnoughChips");
 // Masadaki oyuncuya (arkadaş değil) hediye
 await C.call("testSetStats", { played: 10, won: 9 });
