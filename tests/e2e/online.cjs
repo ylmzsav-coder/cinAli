@@ -281,35 +281,56 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   check("kumbaraya 480 çip eklendi", k1 === k0 + 480, `${k0} → ${k1}`);
   check("hediye testinde tarayıcı hatası yok", !I.errors.length && !J.errors.length, [...I.errors, ...J.errors].slice(0, 2).join(" | "));
 
-  console.log("\n== Çevrimiçi: oyun bitince biri masadan ayrılır, diğeri devam eder");
+  // Oyun bitince biri masadan ayrılır, diğeri devam eder: dört masa türünde de aynı düzen
   {
     const tableOf = async (p) => {
       const uid = await p.evaluate(() => window.__woTest.uid());
       const r = await fetch(`http://127.0.0.1:8080/v1/projects/demo-cinali/databases/(default)/documents/users/${uid}`, { headers: { Authorization: "Bearer owner" } });
       return (await r.json()).fields?.activeTable?.stringValue ?? null;
     };
-    const L = await player(browser, "Lale"), M = await player(browser, "Mert");
-    for (const p of [L, M]) {
-      await p.locator(".cayhane-hub").tap(); await W(p, 400);
-      await p.locator(".cayhane-lobby .vip-stake button").nth(2).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap();
-      await until(async () => (await p.locator(".waiting-seats").count()) > 0);
+    const ROOMS = [
+      { name: "Çayhane", n: 4, sit: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 400); await p.locator(".cayhane-lobby .vip-stake button").nth(2).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); } },
+      { name: "Çarli", n: 4, sit: async (p) => { await p.locator(".carli-hub").tap(); await W(p, 400); await p.locator(".carli-lobby .vip-stake button").nth(0).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); } },
+      { name: "Sosyete", n: 4, sit: async (p) => { await p.locator(".usta-hub").tap(); await W(p, 400); await p.locator(".sosyete-lobby .vip-stake button").nth(0).tap(); await p.locator(".sosyete-sit").tap(); } },
+      { name: "Fifty Cent", n: 2, sit: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 400); await p.locator(".ozel-stake button").nth(0).tap(); await p.locator(".two-choices button").nth(0).tap(); } },
+    ];
+    const NAMES = [["Lale", "Mert"], ["Nil", "Oğuz"], ["Pelin", "Rıza"], ["Sena", "Tarık"]];
+    for (const [k, room] of ROOMS.entries()) {
+      console.log(`\n== Çevrimiçi ${room.name}: oyun bitince biri masadan ayrılır, diğeri devam eder`);
+      const [ln, mn] = NAMES[k];
+      const L = await player(browser, ln), M = await player(browser, mn);
+      for (const p of [L, M]) {
+        // Çarli %31, Fifty Cent %50, Sosyete %76 şartı için başarı oranı %90
+        await p.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
+        await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
+        await p.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-24"));
+        await W(p, 800);
+      }
+      for (const p of [L, M]) { await room.sit(p); await until(async () => (await p.locator(".waiting-seats, .okey-rack").count()) > 0, 20000); }
+      // 4 kişilik masada ikisi bekleme odasında buluşur, hemen başlatılır; 2 kişilik masa dolunca kendiliğinden başlar
+      if (room.n === 4) {
+        await until(async () => new RegExp(mn).test(await L.locator(".waiting-seats").innerText()));
+        await L.locator(".page.menu .primary.big").first().tap();
+      }
+      check(`${room.name}: ${ln} ve ${mn} aynı masada oyuna başladı`, await until(async () => (await L.locator(".okey-rack").count()) > 0 && (await M.locator(".okey-rack").count()) > 0, 30000));
+      const t1 = await tableOf(L);
+      check(`${room.name}: ikisi aynı masada`, !!t1 && t1 === (await tableOf(M)));
+      const lUid = await L.evaluate(() => window.__woTest.uid());
+      await L.evaluate(([id, u]) => window.__woTest.call("testRunTimeouts", { tableId: id, winnerUid: u }), [t1, lUid]);
+      check(`${room.name}: oyun bitti, ikisinde de 'Oyuna devam et' ve 'Masadan ayrıl' var`,
+        await until(async () => (await L.locator(".next-leave").count()) > 0 && (await M.locator(".next-continue").count()) > 0, 15000));
+      await L.locator(".next-leave").tap();
+      check(`${room.name}: ${ln} 'Masadan ayrıl' dedi → ana menüye döndü`, await until(async () => (await L.locator(".hub-main").count()) > 0, 10000));
+      // Diğeri hiçbir şeye dokunmaz: sayaç bitince yeni masa aranır; kimse yoksa bilgisayar oturur
+      // (4 kişilik masada 8 sn, 2 kişilikte 60 sn bekleme)
+      const fresh = await until(async () => { const t2 = await tableOf(M); return (await M.locator(".okey-rack").count()) > 0 && (await M.locator(".next-continue").count()) === 0 && !!t2 && t2 !== t1; }, room.n === 2 ? 90000 : 30000);
+      check(`${room.name}: ${mn} dokunmadı, 5 sn sonra yeni masada yeni oyun başladı`, fresh);
+      // Adlar tam eşleşmeyle karşılaştırılır ("Bot Lale" bilgisayar oyuncusu, Lale değildir)
+      const list = (await M.locator(".name-btn").allInnerTexts()).map((x) => x.trim());
+      check(`${room.name}: yeni masada ${ln} yok, boş yerlerde bilgisayar var`, !list.includes(ln) && list.some((x) => x.startsWith("Bot ")), list.join(", "));
+      check(`${room.name}: ${ln} ana menüde kaldı, masaya geri çekilmedi`, (await L.locator(".hub-main").count()) > 0 && !(await tableOf(L)));
+      await L.context().close(); await M.context().close();
     }
-    await until(async () => /Mert/.test(await L.locator(".waiting-seats").innerText()));
-    await L.locator(".page.menu .primary.big").first().tap();
-    check("Lale ve Mert aynı masada oyuna başladı", await until(async () => (await L.locator(".okey-rack").count()) > 0 && (await M.locator(".okey-rack").count()) > 0, 20000));
-    const t1 = await tableOf(L);
-    const lUid = await L.evaluate(() => window.__woTest.uid());
-    await L.evaluate(([id, u]) => window.__woTest.call("testRunTimeouts", { tableId: id, winnerUid: u }), [t1, lUid]);
-    check("oyun bitti: ikisinde de 'Oyuna devam et' ve 'Masadan ayrıl' var",
-      await until(async () => (await L.locator(".next-leave").count()) > 0 && (await M.locator(".next-continue").count()) > 0, 15000));
-    await L.locator(".next-leave").tap();
-    check("Lale 'Masadan ayrıl' dedi → ana menüye döndü", await until(async () => (await L.locator(".hub-main").count()) > 0, 10000));
-    // Mert hiçbir şeye dokunmaz: sayaç bitince kendiliğinden yeni oyuna geçer
-    const fresh = await until(async () => { const t2 = await tableOf(M); return (await M.locator(".okey-rack").count()) > 0 && (await M.locator(".next-continue").count()) === 0 && !!t2 && t2 !== t1; }, 30000);
-    check("Mert dokunmadı: 5 saniye sonra yeni masada yeni oyun başladı", fresh);
-    const names = (await M.locator(".name-btn").allInnerTexts()).join(", ");
-    check("yeni masada Lale yok, boş yerlerde bilgisayar var", !/Lale/.test(names) && /Bot/.test(names), names);
-    check("Lale ana menüde kaldı, masaya geri çekilmedi", (await L.locator(".hub-main").count()) > 0 && !(await tableOf(L)));
   }
 
   await browser.close();
