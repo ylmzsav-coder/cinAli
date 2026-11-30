@@ -4,7 +4,7 @@ import { type FriendStatus, friendsStatus, inviteFriend, sendFriendRequest, bloc
 import { Avatar } from "./Profile";
 import { sendGiftTo, tableGifts } from "../online/gifts";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { friendsAllowed, isChatType, tableById, turnSecondsFor, winnerPrize, type TableConfig } from "../economy/tables";
+import { friendsAllowed, isChatType, isTextChatType, isVoiceType, tableById, turnSecondsFor, winnerPrize, type TableConfig } from "../economy/tables";
 import { isAdult } from "../age";
 import type { Dictionary } from "../game/dictionary";
 import { setGameLang, type LangCode } from "../game/lang";
@@ -15,6 +15,7 @@ import type { ChatEvent, SendTextResult } from "../online/chat";
 import { rotatedState, type Action, type PublicView, type SeatInfo } from "../online/view";
 import { type Gender, type Settings } from "../storage";
 import { Game, type ChatChannel, type PlayerMenu, type RemoteControl } from "./Game";
+import { useVoice } from "../online/voice";
 
 /** Susturulan oyuncular cihazda hatırlanır (tüm masalarda geçerli). */
 const MUTED_KEY = "cinali.muted";
@@ -201,8 +202,8 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
     return {
       events,
       send: (kind, id) => addDoc(collection(firestore(), "tables", tableId, "chat"), { uid, kind, id, at: serverTimestamp() }),
-      // Oyuncular arası serbest sohbet: VIP Oda ve Sosyete (küfür filtresi sunucuda); 18 yaş altına kapalı
-      sendText: isChatType(doc_.type) && isAdult()
+      // Oyuncular arası serbest yazışma: yalnızca Sosyete (küfür filtresi sunucuda); 18 yaş altına kapalı. VIP Oda'da sesli sohbet var
+      sendText: isTextChatType(doc_.type) && isAdult()
         ? (text: string) => call<SendTextResult>("sendText", { tableId, text, uiLang: uiLang() })
         : undefined,
     };
@@ -257,6 +258,11 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
       },
     };
   }, [doc_, rack, tableId, muted, blocked]);
+
+  // VIP Oda sesli sohbeti: yalnızca iki gerçek oyuncu (18+) varken; rakip susturulduysa ya da engellendiyse sesi çalınmaz
+  const voicePeer = doc_ && uid && isVoiceType(doc_.type) && isAdult() && (doc_.status === "playing" || doc_.status === "finished")
+    ? doc_.seats.find((s) => s.uid && s.uid !== uid && !s.bot)?.uid ?? null : null;
+  const voice = useVoice(voicePeer ? tableId : null, uid, voicePeer, !!voicePeer && (muted.has(voicePeer) || blocked.has(voicePeer)));
 
   const leave = async () => {
     // Onay, oyun ekranındaki "Oyundan çık" penceresinde alınır
@@ -344,7 +350,8 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
       chat={chat}
       chatEnabled={doc_.private ? settings.chatInvite !== false : settings.chat}
       onChatEnabled={onChat && ((on) => onChat(on, !!doc_.private))}
-      chatRoom={isChatType(doc_.type) && isAdult()}
+      chatRoom={isTextChatType(doc_.type) && isAdult()}
+      voice={voice}
       playerMenu={playerMenu}
       seatChips={doc_.seats.map((_, i) => {
         const s = doc_.seats[(i + rack.seat) % doc_.seats.length];

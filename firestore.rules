@@ -62,6 +62,27 @@ service cloud.firestore {
                  "👋", "👌", "✌️", "🙏"]));
         allow update, delete: if false;
       }
+      // VIP Oda sesli sohbeti: bağlantı kurmak için teklif/cevap (SDP) ve ağ adayları (ICE).
+      // Ses Firestore'dan geçmez (oyuncular arasında doğrudan). Yalnızca VIP masalarında,
+      // masadaki oyuncular okur; herkes yalnızca kendi belgesini yazar.
+      match /voice/{vuid} {
+        function seatedVip() {
+          let tb = get(/databases/$(database)/documents/tables/$(tableId)).data;
+          return request.auth != null && request.auth.uid in tb.uids && tb.type in ["vip2", "vip2m", "vip2u"];
+        }
+        allow read: if seatedVip();
+        allow write: if seatedVip() && request.auth.uid == vuid
+          && request.resource.data.keys().hasOnly(["on", "gen", "type", "sdp", "at"])
+          && request.resource.data.on is bool
+          && (request.resource.data.sdp == null || (request.resource.data.sdp is string && request.resource.data.sdp.size() < 20000));
+        match /ice/{id} {
+          allow read: if seatedVip();
+          allow create: if seatedVip() && request.auth.uid == vuid
+            && request.resource.data.keys().hasOnly(["gen", "c"])
+            && request.resource.data.c is string && request.resource.data.c.size() < 2000;
+          allow update, delete: if false;
+        }
+      }
       // Yazışma hız sınırı ve ihlal sayaçları: yalnızca sunucu
       match /chatmeta/{uid} {
         allow read, write: if false;

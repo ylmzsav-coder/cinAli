@@ -1,4 +1,6 @@
 import { BACK_EVENT } from "../backButton";
+import type { VoiceControl } from "../online/voice";
+import { VoiceButton } from "./Voice";
 import { TeaGlass } from "./GiftIcon";
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { CartIcon } from "./CartIcon";
@@ -139,6 +141,8 @@ interface Props {
   onChatEnabled?: (on: boolean) => void;
   /** Serbest yazışma (sohbet) açık mı: yalnızca VIP odada, filtresiz. Diğer masalarda yalnızca hazır mesaj ve emoji. */
   chatRoom?: boolean;
+  /** VIP Oda sesli sohbeti (iki gerçek oyuncu varken). */
+  voice?: VoiceControl;
   playerMenu?: PlayerMenu;
   /** Masayı izleyen kişi sayısı (çevrimiçi). */
   dict: Dictionary;
@@ -182,7 +186,7 @@ interface Props {
 /** Oyun bitince yeni oyuna kadar bekleme (sn). */
 export const AUTO_NEXT_SECONDS = 5;
 
-export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onShop, tableName, carry, tableId, vipSeats = [], seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
+export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onShop, tableName, carry, tableId, vipSeats = [], seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
   // Başarı oranı rozetleri: sizinki her zaman (güncel), çevrimiçi rakiplerinki sunucudan
   const rates = state.players.map((p, i) => (i === ME && !p.isBot ? myRate().rate : seatRates?.[i] ?? null));
   const chipsTotals = state.players.map((p, i) => (i === ME && !p.isBot ? myChipsWon() : seatChips?.[i] ?? null));
@@ -1060,7 +1064,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             <Avatar name={me.name} seat={ME} size="sm" vip={!!vipSeats[ME]} rate={rates[ME]} />
             <span className="topbar-me-name">{me.name}</span>
           </button>
-          {/* Sarı mesaj düğmesi: bütün masalarda aynı (VIP'te serbest yazı, diğerlerinde hazır mesaj ve emoji) */}
+          {/* VIP Oda: sesli sohbet (iki oyuncu da açınca konuşulur) */}
+          {voice && <VoiceButton voice={voice} onNote={(text, error) => setMessage({ text, error })} />}
+          {/* Sarı mesaj düğmesi: bütün masalarda aynı (Sosyete'de serbest yazı, diğerlerinde hazır mesaj ve emoji) */}
           <button type="button" className={`chat-btn chat-room-btn ${chatOpen ? "on" : ""}`} onClick={() => setChatOpen((v) => !v)}
             aria-label={t("chatOpen")} aria-expanded={chatOpen}>💬<span className="chat-room-label"> {t("chatNow")}</span></button>
           {onLeave && !handOver && (

@@ -32,7 +32,7 @@ async function fresh(browser, device, opts = {}) {
     localStorage.clear();
     localStorage.setItem("wordokey.account", '{"method":"guest"}');
     localStorage.setItem("wordokey.birthYear", "1980");
-    localStorage.setItem("wordokey.vipTerms", "2026-11-24");
+    localStorage.setItem("wordokey.vipTerms", "2026-11-30");
     localStorage.setItem("wordokey.welcomeSeen", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
     localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: o.lang || "tr", gameLang: o.lang || "tr", music: false, sound: false, gender: "erkek", speed: "hizli" }));
@@ -823,8 +823,8 @@ const TABLES = [
     check("Sosyete oyununda serbest yazı kutusu var (yetişkin)", (await p.locator(".chat-panel input, .chat-text input, input[type=text]").count()) > 0);
     check("tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
     await p.context().close();
-    // Fifty Cent ve Çayhane'de serbest yazı yok (yalnızca hazır mesaj ve emoji)
-    for (const tb of [TABLES.find((x) => x.name === "Fifty Cent 100"), TABLES[0]]) {
+    // Fifty Cent, Çayhane ve VIP Oda'da serbest yazı yok (yalnızca hazır mesaj ve emoji; VIP'te sesli sohbet)
+    for (const tb of [TABLES.find((x) => x.name === "Fifty Cent 100"), TABLES[0], TABLES.find((x) => x.name === "VIP")]) {
       const q = await fresh(browser, "Pixel 7 landscape");
       await tb.open(q); await W(q, 1500);
       await q.locator(".chat-room-btn").first().tap().catch(() => {}); await W(q, 400);
@@ -852,7 +852,7 @@ const TABLES = [
     await p.goto(BASE);
     await p.evaluate(() => {
       localStorage.clear();
-      localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980"); localStorage.setItem("wordokey.vipTerms", "2026-11-24"); localStorage.setItem("wordokey.welcomeSeen", "1");
+      localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980"); localStorage.setItem("wordokey.vipTerms", "2026-11-30"); localStorage.setItem("wordokey.welcomeSeen", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
       localStorage.setItem("wordokey.stats", JSON.stringify({ gamesPlayed: 10, gamesWon: 9, gamesLost: 1 }));
       localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: "tr", gameLang: "tr", music: false, sound: false, gender: "erkek" }));

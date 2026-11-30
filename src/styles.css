@@ -1986,3 +1986,14 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 /* Birinciye kupa: biraz daha büyük */
 .leaders-list li:first-child .leader-rank { font-size: 1.35rem; }
 .leader-rank { width: 2.2rem; }
+/* VIP Oda sesli sohbet düğmesi */
+.topbar .voice-btn.voice-off { background: #2b3b33; }
+.topbar .voice-btn.voice-waiting, .topbar .voice-btn.voice-connecting { background: #7a5a00 !important; }
+.topbar .voice-btn.voice-on { background: linear-gradient(#43a047, #1b5e20) !important; box-shadow: 0 0 0 2px #a5d6a7; }
+.topbar .voice-btn.voice-error { background: #8e2b2b !important; }
+.topbar .voice-btn.voice-invite { animation: voice-pulse 1.1s ease-in-out infinite; }
+@keyframes voice-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(255, 213, 79, 0.9); } 50% { box-shadow: 0 0 0 6px rgba(255, 213, 79, 0); } }
+.voice-terms { max-width: 520px; }
+.voice-terms ul { text-align: left; padding-left: 1.1em; margin: 8px 0; }
+.voice-terms li { margin: 6px 0; list-style: none; }
+.voice-terms .modal-actions { gap: 10px; justify-content: center; }

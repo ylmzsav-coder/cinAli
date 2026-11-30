@@ -98,7 +98,7 @@ export function TableLobby({ table, name, want, onStart, onLeave }: { table: Tab
           <div className="lobby-info">
             <div className="lobby-row"><span className="muted small">{t("entry")}</span><Chips amount={table.entry} /></div>
             <div className="lobby-row"><span className="muted small">{t("toWinner")}</span><Chips amount={winnerPrize(table)} /></div>
-            {table.vip && <div className="vip-chat-tag">💬 {t("vipChatGame")}</div>}
+            {table.vip && <div className="vip-chat-tag">🎙️ {t("vipVoiceTag")}</div>}
             {table.vip ? (
               <>
                 <div className="lobby-wait">🔎 {searchTitle}</div>
@@ -215,7 +215,7 @@ export function TwoLobby({ vip = false, name, gender, onGender, onClose, onPick,
         </div>
         <div className="lobby-panel">
           <div className="lobby-info">
-            {vip && <div className="vip-chat-tag">💬 {t("vipChatGame")}</div>}
+            {vip && <div className="vip-chat-tag">🎙️ {t("vipVoiceTag")}</div>}
             {ids.length === 1 ? (
               <div className="vip-single">{t("entry")} <Chips amount={tb.entry} /> → {t("toWinner")} <Chips amount={winnerPrize(tb)} /></div>
             ) : (

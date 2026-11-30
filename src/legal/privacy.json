@@ -1,7 +1,7 @@
 {
   "tr": {
     "title": "Word Okey Gizlilik Politikası",
-    "updated": "Yürürlük tarihi: 23 Kasım 2026",
+    "updated": "Yürürlük tarihi: 30 Kasım 2026",
     "intro": "Bu politika, Word Okey oyununu (web sürümü, Android ve iOS uygulamaları) kullanırken hangi kişisel verilerinin işlendiğini, ne amaçla kullanıldığını, kimlerle paylaşıldığını ve haklarını açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma metni yerine de geçer.",
     "sections": [
       {
@@ -16,7 +16,8 @@
         "items": [
           "Senin verdiğin bilgiler: oyuncu adın; e-postayla giriş yaparsan e-posta adresin (şifren yalnızca giriş hizmetinde şifrelenmiş olarak tutulur, biz göremeyiz); Facebook ile giriş yaparsan Facebook'un paylaştığı ad ve hesap kimliği; isteğe bağlı cinsiyet tercihin; Şikayet / Öneri bölümünden gönderdiğin mesajlar.",
           "Oyun sırasında oluşan bilgiler: hesap kimliğin, oyun istatistiklerin (galibiyet, yenilgi, en iyi kelimeler), çip bakiyen ve çip hareketlerin, gönderdiğin ve aldığın hediyeler, arkadaş listen, arkadaşlık istekleri ve masa davetlerin, oturduğun masalar.",
-          "VIP Oda sohbeti: yazdığın mesajlar; gönderen hesap, oyuncu adı, masa ve zaman bilgisiyle birlikte. Filtreye takılan mesajlar ihlal kaydı olarak ayrıca tutulur.",
+          "Sosyete sohbeti: yazdığın mesajlar; gönderen hesap, oyuncu adı, masa ve zaman bilgisiyle birlikte. Filtreye takılan mesajlar ihlal kaydı olarak ayrıca tutulur.",
+          "VIP Oda sesli sohbeti: konuşmalar kaydedilmez ve sunucumuzdan geçmez; ses, iki oyuncu da mikrofonunu açtığında doğrudan iki cihaz arasında şifreli iletilir. Bağlantıyı kurmak için gereken kısa teknik bilgiler (ağ adresi adayları) masanın kaydında oyun süresince tutulur. Mikrofon iznini yalnızca 🎤 düğmesine bastığında isteriz; telefon ayarlarından istediğin an geri alabilirsin.",
           "Şikâyetler: bir oyuncuyu şikâyet ettiğinde ya da şikâyet edildiğinde, şikâyet kaydı ve o masadaki son mesajlar.",
           "Otomatik toplanan bilgiler: IP adresin, bağlantı ve son görülme zamanların (çevrimiçi durumu için).",
           "Satın almalar: VIP üyelik ve çip satın alımları Google Play veya App Store üzerinden yapılır. Kart ve ödeme bilgilerin bize gelmez; yalnızca satın alma kaydı (ürün, tarih, sipariş numarası) tutulur.",
@@ -27,7 +28,7 @@
         "h": "3. Bilgileri ne için kullanıyoruz",
         "items": [
           "Oyunu sunmak: hesabını açmak, seni masalara ve rakiplere eşleştirmek, çiplerini, hediyelerini ve VIP üyeliğini yönetmek.",
-          "Sosyal özellikler: arkadaş listesi, çevrimiçi durumu, masa davetleri ve VIP Oda sohbeti.",
+          "Sosyal özellikler: arkadaş listesi, çevrimiçi durumu, masa davetleri, Sosyete sohbeti ve VIP Oda sesli sohbeti.",
           "Güvenlik ve adil oyun: hile, dolandırıcılık ve kötüye kullanımı önlemek; küfür, hakaret ve yasa dışı içeriği filtrelemek; şikâyetleri incelemek; kuralları ihlal eden hesapları kısıtlamak.",
           "Yasal yükümlülükler: 5651 sayılı Kanun başta olmak üzere mevzuatın gerektirdiği kayıtları tutmak ve yetkili makamların taleplerini karşılamak.",
           "Destek ve geliştirme: Şikayet / Öneri mesajlarını yanıtlamak, hataları düzeltmek ve oyunu iyileştirmek.",
@@ -46,7 +47,7 @@
       {
         "h": "5. Kimlerle paylaşıyoruz",
         "items": [
-          "Diğer oyuncular: oyuncu adın, profil harfin, VIP rozetin, masadaki puanların ve istatistiklerin masadaki oyunculara; çevrimiçi ve masada olma durumun arkadaşlarına görünür. VIP Oda mesajlarını yalnızca o masadaki oyuncular görür.",
+          "Diğer oyuncular: oyuncu adın, profil harfin, VIP rozetin, masadaki puanların ve istatistiklerin masadaki oyunculara; çevrimiçi ve masada olma durumun arkadaşlarına görünür. Sosyete mesajlarını yalnızca o masadaki oyuncular görür; VIP Oda sesli sohbetini yalnızca o masadaki rakibin duyar.",
           "Hizmet sağlayıcılar: oyunun altyapısı Google Firebase (kimlik doğrulama, veritabanı ve sunucu işlevleri) üzerinde çalışır; satın almalar Google Play / App Store tarafından işlenir; Facebook ile giriş yaparsan giriş Facebook üzerinden yapılır. Bu şirketler verileri yalnızca hizmetlerini sunmak için ve kendi gizlilik politikalarına uygun olarak işler.",
           "Yetkili makamlar: mahkeme, savcılık veya yetkili kurumlardan usulüne uygun bir talep gelirse ilgili kayıtlar bu makamlarla paylaşılır.",
           "Bunlar dışında verilerini kimseyle paylaşmayız, satmayız veya kiralamayız."
@@ -63,7 +64,7 @@
         "h": "7. Saklama süreleri",
         "items": [
           "Hesap bilgileri, istatistikler, çip ve hediye kayıtları: hesabın silinene kadar.",
-          "VIP Oda sohbet kayıtları: 2 yıl; süre dolunca otomatik silinir.",
+          "Sosyete sohbet kayıtları: 2 yıl; süre dolunca otomatik silinir.",
           "İhlal ve şikâyet kayıtları: inceleme süresince ve olası hukuki süreçlerin zamanaşımı süresi boyunca.",
           "Satın alma kayıtları: vergi ve ticari mevzuatın öngördüğü süre boyunca.",
           "Süresi dolan veriler silinir, yok edilir veya anonim hâle getirilir."
@@ -110,7 +111,7 @@
   },
   "en": {
     "title": "Word Okey Privacy Policy",
-    "updated": "Effective date: 23 November 2026",
+    "updated": "Effective date: 30 November 2026",
     "intro": "This policy explains which personal data is processed when you use Word Okey (web version, Android and iOS apps), why it is used, who it is shared with and what your rights are. It also serves as the privacy notice under the Turkish Personal Data Protection Law No. 6698 (KVKK).",
     "sections": [
       {
@@ -125,7 +126,8 @@
         "items": [
           "Information you give us: your player name; your e-mail address if you sign in with e-mail (your password is kept encrypted by the sign-in service and we cannot see it); the name and account ID shared by Facebook if you sign in with Facebook; your optional gender preference; messages you send through the Feedback section.",
           "Information created while playing: your account ID, game statistics (wins, losses, best words), chip balance and chip transactions, gifts sent and received, friends list, friend requests and table invitations, tables you sat at.",
-          "VIP Room chat: the messages you write, together with the sending account, player name, table and time. Messages caught by the filter are also kept as violation records.",
+          "High Society chat: the messages you write, together with the sending account, player name, table and time. Messages caught by the filter are also kept as violation records.",
+          "VIP Room voice chat: conversations are not recorded and do not pass through our servers; audio goes directly and encrypted between the two devices once both players turn on their microphones. The short technical details needed to set up the connection (network address candidates) are kept with the table record during the game. We only ask for microphone permission when you tap 🎤, and you can withdraw it at any time in your phone settings.",
           "Reports: when you report a player or are reported, the report and the latest messages at that table.",
           "Automatically collected information: your IP address, connection and last-seen times (for online status).",
           "Purchases: VIP membership and chips are bought through Google Play or the App Store. Your card and payment details never reach us; we only keep the purchase record (product, date, order number).",
@@ -136,7 +138,7 @@
         "h": "3. How we use it",
         "items": [
           "Providing the game: creating your account, matching you with tables and opponents, managing your chips, gifts and VIP membership.",
-          "Social features: friends list, online status, table invitations and VIP Room chat.",
+          "Social features: friends list, online status, table invitations, High Society chat and VIP Room voice chat.",
           "Safety and fair play: preventing cheating, fraud and abuse; filtering profanity, insults and illegal content; reviewing reports; restricting accounts that break the rules.",
           "Legal obligations: keeping the records required by law (including Turkish Law No. 5651) and responding to requests from competent authorities.",
           "Support and improvement: answering feedback, fixing bugs and improving the game.",
@@ -155,7 +157,7 @@
       {
         "h": "5. Who we share it with",
         "items": [
-          "Other players: your player name, profile letter, VIP badge, scores and statistics are visible to players at your table; your online and at-table status is visible to your friends. VIP Room messages are seen only by the players at that table.",
+          "Other players: your player name, profile letter, VIP badge, scores and statistics are visible to players at your table; your online and at-table status is visible to your friends. High Society messages are seen only by the players at that table; VIP Room voice chat is heard only by your opponent at that table.",
           "Service providers: the game runs on Google Firebase (authentication, database and server functions); purchases are processed by Google Play / the App Store; if you sign in with Facebook, sign-in happens through Facebook. These companies process data only to provide their services and under their own privacy policies.",
           "Authorities: if a court, prosecutor or competent authority makes a lawful request, the relevant records are shared with them.",
           "Apart from this we do not share, sell or rent your data to anyone."
@@ -172,7 +174,7 @@
         "h": "7. Retention",
         "items": [
           "Account data, statistics, chip and gift records: until your account is deleted.",
-          "VIP Room chat logs: 2 years, then deleted automatically.",
+          "High Society chat logs: 2 years, then deleted automatically.",
           "Violation and report records: during the review and for the limitation period of any legal proceedings.",
           "Purchase records: for the period required by tax and commercial law.",
           "Expired data is deleted, destroyed or anonymised."
