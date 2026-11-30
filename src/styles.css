@@ -1939,3 +1939,7 @@ button.next-continue { min-width: 12em; }
 .profile-gift { display: inline-flex; align-items: center; gap: 2px; font-size: 1rem; }
 .profile-gift b { font-size: 0.8rem; color: #ffd54f; }
 button.profile-gifts-convert { width: auto; padding: 6px 14px; }
+/* Rakibin profil kartı: sessize al · şikayet et · engelle */
+.seat-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+.seat-actions button { width: auto; padding: 6px 12px; font-size: 0.9rem; }
+.seat-actions button.danger-item { background: #8e1b1b; color: #fff; }
