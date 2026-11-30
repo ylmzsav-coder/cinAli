@@ -47,10 +47,15 @@ async function fresh(browser, device, opts = {}) {
 const bal = async (p) => JSON.parse(await p.evaluate(() => localStorage.getItem("cinali.wallet"))).balance;
 const game = async (p) => JSON.parse(await p.evaluate(() => localStorage.getItem("cinali.game") || "null"));
 const toHub = async (p) => {
-  await p.evaluate(() => localStorage.removeItem("cinali.game"));
-  await p.reload(); await W(p, 500);
-  if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap();
-  await W(p, 400);
+  // Yavaş makinede (CI) açılış ekranı ya da kaydedilmiş oyun geç gelebilir: menü görünene kadar birkaç kez dene
+  for (let k = 0; k < 3; k++) {
+    await p.evaluate(() => localStorage.removeItem("cinali.game"));
+    await p.reload(); await W(p, 500);
+    await p.locator(".splash-hit, .hub-main").first().waitFor({ timeout: 5000 }).catch(() => {});
+    if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap();
+    await W(p, 400);
+    if (await p.locator(".hub-main").count()) return;
+  }
 };
 
 /** Üst çubuktaki öğeler birbirinin üstüne biniyor mu. */
