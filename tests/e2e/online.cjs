@@ -355,8 +355,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       const [ln, mn] = NAMES[k];
       const L = await player(browser, ln), M = await player(browser, mn);
       for (const p of [L, M]) {
-        // Çarli %31, Fifty Cent %50, Sosyete %76 şartı için başarı oranı %90
-        await p.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
+        // Seviye sınırı: her masaya kendi seviyesinin oranı (Çayhane %20, Çarli %40, Fifty Cent %60, Sosyete %90)
+        await p.evaluate((st) => window.__woTest.call("testSetStats", st), { Çayhane: { played: 10, won: 2 }, Çarli: { played: 10, won: 4 }, "Fifty Cent": { played: 10, won: 6 }, Sosyete: { played: 10, won: 9 } }[room.name]);
         await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
         await p.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-30"));
         await W(p, 800);

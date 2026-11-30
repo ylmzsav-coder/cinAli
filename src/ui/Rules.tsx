@@ -39,6 +39,7 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
     t("rule_sosyete_chat"),
     t("rule_rate_ozel"),
     t("rule_rate_carli"),
+    t("rule_rate_high"),
     t("rule_leaders"),
     t("rule_chat"),
     t("rule_friends"),
