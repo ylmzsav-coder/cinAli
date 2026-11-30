@@ -88,3 +88,25 @@ export const convertGift = onCall(async (req) => {
     return { ok: true, chips };
   });
 });
+
+/** Çipe dönüştürülmemiş bütün hediyeleri tek seferde dönüştür (her biri değerinin %80'i). */
+export const convertAllGifts = onCall(async (req) => {
+  const uid = uidOf(req);
+  return db.runTransaction(async (t) => {
+    const [snap, w] = await Promise.all([
+      t.get(userRef(uid).collection("gifts").where("converted", "==", false).limit(200)),
+      t.get(walletRef(uid)),
+    ]);
+    const wallet = w.data() as WalletDoc | undefined;
+    if (!wallet) return fail("noWallet");
+    if (snap.empty) return { ok: true, chips: 0, count: 0 };
+    let chips = 0;
+    const now = Date.now();
+    for (const d of snap.docs) {
+      chips += convertValue({ value: d.data().value as number });
+      t.update(d.ref, { converted: true, convertedAt: now });
+    }
+    applyTx(t, uid, wallet, chips, "hediye-cip", `hepsi:${snap.size}`);
+    return { ok: true, chips, count: snap.size };
+  });
+});

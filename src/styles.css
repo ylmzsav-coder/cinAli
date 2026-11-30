@@ -1932,3 +1932,10 @@ button.next-continue { min-width: 12em; }
 .hub-left { justify-content: flex-start; }
 /* Sosyete: fötr şapka simgesi */
 .hub .usta-hub .top-hat { font-size: 1.15em; line-height: 1; }
+/* Profil kartı: hediye vitrini ve "Hediyeleri çipe dönüştür" */
+.profile-gifts { margin: 10px 0; padding: 10px 12px; border-radius: 12px; background: rgba(0, 0, 0, 0.2); border: 1px solid rgba(255, 213, 79, 0.35); text-align: center; }
+.profile-gifts-head { font-weight: 800; margin-bottom: 6px; }
+.profile-gifts-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 8px; }
+.profile-gift { display: inline-flex; align-items: center; gap: 2px; font-size: 1rem; }
+.profile-gift b { font-size: 0.8rem; color: #ffd54f; }
+button.profile-gifts-convert { width: auto; padding: 6px 14px; }

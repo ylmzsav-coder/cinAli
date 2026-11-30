@@ -13,6 +13,7 @@ export interface ReceivedGift {
 
 export const sendGiftTo = (toUid: string, giftId: string, tableId?: string) => call("sendGift", { toUid, giftId, tableId });
 export const convertGift = (id: string) => call<{ ok: boolean; chips: number }>("convertGift", { id });
+export const convertAllGifts = () => call<{ ok: boolean; chips: number; count: number }>("convertAllGifts", {});
 
 export async function myGifts(): Promise<ReceivedGift[]> {
   const u = await currentUser();
