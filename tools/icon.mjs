@@ -1,5 +1,5 @@
 /**
- * Uygulama simgesi (özgün çizim): yeşil zemin, beyaz taşın üstünde yan yana A (yeşil), B (sarı), C (kırmızı);
+ * Uygulama simgesi (özgün çizim): yeşil zemin, beyaz taşın üstünde yan yana A (yeşil), B (mavi), C (kırmızı);
  * altında WORD, en altta OKEY. public/icon.svg, web simgeleri ve Android mipmap'leri üretir.
  * Kullanım: node tools/icon.mjs
  */
@@ -16,7 +16,7 @@ const content = `
   <rect x="86" y="58" width="340" height="150" rx="26" fill="#fbf3df" stroke="#c9b98f" stroke-width="7"/>
   <rect x="90" y="190" width="332" height="14" rx="6" fill="#8c7b52"/>
   <text x="155" y="172" font-family="${FONT}" font-size="118" font-weight="900" text-anchor="middle" fill="#2e7d32">A</text>
-  <text x="256" y="172" font-family="${FONT}" font-size="118" font-weight="900" text-anchor="middle" fill="#e8a000">B</text>
+  <text x="256" y="172" font-family="${FONT}" font-size="118" font-weight="900" text-anchor="middle" fill="#1565c0">B</text>
   <text x="357" y="172" font-family="${FONT}" font-size="118" font-weight="900" text-anchor="middle" fill="#c62828">C</text>
   <!-- WORD (beyaz), altında OKEY (altın) -->
   <text x="256" y="314" font-family="${FONT}" font-size="88" font-weight="900" letter-spacing="7" text-anchor="middle" fill="#ffffff" stroke="#0a3a24" stroke-width="6" paint-order="stroke">WORD</text>
