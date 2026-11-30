@@ -1893,3 +1893,7 @@ button.wordnum-chip.light i { font-style: normal; font-size: 0.75rem; background
 button.next-continue { min-width: 12em; }
 /* Ana menü: yasal bağlantılar sayfanın solundan başlar */
 .hub .legal-links.terms-link { justify-content: flex-start; margin: 6px 0 0; padding-left: 0; width: 100%; }
+/* Yönetici paneli: üst satırda, dil seçicilerin hemen yanında */
+.hub-top .lang-bar { flex-wrap: nowrap; }
+.hub-top button.admin-top { width: auto; flex: none; padding: 5px 10px; font-size: 0.85rem; min-height: 34px; border-radius: 10px; background: #263238; color: #fff; border: 1px solid #ffd54f; white-space: nowrap; }
+@media (max-width: 800px) { .hub-top button.admin-top { padding: 4px 7px; font-size: 0.76rem; } }

@@ -191,6 +191,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               {PLAYABLE_LANGS.map((c) => <option key={c} value={c}>{LANGS[c].name}</option>)}
             </select>
           </label>
+          {/* Yönetici paneli (yalnızca sahip modunda): üstte, dil seçicilerin yanında */}
+          {isOwner() && <button type="button" className="admin-top" onClick={onAdmin}>🛡️ Yönetici paneli</button>}
         </div>
         <div className="daily-slot">
         <button type="button" className="big feedback-top" onClick={() => setFeedbackOpen(true)}>✉️ {t("feedback")}</button>
@@ -428,8 +430,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
         <button type="button" className="link small" onClick={onCommunity}>{t("communityLink")}</button>
         <span aria-hidden>·</span>
         <button type="button" className="link small" onClick={onPrivacy}>{t("privacyLink")}</button>
-        {/* Yönetici paneli (yalnızca sahip modunda) yasal bağlantılarla aynı satırda */}
-        {isOwner() && <><span aria-hidden>·</span><button type="button" className="link small admin-link" onClick={onAdmin}>🛡️ Yönetici paneli</button></>}
       </div>
       <p className="muted small legal" onClick={() => {
         // Sahip (kontrol) modu: sürüm yazısına 7 kez dokun
