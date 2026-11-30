@@ -50,6 +50,7 @@ import { type Gift } from "../economy/gifts";
 import { GiftIcon } from "./GiftIcon";
 import { wallet } from "../economy/wallet";
 import { Slots, groupsOf, initialSlots, moveGroup, moveTile, syncSlots } from "./rack";
+import { TopHatIcon } from "./TopHat";
 
 const ME = 0;
 const SPEED_MS = { yavas: 1100, normal: 650, hizli: 250 } as const;
@@ -1031,7 +1032,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         {/* Menü bağlantısı yalnızca "Oyundan çık" yokken (el bittiğinde, izlerken) */}
         {!(onLeave && !handOver) && <button type="button" className="link" onClick={onExit}>{t("menu")}</button>}
         <div className="title">
-          {tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && "🎩 "}{tableId?.startsWith("vip") && "👑 "}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}
+          {tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1em" />{" "}</>}{tableId?.startsWith("vip") && "👑 "}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}
         </div>
         <div className="topbar-center">
           {onLeave && !handOver && (

@@ -12,6 +12,7 @@ import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
 import { DiceIcon } from "./Dice";
 import { TeapotIcon } from "./Teapot";
+import { TopHatIcon } from "./TopHat";
 
 /** Bekleme süresi: bu sürede gelen olmazsa boş koltuklara bilgisayar oyuncuları oturur. */
 const WAIT_SECONDS = 10;
@@ -139,7 +140,7 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
       <div className="lobby-felt">
         <button type="button" className="leave-round" onClick={onClose}>{t("leaveTableShort")}</button>
         <div className="seat-top vip-search-seat">
-          {cayhane ? <><TeapotIcon size="1.5em" /> {t("playCaylak")}</> : carli ? <><DiceIcon size="1.5em" /> {t("carliTitle")}</> : <><span className="vip-radar small" aria-hidden><span>🎩</span></span> {t("playUsta")}</>}
+          {cayhane ? <><TeapotIcon size="1.5em" /> {t("playCaylak")}</> : carli ? <><DiceIcon size="1.5em" /> {t("carliTitle")}</> : <><span className="vip-radar small" aria-hidden><span><TopHatIcon size="1em" /></span></span> {t("playUsta")}</>}
         </div>
         <div className="lobby-me">
           <Avatar name={name} seat={0} size="md" vip={wallet.isVip()} rate={myRate().rate} />
