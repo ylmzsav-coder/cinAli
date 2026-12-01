@@ -15,7 +15,7 @@
   --danger: #e2574c;
   --c-kirmizi: #c62828;
   --c-mavi: #1565c0;
-  --c-sari: #c78a00;
+  --c-sari: #ef6c00; /* turuncu (eski adıyla "sarı" taşlar) */
   --c-siyah: #1d1d1d;
   --tile-w: clamp(30px, 10.6vw, 48px);
   --tile-sm: clamp(22px, 7vw, 30px);

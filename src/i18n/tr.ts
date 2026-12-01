@@ -683,7 +683,7 @@ const tr = {
 
   color_kirmizi: "Kırmızı",
   color_mavi: "Mavi",
-  color_sari: "Sarı",
+  color_sari: "Turuncu",
   color_siyah: "Siyah",
 
   // Kural hataları
