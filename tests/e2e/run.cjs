@@ -683,6 +683,18 @@ for (const tb of TABLES) {
       check("Sosyete düğmesi: 'Ücretsiz sohbet' yazısı tam ortada, 'Sosyete' yazısı ortaya yakın", Math.abs(pos.chatText) <= 2 && Math.abs(pos.name) <= 8, JSON.stringify(pos));
       await h.context().close();
     }
+    // Fifty Cent: menüde "Ücretsiz sohbet" etiketi; ilk girişte sohbet kuralları
+    {
+      const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
+      const tag = await h.locator(".ozel-hub .chat-tag").innerText().catch(() => "");
+      await h.evaluate(() => localStorage.removeItem("wordokey.vipTerms"));
+      await h.locator(".ozel-hub").tap(); await W(h, 400);
+      const rules = await h.locator(".vip-terms").innerText().catch(() => "");
+      await h.locator(".vip-terms .primary").tap().catch(() => {}); await W(h, 400);
+      const lobbyTag = await h.locator(".vip-chat-tag").innerText().catch(() => "");
+      check("Fifty Cent: menüde 'Ücretsiz sohbet' etiketi, ilk girişte sohbet kuralları, lobide 'Sohbetli oyun'", /ÜCRETSİZ SOHBET|Ücretsiz sohbet/.test(tag) && /Fifty Cent sohbet kuralları/.test(rules) && /Sohbetli oyun/.test(lobbyTag), JSON.stringify({ tag, rules: rules.slice(0, 40), lobbyTag }));
+      await h.context().close();
+    }
     // El açma sayacı: ıstakanın solunda Sosyete'de 128, diğer masalarda 101
     for (const [name, need] of [["Sosyete 100", "128"], ["Çayhane 25", "101"], ["Fifty Cent 100", "101"]]) {
       const h = await fresh(browser, "Pixel 7 landscape");
@@ -690,7 +702,7 @@ for (const tb of TABLES) {
       const shown = (await h.locator(".rack-need b").innerText().catch(() => "")).trim();
       const saved = await game(h);
       check(`El açma sayacı (${name}): ıstakada ${need} yazıyor`, shown === need && String(saved?.state.openNeed ?? 101) === need, `ekranda ${shown}, oyunda ${saved?.state.openNeed ?? 101}`);
-      if (name === "Sosyete 100") await h.screenshot({ path: process.env.SHOT128 || "sosyete128.png" });
+      if (name === "Sosyete 100" && process.env.SHOT128) await h.screenshot({ path: process.env.SHOT128 });
       await h.context().close();
     }
     // Seviye sınırı: oyuncu kendi seviyesinin masasında ve bir alt grupta oynar
@@ -877,8 +889,16 @@ for (const tb of TABLES) {
     check("Sosyete oyununda serbest yazı kutusu var (yetişkin)", (await p.locator(".chat-panel input, .chat-text input, input[type=text]").count()) > 0);
     check("tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
     await p.context().close();
-    // Fifty Cent ve Çayhane'de serbest yazı yok (yalnızca hazır mesaj ve emoji)
-    for (const tb of [TABLES.find((x) => x.name === "Fifty Cent 100"), TABLES[0]]) {
+    // Fifty Cent'te (yetişkin) serbest yazı kutusu var
+    {
+      const q = await fresh(browser, "Pixel 7 landscape");
+      await TABLES.find((x) => x.name === "Fifty Cent 100").open(q); await W(q, 1500);
+      await q.locator(".chat-room-btn").first().tap().catch(() => {}); await W(q, 400);
+      check("Fifty Cent: serbest yazı kutusu var (yetişkin)", (await q.locator(".chat-input input").count()) === 1);
+      await q.context().close();
+    }
+    // Çayhane'de serbest yazı yok (yalnızca hazır mesaj ve emoji)
+    for (const tb of [TABLES[0]]) {
       const q = await fresh(browser, "Pixel 7 landscape");
       await tb.open(q); await W(q, 1500);
       await q.locator(".chat-room-btn").first().tap().catch(() => {}); await W(q, 400);

@@ -218,6 +218,7 @@ export function TwoLobby({ vip = false, name, gender, onGender, onClose, onPick,
         <div className="lobby-panel">
           <div className="lobby-info">
             {vip && <div className="vip-chat-tag">🎙️ {t("vipVoiceTag")}</div>}
+            {!vip && <div className="vip-chat-tag">💬 {t("sosyeteChat")}</div>}
             {ids.length === 1 ? (
               <div className="vip-single">{t("entry")} <Chips amount={tb.entry} /> → {t("toWinner")} <Chips amount={winnerPrize(tb)} /></div>
             ) : (

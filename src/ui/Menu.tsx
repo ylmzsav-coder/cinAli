@@ -137,6 +137,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
       .finally(() => { refillBusy.current = false; });
   }, [refillAt, now, refillFailed]);
   const [closeAsk, setCloseAsk] = useState(false);
+  // Fifty Cent sohbet kuralları (ilk girişte, Sosyete gibi)
+  const [ozelTerms, setOzelTerms] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   // Liderlik tabloları (Profilim ve Kumbara'nın altındaki iki düğme)
   const [leaders, setLeaders] = useState<LeaderKind | null>(null);
@@ -248,6 +250,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               onPick={(tb, mode) => { setVipLobby(false); onTwo(tb, mode); }}
               onSeek={(tb, want) => { setVipLobby(false); onSitTable(tb, want); }} />
           )}
+          {ozelTerms && <VipTermsModal room="fifty" onAccept={() => { setOzelTerms(false); setOzelOpen(true); }} onClose={() => setOzelTerms(false)} onRead={() => { setOzelTerms(false); onTerms(); }} onPrivacy={() => { setOzelTerms(false); onPrivacy(); }} onCommunity={() => { setOzelTerms(false); onCommunity(); }} />}
           {sosyeteTerms && <VipTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
           {vipTerms && <VipTermsModal onAccept={() => { setVipTerms(false); setVipLobby(true); }} onClose={() => setVipTerms(false)} onRead={() => { setVipTerms(false); onTerms(); }} onPrivacy={() => { setVipTerms(false); onPrivacy(); }} onCommunity={() => { setVipTerms(false); onCommunity(); }} />}
           {vipOpen && <VipModal onClose={() => setVipOpen(false)} onSubscribed={() => setTimeout(() => { setVipOpen(false); openVipLobby(); }, 1200)} />}
@@ -346,7 +349,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             </button>
           </div>
           <div className="hub-row">
-            <button type="button" className="big ozel-hub caylak-hub" onClick={() => setOzelOpen(true)}>
+            <button type="button" className="big ozel-hub caylak-hub" onClick={() => (isAdult() && !vipTermsAccepted() ? setOzelTerms(true) : setOzelOpen(true))}>
+              <span className="sosyete-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden>💬</span><span className="chat-text">{t("sosyeteChatTag")}</span></small></span>
               <span className="ozel-top"><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("ozelShort")}</span>
               <span className="ozel-rate">{t("rateTag", { n: tableById("ozel2")!.minRate ?? 50 })}</span>
             </button>

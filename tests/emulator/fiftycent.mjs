@@ -1,6 +1,6 @@
 // Emülatöre karşı Fifty Cent'in üç masası: 100 → 200, 1.000 → 2.000, 10.000 → 20.000 (iki kişilik).
 // Başarı oranı şartı %50, rastgele oyuncu, arkadaşla (davet kodu), bilgisayara karşı, ödül, iade,
-// toplam kazanılan çip, sohbet yok, farklı girişler karışmaz.
+// toplam kazanılan çip, ücretsiz yazılı sohbet, farklı girişler karışmaz.
 // node tests/emulator/fiftycent.mjs
 import { initializeApp } from "firebase/app";
 import { connectAuthEmulator, getAuth, signInAnonymously } from "firebase/auth";
@@ -51,7 +51,7 @@ for (const [type, entry, prize] of TYPES) {
   let t = await tbl(A, ja.tableId);
   check(`Fifty Cent ${entry}: rastgele iki oyuncu aynı masada, oyun hemen başladı (2 insan, bilgisayar yok)`, ja.tableId === jb.tableId && t.status === "playing" && t.seats.length === 2 && t.seats.every((x) => !x.bot), `${t.status} · ${t.seats.map((x) => x.name).join(" vs ")}`);
   check(`Fifty Cent ${entry}: giriş ${entry} alındı`, (await A.balance()) === a0 - entry && (await B.balance()) === b0 - entry);
-  check(`Fifty Cent ${entry}: sohbet yok`, (await err(A.call("sendText", { tableId: ja.tableId, text: "merhaba", uiLang: "tr" }))).code === "chatVipOnly");
+  check(`Fifty Cent ${entry}: ücretsiz yazılı sohbet var`, (await err(A.call("sendText", { tableId: ja.tableId, text: "merhaba", uiLang: "tr" }))).code === "BAŞARI");
   await A.call("testRunTimeouts", { tableId: ja.tableId, winnerUid: B.uid });
   t = await tbl(A, ja.tableId);
   check(`Fifty Cent ${entry}: kazanan ${prize} aldı, kaybeden 0`, t.payouts[B.uid] === prize && t.payouts[A.uid] === 0 && (await B.balance()) === b0 - entry + prize && (await A.balance()) === a0 - entry, JSON.stringify(t.payouts));
@@ -63,8 +63,10 @@ for (const [type, entry, prize] of TYPES) {
   t = await tbl(A, p.tableId);
   check(`Fifty Cent ${entry}: arkadaşla (davet kodu) iki kişi oynuyor`, t.private === true && t.status === "playing" && t.seats.length === 2 && t.seats.every((x) => !x.bot));
   const a1 = await A.balance(), b1 = await B.balance();
-  await A.call("testRunTimeouts", { tableId: p.tableId });
-  check(`Fifty Cent ${entry}: kimse bitiremeyince ${entry} iade (sohbetsiz masa)`, (await A.balance()) === a1 + entry && (await B.balance()) === b1 + entry);
+  // Sohbetli masa: kimse bitiremeyince iade, oyuncu sıralarının en az yarısını kendisi oynadıysa yapılır.
+  // A sıralarını kendisi oynadı (iade alır), B hiç oynamadı (sohbet edip süreye bıraktı: iade yok)
+  await A.call("testRunTimeouts", { tableId: p.tableId, manualFor: { uid: A.uid, turns: 1000 } });
+  check(`Fifty Cent ${entry}: kimse bitiremeyince kendi oynayana ${entry} iade, hiç oynamayana iade yok (sohbetli masa)`, (await A.balance()) === a1 + entry && (await B.balance()) === b1, JSON.stringify([(await A.balance()) - a1, (await B.balance()) - b1]));
   // Bilgisayara karşı: beklemeden başlar
   const c0 = await A.balance();
   const jc = await A.call("joinTable", { type, lang, name: A.name });

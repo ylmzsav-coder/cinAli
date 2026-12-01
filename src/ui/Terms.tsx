@@ -30,8 +30,8 @@ export function LegalOverlay({ kind, onClose }: { kind: LegalKind; onClose: () =
   return <div className="legal-overlay"><Terms kind={kind} onBack={onClose} /></div>;
 }
 
-export function VipTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommunity, room = "vip" }: { onAccept: () => void; onClose: () => void; onRead: () => void; onPrivacy?: () => void; onCommunity?: () => void; room?: "vip" | "sosyete" }) {
-  const title = room === "sosyete" ? t("sosyeteTermsTitle") : t("vipTermsTitle");
+export function VipTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommunity, room = "vip" }: { onAccept: () => void; onClose: () => void; onRead: () => void; onPrivacy?: () => void; onCommunity?: () => void; room?: "vip" | "sosyete" | "fifty" }) {
+  const title = room === "sosyete" ? t("sosyeteTermsTitle") : room === "fifty" ? t("fiftyTermsTitle") : t("vipTermsTitle");
   return (
     <div className="modal-bg" onClick={onClose}>
       <div className="modal vip-terms" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={title}>
@@ -47,7 +47,7 @@ export function VipTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommunit
               <li>🔇 {t("vipTermsVoice2")}</li>
             </>
           )}
-          <li>🔞 {room === "sosyete" ? t("sosyeteTerms5") : t("vipTerms5")}</li>
+          <li>🔞 {room === "sosyete" ? t("sosyeteTerms5") : room === "fifty" ? t("fiftyTerms5") : t("vipTerms5")}</li>
         </ul>
         <div className="legal-links">
           <button type="button" className="link" onClick={onRead}>{t("termsOnly")}</button>

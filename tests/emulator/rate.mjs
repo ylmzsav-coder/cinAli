@@ -114,7 +114,9 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
     const cj = await C.call("joinTable", { type, lang: "fr", name: "Cem" });
     await C.call("startTable", { tableId: cj.tableId });
     const r = await err(C.call("sendText", { tableId: cj.tableId, text: "merhaba", uiLang: "tr" }));
-    check(`Yetişkin oyuncu ${type === "caylak" ? "Çayhane'de" : "Teke Tek'te"} yazışamaz (sohbet yok)`, r.code === "chatVipOnly", JSON.stringify(r));
+    // Çayhane'de serbest yazışma yok; Fifty Cent'te (%50+) var
+    if (type === "caylak") check("Yetişkin oyuncu Çayhane'de yazışamaz (sohbet yok)", r.code === "chatVipOnly", JSON.stringify(r));
+    else check("Yetişkin oyuncu Fifty Cent'te yazışabilir (ücretsiz sohbet)", r.code === "BAŞARI", JSON.stringify(r));
   }
 }
 // 8) Teke Tek giriş şartı: başarı oranı en az %50 (açık masa, özel masa kurma ve davetle katılma)

@@ -802,8 +802,8 @@ describe("Sosyete giriş şartı (başarı oranı)", () => {
       expect([tb.players ?? 4, tb.minWord, isChatType(id), turnFor(tb)], id).toEqual([4, 3, false, 38]);
     }
   });
-  it("serbest sohbet yalnızca VIP (ücretli) ve Sosyete'de (ücretsiz); Teke Tek ve Çayhane'de yok", () => {
-    expect(TABLES.filter((x) => isChatType(x.id)).map((x) => x.id)).toEqual(["usta", "usta2", "usta5", "vip2"]);
+  it("serbest sohbet VIP (ücretli), Sosyete ve Fifty Cent'te (ücretsiz); Çayhane ve Çarli'de yok", () => {
+    expect(TABLES.filter((x) => isChatType(x.id)).map((x) => x.id)).toEqual(["usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b", "vip2"]);
   });
 });
 
