@@ -60,7 +60,7 @@ const es: Messages = {
   feedback: "Quejas / Sugerencias",
   wordNumTitle: "Valor raíz de las palabras",
   wordNumIntro: "Cada letra cuenta tantos trazos de lápiz como se necesitan para escribirla. Se suman las cifras del total hasta quedar una: ese es el valor raíz de la palabra.",
-  wordNumPlaceholder: "Escribe una palabra…",
+  wordNumPlaceholder: "Descubre el número del destino de tu nombre…",
   wordNumRoot: "Valor raíz",
   wordNumSpace: "Espacio y luz: 18 palabras, todas 7",
   wordNumGroupSpace: "Las seis del espacio: todas 16",

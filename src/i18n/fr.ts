@@ -60,7 +60,7 @@ const fr: Messages = {
   feedback: "Avis / Suggestion",
   wordNumTitle: "Valeur racine des mots",
   wordNumIntro: "Chaque lettre compte autant de traits de stylo qu’il en faut pour l’écrire. On additionne les chiffres du total jusqu’à n’en garder qu’un : c’est la valeur racine du mot.",
-  wordNumPlaceholder: "Écris un mot…",
+  wordNumPlaceholder: "Découvre le nombre du destin de ton prénom…",
   wordNumRoot: "Valeur racine",
   wordNumSpace: "Espace et lumière : 18 mots, tous 7",
   wordNumGroupSpace: "Les six de l’espace : tous 16",
