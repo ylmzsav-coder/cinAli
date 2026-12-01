@@ -1802,6 +1802,8 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .wordnum-root b { font-size: 2.6rem; line-height: 1.05; }
 .wordnum-h { margin: 4px 0 8px; }
 .wordnum-energy { margin-top: 0; }
+.wordnum-energy tr.wordnum-alpha td { font-size: 0.85em; color: #cfe3d8; background: rgba(0, 0, 0, 0.18); border-top: none; cursor: default; }
+.wordnum-energy tr:not(.wordnum-alpha) td { border-bottom: none; }
 .wordnum-energy-note { margin: 6px 0 12px; font-style: italic; }
 .wordnum-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .wordnum-table th, .wordnum-table td { border: 1px solid rgba(128, 128, 128, 0.35); padding: 8px 6px; text-align: center; }

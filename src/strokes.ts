@@ -32,6 +32,15 @@ export function wordNumber(word: string) {
 /** Uzayla ilgili altı kelime: hepsi 16 hareket, sayısı 7. */
 export const SPACE_WORDS = ["ZAMAN", "GALAKSİ", "GÜNEŞ", "DÜNYA", "EVREN", "KAİNAT"];
 
+/** Türk alfabesindeki sırası (A=1 … Z=29): oyundaki harf değeri. */
+const TR_ALPHABET = [..."ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"];
+export function alphaNumber(word: string) {
+  const letters = strokeLetters(word);
+  const parts = letters.map((l) => TR_ALPHABET.indexOf(l) + 1);
+  const total = parts.reduce((s, n) => s + n, 0);
+  return { letters, parts, total, root: digitalRoot(total) };
+}
+
 /** Şimşek üçlüsü: üçü de 17 hareket, kök değeri 8 (birbiriyle ilgili üç kelimede aynı kök: 81'de 1 ihtimal). */
 export const ENERGY_WORDS = ["ŞİMŞEK", "YILDIRIM", "ENERJİ"];
 

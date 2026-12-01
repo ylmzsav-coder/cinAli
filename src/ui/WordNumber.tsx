@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
-import { ENERGY_WORDS, LIGHT_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
+import { ENERGY_WORDS, alphaNumber, LIGHT_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo } from "./StrokeDemo";
 
 /** Kayıtlı liste: kök değeri 7 olan bütün sözlük kelimeleri (tools/kok7.ts üretir). */
@@ -113,17 +113,22 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
         </thead>
         <tbody>
-          {ENERGY_WORDS.map((w) => {
+          {ENERGY_WORDS.flatMap((w) => {
             const s = wordNumber(w);
-            return (
+            const a = alphaNumber(w);
+            return [
               <tr key={`e-${w}`} onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
-                <td><b>{w}</b></td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
-              </tr>
-            );
+                <td><b>{w}</b></td><td>✏️ {s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
+              </tr>,
+              // Aynı kelimenin harf değerleri (alfabe sırası: A=1 … Z=29)
+              <tr key={`a-${w}`} className="wordnum-alpha">
+                <td><small>{t("wordNumAlpha")}</small></td><td>🔤 {a.parts.join("+")}</td><td>{a.total}</td><td><b>{a.root}</b></td>
+              </tr>,
+            ];
           })}
         </tbody>
       </table>
-      <p className="muted small wordnum-energy-note">{t("wordNumEnergyNote")}</p>
+      <p className="muted small wordnum-energy-note">✏️ {t("wordNumEnergyNote")}<br />🔤 {t("wordNumEnergyAlphaNote", { roots: ENERGY_WORDS.map((w) => alphaNumber(w).root).join(", ") })}</p>
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
         {allOpen ? `✖ ${t("wordNumHide")}` : `7️⃣ ${t("wordNumAll")}`}
       </button>
