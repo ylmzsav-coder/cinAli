@@ -89,7 +89,7 @@ const tr = {
   wordNumGroupFish: "Balık 17'lisi: hepsi 17, kök değeri 8",
   wordNumGroupBird16: "Kuş 16'lısı: hepsi 16, kök değeri 7",
   wordNumGroupBird17: "Kuş 17'lisi: hepsi 17, kök değeri 8",
-  wordNumGroupLand16: "Kara 16'lısı: hepsi 16, kök değeri 7",
+  wordNumGroupLand16: "Kara 16'lısı: kök değeri 7",
   wordNumGroupLand17: "Kara 17'lisi: hepsi 17, kök değeri 8",
   wordNumSpaceNote: "Not: Uzay altılısında altı kelimenin kök değerinin aynı çıkma ihtimali 59.049'da 1'dir (yaklaşık %0,0017); toplamlarının da tam 16 olması yaklaşık 400.000'de 1'dir.",
   wordNumWord: "Kelime",

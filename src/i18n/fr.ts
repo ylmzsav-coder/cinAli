@@ -88,7 +88,7 @@ const fr: Messages = {
   wordNumGroupFish: "Les dix-sept des poissons : tous 17, valeur racine 8",
   wordNumGroupBird16: "Les seize des oiseaux : tous 16, valeur racine 7",
   wordNumGroupBird17: "Les dix-sept des oiseaux : tous 17, valeur racine 8",
-  wordNumGroupLand16: "Les seize de la terre : tous 16, valeur racine 7",
+  wordNumGroupLand16: "Les seize de la terre : valeur racine 7",
   wordNumGroupLand17: "Les dix-sept de la terre : tous 17, valeur racine 8",
   wordNumSpaceNote: "Remarque : la probabilité que les six mots de l’espace aient la même valeur racine est de 1 sur 59 049 (environ 0,0017 %) ; que les six totalisent exactement 16, d’environ 1 sur 400 000.",
   wordNumWord: "Mot",
