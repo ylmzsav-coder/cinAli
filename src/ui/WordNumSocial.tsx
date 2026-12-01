@@ -1,0 +1,102 @@
+import { useEffect, useState } from "react";
+import { errorText, formatNumber, t, uiLang } from "../i18n";
+import { CLOUD, call } from "../online/cloud";
+
+/** Kök Değeri sayfası: ❤️ Beğen | 💬 Yorum | 📤 Paylaş ve herkese açık yorumlar. */
+interface Comment { id: string; name: string; text: string; at: number; mine: boolean }
+interface Feed { likes: number; comments: number; liked: boolean; admin: boolean; list: Comment[] }
+
+export const WORDNUM_COMMENT_MAX = 200;
+const LIKE_KEY = "wordokey.wordnumLiked";
+
+export function WordNumSocial({ onShare }: { onShare: () => void }) {
+  const [feed, setFeed] = useState<Feed | null>(null);
+  // Çevrimdışı (sunucu yokken): beğeni yalnızca bu cihazda işaretlenir
+  const [localLiked, setLocalLiked] = useState(() => { try { return localStorage.getItem(LIKE_KEY) === "1"; } catch { return false; } });
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const [msg, setMsg] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const load = () => call<Feed>("wordNumFeed", {}).then(setFeed).catch(() => {});
+  useEffect(() => { if (CLOUD) void load(); }, []);
+
+  const liked = CLOUD ? !!feed?.liked : localLiked;
+  const like = async () => {
+    if (!CLOUD) {
+      const v = !localLiked;
+      setLocalLiked(v);
+      try { localStorage.setItem(LIKE_KEY, v ? "1" : "0"); } catch { /* yok */ }
+      return;
+    }
+    try {
+      const r = await call<{ likes: number; liked: boolean }>("wordNumLike", { on: !liked });
+      setFeed((f) => (f ? { ...f, likes: r.likes, liked: r.liked } : f));
+    } catch (e) { setMsg(errorText(e)); }
+  };
+  const send = async () => {
+    const v = text.trim();
+    if (!v || busy) return;
+    setBusy(true); setMsg(null);
+    try {
+      await call("wordNumComment", { text: v, uiLang: uiLang() });
+      setText("");
+      await load();
+    } catch (e) { setMsg(errorText(e)); }
+    setBusy(false);
+  };
+  const report = async (id: string) => {
+    try { await call("wordNumReport", { id }); setMsg(t("wordNumReported")); await load(); } catch (e) { setMsg(errorText(e)); }
+  };
+  const remove = async (id: string) => {
+    try { await call("wordNumDelete", { id }); await load(); } catch (e) { setMsg(errorText(e)); }
+  };
+
+  const count = (n: number | undefined) => (CLOUD && n ? <span className="wordnum-count-badge">{formatNumber(n)}</span> : null);
+  return (
+    <>
+      <div className="wordnum-social" role="group">
+        <button type="button" className={`wordnum-like-btn${liked ? " on" : ""}`} aria-pressed={liked} onClick={() => void like()}>
+          {liked ? "❤️" : "🤍"} {liked ? t("wordNumLiked") : t("wordNumLike")} {count(feed?.likes)}
+        </button>
+        <button type="button" className={`wordnum-comment-btn${open ? " on" : ""}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          💬 {t("wordNumComment")} {count(feed?.comments)}
+        </button>
+        <button type="button" className="wordnum-share-btn" onClick={onShare}>📤 {t("wordNumShare")}</button>
+      </div>
+      {msg && !open && <p className="muted small wordnum-social-msg" role="status">{msg}</p>}
+      {open && (
+        <section className="wordnum-comments" aria-label={t("wordNumCommentsTitle")}>
+          <h3 className="wordnum-h">💬 {t("wordNumCommentsTitle")}</h3>
+          {!CLOUD ? (
+            <p className="muted">{t("wordNumCommentsOffline")}</p>
+          ) : (
+            <>
+              <div className="wordnum-comment-form">
+                <textarea className="wordnum-comment-input" value={text} maxLength={WORDNUM_COMMENT_MAX} rows={2}
+                  placeholder={t("wordNumCommentPh")} aria-label={t("wordNumCommentPh")} onChange={(e) => setText(e.target.value)} />
+                <button type="button" className="primary wordnum-comment-send" disabled={busy || !text.trim()} onClick={() => void send()}>{t("wordNumSend")}</button>
+              </div>
+              <p className="muted small">{t("wordNumCommentRules", { n: WORDNUM_COMMENT_MAX })}</p>
+              {msg && <p className="wordnum-social-msg" role="status">{msg}</p>}
+              {feed && !feed.list.length && <p className="muted">{t("wordNumNoComments")}</p>}
+              <ul className="wordnum-comment-list">
+                {feed?.list.map((c) => (
+                  <li key={c.id} className={c.mine ? "mine" : ""}>
+                    <div className="wordnum-comment-head">
+                      <b>{c.name}</b>
+                      <small className="muted">{new Date(c.at).toLocaleDateString(uiLang())}</small>
+                      {!c.mine && <button type="button" className="link small wordnum-report" onClick={() => void report(c.id)} aria-label={t("wordNumReport")}>⚑ {t("wordNumReport")}</button>}
+                      {feed.admin && <button type="button" className="link small wordnum-remove" onClick={() => void remove(c.id)}>🗑 {t("wordNumDelete")}</button>}
+                    </div>
+                    <p>{c.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </section>
+      )}
+    </>
+  );
+}

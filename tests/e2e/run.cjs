@@ -487,6 +487,16 @@ for (const tb of TABLES) {
       await h.locator(".wordnum-share-btn").tap(); await W(h, 300);
       const shared = await h.evaluate(() => window.__shared || "");
       check("Kelimelerin Kök Değeri: Paylaş — uzay, ışık, enerji listeleri ve oyunun bağlantısı", /ZAMAN: 3\+3\+4\+3\+3 = 16 → 7/.test(shared) && /AMPER: .* → 7/.test(shared) && /ENERJİ: 4\+3\+4\+3\+1\+2 = 17 → 8/.test(shared) && /81'de 1/.test(shared) && /59\.049'da 1/.test(shared) && /kader sayısını öğren: https:\/\/ylmzsav-coder\.github\.io\/cinAli\//.test(shared), shared.split("\n").slice(0, 4).join(" / "));
+      // Beğen | Yorum | Paylaş: üç eşit parça; çevrimdışı beğeni bu cihazda işaretlenir, yorumlar "çevrimiçi açılınca"
+      const parts = await h.locator(".wordnum-social > button").evaluateAll((bs) => bs.map((b) => ({ t: b.textContent.trim(), w: Math.round(b.getBoundingClientRect().width), y: Math.round(b.getBoundingClientRect().top) })));
+      check("Kök Değeri: Beğen | Yorum | Paylaş üç eşit parça, aynı satırda", parts.length === 3 && /Beğen/.test(parts[0].t) && /Yorum/.test(parts[1].t) && /Paylaş/.test(parts[2].t) && Math.max(...parts.map((p) => p.w)) - Math.min(...parts.map((p) => p.w)) <= 1 && new Set(parts.map((p) => p.y)).size === 1, JSON.stringify(parts));
+      await h.locator(".wordnum-like-btn").tap(); await W(h, 150);
+      check("Kök Değeri: Beğen'e basınca 'Beğendin' (kalp dolar)", /❤️ Beğendin/.test(await h.locator(".wordnum-like-btn").innerText()) && (await h.locator(".wordnum-like-btn").getAttribute("aria-pressed")) === "true");
+      await h.locator(".wordnum-like-btn").tap(); await W(h, 150);
+      check("Kök Değeri: tekrar basınca beğeni geri alınır", /Beğen$/.test((await h.locator(".wordnum-like-btn").innerText()).trim()));
+      await h.locator(".wordnum-comment-btn").tap(); await W(h, 200);
+      check("Kök Değeri: Yorum paneli açılır (çevrimdışı: çevrimiçi açılınca görünecek)", /çevrimiçi oyun açılınca/.test(await h.locator(".wordnum-comments").innerText()));
+      await h.locator(".wordnum-comment-btn").tap(); await W(h, 150);
       // Klavye açılınca yazı kutusu ekranın üstüne kayar (klavyenin altında kalmaz)
       await h.evaluate(() => window.scrollTo(0, 0)); await W(h, 200);
       await h.locator(".wordnum-input").tap(); await W(h, 1000);

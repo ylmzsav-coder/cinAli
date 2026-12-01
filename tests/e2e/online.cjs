@@ -457,6 +457,39 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     for (const p of ps) await p.context().close();
   }
 
+  console.log("\n== Çevrimiçi: Kök Değeri sayfası — beğeni ve herkese açık yorumlar");
+  {
+    const A = await player(browser, "Yazar"), B = await player(browser, "Okur");
+    for (const p of [A, B]) { await p.locator(".wordnum-hub").tap(); await W(p, 400); }
+    await until(async () => /Beğen/.test(await A.locator(".wordnum-like-btn").innerText()), 10000);
+    await A.locator(".wordnum-like-btn").tap();
+    await until(async () => /Beğendin/.test(await A.locator(".wordnum-like-btn").innerText()), 10000);
+    await A.locator(".wordnum-comment-btn").tap();
+    await A.locator(".wordnum-comment-input").fill("Enerji üçlüsü çok güzel bir tespit!");
+    await A.locator(".wordnum-comment-send").tap();
+    const posted = await until(async () => /Enerji üçlüsü çok güzel/.test(await A.locator(".wordnum-comment-list").innerText().catch(() => "")), 15000);
+    check("yorum yazılır ve hemen listede görünür (adıyla)", posted && /Yazar/.test(await A.locator(".wordnum-comment-list li").first().innerText()));
+    await A.locator(".wordnum-comment-input").fill("bu ne amk");
+    await A.locator(".wordnum-comment-send").tap();
+    await until(async () => (await A.locator(".wordnum-comments .wordnum-social-msg").count()) > 0, 10000);
+    check("küfürlü yorum yayımlanmaz, uyarı çıkar", /hızlı|küfür/.test(await A.locator(".wordnum-comments .wordnum-social-msg").innerText()) && !/amk/.test(await A.locator(".wordnum-comment-list").innerText()), await A.locator(".wordnum-comments .wordnum-social-msg").innerText());
+    // Diğer oyuncu: sayfayı yeniden açınca beğeni sayısını ve yorumu görür
+    await B.reload(); await W(B, 800);
+    if (await B.locator(".splash-hit").count()) await B.locator(".splash-hit").tap();
+    await until(async () => (await B.locator(".wordnum-hub").count()) > 0, 15000);
+    await B.locator(".wordnum-hub").tap();
+    await until(async () => (await B.locator(".wordnum-like-btn .wordnum-count-badge").count()) > 0, 15000);
+    const likeTxt = await B.locator(".wordnum-like-btn").innerText(), comTxt = await B.locator(".wordnum-comment-btn").innerText();
+    check("diğer oyuncu beğeni ve yorum sayısını görür", /🤍 Beğen\s*[1-9]/.test(likeTxt) && /Yorum\s*[1-9]/.test(comTxt), `${likeTxt} | ${comTxt}`);
+    await B.locator(".wordnum-comment-btn").tap();
+    await until(async () => /Enerji üçlüsü çok güzel/.test(await B.locator(".wordnum-comment-list").innerText().catch(() => "")), 15000);
+    check("diğer oyuncu yorumu görür; başkasının yorumunda 'Şikâyet et' var", (await B.locator(".wordnum-comment-list li .wordnum-report").count()) > 0 && (await A.locator(".wordnum-comment-list li.mine .wordnum-report").count()) === 0);
+    await B.locator(".wordnum-comment-list li .wordnum-report").first().tap();
+    await until(async () => /Şikâyetin alındı/.test(await B.locator(".wordnum-comments").innerText()), 10000);
+    check("şikâyet alındı mesajı", true);
+    check("tarayıcı hatası yok", !A.errors.length && !B.errors.length, [...A.errors, ...B.errors].slice(0, 2).join(" | "));
+    for (const p of [A, B]) await p.context().close();
+  }
 
   await browser.close();
   console.log(fails ? `\n✗ ${fails} DENETİM BAŞARISIZ` : "\nHEPSİ GEÇTİ");

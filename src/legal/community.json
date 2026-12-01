@@ -17,7 +17,8 @@
       { "h": "3. Küfür ve müstehcenlik yok", "items": [
         "Küfürlü ve hakaretli mesajlar otomatik olarak engellenir; üç denemede sohbetin 10 dakika kapanır.",
         "Cinsel içerikli, müstehcen mesajlar ve adlar yasaktır.",
-        "Oyuncu adın küfür veya bağlantı içeremez; içerirse otomatik olarak \"Misafir\" adı verilir."
+        "Oyuncu adın küfür veya bağlantı içeremez; içerirse otomatik olarak \"Misafir\" adı verilir.",
+        "Kelimelerin Kök Değeri sayfasındaki yorumlar herkese açıktır: aynı kurallar orada da geçerlidir. Küfürlü, hakaretli ya da bağlantı içeren yorumlar yayımlanmaz; üç farklı oyuncunun şikâyet ettiği yorum gizlenir ve incelenir."
       ] },
       { "h": "4. Yasa dışı içeriğe sıfır tolerans", "items": [
         "Uyuşturucu, silah, yasa dışı bahis/kumar ya da başka bir suçla ilgili konuşmak, bunların alım-satımını teklif etmek kesinlikle yasaktır.",
@@ -78,7 +79,8 @@
       { "h": "3. No swearing or obscenity", "items": [
         "Profane and insulting messages are blocked automatically; after three attempts your chat is disabled for 10 minutes.",
         "Sexual or obscene messages and names are forbidden.",
-        "Your player name may not contain profanity or links; if it does, a \"Guest\" name is given automatically."
+        "Your player name may not contain profanity or links; if it does, a \"Guest\" name is given automatically.",
+        "Comments on the Root Value of Words page are public: the same rules apply there. Comments with swearing, insults or links are not published; a comment reported by three different players is hidden and reviewed."
       ] },
       { "h": "4. Zero tolerance for illegal content", "items": [
         "Talking about drugs, weapons, illegal betting/gambling or any other crime, or offering to buy or sell them, is strictly forbidden.",
