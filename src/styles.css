@@ -2008,3 +2008,9 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .rate-card-title { font-size: 0.78rem; }
 .rate-card-tier { font-size: 0.88rem; }
 .rate-card-hint { font-size: 0.7rem; }
+/* Profilim ve Kumbara aynı boyda: yan yana iki eşit kart */
+.hub-me { align-items: stretch; flex-wrap: nowrap; }
+.hub-me > .hub-rate, .hub-me > .kumbara-balance { flex: 1 1 0; min-width: 0; max-width: 200px; box-sizing: border-box; }
+.hub-me > .hub-rate { justify-content: center; padding: 4px 8px; font-size: 1.08em; }
+.hub-me { width: min(100%, 370px); }
+.hub-me > .hub-rate, .hub-me > .kumbara-balance { flex: 0 0 calc(50% - 5px); max-width: none; }
