@@ -13,6 +13,7 @@ import { openNeedOf,
   TableWord,
   WordSpec,
   colorWinOf,
+  COLOR_WIN_ENABLED,
   dealHand,
   discardTile,
   drawFromDeck,
@@ -982,7 +983,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const myTotal = totals(state);
   const result = state.lastResult;
   const handOver = state.phase === "handOver" || state.phase === "gameOver";
-  const colorNow = me.opened ? colorWinOf(me) : null;
+  const colorNow = COLOR_WIN_ENABLED && me.opened ? colorWinOf(me) : null;
   const dragTiles = drag?.active ? (drag.kind === "tile" ? drag.ids.map((id) => tileById.get(id)).filter((x): x is Tile => !!x) : []) : [];
   const draggingTile = !!drag?.active && drag.kind === "tile";
   const showExtendZones = draggingTile && canPlay && me.opened && !me.pairs;

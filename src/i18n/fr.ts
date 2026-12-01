@@ -788,7 +788,6 @@ const fr: Messages = {
   "log.openedPairs": "{name} joue les paires : {words}",
   "log.pairFinished": "{name} a fini en paires !",
   "log.pairColorFinished": "{name} a fini en paires d'une seule couleur !",
-  rule_color: "Finition couleur : si toutes les tuiles posées par le joueur qui termine sont de la même couleur (le joker va avec toutes), c'est une Finition couleur ; à la table à jetons, elle rapporte un bonus égal à la mise.",
   rule_timer: "Temps de jeu : à toutes les tables (Salon de thé, Çarli, Fifty Cent, Haute Société, Salon VIP) et en Entraînement, chaque coup dispose de {n} secondes. Le temps s’affiche sur le cadre : vert, jaune, rouge. À la fin du temps, une tuile est piochée si ce n’est pas fait et une tuile est défaussée automatiquement.",
   rule_winner: "Gagnant : le premier joueur qui termine toutes les tuiles de son chevalet gagne (comme à l’okey classique). Les points ne désignent pas le gagnant ; ils indiquent seulement le score de la partie. Chacun paie la mise de la table et le gagnant remporte le gain de la table (voir le tableau ci-dessous).",
   howTitle: "Commandes",

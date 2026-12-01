@@ -795,7 +795,6 @@ const tr = {
   "log.openedPairs": "{name} çifte gitti: {words}",
   "log.pairFinished": "{name} eli çiftle bitirdi!",
   "log.pairColorFinished": "{name} eli tek renk çiftle bitirdi!",
-  rule_color: "Renk Bitirme: Bitiren oyuncunun yere koyduğu taşların hepsi aynı renkteyse (joker her renge uyar) Renk Bitirme olur; çipli masada giriş ücreti kadar ikramiye çip kazandırır.",
   rule_timer: "Hamle süresi: Bütün masalarda (Çayhane, Çarli, Fifty Cent, Sosyete, VIP Oda) ve Pratik'te her hamle için {n} saniye vardır. Süre çerçevede gösterilir: yeşil, sarı, kırmızı. Süre bitince taş çekilmediyse desteden çekilir ve ıstakadan bir taş otomatik atılır.",
   rule_winner: "Kazanan: Istakasındaki taşları ilk bitiren oyuncu kazanır (normal okeydeki gibi). Puanlar kazananı belirlemez; yalnızca oyunun skorunu gösterir. Her oyuncu masanın giriş ücretini öder, kazanan masanın ödülünü alır (aşağıdaki tabloya bakın).",
   howTitle: "Nasıl oynanır?",

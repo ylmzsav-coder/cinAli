@@ -788,7 +788,6 @@ const en: Messages = {
   "log.openedPairs": "{name} went for pairs: {words}",
   "log.pairFinished": "{name} finished with pairs!",
   "log.pairColorFinished": "{name} finished with pairs, all one colour!",
-  rule_color: "Colour Finish: if every tile the finishing player laid is the same colour (jokers match any colour), it's a Colour Finish; at the chip table it earns bonus chips equal to the entry fee.",
   rule_timer: "Move timer: at every table (Tea House, Çarli, Fifty Cent, High Society, VIP Room) and in Practice each move has {n} seconds. The time is shown on the frame: green, yellow, red. When time runs out, a tile is drawn from the deck if you haven't drawn, and a tile is discarded from your rack automatically.",
   rule_winner: "Winner: The first player to finish all the tiles on their rack wins (just like regular okey). Points don't decide the winner; they only show the game's score. Each player pays the table's entry fee and the winner takes the table's prize (see the table below).",
   howTitle: "Controls",

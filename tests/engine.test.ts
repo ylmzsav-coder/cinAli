@@ -198,7 +198,7 @@ describe("kurallar", () => {
     expect(gameWinners(g)).toEqual([]);
   });
 
-  it("son taşı atan biter; Renk Bitirme algılanır; puan açtığı kadar, diğerleri elde kalanı eksi alır", () => {
+  it("son taşı atan biter; Renk Bitirme kaldırıldı (ikramiye yok); puan açtığı kadar, diğerleri elde kalanı eksi alır", () => {
     const kalem = tiles("KALEM");
     const cay = tiles("ÇAY");
     const tuz = tiles("TUZ");
@@ -208,9 +208,9 @@ describe("kurallar", () => {
     expect(colorWinOf(o.players[o.current])).toBe("siyah");
     o = discardTile(o, last.id);
     expect(o.lastResult?.winner).toBe(s.current);
-    expect(o.lastResult?.colorWin).toBe("siyah");
+    expect(o.lastResult?.colorWin).toBe(null); // tek renk bitirse de Renk Bitirme yok
     const laid = wordValue("KALEM") + wordValue("ÇAY") + wordValue("TUZ");
-    expect(o.lastResult?.scores[s.current]).toBe(laid + RULES.colorWinBonus);
+    expect(o.lastResult?.scores[s.current]).toBe(laid + RULES.winBonus);
     // diğerleri hiç açmadı: yalnızca elde kalan harflerin değeri eksi (okey 0)
     o.lastResult!.scores.forEach((sc, i) => i !== s.current && expect(sc).toBe(-rackValue(o.players[i])));
   });
