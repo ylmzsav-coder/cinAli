@@ -586,7 +586,7 @@ const tr = {
   restoreNone: "Geri yüklenecek satın alma bulunamadı.",
   vipAutoRenew: "VIP haftalık abonelik: {price} / hafta. Ödeme, satın alma onayıyla Google Play veya App Store hesabından alınır. Abonelik, dönem bitmeden en az 24 saat önce iptal edilmezse otomatik yenilenir. Aboneliğini mağaza hesap ayarlarından yönetebilir ve iptal edebilirsin; iptal mevcut dönemin sonunda geçerli olur, kullanılmayan süre iade edilmez.",
   ageTitle: "Doğum yılın nedir?",
-  ageWhy: "Word Okey 13 yaş ve üzeri içindir. VIP Oda sohbeti 18 yaş ve üzeri içindir. Bu bilgi yalnızca yaş sınırları için kullanılır.",
+  ageWhy: "Word Okey 15 yaş ve üzeri içindir. VIP Oda sohbeti 18 yaş ve üzeri içindir. Bu bilgi yalnızca yaş sınırları için kullanılır.",
   ageSelect: "Yıl seç",
   ageTooYoungTitle: "Üzgünüz",
   ageTooYoung: "Word Okey {n} yaşından küçükler için uygun değildir.",

@@ -328,7 +328,12 @@ for (const tb of TABLES) {
     check("18 yaş altı VIP odaya giremez", (await p.locator(".vip-lobby").count()) === 0);
     await p.evaluate(() => { localStorage.setItem("wordokey.birthYear", "2016"); localStorage.removeItem("wordokey.account"); sessionStorage.clear(); }); await p.reload(); await W(p, 500);
     await p.locator(".login-guest").tap(); await W(p, 300);
-    check("13 yaş altı oyuna giremez", (await p.locator(".age-gate").count()) === 1 && (await p.locator(".hub-right").count()) === 0);
+    check("15 yaş altı oyuna giremez", (await p.locator(".age-gate").count()) === 1 && (await p.locator(".hub-right").count()) === 0);
+    // 14 yaşındaki oyuncu da giremez (yaş sınırı 15)
+    const y14 = new Date().getFullYear() - 14;
+    await p.evaluate((y) => { localStorage.setItem("wordokey.birthYear", String(y)); localStorage.removeItem("wordokey.account"); sessionStorage.clear(); }, y14); await p.reload(); await W(p, 500);
+    await p.locator(".login-guest").tap(); await W(p, 300);
+    check("14 yaşındaki oyuncu da oyuna giremez (sınır 15)", (await p.locator(".age-gate").count()) === 1 && /15/.test(await p.locator(".age-gate").innerText()) && (await p.locator(".hub-right").count()) === 0);
     // Yeni oyuncu: giriş → yaş → Gizlilik Politikası ve Hizmet Şartları onayı → oyun
     await p.evaluate(() => { localStorage.removeItem("wordokey.birthYear"); localStorage.removeItem("wordokey.account"); localStorage.removeItem("wordokey.legalConsent"); sessionStorage.clear(); }); await p.reload(); await W(p, 500);
     await p.locator(".login-guest").tap(); await W(p, 300);

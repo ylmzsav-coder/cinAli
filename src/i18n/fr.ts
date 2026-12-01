@@ -582,7 +582,7 @@ const fr: Messages = {
   restoreNone: "Aucun achat à restaurer.",
   vipAutoRenew: "Abonnement VIP hebdomadaire : {price} / semaine. Le paiement est prélevé sur ton compte Google Play ou App Store. L’abonnement se renouvelle automatiquement sauf résiliation au moins 24 h avant la fin de la période. Gère-le ou résilie-le dans les réglages du store ; la résiliation prend effet à la fin de la période en cours, sans remboursement du temps non utilisé.",
   ageTitle: "Quelle est ton année de naissance ?",
-  ageWhy: "Word Okey est destiné aux 13 ans et plus. Le chat du salon VIP est réservé aux 18 ans et plus. Cette information sert uniquement aux limites d’âge.",
+  ageWhy: "Word Okey est destiné aux 15 ans et plus. Le chat du salon VIP est réservé aux 18 ans et plus. Cette information sert uniquement aux limites d’âge.",
   ageSelect: "Choisir l’année",
   ageTooYoungTitle: "Désolé",
   ageTooYoung: "Word Okey ne convient pas aux moins de {n} ans.",

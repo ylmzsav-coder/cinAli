@@ -1,11 +1,11 @@
 /**
  * Yaş kapısı: girişte doğum yılı bir kez sorulur.
- *  - 13 yaşından küçükler oyuna giremez (Gizlilik Politikası, mağaza kuralları);
+ *  - 15 yaşından küçükler oyuna giremez (Gizlilik Politikası, mağaza kuralları);
  *  - 18 yaşından küçükler VIP Oda'ya (serbest sohbet) giremez.
  * Beyan esaslıdır; sunucuya yalnızca "18+ mı" bilgisi gönderilir (heartbeat).
  */
 const KEY = "wordokey.birthYear";
-export const MIN_AGE = 13;
+export const MIN_AGE = 15;
 export const ADULT_AGE = 18;
 
 export function birthYear(): number | null {

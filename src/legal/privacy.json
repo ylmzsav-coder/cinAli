@@ -88,7 +88,7 @@
       {
         "h": "10. Çocuklar",
         "items": [
-          "Word Okey 13 yaşından küçükler için tasarlanmamıştır ve 13 yaşından küçüklerden bilerek kişisel veri toplamayız. Böyle bir durumu fark edersek ilgili verileri sileriz.",
+          "Word Okey 15 yaşından küçükler için tasarlanmamıştır ve 15 yaşından küçüklerden bilerek kişisel veri toplamayız. Böyle bir durumu fark edersek ilgili verileri sileriz.",
           "VIP Oda sohbeti 18 yaşından büyükler içindir. 18 yaşından küçükler uygulamayı ebeveyn veya vasilerinin izniyle kullanmalıdır."
         ]
       },
@@ -198,7 +198,7 @@
       {
         "h": "10. Children",
         "items": [
-          "Word Okey is not designed for children under 13 and we do not knowingly collect personal data from them. If we learn that we have, we delete it.",
+          "Word Okey is not designed for children under 15 and we do not knowingly collect personal data from them. If we learn that we have, we delete it.",
           "VIP Room chat is for people aged 18 and over. Under-18s should use the app with the permission of a parent or guardian."
         ]
       },
