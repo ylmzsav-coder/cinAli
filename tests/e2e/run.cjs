@@ -482,6 +482,11 @@ for (const tb of TABLES) {
     {
       const h = await fresh(browser, "Pixel 7 landscape");
       await h.locator(".wordnum-hub").tap(); await W(h, 300);
+      // Paylaş: uzay, ışık ve enerji listeleri (hesaplarıyla) ve oyunun bağlantısı paylaşılır
+      await h.evaluate(() => { navigator.share = async (d) => { window.__shared = d.text; }; });
+      await h.locator(".wordnum-share-btn").tap(); await W(h, 300);
+      const shared = await h.evaluate(() => window.__shared || "");
+      check("Kelimelerin Kök Değeri: Paylaş — uzay, ışık, enerji listeleri ve oyunun bağlantısı", /ZAMAN: 3\+3\+4\+3\+3 = 16 → 7/.test(shared) && /AMPER: .* → 7/.test(shared) && /ENERJİ: 4\+3\+4\+3\+1\+2 = 17 → 8/.test(shared) && /81'de 1/.test(shared) && /59\.049'da 1/.test(shared) && /kader sayısını öğren: https:\/\/ylmzsav-coder\.github\.io\/cinAli\//.test(shared), shared.split("\n").slice(0, 4).join(" / "));
       // Klavye açılınca yazı kutusu ekranın üstüne kayar (klavyenin altında kalmaz)
       await h.evaluate(() => window.scrollTo(0, 0)); await W(h, 200);
       await h.locator(".wordnum-input").tap(); await W(h, 1000);

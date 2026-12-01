@@ -1,6 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
+import { Capacitor } from "@capacitor/core";
+import { Share } from "@capacitor/share";
 import { ENERGY_WORDS, LIGHT_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo } from "./StrokeDemo";
 
@@ -42,6 +44,36 @@ function Breakdown({ word }: { word: string }) {
 }
 
 const STEP = 600;
+const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
+
+/** Paylaşılacak metin: sayfadaki bütün özel listeler (uzay, ışık, enerji; yeni eklenen gruplar da kendiliğinden girer). */
+export function wordNumShareText(): string {
+  const line = (w: string) => { const s = wordNumber(w); return `${w}: ${s.parts.join("+")} = ${s.total} → ${s.root}`; };
+  const groups: [string, string[], string?][] = [
+    [`🌌 ${t("wordNumGroupSpace")}`, SPACE_WORDS, t("wordNumSpaceNote")],
+    [`💡 ${t("wordNumGroupLight")}`, LIGHT_WORDS],
+    [`⚡ ${t("wordNumGroupEnergy")}`, ENERGY_WORDS, t("wordNumEnergyNote")],
+  ];
+  return [
+    `🔢 ${t("wordNumTitle")} — Word Okey`,
+    t("wordNumShareIntro"),
+    ...groups.map(([h, ws, note]) => ["", h, ...ws.map(line), ...(note ? [note] : [])].join("\n")),
+    "",
+    `${t("wordNumShareCta")} ${SHARE_LINK}`,
+  ].join("\n");
+}
+
+/** Telefonda paylaşım menüsü (WhatsApp, Instagram …); olmazsa panoya kopyalar. */
+async function shareText(text: string): Promise<"shared" | "copied" | "cancel"> {
+  try {
+    if (Capacitor.isNativePlatform()) { await Share.share({ title: "Word Okey", text, dialogTitle: t("wordNumShare") }); return "shared"; }
+    if (navigator.share) { await navigator.share({ title: "Word Okey", text }); return "shared"; }
+    await navigator.clipboard.writeText(text);
+    return "copied";
+  } catch {
+    return "cancel";
+  }
+}
 const SPACE = new Set(SPACE_WORDS);
 const SPECIAL = new Set([...SPACE_WORDS, ...LIGHT_WORDS]);
 
@@ -92,6 +124,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
     window.visualViewport?.addEventListener("resize", lift);
     return () => { timers.forEach(clearTimeout); window.visualViewport?.removeEventListener("resize", lift); };
   }, [typing]);
+  const [copied, setCopied] = useState(false);
+  const share = async () => { if ((await shareText(wordNumShareText())) === "copied") setCopied(true); };
   const hasResult = wordNumber(word).letters.length > 0;
   return (
     <div className={`page wordnum-page${typing ? " wordnum-typing" : ""}`}>
@@ -137,6 +171,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
         </tbody>
       </table>
       <p className="muted small wordnum-energy-note">{t("wordNumEnergyNote")}</p>
+      <button type="button" className="big wordnum-share-btn" onClick={() => void share()}>📤 {t("wordNumShare")}</button>
+      {copied && <p className="muted small wordnum-copied" role="status">✅ {t("copied")}</p>}
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
         {allOpen ? `✖ ${t("wordNumHide")}` : `7️⃣ ${t("wordNumAll")}`}
       </button>
