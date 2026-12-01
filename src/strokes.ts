@@ -32,7 +32,7 @@ export function wordNumber(word: string) {
 /** Uzayla ilgili altı kelime: hepsi 16 hareket, sayısı 7. */
 export const SPACE_WORDS = ["ZAMAN", "GALAKSİ", "GÜNEŞ", "DÜNYA", "EVREN", "KAİNAT"];
 
-/** Şimşek üçlüsü: üçü de 17 hareket, kök değeri 8 (birbiriyle ilgili üç kelimede aynı kök: 81'de 1 ihtimal). */
+/** Enerji üçlüsü: üçü de 17 hareket, kök değeri 8 (birbiriyle ilgili üç kelimede aynı kök: 81'de 1 ihtimal). */
 export const ENERGY_WORDS = ["ŞİMŞEK", "YILDIRIM", "ENERJİ"];
 
 /** Işıkla ilgili on iki kelime: hepsinin kök değeri 7 (ELEKTİRİK ve AMPÜL öğretmenin yazılışıyla; GÜNEŞ uzay altılısında). */

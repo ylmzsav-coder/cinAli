@@ -66,7 +66,7 @@ const tr = {
   wordNumSpace: "Uzay ve ışık: 18 kelime, hepsi 7",
   wordNumGroupSpace: "Uzay altılısı: hepsi 16",
   wordNumGroupLight: "Işık 12'lisi",
-  wordNumGroupEnergy: "Şimşek üçlüsü: hepsi 17, kök değeri 8",
+  wordNumGroupEnergy: "Enerji üçlüsü: hepsi 17, kök değeri 8",
   wordNumEnergyNote: "Not: Birbiriyle ilgili üç kelimenin kök değerinin aynı çıkma ihtimali 81'de 1'dir (yaklaşık %1,2).",
   wordNumSpaceNote: "Not: Uzay altılısında altı kelimenin kök değerinin aynı çıkma ihtimali 59.049'da 1'dir (yaklaşık %0,0017); toplamlarının da tam 16 olması yaklaşık 400.000'de 1'dir.",
   wordNumWord: "Kelime",
