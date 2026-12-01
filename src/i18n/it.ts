@@ -67,6 +67,7 @@ const it: Messages = {
   wordNumGroupLight: "Le dodici della luce",
   wordNumGroupEnergy: "Il trio del fulmine: tutte 17, valore radice 8",
   wordNumEnergyNote: "Nota: la probabilità che tre parole collegate abbiano lo stesso valore radice è di 1 su 81 (circa 1,2%).",
+  wordNumSpaceNote: "Nota: la probabilità che le sei parole dello spazio abbiano lo stesso valore radice è di 1 su 59.049 (circa 0,0017%); che tutte e sei sommino esattamente 16, di circa 1 su 400.000.",
   wordNumWord: "Parola",
   wordNumStrokes: "Tratti",
   wordNumTotal: "Totale",
