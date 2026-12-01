@@ -641,6 +641,7 @@ const fr: Messages = {
   rateBadgeLabel: "TAUX DE VICTOIRE",
   rateTag: "Taux de victoire {n} %",
   sosyeteChatTag: "Chat gratuit",
+  sosyeteVoiceTag: "Chat vocal gratuit",
   sosyeteChat: "Partie avec chat · gratuit",
   rule_sosyete_chat: "La Haute Société est une table avec chat : les joueurs ayant un taux de victoire d’au moins 76 % peuvent discuter gratuitement entre eux à la table, sans abonnement VIP. Un filtre anti-grossièretés, anti-insultes et anti-contenu illégal s’applique et les messages sont enregistrés. Le chat est réservé aux 18 ans et plus.",
   rateBlockTitleOzel: "Tu ne peux pas t’asseoir à la table Fifty Cent",

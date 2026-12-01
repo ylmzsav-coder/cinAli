@@ -641,6 +641,7 @@ const de: Messages = {
   rateBadgeLabel: "SIEGQUOTE",
   rateTag: "Siegquote {n} %",
   sosyeteChatTag: "Gratis-Chat",
+  sosyeteVoiceTag: "Gratis-Sprachchat",
   sosyeteChat: "Spiel mit Chat · kostenlos",
   rule_sosyete_chat: "Schickeria ist ein Chat-Tisch: Spieler mit einer Siegquote ab 76 % können am Tisch kostenlos miteinander chatten, ohne VIP-Mitgliedschaft. Ein Filter gegen Schimpfwörter, Beleidigungen und illegale Inhalte ist aktiv, Nachrichten werden protokolliert. Chatten ab 18.",
   rateBlockTitleOzel: "Du kannst nicht am Fifty-Cent-Tisch sitzen",

@@ -641,6 +641,7 @@ const en: Messages = {
   rateBadgeLabel: "WIN RATE",
   rateTag: "Win rate {n}%",
   sosyeteChatTag: "Free chat",
+  sosyeteVoiceTag: "Free voice chat",
   sosyeteChat: "Chat game · free",
   rule_sosyete_chat: "High Society is a chat table: players with a win rate of 76% or more can chat with each other at the table for free, no VIP membership needed. A profanity, insult and illegal-content filter applies and messages are logged. Chatting is for adults (18+).",
   rateBlockTitleOzel: "You can't sit at the Fifty Cent table",
