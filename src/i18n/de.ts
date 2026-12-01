@@ -65,6 +65,8 @@ const de: Messages = {
   wordNumSpace: "Weltraum und Licht: 18 Wörter, alle 7",
   wordNumGroupSpace: "Die Weltraum-Sechs: alle 16",
   wordNumGroupLight: "Die Licht-Zwölf",
+  wordNumGroupEnergy: "Das Blitz-Trio: alle 17, Wurzelwert 8",
+  wordNumEnergyNote: "Hinweis: Die Wahrscheinlichkeit, dass drei verwandte Wörter denselben Wurzelwert haben, liegt bei 1 zu 81 (etwa 1,2 %).",
   wordNumWord: "Wort",
   wordNumStrokes: "Striche",
   wordNumTotal: "Summe",

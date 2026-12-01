@@ -65,6 +65,8 @@ const en: Messages = {
   wordNumSpace: "Space and light: 18 words, all 7",
   wordNumGroupSpace: "The space six: all 16",
   wordNumGroupLight: "The light twelve",
+  wordNumGroupEnergy: "The lightning three: all 17, root value 8",
+  wordNumEnergyNote: "Note: the chance that three related words share the same root value is 1 in 81 (about 1.2%).",
   wordNumWord: "Word",
   wordNumStrokes: "Strokes",
   wordNumTotal: "Total",

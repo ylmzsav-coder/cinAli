@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
-import { LIGHT_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
+import { ENERGY_WORDS, LIGHT_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo } from "./StrokeDemo";
 
 /** Kayıtlı liste: kök değeri 7 olan bütün sözlük kelimeleri (tools/kok7.ts üretir). */
@@ -107,6 +107,23 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           ])}
         </tbody>
       </table>
+      <h3 className="wordnum-h">⚡ {t("wordNumGroupEnergy")}</h3>
+      <table className="wordnum-table wordnum-energy">
+        <thead>
+          <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
+        </thead>
+        <tbody>
+          {ENERGY_WORDS.map((w) => {
+            const s = wordNumber(w);
+            return (
+              <tr key={`e-${w}`} onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
+                <td><b>{w}</b></td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      <p className="muted small wordnum-energy-note">{t("wordNumEnergyNote")}</p>
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
         {allOpen ? `✖ ${t("wordNumHide")}` : `7️⃣ ${t("wordNumAll")}`}
       </button>

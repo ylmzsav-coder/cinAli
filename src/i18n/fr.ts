@@ -65,6 +65,8 @@ const fr: Messages = {
   wordNumSpace: "Espace et lumière : 18 mots, tous 7",
   wordNumGroupSpace: "Les six de l’espace : tous 16",
   wordNumGroupLight: "Les douze de la lumière",
+  wordNumGroupEnergy: "Le trio de l’éclair : tous 17, valeur racine 8",
+  wordNumEnergyNote: "Remarque : la probabilité que trois mots liés aient la même valeur racine est de 1 sur 81 (environ 1,2 %).",
   wordNumWord: "Mot",
   wordNumStrokes: "Traits",
   wordNumTotal: "Total",
