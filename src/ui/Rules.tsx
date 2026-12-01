@@ -1,6 +1,6 @@
-import { RULES, jokerRackValue } from "../game/engine";
+import { RULES } from "../game/engine";
 import { SOSYETE_OPEN_NEED, TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
-import { LangCode, alphabet, gameLang } from "../game/lang";
+import { LangCode, gameLang } from "../game/lang";
 import { JOKER_COUNT, letterTileTotal, letterValue } from "../game/tiles";
 import { t } from "../i18n";
 import { TABLE_TURN_SECONDS } from "../economy/config";
@@ -29,7 +29,6 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
     t("rule_after"),
     t("rule_joker"),
     t("rule_finish"),
-    t("rule_score", { win: RULES.winBonus, joker: jokerRackValue(), top: alphabet()[alphabet().length - 1] }),
     t("rule_color", { score: RULES.colorWinBonus }),
     t("rule_timer", { n: TABLE_TURN_SECONDS }),
     t("rule_winner"),

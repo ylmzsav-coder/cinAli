@@ -786,7 +786,6 @@ const de: Messages = {
   "log.openedPairs": "{name} spielt auf Paare: {words}",
   "log.pairFinished": "{name} hat mit Paaren beendet!",
   "log.pairColorFinished": "{name} hat mit Paaren in einer Farbe beendet!",
-  rule_score: "Wertung: Der Wert jedes Wortes, das du auslegst, wird dir gutgeschrieben; Buchstaben, die du an fremde Wörter anlegst, zählen ebenfalls für dich. Am Spielende verlieren Spieler mit Steinen auf der Hand den Wert ihrer restlichen Buchstaben (ein Joker auf der Hand zählt wie der höchste Buchstabe {top}: −{joker}). Das Beenden selbst bringt keine Zusatzpunkte. Beispiel: Du hast Wörter im Wert von 174 ausgelegt, 40 Punkte bleiben auf der Hand: 174 − 40 = 134.",
   rule_color: "Farbfinish: Haben alle Steine, die der beendende Spieler ausgelegt hat, dieselbe Farbe (Joker passen zu jeder Farbe), ist es ein Farbfinish; am Chip-Tisch bringt es Bonus-Chips in Höhe des Einsatzes.",
   rule_timer: "Zugzeit: An allen Tischen (Teehaus, Çarli, Fifty Cent, Schickeria, VIP-Raum) und im Training hat jeder Zug {n} Sekunden. Die Zeit wird am Rahmen angezeigt: grün, gelb, rot. Läuft sie ab, wird – falls noch nicht gezogen – ein Stein vom Stapel gezogen und automatisch ein Stein abgelegt.",
   rule_winner: "Gewinner: Wer als Erster alle Steine seines Bretts ausspielt, gewinnt (wie beim normalen Okey). Die Punkte entscheiden nicht über den Sieg; sie zeigen nur den Spielstand. Jeder zahlt den Einsatz des Tisches, der Gewinner erhält den Preis des Tisches (siehe Tabelle unten).",
