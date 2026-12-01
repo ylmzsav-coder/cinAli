@@ -765,7 +765,7 @@ const pt: Messages = {
   rule_turn: "Vez: compre uma peça do monte ou pegue a descartada pelo jogador à sua esquerda, jogue e descarte uma peça.",
   rule_word: "Palavra: palavras do dicionário. Pelo menos 2 letras na Casa de chá e no Treino (sem fichas); pelo menos 3 letras no Çarli, Alta Sociedade, Fifty Cent e Sala VIP.",
   rule_two: "Palavras de duas letras válidas: {list}.",
-  rule_open: "Abrir: as palavras com que você abre devem somar pelo menos {need}.",
+  rule_open: "Abrir: as palavras com que você abre devem somar pelo menos {need}. Nas mesas Alta Sociedade (profissionais) o mínimo é {sosyete} pontos.",
   rule_after: "Depois de abrir: você pode baixar novas palavras e adicionar letras no início ou no fim de qualquer palavra da mesa (sua ou dos adversários) formando uma nova palavra válida.",
   rule_joker: "Curinga: substitui qualquer letra e vale o mesmo que ela.",
   rule_finish: "Fim do jogo: uma partida é uma única rodada. Termina assim que um jogador fica sem peças (descarta a última). Também termina se o monte acabar.",

@@ -765,7 +765,7 @@ const fr: Messages = {
   rule_turn: "Tour : piochez une tuile ou prenez celle défaussée par votre voisin de gauche, jouez, puis défaussez une tuile.",
   rule_word: "Mot : mots présents dans le dictionnaire. Au moins 2 lettres au Salon de thé et à l’Entraînement (sans jetons) ; au moins 3 lettres à Çarli, à la Haute Société, au Fifty Cent et au Salon VIP.",
   rule_two: "Mots de deux lettres valables : {list}.",
-  rule_open: "Ouverture : les mots posés pour ouvrir doivent totaliser au moins {need}.",
+  rule_open: "Ouverture : les mots posés pour ouvrir doivent totaliser au moins {need}. Aux tables Haute Société (professionnelles), le seuil est de {sosyete} points.",
   rule_after: "Après l'ouverture : vous pouvez poser de nouveaux mots et ajouter des lettres au début ou à la fin de n'importe quel mot de la table (le vôtre ou celui d'un adversaire) pour former un nouveau mot valide.",
   rule_joker: "Joker : remplace n'importe quelle lettre et en prend la valeur.",
   rule_finish: "Fin de la partie : une partie se joue en une seule manche. Elle se termine dès qu'un joueur s'est débarrassé de toutes ses tuiles (pose sa dernière tuile). Elle se termine aussi si la pioche est vide.",

@@ -110,7 +110,12 @@ export interface GameState {
   log: LogEntry[];
   /** En kısa kelime uzunluğu (Sosyete: 3, iki harfli kelime yok). Yoksa 2. */
   minWord?: number;
+  /** El açma puanı (Sosyete: 128). Yoksa RULES.openThreshold (101). */
+  openNeed?: number;
 }
+
+/** Bu oyunda eli açmak için gereken puan (masaya göre: Sosyete 128, diğerleri 101). */
+export const openNeedOf = (state: { openNeed?: number }) => state.openNeed ?? RULES.openThreshold;
 
 /** Bir kelime için oyuncunun ıstakasından seçtiği taşlar, sırasıyla. */
 export interface WordSpec {
@@ -208,7 +213,7 @@ function assertTurn(state: GameState, phase: Phase) {
 
 // ---- Oyun kurulumu -----------------------------------------------------
 /** Etkin oyun dilinde (setGameLang) yeni oyun başlatır. */
-export function newGame(names: string[], bots: boolean[], totalHands: number, seed: number, minWord?: number): GameState {
+export function newGame(names: string[], bots: boolean[], totalHands: number, seed: number, minWord?: number, openNeed?: number): GameState {
   const state: GameState = {
     lang: gameLang().code,
     seed,
@@ -227,6 +232,7 @@ export function newGame(names: string[], bots: boolean[], totalHands: number, se
     lastResult: null,
     log: [],
     ...(minWord && minWord > MIN_PLAY_LENGTH ? { minWord } : {}),
+    ...(openNeed && openNeed !== RULES.openThreshold ? { openNeed } : {}),
   };
   return dealHand(state);
 }
@@ -307,8 +313,8 @@ export function openHand(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
   if (new Set(allIds).size !== allIds.length) throw new GameError("tileInTwoWords");
   const words = specs.map((s) => buildWord(dict, p.rack, s, state.minWord));
   const total = words.reduce((s, w) => s + placedValue(w), 0);
-  if (total < RULES.openThreshold) {
-    throw new GameError("openNeeds", { need: RULES.openThreshold, total });
+  if (total < openNeedOf(state)) {
+    throw new GameError("openNeeds", { need: openNeedOf(state), total });
   }
   if (p.rack.length - allIds.length < 1) throw new GameError("keepOne");
   removeFromRack(p, new Set(allIds));
@@ -328,7 +334,7 @@ export function layWord(dict: Dictionary, prev: GameState, spec: WordSpec): Game
   assertTurn(prev, "play");
   const state = clone(prev);
   const p = state.players[state.current];
-  if (!p.opened) throw new GameError("mustOpenFirst", { need: RULES.openThreshold });
+  if (!p.opened) throw new GameError("mustOpenFirst", { need: openNeedOf(state) });
   if (p.pairs) throw new GameError("pairsOnly");
   const word = buildWord(dict, p.rack, spec, state.minWord);
   if (p.rack.length - word.length < 1) throw new GameError("keepOne");
@@ -352,7 +358,7 @@ export function extendWord(
   assertTurn(prev, "play");
   const state = clone(prev);
   const p = state.players[state.current];
-  if (!p.opened) throw new GameError("mustOpenFirst", { need: RULES.openThreshold });
+  if (!p.opened) throw new GameError("mustOpenFirst", { need: openNeedOf(state) });
   if (p.pairs) throw new GameError("pairsNoExtend");
   const target = state.table.find((w) => w.id === wordId);
   if (!target) throw new GameError("wordNotFound");

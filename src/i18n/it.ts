@@ -765,7 +765,7 @@ const it: Messages = {
   rule_turn: "Turno: pesca una tessera dal mazzo o prendi quella scartata dal giocatore alla tua sinistra, gioca e scarta una tessera.",
   rule_word: "Parola: parole presenti nel dizionario. Almeno 2 lettere alla Sala da tè e in Allenamento (senza fiches); almeno 3 lettere al Çarli, all’Alta Società, al Fifty Cent e nella Sala VIP.",
   rule_two: "Parole di due lettere valide: {list}.",
-  rule_open: "Apertura: le parole con cui apri devono valere in totale almeno {need}.",
+  rule_open: "Apertura: le parole con cui apri devono valere in totale almeno {need}. Ai tavoli Alta Società (professionali) la soglia è {sosyete} punti.",
   rule_after: "Dopo l'apertura: puoi calare nuove parole e aggiungere lettere all'inizio o alla fine di qualsiasi parola sul tavolo (tua o degli avversari) formando una nuova parola valida.",
   rule_joker: "Jolly: sostituisce qualsiasi lettera e ne prende il valore.",
   rule_finish: "Fine della partita: una partita è una sola mano. Finisce appena un giocatore resta senza tessere (scarta l'ultima). Finisce anche se il mazzo si esaurisce.",

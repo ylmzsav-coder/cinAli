@@ -6,7 +6,7 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react"
 import { CartIcon } from "./CartIcon";
 import { BOT_PROFILES, BotLevel, botStep } from "../game/bot";
 import { Dictionary } from "../game/dictionary";
-import {
+import { openNeedOf,
   GameError,
   GameState,
   RULES,
@@ -509,7 +509,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   useEffect(() => setPairChoice(false), [state.handNo]);
   const pairGroups = PAIRS_ENABLED ? groups.filter((g) => g.pair) : [];
   /** Çifte gitme: açmadıysa 5 çift ve kelimeler açma eşiğine yetmiyorsa; çifte gittiyse hep. */
-  const pairMode = !PAIRS_ENABLED ? false : me.pairs ? true : !me.opened && (pairChoice || (pairGroups.length >= RULES.pairsToOpen && groupTotal < RULES.openThreshold));
+  const pairMode = !PAIRS_ENABLED ? false : me.pairs ? true : !me.opened && (pairChoice || (pairGroups.length >= RULES.pairsToOpen && groupTotal < openNeedOf(state)));
   /** Süre dolunca otomatik atılmaması gereken taşlar: geçerli kelime grupları ve çiftler. */
   const groupKeepIds = new Set([...validGroups, ...pairGroups].flatMap((g) => g.ids));
 
@@ -976,7 +976,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 
   let hint = "";
   if (state.phase === "draw" && state.current === ME) hint = t("hintDraw");
-  else if (canPlay) hint = me.opened ? t("hintPlayOpened") : t("hintPlayClosed", { n: RULES.openThreshold });
+  else if (canPlay) hint = me.opened ? t("hintPlayOpened") : t("hintPlayClosed", { n: openNeedOf(state) });
   else if (state.phase === "draw" || state.phase === "play") hint = t("hintOther", { name: state.players[state.current].name });
 
   const myTotal = totals(state);
@@ -1212,7 +1212,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             <div className="rack-actions">
               {!me.opened && !handOver && (
                 <span className="group-total actions-total">
-                  {groupTotal > 0 && `${groupTotal} / ${RULES.openThreshold}`}
+                  {groupTotal > 0 && `${groupTotal} / ${openNeedOf(state)}`}
                   {pairGroups.length > 0 && <>{groupTotal > 0 && <br />}{t("pairsCount", { n: pairGroups.length, need: RULES.pairsToOpen })}</>}
                 </span>
               )}
@@ -1229,9 +1229,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   )}
                 </button>
               ) : (
-                <button type="button" className="primary" disabled={me.opened ? !validGroups.length : groupTotal < RULES.openThreshold}
+                <button type="button" className="primary" disabled={me.opened ? !validGroups.length : groupTotal < openNeedOf(state)}
                   onClick={() => void layGroups()}>
-                  <span className="open-title">{me.opened ? t("layWord") : t(groupTotal > 0 ? "openHand" : "openHandNeed", { total: groupTotal, need: RULES.openThreshold })}</span>
+                  <span className="open-title">{me.opened ? t("layWord") : t(groupTotal > 0 ? "openHand" : "openHandNeed", { total: groupTotal, need: openNeedOf(state) })}</span>
                   {validGroups.length > 0 && (
                     <span className="open-words">
                       {validGroups.map((g) => <span key={g.ids.join("-")} className="open-word">{g.word}<small>{g.value}</small></span>)}
@@ -1261,8 +1261,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             style={timerStyle(ME)} data-drop="rack">
             {bubbleFor(ME)}
             {!me.opened && !handOver && (
-              <span className="rack-need" aria-label={t("openNeedShort", { need: RULES.openThreshold })}>
-                <b>{RULES.openThreshold}</b>
+              <span className="rack-need" aria-label={t("openNeedShort", { need: openNeedOf(state) })}>
+                <b>{openNeedOf(state)}</b>
                 <small>{t("pointsWord")}</small>
                 <small>{t("opensWord")}</small>
               </span>

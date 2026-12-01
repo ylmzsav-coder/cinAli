@@ -765,7 +765,7 @@ const es: Messages = {
   rule_turn: "Turno: roba una ficha del mazo o toma la que descartó el jugador de tu izquierda, juega y descarta una ficha.",
   rule_word: "Palabra: palabras del diccionario. Al menos 2 letras en la Casa de té y en Práctica (sin fichas); al menos 3 letras en Çarli, Alta Sociedad, Fifty Cent y la Sala VIP.",
   rule_two: "Palabras de dos letras válidas: {list}.",
-  rule_open: "Abrir: las palabras con las que abres deben sumar al menos {need}.",
+  rule_open: "Abrir: las palabras con las que abres deben sumar al menos {need}. En las mesas de Alta Sociedad (profesionales) el mínimo es {sosyete} puntos.",
   rule_after: "Después de abrir: puedes colocar nuevas palabras y añadir letras al principio o al final de cualquier palabra de la mesa (tuya o de un rival) para formar una nueva palabra válida.",
   rule_joker: "Comodín: sustituye a cualquier letra y vale lo mismo que ella.",
   rule_finish: "Fin de la partida: una partida es una sola mano. Termina en cuanto un jugador se queda sin fichas (descarta su última ficha). También termina si se acaba el mazo.",

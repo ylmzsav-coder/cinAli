@@ -1,5 +1,5 @@
 import { RULES, jokerRackValue } from "../game/engine";
-import { TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
+import { SOSYETE_OPEN_NEED, TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
 import { LangCode, alphabet, gameLang } from "../game/lang";
 import { JOKER_COUNT, letterTileTotal, letterValue } from "../game/tiles";
 import { t } from "../i18n";
@@ -25,7 +25,7 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
     t("rule_deal", { hand: RULES.handSize, hand1: RULES.handSize + 1 }),
     t("rule_turn"),
     t("rule_word"),
-    t("rule_open", { need: RULES.openThreshold }),
+    t("rule_open", { need: RULES.openThreshold, sosyete: SOSYETE_OPEN_NEED }),
     t("rule_after"),
     t("rule_joker"),
     t("rule_finish"),
