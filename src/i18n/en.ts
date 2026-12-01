@@ -679,7 +679,7 @@ const en: Messages = {
 
   color_kirmizi: "Red",
   color_mavi: "Blue",
-  color_sari: "Yellow",
+  color_sari: "Orange",
   color_siyah: "Black",
 
   "err.storeSoon": "The shop will open soon.",
