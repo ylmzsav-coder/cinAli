@@ -788,7 +788,6 @@ const it: Messages = {
   "log.openedPairs": "{name} gioca a coppie: {words}",
   "log.pairFinished": "{name} ha chiuso a coppie!",
   "log.pairColorFinished": "{name} ha chiuso a coppie di un solo colore!",
-  rule_color: "Chiusura a colore: se tutte le tessere calate da chi chiude sono dello stesso colore (il jolly va bene con tutti), è una Chiusura a colore; al tavolo a fiches dà un bonus pari alla quota d'ingresso.",
   rule_timer: "Tempo di mossa: a tutti i tavoli (Sala da tè, Çarli, Fifty Cent, Alta Società, Sala VIP) e nell’Allenamento ogni mossa ha {n} secondi. Il tempo è mostrato sulla cornice: verde, giallo, rosso. Allo scadere, se non hai pescato si pesca una tessera dal mazzo e una viene scartata automaticamente.",
   rule_winner: "Vincitore: vince il primo giocatore che finisce tutte le tessere del suo leggio (come nell’okey normale). I punti non decidono il vincitore; mostrano solo il punteggio della partita. Ognuno paga l’ingresso del tavolo e il vincitore prende il premio del tavolo (vedi la tabella sotto).",
   howTitle: "Comandi",

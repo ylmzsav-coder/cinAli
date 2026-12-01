@@ -482,6 +482,8 @@ export function timeoutMove(prev: GameState, keep: Iterable<number> = []): GameS
 }
 
 // ---- Puanlama ----------------------------------------------------------
+/** Renk Bitirme kaldırıldı (bu oyunda çok düşük bir olasılık): bitiren için renk ikramiyesi yok. */
+export const COLOR_WIN_ENABLED = false;
 /** Kazananın yere koyduğu taşların hepsi aynı renkteyse o rengi döndürür. Joker her renge uyar. */
 export function colorWinOf(p: Player): Color | null {
   const colored = p.laid.filter((t) => t.letter !== null);
@@ -514,7 +516,7 @@ export function winBonusFor(colorWin: Color | null, pairWin: boolean): number {
 }
 
 function endHand(state: GameState, winner: number | null): GameState {
-  const colorWin = winner !== null ? colorWinOf(state.players[winner]) : null;
+  const colorWin = COLOR_WIN_ENABLED && winner !== null ? colorWinOf(state.players[winner]) : null;
   const pairWin = winner !== null && !!state.players[winner].pairs;
   const bonus = winner !== null ? winBonusFor(colorWin, pairWin) : 0;
   const laidPoints = state.players.map((p) => p.points ?? 0);
