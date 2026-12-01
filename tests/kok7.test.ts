@@ -25,7 +25,9 @@ describe("Kelimelerin Kök Değeri", () => {
   it("kuş 16'lısı hepsi 16 → 7, kuş 17'lisi hepsi 17 → 8", () => {
     for (const w of BIRD16_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
     for (const w of BIRD17_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 17, 8]);
-    expect([BIRD16_WORDS.length, BIRD17_WORDS.length]).toEqual([7, 7]);
+    expect([BIRD16_WORDS.length, BIRD17_WORDS.length]).toEqual([9, 9]);
+    expect(BIRD16_WORDS.slice(-2)).toEqual(["HUDHUD", "PEGASUS"]);
+    expect(BIRD17_WORDS.slice(-2)).toEqual(["TOYKUŞU", "MELEK"]);
     expect(BIRD16_WORDS).toContain("YARASA");
   });
   it("kara 16'lısı: on ikisi 16, en altta ARI, AYI, FİL (7); hepsi kök 7 (YARASA kuşlarda); kara 17'lisi hepsi 17 → 8", () => {
