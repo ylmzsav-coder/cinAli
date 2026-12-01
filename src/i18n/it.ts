@@ -674,6 +674,7 @@ const it: Messages = {
   rule_leaders: "Classifiche: il menu principale mostra i 7 migliori giocatori in «Più fiche vinte» e «Migliori percentuali di vittoria». Per entrare nella lista delle migliori percentuali servono almeno 100 partite completate, così chi vince 1 partita al 100% e poi smette non può occupare la lista.",
   rule_pro: "Le parole di due lettere sono valide solo alla Sala da tè e in Allenamento (senza fiches). Al Çarli, all’Alta Società (tavolo pro), al Fifty Cent e nella Sala VIP non sono valide; si apre e si gioca con parole di almeno 3 lettere.",
   rule_kurmanji: "Parole curde: nel gioco in turco valgono a tutti i tavoli anche le parole curde (kurmanji) di 3 lettere più usate: {list}.",
+  rule_english: "Parole inglesi: nel gioco in turco valgono a tutti i tavoli anche le parole inglesi di 3 lettere più usate (la i inglese si scrive con la tessera I senza punto): {list}.",
   close: "Chiudi",
   handCol: "Mano",
   totalRow: "Totale",
