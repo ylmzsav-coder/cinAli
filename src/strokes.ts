@@ -47,11 +47,11 @@ export const BIRD16_WORDS = ["KARTAL", "ATMACA", "KUMRU", "İSKETE", "SÜLÜN", 
 /** Kuş 17'lisi: aynı 68 kuştan kök değeri 8 olanların tam 17 hareketli yedisi. */
 export const BIRD17_WORDS = ["BAYKUŞ", "KEKLİK", "BILDIRCIN", "BALIKÇIL", "KUZGUN", "ŞAKRAK", "EBABİL"];
 
-/** Kara 16'lısı: 132 kara hayvanı adından tam 16 hareketli (kök 7) olanlar (uçan YARASA kuşlarda). */
-export const LAND16_WORDS = ["KAPLAN", "ZEBRA", "CEYLAN", "KARACA", "BUZAĞI", "KANGAL", "MİDİLLİ", "ALPAKA", "LEMUR", "GERBİL", "ÇİNÇİLA", "İGUANA"];
+/** Kara 16'lısı: kara hayvanı adlarından tam 16 hareketli (kök 7) olanlar; en altta toplamı 7 olan ARI, AYI, FİL (uçan YARASA kuşlarda). */
+export const LAND16_WORDS = ["KAPLAN", "ZEBRA", "CEYLAN", "KARACA", "BUZAĞI", "KANGAL", "MİDİLLİ", "ALPAKA", "LEMUR", "GERBİL", "ÇİNÇİLA", "İGUANA", "ARI", "AYI", "FİL"];
 
-/** Kara 17'lisi: aynı kara hayvanlarından tam 17 hareketli (kök 8) olanlar (böcekler hariç). */
-export const LAND17_WORDS = ["SUAYGIRI", "KOKARCA", "KUNDUZ"];
+/** Kara 17'lisi: aynı kara hayvanlarından tam 17 hareketli (kök 8) olanlar. */
+export const LAND17_WORDS = ["SUAYGIRI", "KOKARCA", "KUNDUZ", "KARINCA"];
 
 /** Işıkla ilgili on iki kelime: hepsinin kök değeri 7 (ELEKTİRİK ve AMPÜL öğretmenin yazılışıyla; GÜNEŞ uzay altılısında). */
 export const LIGHT_WORDS = ["IŞIK", "IŞIN", "ELEKTİRİK", "AMPÜL", "PARLAK", "KOR", "ABAJUR", "EKRAN", "ŞALTER", "VOLT", "VAT", "AMPER"];

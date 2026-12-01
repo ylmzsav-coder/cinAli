@@ -28,10 +28,13 @@ describe("Kelimelerin Kök Değeri", () => {
     expect([BIRD16_WORDS.length, BIRD17_WORDS.length]).toEqual([7, 7]);
     expect(BIRD16_WORDS).toContain("YARASA");
   });
-  it("kara 16'lısı hepsi 16 → 7 (YARASA kuşlarda), kara 17'lisi hepsi 17 → 8", () => {
-    for (const w of LAND16_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
+  it("kara 16'lısı: on ikisi 16, en altta ARI, AYI, FİL (7); hepsi kök 7 (YARASA kuşlarda); kara 17'lisi hepsi 17 → 8", () => {
+    for (const w of LAND16_WORDS.slice(0, 12)) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
+    expect(LAND16_WORDS.slice(12)).toEqual(["ARI", "AYI", "FİL"]);
+    for (const w of LAND16_WORDS.slice(12)) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 7, 7]);
     for (const w of LAND17_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 17, 8]);
-    expect([LAND16_WORDS.length, LAND17_WORDS.length]).toEqual([12, 3]);
+    expect([LAND16_WORDS.length, LAND17_WORDS.length]).toEqual([15, 4]);
+    expect(LAND17_WORDS).toContain("KARINCA");
     expect(LAND16_WORDS).not.toContain("YARASA");
   });
   it("Ü 5 hareket: AMPÜL 16 → 7; ELEKTİRİK 25 → 7; küçük harf Türkçe büyütülür", () => {
