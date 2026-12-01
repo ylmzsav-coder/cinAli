@@ -715,8 +715,8 @@ for (const tb of TABLES) {
       check("Fifty Cent: menüde 'Ücretsiz sohbet' etiketi, ilk girişte sohbet kuralları, lobide 'Sohbetli oyun'", /ÜCRETSİZ SOHBET|Ücretsiz sohbet/.test(tag) && /Fifty Cent sohbet kuralları/.test(rules) && /Sohbetli oyun/.test(lobbyTag), JSON.stringify({ tag, rules: rules.slice(0, 40), lobbyTag }));
       await h.context().close();
     }
-    // El açma sayacı: ıstakanın solunda Sosyete'de 128, diğer masalarda 101
-    for (const [name, need] of [["Sosyete 100", "128"], ["Çayhane 25", "101"], ["Fifty Cent 100", "101"]]) {
+    // El açma sayacı: ıstakanın solunda Sosyete'de 119, diğer masalarda 101
+    for (const [name, need] of [["Sosyete 100", "119"], ["Çayhane 25", "101"], ["Fifty Cent 100", "101"]]) {
       const h = await fresh(browser, "Pixel 7 landscape");
       await TABLES.find((x) => x.name === name).open(h); await W(h, 1500);
       const shown = (await h.locator(".rack-need b").innerText().catch(() => "")).trim();

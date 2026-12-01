@@ -770,7 +770,7 @@ const pt: Messages = {
   "log.colorFinished": "{name} bateu: BATIDA DE COR!",
 
   rulesTitle: "Regras do Word Okey",
-  rule_tiles: "Peças: {letters} peças de letras e {jokers} curinga; as letras vêm em 4 cores (vermelho, azul, amarelo, preto). As cores são apenas visuais; não há regra de cor para formar palavras.",
+  rule_tiles: "Peças: {letters} peças de letras e {jokers} curinga; as letras vêm em 4 cores (vermelho, azul, laranja, preto). As cores são apenas visuais; não há regra de cor para formar palavras.",
   rule_values: "Valor das letras: cada letra vale sua posição no alfabeto ({first}). Exemplo: {example}.",
   rule_deal: "Distribuição: a Casa de chá, o Çarli e a Alta Sociedade são mesas de 4 jogadores; Fifty Cent, a Sala VIP e o Treino (sem fichas), de 2. Cada um recebe {hand} peças e quem começa {hand1}. Quem começa joga sem comprar.",
   rule_turn: "Vez: compre uma peça do monte ou pegue a descartada pelo jogador à sua esquerda, jogue e descarte uma peça.",

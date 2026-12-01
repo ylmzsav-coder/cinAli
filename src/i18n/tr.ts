@@ -777,7 +777,7 @@ const tr = {
 
   // Kurallar sayfası
   rulesTitle: "Word Okey Kuralları",
-  rule_tiles: "Taşlar: {letters} harf taşı ve {jokers} joker. Harfler 4 renktedir (kırmızı, mavi, sarı, siyah). Renkler görseldir, kelime kurarken renk şartı yoktur.",
+  rule_tiles: "Taşlar: {letters} harf taşı ve {jokers} joker. Harfler 4 renktedir (kırmızı, mavi, turuncu, siyah). Renkler görseldir, kelime kurarken renk şartı yoktur.",
   rule_values: "Harf değeri: Her harfin değeri alfabedeki sırasıdır ({first}). Örnek: {example}.",
   rule_deal: "Dağıtım: Çayhane, Çarli ve Sosyete 4 kişilik, Fifty Cent, VIP Oda ve Pratik (çipsiz) 2 kişiliktir. Herkese {hand} taş, başlayan oyuncuya {hand1} taş verilir. Başlayan çekmeden oynar.",
   rule_turn: "Sıra: Sıra gelen oyuncu desteden ya da solundaki oyuncunun attığı taştan bir taş çeker, oynar ve bir taş atar.",

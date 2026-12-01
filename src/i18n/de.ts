@@ -770,7 +770,7 @@ const de: Messages = {
   "log.colorFinished": "{name} hat die Runde beendet: FARBFINISH!",
 
   rulesTitle: "Word Okey-Regeln",
-  rule_tiles: "Steine: {letters} Buchstabensteine und {jokers} Joker; die Buchstaben gibt es in 4 Farben (Rot, Blau, Gelb, Schwarz). Die Farben sind nur optisch; beim Wortbilden gibt es keine Farbregel.",
+  rule_tiles: "Steine: {letters} Buchstabensteine und {jokers} Joker; die Buchstaben gibt es in 4 Farben (Rot, Blau, Orange, Schwarz). Die Farben sind nur optisch; beim Wortbilden gibt es keine Farbregel.",
   rule_values: "Buchstabenwert: Jeder Buchstabe zählt so viel wie seine Position im Alphabet ({first}). Beispiel: {example}.",
   rule_deal: "Verteilung: Teehaus, Çarli und Schickeria sind Tische für 4 Spieler, Fifty Cent, der VIP-Raum und das Training (ohne Chips) für 2. Jeder erhält {hand} Steine, der Startspieler {hand1}. Der Startspieler spielt, ohne zu ziehen.",
   rule_turn: "Zug: Ziehe einen Stein vom Stapel oder nimm den Stein, den dein linker Nachbar abgeworfen hat, spiele und wirf dann einen Stein ab.",
