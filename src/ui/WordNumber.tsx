@@ -55,12 +55,14 @@ const EXTRA_GROUPS = [
   { cls: "wordnum-land16", noteCls: "", icon: "🐅", title: "wordNumGroupLand16", words: LAND16_WORDS, note: "" },
   { cls: "wordnum-land17", noteCls: "", icon: "🦫", title: "wordNumGroupLand17", words: LAND17_WORDS, note: "" },
 ] as { cls: string; noteCls: string; icon: string; title: StringKey; words: string[]; note: StringKey | "" }[];
+/** Bazı kelimelerin yanında gösterilen küçük resim (emoji). */
+const WORD_EMOJI: Record<string, string> = { MELEK: "🕊️" };
 const AUTHOR_IMG = `${import.meta.env.BASE_URL}yilmaz-savas.jpg`;
 const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
 
 /** Paylaşılacak metin: sayfadaki bütün özel listeler (uzay, ışık, enerji; yeni eklenen gruplar da kendiliğinden girer). */
 export function wordNumShareText(): string {
-  const line = (w: string) => { const s = wordNumber(w); return `${w}: ${s.parts.join("+")} = ${s.total} → ${s.root}`; };
+  const line = (w: string) => { const s = wordNumber(w); return `${w}${WORD_EMOJI[w] ? " " + WORD_EMOJI[w] : ""}: ${s.parts.join("+")} = ${s.total} → ${s.root}`; };
   const groups: [string, string[], string?][] = [
     [`🌌 ${t("wordNumGroupSpace")}`, SPACE_WORDS, t("wordNumSpaceNote")],
     [`💡 ${t("wordNumGroupLight")}`, LIGHT_WORDS],
@@ -203,7 +205,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
                 const s = wordNumber(w);
                 return (
                   <tr key={`${g.cls}-${w}`} onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
-                    <td><b>{w}</b></td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
+                    <td><b>{w}</b>{WORD_EMOJI[w] ? <span className="wordnum-word-emoji" aria-hidden> {WORD_EMOJI[w]}</span> : null}</td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
                   </tr>
                 );
               })}
