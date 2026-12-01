@@ -61,6 +61,7 @@ const de: Messages = {
   wordNumTitle: "Wurzelwert der Wörter",
   wordNumIntro: "Jeder Buchstabe zählt so viele Striche, wie man zum Schreiben braucht. Die Ziffern der Summe werden addiert, bis eine Ziffer bleibt: das ist der Wurzelwert des Wortes.",
   wordNumPlaceholder: "Finde die Schicksalszahl deines Namens…",
+  wordNumLenGroup: "Wörter mit {n} Buchstaben ({count})",
   wordNumShare: "Teilen",
   wordNumShareIntro: "Die Stiftstriche jedes Großbuchstabens werden addiert und das Ergebnis auf eine Ziffer reduziert.",
   wordNumShareCta: "Finde auch die Schicksalszahl deines Namens:",

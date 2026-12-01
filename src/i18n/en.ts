@@ -61,6 +61,7 @@ const en: Messages = {
   wordNumTitle: "Root Value of Words",
   wordNumIntro: "Each letter counts by how many pen strokes it takes to write. The digits of the total are added until one digit is left: that is the word's root value.",
   wordNumPlaceholder: "Find your name’s destiny number…",
+  wordNumLenGroup: "{n}-letter words ({count})",
   wordNumShare: "Share",
   wordNumShareIntro: "The pen strokes of each capital letter are added up and the result is reduced to a single digit.",
   wordNumShareCta: "Find your name’s destiny number too:",

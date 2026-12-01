@@ -1833,6 +1833,10 @@ button.wordnum-all-btn { display: block; width: 100%; max-width: none !important
 .wordnum-all { margin: 6px 0 10px; }
 .wordnum-count { margin: 0 0 8px; }
 .wordnum-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Bütün yediler: harf sayısına göre gruplar; her grupta eşit genişlikte taşlar, düzgün sütunlar */
+.wordnum-len-h { margin: 14px 0 6px; font-size: 0.95rem; color: #ffd54f; border-bottom: 1px solid rgba(255, 213, 79, 0.35); padding-bottom: 3px; }
+.wordnum-grid { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(calc(var(--len) * 0.74em + 22px), 1fr)); font-size: 0.9rem; }
+.wordnum-grid button.wordnum-chip { width: 100%; max-width: none; text-align: center; white-space: nowrap; padding: 5px 4px; font-size: 1em; }
 button.wordnum-chip { width: auto; padding: 5px 10px; font-size: 0.9rem; font-weight: 700; border-radius: 8px; background: linear-gradient(#fffdf5, #efe6cc); color: #222; border: 1px solid rgba(0, 0, 0, 0.15); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); letter-spacing: 0.02em; }
 /* Uzay altılısı: ayrı renk (gece mavisi–mor, altın kenar), en başta sıralı */
 button.wordnum-chip.space { background: linear-gradient(180deg, #7e57c2, #311b92); color: #fff; border: 2px solid #ffd54f; display: inline-flex; align-items: center; gap: 6px; }
