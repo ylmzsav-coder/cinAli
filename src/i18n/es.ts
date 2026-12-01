@@ -61,6 +61,7 @@ const es: Messages = {
   wordNumTitle: "Valor raíz de las palabras",
   wordNumIntro: "Cada letra cuenta tantos trazos de lápiz como se necesitan para escribirla. Se suman las cifras del total hasta quedar una: ese es el valor raíz de la palabra.",
   wordNumPlaceholder: "Descubre el número del destino de tu nombre…",
+  wordNumLenGroup: "Palabras de {n} letras ({count})",
   wordNumShare: "Compartir",
   wordNumShareIntro: "Se suman los trazos de cada letra mayúscula y el resultado se reduce a una sola cifra.",
   wordNumShareCta: "Descubre tú también el número del destino de tu nombre:",

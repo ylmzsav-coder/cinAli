@@ -108,11 +108,27 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
     return () => io.disconnect();
   }, [sevens, shown]);
   // Uzay altılısı en başta sabit (ayrı renkte); ardından diğer yediler en uzundan en kısaya
-  // (aynı uzunluktakiler sözlük sırasında: sık kullanılan önce)
+  // (aynı uzunluktakiler Türk alfabesine göre sıralı)
   const rest = useMemo(() => (sevens ? sevens.words.filter((w) => !SPECIAL.has(w)) : [])
-    .map((w, i) => ({ w, i, n: [...w].length }))
-    .sort((a, b) => b.n - a.n || a.i - b.i)
+    .map((w) => ({ w, n: [...w].length }))
+    .sort((a, b) => b.n - a.n || a.w.localeCompare(b.w, "tr"))
     .map((x) => x.w), [sevens]);
+  // Harf sayısına göre kaç kelime var (grup başlıklarında)
+  const lenCount = useMemo(() => {
+    const m = new Map<number, number>();
+    for (const w of rest) { const n = [...w].length; m.set(n, (m.get(n) ?? 0) + 1); }
+    return m;
+  }, [rest]);
+  // Ekranda gösterilen kısım, harf sayısına göre gruplar halinde (her grup kendi eşit sütunlarında)
+  const groups = useMemo(() => {
+    const out: { n: number; words: string[] }[] = [];
+    for (const w of rest.slice(0, shown)) {
+      const n = [...w].length;
+      if (out[out.length - 1]?.n === n) out[out.length - 1].words.push(w);
+      else out.push({ n, words: [w] });
+    }
+    return out;
+  }, [rest, shown]);
   // Klavye açılınca yazı kutusu klavyenin altında kalmasın: sayfanın altına boşluk eklenir ve kutu ekranın üstüne kaydırılır
   // (tam ekranda telefon sayfayı küçültmez, klavye sayfanın üstüne açılır)
   const inputRef = useRef<HTMLInputElement>(null);
@@ -195,10 +211,18 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
                 {LIGHT_WORDS.map((w, i) => (
                   <button key={`l-${w}`} type="button" className="wordnum-chip light" onClick={() => setCard(w)}><i>{SPACE_WORDS.length + i + 1}</i>{w}</button>
                 ))}
-                {rest.slice(0, shown).map((w) => (
-                  <button key={w} type="button" className="wordnum-chip" onClick={() => setCard(w)}>{w}</button>
-                ))}
               </div>
+              {groups.map((g) => (
+                <div key={g.n} className="wordnum-len-group">
+                  <h4 className="wordnum-len-h">{t("wordNumLenGroup", { n: g.n, count: formatNumber(lenCount.get(g.n) ?? 0) })}</h4>
+                  {/* Eşit genişlikte taşlar: sütun genişliği o gruptaki harf sayısına göre */}
+                  <div className="wordnum-grid" style={{ ["--len" as string]: g.n }}>
+                    {g.words.map((w) => (
+                      <button key={w} type="button" className="wordnum-chip" onClick={() => setCard(w)}>{w}</button>
+                    ))}
+                  </div>
+                </div>
+              ))}
               {shown < rest.length && <div ref={sentinel} className="wordnum-more"><button type="button" onClick={() => setShown((n) => n + STEP)}>{t("wordNumMore", { n: formatNumber(rest.length - shown) })}</button></div>}
             </>
           )}

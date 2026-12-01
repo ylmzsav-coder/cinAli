@@ -510,6 +510,14 @@ for (const tb of TABLES) {
       const chips = await h.locator(".wordnum-chip").evaluateAll((es) => es.slice(0, 20).map((e) => `${e.classList.contains("space") ? "*" : ""}${e.textContent}`));
       const lens = await h.locator(".wordnum-chip:not(.space):not(.light)").evaluateAll((es) => es.map((e) => [...e.textContent].length));
       const cnt = await h.locator(".wordnum-count").innerText();
+      // Düzen: harf sayısına göre başlıklı gruplar; her grupta taşlar eşit genişlikte, yazı taşmıyor, Türk alfabesine göre sıralı
+      const layout = await h.locator(".wordnum-len-group").evaluateAll((gs) => gs.map((g) => {
+        const bs = [...g.querySelectorAll(".wordnum-chip")];
+        const ws = bs.map((b) => Math.round(b.getBoundingClientRect().width));
+        const words = bs.map((b) => b.textContent);
+        return { h: g.querySelector(".wordnum-len-h").textContent, equal: Math.max(...ws) - Math.min(...ws) <= 1, fits: bs.every((b) => b.scrollWidth <= b.clientWidth + 1), sorted: words.every((w, i) => i === 0 || words[i - 1].localeCompare(w, "tr") < 0) };
+      }));
+      check("Kelimelerin Kök Değeri: yediler harf sayısına göre gruplu; taşlar eşit genişlikte, yazı taşmıyor, alfabetik", layout.length > 3 && /harfli kelimeler \(\d/.test(layout[0].h) && layout.every((g) => g.equal && g.fits && g.sorted), JSON.stringify(layout.filter((g) => !(g.equal && g.fits && g.sorted)).slice(0, 3)) + " " + layout.slice(0, 3).map((g) => g.h).join(", "));
       check("Kelimelerin Kök Değeri: bütün yediler (sayısıyla), ilk altı uzay altılısı ayrı renkte", /84\.775 kelimeden \d\.\d{3} tanesinin/.test(cnt) && chips.slice(0, 6).every((c) => c.startsWith("*")) && !chips[6].startsWith("*") && (await h.locator(".wordnum-chip.light").count()) === 12 && chips[0].includes("ZAMAN") && chips[5].includes("KAİNAT"), `${cnt} | ${chips.join(" ")}`);
       check("Kelimelerin Kök Değeri: yediler en uzundan en kısaya sıralı", lens.length > 100 && lens.every((n, i) => i === 0 || lens[i - 1] >= n), `ilk ${lens.slice(0, 5)} son ${lens.slice(-3)}`);
       await h.locator(".wordnum-chip:not(.space):not(.light)").first().tap(); await W(h, 200);

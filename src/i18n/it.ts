@@ -61,6 +61,7 @@ const it: Messages = {
   wordNumTitle: "Valore radice delle parole",
   wordNumIntro: "Ogni lettera conta i tratti di penna necessari per scriverla. Si sommano le cifre del totale finché ne resta una: è il valore radice della parola.",
   wordNumPlaceholder: "Scopri il numero del destino del tuo nome…",
+  wordNumLenGroup: "Parole di {n} lettere ({count})",
   wordNumShare: "Condividi",
   wordNumShareIntro: "Si sommano i tratti di ogni lettera maiuscola e il risultato si riduce a una sola cifra.",
   wordNumShareCta: "Scopri anche tu il numero del destino del tuo nome:",

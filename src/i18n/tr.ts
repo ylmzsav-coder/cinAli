@@ -62,6 +62,7 @@ const tr = {
   wordNumTitle: "Kelimelerin Kök Değeri",
   wordNumIntro: "Her harf, kalemin kaç hareketle yazıldığına göre sayılır. Toplamın rakamları tek basamak kalana dek toplanır: bu, kelimenin kök değeridir.",
   wordNumPlaceholder: "Adının kader sayısını öğren…",
+  wordNumLenGroup: "{n} harfli kelimeler ({count})",
   wordNumShare: "Paylaş",
   wordNumShareIntro: "Her harfin büyük harfle yazılışındaki kalem hareketleri toplanır, sonuç tek basamağa indirilir.",
   wordNumShareCta: "Sen de adının kader sayısını öğren:",

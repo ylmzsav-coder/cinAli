@@ -61,6 +61,7 @@ const fr: Messages = {
   wordNumTitle: "Valeur racine des mots",
   wordNumIntro: "Chaque lettre compte autant de traits de stylo qu’il en faut pour l’écrire. On additionne les chiffres du total jusqu’à n’en garder qu’un : c’est la valeur racine du mot.",
   wordNumPlaceholder: "Découvre le nombre du destin de ton prénom…",
+  wordNumLenGroup: "Mots de {n} lettres ({count})",
   wordNumShare: "Partager",
   wordNumShareIntro: "On additionne les traits de chaque lettre majuscule et on réduit le résultat à un seul chiffre.",
   wordNumShareCta: "Découvre toi aussi le nombre du destin de ton prénom :",
