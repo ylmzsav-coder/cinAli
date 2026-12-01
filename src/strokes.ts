@@ -35,5 +35,11 @@ export const SPACE_WORDS = ["ZAMAN", "GALAKSİ", "GÜNEŞ", "DÜNYA", "EVREN", "
 /** Enerji üçlüsü: üçü de 17 hareket, kök değeri 8 (birbiriyle ilgili üç kelimede aynı kök: 81'de 1 ihtimal). */
 export const ENERGY_WORDS = ["ŞİMŞEK", "YILDIRIM", "ENERJİ"];
 
+/** Deniz 16'lısı: 83 deniz canlısı adından kök değeri 7 olanların tam 16 hareketli sekizi. */
+export const SEA_WORDS = ["BALİNA", "AHTAPOT", "SÜBYE", "İSKORPİT", "TRANÇA", "MORİNA", "KOFANA", "SİNARİT"];
+
+/** Balık 17'lisi: aynı 83 canlıdan kök değeri 8 olan beş balık; beşi de tam 17 hareket. */
+export const FISH_WORDS = ["İSTAVRİT", "LÜFER", "KALKAN", "MEZGİT", "ÇİNEKOP"];
+
 /** Işıkla ilgili on iki kelime: hepsinin kök değeri 7 (ELEKTİRİK ve AMPÜL öğretmenin yazılışıyla; GÜNEŞ uzay altılısında). */
 export const LIGHT_WORDS = ["IŞIK", "IŞIN", "ELEKTİRİK", "AMPÜL", "PARLAK", "KOR", "ABAJUR", "EKRAN", "ŞALTER", "VOLT", "VAT", "AMPER"];

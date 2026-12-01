@@ -505,12 +505,16 @@ for (const tb of TABLES) {
       await h.locator(".wordnum-input").fill("kainat"); await W(h, 150);
       const root = (await h.locator(".wordnum-root b").innerText()).trim();
       const sum = await h.locator(".wordnum-sum").innerText();
-      const rows = await h.locator(".wordnum-table:not(.wordnum-energy) tbody tr:not(.wordnum-group):not(.wordnum-note-row)").allInnerTexts();
+      const rows = await h.locator(".wordnum-table:not(.wordnum-extra) tbody tr:not(.wordnum-group):not(.wordnum-note-row)").allInnerTexts();
       const groups = await h.locator(".wordnum-table tbody tr.wordnum-group").allInnerTexts();
       check("Kelimelerin Kök Değeri: KAİNAT = 3+3+2+3+3+2 = 16 → 7", root === "7" && sum.includes("16"), `${sum} → ${root}`);
       check("Kelimelerin Kök Değeri: uzay ve ışık kartı 18 kelime (6 + 12), hepsi 7", rows.length === 18 && groups.length === 2 && rows.slice(0, 6).every((r) => /16\s+7/.test(r)) && rows.every((r) => /\s7 ✅/.test(r)), rows.join(" | "));
       const energy = await h.locator(".wordnum-energy tbody tr").allInnerTexts();
-      const note = await h.locator(".wordnum-energy-note:not(.wordnum-space-note)").innerText();
+      const note = await h.locator(".wordnum-energy-note").innerText();
+      // Sıralama: uzay+ışık, enerji (3.), deniz 16'lısı (4.), balık 17'lisi (5.)
+      const heads = await h.locator(".wordnum-page > .wordnum-h, .wordnum-page > div > .wordnum-h").allInnerTexts();
+      const sea = await h.locator(".wordnum-sea tbody tr").allInnerTexts(), fish = await h.locator(".wordnum-fish tbody tr").allInnerTexts();
+      check("Kök Değeri: enerji 3., deniz 16'lısı 4., balık 17'lisi 5. sırada; deniz hepsi 16 → 7, balık hepsi 17 → 8", heads.findIndex((x) => /Enerji/.test(x)) < heads.findIndex((x) => /Deniz 16/.test(x)) && heads.findIndex((x) => /Deniz 16/.test(x)) < heads.findIndex((x) => /Balık 17/.test(x)) && sea.length === 8 && sea.every((r) => /16\s+7 ✅/.test(r)) && fish.length === 5 && fish.every((r) => /17\s+8 ✅/.test(r)) && /83 deniz canlısı/.test(await h.locator(".wordnum-sea-note").innerText()), heads.join(" | "));
       const spaceNote = await h.locator(".wordnum-table tbody tr").evaluateAll((trs) => trs.map((tr) => tr.className || tr.cells[0].innerText.trim()));
       check("Kelimelerin Kök Değeri: uzay notu (59.049'da 1) uzay altılısının hemen altında, ışık 12'lisinden önce", /59\.049'da 1/.test(await h.locator(".wordnum-space-note").innerText()) && spaceNote.indexOf("wordnum-note-row") === 7 && spaceNote[6] === "KAİNAT" && /light/.test(spaceNote[8]), spaceNote.slice(5, 9).join(" | "));
       check("Kelimelerin Kök Değeri: enerji üçlüsü (ŞİMŞEK, YILDIRIM, ENERJİ) hepsi 17 → 8, altında 81'de 1 notu", energy.length === 3 && /ŞİMŞEK/.test(energy[0]) && /YILDIRIM/.test(energy[1]) && /ENERJİ/.test(energy[2]) && energy.every((r) => /17\s+8 ✅/.test(r)) && /81'de 1/.test(note), energy.join(" | ") + " | " + note);
