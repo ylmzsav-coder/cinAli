@@ -104,10 +104,11 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
                 </tr>
               );
             }),
+            // Uzay altılısının ihtimal notu: kendi grubunun hemen altında
+            ...(g === "space" ? [<tr key="space-note" className="wordnum-note-row"><td colSpan={4} className="muted small wordnum-space-note">{t("wordNumSpaceNote")}</td></tr>] : []),
           ])}
         </tbody>
       </table>
-      <p className="muted small wordnum-energy-note wordnum-space-note">{t("wordNumSpaceNote")}</p>
       <h3 className="wordnum-h">⚡ {t("wordNumGroupEnergy")}</h3>
       <table className="wordnum-table wordnum-energy">
         <thead>
