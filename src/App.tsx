@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from "react";
 import { doc, getDoc, onSnapshot } from "firebase/firestore";
 import { PLAYERS_PER_TABLE, TableConfig, noWinnerGame, payout, rateAllows, tableById, turnSecondsFor, winnerPrize } from "./economy/tables";
 import { TABLE_TURN_SECONDS } from "./economy/config";
-import { wallet } from "./economy/wallet";
+import { isOwner, wallet } from "./economy/wallet";
 import { Dictionary } from "./game/dictionary";
 import { GAME_HANDS, GameState, colorWinsOf, newGame, gameWinners } from "./game/engine";
 import { LangCode, setGameLang } from "./game/lang";
@@ -221,7 +221,7 @@ export function App() {
   /** Başarı oranı şartı (Sosyete %76, Teke Tek %50): karşılanmıyorsa nedeni uyarıyla söylenir. */
   const blockedByRate = (tb: TableConfig) => {
     const me = myRate();
-    if (rateAllows(tb, me.rate, me.played)) return false;
+    if (isOwner() || rateAllows(tb, me.rate, me.played)) return false; // sahip modunda şart yok
     setRateBlock(rateBlockMessage(tb, me));
     return true;
   };
