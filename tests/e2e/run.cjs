@@ -492,7 +492,7 @@ for (const tb of TABLES) {
       const energy = await h.locator(".wordnum-energy tbody tr").allInnerTexts();
       const note = await h.locator(".wordnum-energy-note:not(.wordnum-space-note)").innerText();
       check("Kelimelerin Kök Değeri: uzay tablosunun altında ihtimal notu (59.049'da 1)", /59\.049'da 1/.test(await h.locator(".wordnum-space-note").innerText()));
-      check("Kelimelerin Kök Değeri: şimşek üçlüsü (ŞİMŞEK, YILDIRIM, ENERJİ) hepsi 17 → 8, altında 81'de 1 notu", energy.length === 3 && /ŞİMŞEK/.test(energy[0]) && /YILDIRIM/.test(energy[1]) && /ENERJİ/.test(energy[2]) && energy.every((r) => /17\s+8 ✅/.test(r)) && /81'de 1/.test(note), energy.join(" | ") + " | " + note);
+      check("Kelimelerin Kök Değeri: enerji üçlüsü (ŞİMŞEK, YILDIRIM, ENERJİ) hepsi 17 → 8, altında 81'de 1 notu", energy.length === 3 && /ŞİMŞEK/.test(energy[0]) && /YILDIRIM/.test(energy[1]) && /ENERJİ/.test(energy[2]) && energy.every((r) => /17\s+8 ✅/.test(r)) && /81'de 1/.test(note), energy.join(" | ") + " | " + note);
       await h.locator(".wordnum-input").fill("ampül"); await W(h, 150);
       check("Kelimelerin Kök Değeri: Ü 5 hareket (AMPÜL = 16 → 7)", (await h.locator(".wordnum-sum").innerText()).includes("16"));
       await h.locator(".wordnum-all-btn").tap(); await W(h, 800);
