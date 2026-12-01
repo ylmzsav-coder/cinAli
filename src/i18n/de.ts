@@ -582,7 +582,7 @@ const de: Messages = {
   restoreNone: "Keine Käufe zum Wiederherstellen gefunden.",
   vipAutoRenew: "VIP-Wochenabo: {price} / Woche. Die Zahlung erfolgt über dein Google-Play- oder App-Store-Konto. Das Abo verlängert sich automatisch, wenn es nicht mindestens 24 Stunden vor Ablauf gekündigt wird. Verwalten und kündigen kannst du es in den Kontoeinstellungen des Stores; die Kündigung gilt zum Ende des laufenden Zeitraums, ungenutzte Zeit wird nicht erstattet.",
   ageTitle: "In welchem Jahr bist du geboren?",
-  ageWhy: "Word Okey ist ab 13 Jahren. Der Chat im VIP-Raum ist ab 18 Jahren. Die Angabe dient nur den Altersgrenzen.",
+  ageWhy: "Word Okey ist ab 15 Jahren. Der Chat im VIP-Raum ist ab 18 Jahren. Die Angabe dient nur den Altersgrenzen.",
   ageSelect: "Jahr wählen",
   ageTooYoungTitle: "Leider nicht",
   ageTooYoung: "Word Okey ist nicht für Kinder unter {n} Jahren geeignet.",

@@ -582,7 +582,7 @@ const es: Messages = {
   restoreNone: "No hay compras que restaurar.",
   vipAutoRenew: "Suscripción VIP semanal: {price} / semana. El pago se carga a tu cuenta de Google Play o App Store. Se renueva automáticamente salvo que la canceles al menos 24 horas antes del final del periodo. Gestiónala o cancélala en los ajustes de la tienda; la cancelación se aplica al final del periodo actual y el tiempo no usado no se reembolsa.",
   ageTitle: "¿En qué año naciste?",
-  ageWhy: "Word Okey es para mayores de 13 años. El chat de la Sala VIP es para mayores de 18. Solo se usa para los límites de edad.",
+  ageWhy: "Word Okey es para mayores de 15 años. El chat de la Sala VIP es para mayores de 18. Solo se usa para los límites de edad.",
   ageSelect: "Elige el año",
   ageTooYoungTitle: "Lo sentimos",
   ageTooYoung: "Word Okey no es adecuado para menores de {n} años.",
