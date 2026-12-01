@@ -1,4 +1,4 @@
-import { LangCode, LangPack, TWO_LETTER_WORDS, VOWELS, gameLang } from "./lang";
+import { EXTRA_WORDS, LangCode, LangPack, TWO_LETTER_WORDS, VOWELS, gameLang } from "./lang";
 
 export const MIN_WORD_LENGTH = 3;
 /** Oynanabilen en kısa kelime: iki harfli kural (biri sesli, biri sessiz). */
@@ -26,7 +26,10 @@ export class Dictionary {
     const index = new Map(pack.alphabet.map((l, i) => [l, i]));
     this.words = new Set();
     this.entries = [];
-    for (const raw of list) {
+    // Dilin ek kelimeleri (Türkçe: en sık 3 harfli Kürtçe kelimeler) sözlüğün sonuna eklenir
+    const extra = EXTRA_WORDS[pack.code] ?? [];
+    const all = extra.length ? [...list, ...extra] : list;
+    for (const raw of all) {
       const w = raw.trim();
       if (w.length < MIN_WORD_LENGTH || this.words.has(w)) continue;
       const counts = new Uint8Array(size);
