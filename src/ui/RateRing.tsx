@@ -32,7 +32,7 @@ export function RateCard({ rate, won, played }: { rate: number; won: number; pla
   return (
     <div className="rate-card" style={{ borderColor: tier.color }}>
       <div className="rate-card-title">{t("stWinRate")}</div>
-      <RateRing rate={rate} size={104} />
+      <RateRing rate={rate} size={73} />
       <div className="rate-card-tier" style={{ color: tier.color }}>{tierName(rate)}</div>
       <div className="rate-card-games muted small">{t("tierGames", { won, played })}</div>
       <p className="rate-card-hint">

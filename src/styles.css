@@ -2003,3 +2003,8 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .hub-right > .hub-toggles .toggle-label { display: none; }
 @media (max-height: 370px) { .hub-right > .hub-toggles .toggle { height: 26px; font-size: 0.9rem; padding: 0 8px !important; } }
 @media (max-height: 370px) { .hub-right > .hub-toggles { margin: 0; } .hub-right > .hub-toggles .toggle { height: 22px; font-size: 0.8rem; padding: 0 7px !important; } .hub-right { gap: 4px !important; } }
+/* Profil: başarı oranı kartı %30 küçük (halka 104 → 73, yazılar ve kenar boşlukları) */
+.rate-card { gap: 2px; padding: 8px 8px; border-radius: 12px; width: 70%; max-width: 360px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
+.rate-card-title { font-size: 0.78rem; }
+.rate-card-tier { font-size: 0.88rem; }
+.rate-card-hint { font-size: 0.7rem; }
