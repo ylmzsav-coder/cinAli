@@ -673,6 +673,7 @@ const fr: Messages = {
   leadersTierOf: "joueur {tier}",
   rule_leaders: "Classements : le menu principal affiche les 7 meilleurs joueurs dans « Plus gros gains de jetons » et « Meilleurs taux de victoire ». Pour entrer dans la liste des meilleurs taux, il faut avoir terminé au moins 100 parties : un joueur qui gagne 1 partie à 100 % puis ne joue plus ne peut pas garder la liste.",
   rule_pro: "Les mots de deux lettres ne sont acceptés qu’au Salon de thé et à l’Entraînement (sans jetons). À Çarli, à la Haute Société (table pro), au Fifty Cent et au Salon VIP, ils ne sont pas acceptés ; on ouvre et on joue avec des mots d’au moins 3 lettres.",
+  rule_kurmanji: "Mots kurdes : dans le jeu en turc, les mots kurdes (kurmandji) de 3 lettres les plus courants sont aussi valides à toutes les tables : {list}.",
   close: "Fermer",
   handCol: "Manche",
   totalRow: "Total",

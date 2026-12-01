@@ -673,6 +673,7 @@ const pt: Messages = {
   leadersTierOf: "jogador {tier}",
   rule_leaders: "Classificações: o menu principal mostra os 7 melhores jogadores em «Mais fichas ganhas» e «Melhores taxas de vitória». Para entrar na lista das melhores taxas é preciso concluir pelo menos 100 jogos, assim quem ganha 1 jogo a 100% e não volta a jogar não fica na lista.",
   rule_pro: "Palavras de duas letras só são válidas na Casa de chá e no Treino (sem fichas). No Çarli, Alta Sociedade (mesa profissional), Fifty Cent e Sala VIP não são válidas; abre-se e joga-se com palavras de pelo menos 3 letras.",
+  rule_kurmanji: "Palavras curdas: no jogo em turco também valem em todas as mesas as palavras curdas (kurmanji) de 3 letras mais usadas: {list}.",
   close: "Fechar",
   handCol: "Rodada",
   totalRow: "Total",

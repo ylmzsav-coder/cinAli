@@ -27,6 +27,55 @@ const split = (s: string) => [...s];
  * harfli kelimeleri, aksanlar oyun alfabesine göre sadeleştirilmiş). Liste
  * olmayan bir dilde biri sesli biri sessiz harf olan her ikili geçerlidir.
  */
+/**
+ * Türkçe ekrana ek kelimeler: en çok kullanılan 3 harfli Kürtçe (Kurmancî) kelimeler, bütün masalarda
+ * geçerli. Yalnızca oyunun taşlarında olan harflerle yazılanlar (ê, î, û, q, w, x içerenler yok).
+ * Kürtçe i (noktalı) oyunda İ taşıyla yazılır. Türkçede zaten olanlar (MAL, SAL, DİL…) tekrar eklenmez.
+ */
+export const KURMANJI_WORDS: readonly string[] = [
+  "NAN", // ekmek
+  "BAV", // baba
+  "MAL", // ev
+  "KUR", // oğul
+  "KEÇ", // kız
+  "JİN", // kadın, hayat
+  "ROJ", // gün, güneş
+  "ŞEV", // gece
+  "SAL", // yıl
+  "MEH", // ay
+  "DEV", // ağız
+  "SER", // baş
+  "DİL", // yürek
+  "ÇAV", // göz
+  "DAR", // ağaç
+  "GUL", // gül
+  "MAR", // yılan
+  "PEZ", // koyun
+  "SAR", // soğuk
+  "SOR", // kırmızı
+  "REŞ", // siyah
+  "ZER", // sarı, altın
+  "NAV", // ad, iç
+  "KAR", // iş
+  "BAŞ", // iyi
+  "ZOR", // çok
+  "JAN", // ağrı
+  "ŞER", // kavga, savaş
+  "PAŞ", // sonra
+  "ÇEP", // sol
+  "BES", // yeter
+  "DEM", // zaman
+  "KAL", // yaşlı adam
+  "PİR", // çok, yaşlı
+  "BAR", // yük
+  "TAV", // sıcaklık
+  "ZİK", // karın
+  "GOR", // mezar
+  "HEV", // birbiri
+];
+/** Dile göre sözlüğe eklenen kelimeler (yalnızca Türkçe: Kürtçe kelimeler). */
+export const EXTRA_WORDS: Partial<Record<LangCode, readonly string[]>> = { tr: KURMANJI_WORDS };
+
 export const TWO_LETTER_WORDS: Partial<Record<LangCode, readonly string[]>> = {
   // Yalnızca Türkçede anlamı olan iki harfli kelimeler (TDK): isimler, fiil kökleri, zamirler, ünlemler.
   // Harf adları (RA, TA, PE…), ekler/ilgeçler (Mİ, DE, Kİ) ve eski/az bilinen sözler (ÜT, AB, OD, IR…) yok.

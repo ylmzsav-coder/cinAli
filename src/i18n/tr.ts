@@ -677,6 +677,7 @@ const tr = {
   leadersTierOf: "{tier} oyuncusu",
   rule_leaders: "Liderlik listeleri: Ana menüde \"En çok çip kazananlar\" ve \"Başarı oranı en yüksekler\" listelerinde ilk 7 oyuncu sıralanır. Başarı oranı en yüksekler listesine girebilmek için en az 100 oyun tamamlanması gerekir; böylece 1 oyun kazanıp %100 oranla listeye yazılan ve sonra hiç oynamayan oyuncular listeyi tutamaz.",
   rule_pro: "İki harfli kelimeler yalnızca Çayhane ve Pratik (çipsiz) masada geçerlidir. Çarli, Sosyete (profesyonel masa), Fifty Cent ve VIP Oda'da iki harfli kelimeler geçerli değildir; en az 3 harfli kelimelerle açılır ve oynanır.",
+  rule_kurmanji: "Kürtçe kelimeler: Türkçe oyunda en çok kullanılan 3 harfli Kürtçe (Kurmancî) kelimeler de bütün masalarda geçerlidir: {list}.",
   close: "Kapat",
   handCol: "El",
   totalRow: "Toplam",
