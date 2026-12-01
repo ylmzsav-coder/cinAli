@@ -189,8 +189,11 @@ export const isVipType = (type: string | undefined) => !!tableById(type)?.vip;
 export const isChatType = (type: string | undefined) => { const tb = tableById(type); return !!(tb?.vip || tb?.chat); };
 /** Serbest yazılı sohbet olan masa: VIP Oda ve Sosyete (VIP'te ayrıca sesli sohbet var, hazır mesaj yok). */
 export const isTextChatType = (type: string | undefined) => { const tb = tableById(type); return !!(tb?.chat || tb?.vip); };
-/** Sesli sohbet olan masa: VIP Oda (firestore.rules'taki liste ile aynı: vip2, vip2m, vip2u). */
-export const isVoiceType = (type: string | undefined) => !!tableById(type)?.vip;
+/**
+ * Sesli sohbet olan masa: VIP Oda ve Sosyete (4 kişilik ve 2 kişilik özel oda).
+ * firestore.rules'taki liste ile aynı: vip2, vip2m, vip2u, usta, usta2, usta5, ustaozel, ustaozel2, ustaozel5.
+ */
+export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb?.vip || !!tb?.id.startsWith("usta"); };
 
 /** Eski masalar: yalnızca önceki sürümde başlamış oyunların ödemesi için. */
 const LEGACY_TABLES: TableConfig[] = [

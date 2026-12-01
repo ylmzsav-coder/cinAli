@@ -40,18 +40,25 @@ check("arkadaş listesinde masada görünür", fs && fs.tableStatus === "playing
 {
   const vref = (c, owner) => doc(c.db, "tables", ja.tableId, "voice", owner);
   const vset = (c, owner, data) => setDoc(vref(c, owner), data).then(() => "BAŞARI", (e) => e.code);
-  const vdoc = { on: true, gen: 0, type: null, sdp: null, at: serverTimestamp() };
+  const vdoc = { on: true, at: serverTimestamp() };
+  const sig = { gen: 1, type: "offer", sdp: "v=0", at: serverTimestamp() };
+  const sset = (c, from, to) => setDoc(doc(c.db, "tables", ja.tableId, "voice", from, "to", to), sig).then(() => "BAŞARI", (e) => e.code);
   check("sesli sohbet: oyuncu kendi ses belgesini yazar", (await vset(A, A.uid, vdoc)) === "BAŞARI");
   check("sesli sohbet: rakip belgesi okunur (bağlantı için)", await getDoc(vref(B, A.uid)).then((d) => d.data()?.on === true, () => false));
   check("sesli sohbet: başkasının ses belgesine yazılamaz", (await vset(A, B.uid, vdoc)) === "permission-denied");
   check("sesli sohbet: masada olmayan okuyamaz", (await getDoc(vref(C, A.uid)).then(() => "BAŞARI", (e) => e.code)) === "permission-denied");
   check("sesli sohbet: izin verilmeyen alan yazılamaz", (await vset(A, A.uid, { ...vdoc, text: "selam" })) === "permission-denied");
+  check("sesli sohbet: oyuncu rakibine teklif (SDP) yazar", (await sset(A, A.uid, B.uid)) === "BAŞARI");
+  check("sesli sohbet: başkası adına teklif yazılamaz", (await sset(A, B.uid, A.uid)) === "permission-denied");
 }
 // Sesli sohbet yalnızca VIP'te: Sosyete masasında ses belgesi yazılamaz
 {
   const D = await client("Dora");
   const so = await D.call("joinTable", { type: "usta", lang, name: "Dora" });
-  check("Sosyete'de ses belgesi yazılamaz (sesli sohbet yalnızca VIP)", await setDoc(doc(D.db, "tables", so.tableId, "voice", D.uid), { on: true, gen: 0, type: null, sdp: null, at: serverTimestamp() }).then(() => false, (e) => e.code === "permission-denied"));
+  check("Sosyete'de de sesli sohbet var: ses belgesi yazılır", await setDoc(doc(D.db, "tables", so.tableId, "voice", D.uid), { on: true, at: serverTimestamp() }).then(() => true, () => false));
+  const C2 = await client("Cansu"); await C2.call("testSetStats", { played: 9, won: 2 });
+  const cj = await C2.call("joinTable", { type: "caylak", lang, name: "Cansu" });
+  check("Çayhane'de ses belgesi yazılamaz (sesli sohbet yalnızca VIP ve Sosyete)", await setDoc(doc(C2.db, "tables", cj.tableId, "voice", C2.uid), { on: true, at: serverTimestamp() }).then(() => false, (e) => e.code === "permission-denied"));
 }
 const txt = await A.call("sendText", { tableId: ja.tableId, text: "merhaba, iyi oyunlar", uiLang: "tr" });
 check("VIP odada serbest yazışma", !!txt && txt.ok !== false, JSON.stringify(txt));
