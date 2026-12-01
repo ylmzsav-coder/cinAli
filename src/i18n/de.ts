@@ -674,6 +674,7 @@ const de: Messages = {
   rule_leaders: "Bestenlisten: Im Hauptmenü stehen die besten 7 Spieler in „Meiste gewonnene Chips“ und „Höchste Siegquoten“. Für die Liste der höchsten Siegquoten musst du mindestens 100 Spiele abgeschlossen haben – so kann niemand mit 1 Sieg und 100 % die Liste halten, ohne weiterzuspielen.",
   rule_pro: "Wörter mit zwei Buchstaben sind nur im Teehaus und im Training (ohne Chips) erlaubt. Bei Çarli, Schickeria (Profitisch), Fifty Cent und im VIP-Raum sind sie nicht erlaubt; eröffnet und gespielt wird mit Wörtern ab 3 Buchstaben.",
   rule_kurmanji: "Kurdische Wörter: Im türkischen Spiel gelten an allen Tischen auch die häufigsten kurdischen (Kurmancî) Wörter mit 3 Buchstaben: {list}.",
+  rule_english: "Englische Wörter: Im türkischen Spiel gelten an allen Tischen auch die häufigsten englischen Wörter mit 3 Buchstaben (englisches i mit dem I-Stein ohne Punkt): {list}.",
   close: "Schließen",
   handCol: "Runde",
   totalRow: "Summe",
