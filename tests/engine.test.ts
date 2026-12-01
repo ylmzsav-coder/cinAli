@@ -600,7 +600,7 @@ describe("iki harfli kelimeler bütün dillerde", () => {
 describe("iki harfli Türkçe kelimeler", () => {
   it("yalnızca anlamlı ikililer geçerli: harf adları, ekler ve eski sözler geçersiz", () => {
     for (const w of ["ET", "EL", "OL", "OK", "ON", "OY", "OF", "AL", "AK", "AN", "AÇ", "AT", "AS", "AY", "AŞ", "İL", "İT", "İŞ", "İN", "İZ", "İS", "İÇ",
-      "EN", "EV", "EY", "EK", "ES", "EZ", "UN", "UT", "US", "UÇ", "ŞU", "BU", "SU"]) expect(dict.has(w), w).toBe(true);
+      "EN", "EV", "EY", "EK", "ES", "EZ", "UN", "UT", "US", "UÇ", "ŞU", "BU", "SU", "YE", "YA", "VE", "HA"]) expect(dict.has(w), w).toBe(true);
     for (const w of ["ÜT", "Mİ", "Kİ", "DE", "DA", "RA", "PE", "TO", "NO", "AB", "OD", "IR", "ÇZ", "XQ", "İĞ"]) expect(dict.has(w), w).toBe(false);
   });
 });
