@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { formatNumber, t, uiLang } from "../i18n";
+import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
 import { Capacitor } from "@capacitor/core";
 import { Share } from "@capacitor/share";
@@ -48,11 +48,11 @@ const STEP = 600;
 /** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji 3., deniz 4., balık 5., kuş 16 6., kuş 17 7.). Yeni grup buraya eklenir. */
 const EXTRA_GROUPS = [
   { cls: "wordnum-energy", noteCls: "wordnum-energy-note", icon: "⚡", title: "wordNumGroupEnergy", words: ENERGY_WORDS, note: "wordNumEnergyNote" },
-  { cls: "wordnum-sea", noteCls: "wordnum-sea-note", icon: "🐋", title: "wordNumGroupSea", words: SEA_WORDS, note: "wordNumSeaNote" },
-  { cls: "wordnum-fish", noteCls: "wordnum-fish-note", icon: "🐟", title: "wordNumGroupFish", words: FISH_WORDS, note: "wordNumFishNote" },
-  { cls: "wordnum-bird16", noteCls: "wordnum-bird16-note", icon: "🦅", title: "wordNumGroupBird16", words: BIRD16_WORDS, note: "wordNumBird16Note" },
-  { cls: "wordnum-bird17", noteCls: "wordnum-bird17-note", icon: "🦉", title: "wordNumGroupBird17", words: BIRD17_WORDS, note: "wordNumBird17Note" },
-] as const;
+  { cls: "wordnum-sea", noteCls: "", icon: "🐋", title: "wordNumGroupSea", words: SEA_WORDS, note: "" },
+  { cls: "wordnum-fish", noteCls: "", icon: "🐟", title: "wordNumGroupFish", words: FISH_WORDS, note: "" },
+  { cls: "wordnum-bird16", noteCls: "", icon: "🦅", title: "wordNumGroupBird16", words: BIRD16_WORDS, note: "" },
+  { cls: "wordnum-bird17", noteCls: "", icon: "🦉", title: "wordNumGroupBird17", words: BIRD17_WORDS, note: "" },
+] as { cls: string; noteCls: string; icon: string; title: StringKey; words: string[]; note: StringKey | "" }[];
 const AUTHOR_IMG = `${import.meta.env.BASE_URL}yilmaz-savas.jpg`;
 const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
 
@@ -62,7 +62,7 @@ export function wordNumShareText(): string {
   const groups: [string, string[], string?][] = [
     [`🌌 ${t("wordNumGroupSpace")}`, SPACE_WORDS, t("wordNumSpaceNote")],
     [`💡 ${t("wordNumGroupLight")}`, LIGHT_WORDS],
-    ...EXTRA_GROUPS.map((g) => [`${g.icon} ${t(g.title)}`, g.words, t(g.note)] as [string, string[], string]),
+    ...EXTRA_GROUPS.map((g) => [`${g.icon} ${t(g.title)}`, g.words, g.note ? t(g.note) : undefined] as [string, string[], string?]),
   ];
   return [
     `🔢 ${t("wordNumTitle")} — Word Okey`,
@@ -207,7 +207,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
               })}
             </tbody>
           </table>
-          <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>
+          {g.note && <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>}
         </div>
       ))}
       <WordNumSocial onShare={() => void share()} />

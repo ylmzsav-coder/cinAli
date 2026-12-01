@@ -9,7 +9,7 @@ import tr, { Messages } from "./tr";
 
 const CATALOGS: Record<LangCode, Messages> = { tr, en, de, fr, es, it, pt };
 
-type StringKey = { [K in keyof Messages]: Messages[K] extends string ? K : never }[keyof Messages];
+export type StringKey = { [K in keyof Messages]: Messages[K] extends string ? K : never }[keyof Messages];
 export type Params = Record<string, string | number>;
 
 let ui: LangCode = "tr";
