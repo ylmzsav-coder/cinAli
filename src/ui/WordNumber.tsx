@@ -3,7 +3,7 @@ import { formatNumber, t, uiLang } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
 import { Capacitor } from "@capacitor/core";
 import { Share } from "@capacitor/share";
-import { ENERGY_WORDS, LIGHT_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
+import { ENERGY_WORDS, FISH_WORDS, LIGHT_WORDS, SEA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
 
@@ -45,6 +45,12 @@ function Breakdown({ word }: { word: string }) {
 }
 
 const STEP = 600;
+/** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji 3., deniz 4., balık 5.). Yeni grup buraya eklenir. */
+const EXTRA_GROUPS = [
+  { cls: "wordnum-energy", noteCls: "wordnum-energy-note", icon: "⚡", title: "wordNumGroupEnergy", words: ENERGY_WORDS, note: "wordNumEnergyNote" },
+  { cls: "wordnum-sea", noteCls: "wordnum-sea-note", icon: "🐋", title: "wordNumGroupSea", words: SEA_WORDS, note: "wordNumSeaNote" },
+  { cls: "wordnum-fish", noteCls: "wordnum-fish-note", icon: "🐟", title: "wordNumGroupFish", words: FISH_WORDS, note: "wordNumFishNote" },
+] as const;
 const AUTHOR_IMG = `${import.meta.env.BASE_URL}yilmaz-savas.jpg`;
 const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
 
@@ -54,7 +60,7 @@ export function wordNumShareText(): string {
   const groups: [string, string[], string?][] = [
     [`🌌 ${t("wordNumGroupSpace")}`, SPACE_WORDS, t("wordNumSpaceNote")],
     [`💡 ${t("wordNumGroupLight")}`, LIGHT_WORDS],
-    [`⚡ ${t("wordNumGroupEnergy")}`, ENERGY_WORDS, t("wordNumEnergyNote")],
+    ...EXTRA_GROUPS.map((g) => [`${g.icon} ${t(g.title)}`, g.words, t(g.note)] as [string, string[], string]),
   ];
   return [
     `🔢 ${t("wordNumTitle")} — Word Okey`,
@@ -181,23 +187,27 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           ])}
         </tbody>
       </table>
-      <h3 className="wordnum-h">⚡ {t("wordNumGroupEnergy")}</h3>
-      <table className="wordnum-table wordnum-energy">
-        <thead>
-          <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
-        </thead>
-        <tbody>
-          {ENERGY_WORDS.map((w) => {
-            const s = wordNumber(w);
-            return (
-              <tr key={`e-${w}`} onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
-                <td><b>{w}</b></td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
-      <p className="muted small wordnum-energy-note">{t("wordNumEnergyNote")}</p>
+      {EXTRA_GROUPS.map((g) => (
+        <div key={g.cls}>
+          <h3 className="wordnum-h">{g.icon} {t(g.title)}</h3>
+          <table className={`wordnum-table wordnum-extra ${g.cls}`}>
+            <thead>
+              <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
+            </thead>
+            <tbody>
+              {g.words.map((w) => {
+                const s = wordNumber(w);
+                return (
+                  <tr key={`${g.cls}-${w}`} onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
+                    <td><b>{w}</b></td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+          <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>
+        </div>
+      ))}
       <WordNumSocial onShare={() => void share()} />
       {copied && <p className="muted small wordnum-copied" role="status">✅ {t("copied")}</p>}
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
