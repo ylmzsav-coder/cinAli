@@ -490,7 +490,8 @@ for (const tb of TABLES) {
       check("Kelimelerin Kök Değeri: KAİNAT = 3+3+2+3+3+2 = 16 → 7", root === "7" && sum.includes("16"), `${sum} → ${root}`);
       check("Kelimelerin Kök Değeri: uzay ve ışık kartı 18 kelime (6 + 12), hepsi 7", rows.length === 18 && groups.length === 2 && rows.slice(0, 6).every((r) => /16\s+7/.test(r)) && rows.every((r) => /\s7 ✅/.test(r)), rows.join(" | "));
       const energy = await h.locator(".wordnum-energy tbody tr").allInnerTexts();
-      const note = await h.locator(".wordnum-energy-note").innerText();
+      const note = await h.locator(".wordnum-energy-note:not(.wordnum-space-note)").innerText();
+      check("Kelimelerin Kök Değeri: uzay tablosunun altında ihtimal notu (59.049'da 1)", /59\.049'da 1/.test(await h.locator(".wordnum-space-note").innerText()));
       check("Kelimelerin Kök Değeri: şimşek üçlüsü (ŞİMŞEK, YILDIRIM, ENERJİ) hepsi 17 → 8, altında 81'de 1 notu", energy.length === 3 && /ŞİMŞEK/.test(energy[0]) && /YILDIRIM/.test(energy[1]) && /ENERJİ/.test(energy[2]) && energy.every((r) => /17\s+8 ✅/.test(r)) && /81'de 1/.test(note), energy.join(" | ") + " | " + note);
       await h.locator(".wordnum-input").fill("ampül"); await W(h, 150);
       check("Kelimelerin Kök Değeri: Ü 5 hareket (AMPÜL = 16 → 7)", (await h.locator(".wordnum-sum").innerText()).includes("16"));
