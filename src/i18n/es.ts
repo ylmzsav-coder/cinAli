@@ -786,7 +786,6 @@ const es: Messages = {
   "log.openedPairs": "{name} va a parejas: {words}",
   "log.pairFinished": "¡{name} terminó con parejas!",
   "log.pairColorFinished": "¡{name} terminó con parejas de un solo color!",
-  rule_score: "Puntuación: el valor de cada palabra que colocas se suma a tu puntuación; las letras que añades a palabras de otros también cuentan para ti. Al terminar la partida, quienes aún tienen fichas pierden el valor de las letras que les quedan (un comodín en la mano cuenta como la letra más alta, {top}: −{joker}). Quedarse sin fichas no da puntos extra. Ejemplo: colocaste palabras por 174 y te quedan 40 puntos en letras: 174 − 40 = 134.",
   rule_color: "Final de color: si todas las fichas que colocó quien termina son del mismo color (el comodín vale para cualquiera), es un Final de color; en la mesa con fichas da un extra igual a la entrada.",
   rule_timer: "Tiempo de jugada: en todas las mesas (Casa de té, Çarli, Fifty Cent, Alta Sociedad, Sala VIP) y en Práctica cada jugada tiene {n} segundos. El tiempo se muestra en el marco: verde, amarillo, rojo. Al acabarse, si no robaste se roba una ficha del mazo y se descarta una automáticamente.",
   rule_winner: "Ganador: gana el primer jugador que termina todas las fichas de su atril (como en el okey normal). Los puntos no deciden el ganador; solo muestran el marcador de la partida. Cada jugador paga la entrada de la mesa y el ganador se lleva el premio de la mesa (ver la tabla de abajo).",

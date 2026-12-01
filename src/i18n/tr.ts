@@ -793,7 +793,6 @@ const tr = {
   "log.openedPairs": "{name} çifte gitti: {words}",
   "log.pairFinished": "{name} eli çiftle bitirdi!",
   "log.pairColorFinished": "{name} eli tek renk çiftle bitirdi!",
-  rule_score: "Puanlama: Yere açtığınız her kelimenin değeri kendi puan hanenize yazılır; başkasının kelimesine eklediğiniz harflerin değeri de sizin hanenize geçer. Oyun bittiğinde elinde taş kalan oyuncuların kalan harflerinin değer toplamı ceza olarak puanlarından düşülür (elde kalan okey taşı en yüksek değerli harf olan {top} kadar, −{joker} sayılır). Taşları bitirmenin ayrıca puanı yoktur. Örnek: yere 174 değerinde kelime açtınız, elinizde 40 değerinde harf kaldı: 174 − 40 = 134.",
   rule_color: "Renk Bitirme: Bitiren oyuncunun yere koyduğu taşların hepsi aynı renkteyse (joker her renge uyar) Renk Bitirme olur; çipli masada giriş ücreti kadar ikramiye çip kazandırır.",
   rule_timer: "Hamle süresi: Bütün masalarda (Çayhane, Çarli, Fifty Cent, Sosyete, VIP Oda) ve Pratik'te her hamle için {n} saniye vardır. Süre çerçevede gösterilir: yeşil, sarı, kırmızı. Süre bitince taş çekilmediyse desteden çekilir ve ıstakadan bir taş otomatik atılır.",
   rule_winner: "Kazanan: Istakasındaki taşları ilk bitiren oyuncu kazanır (normal okeydeki gibi). Puanlar kazananı belirlemez; yalnızca oyunun skorunu gösterir. Her oyuncu masanın giriş ücretini öder, kazanan masanın ödülünü alır (aşağıdaki tabloya bakın).",
