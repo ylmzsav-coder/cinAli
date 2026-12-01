@@ -765,7 +765,7 @@ const en: Messages = {
   rule_turn: "Turn: draw a tile from the deck or take the tile discarded by the player on your left, play, then discard one tile.",
   rule_word: "Word: Words found in the dictionary. At least 2 letters at the Tea House and in Practice (no chips); at least 3 letters at Çarli, High Society, Fifty Cent and the VIP Room.",
   rule_two: "Valid two-letter words: {list}.",
-  rule_open: "Opening: the words you lay down to open must total at least {need}.",
+  rule_open: "Opening: the words you lay down to open must total at least {need}. At High Society tables (professional) the limit is {sosyete} points.",
   rule_after: "After opening: you may lay new words and add letters to the start or end of any word on the table (yours or your opponents') to make a new valid word.",
   rule_joker: "Joker: stands for any letter and is worth that letter's value.",
   rule_finish: "End of the game: a game is a single hand. It ends as soon as one player gets rid of all their tiles (discards their last tile). It also ends if the deck runs out.",

@@ -765,7 +765,7 @@ const de: Messages = {
   rule_turn: "Zug: Ziehe einen Stein vom Stapel oder nimm den Stein, den dein linker Nachbar abgeworfen hat, spiele und wirf dann einen Stein ab.",
   rule_word: "Wort: Wörter aus dem Wörterbuch. Im Teehaus und im Training (ohne Chips) mindestens 2 Buchstaben; bei Çarli, Schickeria, Fifty Cent und im VIP-Raum mindestens 3 Buchstaben.",
   rule_two: "Gültige Wörter mit zwei Buchstaben: {list}.",
-  rule_open: "Auslegen: Die Wörter, mit denen du auslegst, müssen zusammen mindestens {need} ergeben.",
+  rule_open: "Auslegen: Die Wörter, mit denen du auslegst, müssen zusammen mindestens {need} ergeben. An den Schickeria-Tischen (Profi) liegt die Grenze bei {sosyete} Punkten.",
   rule_after: "Nach dem Auslegen: Du darfst neue Wörter legen und Buchstaben vorne oder hinten an jedes Wort auf dem Tisch (deine oder fremde) anlegen, sodass ein neues gültiges Wort entsteht.",
   rule_joker: "Joker: steht für jeden Buchstaben und zählt dessen Wert.",
   rule_finish: "Spielende: Ein Spiel ist eine einzige Runde. Es endet, sobald ein Spieler alle Steine los ist (seinen letzten Stein ablegt). Es endet auch, wenn der Stapel leer ist.",

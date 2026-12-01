@@ -97,6 +97,22 @@ describe("kurallar", () => {
     expect(o.players[s2.current].opened).toBe(true);
   });
 
+  it("Sosyete'de el açma 128: 111 puan yetmez, 130 açar; diğer masalarda 111 açar", () => {
+    const cay = tiles("ÇAY"), tuz = tiles("TUZ"), kalem = tiles("KALEM");
+    const sos = { ...base, openNeed: 128 };
+    // ÇAY + TUZ = 111: normal masada açar, Sosyete'de yetmez
+    const n = rig(base, [...cay, ...tuz, t("B")]);
+    expect(openHand(dict, n, [cay, tuz].map((w) => ({ tileIds: w.map((x) => x.id) }))).players[n.current].opened).toBe(true);
+    expectErr(() => openHand(dict, rig(sos, [...cay, ...tuz, t("B")]), [cay, tuz].map((w) => ({ tileIds: w.map((x) => x.id) }))), "openNeeds", { need: 128, total: 111 });
+    // KALEM + TUZ = 130: Sosyete'de açar
+    const s2 = rig(sos, [...kalem, ...tuz, t("B")]);
+    expect(openHand(dict, s2, [kalem, tuz].map((w) => ({ tileIds: w.map((x) => x.id) }))).players[s2.current].opened).toBe(true);
+    // Masa ayarı: bütün Sosyete masaları 128, diğerleri 101
+    for (const tb of [...TABLES, ...SOSYETE_PRIVATE_TABLES]) expect(tb.openNeed ?? 101, tb.id).toBe(tb.id.startsWith("usta") ? 128 : 101);
+    expect(newGame(["A", "B"], [false, true], 1, 7, 3, 128).openNeed).toBe(128);
+    expect(newGame(["A", "B"], [false, true], 1, 7, 3).openNeed).toBeUndefined();
+  });
+
   it("çok kelimeyle açılır, sözlükte olmayan reddedilir", () => {
     const kalem = tiles("KALEM");
     const cay = tiles("ÇAY");

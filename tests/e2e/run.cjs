@@ -678,6 +678,16 @@ for (const tb of TABLES) {
       check("Sosyete düğmesi: 'Ücretsiz sohbet' yazısı tam ortada, 'Sosyete' yazısı ortaya yakın", Math.abs(pos.chatText) <= 2 && Math.abs(pos.name) <= 8, JSON.stringify(pos));
       await h.context().close();
     }
+    // El açma sayacı: ıstakanın solunda Sosyete'de 128, diğer masalarda 101
+    for (const [name, need] of [["Sosyete 100", "128"], ["Çayhane 25", "101"], ["Fifty Cent 100", "101"]]) {
+      const h = await fresh(browser, "Pixel 7 landscape");
+      await TABLES.find((x) => x.name === name).open(h); await W(h, 1500);
+      const shown = (await h.locator(".rack-need b").innerText().catch(() => "")).trim();
+      const saved = await game(h);
+      check(`El açma sayacı (${name}): ıstakada ${need} yazıyor`, shown === need && String(saved?.state.openNeed ?? 101) === need, `ekranda ${shown}, oyunda ${saved?.state.openNeed ?? 101}`);
+      if (name === "Sosyete 100") await h.screenshot({ path: process.env.SHOT128 || "sosyete128.png" });
+      await h.context().close();
+    }
     // Seviye sınırı: oyuncu kendi seviyesinin masasında ve bir alt grupta oynar
     for (const [pl, w, hub, lobby, blocked, want] of [
       [10, 9, ".cayhane-hub", ".cayhane-lobby", true, /Çayhane masasına oturamazsın[\s\S]*Sosyete oyuncususun[\s\S]*Sosyete ve Fifty Cent/],

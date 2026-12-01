@@ -772,7 +772,7 @@ const tr = {
   rule_turn: "Sıra: Sıra gelen oyuncu desteden ya da solundaki oyuncunun attığı taştan bir taş çeker, oynar ve bir taş atar.",
   rule_word: "Kelime: Sözlükte olan kelimeler. Çayhane ve Pratik (çipsiz) masada en az 2 harf; Çarli, Sosyete, Fifty Cent ve VIP Oda'da en az 3 harf.",
   rule_two: "İki harfli geçerli kelimeler: {list}.",
-  rule_open: "El açma: Yere açılan kelimelerin toplam değeri en az {need} olmalıdır.",
+  rule_open: "El açma: Yere açılan kelimelerin toplam değeri en az {need} olmalıdır. Sosyete masalarında (profesyonel masa) bu sınır {sosyete} puandır.",
   rule_after: "Açtıktan sonra: Yere yeni kelimeler koyabilir, yerdeki (kendinizin veya rakiplerin) kelimelerin başına ya da sonuna harf ekleyerek yeni geçerli bir kelime yapabilirsiniz.",
   rule_joker: "Joker: Her harfin yerine geçer ve temsil ettiği harfin değerini alır.",
   rule_finish: "Oyunun sonu: Bir oyun tek eldir. Elindeki bütün taşları ilk bitiren oyuncu olunca (son taşını atınca) oyun biter. Deste biterse de oyun biter.",

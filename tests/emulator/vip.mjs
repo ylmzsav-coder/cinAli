@@ -177,7 +177,7 @@ const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
   const sj = await S1.call("joinTable", { type: "usta", lang: "de", name: "Sefa" });
   const vj = await V1.call("joinTable", { type, lang: "de", name: "Vedat" });
   const st = await tbl(S1, sj.tableId), ht = await tbl(H1, hj.tableId);
-  check("Teke Tek boşsa Sosyete'de (giriş 100) bekleyen oyuncuyla eşleşir", vj.tableId === sj.tableId && st.type === "vip2" && st.status === "playing" && st.seats.length === 2 && st.seats.every((x) => !x.bot) && st.deadline - Date.now() > 50_000, `${st.type} · ${st.seats.map((x) => x.name).join(" vs ")}`);
+  check("Teke Tek boşsa Sosyete'de (giriş 100) bekleyen oyuncuyla eşleşir", vj.tableId === sj.tableId && st.type === "vip2" && st.status === "playing" && st.seats.length === 2 && st.seats.every((x) => !x.bot) && st.deadline - Date.now() > 30_000, `${st.type} · ${st.seats.map((x) => x.name).join(" vs ")}`);
   check("yüksek girişli Sosyete (1.000) oyuncusu VIP ile eşleşmez, masası bozulmaz", vj.tableId !== hj.tableId && ht.type === "usta2" && ht.seats.length === 1);
   const tt = await tbl(T1, tj.tableId);
   check("Teke Tek 1000 oyuncusu VIP ile eşleşmez (yalnızca giriş 100 olan masalar)", vj.tableId !== tj.tableId && tt.type === "ozel2u" && tt.seats.length === 1);

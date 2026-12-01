@@ -1,5 +1,5 @@
 import { DictWord, Dictionary } from "./dictionary";
-import {
+import { openNeedOf,
   GameState,
   RULES,
   WordSpec,
@@ -282,7 +282,7 @@ export function botStep(dict: Dictionary, state: GameState, level: BotLevel = "o
       if (next) return next;
     }
   } else if (!p.opened && roundOf(state) + 1 >= (profile.openFromRound ?? 1)) {
-    const plan = planOpening(vocab, p.rack, profile.maxOpenWords, profile.openStyle, Math.max(RULES.openThreshold, profile.openThreshold ?? 0));
+    const plan = planOpening(vocab, p.rack, profile.maxOpenWords, profile.openStyle, Math.max(openNeedOf(state), profile.openThreshold ?? 0));
     if (plan) {
       const specs: WordSpec[] = [];
       let remaining = p.rack;
