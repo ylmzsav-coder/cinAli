@@ -1830,8 +1830,8 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 /* Beğen | Yorum | Paylaş: üç eşit parça */
 .wordnum-social { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 0; }
 .wordnum-social > button { width: 100%; max-width: none !important; min-height: 52px; font-size: 1.05rem; font-weight: 800; color: #fff; border: 1px solid rgba(0, 0, 0, 0.2); display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px; }
-.wordnum-social > button.wordnum-like-btn { background: linear-gradient(180deg, #ef5350, #b3261e); }
-.wordnum-social > button.wordnum-like-btn.on { box-shadow: inset 0 0 0 2px #ffcdd2; }
+.wordnum-social > button.wordnum-like-btn { background: linear-gradient(180deg, #4a4a4a, #111); border-color: rgba(255, 255, 255, 0.25); }
+.wordnum-social > button.wordnum-like-btn.on { box-shadow: inset 0 0 0 2px #e53935; }
 .wordnum-social > button.wordnum-comment-btn { background: linear-gradient(180deg, #43a047, #1b5e20); }
 .wordnum-social > button.wordnum-comment-btn.on { box-shadow: inset 0 0 0 2px #c8e6c9; }
 .wordnum-social > button.wordnum-share-btn { background: linear-gradient(180deg, #42a5f5, #1565c0); }
