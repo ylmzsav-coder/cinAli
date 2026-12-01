@@ -41,9 +41,9 @@ export function VipTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommunit
           <li>📵 {t("vipTerms2")}</li>
           <li>🗂️ {t("vipTerms3")}</li>
           <li>⛔ {t("vipTerms4")}</li>
-          {room === "vip" && (
+          {(room === "vip" || room === "sosyete") && (
             <>
-              <li>🎙️ {t("vipTermsVoice1")}</li>
+              <li>🎙️ {room === "sosyete" ? t("sosyeteTermsVoice1") : t("vipTermsVoice1")}</li>
               <li>🔇 {t("vipTermsVoice2")}</li>
             </>
           )}

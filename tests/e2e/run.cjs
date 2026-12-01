@@ -32,7 +32,7 @@ async function fresh(browser, device, opts = {}) {
     localStorage.clear();
     localStorage.setItem("wordokey.account", '{"method":"guest"}');
     localStorage.setItem("wordokey.birthYear", "1980");
-    localStorage.setItem("wordokey.vipTerms", "2026-11-30");
+    localStorage.setItem("wordokey.vipTerms", "2026-12-01");
     localStorage.setItem("wordokey.welcomeSeen", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
     localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: o.lang || "tr", gameLang: o.lang || "tr", music: false, sound: false, gender: "erkek", speed: "hizli" }));
@@ -935,7 +935,7 @@ for (const tb of TABLES) {
     await p.goto(BASE);
     await p.evaluate(() => {
       localStorage.clear();
-      localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980"); localStorage.setItem("wordokey.vipTerms", "2026-11-30"); localStorage.setItem("wordokey.welcomeSeen", "1");
+      localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980"); localStorage.setItem("wordokey.vipTerms", "2026-12-01"); localStorage.setItem("wordokey.welcomeSeen", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
       localStorage.setItem("wordokey.stats", JSON.stringify({ gamesPlayed: 10, gamesWon: 9, gamesLost: 1 }));
       localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: "tr", gameLang: "tr", music: false, sound: false, gender: "erkek" }));

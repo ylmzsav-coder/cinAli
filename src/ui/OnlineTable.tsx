@@ -259,10 +259,12 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
     };
   }, [doc_, rack, tableId, muted, blocked]);
 
-  // VIP Oda sesli sohbeti: yalnızca iki gerçek oyuncu (18+) varken; rakip susturulduysa ya da engellendiyse sesi çalınmaz
-  const voicePeer = doc_ && uid && isVoiceType(doc_.type) && isAdult() && (doc_.status === "playing" || doc_.status === "finished")
-    ? doc_.seats.find((s) => s.uid && s.uid !== uid && !s.bot)?.uid ?? null : null;
-  const voice = useVoice(voicePeer ? tableId : null, uid, voicePeer, !!voicePeer && (muted.has(voicePeer) || blocked.has(voicePeer)));
+  // Sesli sohbet (VIP Oda ve Sosyete, 18+): masadaki diğer gerçek oyuncularla; mikrofonunu açan herkes
+  // mikrofonunu açan herkesle konuşur. Susturulan ya da engellenen oyuncunun sesi çalınmaz
+  const voicePeers = useMemo(() => (doc_ && uid && isVoiceType(doc_.type) && isAdult() && (doc_.status === "playing" || doc_.status === "finished")
+    ? doc_.seats.filter((s) => s.uid && s.uid !== uid && !s.bot).map((s) => s.uid as string) : []), [doc_, uid]);
+  const voiceSilenced = useMemo(() => new Set([...muted, ...blocked]), [muted, blocked]);
+  const voice = useVoice(voicePeers.length ? tableId : null, uid, voicePeers, voiceSilenced);
 
   const leave = async () => {
     // Onay, oyun ekranındaki "Oyundan çık" penceresinde alınır

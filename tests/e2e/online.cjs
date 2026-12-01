@@ -89,7 +89,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     // Oya açar: önce kurallar, sonra rakip bekleniyor
     await X.locator(".voice-btn").tap(); await W(X, 300);
     const rules = await X.locator(".voice-terms").innerText().catch(() => "");
-    check("VIP: ilk açılışta sesli sohbet kuralları (kaydedilmez, iki taraf da açmalı, susturma/şikâyet/engelleme)", /kaydedilmez/.test(rules) && /iki oyuncu da/.test(rules) && /susturabilir/.test(rules), rules.replace(/\n/g, " · ").slice(0, 160));
+    check("VIP: ilk açılışta sesli sohbet kuralları (kaydedilmez, mikrofonunu açanlar arasında, susturma/şikâyet/engelleme)", /kaydedilmez/.test(rules) && /mikrofonunu açan/.test(rules) && /susturabilir/.test(rules), rules.replace(/\n/g, " · ").slice(0, 160));
     await X.locator(".voice-accept").tap();
     check("VIP: Oya açtı, rakip açmadığı için 'Bekleniyor'", await until(async () => (await X.locator(".voice-btn.voice-waiting").count()) === 1, 10000));
     check("VIP: Ümit'in düğmesi yanıp sönerek 'Katıl' diyor", await until(async () => (await Y.locator(".voice-btn.voice-invite").count()) === 1 && /Katıl/.test(await Y.locator(".voice-btn").innerText()), 10000));
@@ -110,6 +110,51 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     check("VIP sesli sohbet testinde tarayıcı hatası yok", !X.errors.length && !Y.errors.length, [...X.errors, ...Y.errors].slice(0, 2).join(" | "));
     await X.context().close(); await Y.context().close();
   }
+  console.log("\n== Çevrimiçi: Sosyete 4 kişilik masada sesli sohbet (mikrofonu açan herkes herkesle konuşur)");
+  {
+    const P = [await player(browser, "Sinan"), await player(browser, "Sevgi"), await player(browser, "Selma")];
+    for (const p of P) {
+      await p.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
+      await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
+      await p.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-12-01"));
+      await W(p, 600);
+    }
+    for (const p of P) {
+      await p.locator(".usta-hub").tap(); await W(p, 400);
+      await p.locator(".sosyete-sit").tap();
+      await until(async () => (await p.locator(".waiting-seats").count()) > 0);
+    }
+    await until(async () => { const t = await P[0].locator(".waiting-seats").innerText(); return /Sevgi/.test(t) && /Selma/.test(t); });
+    await P[0].locator(".page.menu .primary.big").first().tap();
+    check("Sosyete: üç gerçek oyuncu (+1 bilgisayar) aynı masada oyuna başladı", await until(async () => { for (const p of P) if (!(await p.locator(".okey-rack").count())) return false; return true; }, 30000));
+    check("Sosyete: masada 🎤 sesli sohbet düğmesi var", (await P[0].locator(".voice-btn").count()) === 1);
+    for (const p of P) {
+      await p.locator(".voice-btn").tap(); await W(p, 300);
+      if (await p.locator(".voice-accept").count()) await p.locator(".voice-accept").tap();
+      await W(p, 300);
+    }
+    const all = await until(async () => { for (const p of P) if (!(await p.locator(".voice-btn.voice-on").count())) return false; return true; }, 40000);
+    check("Sosyete: üçü de mikrofonu açınca hepsinde 'Açık'", all);
+    const peers = async (p) => p.evaluate(async () => {
+      const m = window.__woVoicePcs; if (!m) return {};
+      const out = {};
+      for (const [k, pc] of m) { if (pc.connectionState !== "connected") continue; let n = 0; (await pc.getStats()).forEach((r) => { if (r.type === "inbound-rtp" && r.kind === "audio") n += r.bytesReceived || 0; }); out[k] = n; }
+      return out;
+    });
+    // Üç bağlantının da kurulmasını bekle (her oyuncuda 2 bağlı eş)
+    await until(async () => (await Promise.all(P.map(peers))).every((m) => Object.keys(m).length === 2), 30000);
+    const a = await Promise.all(P.map(peers)); await W(P[0], 2500); const b = await Promise.all(P.map(peers));
+    const ok = b.every((m, i) => Object.keys(m).length === 2 && Object.keys(m).every((k) => m[k] > (a[i][k] ?? 0)));
+    check("Sosyete: her oyuncu diğer ikisinden ses alıyor (herkes herkese, 3 bağlantı)", ok, JSON.stringify(b.map((m) => Object.values(m))));
+    // Selma kapatınca diğer ikisi birbirini duymaya devam eder
+    await P[2].locator(".voice-btn").tap();
+    await W(P[0], 2500);
+    const c = await Promise.all(P.slice(0, 2).map(peers)); await W(P[0], 2000); const d = await Promise.all(P.slice(0, 2).map(peers));
+    check("Sosyete: biri kapatınca kalan ikisi konuşmaya devam ediyor", (await P[2].locator(".voice-btn.voice-off").count()) === 1 && d.every((m, i) => Object.keys(m).length === 1 && Object.keys(m).every((k) => m[k] > (c[i][k] ?? 0))), JSON.stringify(d));
+    check("Sosyete sesli sohbet testinde tarayıcı hatası yok", P.every((p) => !p.errors.length), P.flatMap((p) => p.errors).slice(0, 2).join(" | "));
+    for (const p of P) await p.context().close();
+  }
+
   console.log("\n== Çevrimiçi: iki oyuncu aynı Çayhane masasında (sunucu üzerinden)");
   const A = await player(browser, "Ali");
   const B = await player(browser, "Bea");
@@ -210,8 +255,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
     await W(p, 800);
   }
-  await C.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-30"));
-  await D.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-30"));
+  await C.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-12-01"));
+  await D.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-12-01"));
   for (const p of [C, D]) {
     await p.locator(".usta-hub").tap(); await W(p, 400);
     await p.locator(".sosyete-sit").tap();
@@ -248,7 +293,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   for (const p of [E, F]) {
     await p.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
     await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-    await p.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-30"));
+    await p.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-12-01"));
     await W(p, 800);
   }
   await E.locator(".usta-hub").tap(); await W(E, 400);
@@ -358,7 +403,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
         // Seviye sınırı: her masaya kendi seviyesinin oranı (Çayhane %20, Çarli %40, Fifty Cent %60, Sosyete %90)
         await p.evaluate((st) => window.__woTest.call("testSetStats", st), { Çayhane: { played: 10, won: 2 }, Çarli: { played: 10, won: 4 }, "Fifty Cent": { played: 10, won: 6 }, Sosyete: { played: 10, won: 9 } }[room.name]);
         await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-        await p.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-11-30"));
+        await p.evaluate(() => localStorage.setItem("wordokey.vipTerms", "2026-12-01"));
         await W(p, 800);
       }
       for (const p of [L, M]) { await room.sit(p); await until(async () => (await p.locator(".waiting-seats, .okey-rack").count()) > 0, 20000); }

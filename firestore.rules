@@ -62,25 +62,32 @@ service cloud.firestore {
                  "👋", "👌", "✌️", "🙏"]));
         allow update, delete: if false;
       }
-      // VIP Oda sesli sohbeti: bağlantı kurmak için teklif/cevap (SDP) ve ağ adayları (ICE).
-      // Ses Firestore'dan geçmez (oyuncular arasında doğrudan). Yalnızca VIP masalarında,
-      // masadaki oyuncular okur; herkes yalnızca kendi belgesini yazar.
+      // Sesli sohbet (VIP Oda ve Sosyete): bağlantı kurmak için teklif/cevap (SDP) ve ağ adayları (ICE).
+      // Ses Firestore'dan geçmez (oyuncular arasında doğrudan). Yalnızca bu masalarda, masadaki
+      // oyuncular okur; herkes yalnızca kendi belgelerini yazar.
       match /voice/{vuid} {
-        function seatedVip() {
+        function seatedVoice() {
           let tb = get(/databases/$(database)/documents/tables/$(tableId)).data;
-          return request.auth != null && request.auth.uid in tb.uids && tb.type in ["vip2", "vip2m", "vip2u"];
+          return request.auth != null && request.auth.uid in tb.uids
+            && tb.type in ["vip2", "vip2m", "vip2u", "usta", "usta2", "usta5", "ustaozel", "ustaozel2", "ustaozel5"];
         }
-        allow read: if seatedVip();
-        allow write: if seatedVip() && request.auth.uid == vuid
-          && request.resource.data.keys().hasOnly(["on", "gen", "type", "sdp", "at"])
-          && request.resource.data.on is bool
-          && (request.resource.data.sdp == null || (request.resource.data.sdp is string && request.resource.data.sdp.size() < 20000));
-        match /ice/{id} {
-          allow read: if seatedVip();
-          allow create: if seatedVip() && request.auth.uid == vuid
-            && request.resource.data.keys().hasOnly(["gen", "c"])
-            && request.resource.data.c is string && request.resource.data.c.size() < 2000;
-          allow update, delete: if false;
+        allow read: if seatedVoice();
+        allow write: if seatedVoice() && request.auth.uid == vuid
+          && request.resource.data.keys().hasOnly(["on", "at"])
+          && request.resource.data.on is bool;
+        // Bir eşe teklif/cevap
+        match /to/{peer} {
+          allow read: if seatedVoice();
+          allow write: if seatedVoice() && request.auth.uid == vuid
+            && request.resource.data.keys().hasOnly(["gen", "type", "sdp", "at"])
+            && (request.resource.data.sdp == null || (request.resource.data.sdp is string && request.resource.data.sdp.size() < 20000));
+          match /ice/{id} {
+            allow read: if seatedVoice();
+            allow create: if seatedVoice() && request.auth.uid == vuid
+              && request.resource.data.keys().hasOnly(["gen", "c"])
+              && request.resource.data.c is string && request.resource.data.c.size() < 2000;
+            allow update, delete: if false;
+          }
         }
       }
       // Yazışma hız sınırı ve ihlal sayaçları: yalnızca sunucu
