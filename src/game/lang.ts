@@ -38,7 +38,7 @@ export const TWO_LETTER_WORDS: Partial<Record<LangCode, readonly string[]>> = {
     "ÖÇ", "ÖD", "ÖF", "ÖL", "ÖN", "ÖP", "ÖR", "ÖT", "ÖZ",
     "UÇ", "UN", "UR", "US", "UT", "UY", "UZ",
     "ÜÇ", "ÜN", "ÜS",
-    "BU", "ŞU", "NE",
+    "BU", "ŞU", "NE", "SU",
   ],
   en: ["AD", "AH", "AM", "AN", "AS", "AT", "AW", "AX", "AY", "BE", "BY", "DO", "GO", "HA", "HE", "HI", "IF", "IN", "IS", "IT", "ME", "MY", "NO", "OF", "OH", "OK", "ON", "OR", "OW", "OX", "PA", "PI", "SO", "TO", "UP", "US", "WE", "YE", "YO"],
   de: ["AB", "AH", "AN", "AU", "DA", "DU", "EI", "ER", "ES", "IM", "IN", "JA", "JE", "NA", "OB", "OH", "SO", "UM", "WO", "ZU", "ÖL"],
