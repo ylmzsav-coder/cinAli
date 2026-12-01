@@ -45,6 +45,7 @@ function Breakdown({ word }: { word: string }) {
 }
 
 const STEP = 600;
+const AUTHOR_IMG = `${import.meta.env.BASE_URL}yilmaz-savas.jpg`;
 const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
 
 /** Paylaşılacak metin: sayfadaki bütün özel listeler (uzay, ışık, enerji; yeni eklenen gruplar da kendiliğinden girer). */
@@ -146,11 +147,20 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
   const hasResult = wordNumber(word).letters.length > 0;
   return (
     <div className={`page wordnum-page${typing ? " wordnum-typing" : ""}`}>
-      <div className="page-head">
-        <button type="button" className="link" onClick={onBack}>{t("back")}</button>
-      </div>
-      <h1>🔢 {t("wordNumTitle")}</h1>
-      <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
+      {/* Üst bölüm: solda başlık, sağda sayfayı hazırlayanın fotoğrafı ve adı */}
+      <header className="wordnum-top">
+        <div className="wordnum-top-text">
+          <div className="page-head">
+            <button type="button" className="link" onClick={onBack}>{t("back")}</button>
+          </div>
+          <h1>🔢 {t("wordNumTitle")}</h1>
+          <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
+        </div>
+        <figure className="wordnum-author">
+          <img src={AUTHOR_IMG} alt={t("wordNumAuthor")} width={172} height={117} />
+          <figcaption>{t("wordNumAuthor")}</figcaption>
+        </figure>
+      </header>
       <table className="wordnum-table">
         <thead>
           <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
