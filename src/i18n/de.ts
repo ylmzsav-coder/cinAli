@@ -60,7 +60,7 @@ const de: Messages = {
   feedback: "Feedback",
   wordNumTitle: "Wurzelwert der Wörter",
   wordNumIntro: "Jeder Buchstabe zählt so viele Striche, wie man zum Schreiben braucht. Die Ziffern der Summe werden addiert, bis eine Ziffer bleibt: das ist der Wurzelwert des Wortes.",
-  wordNumPlaceholder: "Wort eingeben…",
+  wordNumPlaceholder: "Finde die Schicksalszahl deines Namens…",
   wordNumRoot: "Wurzelwert",
   wordNumSpace: "Weltraum und Licht: 18 Wörter, alle 7",
   wordNumGroupSpace: "Die Weltraum-Sechs: alle 16",

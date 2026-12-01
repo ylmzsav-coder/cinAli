@@ -61,7 +61,7 @@ const tr = {
   feedback: "Şikayet / Öneri",
   wordNumTitle: "Kelimelerin Kök Değeri",
   wordNumIntro: "Her harf, kalemin kaç hareketle yazıldığına göre sayılır. Toplamın rakamları tek basamak kalana dek toplanır: bu, kelimenin kök değeridir.",
-  wordNumPlaceholder: "Bir kelime yaz…",
+  wordNumPlaceholder: "Adının kader sayısını öğren…",
   wordNumRoot: "Kök değeri",
   wordNumSpace: "Uzay ve ışık: 18 kelime, hepsi 7",
   wordNumGroupSpace: "Uzay altılısı: hepsi 16",

@@ -60,7 +60,7 @@ const en: Messages = {
   feedback: "Feedback",
   wordNumTitle: "Root Value of Words",
   wordNumIntro: "Each letter counts by how many pen strokes it takes to write. The digits of the total are added until one digit is left: that is the word's root value.",
-  wordNumPlaceholder: "Type a word…",
+  wordNumPlaceholder: "Find your name’s destiny number…",
   wordNumRoot: "Root value",
   wordNumSpace: "Space and light: 18 words, all 7",
   wordNumGroupSpace: "The space six: all 16",

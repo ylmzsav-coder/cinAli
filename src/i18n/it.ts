@@ -60,7 +60,7 @@ const it: Messages = {
   feedback: "Reclami / Suggerimenti",
   wordNumTitle: "Valore radice delle parole",
   wordNumIntro: "Ogni lettera conta i tratti di penna necessari per scriverla. Si sommano le cifre del totale finché ne resta una: è il valore radice della parola.",
-  wordNumPlaceholder: "Scrivi una parola…",
+  wordNumPlaceholder: "Scopri il numero del destino del tuo nome…",
   wordNumRoot: "Valore radice",
   wordNumSpace: "Spazio e luce: 18 parole, tutte 7",
   wordNumGroupSpace: "Le sei dello spazio: tutte 16",
