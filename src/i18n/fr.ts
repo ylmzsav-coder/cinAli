@@ -770,7 +770,7 @@ const fr: Messages = {
   "log.colorFinished": "{name} a terminé la manche : FINITION COULEUR !",
 
   rulesTitle: "Règles de Word Okey",
-  rule_tiles: "Tuiles : {letters} tuiles-lettres et {jokers} joker ; les lettres sont en 4 couleurs (rouge, bleu, jaune, noir). Les couleurs sont purement visuelles ; aucune règle de couleur pour former des mots.",
+  rule_tiles: "Tuiles : {letters} tuiles-lettres et {jokers} joker ; les lettres sont en 4 couleurs (rouge, bleu, orange, noir). Les couleurs sont purement visuelles ; aucune règle de couleur pour former des mots.",
   rule_values: "Valeur des lettres : chaque lettre vaut sa position dans l'alphabet ({first}). Exemple : {example}.",
   rule_deal: "Distribution : le Salon de thé, Çarli et la Haute Société se jouent à 4, le Fifty Cent, le Salon VIP et l’Entraînement (sans jetons) à 2. Chacun reçoit {hand} tuiles, le premier joueur {hand1}. Le premier joueur joue sans piocher.",
   rule_turn: "Tour : piochez une tuile ou prenez celle défaussée par votre voisin de gauche, jouez, puis défaussez une tuile.",

@@ -770,7 +770,7 @@ const it: Messages = {
   "log.colorFinished": "{name} ha chiuso la mano: CHIUSURA A COLORE!",
 
   rulesTitle: "Regole di Word Okey",
-  rule_tiles: "Tessere: {letters} tessere-lettera e {jokers} jolly; le lettere sono in 4 colori (rosso, blu, giallo, nero). I colori sono solo estetici; non ci sono regole di colore per formare parole.",
+  rule_tiles: "Tessere: {letters} tessere-lettera e {jokers} jolly; le lettere sono in 4 colori (rosso, blu, arancione, nero). I colori sono solo estetici; non ci sono regole di colore per formare parole.",
   rule_values: "Valore delle lettere: ogni lettera vale la sua posizione nell'alfabeto ({first}). Esempio: {example}.",
   rule_deal: "Distribuzione: la Sala da tè, il Çarli e l’Alta Società sono tavoli da 4; Fifty Cent, la Sala VIP e l’Allenamento (senza fiches) da 2. Ognuno riceve {hand} tessere, chi inizia {hand1}. Chi inizia gioca senza pescare.",
   rule_turn: "Turno: pesca una tessera dal mazzo o prendi quella scartata dal giocatore alla tua sinistra, gioca e scarta una tessera.",
