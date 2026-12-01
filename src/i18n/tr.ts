@@ -64,6 +64,7 @@ const tr = {
   wordNumPlaceholder: "Adının kader sayısını öğren…",
   wordNumLenGroup: "{n} harfli kelimeler ({count})",
   wordNumShare: "Paylaş",
+  wordNumAuthor: "Hazırlayan: Yılmaz Savaş",
   wordNumLike: "Beğen",
   wordNumLiked: "Beğendin",
   wordNumComment: "Yorum",

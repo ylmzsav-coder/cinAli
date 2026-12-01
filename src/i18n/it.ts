@@ -63,6 +63,7 @@ const it: Messages = {
   wordNumPlaceholder: "Scopri il numero del destino del tuo nome…",
   wordNumLenGroup: "Parole di {n} lettere ({count})",
   wordNumShare: "Condividi",
+  wordNumAuthor: "A cura di Yılmaz Savaş",
   wordNumLike: "Mi piace",
   wordNumLiked: "Ti piace",
   wordNumComment: "Commenta",

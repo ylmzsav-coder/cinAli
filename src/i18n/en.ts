@@ -63,6 +63,7 @@ const en: Messages = {
   wordNumPlaceholder: "Find your name’s destiny number…",
   wordNumLenGroup: "{n}-letter words ({count})",
   wordNumShare: "Share",
+  wordNumAuthor: "Prepared by Yılmaz Savaş",
   wordNumLike: "Like",
   wordNumLiked: "Liked",
   wordNumComment: "Comment",

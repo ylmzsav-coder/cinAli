@@ -63,6 +63,7 @@ const fr: Messages = {
   wordNumPlaceholder: "Découvre le nombre du destin de ton prénom…",
   wordNumLenGroup: "Mots de {n} lettres ({count})",
   wordNumShare: "Partager",
+  wordNumAuthor: "Préparé par Yılmaz Savaş",
   wordNumLike: "J’aime",
   wordNumLiked: "Tu aimes",
   wordNumComment: "Commenter",

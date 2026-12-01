@@ -63,6 +63,7 @@ const de: Messages = {
   wordNumPlaceholder: "Finde die Schicksalszahl deines Namens…",
   wordNumLenGroup: "Wörter mit {n} Buchstaben ({count})",
   wordNumShare: "Teilen",
+  wordNumAuthor: "Erstellt von Yılmaz Savaş",
   wordNumLike: "Gefällt mir",
   wordNumLiked: "Gefällt dir",
   wordNumComment: "Kommentar",
