@@ -482,6 +482,11 @@ for (const tb of TABLES) {
     {
       const h = await fresh(browser, "Pixel 7 landscape");
       await h.locator(".wordnum-hub").tap(); await W(h, 300);
+      // Klavye açılınca yazı kutusu ekranın üstüne kayar (klavyenin altında kalmaz)
+      await h.evaluate(() => window.scrollTo(0, 0)); await W(h, 200);
+      await h.locator(".wordnum-input").tap(); await W(h, 1000);
+      const inTop = await h.locator(".wordnum-input").evaluate((el) => Math.round(el.getBoundingClientRect().top));
+      check("Kelimelerin Kök Değeri: yazı kutusuna dokununca kutu ekranın üstüne kayar (klavyenin altında kalmaz)", inTop >= 0 && inTop < 40, `kutunun üstü ${inTop}px`);
       await h.locator(".wordnum-input").fill("kainat"); await W(h, 150);
       const root = (await h.locator(".wordnum-root b").innerText()).trim();
       const sum = await h.locator(".wordnum-sum").innerText();
