@@ -81,9 +81,20 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
     .map((w, i) => ({ w, i, n: [...w].length }))
     .sort((a, b) => b.n - a.n || a.i - b.i)
     .map((x) => x.w), [sevens]);
+  // Klavye açılınca yazı kutusu klavyenin altında kalmasın: sayfanın altına boşluk eklenir ve kutu ekranın üstüne kaydırılır
+  // (tam ekranda telefon sayfayı küçültmez, klavye sayfanın üstüne açılır)
+  const inputRef = useRef<HTMLInputElement>(null);
+  const [typing, setTyping] = useState(false);
+  useEffect(() => {
+    if (!typing) return;
+    const lift = () => inputRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
+    const timers = [80, 350, 700].map((ms) => window.setTimeout(lift, ms));
+    window.visualViewport?.addEventListener("resize", lift);
+    return () => { timers.forEach(clearTimeout); window.visualViewport?.removeEventListener("resize", lift); };
+  }, [typing]);
   const hasResult = wordNumber(word).letters.length > 0;
   return (
-    <div className="page wordnum-page">
+    <div className={`page wordnum-page${typing ? " wordnum-typing" : ""}`}>
       <div className="page-head">
         <button type="button" className="link" onClick={onBack}>{t("back")}</button>
       </div>
@@ -159,8 +170,10 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       )}
       <StrokeDemo />
       <p className="muted">{t("wordNumIntro")}</p>
-      <input className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
-        placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")} onChange={(e) => setWord(e.target.value)} />
+      <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
+        enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
+        onChange={(e) => setWord(e.target.value)} onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
+        onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />
       {hasResult && (
         <div className="wordnum-result" aria-live="polite" ref={resultRef}>
           <Breakdown word={word} />
