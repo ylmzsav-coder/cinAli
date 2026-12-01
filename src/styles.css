@@ -2020,3 +2020,13 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 /* VIP Oda kartında yeşil zeminli "Sesli sohbet" etiketi (Sosyete etiketi gibi) */
 .hub .vip-hub .vip-tags { margin-top: 2px; }
 .hub .vip-hub .chat-tag { display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; font-size: 0.62em; }
+/* Liderlik düğmeleri: dokunma alanı büyük (en az 42 px), aralarında boşluk; yanlışlıkla diğerine basılmasın */
+.hub-left > .hub-leaders { gap: 10px; }
+.hub-left > .hub-leaders .leader-btn { min-height: 42px; padding: 6px 12px; font-size: 0.95rem; }
+@media (max-height: 430px) { .hub-left > .hub-leaders { gap: 8px; } .hub-left > .hub-leaders .leader-btn { min-height: 38px; padding: 4px 10px; font-size: 0.88rem; } }
+@media (max-height: 370px) { .hub-left > .hub-leaders { gap: 7px; } .hub-left > .hub-leaders .leader-btn { min-height: 34px; padding: 2px 10px; font-size: 0.82rem; } }
+@media (max-height: 430px) { .hub-left > .hub-leaders .leader-btn { min-height: 42px; } }
+@media (max-height: 370px) { .hub-left > .hub-leaders .leader-btn { min-height: 38px; } }
+/* Dar ya da çok alçak ekranlarda (eski küçük telefonlar) liderlik düğmeleri biraz ince, yine de rahat basılır */
+@media (max-height: 345px), (max-width: 700px) { .hub-left > .hub-leaders { gap: 6px; } .hub-left > .hub-leaders .leader-btn { min-height: 32px; padding: 1px 10px; font-size: 0.8rem; } }
+@media (max-height: 370px), (max-width: 700px) { .hub .vip-hub .vip-tags { margin-top: 0; } .hub .vip-hub .chat-tag { font-size: 0.5em; padding-top: 0; padding-bottom: 0; } }
