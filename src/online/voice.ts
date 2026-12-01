@@ -37,6 +37,9 @@ function iceServers(): RTCIceServer[] {
 
 interface Signal { gen?: number; type?: "offer" | "answer" | null; sdp?: string | null }
 interface Conn { pc: RTCPeerConnection; gen: number; audio: HTMLAudioElement; connected: boolean }
+/** Bağlantı bu sürede kurulmazsa arayan taraf yeniden dener. */
+const RETRY_MS = 10000;
+
 interface Snapshot { on: boolean; state: VoiceState; peerOn: boolean; error: VoiceControl["error"] }
 
 /** Bir masadaki bütün ses bağlantıları (React dışında; değişince onChange çağrılır). */
@@ -157,11 +160,26 @@ class VoiceMesh {
       if (this.conns.get(p) !== c) return;
       c.connected = pc.connectionState === "connected";
       if (c.connected) { this.failed = false; this.error = null; }
-      else if (pc.connectionState === "failed") { this.failed = true; this.error = "connect"; }
+      else if (pc.connectionState === "failed" || pc.connectionState === "disconnected") {
+        if (pc.connectionState === "failed") { this.failed = true; this.error = "connect"; }
+        if (this.uid < p) this.watchdog(p, c); // arayan taraf bir süre sonra yeniden dener
+      }
       this.onChange();
     };
     this.onChange();
     return c;
+  }
+
+  /**
+   * Arayan taraf: bağlantı belli sürede kurulmazsa (teklif/cevap ya da aday kaybolduysa, ağ koptuysa)
+   * yeni bir denemeyle (yeni gen) baştan arar; karşı taraf yeni teklifi görünce kendi bağlantısını yeniler.
+   */
+  private watchdog(p: string, c: Conn) {
+    setTimeout(() => {
+      if (!this.on || this.conns.get(p) !== c || c.connected) return;
+      this.close(p);
+      void this.evaluate(p);
+    }, RETRY_MS);
   }
 
   /** Bu denemeye (gen) ait bekleyen adayları bağlantıya ekler (karşı tarafın teklif/cevabı işlendikten sonra). */
@@ -192,6 +210,7 @@ class VoiceMesh {
           const offer = await n.pc.createOffer();
           await n.pc.setLocalDescription(offer);
           await setDoc(this.toPeer(p), { gen: g, type: "offer", sdp: offer.sdp, at: serverTimestamp() });
+          this.watchdog(p, n);
         } else if (sig.type === "answer" && sig.gen === c.gen && c.pc.signalingState === "have-local-offer") {
           await c.pc.setRemoteDescription({ type: "answer", sdp: sig.sdp! });
           await this.flush(p);

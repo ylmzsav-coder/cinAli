@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from "react";
 import { useWallet } from "../economy/useWallet";
 import { DAILY_BONUS, REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet } from "../economy/wallet";
 import type { BotLevel } from "../game/bot";
-import { LANGS, LANG_ORDER, LangCode, PLAYABLE_LANGS } from "../game/lang";
+import { ENGLISH_WORDS, KURMANJI_WORDS, LANGS, LANG_ORDER, LangCode, PLAYABLE_LANGS } from "../game/lang";
 import { errorText, formatNumber, t } from "../i18n";
 import { type Gender, Settings } from "../storage";
 import { BrandLogo } from "./BrandLogo";
@@ -159,6 +159,11 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
       /* yok say */
     }
   };
+  // Yenilik duyurusu: yalnızca kelime dili Türkçe olana, hoş geldin penceresinden sonra, bir kez
+  const NEWS_KEY = "wordokey.news.words3";
+  const [newsSeen, setNewsSeen] = useState(() => { try { return localStorage.getItem(NEWS_KEY) === "1"; } catch { return true; } });
+  const newsOpen = !newsSeen && settings.gameLang === "tr" && !(w.welcome && !welcomeSeen);
+  const closeNews = () => { setNewsSeen(true); try { localStorage.setItem(NEWS_KEY, "1"); } catch { /* yok say */ } };
   const [closed, setClosed] = useState(false);
   const doClose = async () => {
     setCloseAsk(false);
@@ -418,6 +423,20 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <div className="modal-actions">
               <button type="button" className="primary" onClick={() => { closeWelcome(); onTables(); }}>{t("welcomePlay")}</button>
               <button type="button" onClick={closeWelcome}>{t("welcomeOk")}</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {/* Yenilik duyurusu (bir kez): Türkçe oyunda 3 harfli Kürtçe ve İngilizce kelimeler geçerli */}
+      {newsOpen && (
+        <div className="modal-bg" onClick={closeNews}>
+          <div className="modal news-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("newsWordsTitle")}>
+            <h3>📢 {t("newsWordsTitle")}</h3>
+            <p>{t("newsWordsText")}</p>
+            <p className="news-examples"><b>{t("newsWordsKu")}</b> {KURMANJI_WORDS.slice(0, 8).join(", ")}…<br /><b>{t("newsWordsEn")}</b> {ENGLISH_WORDS.slice(0, 8).join(", ")}…</p>
+            <div className="modal-actions">
+              <button type="button" className="primary news-rules" onClick={() => { closeNews(); onRules(); }}>📖 {t("newsWordsRules")}</button>
+              <button type="button" onClick={closeNews}>{t("welcomeOk")}</button>
             </div>
           </div>
         </div>

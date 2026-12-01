@@ -34,6 +34,7 @@ async function fresh(browser, device, opts = {}) {
     localStorage.setItem("wordokey.birthYear", "1980");
     localStorage.setItem("wordokey.vipTerms", "2026-12-01");
     localStorage.setItem("wordokey.welcomeSeen", "1");
+    localStorage.setItem("wordokey.news.words3", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
     localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: o.lang || "tr", gameLang: o.lang || "tr", music: false, sound: false, gender: "erkek", speed: "hizli" }));
     // Başarı oranı (Sosyete şartı %76): varsayılan 10 oyunda 9 galibiyet (%90)
@@ -683,6 +684,25 @@ for (const tb of TABLES) {
       check("Sosyete düğmesi: 'Ücretsiz sesli sohbet' yazısı tam ortada, 'Sosyete' yazısı ortaya yakın", Math.abs(pos.chatText) <= 2 && Math.abs(pos.name) <= 8, JSON.stringify(pos));
       await h.context().close();
     }
+    // Yenilik duyurusu: Türkçe oyuncuya bir kez çıkar (Kürtçe ve İngilizce 3 harfli kelimeler), Kurallar'a götürür
+    {
+      const h = await fresh(browser, "Pixel 7 landscape");
+      await h.evaluate(() => localStorage.removeItem("wordokey.news.words3")); await h.reload(); await W(h, 500);
+      if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 500);
+      const txt = await h.locator(".news-modal").innerText().catch(() => "");
+      check("Yenilik duyurusu: Kürtçe ve İngilizce kelimeler, örneklerle", /Kürtçe ve İngilizce/.test(txt) && /ROJ|NAN/.test(txt) && /CAT|YES|AND/.test(txt), txt.replace(/\n/g, " · ").slice(0, 160));
+      await h.locator(".news-rules").tap(); await W(h, 400);
+      const rules = await h.locator(".page").innerText().catch(() => "");
+      check("duyurudan 'Listenin tamamı' → Kurallar: Kürtçe ve İngilizce kelime maddeleri", /Kürtçe kelimeler/.test(rules) && /İngilizce kelimeler/.test(rules));
+      await h.reload(); await W(h, 500); if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 500);
+      check("duyuru bir daha çıkmaz", (await h.locator(".news-modal").count()) === 0);
+      await h.context().close();
+      const e = await fresh(browser, "Pixel 7 landscape", { lang: "en" });
+      await e.evaluate(() => localStorage.removeItem("wordokey.news.words3")); await e.reload(); await W(e, 500);
+      if (await e.locator(".splash-hit").count()) await e.locator(".splash-hit").tap(); await W(e, 500);
+      check("kelime dili İngilizce olan oyuncuya duyuru çıkmaz", (await e.locator(".news-modal").count()) === 0);
+      await e.context().close();
+    }
     // Fifty Cent: menüde "Ücretsiz sohbet" etiketi; ilk girişte sohbet kuralları
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
@@ -935,7 +955,7 @@ for (const tb of TABLES) {
     await p.goto(BASE);
     await p.evaluate(() => {
       localStorage.clear();
-      localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980"); localStorage.setItem("wordokey.vipTerms", "2026-12-01"); localStorage.setItem("wordokey.welcomeSeen", "1");
+      localStorage.setItem("wordokey.news.words3", "1"); localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980"); localStorage.setItem("wordokey.vipTerms", "2026-12-01"); localStorage.setItem("wordokey.welcomeSeen", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
       localStorage.setItem("wordokey.stats", JSON.stringify({ gamesPlayed: 10, gamesWon: 9, gamesLost: 1 }));
       localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: "tr", gameLang: "tr", music: false, sound: false, gender: "erkek" }));
