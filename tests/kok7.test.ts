@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BIRD16_WORDS, BIRD17_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
+import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
 
 describe("Kelimelerin Kök Değeri", () => {
   it("uzay altılısı: hepsi 16 hareket, kök değeri 7", () => {
@@ -25,7 +25,14 @@ describe("Kelimelerin Kök Değeri", () => {
   it("kuş 16'lısı hepsi 16 → 7, kuş 17'lisi hepsi 17 → 8", () => {
     for (const w of BIRD16_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
     for (const w of BIRD17_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 17, 8]);
-    expect([BIRD16_WORDS.length, BIRD17_WORDS.length]).toEqual([6, 7]);
+    expect([BIRD16_WORDS.length, BIRD17_WORDS.length]).toEqual([7, 7]);
+    expect(BIRD16_WORDS).toContain("YARASA");
+  });
+  it("kara 16'lısı hepsi 16 → 7 (YARASA kuşlarda), kara 17'lisi hepsi 17 → 8", () => {
+    for (const w of LAND16_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
+    for (const w of LAND17_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 17, 8]);
+    expect([LAND16_WORDS.length, LAND17_WORDS.length]).toEqual([12, 3]);
+    expect(LAND16_WORDS).not.toContain("YARASA");
   });
   it("Ü 5 hareket: AMPÜL 16 → 7; ELEKTİRİK 25 → 7; küçük harf Türkçe büyütülür", () => {
     expect(wordNumber("AMPÜL").total).toBe(16);

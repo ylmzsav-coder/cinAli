@@ -88,6 +88,8 @@ const es: Messages = {
   wordNumGroupFish: "Los diecisiete de los peces: todos 17, valor raíz 8",
   wordNumGroupBird16: "Los dieciséis de las aves: todos 16, valor raíz 7",
   wordNumGroupBird17: "Los diecisiete de las aves: todos 17, valor raíz 8",
+  wordNumGroupLand16: "Los dieciséis de la tierra: todos 16, valor raíz 7",
+  wordNumGroupLand17: "Los diecisiete de la tierra: todos 17, valor raíz 8",
   wordNumSpaceNote: "Nota: la probabilidad de que las seis palabras del espacio tengan el mismo valor raíz es de 1 entre 59.049 (aprox. 0,0017 %); que las seis sumen exactamente 16, de aprox. 1 entre 400.000.",
   wordNumWord: "Palabra",
   wordNumStrokes: "Trazos",
