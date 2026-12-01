@@ -645,6 +645,7 @@ const tr = {
   rateBadgeLabel: "BAŞARI ORANI",
   rateTag: "Başarı oranı %{n}",
   sosyeteChatTag: "Ücretsiz sohbet",
+  sosyeteVoiceTag: "Ücretsiz sesli sohbet",
   sosyeteChat: "Sohbetli oyun · ücretsiz",
   rule_sosyete_chat: "Sosyete sohbetli masadır: başarı oranı %76 ve üzeri olan oyuncular masada kendi aralarında ücretsiz yazışabilir; VIP üyelik gerekmez. Küfür, hakaret ve yasa dışı içerik filtresi uygulanır, mesajlar kayıt altında tutulur. Yazışma 18 yaşından büyükler içindir.",
   rateBlockTitleOzel: "Fifty Cent masasına oturamazsın",

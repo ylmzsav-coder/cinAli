@@ -356,7 +356,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub usta-hub`} onClick={() => openSosyete()}>
               {/* Sohbet etiketi: yazı tam ortada (simgenin karşısında görünmez bir eş boşluk) */}
-              <span className="sosyete-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden>💬</span><span className="chat-text">{t("sosyeteChatTag")}</span><span className="chat-ico ghost" aria-hidden>💬</span></small></span>
+              <span className="sosyete-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden>🎙️</span><span className="chat-text">{t("sosyeteVoiceTag")}</span><span className="chat-ico ghost" aria-hidden>🎙️</span></small></span>
               <span className="sosyete-top"><span className="top-hat" aria-hidden><TopHatIcon size="1.25em" /></span> <span className="sosyete-name">{t("playUsta")}</span></span>
               <span className="tier-rate">{t("rateTag", { n: tableById("usta")!.minRate ?? 76 })}</span>
               <span className="sosyete-tags"><small className="pro-tag">{t("proLabel")}</small></span>

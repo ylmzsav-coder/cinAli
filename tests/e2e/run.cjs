@@ -680,7 +680,7 @@ for (const tb of TABLES) {
       check("Sosyete düğmesinde ve lobisinde siyah silindir şapka (kırmızı kuşaksız çizim), araba yok", btn.hat && !btn.car && lobbyHat === 1 && !lobby.includes("🎩") && !lobby.includes("🚘"), JSON.stringify({ btn, lobby, lobbyHat }));
       await h.locator(".leave-round").tap(); await W(h, 300);
       const pos = await h.evaluate(() => { const b = document.querySelector(".usta-hub").getBoundingClientRect(); const c = (q) => { const r = document.querySelector(q).getBoundingClientRect(); return Math.round(r.left + r.width / 2 - (b.left + b.width / 2)); }; return { chatText: c(".usta-hub .chat-text"), name: c(".usta-hub .sosyete-name") }; });
-      check("Sosyete düğmesi: 'Ücretsiz sohbet' yazısı tam ortada, 'Sosyete' yazısı ortaya yakın", Math.abs(pos.chatText) <= 2 && Math.abs(pos.name) <= 8, JSON.stringify(pos));
+      check("Sosyete düğmesi: 'Ücretsiz sesli sohbet' yazısı tam ortada, 'Sosyete' yazısı ortaya yakın", Math.abs(pos.chatText) <= 2 && Math.abs(pos.name) <= 8, JSON.stringify(pos));
       await h.context().close();
     }
     // Fifty Cent: menüde "Ücretsiz sohbet" etiketi; ilk girişte sohbet kuralları
@@ -868,7 +868,7 @@ for (const tb of TABLES) {
 
   if (want("8")) {
   console.log("\n== 8. Sosyete sohbetli masa (ücretsiz, küfür filtreli)");
-  const CHAT = { tr: "Ücretsiz sohbet", en: "Free chat", de: "Gratis-Chat", fr: "Chat gratuit", es: "Chat gratis", it: "Chat gratis", pt: "Chat grátis" };
+  const CHAT = { tr: "Ücretsiz sesli sohbet", en: "Free voice chat", de: "Gratis-Sprachchat", fr: "Chat vocal gratuit", es: "Chat de voz gratis", it: "Chat vocale gratis", pt: "Chat de voz grátis" };
   for (const lang of LANGS) {
     const p = await fresh(browser, "Pixel 7 landscape", { lang });
     // Ekranda büyük harfle gösterilir; asıl metin (textContent) karşılaştırılır (Türkçe İ/i farkı)
