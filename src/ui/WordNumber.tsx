@@ -5,6 +5,7 @@ import { Capacitor } from "@capacitor/core";
 import { Share } from "@capacitor/share";
 import { ENERGY_WORDS, LIGHT_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo } from "./StrokeDemo";
+import { WordNumSocial } from "./WordNumSocial";
 
 /** Kayıtlı liste: kök değeri 7 olan bütün sözlük kelimeleri (tools/kok7.ts üretir). */
 let sevensCache: Promise<{ total: number; words: string[] }> | null = null;
@@ -187,7 +188,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
         </tbody>
       </table>
       <p className="muted small wordnum-energy-note">{t("wordNumEnergyNote")}</p>
-      <button type="button" className="big wordnum-share-btn" onClick={() => void share()}>📤 {t("wordNumShare")}</button>
+      <WordNumSocial onShare={() => void share()} />
       {copied && <p className="muted small wordnum-copied" role="status">✅ {t("copied")}</p>}
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
         {allOpen ? `✖ ${t("wordNumHide")}` : `7️⃣ ${t("wordNumAll")}`}
