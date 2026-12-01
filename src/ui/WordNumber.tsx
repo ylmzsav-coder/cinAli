@@ -263,7 +263,11 @@ function FamousSevens() {
         <div key={g} className="famous7-group">
           <h4>{SEVEN_GROUPS[g][lang]}</h4>
           <div className="famous7-cards">
-            {FAMOUS_SEVENS.filter((s) => s.group === g).map((s) => (
+            {/* Uzundan kısaya: benzer boydaki kartlar yan yana gelir, boşluk kalmaz */}
+            {FAMOUS_SEVENS.filter((s) => s.group === g)
+              .map((s, i) => ({ s, i, len: s[lang].title.length + s[lang].items.length }))
+              .sort((a, b) => b.len - a.len || a.i - b.i)
+              .map(({ s }) => (
               <article key={s.en.title} className="famous7-card">
                 <span className="famous7-icon" aria-hidden>{s.icon}</span>
                 <div><b>{s[lang].title}</b><p>{s[lang].items}</p></div>
