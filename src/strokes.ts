@@ -41,11 +41,17 @@ export const SEA_WORDS = ["BALİNA", "AHTAPOT", "SÜBYE", "İSKORPİT", "TRANÇA
 /** Balık 17'lisi: aynı 83 canlıdan kök değeri 8 olan beş balık; beşi de tam 17 hareket. */
 export const FISH_WORDS = ["İSTAVRİT", "LÜFER", "KALKAN", "MEZGİT", "ÇİNEKOP"];
 
-/** Kuş 16'lısı: 68 uçan kuş adından kök değeri 7 olanların tam 16 hareketli altısı. */
-export const BIRD16_WORDS = ["KARTAL", "ATMACA", "KUMRU", "İSKETE", "SÜLÜN", "KOLİBRİ"];
+/** Kuş 16'lısı: uçan kuş adlarından tam 16 hareketli (kök 7) olanlar; öğretmenin isteğiyle uçan YARASA da burada. */
+export const BIRD16_WORDS = ["KARTAL", "ATMACA", "KUMRU", "İSKETE", "SÜLÜN", "KOLİBRİ", "YARASA"];
 
 /** Kuş 17'lisi: aynı 68 kuştan kök değeri 8 olanların tam 17 hareketli yedisi. */
 export const BIRD17_WORDS = ["BAYKUŞ", "KEKLİK", "BILDIRCIN", "BALIKÇIL", "KUZGUN", "ŞAKRAK", "EBABİL"];
+
+/** Kara 16'lısı: 132 kara hayvanı adından tam 16 hareketli (kök 7) olanlar (uçan YARASA kuşlarda). */
+export const LAND16_WORDS = ["KAPLAN", "ZEBRA", "CEYLAN", "KARACA", "BUZAĞI", "KANGAL", "MİDİLLİ", "ALPAKA", "LEMUR", "GERBİL", "ÇİNÇİLA", "İGUANA"];
+
+/** Kara 17'lisi: aynı kara hayvanlarından tam 17 hareketli (kök 8) olanlar (böcekler hariç). */
+export const LAND17_WORDS = ["SUAYGIRI", "KOKARCA", "KUNDUZ"];
 
 /** Işıkla ilgili on iki kelime: hepsinin kök değeri 7 (ELEKTİRİK ve AMPÜL öğretmenin yazılışıyla; GÜNEŞ uzay altılısında). */
 export const LIGHT_WORDS = ["IŞIK", "IŞIN", "ELEKTİRİK", "AMPÜL", "PARLAK", "KOR", "ABAJUR", "EKRAN", "ŞALTER", "VOLT", "VAT", "AMPER"];

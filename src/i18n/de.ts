@@ -88,6 +88,8 @@ const de: Messages = {
   wordNumGroupFish: "Die Fisch-Siebzehner: alle 17, Wurzelwert 8",
   wordNumGroupBird16: "Die Vogel-Sechzehner: alle 16, Wurzelwert 7",
   wordNumGroupBird17: "Die Vogel-Siebzehner: alle 17, Wurzelwert 8",
+  wordNumGroupLand16: "Die Land-Sechzehner: alle 16, Wurzelwert 7",
+  wordNumGroupLand17: "Die Land-Siebzehner: alle 17, Wurzelwert 8",
   wordNumSpaceNote: "Hinweis: Die Wahrscheinlichkeit, dass die sechs Weltraum-Wörter denselben Wurzelwert haben, liegt bei 1 zu 59.049 (etwa 0,0017 %); dass alle sechs genau 16 ergeben, bei etwa 1 zu 400.000.",
   wordNumWord: "Wort",
   wordNumStrokes: "Striche",
