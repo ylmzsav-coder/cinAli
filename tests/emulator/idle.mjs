@@ -114,12 +114,12 @@ async function pair(type, a, b) {
   check("Sosyete (4 kişilik, botlu): hiç oynamayan iki insana iade yok", t.payouts[A.uid] === 0 && t.payouts[B.uid] === 0 && (await A.balance()) === a0 - 100 && (await B.balance()) === b0 - 100, JSON.stringify(t.payouts));
 }
 
-// 4) Sohbetsiz masa (Fifty Cent): kural yok, kimse bitiremezse iade edilir
+// 4) Fifty Cent artık sohbetli masa: hiç oynamayan iki oyuncuya kimse bitiremeyince iade yok (Sosyete gibi)
 {
   const { A, B, a0, b0, tableId, table } = await pair("ozel2", "Gül", "Hakan");
   await A.call("testRunTimeouts", { tableId });
   const t = await table();
-  check("Fifty Cent (sohbetsiz): oynamasa da kimse bitiremeyince iade", t.payouts[A.uid] === 100 && t.payouts[B.uid] === 100 && (await A.balance()) === a0 && (await B.balance()) === b0, JSON.stringify(t.payouts));
+  check("Fifty Cent (sohbetli): hiç oynamayan iki oyuncuya iade yok", t.payouts[A.uid] === 0 && t.payouts[B.uid] === 0 && (await A.balance()) === a0 - 100 && (await B.balance()) === b0 - 100, JSON.stringify(t.payouts));
 }
 
 // 5) Toplam kazanılan çip: kazanılan ödül sunucuda birikir; iade sayılmaz; koltukta görünür
