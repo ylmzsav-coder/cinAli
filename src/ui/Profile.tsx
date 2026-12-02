@@ -247,7 +247,11 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
   };
   return (
     <div className="settings-panel">
-      <button type="button" className="link delete-account" onClick={() => setAsk(true)}>{t("deleteAccount")}</button>
+      {/* Üst sıra: solda "Hesabını sil" düğmesi, sağda "Word Okey'i Değerlendir" */}
+      <div className="settings-top">
+        <button type="button" className="delete-account" onClick={() => setAsk(true)}>🗑️ {t("deleteAccount")}</button>
+        <RateRow />
+      </div>
       {ask && (
         <div className="delete-ask" role="alertdialog" aria-label={t("deleteAccount")}>
           <p><b>⚠️ {t("deleteAccountAsk")}</b></p>
@@ -270,7 +274,7 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
         ))}
       </ul>
       <BlockedList />
-      <RateRow />
+      <p className="muted small app-version">Word Okey · v {typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : ""}</p>
     </div>
   );
 }
@@ -296,7 +300,6 @@ function RateRow() {
             : <span className="store-btn off">App Store · {t("soon")}</span>}
         </div>
       )}
-      <p className="muted small app-version">Word Okey · v {typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : ""}</p>
     </>
   );
 }
