@@ -682,6 +682,7 @@ const pt: Messages = {
   rateBadgeValue: "{n}%",
   rateBadgeLabel: "VITÓRIAS",
   rateTag: "Taxa de vitórias {n}%",
+  cayhaneRookie: "Novatos",
   sosyeteChatTag: "Chat grátis",
   sosyeteVoiceTag: "Chat de voz grátis",
   sosyeteChat: "Jogo com chat · grátis",
