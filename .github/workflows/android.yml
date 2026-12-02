@@ -30,6 +30,19 @@ jobs:
           VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
       - run: npx cap sync android
+      # Kalıcı imza anahtarı (GitHub secrets: DEBUG_KEYSTORE_B64). Her APK aynı anahtarla
+      # imzalanır, böylece yeni sürüm eskisinin üzerine silmeden kurulur.
+      - name: İmza anahtarını hazırla
+        env:
+          DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
+            mkdir -p ~/.android
+            echo "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+            echo "Kalıcı imza anahtarı kullanılıyor"
+          else
+            echo "::warning::DEBUG_KEYSTORE_B64 tanımlı değil; APK rastgele anahtarla imzalanır ve eski sürümün üzerine kurulamaz"
+          fi
       - name: Debug APK derle
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
