@@ -23,10 +23,13 @@ const DICT_VERSIONS = Object.fromEntries(
     .map((f) => [f.slice(0, -4), createHash("sha256").update(readFileSync(`public/dict/${f}`)).digest("hex").slice(0, 10)]),
 );
 
+/** Kök değeri 7 ve 8 olan kelime sayıları (düğmelerde gösterilir; listeler tools/kok7.ts ile üretilir). */
+const ROOT_COUNTS = Object.fromEntries([7, 8].map((r) => [r, readFileSync(`public/dict/kok${r}-tr.txt`, "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#")).length]));
+
 export default defineConfig({
   // Göreli yol: GitHub Pages alt klasöründe ve yerelde aynı şekilde çalışır.
   base: "./",
-  define: { __DICT_VERSIONS__: JSON.stringify(DICT_VERSIONS), __APP_VERSION__: JSON.stringify(APP_VERSION) },
+  define: { __DICT_VERSIONS__: JSON.stringify(DICT_VERSIONS), __ROOT_COUNTS__: JSON.stringify(ROOT_COUNTS), __APP_VERSION__: JSON.stringify(APP_VERSION) },
   plugins: [
     react(),
     VitePWA({

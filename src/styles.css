@@ -1890,6 +1890,7 @@ button.wordnum-chip.space i { font-style: normal; font-size: 0.75rem; background
 .wordnum-card .wordnum-result { margin: 4px 0 10px; }
 /* Ünlü 7'liler */
 button.wordnum-mah-btn { display: block; width: 100%; max-width: none !important; margin: 8px 0 4px; background: linear-gradient(180deg, #26a69a, #00695c); color: #fff; border: 2px solid #b2dfdb; font-weight: 700; }
+.wordnum-btn-count { color: #1b5e20; background: rgba(255, 255, 255, 0.75); border-radius: 999px; padding: 0 10px; margin-left: 6px; font-weight: 900; }
 button.wordnum-all8-btn { display: block; width: 100%; max-width: none !important; margin: 8px 0 4px; background: linear-gradient(180deg, #ffb74d, #ef6c00); color: #111; border: 1px solid rgba(0, 0, 0, 0.2); font-weight: 700; }
 button.wordnum-chip.energy { background: linear-gradient(180deg, #ffb74d, #e65100); color: #fff; border: 2px solid #ffe0b2; display: inline-flex; align-items: center; gap: 6px; }
 button.wordnum-chip.energy i { font-style: normal; font-size: 0.75rem; background: #fff3e0; color: #e65100; border-radius: 50%; width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; }
