@@ -11,6 +11,8 @@ describe("Kelimelerin Kök Değeri", () => {
     expect(LIGHT_WORDS).not.toContain("GÜNEŞ");
     expect(SPACE_WORDS.length + LIGHT_WORDS.length).toBe(18);
     for (const w of LIGHT_WORDS) expect([w, wordNumber(w).root]).toEqual([w, 7]);
+    // Düzen: önce tam 16'lar, sonra toplamı 7 olanlar, en altta 25 (ELEKTİRİK)
+    expect(LIGHT_WORDS.map((w) => wordNumber(w).total)).toEqual([16, 16, 16, 16, 16, 16, 7, 7, 7, 7, 7, 25]);
   });
   it("enerji üçlüsü: ŞİMŞEK, YILDIRIM, ENERJİ hepsi 17 hareket, kök değeri 8", () => {
     expect(ENERGY_WORDS).toEqual(["ŞİMŞEK", "YILDIRIM", "ENERJİ"]);
