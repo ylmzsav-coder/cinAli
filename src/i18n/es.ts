@@ -81,7 +81,7 @@ const es: Messages = {
   wordNumRoot: "Valor raíz",
   wordNumSpace: "Espacio y luz: 18 palabras, todas 7",
   wordNumGroupSpace: "Las seis del espacio: todas 16",
-  wordNumGroupLight: "Las doce de la luz",
+  wordNumGroupLight: "Las doce de la luz: valor raíz 7",
   wordNumGroupEnergy: "El trío de la energía: todas 17, valor raíz 8",
   wordNumEnergyNote: "Nota: la probabilidad de que tres palabras relacionadas tengan el mismo valor raíz es de 1 entre 81 (aprox. 1,2 %).",
   wordNumGroupSea: "Los dieciséis del mar: todos 16, valor raíz 7",

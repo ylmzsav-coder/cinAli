@@ -82,7 +82,7 @@ const tr = {
   wordNumRoot: "Kök değeri",
   wordNumSpace: "Uzay ve ışık: 18 kelime, hepsi 7",
   wordNumGroupSpace: "Uzay altılısı: hepsi 16",
-  wordNumGroupLight: "Işık 12'lisi",
+  wordNumGroupLight: "Işık 12'lisi: kök değeri 7",
   wordNumGroupEnergy: "Enerji üçlüsü: hepsi 17, kök değeri 8",
   wordNumEnergyNote: "Not: Birbiriyle ilgili üç kelimenin kök değerinin aynı çıkma ihtimali 81'de 1'dir (yaklaşık %1,2).",
   wordNumGroupSea: "Deniz 16'lısı: hepsi 16, kök değeri 7",
