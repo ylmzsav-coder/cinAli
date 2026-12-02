@@ -157,7 +157,7 @@ export function MyStatsModal({ name, onClose, onJoin, gender: genderProp, onGend
   };
   return (
     <div className="modal-bg" onClick={onClose}>
-      <div className="modal profile-modal" onClick={(e) => e.stopPropagation()}>
+      <div className={`modal profile-modal${tab === "detail" ? " profile-detail" : ""}`} onClick={(e) => e.stopPropagation()}>
         <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
         <div className="profile-banner">
           <Avatar name={shown} seat={0} size="lg" photo={photo} vip={wallet.isVip()} rate={myRate().rate} />

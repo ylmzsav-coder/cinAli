@@ -2162,3 +2162,8 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .settings-top .delete-account { white-space: nowrap; }
 /* Profil: başarı oranı kartı başlığa daha yakın (az yukarı) */
 .modal.profile-modal .profile-banner { margin-bottom: -6px; }
+/* Profil > İstatistik ekranı %30 küçük (tek ekrana sığsın) */
+.modal.profile-modal.profile-detail > .profile-banner,
+.modal.profile-modal.profile-detail > .stats-detail,
+.modal.profile-modal.profile-detail > .profile-actions { zoom: 0.7; }
+.modal.profile-modal.profile-detail > .profile-banner { margin-left: calc(-16px / 0.7); margin-right: calc(-16px / 0.7); margin-bottom: 0; }
