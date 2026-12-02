@@ -69,3 +69,9 @@ export const VEG7_WORDS = ["ISPANAK", "BAMYA", "ŞALGAM", "MERCİMEK", "KUŞKONM
 /** Meyve ve sebze 8'lileri (kök 8): üstte meyveler, altta sebzeler. */
 export const FRUIT8_WORDS = ["ÜZÜM", "KARPUZ", "ZEYTİN", "ALIÇ", "LİÇİ", "ANTEPFISTIĞI", "HİNDİSTANCEVİZİ"];
 export const VEG8_WORDS = ["DOMATES", "PATLICAN", "PATATES", "LAHANA"];
+
+/** Ülke 7'lileri (kök 7): tam 16 olan sekiz ülke, altında toplamı 7 olan dört ülke. */
+export const COUNTRY7_WORDS = ["BOLİVYA", "FRANSA", "İSVİÇRE", "JAPONYA", "KENYA", "MALAVİ", "SURİYE", "UGANDA", "ÇİN", "ÇAD", "FAS", "LAOS"];
+
+/** Ülke 8'lileri (kök 8): tam 17 olan sekiz ülke, altında toplamı 8 olan iki ülke. */
+export const COUNTRY8_WORDS = ["ESTONYA", "FİLİSTİN", "GUYANA", "İSPANYA", "KANADA", "KUVEYT", "RUANDA", "UMMAN", "FİJİ", "ŞİLİ"];

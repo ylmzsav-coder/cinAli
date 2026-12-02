@@ -94,6 +94,8 @@ const pt: Messages = {
   wordNumGroupPlant17: "Os dezessete das plantas: todos 17, valor raiz 8",
   wordNumGroupProduce7: "Os setes de frutas e legumes: valor raiz 7",
   wordNumGroupProduce8: "Os oitos de frutas e legumes: valor raiz 8",
+  wordNumGroupCountry7: "Os setes dos países: valor raiz 7",
+  wordNumGroupCountry8: "Os oitos dos países: valor raiz 8",
   wordNumFruits: "Frutas",
   wordNumVegetables: "Legumes",
   wordNumSpaceNote: "Nota: a probabilidade de as seis palavras do espaço terem o mesmo valor raiz é de 1 em 59.049 (cerca de 0,0017%); de as seis somarem exatamente 16, de cerca de 1 em 400.000.",

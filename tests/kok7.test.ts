@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, PLANT16_WORDS, PLANT17_WORDS, FRUIT7_WORDS, FRUIT8_WORDS, VEG7_WORDS, VEG8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
+import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, PLANT16_WORDS, PLANT17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, FRUIT7_WORDS, FRUIT8_WORDS, VEG7_WORDS, VEG8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
 
 describe("Kelimelerin Kök Değeri", () => {
   it("uzay altılısı: hepsi 16 hareket, kök değeri 7", () => {
@@ -50,6 +50,10 @@ describe("Kelimelerin Kök Değeri", () => {
     for (const w of [...FRUIT7_WORDS, ...VEG7_WORDS]) expect([w, wordNumber(w).root]).toEqual([w, 7]);
     for (const w of [...FRUIT8_WORDS, ...VEG8_WORDS]) expect([w, wordNumber(w).root]).toEqual([w, 8]);
     expect([FRUIT7_WORDS.length, VEG7_WORDS.length, FRUIT8_WORDS.length, VEG8_WORDS.length]).toEqual([10, 7, 7, 4]);
+  });
+  it("ülke 7'lileri: sekizi 16, dördü 7; ülke 8'lileri: sekizi 17, ikisi 8", () => {
+    expect(COUNTRY7_WORDS.map((w) => wordNumber(w).total)).toEqual([16, 16, 16, 16, 16, 16, 16, 16, 7, 7, 7, 7]);
+    expect(COUNTRY8_WORDS.map((w) => wordNumber(w).total)).toEqual([17, 17, 17, 17, 17, 17, 17, 17, 8, 8]);
   });
   it("Ü 5 hareket: AMPÜL 16 → 7; ELEKTİRİK 25 → 7; küçük harf Türkçe büyütülür", () => {
     expect(wordNumber("AMPÜL").total).toBe(16);
