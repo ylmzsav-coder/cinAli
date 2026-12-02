@@ -65,5 +65,11 @@ export const COUNTRY8_WORDS = ["ESTONYA", "FİLİSTİN", "GUYANA", "İSPANYA", "
 /** İstanbul mahalleleri (açık adres veri setinden, 780 farklı mahalle adı): tam 16 hareket (kök 7) olanlar. */
 export const MAH16_WORDS = ["ATALAR", "BAKLACI", "BOYALIK", "BUCAKLI", "CEVİZLİ", "ÇATAKLI", "ÇİFTLİK", "ELMALI", "FERAH", "FINDIKLI", "GÜVEN", "HASANLI", "HOBYAR", "İNKILAP", "İNÖNÜ", "İSTASYON", "KALEM", "KANLICA", "KAVACIK", "KOÇULLU", "KULELİ", "MADEN", "MASLAK", "ORHANLI", "ÖRNEK", "POSTANE", "SALACAK", "SOFULAR", "ŞEYHLİ", "TAŞOLUK", "TOPAĞACI", "TOPSELVİ", "YUKARI", "ZAFER"];
 
+/** Okyanuslar: tam 16 (kök 7) olan iki ad. */
+export const OCEAN16_WORDS = ["PASİFİK", "ARKTİK"];
+
+/** Okyanuslar: tam 17 (kök 8) olan iki ad. */
+export const OCEAN17_WORDS = ["GÜNEY", "OKYANUS"];
+
 /** İstanbul mahalleleri: tam 17 hareket (kök 8) olanlar. */
 export const MAH17_WORDS = ["AKALAN", "ALİBEY", "ALİPAŞA", "ANADOLU", "ATİKALİ", "AVCIKORU", "BAĞLAR", "BAKLALI", "BEBEK", "CENNET", "ÇELEBİ", "ÇİĞDEM", "DOĞANCILI", "EMİRLİ", "ETİLER", "FENER", "GÜRSEL", "HARAÇÇI", "İCADİYE", "İSTİKLAL", "İSTİNYE", "KAVAKLI", "KİRAZLI", "KULOĞLU", "LEVENT", "MERVE", "NAKKAŞ", "NİŞANCA", "ORMANLI", "SÜMER", "ŞAMLAR", "TANTAVİ", "YAYLALI", "YILDIRIM"];
