@@ -1796,7 +1796,7 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .wordnum-top-text { flex: 1; min-width: 0; }
 .wordnum-top-text h1 { margin-bottom: 8px; }
 .wordnum-top-text .wordnum-note { margin: 4px 0 0; font-size: 0.78rem; }
-.wordnum-author { flex: 0 0 172px; margin: 4px 0 8px; text-align: center; }
+.wordnum-author { flex: 0 0 172px; margin: 30px 0 6px; text-align: center; }
 .wordnum-author img { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid rgba(255, 213, 79, 0.7); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4); }
 .wordnum-author figcaption { margin-top: 4px; font-size: 0.85rem; font-weight: 700; color: #ffd54f; }
 @media (max-width: 560px) { .wordnum-top { flex-direction: column-reverse; align-items: center; } .wordnum-top-text { width: 100%; } .wordnum-author { flex-basis: auto; width: 150px; } }
