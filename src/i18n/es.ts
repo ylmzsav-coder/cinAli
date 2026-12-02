@@ -16,6 +16,7 @@ const es: Messages = {
   shop: "Tienda",
   rules: "Reglas",
   dailyClaim: "🎁 Premio diario",
+  dailyDone: "✓ Vuelve mañana",
   dailyToast: "Premio diario: ¡+{n} fichas!",
   refillClaim: "🎁 Recoger fichas gratis (+{n})",
   refillToast: "Pasaron 12 horas: ¡se añadieron {n} fichas a tu hucha! Son {games} partidas en la mesa Casa de té 25. ¡Suerte!",

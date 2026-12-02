@@ -16,6 +16,7 @@ const en: Messages = {
   shop: "Shop",
   rules: "Rules",
   dailyClaim: "🎁 Daily bonus",
+  dailyDone: "✓ Back tomorrow",
   dailyToast: "Daily reward: +{n} chips!",
   refillClaim: "🎁 Claim free chips (+{n})",
   refillToast: "12 hours are up: {n} chips were added to your piggy bank! That's {games} games at the Tea House 25 table. Good luck!",

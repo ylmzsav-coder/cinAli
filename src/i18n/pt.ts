@@ -16,6 +16,7 @@ const pt: Messages = {
   shop: "Loja",
   rules: "Regras",
   dailyClaim: "🎁 Bônus diário",
+  dailyDone: "✓ Volte amanhã",
   dailyToast: "Bônus diário: +{n} fichas!",
   refillClaim: "🎁 Pegar fichas grátis (+{n})",
   refillToast: "Passaram 12 horas: {n} fichas foram adicionadas ao seu cofrinho! São {games} partidas na mesa Casa de chá 25. Boa sorte!",

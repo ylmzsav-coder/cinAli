@@ -2143,3 +2143,5 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .hub .hub-right .caylak-hub .caylak-sub { flex-wrap: wrap; justify-content: center; white-space: normal; max-width: 100%; row-gap: 0; }
 /* Masa düğmelerindeki "Giriş … – …" satırı hepsinde tek tip: Sosyete'deki gibi beyaz, kalın, gölgeli */
 .hub .hub-right .caylak-hub .caylak-sub, .hub .hub-right .caylak-hub .caylak-sub * { color: #fff !important; opacity: 1; font-weight: 700; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+/* Günlük ödül bugün alındı: düğme yerinde kalır ama soluk ve basılamaz */
+.hub .hub-util .daily-done { opacity: 0.55; filter: grayscale(0.5); cursor: default; }
