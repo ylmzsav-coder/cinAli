@@ -378,6 +378,10 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Şikayet / Öneri · Günlük ödül · Kapat: Pratik, Mağaza, Kurallar sırasının altında */}
             <div className="hub-row hub-row3 hub-util">
             <button type="button" className="big util-btn feedback-top" onClick={() => setFeedbackOpen(true)}>✉️ {t("feedback")}</button>
+            {/* Günlük ödül düğmesi hep yerinde durur: alındıysa soluk ve "yarın yine" yazar */}
+            {!wallet.canClaimDaily() && (
+              <button type="button" className="gift big util-btn daily-top daily-done" disabled>{t("dailyDone")}</button>
+            )}
             {wallet.canClaimDaily() && (
               <button type="button" className="gift big util-btn daily-top" onClick={async () => {
                 try {

@@ -16,6 +16,7 @@ const fr: Messages = {
   shop: "Boutique",
   rules: "Règles",
   dailyClaim: "🎁 Bonus du jour",
+  dailyDone: "✓ À demain",
   dailyToast: "Bonus du jour : +{n} jetons !",
   refillClaim: "🎁 Récupérer des jetons gratuits (+{n})",
   refillToast: "12 heures écoulées : {n} jetons ont été ajoutés à ta tirelire ! Cela fait {games} parties à la table Salon de thé 25. Bonne chance !",

@@ -16,6 +16,7 @@ const tr = {
   shop: "Mağaza",
   rules: "Kurallar",
   dailyClaim: "🎁 Günlük ödülü al",
+  dailyDone: "✓ Yarın yine gel",
   dailyToast: "Günlük ödül: +{n} çip!",
   refillClaim: "🎁 Ücretsiz çipini al (+{n})",
   refillToast: "12 saat doldu: kumbarana {n} çip yüklendi! Çayhane'nin 25'lik masasında {games} oyun hakkın var. Bol şans!",
