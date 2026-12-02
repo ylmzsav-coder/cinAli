@@ -116,6 +116,8 @@ const de: Messages = {
   wordNumAllTitle: "Alle Wörter mit Wurzelwert 7",
   wordNumAllCount: "{n} von {total} Wörtern im Wörterbuch haben den Wurzelwert 7. Die ersten 18: Weltraum-Sechs und Licht-Zwölf.",
   wordNumAll8: "Wörter mit Wurzelwert 8",
+  evCardTitle: "Wusstest du? EV zeichnet sein eigenes Bild",
+  evCardText: "EV heißt auf Türkisch „Haus“. Kippt man das E nach links, wird es Boden und Wände; dreht man das V um, wird es das Dach. Keine Linie kommt hinzu oder fällt weg: ein Haus aus 4 + 2 = 6 Linien.",
   wordNumCountWords: "{n} Wörter",
   wordNumAll8Title: "Alle Wörter mit Wurzelwert 8",
   wordNumAll8Count: "{n} der {total} Wörter im Wörterbuch haben den Wurzelwert 8. Die ersten 3: das Energie-Trio.",

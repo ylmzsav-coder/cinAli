@@ -116,6 +116,8 @@ const pt: Messages = {
   wordNumAllTitle: "Todas as palavras com valor raiz 7",
   wordNumAllCount: "{n} das {total} palavras do dicionário têm valor raiz 7. As 18 primeiras: as seis do espaço e as doze da luz.",
   wordNumAll8: "Palavras com valor raiz 8",
+  evCardTitle: "Você sabia? EV desenha a própria imagem",
+  evCardText: "EV significa “casa” em turco. Deitando o E, ele vira o chão e as paredes; virando o V, ele vira o telhado. Nenhum traço é acrescentado ou retirado: uma casa com 4 + 2 = 6 traços.",
   wordNumCountWords: "{n} palavras",
   wordNumAll8Title: "Todas as palavras com valor raiz 8",
   wordNumAll8Count: "{n} das {total} palavras do dicionário têm valor raiz 8. As 3 primeiras: o trio da energia.",
