@@ -96,6 +96,8 @@ const fr: Messages = {
   wordNumGroupProduce8: "Les huit des fruits et légumes : valeur racine 8",
   wordNumGroupCountry7: "Les sept des pays : valeur racine 7",
   wordNumGroupCountry8: "Les huit des pays : valeur racine 8",
+  wordNumGroupCity7: "Les sept des provinces turques : tous 16, valeur racine 7",
+  wordNumGroupCity8: "Les huit des provinces turques : valeur racine 8",
   wordNumFruits: "Fruits",
   wordNumVegetables: "Légumes",
   wordNumSpaceNote: "Remarque : la probabilité que les six mots de l’espace aient la même valeur racine est de 1 sur 59 049 (environ 0,0017 %) ; que les six totalisent exactement 16, d’environ 1 sur 400 000.",

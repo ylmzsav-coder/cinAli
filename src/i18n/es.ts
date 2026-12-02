@@ -96,6 +96,8 @@ const es: Messages = {
   wordNumGroupProduce8: "Los ochos de frutas y verduras: valor raíz 8",
   wordNumGroupCountry7: "Los sietes de los países: valor raíz 7",
   wordNumGroupCountry8: "Los ochos de los países: valor raíz 8",
+  wordNumGroupCity7: "Los sietes de las provincias turcas: todos 16, valor raíz 7",
+  wordNumGroupCity8: "Los ochos de las provincias turcas: valor raíz 8",
   wordNumFruits: "Frutas",
   wordNumVegetables: "Verduras",
   wordNumSpaceNote: "Nota: la probabilidad de que las seis palabras del espacio tengan el mismo valor raíz es de 1 entre 59.049 (aprox. 0,0017 %); que las seis sumen exactamente 16, de aprox. 1 entre 400.000.",

@@ -75,3 +75,9 @@ export const COUNTRY7_WORDS = ["BOLİVYA", "FRANSA", "İSVİÇRE", "JAPONYA", "K
 
 /** Ülke 8'lileri (kök 8): tam 17 olan sekiz ülke, altında toplamı 8 olan iki ülke. */
 export const COUNTRY8_WORDS = ["ESTONYA", "FİLİSTİN", "GUYANA", "İSPANYA", "KANADA", "KUVEYT", "RUANDA", "UMMAN", "FİJİ", "ŞİLİ"];
+
+/** İl 7'lileri (kök 7): Türkiye'nin 81 ilinden dördü, dördü de tam 16. */
+export const CITY7_WORDS = ["ÇANKIRI", "ELAZIĞ", "KOCAELİ", "MANİSA"];
+
+/** İl 8'lileri (kök 8): tam 17 olan altı il, VAN (8), en altta toplamı 26 olan üç il. */
+export const CITY8_WORDS = ["AMASYA", "BİLECİK", "BURDUR", "MARDİN", "MERSİN", "TUNCELİ", "VAN", "ÇANAKKALE", "DİYARBAKIR", "KIRKLARELİ"];
