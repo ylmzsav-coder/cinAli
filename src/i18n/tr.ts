@@ -122,7 +122,7 @@ const tr = {
   wordNumAllTitle: "Kök değeri 7 olan bütün kelimeler",
   wordNumAllCount: "Sözlükteki {total} kelimeden {n} tanesinin kök değeri 7. İlk 18: uzay altılısı ve ışık 12'lisi.",
   wordNumAll8: "Kök değeri 8 olan kelimeler",
-  evCardTitle: "Biliyor muydunuz? EV kendi resmini çizer",
+  evCardTitle: "Biliyor muydunuz? EV harfleri ev şeklini çiziyor",
   evCardText: "E sola yatınca zemin ve duvarlar, V takla atınca çatı olur. Hiçbir çizgi eklenmez ya da silinmez: 4 + 2 = 6 çizgiyle bir ev.",
   wordNumCountWords: "{n} kelime",
   wordNumAll8Title: "Kök değeri 8 olan bütün kelimeler",

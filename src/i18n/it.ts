@@ -121,7 +121,7 @@ const it: Messages = {
   wordNumAllTitle: "Tutte le parole con valore radice 7",
   wordNumAllCount: "{n} delle {total} parole del dizionario hanno valore radice 7. Le prime 18: le sei dello spazio e le dodici della luce.",
   wordNumAll8: "Parole con valore radice 8",
-  evCardTitle: "Lo sapevi? EV disegna la propria immagine",
+  evCardTitle: "Lo sapevi? Le lettere EV («casa») disegnano una casa",
   evCardText: "EV in turco significa “casa”. Se la E si corica diventa pavimento e pareti; se la V si capovolge diventa il tetto. Nessun tratto aggiunto o tolto: una casa con 4 + 2 = 6 tratti.",
   wordNumCountWords: "{n} parole",
   wordNumAll8Title: "Tutte le parole con valore radice 8",

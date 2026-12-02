@@ -121,7 +121,7 @@ const es: Messages = {
   wordNumAllTitle: "Todas las palabras con valor raíz 7",
   wordNumAllCount: "{n} de las {total} palabras del diccionario tienen valor raíz 7. Las 18 primeras: las seis del espacio y las doce de la luz.",
   wordNumAll8: "Palabras con valor raíz 8",
-  evCardTitle: "¿Sabías que? EV dibuja su propia imagen",
+  evCardTitle: "¿Sabías que? Las letras EV («casa») dibujan una casa",
   evCardText: "EV significa “casa” en turco. Si la E se tumba, forma el suelo y las paredes; si la V da la vuelta, forma el tejado. No se añade ni se quita ninguna línea: una casa con 4 + 2 = 6 líneas.",
   wordNumCountWords: "{n} palabras",
   wordNumAll8Title: "Todas las palabras con valor raíz 8",
