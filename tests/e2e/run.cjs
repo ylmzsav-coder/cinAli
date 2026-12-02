@@ -501,6 +501,10 @@ for (const tb of TABLES) {
       check("Kök Değeri: İstanbul Mahalleleri düğmesiz, diğer gruplar gibi doğrudan sayfada (en sonda)", (await h.locator(".wordnum-mah-btn").count()) === 0 && (await h.locator(".wordnum-mah-table").count()) === 1);
       const mrows = await h.locator(".wordnum-mah-table tbody tr").allInnerTexts();
       check("Kök Değeri: İstanbul Mahalleleri açılır: 34 mahalle 16 → 7, 34 mahalle 17 → 8", /Tam 16 → kök değeri 7 \(34 mahalle\)/.test(mrows[0]) && /Tam 17 → kök değeri 8 \(34 mahalle\)/.test(mrows[35]) && mrows.length === 70 && !mrows.some((r) => /^(EĞİTİM|SORTULLU)/.test(r)) && mrows.slice(1, 35).every((r) => /16\s+7 ✅/.test(r)) && mrows.slice(36).every((r) => /17\s+8 ✅/.test(r)), `${mrows.length} satır`);
+      const sug = h.locator(".wordnum-author .wordnum-suggest-btn");
+      const sugHref = (await sug.getAttribute("href")) || "";
+      const sugBg = await sug.evaluate((el) => getComputedStyle(el).backgroundImage + " " + getComputedStyle(el).color);
+      check("Kök Değeri: fotoğrafın altında siyah 'İstek ve Öneri' düğmesi, oyun sahibinin e-postasına gider", /İstek ve Öneri/.test(await sug.innerText()) && /^mailto:[^?]+@[^?]+\?subject=/.test(sugHref) && /rgb\(17, 17, 17\)/.test(sugBg) && /rgb\(255, 255, 255\)$/.test(sugBg), sugHref.split("?")[0].replace(/^mailto:.*@/, "mailto:…@"));
       const orows = await h.locator(".wordnum-ocean-table tbody tr").allInnerTexts();
       const lastTable = await h.locator(".wordnum-page table").last().getAttribute("class");
       check("Kök Değeri: Okyanuslar en altta tek tabloda: PASİFİK, ARKTİK 16 → 7; GÜNEY, OKYANUS 17 → 8", /wordnum-ocean-table/.test(lastTable || "") && orows.length === 6 && /^PASİFİK/.test(orows[1]) && /^ARKTİK/.test(orows[2]) && /^GÜNEY/.test(orows[4]) && /^OKYANUS/.test(orows[5]) && /17\s+8 ✅/.test(orows[5]), `${orows.length} satır`);

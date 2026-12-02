@@ -5,6 +5,7 @@ import { Capacitor } from "@capacitor/core";
 import { Share } from "@capacitor/share";
 import { BIRD16_WORDS, BIRD17_WORDS, ENERGY_WORDS, FISH_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, LIGHT_WORDS, SEA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo } from "./StrokeDemo";
+import { FEEDBACK_EMAIL } from "../feedbackBox";
 import { WordNumSocial } from "./WordNumSocial";
 
 /** Kayıtlı listeler: kök değeri 7 ve 8 olan bütün sözlük kelimeleri (tools/kok7.ts üretir). */
@@ -269,6 +270,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             const full = t("wordNumAuthor"), name = "Yılmaz Savaş", i = full.indexOf(name);
             return i < 0 ? full : <><span className="author-label">{full.slice(0, i)}</span><span className="author-name">{name}</span>{full.slice(i + name.length)}</>;
           })()}</figcaption>
+          {/* İstek ve öneriler doğrudan hazırlayanın e-postasına gider */}
+          <a className="wordnum-suggest-btn" href={`mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(`${t("wordNumTitle")} – ${t("wordNumSuggest")}`)}`}>✉️ {t("wordNumSuggest")}</a>
         </figure>
       </header>
       {/* Nasıl sayılır: en üstte ve küçük — sayfaya giren hesabın harf sırası değil, kalem hareketi olduğunu hemen görsün */}
