@@ -304,7 +304,9 @@ for (const tb of TABLES) {
         await p.locator(".chat-room-btn").tap(); await W(p, 300);
         check(`${k}: üst çubuk düzgün (4 ve 2 kişi)`, o4 === 0 && o2 === 0, `çakışma ${o4}/${o2}`);
       } catch (e) {
-        check(`${k}: ekran akışı`, false, e.message.split("\n")[0]);
+        // Hangi öğede takıldığı da yazılsın (Playwright çağrı günlüğünden)
+        const where = (e.message.match(/waiting for (locator\([^\n]*\))/) || [])[1] || "";
+        check(`${k}: ekran akışı`, false, e.message.split("\n")[0] + (where ? " @ " + where : ""));
       }
       check(`${k}: tarayıcı hatası yok`, !p.errors.length, p.errors.slice(0, 2).join(" | "));
       await p.context().close();
