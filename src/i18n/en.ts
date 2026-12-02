@@ -116,6 +116,8 @@ const en: Messages = {
   wordNumAllTitle: "All words with root value 7",
   wordNumAllCount: "{n} of the {total} dictionary words have root value 7. First 18: the space six and the light twelve.",
   wordNumAll8: "Words with root value 8",
+  evCardTitle: "Did you know? EV draws its own picture",
+  evCardText: "EV is Turkish for “house”. Tip the E onto its back and it becomes the floor and walls; flip the V and it becomes the roof. No line is added or removed: a house from 4 + 2 = 6 lines.",
   wordNumCountWords: "{n} words",
   wordNumAll8Title: "All words with root value 8",
   wordNumAll8Count: "{n} of the {total} words in the dictionary have root value 8. First 3: the energy three.",
