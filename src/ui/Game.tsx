@@ -46,6 +46,7 @@ import { HelloFace } from "./HelloFace";
 import type { Action } from "../online/view";
 import { errorText, formatNumber, t, tk } from "../i18n";
 import { TileView } from "./TileView";
+import { Tutorial, shouldShowTutorial } from "./Tutorial";
 import { Avatar, SeatStatsModal } from "./Profile";
 import { myChipsWon, myRate } from "../stats";
 import { GiftSendModal } from "./Gifts";
@@ -202,6 +203,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   /** Desteden/soldan sürüklenip bırakılan taşın konacağı yuva. */
   const preferredSlotRef = useRef<number | null>(null);
   const play = (kind: TileSound) => sound && tileSound(kind);
+  /** İlk oyun eğitimi (yalnızca bilgisayara karşı): açıkken süre ve bilgisayar oyuncuları bekler. */
+  const [tutorial, setTutorial] = useState(() => !remote && shouldShowTutorial());
 
   // Yeni elde ıstakayı baştan diz, seçimleri sıfırla
   useEffect(() => {
@@ -229,12 +232,12 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 
   // Bilgisayar oyuncuları (çevrimiçi modda botları sunucu oynatır)
   useEffect(() => {
-    if (remote) return;
+    if (remote || tutorial) return;
     if (state.phase !== "draw" && state.phase !== "play") return;
     if (!state.players[state.current].isBot) return;
     const timer = setTimeout(() => onChange(safeBotStep()), SPEED_MS[speed] ?? SPEED_MS.normal);
     return () => clearTimeout(timer);
-  }, [remote, state, dict, level, speed, onChange]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [remote, tutorial, state, dict, level, speed, onChange]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Bilgisayar hamlesi; bir hata olursa oyun takılmasın diye desteden çekip taş atar. */
   const safeBotStep = (): GameState => {
@@ -249,7 +252,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   // Güvenlik ağı: bilgisayarın sırası herhangi bir nedenle (zamanlayıcı iptali, yavaş
   // cihaz) 3 saniyeden uzun sürerse hamle hemen yapılır; süreyi asla doldurmaz.
   const botTurnKey =
-    !remote && (state.phase === "draw" || state.phase === "play") && state.players[state.current].isBot
+    !remote && !tutorial && (state.phase === "draw" || state.phase === "play") && state.players[state.current].isBot
       ? `${state.handNo}:${state.current}:${state.phase}:${state.log.length}`
       : "";
   const botStepRef = useRef(() => onChange(safeBotStep()));
@@ -431,7 +434,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 
   // ---- Hamle süresi ----
   const active = state.phase === "draw" || state.phase === "play";
-  const timerOn = turnSeconds > 0 && active;
+  const timerOn = turnSeconds > 0 && active && !tutorial;
   // Sıra her el ve her atılan taşla değişir
   const turnKey = `${state.handNo}:${state.current}:${state.discards.reduce((n, d) => n + d.length, 0)}`;
   // Son tarih, ait olduğu turla birlikte tutulur: tur değiştiği ilk anda
@@ -1025,6 +1028,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 
   return (
     <div className={`game okey ${draggingTile ? "dragging" : ""}`}>
+      {tutorial && <Tutorial onDone={() => { setTutorial(false); setTimer({ key: turnKey, at: Date.now() + turnSeconds * 1000 }); }} />}
       {shower && <ChipShower target={winKumbara ? ".win-target .kumbara-icon" : ".win-target"} onDone={() => setShower(false)} />}
       {idleWarn && (
         <div className="idle-warn" role="alert">
