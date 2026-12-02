@@ -115,6 +115,7 @@ const en: Messages = {
   strokeApart: "Piece by piece",
   strokeJoined: "Joined",
   strokeAlphabet: "Strokes of every letter",
+  strokeMore: "Examples for G, P, B and the stroke count of every letter",
   strokeGTitle: "Common mistake: G is 2 strokes, not 1",
   strokeGText: "1) The curve starts at the top, goes down and comes back up: one stroke. 2) Lift the pen; the straight bar going in from right to left: the second stroke.",
   strokePBTitle: "P and B side by side: one is 2, the other 3",

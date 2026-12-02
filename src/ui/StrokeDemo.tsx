@@ -95,7 +95,7 @@ function PathLetter({ strokes, apart, label }: { strokes: PathStroke[]; apart: b
 }
 
 /** "Nasıl sayılır?" kartı: ET kelimesi çizgi çizgi ve bütün harflerin hareket sayıları. */
-export function StrokeDemo() {
+export function StrokeDemo({ compact = false }: { compact?: boolean }) {
   const groups = new Map<number, string[]>();
   for (const [l, n] of Object.entries(STROKES)) {
     if ("QWX".includes(l)) continue; // Türk alfabesinde yok
@@ -124,35 +124,73 @@ export function StrokeDemo() {
         </div>
       </div>
       <p className="stroke-sum"><b>E</b> = 1 + 1 + 1 + 1 = <b>4</b> · <b>T</b> = 1 + 1 = <b>2</b> · <b>ET</b> = 4 + 2 = <b>6</b></p>
-      <div className="stroke-g">
-        <h4>⚠️ {t("strokeGTitle")}</h4>
-        <p>{t("strokeGText")}</p>
-        <div className="stroke-rows">
-          <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><GLetter apart /></div></div>
-          <span className="stroke-arrow" aria-hidden>→</span>
-          <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><GLetter apart={false} /></div></div>
-        </div>
-        <p className="stroke-sum"><b>G</b> = 1 + 1 = <b>2</b> · <b>Ğ</b> = 2 + 1 = <b>3</b></p>
-      </div>
-      <div className="stroke-g">
-        <h4>🔍 {t("strokePBTitle")}</h4>
-        <p>{t("strokePBText")}</p>
-        <div className="stroke-rows">
-          <div className="stroke-row"><small>P</small><div className="stroke-pair"><PathLetter strokes={P_STROKES} apart label="P" /><PathLetter strokes={P_STROKES} apart={false} label="P" /></div><b className="stroke-total">P = 2</b></div>
-          <div className="stroke-row"><small>B</small><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /><PathLetter strokes={B_STROKES} apart={false} label="B" /></div><b className="stroke-total">B = 3</b></div>
-        </div>
-      </div>
-      <details className="stroke-table">
-        <summary>{t("strokeAlphabet")}</summary>
-        <div className="stroke-groups">
-          {[...groups.keys()].sort((a, b) => a - b).map((n) => (
-            <div key={n} className="stroke-group">
-              <b>{n}</b>
-              <span>{groups.get(n)!.sort((a, b) => order.indexOf(a) - order.indexOf(b)).join("  ")}</span>
+      {/* Kısa görünümde G, P/B örnekleri ve harf tablosu "devamı"nda */}
+      {compact ? (
+        <details className="stroke-more">
+          <summary>{t("strokeMore")}</summary>
+          <div className="stroke-g">
+            <h4>⚠️ {t("strokeGTitle")}</h4>
+            <p>{t("strokeGText")}</p>
+            <div className="stroke-rows">
+              <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><GLetter apart /></div></div>
+              <span className="stroke-arrow" aria-hidden>→</span>
+              <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><GLetter apart={false} /></div></div>
             </div>
-          ))}
-        </div>
-      </details>
+            <p className="stroke-sum"><b>G</b> = 1 + 1 = <b>2</b> · <b>Ğ</b> = 2 + 1 = <b>3</b></p>
+          </div>
+          <div className="stroke-g">
+            <h4>🔍 {t("strokePBTitle")}</h4>
+            <p>{t("strokePBText")}</p>
+            <div className="stroke-rows">
+              <div className="stroke-row"><small>P</small><div className="stroke-pair"><PathLetter strokes={P_STROKES} apart label="P" /><PathLetter strokes={P_STROKES} apart={false} label="P" /></div><b className="stroke-total">P = 2</b></div>
+              <div className="stroke-row"><small>B</small><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /><PathLetter strokes={B_STROKES} apart={false} label="B" /></div><b className="stroke-total">B = 3</b></div>
+            </div>
+          </div>
+          <details className="stroke-table">
+            <summary>{t("strokeAlphabet")}</summary>
+            <div className="stroke-groups">
+              {[...groups.keys()].sort((a, b) => a - b).map((n) => (
+                <div key={n} className="stroke-group">
+                  <b>{n}</b>
+                  <span>{groups.get(n)!.sort((a, b) => order.indexOf(a) - order.indexOf(b)).join("  ")}</span>
+                </div>
+              ))}
+            </div>
+          </details>
+        </details>
+      ) : (
+        <>
+          <div className="stroke-g">
+            <h4>⚠️ {t("strokeGTitle")}</h4>
+            <p>{t("strokeGText")}</p>
+            <div className="stroke-rows">
+              <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><GLetter apart /></div></div>
+              <span className="stroke-arrow" aria-hidden>→</span>
+              <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><GLetter apart={false} /></div></div>
+            </div>
+            <p className="stroke-sum"><b>G</b> = 1 + 1 = <b>2</b> · <b>Ğ</b> = 2 + 1 = <b>3</b></p>
+          </div>
+          <div className="stroke-g">
+            <h4>🔍 {t("strokePBTitle")}</h4>
+            <p>{t("strokePBText")}</p>
+            <div className="stroke-rows">
+              <div className="stroke-row"><small>P</small><div className="stroke-pair"><PathLetter strokes={P_STROKES} apart label="P" /><PathLetter strokes={P_STROKES} apart={false} label="P" /></div><b className="stroke-total">P = 2</b></div>
+              <div className="stroke-row"><small>B</small><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /><PathLetter strokes={B_STROKES} apart={false} label="B" /></div><b className="stroke-total">B = 3</b></div>
+            </div>
+          </div>
+          <details className="stroke-table">
+            <summary>{t("strokeAlphabet")}</summary>
+            <div className="stroke-groups">
+              {[...groups.keys()].sort((a, b) => a - b).map((n) => (
+                <div key={n} className="stroke-group">
+                  <b>{n}</b>
+                  <span>{groups.get(n)!.sort((a, b) => order.indexOf(a) - order.indexOf(b)).join("  ")}</span>
+                </div>
+              ))}
+            </div>
+          </details>
+        </>
+      )}
     </section>
   );
 }

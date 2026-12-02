@@ -1896,6 +1896,18 @@ button.wordnum-famous-btn { display: block; width: 100%; max-width: none !import
 /* Nasıl sayılır? ET örneği: çizgi çizgi */
 .stroke-demo { margin: 16px 0 10px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 213, 79, 0.4); }
 .stroke-demo .wordnum-h { margin-top: 0; }
+/* Sayfanın üstündeki küçük "Nasıl sayılır?" kutusu */
+.stroke-demo-top .stroke-demo { margin: 4px 0 12px; padding: 8px 10px; font-size: 0.82rem; }
+.stroke-demo-top .stroke-demo .wordnum-h { font-size: 0.98rem; margin-bottom: 4px; }
+.stroke-demo-top .stroke-rule { margin-bottom: 6px; }
+.stroke-demo-top .stroke-letter { width: 46px; height: 58px; }
+.stroke-demo-top .stroke-pair { gap: 4px; padding: 4px; border-radius: 8px; }
+.stroke-demo-top .stroke-rows { gap: 8px; }
+.stroke-demo-top .stroke-arrow { font-size: 1.3rem; }
+.stroke-demo-top .stroke-sum, .stroke-demo-top .stroke-total { font-size: 0.9rem; margin: 6px 0 4px; }
+.stroke-demo-top .stroke-g { margin-top: 8px; padding-top: 6px; }
+.stroke-demo-top .stroke-group b { width: 24px; height: 24px; }
+.stroke-demo-top .stroke-group span { font-size: 0.9rem; }
 .stroke-rule { margin: 0 0 10px; }
 .stroke-rows { display: flex; align-items: center; justify-content: center; gap: 14px; flex-wrap: wrap; }
 .stroke-row { display: flex; flex-direction: column; align-items: center; gap: 4px; }
@@ -1909,6 +1921,7 @@ button.wordnum-famous-btn { display: block; width: 100%; max-width: none !import
 @keyframes stroke-draw { to { stroke-dashoffset: 0; } }
 @keyframes stroke-fade { to { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .stroke-draw { stroke-dashoffset: 0; animation: none; } .stroke-num { opacity: 1; animation: none; } }
+.stroke-more > summary { cursor: pointer; font-weight: 700; color: #ffd54f; margin-top: 4px; }
 .stroke-table summary { cursor: pointer; font-weight: 700; color: #ffd54f; margin-top: 4px; }
 .stroke-groups { display: grid; gap: 6px; margin-top: 8px; }
 .stroke-group { display: flex; gap: 10px; align-items: center; }

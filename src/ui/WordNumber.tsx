@@ -180,13 +180,15 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             <button type="button" className="link" onClick={onBack}>{t("back")}</button>
           </div>
           <h1>🔢 {t("wordNumTitle")}</h1>
-          <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
         </div>
         <figure className="wordnum-author">
           <img src={AUTHOR_IMG} alt={t("wordNumAuthor")} width={172} height={117} />
           <figcaption>{t("wordNumAuthor")}</figcaption>
         </figure>
       </header>
+      {/* Nasıl sayılır: en üstte ve küçük — sayfaya giren hesabın harf sırası değil, kalem hareketi olduğunu hemen görsün */}
+      <div className="stroke-demo-top"><StrokeDemo compact /></div>
+      <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
       <table className="wordnum-table">
         <thead>
           <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
@@ -300,7 +302,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           )}
         </section>
       )}
-      <StrokeDemo />
       <p className="muted">{t("wordNumIntro")}</p>
       <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
         enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
