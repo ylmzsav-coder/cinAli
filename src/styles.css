@@ -1085,7 +1085,7 @@ button.avatar { cursor: pointer; min-height: 0; }
 .gender-btn span { font-size: 2.4rem; }
 .gender-toggle { display: flex; gap: 6px; }
 .gender-toggle button { padding: 3px 12px; min-height: 0; font-size: 0.8rem; font-weight: 800; background: rgba(0, 0, 0, 0.25); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; }
-.gender-toggle button.on { background: #fbf6e8; color: #0f3d2b; }
+.gender-toggle button.on { background: #fbf6e8; color: #0f3d2b; border-color: #f57c00; box-shadow: 0 0 0 2px #f57c00; } /* seçili cinsiyet turuncu çerçeveli */
 
 /* Ana menüde Çaylak masa düğmesi: alt satırda giriş ve ödül */
 .caylak-hub { display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.15; }
