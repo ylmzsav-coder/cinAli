@@ -116,6 +116,7 @@ const en: Messages = {
   wordNumAllTitle: "All words with root value 7",
   wordNumAllCount: "{n} of the {total} dictionary words have root value 7. First 18: the space six and the light twelve.",
   wordNumAll8: "Words with root value 8",
+  wordNumCountWords: "{n} words",
   wordNumAll8Title: "All words with root value 8",
   wordNumAll8Count: "{n} of the {total} words in the dictionary have root value 8. First 3: the energy three.",
   wordNumMore: "Show more ({n} more words)",

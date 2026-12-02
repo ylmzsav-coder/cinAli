@@ -117,6 +117,7 @@ const tr = {
   wordNumAllTitle: "Kök değeri 7 olan bütün kelimeler",
   wordNumAllCount: "Sözlükteki {total} kelimeden {n} tanesinin kök değeri 7. İlk 18: uzay altılısı ve ışık 12'lisi.",
   wordNumAll8: "Kök değeri 8 olan kelimeler",
+  wordNumCountWords: "{n} kelime",
   wordNumAll8Title: "Kök değeri 8 olan bütün kelimeler",
   wordNumAll8Count: "Sözlükteki {total} kelimeden {n} tanesinin kök değeri 8. İlk 3: enerji üçlüsü.",
   wordNumMore: "Devamını göster ({n} kelime daha)",

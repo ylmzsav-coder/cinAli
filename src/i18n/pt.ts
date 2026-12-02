@@ -116,6 +116,7 @@ const pt: Messages = {
   wordNumAllTitle: "Todas as palavras com valor raiz 7",
   wordNumAllCount: "{n} das {total} palavras do dicionário têm valor raiz 7. As 18 primeiras: as seis do espaço e as doze da luz.",
   wordNumAll8: "Palavras com valor raiz 8",
+  wordNumCountWords: "{n} palavras",
   wordNumAll8Title: "Todas as palavras com valor raiz 8",
   wordNumAll8Count: "{n} das {total} palavras do dicionário têm valor raiz 8. As 3 primeiras: o trio da energia.",
   wordNumMore: "Mostrar mais (mais {n} palavras)",
