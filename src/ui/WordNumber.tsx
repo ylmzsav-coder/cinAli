@@ -45,7 +45,7 @@ function Breakdown({ word }: { word: string }) {
 }
 
 const STEP = 600;
-/** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji 3., deniz 4., balık 5., kuş 16 6., kuş 17 7., kara 16 8., kara 17 9., ülke 7 10., ülke 8 11.). Yeni grup buraya eklenir. */
+/** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji 3., deniz 4., balık 5., kuş 16 6., kuş 17 7., kara 16 8., kara 17 9., ülke 7 10., ülke 8 11., İstanbul mahalleleri 12.). Yeni grup buraya eklenir. */
 const EXTRA_GROUPS = [
   { cls: "wordnum-energy", noteCls: "wordnum-energy-note", icon: "⚡", title: "wordNumGroupEnergy", words: ENERGY_WORDS, note: "wordNumEnergyNote" },
   { cls: "wordnum-sea", noteCls: "", icon: "🐋", title: "wordNumGroupSea", words: SEA_WORDS, note: "" },
@@ -56,6 +56,9 @@ const EXTRA_GROUPS = [
   { cls: "wordnum-land17", noteCls: "", icon: "🦫", title: "wordNumGroupLand17", words: LAND17_WORDS, note: "" },
   { cls: "wordnum-country7", noteCls: "", icon: "🌍", title: "wordNumGroupCountry7", words: COUNTRY7_WORDS, note: "" },
   { cls: "wordnum-country8", noteCls: "", icon: "🌎", title: "wordNumGroupCountry8", words: COUNTRY8_WORDS, note: "" },
+  // İstanbul mahalleleri: 34 tane 7'li, 34 tane 8'li (İstanbul plakası 34)
+  { cls: "wordnum-mah-table", noteCls: "", icon: "🏘️", title: "wordNumMahTitle", words: [...MAH16_WORDS, ...MAH17_WORDS], note: "",
+    parts: [{ icon: "7️⃣", label: "wordNumMah16", words: MAH16_WORDS }, { icon: "8️⃣", label: "wordNumMah17", words: MAH17_WORDS }] },
 ] as { cls: string; noteCls: string; icon: string; title: StringKey; words: string[]; note: StringKey | ""; parts?: { icon: string; label: StringKey; words: string[] }[] }[];
 /** Bazı kelimelerin yanında gösterilen küçük resim (emoji). */
 const WORD_EMOJI: Record<string, string> = { MELEK: "🕊️" };
@@ -68,7 +71,7 @@ export function wordNumShareText(): string {
   const groups: [string, string[], string?][] = [
     [`🌌 ${t("wordNumGroupSpace")}`, SPACE_WORDS, t("wordNumSpaceNote")],
     [`💡 ${t("wordNumGroupLight")}`, LIGHT_WORDS],
-    ...EXTRA_GROUPS.map((g) => [`${g.icon} ${t(g.title)}`, g.parts ? g.parts.flatMap((pt) => [`${pt.icon} ${t(pt.label)}`, ...pt.words]) : g.words, g.note ? t(g.note) : undefined] as [string, string[], string?]),
+    ...EXTRA_GROUPS.map((g) => [`${g.icon} ${t(g.title)}`, g.parts ? g.parts.flatMap((pt) => [`${pt.icon} ${t(pt.label, { n: pt.words.length })}`, ...pt.words]) : g.words, g.note ? t(g.note) : undefined] as [string, string[], string?]),
   ];
   return [
     `🔢 ${t("wordNumTitle")} — Word Okey`,
@@ -101,7 +104,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
   // Bütün yediler listesi
   const [allOpen, setAllOpen] = useState(false);
   const [famousOpen, setFamousOpen] = useState(false);
-  const [mahOpen, setMahOpen] = useState(false);
   const [sevens, setSevens] = useState<{ total: number; words: string[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState(STEP);
@@ -227,7 +229,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             <tbody>
               {(g.parts ?? [{ icon: "", label: null, words: g.words }]).map((pt) => [
                 // Ara başlık (meyveler / sebzeler)
-                ...(pt.label ? [<tr key={`${g.cls}-h-${pt.label}`} className="wordnum-group"><td colSpan={4}>{pt.icon} {t(pt.label)}</td></tr>] : []),
+                ...(pt.label ? [<tr key={`${g.cls}-h-${pt.label}`} className="wordnum-group"><td colSpan={4}>{pt.icon} {t(pt.label, { n: pt.words.length })}</td></tr>] : []),
                 ...pt.words.map((w) => {
                   const s = wordNumber(w);
                   return (
@@ -251,33 +253,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
         {famousOpen ? `✖ ${t("wordNumHide")}` : `⭐ ${t("famousSevens")}`}
       </button>
       {famousOpen && <FamousSevens />}
-      {/* İstanbul mahalleleri: ayrı bölüm (düğmeyle açılır) */}
-      <button type="button" className="big wordnum-mah-btn" aria-expanded={mahOpen} onClick={() => setMahOpen((o) => !o)}>
-        {mahOpen ? `✖ ${t("wordNumHide")}` : `🏘️ ${t("wordNumMahTitle")}`}
-      </button>
-      {mahOpen && (
-        <section className="wordnum-mah" aria-label={t("wordNumMahTitle")}>
-          <h3 className="wordnum-h">🏘️ {t("wordNumMahTitle")}</h3>
-          <table className="wordnum-table wordnum-extra wordnum-mah-table">
-            <thead>
-              <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
-            </thead>
-            <tbody>
-              {([["wordNumMah16", MAH16_WORDS], ["wordNumMah17", MAH17_WORDS]] as const).map(([label, words]) => [
-                <tr key={label} className="wordnum-group"><td colSpan={4}>{t(label, { n: words.length })}</td></tr>,
-                ...words.map((w) => {
-                  const s = wordNumber(w);
-                  return (
-                    <tr key={`mah-${w}`} onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
-                      <td><b>{w}</b></td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
-                    </tr>
-                  );
-                }),
-              ])}
-            </tbody>
-          </table>
-        </section>
-      )}
       {allOpen && (
         <section className="wordnum-all" aria-label={t("wordNumAllTitle")}>
           <h3 className="wordnum-h">{t("wordNumAllTitle")}</h3>
