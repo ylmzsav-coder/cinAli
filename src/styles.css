@@ -2138,3 +2138,6 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .news-modal > p { margin: 6px 0; }
 .news-examples { font-size: 0.9rem; line-height: 1.5; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 6px 10px; }
 .news-modal .modal-actions { justify-content: center; gap: 10px; }
+/* Dar ekranda masa düğmelerindeki "Giriş … – …" satırı taşmasın: sığmazsa alt satıra kayar
+   (taşan yazı yandaki düğmenin üstüne binip dokunuşu çalıyordu) */
+.hub .hub-right .caylak-hub .caylak-sub { flex-wrap: wrap; justify-content: center; white-space: normal; max-width: 100%; row-gap: 0; }
