@@ -116,6 +116,7 @@ const fr: Messages = {
   wordNumAllTitle: "Tous les mots de valeur racine 7",
   wordNumAllCount: "{n} des {total} mots du dictionnaire ont la valeur racine 7. Les 18 premiers : les six de l’espace et les douze de la lumière.",
   wordNumAll8: "Mots de valeur racine 8",
+  wordNumCountWords: "{n} mots",
   wordNumAll8Title: "Tous les mots de valeur racine 8",
   wordNumAll8Count: "{n} des {total} mots du dictionnaire ont la valeur racine 8. Les 3 premiers : le trio de l’énergie.",
   wordNumMore: "Afficher plus ({n} mots de plus)",

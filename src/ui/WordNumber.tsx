@@ -100,7 +100,7 @@ function AllRootList({ root, specials, onCard }: { root: 7 | 8; specials: { cls:
 /** Düğmede kelime sayısı (yeşil): derleme sırasında listelerden sayılır. */
 function RootCount({ root }: { root: 7 | 8 }) {
   const n = typeof __ROOT_COUNTS__ !== "undefined" ? __ROOT_COUNTS__[root] : 0;
-  return n ? <b className="wordnum-btn-count">{formatNumber(n)}</b> : null;
+  return n ? <b className="wordnum-btn-count">{t("wordNumCountWords", { n: formatNumber(n) })}</b> : null;
 }
 
 /** Bir kelimenin hesabı: harf taşları, toplam ve kök değeri. */

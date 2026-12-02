@@ -116,6 +116,7 @@ const de: Messages = {
   wordNumAllTitle: "Alle Wörter mit Wurzelwert 7",
   wordNumAllCount: "{n} von {total} Wörtern im Wörterbuch haben den Wurzelwert 7. Die ersten 18: Weltraum-Sechs und Licht-Zwölf.",
   wordNumAll8: "Wörter mit Wurzelwert 8",
+  wordNumCountWords: "{n} Wörter",
   wordNumAll8Title: "Alle Wörter mit Wurzelwert 8",
   wordNumAll8Count: "{n} der {total} Wörter im Wörterbuch haben den Wurzelwert 8. Die ersten 3: das Energie-Trio.",
   wordNumMore: "Mehr zeigen (noch {n} Wörter)",
