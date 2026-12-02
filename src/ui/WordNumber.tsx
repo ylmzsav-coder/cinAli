@@ -123,7 +123,7 @@ function EvCard() {
         <span className="ev-arrow">+</span>
         <svg viewBox="0 0 100 70" className="ev-fig"><g {...g}><line x1="10" y1="60" x2="50" y2="14" /><line x1="90" y1="60" x2="50" y2="14" /></g></svg>
         <span className="ev-arrow">→</span>
-        <svg viewBox="0 0 100 120" className="ev-fig ev-house"><g {...g}><line x1="10" y1="56" x2="50" y2="10" stroke="#c62828" /><line x1="90" y1="56" x2="50" y2="10" stroke="#c62828" /><line x1="10" y1="110" x2="90" y2="110" /><line x1="10" y1="110" x2="10" y2="56" /><line x1="50" y1="110" x2="50" y2="64" /><line x1="90" y1="110" x2="90" y2="56" /></g></svg>
+        <svg viewBox="0 0 100 120" className="ev-fig ev-house"><g {...g}><line x1="10" y1="56" x2="50" y2="10" stroke="#c62828" /><line x1="90" y1="56" x2="50" y2="10" stroke="#c62828" /><line x1="10" y1="110" x2="90" y2="110" /><line x1="10" y1="110" x2="10" y2="56" /><line x1="50" y1="110" x2="50" y2="82" /><line x1="90" y1="110" x2="90" y2="56" /></g></svg>
       </div>
       <div className="ev-text">
         <h3 className="wordnum-h">💡 {t("evCardTitle")}</h3>
