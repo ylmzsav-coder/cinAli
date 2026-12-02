@@ -36,12 +36,18 @@ jobs:
         env:
           DEBUG_KEYSTORE_B64: ${{ secrets.DEBUG_KEYSTORE_B64 }}
         run: |
-          if [ -n "$DEBUG_KEYSTORE_B64" ]; then
-            mkdir -p ~/.android
-            echo "$DEBUG_KEYSTORE_B64" | base64 -d > ~/.android/debug.keystore
+          # Telefondan yapıştırırken araya giren boşluk, satır sonu ve fazladan yazılar temizlenir
+          CLEAN=$(printf '%s' "$DEBUG_KEYSTORE_B64" | sed 's/DEBUG_KEYSTORE_B64//g' | tr -cd 'A-Za-z0-9+/=')
+          echo "Anahtar yazısı: ${#CLEAN} karakter (beklenen 3556)"
+          case "$CLEAN" in MIIKZgIBAzCC*) echo "Başlangıç doğru";; *) echo "::warning::Anahtar yazısının başı beklenenden farklı";; esac
+          case "$CLEAN" in *pZz7dAICJxA=) echo "Bitiş doğru";; *) echo "::warning::Anahtar yazısının sonu beklenenden farklı";; esac
+          mkdir -p ~/.android
+          if [ -n "$CLEAN" ] && printf '%s' "$CLEAN" | base64 -d > /tmp/debug.keystore 2>/dev/null \
+             && keytool -list -keystore /tmp/debug.keystore -storepass android -alias androiddebugkey > /dev/null 2>&1; then
+            mv /tmp/debug.keystore ~/.android/debug.keystore
             echo "Kalıcı imza anahtarı kullanılıyor"
           else
-            echo "::warning::DEBUG_KEYSTORE_B64 tanımlı değil; APK rastgele anahtarla imzalanır ve eski sürümün üzerine kurulamaz"
+            echo "::warning::Kalıcı imza anahtarı okunamadı; APK rastgele anahtarla imzalanır ve eski sürümün üzerine kurulamaz"
           fi
       - name: Debug APK derle
         working-directory: android
