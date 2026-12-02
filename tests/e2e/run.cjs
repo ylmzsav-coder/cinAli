@@ -497,6 +497,12 @@ for (const tb of TABLES) {
       await h.locator(".wordnum-comment-btn").tap(); await W(h, 200);
       check("Kök Değeri: Yorum paneli açılır (çevrimdışı: çevrimiçi açılınca görünecek)", /çevrimiçi oyun açılınca/.test(await h.locator(".wordnum-comments").innerText()));
       await h.locator(".wordnum-comment-btn").tap(); await W(h, 150);
+      // İstanbul Mahalleleri: ayrı bölüm, düğmeyle açılır
+      check("Kök Değeri: İstanbul Mahalleleri kapalıyken tablo görünmez", (await h.locator(".wordnum-mah").count()) === 0);
+      await h.locator(".wordnum-mah-btn").tap(); await W(h, 200);
+      const mrows = await h.locator(".wordnum-mah-table tbody tr").allInnerTexts();
+      check("Kök Değeri: İstanbul Mahalleleri açılır: 34 mahalle 16 → 7, 36 mahalle 17 → 8", /Tam 16 → kök değeri 7 \(34 mahalle\)/.test(mrows[0]) && /Tam 17 → kök değeri 8 \(36 mahalle\)/.test(mrows[35]) && mrows.length === 72 && mrows.slice(1, 35).every((r) => /16\s+7 ✅/.test(r)) && mrows.slice(36).every((r) => /17\s+8 ✅/.test(r)), `${mrows.length} satır`);
+      await h.locator(".wordnum-mah-btn").tap(); await W(h, 150);
       // Klavye açılınca yazı kutusu ekranın üstüne kayar (klavyenin altında kalmaz)
       await h.evaluate(() => window.scrollTo(0, 0)); await W(h, 200);
       await h.locator(".wordnum-input").tap(); await W(h, 1000);

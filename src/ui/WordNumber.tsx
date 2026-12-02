@@ -3,7 +3,7 @@ import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
 import { Capacitor } from "@capacitor/core";
 import { Share } from "@capacitor/share";
-import { BIRD16_WORDS, BIRD17_WORDS, ENERGY_WORDS, FISH_WORDS, LAND16_WORDS, LAND17_WORDS, PLANT16_WORDS, PLANT17_WORDS, CITY7_WORDS, CITY8_WORDS, IST7_WORDS, IST8_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, FRUIT7_WORDS, FRUIT8_WORDS, VEG7_WORDS, VEG8_WORDS, LIGHT_WORDS, SEA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
+import { BIRD16_WORDS, BIRD17_WORDS, ENERGY_WORDS, FISH_WORDS, LAND16_WORDS, LAND17_WORDS, PLANT16_WORDS, PLANT17_WORDS, CITY7_WORDS, CITY8_WORDS, IST7_WORDS, IST8_WORDS, MAH16_WORDS, MAH17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, FRUIT7_WORDS, FRUIT8_WORDS, VEG7_WORDS, VEG8_WORDS, LIGHT_WORDS, SEA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
 
@@ -112,6 +112,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
   // Bütün yediler listesi
   const [allOpen, setAllOpen] = useState(false);
   const [famousOpen, setFamousOpen] = useState(false);
+  const [mahOpen, setMahOpen] = useState(false);
   const [sevens, setSevens] = useState<{ total: number; words: string[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState(STEP);
@@ -240,6 +241,33 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
         {famousOpen ? `✖ ${t("wordNumHide")}` : `⭐ ${t("famousSevens")}`}
       </button>
       {famousOpen && <FamousSevens />}
+      {/* İstanbul mahalleleri: ayrı bölüm (düğmeyle açılır) */}
+      <button type="button" className="big wordnum-mah-btn" aria-expanded={mahOpen} onClick={() => setMahOpen((o) => !o)}>
+        {mahOpen ? `✖ ${t("wordNumHide")}` : `🏘️ ${t("wordNumMahTitle")}`}
+      </button>
+      {mahOpen && (
+        <section className="wordnum-mah" aria-label={t("wordNumMahTitle")}>
+          <h3 className="wordnum-h">🏘️ {t("wordNumMahTitle")}</h3>
+          <table className="wordnum-table wordnum-extra wordnum-mah-table">
+            <thead>
+              <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
+            </thead>
+            <tbody>
+              {([["wordNumMah16", MAH16_WORDS], ["wordNumMah17", MAH17_WORDS]] as const).map(([label, words]) => [
+                <tr key={label} className="wordnum-group"><td colSpan={4}>{t(label, { n: words.length })}</td></tr>,
+                ...words.map((w) => {
+                  const s = wordNumber(w);
+                  return (
+                    <tr key={`mah-${w}`} onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
+                      <td><b>{w}</b></td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
+                    </tr>
+                  );
+                }),
+              ])}
+            </tbody>
+          </table>
+        </section>
+      )}
       {allOpen && (
         <section className="wordnum-all" aria-label={t("wordNumAllTitle")}>
           <h3 className="wordnum-h">{t("wordNumAllTitle")}</h3>

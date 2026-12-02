@@ -1875,6 +1875,7 @@ button.wordnum-chip.space i { font-style: normal; font-size: 0.75rem; background
 .wordnum-card.space { border: 2px solid #ffd54f; background: linear-gradient(180deg, #4527a0, #1a0f4f); color: #fff; }
 .wordnum-card .wordnum-result { margin: 4px 0 10px; }
 /* Ünlü 7'liler */
+button.wordnum-mah-btn { display: block; width: 100%; max-width: none !important; margin: 8px 0 4px; background: linear-gradient(180deg, #26a69a, #00695c); color: #fff; border: 2px solid #b2dfdb; font-weight: 700; }
 button.wordnum-famous-btn { display: block; width: 100%; max-width: none !important; margin: 8px 0 4px; background: linear-gradient(180deg, #7e57c2, #311b92); color: #fff; border: 2px solid #ffd54f; font-weight: 700; }
 .famous7 { margin: 6px 0 12px; }
 .famous7-group h4 { margin: 14px 0 6px; color: #ffd54f; font-size: 1rem; }
