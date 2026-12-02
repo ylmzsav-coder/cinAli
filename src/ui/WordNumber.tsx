@@ -198,7 +198,11 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
         </div>
         <figure className="wordnum-author">
           <img src={AUTHOR_IMG} alt={t("wordNumAuthor")} width={172} height={117} />
-          <figcaption>{t("wordNumAuthor")}</figcaption>
+          {/* "Hazırlayan:" beyaz, ad mavi */}
+          <figcaption>{(() => {
+            const full = t("wordNumAuthor"), name = "Yılmaz Savaş", i = full.indexOf(name);
+            return i < 0 ? full : <><span className="author-label">{full.slice(0, i)}</span><span className="author-name">{name}</span>{full.slice(i + name.length)}</>;
+          })()}</figcaption>
         </figure>
       </header>
       {/* Nasıl sayılır: en üstte ve küçük — sayfaya giren hesabın harf sırası değil, kalem hareketi olduğunu hemen görsün */}
