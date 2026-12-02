@@ -360,6 +360,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="sosyete-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden>💬</span><span className="chat-text">{t("sosyeteChatTag")}</span></small></span>
               <span className="ozel-top"><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("ozelShort")}</span>
               <span className="ozel-rate">{t("rateTag", { n: tableById("ozel2")!.minRate ?? 50 })}</span>
+              <span className="caylak-sub">{t("entry")} <Chips amount={tableById("ozel2")!.entry} /> – <Chips amount={tableById("ozel2b")!.entry} /></span>
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub usta-hub`} onClick={() => openSosyete()}>
               {/* Sohbet etiketi: yazı tam ortada (simgenin karşısında görünmez bir eş boşluk) */}
