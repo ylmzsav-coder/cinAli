@@ -10,8 +10,8 @@ import { errorText, t } from "../i18n";
 import { CLOUD, connectEmail, connectFacebook } from "../online/cloud";
 import { BrandLogo } from "./BrandLogo";
 
-/** Açılış ekranında WORD yazısının üstündeki ABC uygulama simgesi */
-const APP_ICON = `${import.meta.env.BASE_URL}icon.svg`;
+/** Açılış ekranında WORD yazısının üstündeki ABC taşı (uygulama simgesinden, yalnızca taş) */
+const APP_ICON = `${import.meta.env.BASE_URL}abc-logo.svg`;
 
 /**
  * Açılış ve giriş ekranı. İlk açılışta giriş yolu seçilir (Facebook, e-posta,
