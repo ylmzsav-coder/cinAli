@@ -3,7 +3,7 @@ import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
 import { Capacitor } from "@capacitor/core";
 import { Share } from "@capacitor/share";
-import { BIRD16_WORDS, BIRD17_WORDS, ENERGY_WORDS, FISH_WORDS, LAND16_WORDS, LAND17_WORDS, PLANT16_WORDS, PLANT17_WORDS, LIGHT_WORDS, SEA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
+import { BIRD16_WORDS, BIRD17_WORDS, ENERGY_WORDS, FISH_WORDS, LAND16_WORDS, LAND17_WORDS, PLANT16_WORDS, PLANT17_WORDS, FRUIT7_WORDS, FRUIT8_WORDS, VEG7_WORDS, VEG8_WORDS, LIGHT_WORDS, SEA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
 
@@ -45,7 +45,7 @@ function Breakdown({ word }: { word: string }) {
 }
 
 const STEP = 600;
-/** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji 3., deniz 4., balık 5., kuş 16 6., kuş 17 7., kara 16 8., kara 17 9., bitki 16 10., bitki 17 11.). Yeni grup buraya eklenir. */
+/** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji 3., deniz 4., balık 5., kuş 16 6., kuş 17 7., kara 16 8., kara 17 9., bitki 16 10., bitki 17 11., meyve-sebze 7 12., meyve-sebze 8 13.). Yeni grup buraya eklenir. */
 const EXTRA_GROUPS = [
   { cls: "wordnum-energy", noteCls: "wordnum-energy-note", icon: "⚡", title: "wordNumGroupEnergy", words: ENERGY_WORDS, note: "wordNumEnergyNote" },
   { cls: "wordnum-sea", noteCls: "", icon: "🐋", title: "wordNumGroupSea", words: SEA_WORDS, note: "" },
@@ -56,7 +56,12 @@ const EXTRA_GROUPS = [
   { cls: "wordnum-land17", noteCls: "", icon: "🦫", title: "wordNumGroupLand17", words: LAND17_WORDS, note: "" },
   { cls: "wordnum-plant16", noteCls: "", icon: "🌳", title: "wordNumGroupPlant16", words: PLANT16_WORDS, note: "" },
   { cls: "wordnum-plant17", noteCls: "", icon: "🌸", title: "wordNumGroupPlant17", words: PLANT17_WORDS, note: "" },
-] as { cls: string; noteCls: string; icon: string; title: StringKey; words: string[]; note: StringKey | "" }[];
+  // Meyve ve sebze: tek tabloda üstte meyveler, altta sebzeler (ara başlıklı)
+  { cls: "wordnum-produce7", noteCls: "", icon: "🍎", title: "wordNumGroupProduce7", words: [...FRUIT7_WORDS, ...VEG7_WORDS], note: "",
+    parts: [{ icon: "🍎", label: "wordNumFruits", words: FRUIT7_WORDS }, { icon: "🥦", label: "wordNumVegetables", words: VEG7_WORDS }] },
+  { cls: "wordnum-produce8", noteCls: "", icon: "🍇", title: "wordNumGroupProduce8", words: [...FRUIT8_WORDS, ...VEG8_WORDS], note: "",
+    parts: [{ icon: "🍇", label: "wordNumFruits", words: FRUIT8_WORDS }, { icon: "🍅", label: "wordNumVegetables", words: VEG8_WORDS }] },
+] as { cls: string; noteCls: string; icon: string; title: StringKey; words: string[]; note: StringKey | ""; parts?: { icon: string; label: StringKey; words: string[] }[] }[];
 /** Bazı kelimelerin yanında gösterilen küçük resim (emoji). */
 const WORD_EMOJI: Record<string, string> = { MELEK: "🕊️" };
 const AUTHOR_IMG = `${import.meta.env.BASE_URL}yilmaz-savas.jpg`;
@@ -68,12 +73,12 @@ export function wordNumShareText(): string {
   const groups: [string, string[], string?][] = [
     [`🌌 ${t("wordNumGroupSpace")}`, SPACE_WORDS, t("wordNumSpaceNote")],
     [`💡 ${t("wordNumGroupLight")}`, LIGHT_WORDS],
-    ...EXTRA_GROUPS.map((g) => [`${g.icon} ${t(g.title)}`, g.words, g.note ? t(g.note) : undefined] as [string, string[], string?]),
+    ...EXTRA_GROUPS.map((g) => [`${g.icon} ${t(g.title)}`, g.parts ? g.parts.flatMap((pt) => [`${pt.icon} ${t(pt.label)}`, ...pt.words]) : g.words, g.note ? t(g.note) : undefined] as [string, string[], string?]),
   ];
   return [
     `🔢 ${t("wordNumTitle")} — Word Okey`,
     t("wordNumShareIntro"),
-    ...groups.map(([h, ws, note]) => ["", h, ...ws.map(line), ...(note ? [note] : [])].join("\n")),
+    ...groups.map(([h, ws, note]) => ["", h, ...ws.map((w) => (/^[A-ZÇĞİÖŞÜ]+$/.test(w) ? line(w) : w)), ...(note ? [note] : [])].join("\n")),
     "",
     `${t("wordNumShareCta")} ${SHARE_LINK}`,
   ].join("\n");
@@ -203,14 +208,18 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
               <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
             </thead>
             <tbody>
-              {g.words.map((w) => {
-                const s = wordNumber(w);
-                return (
-                  <tr key={`${g.cls}-${w}`} onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
-                    <td><b>{w}</b>{WORD_EMOJI[w] ? <span className="wordnum-word-emoji" aria-hidden> {WORD_EMOJI[w]}</span> : null}</td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
-                  </tr>
-                );
-              })}
+              {(g.parts ?? [{ icon: "", label: null, words: g.words }]).map((pt) => [
+                // Ara başlık (meyveler / sebzeler)
+                ...(pt.label ? [<tr key={`${g.cls}-h-${pt.label}`} className="wordnum-group"><td colSpan={4}>{pt.icon} {t(pt.label)}</td></tr>] : []),
+                ...pt.words.map((w) => {
+                  const s = wordNumber(w);
+                  return (
+                    <tr key={`${g.cls}-${w}`} onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
+                      <td><b>{w}</b>{WORD_EMOJI[w] ? <span className="wordnum-word-emoji" aria-hidden> {WORD_EMOJI[w]}</span> : null}</td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
+                    </tr>
+                  );
+                }),
+              ])}
             </tbody>
           </table>
           {g.note && <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>}
