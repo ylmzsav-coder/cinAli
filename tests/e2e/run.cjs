@@ -7,10 +7,10 @@ const { chromium, devices } = require("playwright");
 const BASE = process.env.E2E_URL || "http://127.0.0.1:4173/";
 const LANGS = ["tr", "en", "de", "fr", "es", "it", "pt"];
 /**
- * Paralel çalıştırma: E2E_PART=A|A2|B|B2|B3|C|C2|D|D2|D3|D4 ile yalnızca o parçanın bölümleri çalışır
- * (CI'da on bir iş aynı anda, her biri ~2-3 dk). E2E_PART yoksa bütün bölümler sırayla çalışır.
+ * Paralel çalıştırma: E2E_PART=A|A2|B|B2|B3|B4|C|C2|D|D2|D3|D4 ile yalnızca o parçanın bölümleri çalışır
+ * (CI'da on iki iş aynı anda, her biri ~2-3 dk). E2E_PART yoksa bütün bölümler sırayla çalışır.
  */
-const PARTS = { P: ["2p"], K: ["7"], G: ["2"], A: ["3"], A2: ["3b"], B: ["5"], B2: ["5b"], B3: ["5c"], C: ["1", "1b"], C2: ["2", "2b", "2p"], D: ["4", "6", "7"], D2: ["7m"], D3: ["7n", "7b"], D4: ["7c", "8", "9"] };
+const PARTS = { P: ["2p"], K: ["7"], G: ["2"], A: ["3"], A2: ["3b"], B: ["5"], B2: ["5b"], B3: ["5c"], B4: ["5d"], C: ["1", "1b"], C2: ["2", "2b", "2p"], D: ["4", "6", "7"], D2: ["7m"], D3: ["7n", "7b"], D4: ["7c", "8", "9"] };
 const PART = process.env.E2E_PART || "";
 const want = (id) => !PART || (PARTS[PART] || []).includes(id);
 let fails = 0;
@@ -362,9 +362,9 @@ for (const tb of TABLES) {
   }
   }
 
-  if (want("5") || want("5b") || want("5c")) {
-  const half5 = [want("5"), want("5b"), want("5c")];
-  console.log("\n== 5. Kelime uzunlukları: 2, 3, 4, 5, 6, 7 harf (2 harf yalnızca Çayhane ve Pratikte geçerli)");
+  if (want("5") || want("5b") || want("5c") || want("5d")) {
+  const half5 = [want("5"), want("5b"), want("5c"), want("5d")];
+  console.log("\n== 5. Kelime uzunlukları: 2, 3, 4, 5, 6, 7, 8 harf (2 harf yalnızca Çayhane ve Pratikte geçerli)");
   {
     const p = await fresh(browser, "Pixel 7 landscape");
     const pick = (n) => TABLES.find((x) => x.name === n);
@@ -376,12 +376,12 @@ for (const tb of TABLES) {
       await q.context().close();
     }
 
-    const WORDS = [["EK", 20], ["SÜT", 72], ["KUZU", 93], ["KALEM", 52], ["GÜNEŞ", 80], ["ŞİMŞEK", 94], ["BALİNA", 48], ["OKYANUS", 125], ["KİTAPÇI", 86], ["KZAL", null]];
+    const WORDS = [["EK", 20], ["SÜT", 72], ["KUZU", 93], ["KALEM", 52], ["GÜNEŞ", 80], ["ŞİMŞEK", 94], ["BALİNA", 48], ["OKYANUS", 125], ["KİTAPÇI", 86], ["ÖĞRETMEN", 118], ["ÇALIŞKAN", 86], ["KZAL", null]];
     // İki harfli kelime yalnızca Çayhane ve Pratik (çipsiz) masada geçerli
     const pratik = { name: "Pratik", open: async (p) => { await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".page .primary.big").last().tap(); } };
     const all = [pick("VIP"), pick("Fifty Cent 100"), pick("Fifty Cent 1000"), pick("Fifty Cent 10000"), pick("Çayhane 25"), pick("Çayhane 50"), pick("Çayhane"), pratik, pick("Çarli 100"), pick("Çarli 500"), pick("Çarli 1000"), pick("Sosyete 100"), pick("Sosyete 1000"), pick("Sosyete 10000")];
-    // 5: ilk beş masa, 5b: sonraki beş, 5c: son dört (CI'da üç parça aynı anda)
-    for (const tb of all.filter((_, i) => half5[i < 5 ? 0 : i < 10 ? 1 : 2])) {
+    // 5: ilk dört masa, 5b: sonraki dört, 5c: sonraki üç, 5d: son üç (CI'da dört parça aynı anda)
+    for (const tb of all.filter((_, i) => half5[i < 4 ? 0 : i < 8 ? 1 : i < 11 ? 2 : 3])) {
       const pro = !(tb.name.startsWith("Çayhane") || tb.name === "Pratik");
       for (const [word, value] of WORDS) {
         // Art arda açılıp bırakılan oyunlar oranı düşürür; Sosyete (%76) şartı için oran yenilenir
