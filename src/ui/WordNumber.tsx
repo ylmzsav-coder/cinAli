@@ -180,6 +180,17 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             <button type="button" className="link" onClick={onBack}>{t("back")}</button>
           </div>
           <h1>🔢 {t("wordNumTitle")}</h1>
+          {/* Adının kader sayısı: sayfanın en üstünde, başlığın altında */}
+          <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
+            enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
+            onChange={(e) => setWord(e.target.value)} onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
+            onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />
+          {hasResult && (
+            <div className="wordnum-result" aria-live="polite" ref={resultRef}>
+              <Breakdown word={word} />
+            </div>
+          )}
+          <p className="muted small wordnum-note">{t("wordNumNote")}</p>
         </div>
         <figure className="wordnum-author">
           <img src={AUTHOR_IMG} alt={t("wordNumAuthor")} width={172} height={117} />
@@ -302,17 +313,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           )}
         </section>
       )}
-      <p className="muted">{t("wordNumIntro")}</p>
-      <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
-        enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
-        onChange={(e) => setWord(e.target.value)} onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
-        onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />
-      {hasResult && (
-        <div className="wordnum-result" aria-live="polite" ref={resultRef}>
-          <Breakdown word={word} />
-        </div>
-      )}
-      <p className="muted small">{t("wordNumNote")}</p>
       {card && (
         <div className="modal-bg" onClick={() => setCard(null)}>
           <div className={`modal wordnum-card${SPACE.has(card) ? " space" : ""}`} role="dialog" aria-label={card} onClick={(e) => e.stopPropagation()}>
