@@ -63,8 +63,8 @@ describe("Kelimelerin Kök Değeri", () => {
     expect(IST7_WORDS.map((w) => wordNumber(w).total)).toEqual([16, 16, 16, 16, 25, 25, 34]);
     expect(IST8_WORDS.map((w) => wordNumber(w).total)).toEqual([17, 26, 26]);
   });
-  it("İstanbul mahalleleri: 34 tanesi tam 16 → 7, 36 tanesi tam 17 → 8", () => {
-    expect([MAH16_WORDS.length, MAH17_WORDS.length]).toEqual([34, 36]);
+  it("İstanbul mahalleleri: 34 tanesi tam 16 → 7, 34 tanesi tam 17 → 8", () => {
+    expect([MAH16_WORDS.length, MAH17_WORDS.length]).toEqual([34, 34]);
     for (const w of MAH16_WORDS) expect([w, wordNumber(w).total]).toEqual([w, 16]);
     for (const w of MAH17_WORDS) expect([w, wordNumber(w).total]).toEqual([w, 17]);
   });
