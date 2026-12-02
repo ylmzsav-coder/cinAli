@@ -7,21 +7,94 @@ import { BIRD16_WORDS, BIRD17_WORDS, ENERGY_WORDS, FISH_WORDS, LAND16_WORDS, LAN
 import { StrokeDemo } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
 
-/** Kayıtlı liste: kök değeri 7 olan bütün sözlük kelimeleri (tools/kok7.ts üretir). */
-let sevensCache: Promise<{ total: number; words: string[] }> | null = null;
-function loadSevens() {
-  if (!sevensCache) {
-    const v = (typeof __DICT_VERSIONS__ !== "undefined" && __DICT_VERSIONS__["kok7-tr"]) || "";
-    sevensCache = fetch(`./dict/kok7-tr.txt${v ? `?v=${v}` : ""}`)
+/** Kayıtlı listeler: kök değeri 7 ve 8 olan bütün sözlük kelimeleri (tools/kok7.ts üretir). */
+const rootCache = new Map<number, Promise<{ total: number; words: string[] }>>();
+function loadRoot(root: 7 | 8) {
+  let p = rootCache.get(root);
+  if (!p) {
+    const name = `kok${root}-tr`;
+    const v = (typeof __DICT_VERSIONS__ !== "undefined" && __DICT_VERSIONS__[name]) || "";
+    p = fetch(`./dict/${name}.txt${v ? `?v=${v}` : ""}`)
       .then((r) => (r.ok ? r.text() : Promise.reject(r.status)))
       .then((text) => {
         const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
         const total = lines[0]?.startsWith("#") ? Number(lines.shift()!.slice(1)) : 0;
         return { total, words: lines };
       });
-    sevensCache.catch(() => { sevensCache = null; });
+    p.catch(() => { rootCache.delete(root); });
+    rootCache.set(root, p);
   }
-  return sevensCache;
+  return p;
+}
+
+/**
+ * Kök değeri 7 ya da 8 olan bütün kelimeler: en başta özel gruplar (renkli taşlar),
+ * ardından harf sayısına göre başlıklı gruplar; her grupta eşit genişlikte taşlar, Türk alfabesine göre sıralı.
+ */
+function AllRootList({ root, specials, onCard }: { root: 7 | 8; specials: { cls: string; words: string[] }[]; onCard: (w: string) => void }) {
+  const [data, setData] = useState<{ total: number; words: string[] } | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [shown, setShown] = useState(STEP);
+  const sentinel = useRef<HTMLDivElement>(null);
+  useEffect(() => { loadRoot(root).then(setData, () => setFailed(true)); }, [root]);
+  // Liste aşağı kaydırıldıkça devamı dizilir (hepsi birden çizilip telefon yorulmasın)
+  useEffect(() => {
+    const el = sentinel.current;
+    if (!el || !data || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) setShown((n) => n + STEP); }, { rootMargin: "600px" });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [data, shown]);
+  const special = useMemo(() => new Set(specials.flatMap((g) => g.words)), [specials]);
+  // Özel gruplar en başta; ardından diğerleri en uzundan en kısaya (aynı uzunluktakiler Türk alfabesine göre)
+  const rest = useMemo(() => (data ? data.words.filter((w) => !special.has(w)) : [])
+    .map((w) => ({ w, n: [...w].length }))
+    .sort((a, b) => b.n - a.n || a.w.localeCompare(b.w, "tr"))
+    .map((x) => x.w), [data, special]);
+  const lenCount = useMemo(() => {
+    const m = new Map<number, number>();
+    for (const w of rest) { const n = [...w].length; m.set(n, (m.get(n) ?? 0) + 1); }
+    return m;
+  }, [rest]);
+  const groups = useMemo(() => {
+    const out: { n: number; words: string[] }[] = [];
+    for (const w of rest.slice(0, shown)) {
+      const n = [...w].length;
+      if (out[out.length - 1]?.n === n) out[out.length - 1].words.push(w);
+      else out.push({ n, words: [w] });
+    }
+    return out;
+  }, [rest, shown]);
+  let k = 0;
+  return (
+    <section className={`wordnum-all wordnum-all-${root}`} aria-label={t(root === 7 ? "wordNumAllTitle" : "wordNumAll8Title")}>
+      <h3 className="wordnum-h">{t(root === 7 ? "wordNumAllTitle" : "wordNumAll8Title")}</h3>
+      {failed && <p className="muted">{t("dictError")}</p>}
+      {!data && !failed && <p className="muted">{t("loadingDict")}</p>}
+      {data && (
+        <>
+          <p className="muted small wordnum-count">{t(root === 7 ? "wordNumAllCount" : "wordNumAll8Count", { n: formatNumber(data.words.length), total: formatNumber(data.total) })}</p>
+          <div className="wordnum-chips">
+            {specials.flatMap((g) => g.words.map((w) => (
+              <button key={`${g.cls}-${w}`} type="button" className={`wordnum-chip ${g.cls}`} onClick={() => onCard(w)}><i>{++k}</i>{w}</button>
+            )))}
+          </div>
+          {groups.map((g) => (
+            <div key={g.n} className="wordnum-len-group">
+              <h4 className="wordnum-len-h">{t("wordNumLenGroup", { n: g.n, count: formatNumber(lenCount.get(g.n) ?? 0) })}</h4>
+              {/* Eşit genişlikte taşlar: sütun genişliği o gruptaki harf sayısına göre */}
+              <div className="wordnum-grid" style={{ ["--len" as string]: g.n }}>
+                {g.words.map((w) => (
+                  <button key={w} type="button" className="wordnum-chip" onClick={() => onCard(w)}>{w}</button>
+                ))}
+              </div>
+            </div>
+          ))}
+          {shown < rest.length && <div ref={sentinel} className="wordnum-more"><button type="button" onClick={() => setShown((n) => n + STEP)}>{t("wordNumMore", { n: formatNumber(rest.length - shown) })}</button></div>}
+        </>
+      )}
+    </section>
+  );
 }
 
 /** Bir kelimenin hesabı: harf taşları, toplam ve kök değeri. */
@@ -94,60 +167,24 @@ async function shareText(text: string): Promise<"shared" | "copied" | "cancel"> 
   }
 }
 const SPACE = new Set(SPACE_WORDS);
-const SPECIAL = new Set([...SPACE_WORDS, ...LIGHT_WORDS]);
+/** Bütün yediler / sekizler listesinin başındaki renkli taşlar. */
+const SPECIAL7 = [{ cls: "space", words: SPACE_WORDS }, { cls: "light", words: LIGHT_WORDS }];
+const SPECIAL8 = [{ cls: "energy", words: ENERGY_WORDS }];
 
 /** Kelimelerin Kök Değeri: harflerin kalem hareketleri toplanır, rakamları tek basamağa indirilir. */
 export function WordNumber({ onBack }: { onBack: () => void }) {
   const [word, setWord] = useState("");
   const resultRef = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState(0);
-  // Bütün yediler listesi
+  // Bütün yediler / sekizler listesi
   const [allOpen, setAllOpen] = useState(false);
+  const [all8Open, setAll8Open] = useState(false);
   const [famousOpen, setFamousOpen] = useState(false);
-  const [sevens, setSevens] = useState<{ total: number; words: string[] } | null>(null);
-  const [failed, setFailed] = useState(false);
-  const [shown, setShown] = useState(STEP);
   const [card, setCard] = useState<string | null>(null);
-  const sentinel = useRef<HTMLDivElement>(null);
   // Sayfa en üstten açılır (menüde aşağı kaydırılmış olsa bile)
   useEffect(() => { window.scrollTo(0, 0); }, []);
   // Tablodan kelime seçilince sonuç görünür olsun
   useEffect(() => { if (picked) resultRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, [picked]);
-  useEffect(() => {
-    if (!allOpen || sevens) return;
-    setFailed(false);
-    loadSevens().then(setSevens, () => setFailed(true));
-  }, [allOpen, sevens]);
-  // Liste aşağı kaydırıldıkça devamı dizilir (hepsi birden çizilip telefon yorulmasın)
-  useEffect(() => {
-    const el = sentinel.current;
-    if (!el || !sevens || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) setShown((n) => n + STEP); }, { rootMargin: "600px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [sevens, shown]);
-  // Uzay altılısı en başta sabit (ayrı renkte); ardından diğer yediler en uzundan en kısaya
-  // (aynı uzunluktakiler Türk alfabesine göre sıralı)
-  const rest = useMemo(() => (sevens ? sevens.words.filter((w) => !SPECIAL.has(w)) : [])
-    .map((w) => ({ w, n: [...w].length }))
-    .sort((a, b) => b.n - a.n || a.w.localeCompare(b.w, "tr"))
-    .map((x) => x.w), [sevens]);
-  // Harf sayısına göre kaç kelime var (grup başlıklarında)
-  const lenCount = useMemo(() => {
-    const m = new Map<number, number>();
-    for (const w of rest) { const n = [...w].length; m.set(n, (m.get(n) ?? 0) + 1); }
-    return m;
-  }, [rest]);
-  // Ekranda gösterilen kısım, harf sayısına göre gruplar halinde (her grup kendi eşit sütunlarında)
-  const groups = useMemo(() => {
-    const out: { n: number; words: string[] }[] = [];
-    for (const w of rest.slice(0, shown)) {
-      const n = [...w].length;
-      if (out[out.length - 1]?.n === n) out[out.length - 1].words.push(w);
-      else out.push({ n, words: [w] });
-    }
-    return out;
-  }, [rest, shown]);
   // Klavye açılınca yazı kutusu klavyenin altında kalmasın: sayfanın altına boşluk eklenir ve kutu ekranın üstüne kaydırılır
   // (tam ekranda telefon sayfayı küçültmez, klavye sayfanın üstüne açılır)
   const inputRef = useRef<HTMLInputElement>(null);
@@ -249,42 +286,15 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
         {allOpen ? `✖ ${t("wordNumHide")}` : `7️⃣ ${t("wordNumAll")}`}
       </button>
+      <button type="button" className="big wordnum-all8-btn" aria-expanded={all8Open} onClick={() => setAll8Open((o) => !o)}>
+        {all8Open ? `✖ ${t("wordNumHide")}` : `8️⃣ ${t("wordNumAll8")}`}
+      </button>
       <button type="button" className="big wordnum-famous-btn" aria-expanded={famousOpen} onClick={() => setFamousOpen((o) => !o)}>
         {famousOpen ? `✖ ${t("wordNumHide")}` : `⭐ ${t("famousSevens")}`}
       </button>
       {famousOpen && <FamousSevens />}
-      {allOpen && (
-        <section className="wordnum-all" aria-label={t("wordNumAllTitle")}>
-          <h3 className="wordnum-h">{t("wordNumAllTitle")}</h3>
-          {failed && <p className="muted">{t("dictError")}</p>}
-          {!sevens && !failed && <p className="muted">{t("loadingDict")}</p>}
-          {sevens && (
-            <>
-              <p className="muted small wordnum-count">{t("wordNumAllCount", { n: formatNumber(sevens.words.length), total: formatNumber(sevens.total) })}</p>
-              <div className="wordnum-chips">
-                {SPACE_WORDS.map((w, i) => (
-                  <button key={w} type="button" className="wordnum-chip space" onClick={() => setCard(w)}><i>{i + 1}</i>{w}</button>
-                ))}
-                {LIGHT_WORDS.map((w, i) => (
-                  <button key={`l-${w}`} type="button" className="wordnum-chip light" onClick={() => setCard(w)}><i>{SPACE_WORDS.length + i + 1}</i>{w}</button>
-                ))}
-              </div>
-              {groups.map((g) => (
-                <div key={g.n} className="wordnum-len-group">
-                  <h4 className="wordnum-len-h">{t("wordNumLenGroup", { n: g.n, count: formatNumber(lenCount.get(g.n) ?? 0) })}</h4>
-                  {/* Eşit genişlikte taşlar: sütun genişliği o gruptaki harf sayısına göre */}
-                  <div className="wordnum-grid" style={{ ["--len" as string]: g.n }}>
-                    {g.words.map((w) => (
-                      <button key={w} type="button" className="wordnum-chip" onClick={() => setCard(w)}>{w}</button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-              {shown < rest.length && <div ref={sentinel} className="wordnum-more"><button type="button" onClick={() => setShown((n) => n + STEP)}>{t("wordNumMore", { n: formatNumber(rest.length - shown) })}</button></div>}
-            </>
-          )}
-        </section>
-      )}
+      {allOpen && <AllRootList root={7} specials={SPECIAL7} onCard={setCard} />}
+      {all8Open && <AllRootList root={8} specials={SPECIAL8} onCard={setCard} />}
       {card && (
         <div className="modal-bg" onClick={() => setCard(null)}>
           <div className={`modal wordnum-card${SPACE.has(card) ? " space" : ""}`} role="dialog" aria-label={card} onClick={(e) => e.stopPropagation()}>
