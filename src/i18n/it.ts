@@ -86,7 +86,7 @@ const it: Messages = {
   wordNumEnergyNote: "Nota: la probabilità che tre parole collegate abbiano lo stesso valore radice è di 1 su 81 (circa 1,2%).",
   wordNumGroupSea: "I sedici del mare: tutti 16, valore radice 7",
   wordNumGroupFish: "I diciassette dei pesci: tutti 17, valore radice 8",
-  wordNumGroupBird16: "I sedici alati: tutti 16, valore radice 7",
+  wordNumGroupBird16: "I sedici alati: valore radice 7",
   wordNumGroupBird17: "I diciassette alati: tutti 17, valore radice 8",
   wordNumGroupLand16: "I sedici della terra: valore radice 7",
   wordNumGroupLand17: "I diciassette della terra: tutti 17, valore radice 8",
