@@ -61,6 +61,7 @@ const en: Messages = {
   feedback: "Feedback",
   wordNumTitle: "Root Value of Words",
   wordNumIntro: "Each letter counts by how many pen strokes it takes to write. The digits of the total are added until one digit is left: that is the word's root value.",
+  wordNumFounded: "Page founded: 25 November 2026",
   wordNumPlaceholder: "Find your name’s destiny number…",
   wordNumLenGroup: "{n}-letter words ({count})",
   wordNumShare: "Share",
