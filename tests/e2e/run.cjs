@@ -547,6 +547,24 @@ for (const tb of TABLES) {
       check("Kelimelerin Kök Değeri: yediler en uzundan en kısaya sıralı", lens.length > 100 && lens.every((n, i) => i === 0 || lens[i - 1] >= n), `ilk ${lens.slice(0, 5)} son ${lens.slice(-3)}`);
       await h.locator(".wordnum-chip:not(.space):not(.light)").first().tap(); await W(h, 200);
       check("Kelimelerin Kök Değeri: listedeki kelimeye dokununca hesabı açılır (7)", (await h.locator(".wordnum-card .wordnum-root b").innerText()).trim() === "7");
+      await h.locator(".wordnum-card .primary").tap(); await W(h, 150);
+      await h.locator(".wordnum-all-btn").tap(); await W(h, 200);
+      // Bütün sekizler: yediler gibi — en başta enerji üçlüsü, sonra harf sayısına göre gruplar, eşit taşlar, alfabetik
+      await h.locator(".wordnum-all8-btn").tap(); await W(h, 1200);
+      const cnt8 = await h.locator(".wordnum-all-8 .wordnum-count").innerText();
+      const sp8 = await h.locator(".wordnum-all-8 .wordnum-chip.energy").allInnerTexts();
+      const lay8 = await h.locator(".wordnum-all-8 .wordnum-len-group").evaluateAll((gs) => gs.map((g) => {
+        const bs = [...g.querySelectorAll(".wordnum-chip")], ws = bs.map((b) => Math.round(b.getBoundingClientRect().width)), words = bs.map((b) => b.textContent);
+        return { equal: Math.max(...ws) - Math.min(...ws) <= 1, fits: bs.every((b) => b.scrollWidth <= b.clientWidth + 1), sorted: words.every((w, i) => i === 0 || words[i - 1].localeCompare(w, "tr") < 0), n: [...words[0]].length };
+      }));
+      check("Kök Değeri: bütün sekizler (9.444 kelime): başta enerji üçlüsü, harf sayısına göre gruplar, eşit taşlar, alfabetik, uzundan kısaya", /84\.775 kelimeden 9\.444 tanesinin kök değeri 8/.test(cnt8) && sp8.length === 3 && /ŞİMŞEK/.test(sp8[0]) && lay8.length > 3 && lay8.every((g) => g.equal && g.fits && g.sorted) && lay8.every((g, i) => i === 0 || lay8[i - 1].n > g.n), `${cnt8} | ${sp8.join(" ")}`);
+      await h.locator(".wordnum-all-8 .wordnum-chip:not(.energy)").first().tap(); await W(h, 200);
+      check("Kök Değeri: sekizler listesinde kelimeye dokununca hesabı açılır (8)", (await h.locator(".wordnum-card .wordnum-root b").innerText()).trim() === "8");
+      await h.locator(".wordnum-card .primary").tap(); await W(h, 150);
+      await h.locator(".wordnum-all8-btn").tap(); await W(h, 150);
+      await h.locator(".wordnum-all-btn").tap(); await W(h, 300);
+      await h.locator(".wordnum-chip:not(.space):not(.light)").first().tap(); await W(h, 200);
+      check("Kelimelerin Kök Değeri: listedeki kelimeye dokununca hesabı açılır (7)", (await h.locator(".wordnum-card .wordnum-root b").innerText()).trim() === "7");
       await h.locator(".wordnum-card .primary").tap();
       await h.locator(".wordnum-famous-btn").tap(); await W(h, 200);
       const f7 = await h.locator(".famous7-card b").allInnerTexts();

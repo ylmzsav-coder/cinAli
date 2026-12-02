@@ -63,4 +63,13 @@ describe("Kelimelerin Kök Değeri", () => {
     expect(saved).toEqual(want);
     for (const w of SPACE_WORDS) expect(saved).toContain(w);
   });
+  it("kayıtlı sekizler listesi sözlükle güncel; enerji üçlüsü içinde (npx tsx tools/kok7.ts)", () => {
+    const words = readFileSync("public/dict/tr.txt", "utf8").split("\n").map((w) => w.trim()).filter(Boolean);
+    const want = words.filter((w) => wordNumber(w).root === 8);
+    const [head, ...saved] = readFileSync("public/dict/kok8-tr.txt", "utf8").split("\n").filter(Boolean);
+    expect(head).toBe(`# ${words.length}`);
+    expect(saved).toEqual(want);
+    expect(saved.length).toBeGreaterThan(9000);
+    for (const w of ["ŞİMŞEK", "YILDIRIM", "ENERJİ"]) expect(saved).toContain(w);
+  });
 });
