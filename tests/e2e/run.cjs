@@ -7,10 +7,10 @@ const { chromium, devices } = require("playwright");
 const BASE = process.env.E2E_URL || "http://127.0.0.1:4173/";
 const LANGS = ["tr", "en", "de", "fr", "es", "it", "pt"];
 /**
- * Paralel çalıştırma: E2E_PART=A|B|C|D ile yalnızca o parçanın bölümleri çalışır
- * (CI'da dört iş aynı anda). E2E_PART yoksa bütün bölümler sırayla çalışır.
+ * Paralel çalıştırma: E2E_PART=A|A2|B|B2|C|C2|D|D2|D3|D4 ile yalnızca o parçanın bölümleri çalışır
+ * (CI'da on iş aynı anda, her biri ~2-3 dk). E2E_PART yoksa bütün bölümler sırayla çalışır.
  */
-const PARTS = { P: ["2p"], K: ["7"], G: ["2"], A: ["3"], B: ["5"], C: ["1", "1b", "2", "2b", "2p"], D: ["4", "6", "7", "7b", "7c", "8", "9"] };
+const PARTS = { P: ["2p"], K: ["7"], G: ["2"], A: ["3"], A2: ["3b"], B: ["5"], B2: ["5b"], C: ["1", "1b"], C2: ["2", "2b", "2p"], D: ["4", "6", "7"], D2: ["7m"], D3: ["7n", "7b"], D4: ["7c", "8", "9"] };
 const PART = process.env.E2E_PART || "";
 const want = (id) => !PART || (PARTS[PART] || []).includes(id);
 let fails = 0;
@@ -281,9 +281,11 @@ for (const tb of TABLES) {
   }
   }
 
-  if (want("3")) {
+  if (want("3") || want("3b")) {
   console.log("\n== 3. Bütün diller ve ekran boyutları: ekranlar açılıyor, üst çubuk taşmıyor");
-  for (const device of ["Pixel 7 landscape", "iPhone SE landscape", "Galaxy S8 landscape", "iPad Mini landscape"]) {
+  // 3: ilk iki ekran, 3b: son iki ekran (CI'da ayrı parçalarda aynı anda)
+  const DEV3 = ["Pixel 7 landscape", "iPhone SE landscape", "Galaxy S8 landscape", "iPad Mini landscape"];
+  for (const device of [...(want("3") ? DEV3.slice(0, 2) : []), ...(want("3b") ? DEV3.slice(2) : [])]) {
     for (const lang of LANGS) {
       const p = await fresh(browser, device, { lang });
       const k = `${device.split(" ")[0]}/${lang}`;
@@ -360,12 +362,13 @@ for (const tb of TABLES) {
   }
   }
 
-  if (want("5")) {
+  if (want("5") || want("5b")) {
+  const half5 = [want("5"), want("5b")];
   console.log("\n== 5. Kelime uzunlukları: 2, 3, 4 harf (2 harf yalnızca Çayhane ve Pratikte geçerli)");
   {
     const p = await fresh(browser, "Pixel 7 landscape");
     const pick = (n) => TABLES.find((x) => x.name === n);
-    for (const d of ["Pixel 7 landscape", "iPhone SE landscape", "Galaxy S8 landscape"]) {
+    for (const d of half5[0] ? ["Pixel 7 landscape", "iPhone SE landscape", "Galaxy S8 landscape"] : []) {
       const q = await fresh(browser, d);
       await q.locator(".vip-hub").tap(); await W(q, 400);
       const r = await q.evaluate(() => { const g = (s) => document.querySelector(s).getBoundingClientRect(); const a = g(".vip-search-seat"), i = g(".lobby-info"), m = g(".lobby-me"); return { top: i.top - a.bottom, bot: m.top - i.bottom, note: !!document.querySelector(".vip-opp-note") }; });
@@ -377,7 +380,8 @@ for (const tb of TABLES) {
     // İki harfli kelime yalnızca Çayhane ve Pratik (çipsiz) masada geçerli
     const pratik = { name: "Pratik", open: async (p) => { await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".page .primary.big").last().tap(); } };
     const all = [pick("VIP"), pick("Fifty Cent 100"), pick("Fifty Cent 1000"), pick("Fifty Cent 10000"), pick("Çayhane 25"), pick("Çayhane 50"), pick("Çayhane"), pratik, pick("Çarli 100"), pick("Çarli 500"), pick("Çarli 1000"), pick("Sosyete 100"), pick("Sosyete 1000"), pick("Sosyete 10000")];
-    for (const tb of all) {
+    // 5: ilk yedi masa, 5b: son yedi masa
+    for (const tb of all.filter((_, i) => half5[i < 7 ? 0 : 1])) {
       const pro = !(tb.name.startsWith("Çayhane") || tb.name === "Pratik");
       for (const [word, value] of WORDS) {
         // Art arda açılıp bırakılan oyunlar oranı düşürür; Sosyete (%76) şartı için oran yenilenir
@@ -593,6 +597,12 @@ for (const tb of TABLES) {
       check("Kelimelerin Kök Değeri: tarayıcı hatası yok", !h.errors.length, h.errors.slice(0, 2).join(" | "));
       await h.context().close();
     }
+  }
+  }
+
+  if (want("7m")) {
+  console.log("\n== 7m. Menü, profil, masalar, hazır mesajlar");
+  {
     // Çayhane demliği: "Oyunu kapat" ile aynı kırmızı (SVG), yazıyla birlikte ortalı
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
@@ -770,6 +780,12 @@ for (const tb of TABLES) {
       check("Sosyete düğmesi: 'Ücretsiz sesli sohbet' yazısı tam ortada, 'Sosyete' yazısı ortaya yakın", Math.abs(pos.chatText) <= 2 && Math.abs(pos.name) <= 8, JSON.stringify(pos));
       await h.context().close();
     }
+  }
+  }
+
+  if (want("7n")) {
+  console.log("\n== 7n. Duyuru, Fifty Cent sohbeti, sayaç, seviye sınırı, liderlik, Sosyete şartı");
+  {
     // Yenilik duyurusu: Türkçe oyuncuya bir kez çıkar (Kürtçe ve İngilizce 3 harfli kelimeler), Kurallar'a götürür
     {
       const h = await fresh(browser, "Pixel 7 landscape");
