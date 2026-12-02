@@ -686,6 +686,7 @@ const tr = {
   rateBadgeValue: "%{n}",
   rateBadgeLabel: "BAŞARI ORANI",
   rateTag: "Başarı oranı %{n}",
+  cayhaneRookie: "Acemi Birliği",
   sosyeteChatTag: "Ücretsiz sohbet",
   sosyeteVoiceTag: "Ücretsiz sesli sohbet",
   sosyeteChat: "Sohbetli oyun · ücretsiz",
