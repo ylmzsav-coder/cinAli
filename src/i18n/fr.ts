@@ -634,7 +634,7 @@ const fr: Messages = {
   vipAdultOnly: "Le chat du salon VIP est réservé aux 18 ans et plus.",
   badge_save: "-{n} %",
   rateTitle: "Noter Word Okey",
-  rateSub: "5 étoiles nous feraient très plaisir :)",
+  rateSub: "5 étoiles nous rendraient heureux :)",
   friendFree: "En ligne · disponible",
   friendInGame: "En partie · verra après",
   friendAtTable: "Attend à une table",

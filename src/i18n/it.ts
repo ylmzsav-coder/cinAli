@@ -634,7 +634,7 @@ const it: Messages = {
   vipAdultOnly: "La chat della Sala VIP è per chi ha almeno 18 anni.",
   badge_save: "-{n}%",
   rateTitle: "Valuta Word Okey",
-  rateSub: "Ci farebbero piacere 5 stelle :)",
+  rateSub: "5 stelle ci renderebbero felici :)",
   friendFree: "Online · libero",
   friendInGame: "In partita · lo vedrà dopo",
   friendAtTable: "In attesa a un tavolo",
