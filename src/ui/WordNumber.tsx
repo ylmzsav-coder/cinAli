@@ -179,7 +179,11 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           <div className="page-head">
             <button type="button" className="link" onClick={onBack}>{t("back")}</button>
           </div>
-          <h1>🔢 {t("wordNumTitle")}</h1>
+          <h1 className="wordnum-title">
+            {/* 1 2 / 3 4 kutusu: her rakam ayrı renk (simgedeki ABC gibi) */}
+            <span className="wordnum-logo" aria-hidden><b className="d1">1</b><b className="d2">2</b><b className="d3">3</b><b className="d4">4</b></span>
+            {t("wordNumTitle")}
+          </h1>
           {/* Adının kader sayısı: sayfanın en üstünde, başlığın altında */}
           <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
             enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
