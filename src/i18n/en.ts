@@ -98,6 +98,8 @@ const en: Messages = {
   wordNumGroupCountry8: "Country eights: root value 8",
   wordNumGroupCity7: "Turkish province sevens: all 16, root value 7",
   wordNumGroupCity8: "Turkish province eights: root value 8",
+  wordNumGroupIst7: "Istanbul district sevens: root value 7",
+  wordNumGroupIst8: "Istanbul district eights: root value 8",
   wordNumFruits: "Fruits",
   wordNumVegetables: "Vegetables",
   wordNumSpaceNote: "Note: the chance that the six space words share the same root value is 1 in 59,049 (about 0.0017%); that all six total exactly 16 is about 1 in 400,000.",

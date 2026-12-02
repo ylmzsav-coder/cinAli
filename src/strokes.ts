@@ -81,3 +81,9 @@ export const CITY7_WORDS = ["ÇANKIRI", "ELAZIĞ", "KOCAELİ", "MANİSA"];
 
 /** İl 8'lileri (kök 8): tam 17 olan altı il, VAN (8), en altta toplamı 26 olan üç il. */
 export const CITY8_WORDS = ["AMASYA", "BİLECİK", "BURDUR", "MARDİN", "MERSİN", "TUNCELİ", "VAN", "ÇANAKKALE", "DİYARBAKIR", "KIRKLARELİ"];
+
+/** İstanbul 7'lileri (kök 7): 39 ilçeden yedisi; önce tam 16 olan dördü. */
+export const IST7_WORDS = ["ADALAR", "ÇATALCA", "KARTAL", "PENDİK", "GÜNGÖREN", "KAĞITHANE", "BAHÇELİEVLER"];
+
+/** İstanbul 8'lileri (kök 8): BEYKOZ (17), ÇEKMEKÖY ve SANCAKTEPE (26). */
+export const IST8_WORDS = ["BEYKOZ", "ÇEKMEKÖY", "SANCAKTEPE"];
