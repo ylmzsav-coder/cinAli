@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="78 50 360 172">
+  <!-- Uygulama simgesindeki ABC taşı: yalnızca taş, harfler ve alttaki kırmızı çizgi -->
+  <rect x="86" y="58" width="340" height="150" rx="26" fill="#000" opacity="0.30" transform="translate(5 8)"/>
+  <rect x="86" y="58" width="340" height="150" rx="26" fill="#fbf3df" stroke="#c9b98f" stroke-width="7"/>
+  <rect x="90" y="190" width="332" height="14" rx="6" fill="#c62828"/>
+  <text x="155" y="172" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="118" font-weight="900" text-anchor="middle" fill="#2e7d32">A</text>
+  <text x="256" y="172" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="118" font-weight="900" text-anchor="middle" fill="#1565c0">B</text>
+  <text x="357" y="172" font-family="DejaVu Sans, Arial, Helvetica, sans-serif" font-size="118" font-weight="900" text-anchor="middle" fill="#c62828">C</text>
+</svg>
