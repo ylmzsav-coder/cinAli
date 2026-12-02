@@ -2160,3 +2160,5 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .settings-top .rate-row .settings-label small { font-size: 0.68rem; line-height: 1.15; }
 @media (min-width: 521px) { .settings-top { grid-template-columns: auto 1fr; gap: 8px; } }
 .settings-top .delete-account { white-space: nowrap; }
+/* Profil: başarı oranı kartı başlığa daha yakın (az yukarı) */
+.modal.profile-modal .profile-banner { margin-bottom: -6px; }
