@@ -221,12 +221,12 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     || (await B.locator(".hub-right .primary.big").first().tap().then(() => until(async () => (await B.locator(".okey-rack").count()) > 0, 15000)).catch(() => false));
   check("Bea sayfayı yenileyince aynı oyuna geri döndü", back && (await deckCount(A)) === (await deckCount(B)), `deste ${await deckCount(A).catch(() => "?")} / ${await deckCount(B).catch(() => "?")}`);
 
-  // Hamle süresi (38 sn) dolunca sunucu otomatik hamle yapar
+  // Hamle süresi (47 sn) dolunca sunucu otomatik hamle yapar
   const idle = (await until(async () => (await myTurn(A)) || (await myTurn(B)), 30000)) ? ((await myTurn(A)) ? A : B) : null;
   if (idle) {
     const d0 = await deckCount(idle);
     const moved = await until(async () => !(await myTurn(idle)) || (await deckCount(idle)) < d0, 60000, 1000);
-    check("hamle yapılmayınca 38 sn sonra sunucu sırayı ilerletti (otomatik çek-at)", moved);
+    check("hamle yapılmayınca 47 sn sonra sunucu sırayı ilerletti (otomatik çek-at)", moved);
   } else check("hamle süresi testi için sıra bir oyuncuya gelmedi", false);
 
   // Ali oyundan çıkar; Bea'nın oyunu sürer (Ali'nin yerine bilgisayar)

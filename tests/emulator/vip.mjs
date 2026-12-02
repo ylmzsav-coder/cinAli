@@ -30,7 +30,7 @@ const ja = await A.call("joinTable", { type, lang, name: "Ali", gender: "erkek",
 const jb = await B.call("joinTable", { type, lang, name: "Bea", gender: "kadin", want: "erkek" });
 const t1 = (await getDoc(doc(A.db, "tables", ja.tableId))).data();
 check("iki VIP aynı masada, oyun hemen başladı", ja.tableId === jb.tableId && t1.status === "playing" && t1.seats.length === 2 && t1.seats.every((s) => !s.bot), t1.seats.map((s) => s.name).join(" vs "));
-{ const left = Math.round((t1.deadline - Date.now()) / 1000); check("VIP odada hamle süresi 38 sn", left > 30 && left <= 38, `${left} sn`); }
+{ const left = Math.round((t1.deadline - Date.now()) / 1000); check("VIP odada hamle süresi 47 sn", left > 39 && left <= 47, `${left} sn`); }
 check("VIP üyelerin koltuğunda rozet (bitiş anı)", t1.seats.every((x) => x.vipUntil > Date.now()), JSON.stringify(t1.seats.map((x) => x.vipUntil)));
 check("giriş 100 çip alındı", (await A.wallet()).balance === wa.balance - 100);
 await C.call("sendFriendRequest", { targetUid: A.uid }); await A.call("sendFriendRequest", { targetUid: C.uid });
