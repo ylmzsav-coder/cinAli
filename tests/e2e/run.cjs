@@ -498,11 +498,9 @@ for (const tb of TABLES) {
       check("Kök Değeri: Yorum paneli açılır (çevrimdışı: çevrimiçi açılınca görünecek)", /çevrimiçi oyun açılınca/.test(await h.locator(".wordnum-comments").innerText()));
       await h.locator(".wordnum-comment-btn").tap(); await W(h, 150);
       // İstanbul Mahalleleri: ayrı bölüm, düğmeyle açılır
-      check("Kök Değeri: İstanbul Mahalleleri kapalıyken tablo görünmez", (await h.locator(".wordnum-mah").count()) === 0);
-      await h.locator(".wordnum-mah-btn").tap(); await W(h, 200);
+      check("Kök Değeri: İstanbul Mahalleleri düğmesiz, diğer gruplar gibi doğrudan sayfada (en sonda)", (await h.locator(".wordnum-mah-btn").count()) === 0 && (await h.locator(".wordnum-mah-table").count()) === 1);
       const mrows = await h.locator(".wordnum-mah-table tbody tr").allInnerTexts();
       check("Kök Değeri: İstanbul Mahalleleri açılır: 34 mahalle 16 → 7, 34 mahalle 17 → 8", /Tam 16 → kök değeri 7 \(34 mahalle\)/.test(mrows[0]) && /Tam 17 → kök değeri 8 \(34 mahalle\)/.test(mrows[35]) && mrows.length === 70 && !mrows.some((r) => /^(EĞİTİM|SORTULLU)/.test(r)) && mrows.slice(1, 35).every((r) => /16\s+7 ✅/.test(r)) && mrows.slice(36).every((r) => /17\s+8 ✅/.test(r)), `${mrows.length} satır`);
-      await h.locator(".wordnum-mah-btn").tap(); await W(h, 150);
       // Klavye açılınca yazı kutusu ekranın üstüne kayar (klavyenin altında kalmaz)
       await h.evaluate(() => window.scrollTo(0, 0)); await W(h, 200);
       await h.locator(".wordnum-input").tap(); await W(h, 1000);
@@ -526,12 +524,13 @@ for (const tb of TABLES) {
       const l16 = await h.locator(".wordnum-land16 tbody tr").allInnerTexts(), l17 = await h.locator(".wordnum-land17 tbody tr").allInnerTexts();
       check("Kök Değeri: kara 16'lısı (12 × 16 → 7, en altta AYI, FİL 7 → 7; ARI kanatlılarda) ve kara 17'lisi (4, KARINCA dahil, hepsi 17 → 8) kuşlardan sonra", heads.findIndex((x) => /Kanatlı 17/.test(x)) < heads.findIndex((x) => /Kara 16/.test(x)) && heads.findIndex((x) => /Kara 16/.test(x)) < heads.findIndex((x) => /Kara 17/.test(x)) && l16.length === 14 && l16.slice(0, 12).every((r) => /16\s+7 ✅/.test(r)) && /^AYI/.test(l16[12]) && /^FİL/.test(l16[13]) && !l16.some((r) => /^ARI/.test(r)) && l16.slice(12).every((r) => /\s7\s+7 ✅/.test(r)) && l17.length === 4 && /KARINCA/.test(l17[3]) && l17.every((r) => /17\s+8 ✅/.test(r)), heads.slice(-2).join(" | "));
       const c7 = await h.locator(".wordnum-country7 tbody tr").allInnerTexts(), c8 = await h.locator(".wordnum-country8 tbody tr").allInnerTexts();
-      check("Kök Değeri: ülke 7'lileri (12, kök 7) ve ülke 8'lileri (10, kök 8) en sonda", heads.findIndex((x) => /Kara 17/.test(x)) < heads.findIndex((x) => /Ülke 7/.test(x)) && heads[heads.length - 1].includes("Ülke 8") && !heads.some((x) => /Bitki|sebze|İl 7|İl 8|İstanbul 7|İstanbul 8/.test(x)) && heads.findIndex((x) => /Ülke 7/.test(x)) < heads.findIndex((x) => /Ülke 8/.test(x)) && c7.length === 12 && c7.every((r) => /\s7 ✅/.test(r)) && /^ÇİN/.test(c7[8]) && c8.length === 10 && c8.every((r) => /\s8 ✅/.test(r)) && /^ŞİLİ/.test(c8[9]), heads.slice(-2).join(" | "));
+      check("Kök Değeri: ülke 7'lileri (12, kök 7) ve ülke 8'lileri (10, kök 8) kara gruplarından sonra, en sonda İstanbul mahalleleri", heads.findIndex((x) => /Kara 17/.test(x)) < heads.findIndex((x) => /Ülke 7/.test(x)) && heads[heads.length - 1].includes("İstanbul Mahalleleri") && !heads.some((x) => /Bitki|sebze|İl 7|İl 8|İstanbul 7|İstanbul 8/.test(x)) && heads.findIndex((x) => /Ülke 7/.test(x)) < heads.findIndex((x) => /Ülke 8/.test(x)) && c7.length === 12 && c7.every((r) => /\s7 ✅/.test(r)) && /^ÇİN/.test(c7[8]) && c8.length === 10 && c8.every((r) => /\s8 ✅/.test(r)) && /^ŞİLİ/.test(c8[9]), heads.slice(-2).join(" | "));
       const spaceNote = await h.locator(".wordnum-table tbody tr").evaluateAll((trs) => trs.map((tr) => tr.className || tr.cells[0].innerText.trim()));
       check("Kelimelerin Kök Değeri: uzay notu (59.049'da 1) uzay altılısının hemen altında, ışık 12'lisinden önce", /59\.049'da 1/.test(await h.locator(".wordnum-space-note").innerText()) && spaceNote.indexOf("wordnum-note-row") === 7 && spaceNote[6] === "KAİNAT" && /light/.test(spaceNote[8]), spaceNote.slice(5, 9).join(" | "));
       check("Kelimelerin Kök Değeri: enerji üçlüsü (ŞİMŞEK, YILDIRIM, ENERJİ) hepsi 17 → 8, altında 81'de 1 notu", energy.length === 3 && /ŞİMŞEK/.test(energy[0]) && /YILDIRIM/.test(energy[1]) && /ENERJİ/.test(energy[2]) && energy.every((r) => /17\s+8 ✅/.test(r)) && /81'de 1/.test(note), energy.join(" | ") + " | " + note);
       await h.locator(".wordnum-input").fill("ampül"); await W(h, 150);
       check("Kelimelerin Kök Değeri: Ü 5 hareket (AMPÜL = 16 → 7)", (await h.locator(".wordnum-sum").innerText()).includes("16"));
+      await h.locator(".wordnum-input").press("Enter"); await W(h, 300); // klavye kapanır (yazı kutusu artık sayfanın üstünde)
       await h.locator(".wordnum-all-btn").tap(); await W(h, 800);
       const chips = await h.locator(".wordnum-chip").evaluateAll((es) => es.slice(0, 20).map((e) => `${e.classList.contains("space") ? "*" : ""}${e.textContent}`));
       const lens = await h.locator(".wordnum-chip:not(.space):not(.light)").evaluateAll((es) => es.map((e) => [...e.textContent].length));
