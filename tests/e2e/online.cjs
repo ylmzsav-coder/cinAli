@@ -58,6 +58,9 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
 (async () => {
   // Sahte mikrofon (VIP sesli sohbet testi): izin sorusu otomatik onaylanır, cihaz bip sesi üretir
   const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"] });
+  // CI'da iki parça aynı anda çalışır: ONLINE_PART=1 (sohbet, masalar, davet, hediye), 2 (masadan ayrılma, liderlik, Kök Değeri); boşsa hepsi
+  const OP = process.env.ONLINE_PART || "";
+  if (OP !== "2") {
   // VIP sesli sohbet en başta: VIP araması boş VIP masası yoksa diğer odalarda bekleyenlerle eşleşir;
   // önceki testlerden bekleyen masa kalmasın diye ilk sırada çalışır
   console.log("\n== Çevrimiçi: VIP Oda sesli ve yazılı sohbet (iki oyuncu da açınca ses akar; hazır mesaj yok)");
@@ -382,6 +385,9 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   check("kumbaraya 480 çip eklendi", k1 === k0 + 480, `${k0} → ${k1}`);
   check("hediye testinde tarayıcı hatası yok", !I.errors.length && !J.errors.length, [...I.errors, ...J.errors].slice(0, 2).join(" | "));
 
+  }
+
+  if (OP !== "1") {
   // Oyun bitince biri masadan ayrılır, diğeri devam eder: dört masa türünde de aynı düzen
   {
     const tableOf = async (p) => {
@@ -489,6 +495,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     check("şikâyet alındı mesajı", true);
     check("tarayıcı hatası yok", !A.errors.length && !B.errors.length, [...A.errors, ...B.errors].slice(0, 2).join(" | "));
     for (const p of [A, B]) await p.context().close();
+  }
+
   }
 
   await browser.close();

@@ -41,10 +41,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - part: "1/2"
-            files: tests/emulator/account.mjs tests/emulator/admin.mjs tests/emulator/fiftycent.mjs tests/emulator/blocks.mjs tests/emulator/chat.mjs tests/emulator/entries.mjs tests/emulator/cayhane.mjs tests/emulator/gifts.mjs tests/emulator/idle.mjs tests/emulator/invites.mjs tests/emulator/leaders.mjs tests/emulator/wordnum.mjs
-          - part: "2/2"
-            files: tests/emulator/carli.mjs tests/emulator/rate.mjs tests/emulator/refill.mjs tests/emulator/social.mjs tests/emulator/sosyete.mjs tests/emulator/tables.mjs tests/emulator/usta.mjs tests/emulator/vip.mjs tests/emulator/vipcarli.mjs tests/emulator/wallet.mjs
+          - part: "1/4"
+            files: tests/emulator/account.mjs tests/emulator/chat.mjs tests/emulator/idle.mjs tests/emulator/carli.mjs tests/emulator/sosyete.mjs tests/emulator/vipcarli.mjs
+          - part: "2/4"
+            files: tests/emulator/admin.mjs tests/emulator/entries.mjs tests/emulator/invites.mjs tests/emulator/rate.mjs tests/emulator/tables.mjs tests/emulator/wallet.mjs
+          - part: "3/4"
+            files: tests/emulator/fiftycent.mjs tests/emulator/cayhane.mjs tests/emulator/leaders.mjs tests/emulator/refill.mjs tests/emulator/usta.mjs
+          - part: "4/4"
+            files: tests/emulator/blocks.mjs tests/emulator/gifts.mjs tests/emulator/wordnum.mjs tests/emulator/social.mjs tests/emulator/vip.mjs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -60,12 +64,12 @@ jobs:
   tarayici:
     name: Uçtan uca testler (gerçek tarayıcıda oyun) ${{ matrix.part }}
     runs-on: ubuntu-latest
-    # Dört parça aynı anda çalışır (tests/e2e/run.cjs içindeki PARTS):
-    # A: 7 dil × 4 ekran · B: kelime uzunlukları · C: masalar, ödemeler, tam oyunlar · D: ayarlar, kurallar, giriş şartları, sohbet, süre
+    # On parça aynı anda çalışır (tests/e2e/run.cjs içindeki PARTS), her biri ~2-3 dk:
+    # A/A2: 7 dil × 4 ekran · B/B2: kelime uzunlukları · C/C2: masalar, ödemeler, tam oyunlar · D-D4: ayarlar, kurallar, giriş şartları, Kök Değeri, sohbet, süre
     strategy:
       fail-fast: false
       matrix:
-        part: [A, B, C, D]
+        part: [A, A2, B, B2, C, C2, D, D2, D3, D4]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -83,8 +87,13 @@ jobs:
           node tests/e2e/run.cjs
 
   cevrimici:
-    name: Çevrimiçi oyun (iki gerçek tarayıcı + sunucu)
+    name: Çevrimiçi oyun (iki gerçek tarayıcı + sunucu) ${{ matrix.part }}
     runs-on: ubuntu-latest
+    # İki parça aynı anda: 1 sohbet, masalar, davet, hediye · 2 masadan ayrılma, liderlik, Kök Değeri
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["1", "2"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -102,7 +111,7 @@ jobs:
         run: |
           npx vite preview --outDir dist-online --host 127.0.0.1 --port 4174 --strictPort &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
-          npx firebase emulators:exec --project demo-cinali --only auth,firestore,functions "node tests/e2e/online.cjs"
+          ONLINE_PART=${{ matrix.part }} npx firebase emulators:exec --project demo-cinali --only auth,firestore,functions "node tests/e2e/online.cjs"
 
   uyari:
     name: Hata e-postası
