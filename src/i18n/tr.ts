@@ -638,7 +638,7 @@ const tr = {
   vipAdultOnly: "VIP Oda sohbeti 18 yaş ve üzeri içindir.",
   badge_save: "%{n} avantajlı",
   rateTitle: "Word Okey'i Değerlendir",
-  rateSub: "Bize 5 yıldız verirsen seviniriz :)",
+  rateSub: "Bize 5 yıldız verirsen mutlu oluruz :)",
   friendFree: "Çevrimiçi · müsait",
   friendInGame: "Oyunda · bitince davetini görür",
   friendAtTable: "Masada bekliyor",
