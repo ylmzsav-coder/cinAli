@@ -90,6 +90,8 @@ const en: Messages = {
   wordNumGroupBird17: "The winged seventeens: all 17, root value 8",
   wordNumGroupLand16: "The land sixteens: root value 7",
   wordNumGroupLand17: "The land seventeens: all 17, root value 8",
+  wordNumGroupPlant16: "The plant sixteens: root value 7",
+  wordNumGroupPlant17: "The plant seventeens: all 17, root value 8",
   wordNumSpaceNote: "Note: the chance that the six space words share the same root value is 1 in 59,049 (about 0.0017%); that all six total exactly 16 is about 1 in 400,000.",
   wordNumWord: "Word",
   wordNumStrokes: "Strokes",

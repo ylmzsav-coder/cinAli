@@ -90,6 +90,8 @@ const it: Messages = {
   wordNumGroupBird17: "I diciassette alati: tutti 17, valore radice 8",
   wordNumGroupLand16: "I sedici della terra: valore radice 7",
   wordNumGroupLand17: "I diciassette della terra: tutti 17, valore radice 8",
+  wordNumGroupPlant16: "I sedici delle piante: valore radice 7",
+  wordNumGroupPlant17: "I diciassette delle piante: tutti 17, valore radice 8",
   wordNumSpaceNote: "Nota: la probabilità che le sei parole dello spazio abbiano lo stesso valore radice è di 1 su 59.049 (circa 0,0017%); che tutte e sei sommino esattamente 16, di circa 1 su 400.000.",
   wordNumWord: "Parola",
   wordNumStrokes: "Tratti",
