@@ -97,10 +97,17 @@ function AllRootList({ root, specials, onCard }: { root: 7 | 8; specials: { cls:
   );
 }
 
-/** Düğmede kelime sayısı (yeşil): derleme sırasında listelerden sayılır. */
+/** Düğmede kelime sayısı (yeşil) ve sağda rakamlarının toplamı (9+4+4+4=21): derleme sırasında listelerden sayılır. */
 function RootCount({ root }: { root: 7 | 8 }) {
   const n = typeof __ROOT_COUNTS__ !== "undefined" ? __ROOT_COUNTS__[root] : 0;
-  return n ? <b className="wordnum-btn-count">{t("wordNumCountWords", { n: formatNumber(n) })}</b> : null;
+  if (!n) return null;
+  const digits = [...String(n)].map(Number);
+  return (
+    <>
+      <b className="wordnum-btn-count">{t("wordNumCountWords", { n: formatNumber(n) })}</b>
+      <b className="wordnum-btn-count wordnum-btn-sum">{digits.join("+")}={digits.reduce((a, b) => a + b, 0)}</b>
+    </>
+  );
 }
 
 /** Bir kelimenin hesabı: harf taşları, toplam ve kök değeri. */
@@ -290,10 +297,10 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       <WordNumSocial onShare={() => void share()} />
       {copied && <p className="muted small wordnum-copied" role="status">✅ {t("copied")}</p>}
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
-        {allOpen ? `✖ ${t("wordNumHide")}` : <>{t("wordNumAll")} <RootCount root={7} /></>}
+        {allOpen ? `✖ ${t("wordNumHide")}` : <><span className="wordnum-btn-label">{t("wordNumAll")}</span><RootCount root={7} /></>}
       </button>
       <button type="button" className="big wordnum-all8-btn" aria-expanded={all8Open} onClick={() => setAll8Open((o) => !o)}>
-        {all8Open ? `✖ ${t("wordNumHide")}` : <>{t("wordNumAll8")} <RootCount root={8} /></>}
+        {all8Open ? `✖ ${t("wordNumHide")}` : <><span className="wordnum-btn-label">{t("wordNumAll8")}</span><RootCount root={8} /></>}
       </button>
       <button type="button" className="big wordnum-famous-btn" aria-expanded={famousOpen} onClick={() => setFamousOpen((o) => !o)}>
         {famousOpen ? `✖ ${t("wordNumHide")}` : `⭐ ${t("famousSevens")}`}

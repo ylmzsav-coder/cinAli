@@ -1890,6 +1890,9 @@ button.wordnum-chip.space i { font-style: normal; font-size: 0.75rem; background
 .wordnum-card .wordnum-result { margin: 4px 0 10px; }
 /* Ünlü 7'liler */
 button.wordnum-mah-btn { display: block; width: 100%; max-width: none !important; margin: 8px 0 4px; background: linear-gradient(180deg, #26a69a, #00695c); color: #fff; border: 2px solid #b2dfdb; font-weight: 700; }
+/* Kök değeri düğmeleri: yazı solda, yanında kelime sayısı, en sağda rakamların toplamı */
+button.wordnum-all-btn, button.wordnum-all8-btn { display: flex !important; align-items: center; justify-content: flex-start; text-align: left; padding-left: 16px; padding-right: 12px; gap: 6px; flex-wrap: wrap; }
+.wordnum-btn-sum { margin-left: auto !important; font-variant-numeric: tabular-nums; }
 .wordnum-btn-count { color: #1b5e20; background: rgba(255, 255, 255, 0.75); border-radius: 999px; padding: 0 10px; margin-left: 6px; font-weight: 900; }
 button.wordnum-all8-btn { display: block; width: 100%; max-width: none !important; margin: 8px 0 4px; background: linear-gradient(180deg, #ffb74d, #ef6c00); color: #111; border: 1px solid rgba(0, 0, 0, 0.2); font-weight: 700; }
 button.wordnum-chip.energy { background: linear-gradient(180deg, #ffb74d, #e65100); color: #fff; border: 2px solid #ffe0b2; display: inline-flex; align-items: center; gap: 6px; }
