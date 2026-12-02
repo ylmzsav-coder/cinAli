@@ -61,3 +61,11 @@ export const PLANT17_WORDS = ["LEYLAK", "AÇELYA", "ÇİĞDEM", "NAVRUZ", "MİMO
 
 /** Işıkla ilgili on iki kelime: hepsinin kök değeri 7 (ELEKTİRİK ve AMPÜL öğretmenin yazılışıyla; GÜNEŞ uzay altılısında). */
 export const LIGHT_WORDS = ["IŞIK", "IŞIN", "ELEKTİRİK", "AMPÜL", "PARLAK", "KOR", "ABAJUR", "EKRAN", "ŞALTER", "VOLT", "VAT", "AMPER"];
+
+/** Meyve ve sebze 7'lileri (kök 7): üstte meyveler, altta sebzeler. */
+export const FRUIT7_WORDS = ["ANANAS", "HURMA", "PAPAYA", "BADEM", "DOMBAY", "MİSKET", "DUT", "MANDALİNA", "FRAMBUAZ", "YABANMERSİNİ"];
+export const VEG7_WORDS = ["ISPANAK", "BAMYA", "ŞALGAM", "MERCİMEK", "KUŞKONMAZ", "YERELMASI", "SİVRİBİBER"];
+
+/** Meyve ve sebze 8'lileri (kök 8): üstte meyveler, altta sebzeler. */
+export const FRUIT8_WORDS = ["ÜZÜM", "KARPUZ", "ZEYTİN", "ALIÇ", "LİÇİ", "ANTEPFISTIĞI", "HİNDİSTANCEVİZİ"];
+export const VEG8_WORDS = ["DOMATES", "PATLICAN", "PATATES", "LAHANA"];
