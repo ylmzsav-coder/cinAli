@@ -10,6 +10,9 @@ import { errorText, t } from "../i18n";
 import { CLOUD, connectEmail, connectFacebook } from "../online/cloud";
 import { BrandLogo } from "./BrandLogo";
 
+/** Açılış ekranında WORD yazısının üstündeki ABC uygulama simgesi */
+const APP_ICON = `${import.meta.env.BASE_URL}icon.svg`;
+
 /**
  * Açılış ve giriş ekranı. İlk açılışta giriş yolu seçilir (Facebook, e-posta,
  * misafir); sonraki açılışlarda dokunmak yeterli. Her dokunuş tam ekran, yatay
@@ -88,6 +91,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
     return (
       <div className="splash">
         <button type="button" className="splash-hit" onClick={() => gated(onStart)} aria-label={t("tapToStart")}>
+          <img className="splash-icon" src={APP_ICON} alt="" aria-hidden />
           <BrandLogo size="lg" />
           <span className="splash-tap">{t("tapToStart")}</span>
         </button>
@@ -103,6 +107,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
 
   return (
     <div className="splash">
+      <img className="splash-icon" src={APP_ICON} alt="" aria-hidden />
       <BrandLogo size="lg" />
       {panel === null && (
         <div className="login-buttons">

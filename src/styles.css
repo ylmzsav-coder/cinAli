@@ -2149,3 +2149,5 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .hub .hub-right .caylak-hub .caylak-sub, .hub .hub-right .caylak-hub .caylak-sub * { color: #fff !important; opacity: 1; font-weight: 700; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
 /* Günlük ödül bugün alındı: düğme yerinde kalır ama soluk ve basılamaz */
 .hub .hub-util .daily-done { opacity: 0.55; filter: grayscale(0.5); cursor: default; }
+/* Açılış ekranı: WORD OKEY yazısının üstünde ABC uygulama simgesi */
+.splash-icon { display: block; width: clamp(56px, 17vh, 112px); height: auto; margin: 0 auto 10px; border-radius: 22%; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); }
