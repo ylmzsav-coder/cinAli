@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, PLANT16_WORDS, PLANT17_WORDS, CITY7_WORDS, CITY8_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, FRUIT7_WORDS, FRUIT8_WORDS, VEG7_WORDS, VEG8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
+import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, PLANT16_WORDS, PLANT17_WORDS, CITY7_WORDS, CITY8_WORDS, IST7_WORDS, IST8_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, FRUIT7_WORDS, FRUIT8_WORDS, VEG7_WORDS, VEG8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
 
 describe("Kelimelerin Kök Değeri", () => {
   it("uzay altılısı: hepsi 16 hareket, kök değeri 7", () => {
@@ -58,6 +58,10 @@ describe("Kelimelerin Kök Değeri", () => {
   it("il 7'lileri hepsi 16 → 7; il 8'lileri: altısı 17, VAN 8, üçü 26 (kök 8)", () => {
     expect(CITY7_WORDS.map((w) => wordNumber(w).total)).toEqual([16, 16, 16, 16]);
     expect(CITY8_WORDS.map((w) => wordNumber(w).total)).toEqual([17, 17, 17, 17, 17, 17, 8, 26, 26, 26]);
+  });
+  it("İstanbul 7'lileri (4 × 16, sonra 25, 25, 34) ve 8'lileri (17, 26, 26)", () => {
+    expect(IST7_WORDS.map((w) => wordNumber(w).total)).toEqual([16, 16, 16, 16, 25, 25, 34]);
+    expect(IST8_WORDS.map((w) => wordNumber(w).total)).toEqual([17, 26, 26]);
   });
   it("Ü 5 hareket: AMPÜL 16 → 7; ELEKTİRİK 25 → 7; küçük harf Türkçe büyütülür", () => {
     expect(wordNumber("AMPÜL").total).toBe(16);
