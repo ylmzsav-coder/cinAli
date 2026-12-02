@@ -62,6 +62,7 @@ const tr = {
   feedback: "Şikayet / Öneri",
   wordNumTitle: "Kelimelerin Kök Değeri",
   wordNumIntro: "Her harf, kalemin kaç hareketle yazıldığına göre sayılır. Toplamın rakamları tek basamak kalana dek toplanır: bu, kelimenin kök değeridir.",
+  wordNumFounded: "Sayfanın kuruluş tarihi: 25 Kasım 2026",
   wordNumPlaceholder: "Adının kader sayısını öğren…",
   wordNumLenGroup: "{n} harfli kelimeler ({count})",
   wordNumShare: "Paylaş",

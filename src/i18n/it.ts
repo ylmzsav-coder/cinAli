@@ -61,6 +61,7 @@ const it: Messages = {
   feedback: "Reclami / Sugg.",
   wordNumTitle: "Valore radice delle parole",
   wordNumIntro: "Ogni lettera conta i tratti di penna necessari per scriverla. Si sommano le cifre del totale finché ne resta una: è il valore radice della parola.",
+  wordNumFounded: "Pagina creata il 25 novembre 2026",
   wordNumPlaceholder: "Scopri il numero del destino del tuo nome…",
   wordNumLenGroup: "Parole di {n} lettere ({count})",
   wordNumShare: "Condividi",

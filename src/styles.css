@@ -2198,3 +2198,5 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 /* İki satıra inen günlük ödül yazısı: ikinci satır ilk satırın harfiyle aynı hizadan başlar */
 .hub .hub-right .hub-util .util-btn.daily-top { gap: 4px; }
 .hub .hub-right .hub-util .util-btn.daily-top .lbl { text-align: left; }
+/* Kök sayfası: kuruluş tarihi, kader sayısı kutusunun hemen üstünde küçük yazı */
+.wordnum-founded { margin: 0 0 4px 6px; font-size: 0.78rem; color: rgba(255,255,255,.72); font-style: italic; }

@@ -61,6 +61,7 @@ const de: Messages = {
   feedback: "Feedback",
   wordNumTitle: "Wurzelwert der Wörter",
   wordNumIntro: "Jeder Buchstabe zählt so viele Striche, wie man zum Schreiben braucht. Die Ziffern der Summe werden addiert, bis eine Ziffer bleibt: das ist der Wurzelwert des Wortes.",
+  wordNumFounded: "Seite gegründet: 25. November 2026",
   wordNumPlaceholder: "Finde die Schicksalszahl deines Namens…",
   wordNumLenGroup: "Wörter mit {n} Buchstaben ({count})",
   wordNumShare: "Teilen",

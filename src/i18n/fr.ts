@@ -61,6 +61,7 @@ const fr: Messages = {
   feedback: "Avis / Sugg.",
   wordNumTitle: "Valeur racine des mots",
   wordNumIntro: "Chaque lettre compte autant de traits de stylo qu’il en faut pour l’écrire. On additionne les chiffres du total jusqu’à n’en garder qu’un : c’est la valeur racine du mot.",
+  wordNumFounded: "Page créée le 25 novembre 2026",
   wordNumPlaceholder: "Découvre le nombre du destin de ton prénom…",
   wordNumLenGroup: "Mots de {n} lettres ({count})",
   wordNumShare: "Partager",

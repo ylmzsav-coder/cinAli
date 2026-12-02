@@ -61,6 +61,7 @@ const es: Messages = {
   feedback: "Quejas / Sug.",
   wordNumTitle: "Valor raíz de las palabras",
   wordNumIntro: "Cada letra cuenta tantos trazos de lápiz como se necesitan para escribirla. Se suman las cifras del total hasta quedar una: ese es el valor raíz de la palabra.",
+  wordNumFounded: "Página creada el 25 de noviembre de 2026",
   wordNumPlaceholder: "Descubre el número del destino de tu nombre…",
   wordNumLenGroup: "Palabras de {n} letras ({count})",
   wordNumShare: "Compartir",

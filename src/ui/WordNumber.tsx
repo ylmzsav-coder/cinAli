@@ -251,6 +251,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             <span className="wordnum-logo" aria-hidden><b className="d1">1</b><b className="d2">2</b><b className="d3">3</b><b className="d4">4</b></span>
             {t("wordNumTitle")}
           </h1>
+          <p className="wordnum-founded">{t("wordNumFounded")}</p>
           {/* Adının kader sayısı: sayfanın en üstünde, başlığın altında */}
           <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
             enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
