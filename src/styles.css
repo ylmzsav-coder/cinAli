@@ -2153,3 +2153,10 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
    ABC harfleri WORD harfleriyle aynı boyda görünür */
 .splash-icon { --s: clamp(40px, 9vh, 64px); display: block; width: calc(var(--s) * 2.22); height: auto; margin: 0 auto 8px; }
 @media (orientation: landscape) and (max-height: 560px) { .splash-icon { --s: clamp(34px, 11vh, 56px); } }
+/* Ayarlar üst sırası (hesabı sil + değerlendir): eski ince ölçü */
+.settings-top .delete-account, .settings-top .rate-row { padding: 5px 10px; border-radius: 10px; font-size: 0.8rem; line-height: 1.15; gap: 6px; min-height: 0; }
+.settings-top .rate-star { font-size: 1rem; }
+.settings-top .rate-row .settings-label { font-size: 0.8rem; line-height: 1.15; }
+.settings-top .rate-row .settings-label small { font-size: 0.68rem; line-height: 1.15; }
+@media (min-width: 521px) { .settings-top { grid-template-columns: auto 1fr; gap: 8px; } }
+.settings-top .delete-account { white-space: nowrap; }
