@@ -23,19 +23,20 @@ describe("Kelimelerin Kök Değeri", () => {
     for (const w of FISH_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 17, 8]);
   });
   it("kuş 16'lısı hepsi 16 → 7, kuş 17'lisi hepsi 17 → 8", () => {
-    for (const w of BIRD16_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
+    for (const w of BIRD16_WORDS.slice(0, 9)) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
+    expect([BIRD16_WORDS[9], wordNumber("ARI").total, wordNumber("ARI").root]).toEqual(["ARI", 7, 7]);
     for (const w of BIRD17_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 17, 8]);
-    expect([BIRD16_WORDS.length, BIRD17_WORDS.length]).toEqual([9, 9]);
-    expect(BIRD16_WORDS.slice(-2)).toEqual(["HUDHUD", "PEGASUS"]);
+    expect([BIRD16_WORDS.length, BIRD17_WORDS.length]).toEqual([10, 9]);
+    expect(BIRD16_WORDS.slice(-3)).toEqual(["HUDHUD", "PEGASUS", "ARI"]);
     expect(BIRD17_WORDS.slice(-2)).toEqual(["TOYKUŞU", "MELEK"]);
     expect(BIRD16_WORDS).toContain("YARASA");
   });
-  it("kara 16'lısı: on ikisi 16, en altta ARI, AYI, FİL (7); hepsi kök 7 (YARASA kuşlarda); kara 17'lisi hepsi 17 → 8", () => {
+  it("kara 16'lısı: on ikisi 16, en altta AYI, FİL (7); hepsi kök 7 (YARASA kuşlarda); kara 17'lisi hepsi 17 → 8", () => {
     for (const w of LAND16_WORDS.slice(0, 12)) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
-    expect(LAND16_WORDS.slice(12)).toEqual(["ARI", "AYI", "FİL"]);
+    expect(LAND16_WORDS.slice(12)).toEqual(["AYI", "FİL"]);
     for (const w of LAND16_WORDS.slice(12)) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 7, 7]);
     for (const w of LAND17_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 17, 8]);
-    expect([LAND16_WORDS.length, LAND17_WORDS.length]).toEqual([15, 4]);
+    expect([LAND16_WORDS.length, LAND17_WORDS.length]).toEqual([14, 4]);
     expect(LAND17_WORDS).toContain("KARINCA");
     expect(LAND16_WORDS).not.toContain("YARASA");
   });

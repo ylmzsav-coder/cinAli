@@ -86,7 +86,7 @@ const fr: Messages = {
   wordNumEnergyNote: "Remarque : la probabilité que trois mots liés aient la même valeur racine est de 1 sur 81 (environ 1,2 %).",
   wordNumGroupSea: "Les seize de la mer : tous 16, valeur racine 7",
   wordNumGroupFish: "Les dix-sept des poissons : tous 17, valeur racine 8",
-  wordNumGroupBird16: "Les seize ailés : tous 16, valeur racine 7",
+  wordNumGroupBird16: "Les seize ailés : valeur racine 7",
   wordNumGroupBird17: "Les dix-sept ailés : tous 17, valeur racine 8",
   wordNumGroupLand16: "Les seize de la terre : valeur racine 7",
   wordNumGroupLand17: "Les dix-sept de la terre : tous 17, valeur racine 8",

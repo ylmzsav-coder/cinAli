@@ -87,7 +87,7 @@ const tr = {
   wordNumEnergyNote: "Not: Birbiriyle ilgili üç kelimenin kök değerinin aynı çıkma ihtimali 81'de 1'dir (yaklaşık %1,2).",
   wordNumGroupSea: "Deniz 16'lısı: hepsi 16, kök değeri 7",
   wordNumGroupFish: "Balık 17'lisi: hepsi 17, kök değeri 8",
-  wordNumGroupBird16: "Kanatlı 16'lısı: hepsi 16, kök değeri 7",
+  wordNumGroupBird16: "Kanatlı 16'lısı: kök değeri 7",
   wordNumGroupBird17: "Kanatlı 17'lisi: hepsi 17, kök değeri 8",
   wordNumGroupLand16: "Kara 16'lısı: kök değeri 7",
   wordNumGroupLand17: "Kara 17'lisi: hepsi 17, kök değeri 8",

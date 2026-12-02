@@ -86,7 +86,7 @@ const en: Messages = {
   wordNumEnergyNote: "Note: the chance that three related words share the same root value is 1 in 81 (about 1.2%).",
   wordNumGroupSea: "The sea sixteens: all 16, root value 7",
   wordNumGroupFish: "The fish seventeens: all 17, root value 8",
-  wordNumGroupBird16: "The winged sixteens: all 16, root value 7",
+  wordNumGroupBird16: "The winged sixteens: root value 7",
   wordNumGroupBird17: "The winged seventeens: all 17, root value 8",
   wordNumGroupLand16: "The land sixteens: root value 7",
   wordNumGroupLand17: "The land seventeens: all 17, root value 8",

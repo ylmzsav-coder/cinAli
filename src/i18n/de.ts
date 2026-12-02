@@ -86,7 +86,7 @@ const de: Messages = {
   wordNumEnergyNote: "Hinweis: Die Wahrscheinlichkeit, dass drei verwandte Wörter denselben Wurzelwert haben, liegt bei 1 zu 81 (etwa 1,2 %).",
   wordNumGroupSea: "Die Meeres-Sechzehner: alle 16, Wurzelwert 7",
   wordNumGroupFish: "Die Fisch-Siebzehner: alle 17, Wurzelwert 8",
-  wordNumGroupBird16: "Die geflügelten Sechzehner: alle 16, Wurzelwert 7",
+  wordNumGroupBird16: "Die geflügelten Sechzehner: Wurzelwert 7",
   wordNumGroupBird17: "Die geflügelten Siebzehner: alle 17, Wurzelwert 8",
   wordNumGroupLand16: "Die Land-Sechzehner: Wurzelwert 7",
   wordNumGroupLand17: "Die Land-Siebzehner: alle 17, Wurzelwert 8",

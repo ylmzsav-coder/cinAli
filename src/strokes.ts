@@ -41,14 +41,14 @@ export const SEA_WORDS = ["BALİNA", "AHTAPOT", "SÜBYE", "İSKORPİT", "TRANÇA
 /** Balık 17'lisi: aynı 83 canlıdan kök değeri 8 olan beş balık; beşi de tam 17 hareket. */
 export const FISH_WORDS = ["İSTAVRİT", "LÜFER", "KALKAN", "MEZGİT", "ÇİNEKOP"];
 
-/** Kuş 16'lısı: uçan kuş adlarından tam 16 hareketli (kök 7) olanlar; öğretmenin isteğiyle kanatlı YARASA, HUDHUD ve PEGASUS da burada (Kanatlı 16'lısı). */
-export const BIRD16_WORDS = ["KARTAL", "ATMACA", "KUMRU", "İSKETE", "SÜLÜN", "KOLİBRİ", "YARASA", "HUDHUD", "PEGASUS"];
+/** Kuş 16'lısı: uçan kuş adlarından tam 16 hareketli (kök 7) olanlar; öğretmenin isteğiyle kanatlı YARASA, HUDHUD, PEGASUS ve en altta ARI (toplam 7) da burada (Kanatlı 16'lısı). */
+export const BIRD16_WORDS = ["KARTAL", "ATMACA", "KUMRU", "İSKETE", "SÜLÜN", "KOLİBRİ", "YARASA", "HUDHUD", "PEGASUS", "ARI"];
 
 /** Kanatlı 17'lisi: kuşlardan tam 17 hareketli (kök 8) olanlar; öğretmenin isteğiyle TOYKUŞU ve MELEK de burada. */
 export const BIRD17_WORDS = ["BAYKUŞ", "KEKLİK", "BILDIRCIN", "BALIKÇIL", "KUZGUN", "ŞAKRAK", "EBABİL", "TOYKUŞU", "MELEK"];
 
-/** Kara 16'lısı: kara hayvanı adlarından tam 16 hareketli (kök 7) olanlar; en altta toplamı 7 olan ARI, AYI, FİL (uçan YARASA kuşlarda). */
-export const LAND16_WORDS = ["KAPLAN", "ZEBRA", "CEYLAN", "KARACA", "BUZAĞI", "KANGAL", "MİDİLLİ", "ALPAKA", "LEMUR", "GERBİL", "ÇİNÇİLA", "İGUANA", "ARI", "AYI", "FİL"];
+/** Kara 16'lısı: kara hayvanı adlarından tam 16 hareketli (kök 7) olanlar; en altta toplamı 7 olan AYI, FİL (uçan YARASA ve ARI kanatlılarda). */
+export const LAND16_WORDS = ["KAPLAN", "ZEBRA", "CEYLAN", "KARACA", "BUZAĞI", "KANGAL", "MİDİLLİ", "ALPAKA", "LEMUR", "GERBİL", "ÇİNÇİLA", "İGUANA", "AYI", "FİL"];
 
 /** Kara 17'lisi: aynı kara hayvanlarından tam 17 hareketli (kök 8) olanlar. */
 export const LAND17_WORDS = ["SUAYGIRI", "KOKARCA", "KUNDUZ", "KARINCA"];
