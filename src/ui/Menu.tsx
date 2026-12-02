@@ -71,6 +71,13 @@ function PlayerIcon() {
   );
 }
 
+/** "🎁 Günlük ödülü al" → simge + yazı; yazı iki satıra inerse satırlar aynı hizadan başlar. */
+function iconLabel(s: string) {
+  const m = /^(\S+)\s+(.+)$/u.exec(s);
+  if (!m || /\p{L}/u.test(m[1])) return s;
+  return (<><span className="ico">{m[1]}</span><span className="lbl">{m[2]}</span></>);
+}
+
 export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
@@ -381,7 +388,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <button type="button" className="big util-btn feedback-top" onClick={() => setFeedbackOpen(true)}>✉️ {t("feedback")}</button>
             {/* Günlük ödül düğmesi hep yerinde durur: alındıysa soluk ve "yarın yine" yazar */}
             {!wallet.canClaimDaily() && (
-              <button type="button" className="gift big util-btn daily-top daily-done" disabled>{t("dailyDone")}</button>
+              <button type="button" className="gift big util-btn daily-top daily-done" disabled>{iconLabel(t("dailyDone"))}</button>
             )}
             {wallet.canClaimDaily() && (
               <button type="button" className="gift big util-btn daily-top" onClick={async () => {
@@ -392,7 +399,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                   setToast(errorText(e));
                 }
               }}>
-                {t("dailyClaim")}
+                {iconLabel(t("dailyClaim"))}
               </button>
             )}
             {refillAt !== null && (refillAt <= now ? (refillFailed && (
