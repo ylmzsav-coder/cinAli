@@ -15,7 +15,7 @@ const de: Messages = {
   practice: "Training (ohne Chips)",
   shop: "Shop",
   rules: "Regeln",
-  dailyClaim: "🎁 Tagesbonus abholen",
+  dailyClaim: "🎁 Tagesbonus",
   dailyToast: "Tagesbonus: +{n} Chips!",
   refillClaim: "🎁 Gratis-Chips abholen (+{n})",
   refillToast: "12 Stunden sind um: {n} Chips wurden in deine Spardose gelegt! Das sind {games} Spiele am Teehaus-25-Tisch. Viel Glück!",
