@@ -65,7 +65,7 @@ jobs:
     name: Uçtan uca testler (gerçek tarayıcıda oyun) ${{ matrix.part }}
     runs-on: ubuntu-latest
     # On iki parça aynı anda çalışır (tests/e2e/run.cjs içindeki PARTS), her biri ~2-3 dk:
-    # A/A2: 7 dil × 4 ekran · B-B4: kelime uzunlukları (2-8 harf) · C/C2: masalar, ödemeler, tam oyunlar · D-D4: ayarlar, kurallar, giriş şartları, Kök Değeri, sohbet, süre
+    # A/A2: 7 dil × 4 ekran · B-B4: kelime uzunlukları (2-9 harf) · C/C2: masalar, ödemeler, tam oyunlar · D-D4: ayarlar, kurallar, giriş şartları, Kök Değeri, sohbet, süre
     strategy:
       fail-fast: false
       matrix:
