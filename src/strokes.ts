@@ -87,3 +87,9 @@ export const IST7_WORDS = ["ADALAR", "ÇATALCA", "KARTAL", "PENDİK", "GÜNGÖRE
 
 /** İstanbul 8'lileri (kök 8): BEYKOZ (17), ÇEKMEKÖY ve SANCAKTEPE (26). */
 export const IST8_WORDS = ["BEYKOZ", "ÇEKMEKÖY", "SANCAKTEPE"];
+
+/** İstanbul mahalleleri (açık adres veri setinden, 780 farklı mahalle adı): tam 16 hareket (kök 7) olanlar. */
+export const MAH16_WORDS = ["ATALAR", "BAKLACI", "BOYALIK", "BUCAKLI", "CEVİZLİ", "ÇATAKLI", "ÇİFTLİK", "ELMALI", "FERAH", "FINDIKLI", "GÜVEN", "HASANLI", "HOBYAR", "İNKILAP", "İNÖNÜ", "İSTASYON", "KALEM", "KANLICA", "KAVACIK", "KOÇULLU", "KULELİ", "MADEN", "MASLAK", "ORHANLI", "ÖRNEK", "POSTANE", "SALACAK", "SOFULAR", "ŞEYHLİ", "TAŞOLUK", "TOPAĞACI", "TOPSELVİ", "YUKARI", "ZAFER"];
+
+/** İstanbul mahalleleri: tam 17 hareket (kök 8) olanlar. */
+export const MAH17_WORDS = ["AKALAN", "ALİBEY", "ALİPAŞA", "ANADOLU", "ATİKALİ", "AVCIKORU", "BAĞLAR", "BAKLALI", "BEBEK", "CENNET", "ÇELEBİ", "ÇİĞDEM", "DOĞANCILI", "EĞİTİM", "EMİRLİ", "ETİLER", "FENER", "GÜRSEL", "HARAÇÇI", "İCADİYE", "İSTİKLAL", "İSTİNYE", "KAVAKLI", "KİRAZLI", "KULOĞLU", "LEVENT", "MERVE", "NAKKAŞ", "NİŞANCA", "ORMANLI", "SORTULLU", "SÜMER", "ŞAMLAR", "TANTAVİ", "YAYLALI", "YILDIRIM"];
