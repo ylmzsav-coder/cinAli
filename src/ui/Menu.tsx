@@ -293,7 +293,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           <div className="hub-row">
             <button type="button" className="big vip-hub caylak-hub" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>
               <span>👑 {t("vipShort")}</span>
-              <span className="sosyete-tags vip-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" /></span><span className="chat-text">{t("vipVoiceTag")}</span></small></span>
+              <span className="sosyete-tags vip-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span><span className="chat-text">{t("vipVoiceTag")}</span></small></span>
             </button>
             {onWordNum && <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>}
           </div>
@@ -363,7 +363,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub usta-hub`} onClick={() => openSosyete()}>
               {/* Sohbet etiketi: yazı tam ortada (simgenin karşısında görünmez bir eş boşluk) */}
-              <span className="sosyete-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" /></span><span className="chat-text">{t("sosyeteVoiceTag")}</span><span className="chat-ico ghost" aria-hidden><MicIcon size="1.3em" /></span></small></span>
+              <span className="sosyete-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span><span className="chat-text">{t("sosyeteVoiceTag")}</span><span className="chat-ico ghost" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span></small></span>
               <span className="sosyete-top"><span className="top-hat" aria-hidden><TopHatIcon size="1.25em" /></span> <span className="sosyete-name">{t("playUsta")}</span></span>
               <span className="tier-rate">{t("rateTag", { n: tableById("usta")!.minRate ?? 76 })}</span>
               <span className="sosyete-tags"><small className="pro-tag">{t("proLabel")}</small></span>

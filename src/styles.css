@@ -1668,7 +1668,7 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 /* Sosyete düğmesi: PROFESYONEL ve ÜCRETSİZ SOHBET etiketleri yan yana (dar ekranda alt alta) */
 .sosyete-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 100%; min-width: 0; }
 .sosyete-tags .pro-tag { margin: 0; font-size: 0.6em; white-space: nowrap; }
-.pro-tag.chat-tag { background: #1b5e20; color: #e8f5e9; border-color: rgba(165, 214, 167, 0.8); }
+.pro-tag.chat-tag { background: #1a1a1a; color: #ffd54f; border-color: rgba(255, 213, 79, 0.6); } /* PROF. etiketiyle aynı: siyah zemin, altın yazı */
 .usta-hub { min-width: 0; }
 .sosyete-tags .pro-tag { max-width: 100%; white-space: normal; text-align: center; }
 @media (max-height: 420px) {
