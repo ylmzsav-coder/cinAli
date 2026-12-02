@@ -306,7 +306,9 @@ for (const tb of TABLES) {
       } catch (e) {
         // Hangi öğede takıldığı da yazılsın (Playwright çağrı günlüğünden)
         const where = (e.message.match(/waiting for (locator\([^\n]*\))/) || [])[1] || "";
-        check(`${k}: ekran akışı`, false, e.message.split("\n")[0] + (where ? " @ " + where : ""));
+        const sel = (where.match(/locator\('([^']*)'\)(?:\.nth\((\d+)\))?/) || []);
+        const diag = sel[1] ? await p.evaluate(([q, n]) => { const el = document.querySelectorAll(q)[n]; if (!el) return "öğe yok"; const r = el.getBoundingClientRect(); const t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return `yer ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)}, ekran ${innerWidth}x${innerHeight}, üstteki: ${t ? t.tagName + "." + t.className : "yok"}`; }, [sel[1], Number(sel[2] || 0)]).catch(() => "") : "";
+        check(`${k}: ekran akışı`, false, e.message.split("\n")[0] + (where ? " @ " + where : "") + (diag ? " — " + diag : ""));
       }
       check(`${k}: tarayıcı hatası yok`, !p.errors.length, p.errors.slice(0, 2).join(" | "));
       await p.context().close();
