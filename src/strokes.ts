@@ -53,5 +53,11 @@ export const LAND16_WORDS = ["KAPLAN", "ZEBRA", "CEYLAN", "KARACA", "BUZAĞI", "
 /** Kara 17'lisi: aynı kara hayvanlarından tam 17 hareketli (kök 8) olanlar. */
 export const LAND17_WORDS = ["SUAYGIRI", "KOKARCA", "KUNDUZ", "KARINCA"];
 
+/** Bitki 16'lısı: çiçek ve ağaç adlarından tam 16 hareketli (kök 7) olanlar; en altta kökü 7 olan DUT (7) ve MANDALİNA (25). */
+export const PLANT16_WORDS = ["ŞEBBOY", "ORTANCA", "BADEM", "AKASYA", "HURMA", "BAOBAB", "BAMBU", "ABANOZ", "DEFNE", "DUT", "MANDALİNA"];
+
+/** Bitki 17'lisi: çiçek ve ağaç adlarından tam 17 hareketli (kök 8) olanlar. */
+export const PLANT17_WORDS = ["LEYLAK", "AÇELYA", "ÇİĞDEM", "NAVRUZ", "MİMOZA", "KAKTÜS", "ADAÇAYI", "KADİFE", "KALANŞO", "ZEYTİN", "YAPRAK", "ÜZÜM"];
+
 /** Işıkla ilgili on iki kelime: hepsinin kök değeri 7 (ELEKTİRİK ve AMPÜL öğretmenin yazılışıyla; GÜNEŞ uzay altılısında). */
 export const LIGHT_WORDS = ["IŞIK", "IŞIN", "ELEKTİRİK", "AMPÜL", "PARLAK", "KOR", "ABAJUR", "EKRAN", "ŞALTER", "VOLT", "VAT", "AMPER"];
