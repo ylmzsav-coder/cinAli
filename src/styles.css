@@ -2193,3 +2193,5 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
   .modal.profile-modal.profile-detail > .profile-actions { zoom: 0.62; }
   .modal.profile-modal.profile-detail > .profile-banner { margin-left: calc(-16px / 0.62); margin-right: calc(-16px / 0.62); }
 }
+/* Günlük ödül düğmesi: yazı sağ kenara değmesin (sığmazsa iki satıra iner) */
+.hub .hub-right .hub-util .util-btn.daily-top { padding: 4px 9px 4px 5px !important; font-size: 0.8rem !important; letter-spacing: -0.2px; white-space: normal; line-height: 1.1; text-align: center; }
