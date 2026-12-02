@@ -820,10 +820,10 @@ describe("Sosyete giriş şartı (başarı oranı)", () => {
     expect(allowedTierTables(60)).toEqual(["ozel2", "carli"]);
     expect(allowedTierTables(40)).toEqual(["carli", "caylak"]);
     expect(allowedTierTables(10)).toEqual(["caylak"]);
-    // Çarli: 4 kişi, en az 3 harf, serbest sohbet yok, 38 sn
+    // Çarli: 4 kişi, en az 3 harf, serbest sohbet yok, 47 sn
     for (const id of ["carli", "carli2", "carli3"]) {
       const tb = TABLES.find((x) => x.id === id)!;
-      expect([tb.players ?? 4, tb.minWord, isChatType(id), turnFor(tb)], id).toEqual([4, 3, false, 38]);
+      expect([tb.players ?? 4, tb.minWord, isChatType(id), turnFor(tb)], id).toEqual([4, 3, false, 47]);
     }
   });
   it("serbest sohbet VIP (ücretli), Sosyete ve Fifty Cent'te (ücretsiz); Çayhane ve Çarli'de yok", () => {
@@ -850,8 +850,8 @@ describe("başarı oranı (sunucu ve cihaz aynı kural)", () => {
 
 import { turnSecondsFor } from "../src/economy/tables";
 describe("hamle süresi", () => {
-  it("bütün masalarda (VIP dahil) hamle süresi 38 sn", () => {
-    for (const tb of TABLES) expect(turnSecondsFor(tb), tb.id).toBe(38);
+  it("bütün masalarda (VIP dahil) hamle süresi 47 sn", () => {
+    for (const tb of TABLES) expect(turnSecondsFor(tb), tb.id).toBe(47);
   });
 });
 
@@ -866,7 +866,7 @@ describe("Sosyete arkadaşla oyna: iki kişilik özel oda", () => {
       expect(p.minRate).toBe(76);
       expect(p.minWord).toBe(3);
       expect(isChatType(p.id)).toBe(true);
-      expect(turnSecondsFor(p)).toBe(38);
+      expect(turnSecondsFor(p)).toBe(47);
     }
   });
   it("özel odalar genel listede yok (rastgele eşleşme ve Masalar sayfası), davetle kurulabilir", () => {
