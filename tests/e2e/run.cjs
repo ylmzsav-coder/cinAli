@@ -364,7 +364,7 @@ for (const tb of TABLES) {
 
   if (want("5") || want("5b") || want("5c") || want("5d")) {
   const half5 = [want("5"), want("5b"), want("5c"), want("5d")];
-  console.log("\n== 5. Kelime uzunlukları: 2, 3, 4, 5, 6, 7, 8 harf (2 harf yalnızca Çayhane ve Pratikte geçerli)");
+  console.log("\n== 5. Kelime uzunlukları: 2, 3, 4, 5, 6, 7, 8, 9 harf (2 harf yalnızca Çayhane ve Pratikte geçerli)");
   {
     const p = await fresh(browser, "Pixel 7 landscape");
     const pick = (n) => TABLES.find((x) => x.name === n);
@@ -376,7 +376,7 @@ for (const tb of TABLES) {
       await q.context().close();
     }
 
-    const WORDS = [["EK", 20], ["SÜT", 72], ["KUZU", 93], ["KALEM", 52], ["GÜNEŞ", 80], ["ŞİMŞEK", 94], ["BALİNA", 48], ["OKYANUS", 125], ["KİTAPÇI", 86], ["ÖĞRETMEN", 118], ["ÇALIŞKAN", 86], ["KZAL", null]];
+    const WORDS = [["EK", 20], ["SÜT", 72], ["KUZU", 93], ["KALEM", 52], ["GÜNEŞ", 80], ["ŞİMŞEK", 94], ["BALİNA", 48], ["OKYANUS", 125], ["KİTAPÇI", 86], ["ÖĞRETMEN", 118], ["ÇALIŞKAN", 86], ["GÜLÜMSEME", 141], ["ÇAMAŞIRCI", 91], ["KZAL", null]];
     // İki harfli kelime yalnızca Çayhane ve Pratik (çipsiz) masada geçerli
     const pratik = { name: "Pratik", open: async (p) => { await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".page .primary.big").last().tap(); } };
     const all = [pick("VIP"), pick("Fifty Cent 100"), pick("Fifty Cent 1000"), pick("Fifty Cent 10000"), pick("Çayhane 25"), pick("Çayhane 50"), pick("Çayhane"), pratik, pick("Çarli 100"), pick("Çarli 500"), pick("Çarli 1000"), pick("Sosyete 100"), pick("Sosyete 1000"), pick("Sosyete 10000")];
