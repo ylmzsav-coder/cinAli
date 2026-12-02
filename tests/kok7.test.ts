@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, PLANT16_WORDS, PLANT17_WORDS, CITY7_WORDS, CITY8_WORDS, IST7_WORDS, IST8_WORDS, MAH16_WORDS, MAH17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, FRUIT7_WORDS, FRUIT8_WORDS, VEG7_WORDS, VEG8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
+import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
 
 describe("Kelimelerin Kök Değeri", () => {
   it("uzay altılısı: hepsi 16 hareket, kök değeri 7", () => {
@@ -40,28 +40,9 @@ describe("Kelimelerin Kök Değeri", () => {
     expect(LAND17_WORDS).toContain("KARINCA");
     expect(LAND16_WORDS).not.toContain("YARASA");
   });
-  it("bitki 16'lısı: dokuzu 16, en altta DUT (7) ve MANDALİNA (25), hepsi kök 7; bitki 17'lisi hepsi 17 → 8", () => {
-    for (const w of PLANT16_WORDS.slice(0, 9)) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
-    expect(PLANT16_WORDS.slice(9).map((w) => [w, wordNumber(w).total, wordNumber(w).root])).toEqual([["DUT", 7, 7], ["MANDALİNA", 25, 7]]);
-    for (const w of PLANT17_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 17, 8]);
-    expect(PLANT17_WORDS).toEqual(expect.arrayContaining(["ZEYTİN", "ÜZÜM"]));
-  });
-  it("meyve ve sebze 7'lileri hepsi kök 7, 8'lileri hepsi kök 8", () => {
-    for (const w of [...FRUIT7_WORDS, ...VEG7_WORDS]) expect([w, wordNumber(w).root]).toEqual([w, 7]);
-    for (const w of [...FRUIT8_WORDS, ...VEG8_WORDS]) expect([w, wordNumber(w).root]).toEqual([w, 8]);
-    expect([FRUIT7_WORDS.length, VEG7_WORDS.length, FRUIT8_WORDS.length, VEG8_WORDS.length]).toEqual([10, 7, 7, 4]);
-  });
   it("ülke 7'lileri: sekizi 16, dördü 7; ülke 8'lileri: sekizi 17, ikisi 8", () => {
     expect(COUNTRY7_WORDS.map((w) => wordNumber(w).total)).toEqual([16, 16, 16, 16, 16, 16, 16, 16, 7, 7, 7, 7]);
     expect(COUNTRY8_WORDS.map((w) => wordNumber(w).total)).toEqual([17, 17, 17, 17, 17, 17, 17, 17, 8, 8]);
-  });
-  it("il 7'lileri hepsi 16 → 7; il 8'lileri: altısı 17, VAN 8, üçü 26 (kök 8)", () => {
-    expect(CITY7_WORDS.map((w) => wordNumber(w).total)).toEqual([16, 16, 16, 16]);
-    expect(CITY8_WORDS.map((w) => wordNumber(w).total)).toEqual([17, 17, 17, 17, 17, 17, 8, 26, 26, 26]);
-  });
-  it("İstanbul 7'lileri (4 × 16, sonra 25, 25, 34) ve 8'lileri (17, 26, 26)", () => {
-    expect(IST7_WORDS.map((w) => wordNumber(w).total)).toEqual([16, 16, 16, 16, 25, 25, 34]);
-    expect(IST8_WORDS.map((w) => wordNumber(w).total)).toEqual([17, 26, 26]);
   });
   it("İstanbul mahalleleri: 34 tanesi tam 16 → 7, 34 tanesi tam 17 → 8", () => {
     expect([MAH16_WORDS.length, MAH17_WORDS.length]).toEqual([34, 34]);

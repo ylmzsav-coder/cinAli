@@ -53,40 +53,14 @@ export const LAND16_WORDS = ["KAPLAN", "ZEBRA", "CEYLAN", "KARACA", "BUZAĞI", "
 /** Kara 17'lisi: aynı kara hayvanlarından tam 17 hareketli (kök 8) olanlar. */
 export const LAND17_WORDS = ["SUAYGIRI", "KOKARCA", "KUNDUZ", "KARINCA"];
 
-/** Bitki 16'lısı: çiçek ve ağaç adlarından tam 16 hareketli (kök 7) olanlar; en altta kökü 7 olan DUT (7) ve MANDALİNA (25). */
-export const PLANT16_WORDS = ["ŞEBBOY", "ORTANCA", "BADEM", "AKASYA", "HURMA", "BAOBAB", "BAMBU", "ABANOZ", "DEFNE", "DUT", "MANDALİNA"];
-
-/** Bitki 17'lisi: çiçek ve ağaç adlarından tam 17 hareketli (kök 8) olanlar. */
-export const PLANT17_WORDS = ["LEYLAK", "AÇELYA", "ÇİĞDEM", "NAVRUZ", "MİMOZA", "KAKTÜS", "ADAÇAYI", "KADİFE", "KALANŞO", "ZEYTİN", "YAPRAK", "ÜZÜM"];
-
 /** Işıkla ilgili on iki kelime: hepsinin kök değeri 7 (ELEKTİRİK ve AMPÜL öğretmenin yazılışıyla; GÜNEŞ uzay altılısında). */
 export const LIGHT_WORDS = ["IŞIK", "IŞIN", "ELEKTİRİK", "AMPÜL", "PARLAK", "KOR", "ABAJUR", "EKRAN", "ŞALTER", "VOLT", "VAT", "AMPER"];
-
-/** Meyve ve sebze 7'lileri (kök 7): üstte meyveler, altta sebzeler. */
-export const FRUIT7_WORDS = ["ANANAS", "HURMA", "PAPAYA", "BADEM", "DOMBAY", "MİSKET", "DUT", "MANDALİNA", "FRAMBUAZ", "YABANMERSİNİ"];
-export const VEG7_WORDS = ["ISPANAK", "BAMYA", "ŞALGAM", "MERCİMEK", "KUŞKONMAZ", "YERELMASI", "SİVRİBİBER"];
-
-/** Meyve ve sebze 8'lileri (kök 8): üstte meyveler, altta sebzeler. */
-export const FRUIT8_WORDS = ["ÜZÜM", "KARPUZ", "ZEYTİN", "ALIÇ", "LİÇİ", "ANTEPFISTIĞI", "HİNDİSTANCEVİZİ"];
-export const VEG8_WORDS = ["DOMATES", "PATLICAN", "PATATES", "LAHANA"];
 
 /** Ülke 7'lileri (kök 7): tam 16 olan sekiz ülke, altında toplamı 7 olan dört ülke. */
 export const COUNTRY7_WORDS = ["BOLİVYA", "FRANSA", "İSVİÇRE", "JAPONYA", "KENYA", "MALAVİ", "SURİYE", "UGANDA", "ÇİN", "ÇAD", "FAS", "LAOS"];
 
 /** Ülke 8'lileri (kök 8): tam 17 olan sekiz ülke, altında toplamı 8 olan iki ülke. */
 export const COUNTRY8_WORDS = ["ESTONYA", "FİLİSTİN", "GUYANA", "İSPANYA", "KANADA", "KUVEYT", "RUANDA", "UMMAN", "FİJİ", "ŞİLİ"];
-
-/** İl 7'lileri (kök 7): Türkiye'nin 81 ilinden dördü, dördü de tam 16. */
-export const CITY7_WORDS = ["ÇANKIRI", "ELAZIĞ", "KOCAELİ", "MANİSA"];
-
-/** İl 8'lileri (kök 8): tam 17 olan altı il, VAN (8), en altta toplamı 26 olan üç il. */
-export const CITY8_WORDS = ["AMASYA", "BİLECİK", "BURDUR", "MARDİN", "MERSİN", "TUNCELİ", "VAN", "ÇANAKKALE", "DİYARBAKIR", "KIRKLARELİ"];
-
-/** İstanbul 7'lileri (kök 7): 39 ilçeden yedisi; önce tam 16 olan dördü. */
-export const IST7_WORDS = ["ADALAR", "ÇATALCA", "KARTAL", "PENDİK", "GÜNGÖREN", "KAĞITHANE", "BAHÇELİEVLER"];
-
-/** İstanbul 8'lileri (kök 8): BEYKOZ (17), ÇEKMEKÖY ve SANCAKTEPE (26). */
-export const IST8_WORDS = ["BEYKOZ", "ÇEKMEKÖY", "SANCAKTEPE"];
 
 /** İstanbul mahalleleri (açık adres veri setinden, 780 farklı mahalle adı): tam 16 hareket (kök 7) olanlar. */
 export const MAH16_WORDS = ["ATALAR", "BAKLACI", "BOYALIK", "BUCAKLI", "CEVİZLİ", "ÇATAKLI", "ÇİFTLİK", "ELMALI", "FERAH", "FINDIKLI", "GÜVEN", "HASANLI", "HOBYAR", "İNKILAP", "İNÖNÜ", "İSTASYON", "KALEM", "KANLICA", "KAVACIK", "KOÇULLU", "KULELİ", "MADEN", "MASLAK", "ORHANLI", "ÖRNEK", "POSTANE", "SALACAK", "SOFULAR", "ŞEYHLİ", "TAŞOLUK", "TOPAĞACI", "TOPSELVİ", "YUKARI", "ZAFER"];
