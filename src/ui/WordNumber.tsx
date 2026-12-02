@@ -284,10 +284,10 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       <WordNumSocial onShare={() => void share()} />
       {copied && <p className="muted small wordnum-copied" role="status">✅ {t("copied")}</p>}
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
-        {allOpen ? `✖ ${t("wordNumHide")}` : `7️⃣ ${t("wordNumAll")}`}
+        {allOpen ? `✖ ${t("wordNumHide")}` : t("wordNumAll")}
       </button>
       <button type="button" className="big wordnum-all8-btn" aria-expanded={all8Open} onClick={() => setAll8Open((o) => !o)}>
-        {all8Open ? `✖ ${t("wordNumHide")}` : `8️⃣ ${t("wordNumAll8")}`}
+        {all8Open ? `✖ ${t("wordNumHide")}` : t("wordNumAll8")}
       </button>
       <button type="button" className="big wordnum-famous-btn" aria-expanded={famousOpen} onClick={() => setFamousOpen((o) => !o)}>
         {famousOpen ? `✖ ${t("wordNumHide")}` : `⭐ ${t("famousSevens")}`}
