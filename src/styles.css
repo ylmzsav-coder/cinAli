@@ -2185,3 +2185,11 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .tutorial-card p.on { opacity: 1; background: rgba(255, 213, 79, 0.16); }
 .tutorial-card button { justify-self: center; margin-top: 4px; padding: 6px 16px; min-height: 0; }
 .tutorial-ghost .tile { margin: 0 !important; }
+/* Daha alçak ekranlarda (ör. 360 px'ten kısa) profil ayarları/istatistik biraz daha küçük: alttaki düğmeler görünsün */
+@media (max-height: 370px) {
+  .modal.profile-modal.profile-detail > .profile-banner,
+  .modal.profile-modal.profile-detail > .stats-detail,
+  .modal.profile-modal.profile-detail > .settings-panel,
+  .modal.profile-modal.profile-detail > .profile-actions { zoom: 0.62; }
+  .modal.profile-modal.profile-detail > .profile-banner { margin-left: calc(-16px / 0.62); margin-right: calc(-16px / 0.62); }
+}
