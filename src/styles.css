@@ -2165,5 +2165,13 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 /* Profil > İstatistik ekranı %30 küçük (tek ekrana sığsın) */
 .modal.profile-modal.profile-detail > .profile-banner,
 .modal.profile-modal.profile-detail > .stats-detail,
+.modal.profile-modal.profile-detail > .settings-panel,
 .modal.profile-modal.profile-detail > .profile-actions { zoom: 0.7; }
 .modal.profile-modal.profile-detail > .profile-banner { margin-left: calc(-16px / 0.7); margin-right: calc(-16px / 0.7); margin-bottom: 0; }
+.modal.profile-modal.profile-detail > .settings-panel p { margin-top: 2px; margin-bottom: 2px; }
+.modal.profile-modal.profile-detail { row-gap: 6px; }
+.modal.profile-modal.profile-detail > .settings-panel { gap: 3px; }
+.modal.profile-modal.profile-detail > .settings-panel .settings-list li { padding-top: 2px; padding-bottom: 2px; }
+.modal.profile-modal.profile-detail > .settings-panel .settings-head { padding-top: 4px; padding-bottom: 4px; }
+.modal.profile-modal.profile-detail > .settings-panel .app-version { display: none; }
+.modal.profile-modal.profile-detail { row-gap: 4px; }

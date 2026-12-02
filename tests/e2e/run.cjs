@@ -512,7 +512,7 @@ for (const tb of TABLES) {
       const sug = h.locator(".wordnum-author .wordnum-suggest-btn");
       const sugHref = (await sug.getAttribute("href")) || "";
       const sugBg = await sug.evaluate((el) => getComputedStyle(el).backgroundImage + " " + getComputedStyle(el).color);
-      check("Kök Değeri: fotoğrafın altında siyah 'İstek ve Öneri' düğmesi, oyun sahibinin e-postasına gider", /İstek ve Öneri/.test(await sug.innerText()) && /^mailto:[^?]+@[^?]+\?subject=/.test(sugHref) && /rgb\(17, 17, 17\)/.test(sugBg) && /rgb\(255, 255, 255\)$/.test(sugBg), sugHref.split("?")[0].replace(/^mailto:.*@/, "mailto:…@"));
+      check("Kök Değeri: fotoğrafın altında mavi 'İstek ve Öneri' düğmesi, oyun sahibinin e-postasına gider", /İstek ve Öneri/.test(await sug.innerText()) && /^mailto:[^?]+@[^?]+\?subject=/.test(sugHref) && /rgb\(21, 101, 192\)/.test(sugBg) && /rgb\(255, 255, 255\)$/.test(sugBg), sugHref.split("?")[0].replace(/^mailto:.*@/, "mailto:…@"));
       const orows = await h.locator(".wordnum-ocean-table tbody tr").allInnerTexts();
       const lastTable = await h.locator(".wordnum-page table").last().getAttribute("class");
       check("Kök Değeri: Okyanuslar en altta tek tabloda: PASİFİK, ARKTİK 16 → 7; GÜNEY, OKYANUS 17 → 8", /wordnum-ocean-table/.test(lastTable || "") && orows.length === 6 && /^PASİFİK/.test(orows[1]) && /^ARKTİK/.test(orows[2]) && /^GÜNEY/.test(orows[4]) && /^OKYANUS/.test(orows[5]) && /17\s+8 ✅/.test(orows[5]), `${orows.length} satır`);
