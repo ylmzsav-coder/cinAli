@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
+import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
 
 describe("Kelimelerin Kök Değeri", () => {
   it("uzay altılısı: hepsi 16 hareket, kök değeri 7", () => {
@@ -50,6 +50,10 @@ describe("Kelimelerin Kök Değeri", () => {
     expect([MAH16_WORDS.length, MAH17_WORDS.length]).toEqual([34, 34]);
     for (const w of MAH16_WORDS) expect([w, wordNumber(w).total]).toEqual([w, 16]);
     for (const w of MAH17_WORDS) expect([w, wordNumber(w).total]).toEqual([w, 17]);
+  });
+  it("Okyanuslar: PASİFİK, ARKTİK tam 16 → 7; GÜNEY, OKYANUS tam 17 → 8", () => {
+    expect(OCEAN16_WORDS.map((w) => wordNumber(w).total)).toEqual([16, 16]);
+    expect(OCEAN17_WORDS.map((w) => wordNumber(w).total)).toEqual([17, 17]);
   });
   it("Ü 5 hareket: AMPÜL 16 → 7; ELEKTİRİK 25 → 7; küçük harf Türkçe büyütülür", () => {
     expect(wordNumber("AMPÜL").total).toBe(16);
