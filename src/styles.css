@@ -2203,3 +2203,12 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 /* VIP Oda geçici olarak servis dışı: düğme soluk, "Yakında" etiketi */
 .hub .hub-right .vip-hub.vip-closed { filter: grayscale(.55) brightness(.85); opacity: .8; }
 .vip-soon-tag { background: #455a64 !important; color: #fff !important; border: 1px solid #ffd54f; }
+/* Pratik sayfası: alçak yatay ekranda Başla düğmesi de ekrana sığsın */
+.page.menu.practice-page { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 8px; gap: 6px; }
+.page.menu.practice-page h1 { margin: 0; }
+.page.menu.practice-page > p.muted { margin: 2px auto 4px; max-width: 640px; width: auto; grid-column: 1 / -1; justify-self: center; align-self: center; text-align: center; line-height: 1.3; }
+.page.menu.practice-page .form { margin: 0; }
+@media (orientation: landscape) and (max-height: 430px) {
+  .page.menu.practice-page h1 { font-size: 1.6rem; }
+  .page.menu.practice-page > p.muted { font-size: .88rem; }
+}
