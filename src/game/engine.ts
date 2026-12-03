@@ -73,7 +73,7 @@ export interface HandResult {
   rackPoints?: number[];
   /** Bitirenin ikramiyesi. */
   bonus?: number;
-  reason: "finished" | "deckEmpty";
+  reason: "finished" | "deckEmpty" | "timeout";
 }
 
 /** Çevrilebilir mesaj parametreleri. */
@@ -114,6 +114,8 @@ export interface GameState {
   openNeed?: number;
   /** Kelime Düellosu (iki kişilik puan oyunu, src/game/duel.ts): taş çekme, atma, işleme yok. */
   duel?: boolean;
+  /** Düello: sıranın başladığı an (ms); hamle süresi bundan sayılır. */
+  turnAt?: number;
   /** Kelime Düellosu: arka arkaya pas/değiştir sayısı (oyun sonu için). */
   passes?: number;
 }

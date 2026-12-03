@@ -1,4 +1,5 @@
 import { BACK_EVENT } from "../backButton";
+import { DUEL_ENTRY, DUEL_MOVE_HOURS, DUEL_PRIZE } from "../economy/config";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -313,6 +314,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               // VIP Oda hizmet dışıyken yerinde Kelime Düellosu (iki kişilik, süresiz puan oyunu)
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
                 <span>⚔️ {t("duelTitle")}</span>
+                <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_ENTRY} /> → <Chips amount={DUEL_PRIZE} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelResumeTag")}` : t("duelHubSub")}</small></span>
               </button>
             )}
@@ -582,6 +584,7 @@ export function DuelSetup({ settings, onStart, onBack }: PracticeProps) {
           </select>
         </label>
       </div>
+      <p className="duel-fee">{t("entry")} <Chips amount={DUEL_ENTRY} /> → {t("toWinner")} <Chips amount={DUEL_PRIZE} /> · ⏳ {t("duelMoveLimit", { h: DUEL_MOVE_HOURS })}</p>
       <div className="duel-choices">
         <button type="button" className="primary big duel-bot" onClick={() => onStart({ ...s, name: s.name.trim() })}>🤖 {t("duelVsBot")}</button>
         <button type="button" className="big duel-random" disabled title={t("duelOnlineSoon")}>🎲 {t("duelVsRandom")}</button>

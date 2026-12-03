@@ -235,6 +235,8 @@ export interface DuelRecord {
   /** "won" | "lost" | "drawn"; teslim olunduysa resigned. */
   result: "won" | "lost" | "drawn";
   resigned?: boolean;
+  /** 36 saat içinde hamle yapılmadı. */
+  timedOut?: boolean;
   endedAt: number;
 }
 const DUEL_HISTORY_KEY = "wordokey.duelHistory";
@@ -269,6 +271,7 @@ export function recordDuel(state: GameState, resigned = false, level?: string) {
     them: state.players[1]?.points ?? 0,
     result: w === null ? "drawn" : w === 0 ? "won" : "lost",
     ...(resigned ? { resigned: true } : {}),
+    ...(state.lastResult?.reason === "timeout" ? { timedOut: true } : {}),
     endedAt: Date.now(),
   };
   write(DUEL_HISTORY_KEY, [rec, ...loadDuelHistory().filter((r) => r.id !== key)].slice(0, DUEL_HISTORY_MAX));

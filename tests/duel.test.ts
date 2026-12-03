@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Dictionary } from "../src/game/dictionary";
 import { setGameLang } from "../src/game/lang";
-import { DUEL_HAND, DUEL_OPEN_NEED, DUEL_STALL_PASSES, duelBotStep, duelEndTurn, duelExchange, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
+import { duelCheckTimeout, duelTimeLeft, DUEL_HAND, DUEL_OPEN_NEED, DUEL_STALL_PASSES, duelBotStep, duelEndTurn, duelExchange, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
 import type { GameState } from "../src/game/engine";
 
 setGameLang("tr");
@@ -124,5 +124,16 @@ describe("Kelime Düellosu", () => {
     // rakip eli açmadı: işlek yapamaz
     const r = opened.players[opened.current];
     expect(() => duelExtend(dict, opened, opened.table[0].id, "end", { tileIds: [r.rack[0].id] })).toThrow("mustOpenFirst");
+  });
+
+  it("36 saat hamle yapmayan kaybeder, rakibi kazanır", () => {
+    const s = newDuel(["A", "B"], [false, true], 19);
+    const me = s.current;
+    expect(duelCheckTimeout(s, s.turnAt! + 35 * 3600_000)).toBe(s);
+    expect(duelTimeLeft(s, s.turnAt! + 35 * 3600_000)).toBe(3600_000);
+    const over = duelCheckTimeout(s, s.turnAt! + 36 * 3600_000);
+    expect(over.phase).toBe("gameOver");
+    expect(over.lastResult?.reason).toBe("timeout");
+    expect(over.lastResult?.winner).toBe(me === 0 ? 1 : 0);
   });
 });
