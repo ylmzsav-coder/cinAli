@@ -306,7 +306,17 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_ENTRY} /> → <Chips amount={DUEL_PRIZE} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelResumeTag")}` : t("duelHubSub")}</small></span>
               </button>
-            {onWordNum && <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>}
+            {vipRoomOpen() ? (
+              <button type="button" className="big vip-hub caylak-hub" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>
+                <span>👑 {t("vipShort")}</span>
+                <span className="sosyete-tags vip-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span><span className="chat-text">{t("vipVoiceTag")}</span></small></span>
+              </button>
+            ) : (
+              <button type="button" className="big vip-hub caylak-hub vip-closed" aria-disabled="true" onClick={() => setToast(t("vipClosedToast"))}>
+                <span>👑 {t("vipShort")}</span>
+                <span className="sosyete-tags vip-tags"><small className="pro-tag vip-soon-tag">{t("vipClosedTag")}</small></span>
+              </button>
+            )}
           </div>
           {invite && onJoinInvite && (
             <div className="modal-bg">
@@ -387,19 +397,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <button type="button" className="big shop-hub" onClick={onShop}><CartIcon /> {t("shop")}</button>
             <button type="button" className="big rules-hub" onClick={onRules}>📖 {t("rules")}</button>
           </div>
-          {/* VIP Oda (tam sıra; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
+          {/* Kelimelerin Kök Değeri (tam sıra, ince; VIP Oda üstte Kelime Düellosu'nun yanında; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
             <div className="hub-row hub-row3 hub-util">
-            {vipRoomOpen() ? (
-              <button type="button" className="big vip-hub caylak-hub vip-util" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>
-                <span>👑 {t("vipShort")}</span>
-                <span className="sosyete-tags vip-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span><span className="chat-text">{t("vipVoiceTag")}</span></small></span>
-              </button>
-            ) : (
-              <button type="button" className="big vip-hub caylak-hub vip-closed vip-util" aria-disabled="true" onClick={() => setToast(t("vipClosedToast"))}>
-                <span>👑 {t("vipShort")}</span>
-                <span className="sosyete-tags vip-tags"><small className="pro-tag vip-soon-tag">{t("vipClosedTag")}</small></span>
-              </button>
-            )}
+            {onWordNum && <button type="button" className="big wordnum-hub wordnum-util" onClick={onWordNum}>{t("wordNumTitle")}</button>}
             {refillAt !== null && (refillAt <= now ? (refillFailed && (
               // Otomatik yükleme bağlantı yüzünden olmadıysa elle denenebilir
               <button type="button" className="gift big util-btn daily-top" onClick={async () => {
