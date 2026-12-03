@@ -2238,6 +2238,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Düello satırı tek düğme: tam genişlik */
 .hub-row.duel-row { grid-template-columns: minmax(0, 1fr) !important; }
 /* Düello düğmesinde Fifty Cent'teki iki oyuncu simgesi */
-.hub .duel-hub .duel-top { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
-.hub .duel-hub .player-ico { width: 1.35em; height: 1.35em; }
-.hub .duel-hub .duo-icons { gap: 4px; }
+.hub .duel-hub .duel-tag { display: inline-flex; align-items: center; gap: 6px; }
+.hub .duel-hub .duel-tag .player-ico { width: 1.6em; height: 1.6em; }
+.hub .duel-hub .duel-tag .duo-icons { gap: 2px; }
