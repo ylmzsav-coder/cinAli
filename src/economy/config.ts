@@ -31,20 +31,20 @@ export const CARLI_BUYUK_PRIZE = 4_000;
 /** Sosyete (ilk masa): giriş ve birinciye ödül. */
 export const USTA_ENTRY = 100;
 export const USTA_PRIZE = 400;
-/** Sosyete büyük masalar: 1.000 → 4.000, 10.000 → 40.000 */
+/** Sosyete büyük masalar: 1.000 → 4.000, 5.000 → 20.000 (10.000 giriş yalnızca Kelime Düellosu'nda) */
 export const SOSYETE_ORTA_ENTRY = 1_000;
 export const SOSYETE_ORTA_PRIZE = 4_000;
-export const SOSYETE_BUYUK_ENTRY = 10_000;
-export const SOSYETE_BUYUK_PRIZE = 40_000;
+export const SOSYETE_BUYUK_ENTRY = 5_000;
+export const SOSYETE_BUYUK_PRIZE = 20_000;
 /** Özel oda (2 kişi, herkese açık): giriş ve kazanana ödül. */
 export const OZEL_ENTRY = 100;
 export const OZEL_PRIZE = 200;
 /** Teke Tek orta giriş: giriş 1.000, kazanana 2.000. */
 export const OZEL_USTA_ENTRY = 1_000;
 export const OZEL_USTA_PRIZE = 2_000;
-/** Teke Tek en yüksek giriş: giriş 10.000, kazanana 20.000. */
-export const OZEL_BUYUK_ENTRY = 10_000;
-export const OZEL_BUYUK_PRIZE = 20_000;
+/** Fifty Cent en yüksek giriş: giriş 5.000, kazanana 10.000. */
+export const OZEL_BUYUK_ENTRY = 5_000;
+export const OZEL_BUYUK_PRIZE = 10_000;
 /** VIP Usta oda (2 kişi): giriş ve kazanana ödül. */
 export const VIP_USTA_ENTRY = 500;
 export const VIP_USTA_PRIZE = 1_000;
