@@ -2273,3 +2273,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub-right > .hub-toggles .close-corner .power-ico { width: 1.05em; height: 1.05em; }
 @media (max-height: 370px) { .hub-right > .hub-toggles .close-corner { height: 26px; font-size: 0.85rem !important; padding: 0 8px !important; } }
 .hub .hub-right .hub-util .vip-util { grid-column: 1 / -1; }
+/* Alt sıra: Kelimelerin Kök Değeri ince uzun, tam genişlik */
+.hub .hub-right .hub-util .wordnum-util { grid-column: 1 / -1; min-height: 0; padding: 4px 8px !important; }
