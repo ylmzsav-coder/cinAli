@@ -80,6 +80,7 @@ const fr: Messages = {
   duelPassAsk: "La pioche est vide. Passer ? Ton tour se termine.",
   duelHintMine: "À toi : place tes mots et touche Poser, ou ajoute des lettres aux mots de la table. Pas de mot ? Pioche une tuile, puis défausse-en une.",
   duelHintDrew: "Tu as pioché : pose des mots si tu veux, puis choisis une tuile et touche Jeter (ou fais-la glisser) ; ton tour passe.",
+  duelMultiNote: "💡 Tu peux jouer plusieurs duels à la fois ; les parties en cours sont dans Mon profil → Mes parties en cours.",
   duelTakeOpp: "Prendre",
   duelTieTitle: "Match nul",
   duelWinTitle: "{name} a gagné",

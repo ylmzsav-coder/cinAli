@@ -2246,3 +2246,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 @media (max-height: 420px) { .hub .hub-right .hub-util .wordnum-util { min-height: 34px; padding: 4px 10px !important; font-size: 1.05rem !important; } }
 /* Hata uyarısı kesilmesin: gerekirse iki satıra geçer */
 .okey .felt .hint.error { white-space: normal; overflow: visible; text-overflow: clip; }
+/* Düello odası: birden fazla oyun notu */
+.duel-lobby .duel-multi { margin: 6px 0 0; text-align: center; font-size: 0.82rem; font-weight: 700; color: #fff3c4; line-height: 1.3; }

@@ -80,6 +80,7 @@ const de: Messages = {
   duelPassAsk: "Der Stapel ist leer. Passen? Dein Zug endet.",
   duelHintMine: "Du bist dran: Wörter legen und auf Auslegen tippen oder an Wörter auf dem Tisch anlegen. Kein Wort? Einen Stein vom Stapel ziehen und dann einen abwerfen.",
   duelHintDrew: "Du hast gezogen: Lege Wörter aus, wenn du willst, dann wähle einen Stein und tippe auf Ablegen (oder zieh ihn dorthin); dann ist der Gegner dran.",
+  duelMultiNote: "💡 Du kannst mehrere Duelle gleichzeitig spielen; offene findest du unter Mein Profil → Meine aktiven Spiele.",
   duelTakeOpp: "Nehmen",
   duelTieTitle: "Unentschieden",
   duelWinTitle: "{name} hat gewonnen",
