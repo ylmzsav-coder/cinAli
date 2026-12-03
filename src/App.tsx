@@ -548,7 +548,6 @@ export function App() {
           settings={settings}
           onBack={() => setScreen("hub")}
           onStart={(s) => startDuel(s)}
-          onRematch={(opp, level) => startDuel({ ...settings, ...(level ? { level: level as Settings["level"] } : {}) }, opp)}
         />
       );
     case "practice":
@@ -623,6 +622,7 @@ export function App() {
       onPractice={() => setScreen("practice")}
       onDuel={openDuel}
       duelWaiting={!!loadParkedDuel() || (!!saved?.state.duel && saved.state.phase !== "gameOver")}
+      onDuelRematch={(opp, level) => startDuel({ ...settings, ...(level ? { level: level as Settings["level"] } : {}) }, opp)}
       onShop={() => { setShopBack("hub"); setScreen("shop"); }}
       onRules={() => setScreen("rules")}
       onWordNum={() => setScreen("wordnum")}
