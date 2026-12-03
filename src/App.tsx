@@ -547,10 +547,8 @@ export function App() {
         <DuelSetup
           settings={settings}
           onBack={() => setScreen("hub")}
-          onStart={(s) => {
-            changeSettings(s);
-            startDuel(s);
-          }}
+          onStart={(s) => startDuel(s)}
+          onRematch={(opp, level) => startDuel({ ...settings, ...(level ? { level: level as Settings["level"] } : {}) }, opp)}
         />
       );
     case "practice":

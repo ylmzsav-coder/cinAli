@@ -33,6 +33,7 @@ import { type TableInvite, blockPlayer, declineInvite, friendsStatus } from "../
 import { Avatar, MyStatsModal } from "./Profile";
 import { TopHatIcon } from "./TopHat";
 import { MicIcon } from "./MicIcon";
+import { DuelHistory } from "./DuelHistory";
 import { LeaderButtons, type LeaderKind, LeadersModal } from "./Leaders";
 
 interface HubProps {
@@ -536,43 +537,41 @@ export function Practice({ settings, onStart, onBack }: PracticeProps) {
 }
 
 /** Kelime Düellosu kurulumu: bilgisayara karşı (rastgele oyuncu çevrimiçi oyun açılınca). */
-export function DuelSetup({ settings, onStart, onBack }: PracticeProps) {
-  const [s, setS] = useState(settings);
+/**
+ * Kelime Düellosu odası: Fifty Cent gibi masa görünümü (yeşil çuha, Masadan ayrıl, oyuncu).
+ * Ad, rakip seviyesi ve oyun hızı sorulmaz: profildeki ad ve ayarlar kullanılır.
+ */
+export function DuelSetup({ settings, onStart, onBack, onRematch }: PracticeProps & { onRematch?: (opp: string, level?: string) => void }) {
   const st = loadDuelStats();
+  const [soon, setSoon] = useState(false);
+  const [history, setHistory] = useState(false);
+  const name = settings.name || t("defaultName");
   return (
-    <div className="page menu practice-page duel-page">
-      <button type="button" className="link back" onClick={onBack}>{t("back")}</button>
-      <h1>⚔️ {t("duelTitle")}</h1>
-      <p className="muted">{t("duelDesc")}</p>
-      <div className="form">
-        <label>
-          {t("yourName")}
-          <input value={s.name} placeholder={t("defaultName")} maxLength={12} onChange={(e) => setS({ ...s, name: e.target.value })} />
-        </label>
-        <label>
-          {t("opponentLevel")}
-          <select value={s.level} onChange={(e) => setS({ ...s, level: e.target.value as BotLevel })}>
-            <option value="kolay">{t("level_kolay")}</option>
-            <option value="orta">{t("level_orta")}</option>
-            <option value="zor">{t("level_zor")}</option>
-          </select>
-        </label>
-        <label>
-          {t("gameSpeed")}
-          <select value={s.speed} onChange={(e) => setS({ ...s, speed: e.target.value as Settings["speed"] })}>
-            <option value="yavas">{t("speed_yavas")}</option>
-            <option value="normal">{t("speed_normal")}</option>
-            <option value="hizli">{t("speed_hizli")}</option>
-          </select>
-        </label>
+    <div className="lobby ozel-lobby duel-lobby">
+      <div className="lobby-felt">
+        <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
+        <div className="seat-top vip-search-seat"><span className="vip-radar small" aria-hidden><span>⚔️</span></span> {t("duelTitle")} · {t("duelTwoPlayers")}</div>
+        <div className="lobby-me">
+          <Avatar name={name} seat={0} size="md" vip={wallet.isVip()} rate={myRate().rate} />
+          <span>{name}</span>
+        </div>
+        <div className="lobby-panel">
+          <div className="lobby-info">
+            <div className="vip-chat-tag">⏳ {t("duelMoveLimit", { h: DUEL_MOVE_HOURS })}</div>
+            <div className="vip-single duel-single">{t("entry")} <Chips amount={DUEL_ENTRY} /> → {t("toWinner")} <Chips amount={DUEL_PRIZE} /></div>
+            <div className="two-choices">
+              <button type="button" className="primary duel-random" aria-disabled="true" onClick={() => setSoon(true)}>🎲 {t("tpRandom")}</button>
+              <button type="button" className="duel-history-open" onClick={() => setHistory(true)}>📜 {t("duelHistory")}</button>
+              <button type="button" className="duel-bot" onClick={() => onStart(settings)}>🤖 {t("tpBot")}</button>
+            </div>
+            {soon && <p className="duel-soon">{t("duelOnlineSoon")}</p>}
+            {st.played > 0 && <p className="duel-record">📊 {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}
+          </div>
+        </div>
       </div>
-      <p className="duel-fee">{t("entry")} <Chips amount={DUEL_ENTRY} /> → {t("toWinner")} <Chips amount={DUEL_PRIZE} /> · ⏳ {t("duelMoveLimit", { h: DUEL_MOVE_HOURS })}</p>
-      <div className="duel-choices">
-        <button type="button" className="primary big duel-bot" onClick={() => onStart({ ...s, name: s.name.trim() })}>🤖 {t("duelVsBot")}</button>
-        <button type="button" className="big duel-random" disabled title={t("duelOnlineSoon")}>🎲 {t("duelVsRandom")}</button>
-      </div>
-      <p className="muted small duel-soon">{t("duelOnlineSoon")}</p>
-      {st.played > 0 && <p className="duel-record">📊 {t("duelStats")}: {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}
+      {history && onRematch && (
+        <DuelHistory onClose={() => setHistory(false)} busy={false} onRematch={(r) => { setHistory(false); onRematch(r.opp, r.level); }} />
+      )}
     </div>
   );
 }

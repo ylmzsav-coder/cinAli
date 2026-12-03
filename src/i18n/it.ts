@@ -32,6 +32,7 @@ const it: Messages = {
   duelRematch: "Rivincita",
   duelTitle: "Duello di parole",
   duelHubSub: "2 giocatori · 36 ore a mossa",
+  duelTwoPlayers: "2 giocatori",
   "log.duelTimeout": "{name} non ha mosso entro {h} ore.",
   duelRefund: "Pareggio: il tuo ingresso di {n} fiches è stato restituito.",
   duelPrizeWon: "+{n} fiches aggiunte al tuo salvadanaio.",

@@ -33,6 +33,7 @@ const tr = {
   duelRematch: "Rövanş",
   duelTitle: "Kelime Düellosu",
   duelHubSub: "2 kişilik · hamle 36 saat",
+  duelTwoPlayers: "2 kişilik",
   "log.duelTimeout": "{name} {h} saat içinde hamle yapmadı.",
   duelRefund: "Berabere: {n} çip giriş ücretin iade edildi.",
   duelPrizeWon: "+{n} çip kumbarana eklendi.",

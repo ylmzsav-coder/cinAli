@@ -32,6 +32,7 @@ const fr: Messages = {
   duelRematch: "Revanche",
   duelTitle: "Duel de mots",
   duelHubSub: "2 joueurs · 36 h par coup",
+  duelTwoPlayers: "2 joueurs",
   "log.duelTimeout": "{name} n'a pas joué en {h} heures.",
   duelRefund: "Égalité : ta mise de {n} jetons a été remboursée.",
   duelPrizeWon: "+{n} jetons ajoutés à ta tirelire.",
