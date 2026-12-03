@@ -141,13 +141,11 @@ export interface ProfileDuels {
   onNew: () => void;
 }
 
-export function MyStatsModal({ name, onClose, onJoin, gender: genderProp, onGender: onGenderProp, settings: settingsProp, onSettings: onSettingsProp, standalone = false, duels }: { duels?: ProfileDuels; name: string; onClose: () => void; onJoin?: (code: string) => void; gender?: "erkek" | "kadin"; onGender?: (g: "erkek" | "kadin") => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean }) {
+export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, onSettings: onSettingsProp, standalone = false, duels }: { duels?: ProfileDuels; name: string; onClose: () => void; onJoin?: (code: string) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean }) {
   // Oyun masasından açılınca ayarlar doğrudan kaydedilir ve uygulamaya olayla bildirilir
   const [localSettings, setLocalSettings] = useState<Settings>(() => settingsProp ?? loadSettings());
   const settings = settingsProp ?? (standalone ? localSettings : undefined);
   const onSettings = onSettingsProp ?? (standalone ? (s: Settings) => { setLocalSettings(s); saveSettings(s); window.dispatchEvent(new CustomEvent(SETTINGS_EVENT)); } : undefined);
-  const gender = genderProp ?? (standalone ? settings?.gender : undefined);
-  const onGender = onGenderProp ?? (standalone && onSettings && settings ? (g: "erkek" | "kadin") => onSettings({ ...settings, gender: g }) : undefined);
   const s = loadStats();
   const [editName, setEditName] = useState(false);
   const [duelList, setDuelList] = useState<"active" | "done" | null>(null);
@@ -186,18 +184,12 @@ export function MyStatsModal({ name, onClose, onJoin, gender: genderProp, onGend
             </button>
           )}
           {wallet.isVip() && <div className="vip-badge-line">👑 {t("vipBadge")}{wallet.snapshot.vipUntil && wallet.snapshot.vipUntil > Date.now() ? ` · ${t("vipUntilDate", { date: new Date(wallet.snapshot.vipUntil).toLocaleDateString(uiLocale()) })}` : ""}</div>}
-          {(onGender || duels) && (
+          {duels && (
             <div className="profile-duel-row">
               {duels && (
                 <button type="button" className="profile-duel-btn pd-active" onClick={() => setDuelList("active")}>
                   ▶ {t("duelActive")}{duels.active.length > 0 && <span className="pd-count">{duels.active.length}</span>}
                 </button>
-              )}
-              {onGender && (
-                <div className="gender-toggle" role="radiogroup" aria-label={t("genderLabel")}>
-                  <button type="button" role="radio" aria-checked={gender === "kadin"} className={gender === "kadin" ? "on" : ""} onClick={() => onGender("kadin")}>👩 {t("genderF")}</button>
-                  <button type="button" role="radio" aria-checked={gender === "erkek"} className={gender === "erkek" ? "on" : ""} onClick={() => onGender("erkek")}>👨 {t("genderM")}</button>
-                </div>
               )}
               {duels && <button type="button" className="profile-duel-btn pd-done" onClick={() => setDuelList("done")}>📜 {t("duelHistory")}</button>}
             </div>

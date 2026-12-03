@@ -291,7 +291,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {vipTerms && <VipTermsModal onAccept={() => { setVipTerms(false); setVipLobby(true); }} onClose={() => setVipTerms(false)} onRead={() => { setVipTerms(false); onTerms(); }} onPrivacy={() => { setVipTerms(false); onPrivacy(); }} onCommunity={() => { setVipTerms(false); onCommunity(); }} />}
           {vipOpen && <VipModal onClose={() => setVipOpen(false)} onSubscribed={() => setTimeout(() => { setVipOpen(false); openVipLobby(); }, 1200)} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onJoin={onJoinInvite}
-            gender={settings.gender} onGender={(g) => onSettings({ ...settings, gender: g })}
             settings={settings} onSettings={onSettings}
             duels={{ active: activeDuels ?? [], onOpen: (seed) => { setStatsOpen(false); onResumeDuel?.(seed); },
               onRematch: (opp, level) => { setStatsOpen(false); onDuelRematch?.(opp, level); },

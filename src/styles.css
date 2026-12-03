@@ -2326,3 +2326,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .profile-duel-row { gap: 4px; max-width: 100%; }
 .profile-duel-row .gender-toggle button, .profile-duel-row .profile-duel-btn { font-size: 0.68rem; padding: 3px 7px; }
 .profile-duel-row .pd-count { font-size: 0.68rem; padding: 0 5px; }
+/* Kadın/Erkek kaldırıldı: iki düello düğmesi rahat ölçüde */
+.profile-duel-row { gap: 8px; }
+.profile-duel-row .profile-duel-btn { font-size: 0.82rem; padding: 5px 14px; }
+.profile-duel-row .pd-count { font-size: 0.78rem; padding: 0 6px; }
