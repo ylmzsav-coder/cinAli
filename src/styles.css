@@ -2127,8 +2127,8 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
   .page.menu.practice-page > p.muted { font-size: .88rem; }
 }
 /* Kelime Düellosu: menü düğmesi, kurulum sayfası, Değiştir/Pas kutusu */
-.hub .hub-right .duel-hub { background: linear-gradient(180deg, #7e57c2, #4527a0) !important; color: #fff !important; border: 1px solid #311b92; }
-.duel-tag { background: #ffd54f !important; color: #311b92 !important; }
+.hub .hub-right .duel-hub { background: linear-gradient(180deg, #6b8e3f, #3d5c22) !important; color: #fff !important; border: 2px solid #b5d17a !important; }
+.duel-tag { background: #ffd54f !important; color: #1e3315 !important; }
 .duel-choices { display: flex; gap: 10px; justify-content: center; flex-wrap: nowrap; grid-column: 1 / -1; width: 100%; max-width: 680px; margin: 0 auto; }
 .duel-choices button { flex: 1 1 200px; max-width: 320px; }
 .duel-choices .duel-random:disabled { opacity: .55; }
