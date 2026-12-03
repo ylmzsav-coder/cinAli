@@ -8,7 +8,7 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react"
 import { CartIcon } from "./CartIcon";
 import { BOT_PROFILES, BotLevel, botStep } from "../game/bot";
 import { Dictionary } from "../game/dictionary";
-import { duelBotStep, duelCheckTimeout, duelTimeLeft, duelCanExtend, duelNeedOf, duelEndTurn, duelExtend, duelOpen, duelPass, duelDraw, duelDiscard, duelAutoMove } from "../game/duel";
+import { duelBotStep, duelCheckTimeout, duelTimeLeft, duelCanExtend, duelNeedOf, duelEndTurn, duelExtend, duelOpen, duelPass, duelDraw, duelDiscard, duelAutoMove, duelTake } from "../game/duel";
 import { openNeedOf,
   GameError,
   GameState,
@@ -794,7 +794,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     void act(() => duelPass(state), { type: "drawDeck" }, undefined, "drop");
   };
   const drawDeck = () => void act(() => (state.duel ? duelDraw(state) : drawFromDeck(state)), { type: "drawDeck" }, undefined, "drop");
-  const drawTake = () => void act(() => drawFromDiscard(state), { type: "drawDiscard" }, undefined, "drop");
+  const drawTake = () => void act(() => (state.duel ? duelTake(state) : drawFromDiscard(state)), { type: "drawDiscard" }, undefined, "drop");
 
   // ---- Kelimeye harf eklenince genel toplam kısa bir süre parlar (yeni değer yerinde yazılır) ----
   const prevTotalsRef = useRef<Map<number, number> | null>(null);
@@ -1103,9 +1103,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           {tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}
         </div>
         <div className="topbar-center">
-          {duel && onDuelRematch && (
-            <button type="button" className="duel-history-btn" onClick={() => setHistoryOpen(true)}>📜 {t("duelHistory")}</button>
-          )}
           {onLeave && !handOver && (
             <button type="button" className="quit-btn" onClick={askQuit}><svg className="door-ico" viewBox="0 0 40 56" aria-hidden>
                 {/* siyah kapı: kasa, iki panel, kulp */}
@@ -1170,14 +1167,14 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       <div className="board">
         <aside className="side side-left">
           {!duo && renderOpp(3)}
-          {/* Soldaki oyuncunun attığı taş: dokun ya da ıstakaya sürükle (düelloda taş alma yok) */}
-          {!duel && <button type="button" className={`take ${nudgeDraw && discardTop ? "nudge" : ""}`} disabled={!(canDraw && discardTop)}
+          {/* Soldaki (düelloda rakibin) attığı taş: dokun ya da ıstakaya sürükle */}
+          <button type="button" className={`take ${nudgeDraw && discardTop ? "nudge" : ""}`} disabled={!(canDraw && discardTop)}
             onClick={() => !suppressClickRef.current && drawTake()}
             onPointerDown={(e) => canDraw && discardTop && startDrag(e, "take", [])}
-            aria-label={t("takeLeft")}>
+            aria-label={duel ? t("duelTakeOpp") : t("takeLeft")}>
             {discardTop ? <TileView tile={discardTop} /> : <span className="slot slot-lg" />}
-            <span className="small">{t("takeLeft")}</span>
-          </button>}
+            <span className="small">{duel ? t("duelTakeOpp") : t("takeLeft")}</span>
+          </button>
         </aside>
 
         <main className="felt">
