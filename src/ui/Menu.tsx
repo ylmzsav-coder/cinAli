@@ -239,6 +239,25 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             </button>
           </div>
           <LeaderButtons onOpen={setLeaders} />
+          {/* Çip bitince: yükleme süresi "Başarı oranı en yüksekler" düğmesinin altında */}
+          <div className="refill-slot">
+              {refillAt !== null && (refillAt <= now ? (refillFailed && (
+                // Otomatik yükleme bağlantı yüzünden olmadıysa elle denenebilir
+                <button type="button" className="gift big refill-btn" onClick={async () => {
+                  try {
+                    await wallet.claimRefill();
+                    setRefillFailed(false);
+                    setToast(t("refillToast", { n: REFILL_CHIPS, games: Math.floor(REFILL_CHIPS / (tableById("caylak25")?.entry ?? 25)) }));
+                  } catch (e) {
+                    setToast(errorText(e));
+                  }
+                }}>
+                  {t("refillClaim", { n: REFILL_CHIPS })}
+                </button>
+              )) : (
+                <p className="muted refill-wait refill-left">{t("refillWait", { n: REFILL_CHIPS, t: refillLeft(refillAt - now) })}</p>
+              ))}
+          </div>
           {leaders && <LeadersModal kind={leaders} name={settings.name || t("defaultName")} onClose={() => setLeaders(null)} />}
           {sosyeteOpen && (
             <SosyeteLobby name={settings.name || t("defaultName")} onClose={() => setSosyeteOpen(false)}
@@ -400,22 +419,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Kelimelerin Kök Değeri (tam sıra, ince; VIP Oda üstte Kelime Düellosu'nun yanında; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
             <div className="hub-row hub-row3 hub-util">
             {onWordNum && <button type="button" className="big wordnum-hub wordnum-util" onClick={onWordNum}>{t("wordNumTitle")}</button>}
-            {refillAt !== null && (refillAt <= now ? (refillFailed && (
-              // Otomatik yükleme bağlantı yüzünden olmadıysa elle denenebilir
-              <button type="button" className="gift big util-btn daily-top" onClick={async () => {
-                try {
-                  await wallet.claimRefill();
-                  setRefillFailed(false);
-                  setToast(t("refillToast", { n: REFILL_CHIPS, games: Math.floor(REFILL_CHIPS / (tableById("caylak25")?.entry ?? 25)) }));
-                } catch (e) {
-                  setToast(errorText(e));
-                }
-              }}>
-                {t("refillClaim", { n: REFILL_CHIPS })}
-              </button>
-            )) : (
-              <p className="muted refill-wait">{t("refillWait", { n: REFILL_CHIPS, t: refillLeft(refillAt - now) })}</p>
-            ))}
             </div>
         </div>
       </div>
