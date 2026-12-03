@@ -80,6 +80,8 @@ const it: Messages = {
   duelPassAsk: "Il mazzo è vuoto. Passare? Il tuo turno finisce.",
   duelHintMine: "Tocca a te: disponi le parole e tocca Apri, oppure aggiungi lettere alle parole sul tavolo. Nessuna parola? Pesca una tessera dal mazzo, poi scartane una.",
   duelHintDrew: "Hai pescato: apri parole se vuoi, poi scegli una tessera e tocca Scarta (o trascinala lì); il turno passa.",
+  duelHintDeckOut: "Il mazzo è finito: puoi posare parole o aggiungere lettere alle parole sul tavolo. Se non puoi muovere, tocca PASSA; quando entrambi passano di seguito, la partita finisce.",
+  duelHintNoMove: "Il mazzo è finito e con le tue tessere non c'è né parola né aggiunta possibile. Tocca PASSA: se nemmeno l'avversario può muovere, la partita finisce subito.",
   duelMultiNote: "💡 Puoi giocare più duelli insieme; quelli in sospeso sono in Il mio profilo → Le mie partite attive.",
   duelTakeOpp: "Prendi",
   duelTieTitle: "Pareggio",

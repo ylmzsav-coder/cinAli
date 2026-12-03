@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Dictionary } from "../src/game/dictionary";
 import { setGameLang } from "../src/game/lang";
-import { DUEL_BOT_OPEN_TURN, duelCheckTimeout, duelTimeLeft, DUEL_HAND, DUEL_OPEN_NEED, duelBotStep, duelEndTurn, duelDraw, duelDiscard, duelTake, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
+import { DUEL_BOT_OPEN_TURN, duelCheckTimeout, duelTimeLeft, DUEL_HAND, DUEL_OPEN_NEED, duelBotStep, duelEndTurn, duelDraw, duelDiscard, duelTake, duelExtend, duelOpen, duelPass, newDuel, duelHasMove } from "../src/game/duel";
 import type { GameState } from "../src/game/engine";
 
 setGameLang("tr");
@@ -213,5 +213,32 @@ describe("düello bildirimleri", () => {
     const end = duelCheckTimeout(s, ready + H, ready, s.current);
     expect(end.phase).toBe("gameOver");
     expect(end.lastResult?.winner).toBe(1);
+  });
+});
+
+describe("deste bitince", () => {
+  it("hamlesi olmayan oyuncu Pas'a basar; rakibin de hamlesi yoksa oyun hemen biter", () => {
+    let s = newDuel(["Sen", "Rakip"], [false, true], 77);
+    const g = structuredClone(s);
+    for (const q of g.players) q.opened = true;
+    // İki oyuncuya da kelime kurulamayan taşlar, deste boş, masada kelime yok
+    const pick = (L: string) => g.deck.splice(g.deck.findIndex((t) => t.letter === L), 1)[0];
+    g.deck.push(...g.players[0].rack, ...g.players[1].rack);
+    g.players[0].rack = ["Ğ", "Ğ"].map(pick);
+    g.players[1].rack = ["J", "Ğ"].map(pick).filter(Boolean);
+    g.deck = [];
+    g.current = 0;
+    s = g;
+    expect(duelHasMove(dict, s, 0)).toBe(false);
+    s = duelPass(s);
+    expect(s.current).toBe(1);
+    expect(s.phase).toBe("play");
+    s = duelBotStep(dict, s, "orta");
+    expect(s.phase).toBe("gameOver");
+  });
+
+  it("kelime kurabilen oyuncunun hamlesi var sayılır", () => {
+    const s = withRack(newDuel(["Sen", "Rakip"], [false, true], 78), ["E", "V"]);
+    expect(duelHasMove(dict, s, s.current)).toBe(true);
   });
 });

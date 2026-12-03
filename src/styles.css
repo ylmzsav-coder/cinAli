@@ -2261,3 +2261,9 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .turn-badge.pd-turn { top: -8px; right: -6px; min-width: 20px; height: 20px; font-size: 0.72rem; }
 @keyframes turn-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .turn-badge { animation: none; } }
+
+/* Düello: deste bitti ve hamle kalmadı: PAS düğmesi dikkat çeker */
+.rack-discard.duel-swap.pass-now { border-color: #ffd54f; box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.55), 0 0 18px rgba(255, 213, 79, 0.7); animation: pass-pulse 1.2s ease-in-out infinite; }
+@keyframes pass-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .rack-discard.duel-swap.pass-now { animation: none; } }
+.okey .felt .hint.wrap { white-space: normal; text-overflow: clip; overflow: visible; color: #ffe082; font-weight: 700; }

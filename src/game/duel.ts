@@ -16,7 +16,7 @@
  * - Deste bitince çekilecek taş kalmaz: oyun, bir oyuncu ıstakasını bitirene ya da iki oyuncu
  *   arka arkaya pas geçene kadar sürer. En çok puanı toplayan kazanır; eşitse berabere.
  */
-import { Dictionary } from "./dictionary";
+import { Dictionary, MIN_PLAY_LENGTH } from "./dictionary";
 import { GameError, GameState, PlacedTile, WordSpec, buildWord, newGame, nextIndex, placedValue, wordString } from "./engine";
 import { BOT_PROFILES, BotLevel, candidateWords, findExtension, jokersNeeded, planOpening, poolOf, specFor, vocabularyFor } from "./bot";
 import { DictWord } from "./dictionary";
@@ -229,6 +229,20 @@ function afterPass(state: GameState): GameState {
   state.passes = (state.passes ?? 0) + 1;
   if ((state.deck.length === 0 && state.passes >= state.players.length) || state.passes >= DUEL_STALL_PASSES) return endDuel(state);
   return nextTurn(state);
+}
+
+/**
+ * Oyuncunun elindeki taşlarla yapabileceği bir hamle var mı (bütün sözlükle): kelime açma
+ * (açmadıysa eşiği karşılayan takım) ya da yerdeki bir kelimeye harf işleme.
+ * Deste bitince "yapacak hamlen kalmadı, Pas'a bas" uyarısı için.
+ */
+export function duelHasMove(dict: Dictionary, state: GameState, i: number): boolean {
+  const p = state.players[i];
+  if (!p.rack.length) return false;
+  const min = Math.max(MIN_PLAY_LENGTH, state.minWord ?? 0);
+  if (duelCanExtend(state, i) && findExtension(dict, state, p.rack, 2, 0)) return true;
+  if (p.opened || !duelNeedOf(state)) return candidateWords(dict.entries, p.rack).some((w) => w.len >= min && !!specFor(w.word, p.rack));
+  return !!planOpening(dict.entries, p.rack, 5, "cok", duelNeedOf(state));
 }
 
 /** Pas (yalnızca deste bitince; destede taş varken önce taş çekilir): sıra rakibe geçer. */

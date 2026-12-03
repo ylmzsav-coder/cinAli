@@ -80,6 +80,8 @@ const es: Messages = {
   duelPassAsk: "El mazo está vacío. ¿Pasar? Tu turno termina.",
   duelHintMine: "Tu turno: ordena tus palabras y toca Abrir, o añade letras a las palabras de la mesa. ¿Sin palabras? Roba una ficha del mazo y luego descarta una.",
   duelHintDrew: "Has robado: abre palabras si quieres, luego elige una ficha y toca Descartar (o arrástrala allí); pasa el turno.",
+  duelHintDeckOut: "El mazo se acabó: puedes poner palabras o añadir letras a las de la mesa. Si no puedes jugar, toca PASAR; cuando ambos pasan seguidos, la partida termina.",
+  duelHintNoMove: "El mazo se acabó y con tus fichas no hay palabra ni añadido posible. Toca PASAR: si el rival tampoco puede jugar, la partida termina enseguida.",
   duelMultiNote: "💡 Puedes jugar varios duelos a la vez; los pendientes están en Mi perfil → Mis partidas activas.",
   duelTakeOpp: "Tomar",
   duelTieTitle: "Empate",

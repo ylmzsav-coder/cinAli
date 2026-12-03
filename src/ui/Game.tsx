@@ -8,7 +8,7 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react"
 import { CartIcon } from "./CartIcon";
 import { BOT_PROFILES, BotLevel, botStep } from "../game/bot";
 import { Dictionary } from "../game/dictionary";
-import { duelBotStep, duelCheckTimeout, duelTimeLeft, duelCanExtend, duelNeedOf, duelEndTurn, duelExtend, duelOpen, duelPass, duelDraw, duelDiscard, duelAutoMove, duelTake } from "../game/duel";
+import { duelHasMove, duelBotStep, duelCheckTimeout, duelTimeLeft, duelCanExtend, duelNeedOf, duelEndTurn, duelExtend, duelOpen, duelPass, duelDraw, duelDiscard, duelAutoMove, duelTake } from "../game/duel";
 import { openNeedOf,
   GameError,
   GameState,
@@ -1040,7 +1040,13 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const seatLabel = (i: number) => t(duo || i === 2 ? "seat_across" : i === 3 ? "seat_left" : "seat_right");
 
   let hint = "";
-  if (duel) hint = canPlay ? (state.drew ? t("duelHintDrew") : state.turnPlays ? t("duelHintAfter") : !me.opened && duelNeedOf(state) ? t("duelHintOpen", { need: duelNeedOf(state) }) : t("duelHintMine")) : active ? t("hintOther", { name: state.players[state.current].name }) : "";
+  // Düello: deste bitti; elindeki taşlarla hamle kalmadıysa Pas'a basması söylenir (iki pas: oyun biter)
+  const duelDeckOut = !!duel && !state.deck.length && !state.drew && !state.turnPlays && state.phase === "play";
+  const duelNoMove = useMemo(
+    () => duelDeckOut && canPlay && !duelHasMove(dict, state, ME),
+    [duelDeckOut, canPlay, dict, state], // eslint-disable-line react-hooks/exhaustive-deps
+  );
+  if (duel) hint = canPlay ? (duelDeckOut ? (duelNoMove ? t("duelHintNoMove") : t("duelHintDeckOut")) : state.drew ? t("duelHintDrew") : state.turnPlays ? t("duelHintAfter") : !me.opened && duelNeedOf(state) ? t("duelHintOpen", { need: duelNeedOf(state) }) : t("duelHintMine")) : active ? t("hintOther", { name: state.players[state.current].name }) : "";
   else if (state.phase === "draw" && state.current === ME) hint = t("hintDraw");
   else if (canPlay) hint = me.opened ? t("hintPlayOpened") : t("hintPlayClosed", { n: openNeedOf(state) });
   else if (state.phase === "draw" || state.phase === "play") hint = t("hintOther", { name: state.players[state.current].name });
@@ -1178,7 +1184,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         </aside>
 
         <main className="felt">
-          <div className={`hint ${message?.error ? "error" : ""}`} role="status">{message?.text ?? hint}</div>
+          <div className={`hint ${message?.error ? "error" : ""}${!message && duelDeckOut && canPlay ? " wrap" : ""}`} role="status">{message?.text ?? hint}</div>
           <section className="table" aria-label={t("tableAria")}>
             {state.table.length === 0 && <div className="empty">{t("noWordsYet")}</div>}
             {state.table.map((w) => {
@@ -1391,7 +1397,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           </section>
           {/* Düello: taş çektiyse (ya da çekebilecekken) At; çekmeden işlek/açma yaptıysa Bitir; deste bittiyse Pas */}
           {duel && (state.turnPlays && !state.drew || !state.drew && !state.deck.length) ? (
-            <button type="button" className={`rack-discard duel-swap ${canPlay ? "ready" : ""}`} disabled={!canPlay} onClick={duelEndOrPass}>
+            <button type="button" className={`rack-discard duel-swap ${canPlay ? "ready" : ""}${canPlay && duelNoMove ? " pass-now" : ""}`} disabled={!canPlay} onClick={duelEndOrPass}>
               <span className="rack-discard-arrow" aria-hidden>{state.turnPlays ? "✅" : "⏭"}</span>
               <span className="rack-discard-word">{state.turnPlays ? t("duelEndTurn") : t("duelPass")}</span>
             </button>

@@ -80,6 +80,8 @@ const pt: Messages = {
   duelPassAsk: "O monte está vazio. Passar? Sua vez termina.",
   duelHintMine: "Sua vez: arrume suas palavras e toque em Abrir, ou acrescente letras às palavras da mesa. Sem palavras? Compre uma peça do monte e depois descarte uma.",
   duelHintDrew: "Você comprou: abra palavras se quiser, depois escolha uma peça e toque em Descartar (ou arraste-a até lá); a vez passa.",
+  duelHintDeckOut: "O monte acabou: você pode colocar palavras ou acrescentar letras às da mesa. Se não puder jogar, toque em PASSAR; quando os dois passam seguidos, o jogo termina.",
+  duelHintNoMove: "O monte acabou e com suas peças não há palavra nem acréscimo possível. Toque em PASSAR: se o adversário também não puder jogar, o jogo termina na hora.",
   duelMultiNote: "💡 Você pode jogar vários duelos ao mesmo tempo; os pendentes ficam em Meu perfil → Meus jogos ativos.",
   duelTakeOpp: "Pegar",
   duelTieTitle: "Empate",
