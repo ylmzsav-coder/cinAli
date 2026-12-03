@@ -1,4 +1,5 @@
 import { BACK_EVENT } from "../backButton";
+import { DuelHistory } from "./DuelHistory";
 import type { VoiceControl } from "../online/voice";
 import { VoiceButton } from "./Voice";
 import { TeaGlass } from "./GiftIcon";
@@ -166,6 +167,8 @@ interface Props {
   onLeave?: () => void;
   /** Kelime Düellosu: "Oyundan çık" oyunu silmez, kenara alır (odaya girince kaldığı yerden açılır). */
   onSuspend?: () => void;
+  /** Kelime Düellosu: "Biten oyunlarım" listesinden aynı rakiple yeni oyun. */
+  onDuelRematch?: (opp: string, level?: string) => void;
   /** Oyundan mağazayı aç (yerel oyunda). */
   onShop?: () => void;
   /** Çipli masa adı (pratikte boş). */
@@ -191,7 +194,7 @@ interface Props {
 /** Oyun bitince yeni oyuna kadar bekleme (sn). */
 export const AUTO_NEXT_SECONDS = 5;
 
-export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onSuspend, onShop, tableName, carry, tableId, vipSeats = [], seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
+export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onSuspend, onDuelRematch, onShop, tableName, carry, tableId, vipSeats = [], seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
   // Başarı oranı rozetleri: sizinki her zaman (güncel), çevrimiçi rakiplerinki sunucudan
   const rates = state.players.map((p, i) => (i === ME && !p.isBot ? myRate().rate : seatRates?.[i] ?? null));
   const chipsTotals = state.players.map((p, i) => (i === ME && !p.isBot ? myChipsWon() : seatChips?.[i] ?? null));
@@ -823,6 +826,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     return () => window.removeEventListener(BACK_EVENT, onBack);
   });
   const [surrenderAsk, setSurrenderAsk] = useState(false);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   // ---- Kelime anlamı: yerdeki kelimeye dokununca Vikisözlük'ten ----
   const [meaning, setMeaning] = useState<{ word: string; status: "loading" | "ok" | "none" | "error"; data?: Meaning } | null>(null);
@@ -1085,6 +1089,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           {tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{tableId?.startsWith("vip") && "👑 "}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}
         </div>
         <div className="topbar-center">
+          {duel && onDuelRematch && (
+            <button type="button" className="duel-history-btn" onClick={() => setHistoryOpen(true)}>📜 {t("duelHistory")}</button>
+          )}
           {onLeave && !handOver && (
             <button type="button" className="quit-btn" onClick={askQuit}><svg className="door-ico" viewBox="0 0 40 56" aria-hidden>
                 {/* siyah kapı: kasa, iki panel, kulp */}
@@ -1394,6 +1401,14 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         </div>
       )}
 
+      {historyOpen && onDuelRematch && (
+        <DuelHistory
+          onClose={() => setHistoryOpen(false)}
+          busy={!handOver}
+          onRematch={(r) => { setHistoryOpen(false); onDuelRematch(r.opp, r.level); }}
+        />
+      )}
+
       {surrenderAsk && onLeave && (
         <div className="modal-bg" onClick={() => setSurrenderAsk(false)}>
           <div className="modal quit-modal" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={t("surrenderTitle")}>
@@ -1513,6 +1528,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               // Kelime Düellosu: rövanş (aynı rakiple yeni oyun) ya da menü; otomatik yeni oyun yok
               <div className="modal-actions">
                 {onContinue && <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("duelRematch")}</button>}
+                {onDuelRematch && <button type="button" className="next-leave" onClick={() => setHistoryOpen(true)}>📜 {t("duelHistory")}</button>}
                 <button type="button" className="next-leave" onClick={onNewGame}>{t("menu")}</button>
               </div>
             ) : state.phase === "gameOver" ? (

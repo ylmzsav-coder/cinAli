@@ -225,7 +225,28 @@ export function loadDuelStats(): DuelStats {
   return { played: 0, won: 0, lost: 0, drawn: 0, bestScore: 0, ...(read<Partial<DuelStats>>(DUEL_KEY) ?? {}) };
 }
 /** Biten düelloyu çeteleye bir kez işler (oyuncu 0 = siz). */
-export function recordDuel(state: GameState, resigned = false) {
+/** Biten düello kaydı ("Biten oyunlarım" listesi). */
+export interface DuelRecord {
+  id: string;
+  opp: string;
+  level?: string;
+  me: number;
+  them: number;
+  /** "won" | "lost" | "drawn"; teslim olunduysa resigned. */
+  result: "won" | "lost" | "drawn";
+  resigned?: boolean;
+  endedAt: number;
+}
+const DUEL_HISTORY_KEY = "wordokey.duelHistory";
+const DUEL_HISTORY_MAX = 100;
+export const loadDuelHistory = (): DuelRecord[] => read<DuelRecord[]>(DUEL_HISTORY_KEY) ?? [];
+/** Seçilen kayıtları siler (ids verilmezse hepsini). */
+export function deleteDuelHistory(ids?: string[]) {
+  const keep = ids ? loadDuelHistory().filter((r) => !ids.includes(r.id)) : [];
+  write(DUEL_HISTORY_KEY, keep);
+}
+
+export function recordDuel(state: GameState, resigned = false, level?: string) {
   // Teslim olunan düello bitmemiş olsa da yenilgi sayılır
   if (!state.duel || (!resigned && (state.phase !== "gameOver" || !state.lastResult))) return;
   const done = read<string[]>(DUEL_DONE_KEY) ?? [];
@@ -240,6 +261,17 @@ export function recordDuel(state: GameState, resigned = false) {
   s.bestScore = Math.max(s.bestScore, state.players[0].points ?? 0);
   write(DUEL_KEY, s);
   write(DUEL_DONE_KEY, [...done.slice(-200), key]);
+  const rec: DuelRecord = {
+    id: key,
+    opp: state.players[1]?.name ?? "",
+    level,
+    me: state.players[0].points ?? 0,
+    them: state.players[1]?.points ?? 0,
+    result: w === null ? "drawn" : w === 0 ? "won" : "lost",
+    ...(resigned ? { resigned: true } : {}),
+    endedAt: Date.now(),
+  };
+  write(DUEL_HISTORY_KEY, [rec, ...loadDuelHistory().filter((r) => r.id !== key)].slice(0, DUEL_HISTORY_MAX));
 }
 /** Galibiyet oranı (yüzde): kazanılan / oynanan. */
 export const duelRate = (s: DuelStats) => (s.played ? Math.round((s.won / s.played) * 100) : 0);
