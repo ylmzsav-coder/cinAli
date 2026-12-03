@@ -1,5 +1,5 @@
 import { BACK_EVENT } from "../backButton";
-import { DUEL_ENTRY, DUEL_MOVE_HOURS, DUEL_PRIZE } from "../economy/config";
+import { DUEL_ENTRY, DUEL_PRIZE } from "../economy/config";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -541,10 +541,16 @@ export function Practice({ settings, onStart, onBack }: PracticeProps) {
  * Kelime Düellosu odası: Fifty Cent gibi masa görünümü (yeşil çuha, Masadan ayrıl, oyuncu).
  * Ad, rakip seviyesi ve oyun hızı sorulmaz: profildeki ad ve ayarlar kullanılır.
  */
+/** "Bir daha gösterme" işaretlenince düello karşılama yazısı açılmaz. */
+const DUEL_INTRO_KEY = "wordokey.duelIntroHide";
+
 export function DuelSetup({ settings, onStart, onBack, onRematch }: PracticeProps & { onRematch?: (opp: string, level?: string) => void }) {
   const st = loadDuelStats();
   const [soon, setSoon] = useState(false);
   const [history, setHistory] = useState(false);
+  const [intro, setIntro] = useState(() => { try { return localStorage.getItem(DUEL_INTRO_KEY) !== "1"; } catch { return true; } });
+  const [introHide, setIntroHide] = useState(false);
+  const closeIntro = () => { if (introHide) { try { localStorage.setItem(DUEL_INTRO_KEY, "1"); } catch { /* yok */ } } setIntro(false); };
   const name = settings.name || t("defaultName");
   return (
     <div className="lobby ozel-lobby duel-lobby">
@@ -557,7 +563,6 @@ export function DuelSetup({ settings, onStart, onBack, onRematch }: PracticeProp
         </div>
         <div className="lobby-panel">
           <div className="lobby-info">
-            <div className="vip-chat-tag">⏳ {t("duelMoveLimit", { h: DUEL_MOVE_HOURS })}</div>
             <div className="vip-single duel-single">{t("entry")} <Chips amount={DUEL_ENTRY} /> → {t("toWinner")} <Chips amount={DUEL_PRIZE} /></div>
             <div className="two-choices">
               <button type="button" className="primary duel-random" aria-disabled="true" onClick={() => setSoon(true)}>🎲 {t("tpRandom")}</button>
@@ -569,6 +574,16 @@ export function DuelSetup({ settings, onStart, onBack, onRematch }: PracticeProp
           </div>
         </div>
       </div>
+      {intro && (
+        <div className="modal-bg duel-intro-bg" onClick={closeIntro}>
+          <div className="modal duel-intro" role="dialog" aria-label={t("duelIntroTitle")} onClick={(e) => e.stopPropagation()}>
+            <h3>⚔️ {t("duelIntroTitle")}</h3>
+            {t("duelIntroText").split("\n").map((line, i) => <p key={i}>{line}</p>)}
+            <label className="duel-intro-hide"><input type="checkbox" checked={introHide} onChange={(e) => setIntroHide(e.target.checked)} /> {t("duelIntroHide")}</label>
+            <div className="modal-actions"><button type="button" className="primary duel-intro-ok" onClick={closeIntro}>{t("duelIntroOk")}</button></div>
+          </div>
+        </div>
+      )}
       {history && onRematch && (
         <DuelHistory onClose={() => setHistory(false)} busy={false} onRematch={(r) => { setHistory(false); onRematch(r.opp, r.level); }} />
       )}
