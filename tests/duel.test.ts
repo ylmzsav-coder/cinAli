@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Dictionary } from "../src/game/dictionary";
 import { setGameLang } from "../src/game/lang";
-import { duelCheckTimeout, duelTimeLeft, DUEL_HAND, DUEL_OPEN_NEED, duelBotStep, duelEndTurn, duelDraw, duelDiscard, duelTake, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
+import { DUEL_BOT_OPEN_TURN, duelCheckTimeout, duelTimeLeft, DUEL_HAND, DUEL_OPEN_NEED, duelBotStep, duelEndTurn, duelDraw, duelDiscard, duelTake, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
 import type { GameState } from "../src/game/engine";
 
 setGameLang("tr");
@@ -167,6 +167,18 @@ describe("Kelime Düellosu", () => {
     // rakip eli açmadı: işlek yapamaz
     const r = opened.players[opened.current];
     expect(() => duelExtend(dict, opened, opened.table[0].id, "end", { tileIds: [r.rack[0].id] })).toThrow("mustOpenFirst");
+  });
+
+  it("bilgisayar açabilse de seviyesine göre bekler (kolay 4., orta 3., zor 2. sırasında açar)", () => {
+    for (const lvl of ["kolay", "orta", "zor"] as const) {
+      for (let seed = 1; seed <= 10; seed++) {
+        let s = newDuel(["A", "B"], [true, true], 500 + seed);
+        const bot = s.current;
+        let k = 0;
+        while (!s.players[bot].opened && s.phase !== "gameOver" && k++ < 200) s = duelBotStep(dict, s, lvl);
+        if (s.players[bot].opened) expect((s.turnsDone?.[bot] ?? 0) + 1, `${lvl} ${seed}`).toBeGreaterThanOrEqual(DUEL_BOT_OPEN_TURN[lvl]);
+      }
+    }
   });
 
   it("36 saat hamle yapmayan kaybeder, rakibi kazanır", () => {
