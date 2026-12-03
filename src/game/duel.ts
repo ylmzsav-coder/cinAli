@@ -32,6 +32,11 @@ export const duelNeedOf = (s: GameState) => s.openNeed ?? 0;
 export const duelCanExtend = (s: GameState, i: number) => !!s.players[i].opened || !duelNeedOf(s);
 /** Deste bitmeden oyunu bitiren arka arkaya pas/değiştir sayısı (iki oyuncu ikişer kez). */
 export const DUEL_STALL_PASSES = 4;
+/** Bilgisayar eli en erken kaçıncı sırasında açar (insana benzesin diye; açabilse de bekler). */
+export const DUEL_BOT_OPEN_TURN: Record<BotLevel, number> = { kolay: 4, orta: 3, zor: 2 };
+/** Bilgisayar bu sırada eli açabilir mi (açtıysa ya da bekleme süresi dolduysa)? */
+const botMayOpen = (state: GameState, level: BotLevel) =>
+  !!state.players[state.current].opened || (state.turnsDone?.[state.current] ?? 0) + 1 >= (DUEL_BOT_OPEN_TURN[level] ?? 3);
 
 const clone = (s: GameState): GameState => structuredClone(s);
 
@@ -47,6 +52,8 @@ export function newDuel(names: [string, string], bots: [boolean, boolean], seed:
 }
 
 function nextTurn(state: GameState): GameState {
+  const done = (state.turnsDone ??= state.players.map(() => 0));
+  done[state.current] = (done[state.current] ?? 0) + 1;
   state.current = nextIndex(state, state.current);
   state.phase = "play";
   state.turnPlays = 0;
@@ -277,6 +284,7 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
   }
   // El açarken eşiğe ulaşmak için bir kelime fazla denenir
   const maxWords = profile.maxOpenWords + (p.opened ? 0 : 1);
+  const mayOpen = botMayOpen(state, level);
   const words = bestDuelPlay(vocabularyFor(dict, level), p.rack, maxWords);
   let keep = new Set<number>();
   if (words) {
@@ -290,7 +298,7 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
       rest = rest.filter((t) => !used.has(t.id));
     }
     keep = new Set(specs.flatMap((s) => s.tileIds));
-    if (specs.length) {
+    if (specs.length && mayOpen) {
       try {
         return duelOpen(dict, state, specs);
       } catch {
@@ -305,7 +313,7 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
   if (state.turnPlays) return duelEndTurn(state);
   // Kelime yok: rakibin attığı taş açmaya yarıyorsa onu alır, yoksa desteden çeker; deste bittiyse pas
   const top = state.discards[nextIndex(state, state.current)].at(-1);
-  if (top) {
+  if (top && mayOpen) {
     const took = duelTake(state);
     if (canOpenNow(dict, took, level)) return took;
   }
