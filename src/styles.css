@@ -2263,3 +2263,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .duel-clock.urgent { color: #fff; background: #c62828; }
 .duel-timeout { color: #ffab91; font-weight: 700; text-align: center; margin: 4px 0; }
 .duel-payout { color: #ffd54f; font-weight: 800; text-align: center; margin: 4px 0; }
+/* Alt sıra: VIP Oda iki hücre, yanında Kapat */
+.hub .hub-right .hub-util .vip-util { grid-column: span 2; min-height: 0; padding: 4px 8px !important; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; }
+.hub .hub-right .hub-util .vip-util .sosyete-tags { margin: 0; }
+.settings-top .feedback-row { margin-top: 0; height: 100%; }
+@media (min-width: 521px) { .settings-top { grid-template-columns: auto 1fr auto; } }
