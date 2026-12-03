@@ -32,6 +32,8 @@ const fr: Messages = {
   duelRematch: "Revanche",
   duelTitle: "Duel de mots",
   duelHubSub: "2 joueurs · sans chrono",
+  duelResumeTag: "Partie en cours · reprendre",
+  surrenderDuel: "Si tu abandonnes, tu perds ce duel ; le résultat est ajouté à ton bilan de duels.",
   duelDesc: "Un jeu à points pour deux, sans chrono et sans jetons. Place tes mots sur ton chevalet et touche Poser : ils vont sur la table et leur valeur s'ajoute à ton score. Pas de règle des 101, pas de défausse, pas d'ajout aux mots ; tu pioches autant de tuiles que tu en as posé. Quand les tuiles sont épuisées, le meilleur score gagne.",
   duelVsBot: "Contre l'ordinateur",
   duelVsRandom: "Joueur au hasard",

@@ -225,13 +225,14 @@ export function loadDuelStats(): DuelStats {
   return { played: 0, won: 0, lost: 0, drawn: 0, bestScore: 0, ...(read<Partial<DuelStats>>(DUEL_KEY) ?? {}) };
 }
 /** Biten düelloyu çeteleye bir kez işler (oyuncu 0 = siz). */
-export function recordDuel(state: GameState) {
-  if (!state.duel || state.phase !== "gameOver" || !state.lastResult) return;
+export function recordDuel(state: GameState, resigned = false) {
+  // Teslim olunan düello bitmemiş olsa da yenilgi sayılır
+  if (!state.duel || (!resigned && (state.phase !== "gameOver" || !state.lastResult))) return;
   const done = read<string[]>(DUEL_DONE_KEY) ?? [];
   const key = String(state.seed);
   if (done.includes(key)) return;
   const s = loadDuelStats();
-  const w = state.lastResult.winner;
+  const w = resigned ? 1 : state.lastResult!.winner;
   s.played++;
   if (w === null) s.drawn++;
   else if (w === 0) s.won++;

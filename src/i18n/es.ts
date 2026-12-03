@@ -32,6 +32,8 @@ const es: Messages = {
   duelRematch: "Revancha",
   duelTitle: "Duelo de palabras",
   duelHubSub: "2 jugadores · sin tiempo",
+  duelResumeTag: "A medias · continuar",
+  surrenderDuel: "Si te rindes, pierdes este duelo; el resultado se suma a tu registro de duelos.",
   duelDesc: "Un juego de puntos para dos, sin tiempo y sin fichas de apuesta. Ordena palabras en tu atril y toca Abrir: pasan a la mesa y su valor se suma a tu puntuación. No hay regla de 101, ni descarte, ni añadir a palabras; robas tantas fichas como pusiste. Cuando se acaban las fichas, gana la mayor puntuación.",
   duelVsBot: "Contra el ordenador",
   duelVsRandom: "Jugador al azar",

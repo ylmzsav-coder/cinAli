@@ -47,6 +47,8 @@ interface HubProps {
   onTwo: (tb: TableConfig, mode: TwoMode) => void;
   onPractice: () => void;
   onDuel: () => void;
+  /** Yarım kalan düello var: düğmede "Devam et" etiketi. */
+  duelWaiting?: boolean;
   onShop: () => void;
   onRules: () => void;
   onWordNum?: () => void;
@@ -81,7 +83,7 @@ function iconLabel(s: string) {
   return (<><span className="ico">{m[1]}</span><span className="lbl">{m[2]}</span></>);
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, duelWaiting, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
@@ -311,7 +313,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               // VIP Oda hizmet dışıyken yerinde Kelime Düellosu (iki kişilik, süresiz puan oyunu)
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
                 <span>⚔️ {t("duelTitle")}</span>
-                <span className="sosyete-tags"><small className="pro-tag duel-tag">{t("duelHubSub")}</small></span>
+                <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelResumeTag")}` : t("duelHubSub")}</small></span>
               </button>
             )}
             {onWordNum && <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>}

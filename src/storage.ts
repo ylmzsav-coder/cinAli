@@ -118,3 +118,11 @@ export const loadGame = (): SavedGame | null => {
   return g && g.version === 2 && typeof g.state?.lang === "string" ? g : null;
 };
 export const saveGame = (g: SavedGame | null) => write(KEY_GAME, g);
+
+/** Kelime Düellosu: oyundan çıkınca yarım kalan düello burada bekler, odaya girince kaldığı yerden açılır. */
+const KEY_DUEL = "wordokey.duelSaved";
+export const loadParkedDuel = (): SavedGame | null => {
+  const g = read<SavedGame>(KEY_DUEL);
+  return g && g.version === 2 && g.state?.duel && g.state.phase !== "gameOver" ? g : null;
+};
+export const parkDuel = (g: SavedGame | null) => write(KEY_DUEL, g);

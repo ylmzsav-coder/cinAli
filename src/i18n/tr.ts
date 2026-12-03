@@ -33,6 +33,8 @@ const tr = {
   duelRematch: "Rövanş",
   duelTitle: "Kelime Düellosu",
   duelHubSub: "2 kişilik · süresiz",
+  duelResumeTag: "Yarım oyun · devam et",
+  surrenderDuel: "Teslim olursan bu düelloyu kaybetmiş sayılırsın; sonuç düello çetelene işlenir.",
   duelDesc: "İki kişilik, süresiz ve çipsiz puan oyunu. Istakanda kelimelerini diz ve Eli Aç'a bas: kelimeler yere açılır, değerleri hanene yazılır. 101 şartı, taş atma ve işlek yoktur; açtığın kadar taş desteden gelir. Taşlar bitince en çok puanı toplayan kazanır.",
   duelVsBot: "Bilgisayara karşı",
   duelVsRandom: "Rastgele oyuncu",
