@@ -60,11 +60,14 @@ function nextTurn(state: GameState): GameState {
   state.phase = "play";
   state.turnPlays = 0;
   state.drew = false;
+  delete state.openedNow;
   state.turnAt = Date.now();
   return state;
 }
 
+/** Istakayı 14'e tamamlar; eli ilk kez açtığı turda taş gelmez (oyun çabuk bitmesin). */
 function refill(state: GameState, i: number) {
+  if (state.openedNow) return;
   const p = state.players[i];
   while (p.rack.length < DUEL_HAND && state.deck.length) p.rack.push(state.deck.pop()!);
 }
@@ -95,7 +98,7 @@ export function duelCheckTimeout(state: GameState, now = Date.now(), start = sta
 export const duelTimeLeft = (state: GameState, now = Date.now()) =>
   state.duel && state.turnAt && state.phase === "play" ? Math.max(0, state.turnAt + DUEL_MOVE_HOURS * 3600_000 - now) : null;
 
-/** Eli Aç: ıstakadaki kelimeler yere açılır, değerleri haneye yazılır, ıstaka 14'e tamamlanır. */
+/** Eli Aç: ıstakadaki kelimeler yere açılır, değerleri haneye yazılır, ıstaka 14'e tamamlanır (ilk açılışta tamamlanmaz). */
 export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): GameState {
   if (!prev.duel || prev.phase !== "play") throw new GameError("notNow");
   if (!specs.length) throw new GameError("chooseWords");
@@ -107,6 +110,8 @@ export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
   const words = specs.map((s) => buildWord(dict, p.rack, s, state.minWord));
   const sum = words.reduce((n, w) => n + placedValue(w), 0);
   if (!p.opened && sum < duelNeedOf(state)) throw new GameError("duelOpenNeeds", { need: duelNeedOf(state), total: sum });
+  // İlk açılış: bu tur desteden taş gelmez (sonraki hamlelerde kullanılan kadar taş gelir)
+  if (!p.opened && duelNeedOf(state)) state.openedNow = true;
   p.opened = true;
   const used = new Set(all);
   p.rack = p.rack.filter((t) => !used.has(t.id));

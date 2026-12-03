@@ -242,3 +242,34 @@ describe("deste bitince", () => {
     expect(duelHasMove(dict, s, s.current)).toBe(true);
   });
 });
+
+describe("ilk açılış", () => {
+  it("eli ilk açınca desteden taş gelmez; sonraki hamlede kullanılan kadar gelir", () => {
+    // Eli açılmamış oyuncu: açma eşiği yok sayılmasın diye eşikli düello, eşik ölçümü için kelime değerleri yeterli
+    let s = newDuel(["Sen", "Rakip"], [false, true], 33);
+    const g = structuredClone(s);
+    const p = g.players[g.current];
+    const o = g.players[1 - g.current];
+    g.deck.push(...p.rack, ...o.rack);
+    const pick = (L: string) => {
+      const k = g.deck.findIndex((t) => t.letter === L);
+      if (k < 0) throw new Error("destede yok: " + L);
+      return g.deck.splice(k, 1)[0];
+    };
+    // ZIRH (71) + ÖTE (49) = 120 ≥ 101
+    p.rack = ["Z", "I", "R", "H", "Ö", "T", "E"].map(pick);
+    while (p.rack.length < DUEL_HAND) p.rack.push(g.deck.shift()!);
+    o.rack = g.deck.splice(0, DUEL_HAND);
+    s = g;
+    const deck0 = s.deck.length;
+    const r = s.players[s.current].rack;
+    const ids = (w: string) => { const used = new Set<number>(); return [...w].map((L) => { const t = r.find((x) => x.letter === L && !used.has(x.id))!; used.add(t.id); return t.id; }); };
+    const me = s.current;
+    s = duelOpen(dict, s, [{ tileIds: ids("ZIRH") }, { tileIds: ids("ÖTE") }]);
+    expect(s.players[me].opened).toBe(true);
+    expect(s.players[me].rack.length).toBe(DUEL_HAND - 7);
+    expect(s.deck.length).toBe(deck0);
+    expect(s.current).not.toBe(me);
+    expect(s.openedNow).toBeUndefined();
+  });
+});
