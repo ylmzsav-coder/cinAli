@@ -96,7 +96,7 @@ export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
   if (new Set(all).size !== all.length) throw new GameError("tileInTwoWords");
   const words = specs.map((s) => buildWord(dict, p.rack, s, state.minWord));
   const sum = words.reduce((n, w) => n + placedValue(w), 0);
-  if (!p.opened && sum < duelNeedOf(state)) throw new GameError("openNeeds", { need: duelNeedOf(state), total: sum });
+  if (!p.opened && sum < duelNeedOf(state)) throw new GameError("duelOpenNeeds", { need: duelNeedOf(state), total: sum });
   p.opened = true;
   const used = new Set(all);
   p.rack = p.rack.filter((t) => !used.has(t.id));

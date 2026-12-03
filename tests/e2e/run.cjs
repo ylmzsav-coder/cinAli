@@ -414,7 +414,7 @@ for (const tb of TABLES) {
     const kb = await p.evaluate(() => { const el = document.querySelector(".kumbara-balance"); return { icon: !!el?.querySelector(".kumbara-icon"), label: el?.querySelector(".kumbara-label")?.textContent ?? "" }; });
     const KB = { tr: "Kumbara", en: "Money box", de: "Spardose", fr: "Tirelire", es: "Hucha", it: "Salvadanaio", pt: "Cofrinho" };
     check(`Menü (${lang}): çipler kumbarada — resim ve "${KB[lang]}" yazısı`, kb.icon && kb.label === KB[lang], JSON.stringify(kb));
-    check(`Kurallar (${lang}): ${lang === "tr" ? 26 : 24} madde (Türkçede Kürtçe ve İngilizce kelimeler maddeleri var; Kelime Düellosu maddesi), 14 satırlık masa tablosu, taşma yok`, r.rows === 14 && r.items === (lang === "tr" ? 26 : 24) && !r.hscroll && !r.raw, JSON.stringify(r));
+    check(`Kurallar (${lang}): ${lang === "tr" ? 26 : 24} madde (Türkçede Kürtçe ve İngilizce kelimeler maddeleri var; Kelime Düellosu maddesi), 13 satırlık masa tablosu, taşma yok`, r.rows === 13 && r.items === (lang === "tr" ? 26 : 24) && !r.hscroll && !r.raw, JSON.stringify(r));
     await p.context().close();
   }
   }

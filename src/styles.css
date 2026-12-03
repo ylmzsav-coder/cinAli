@@ -2142,7 +2142,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Kelime Düellosu: Biten oyunlarım */
 .duel-history-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  background: linear-gradient(#5c6bc0, #3949ab); color: #fff; border: 2px solid #283593;
+  background: linear-gradient(#6b8e3f, #3d5c22); color: #fff; border: 2px solid #b5d17a;
   border-radius: 12px; font-weight: 800; white-space: nowrap; flex: none;
   height: 44px; padding: 6px 10px; font-size: clamp(0.72rem, 1.65vw, 0.95rem); margin-right: 6px;
 }
@@ -2196,7 +2196,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .refill-slot .refill-btn { margin-top: 6px; padding: 6px 14px !important; font-size: 0.9rem !important; background: linear-gradient(180deg, #42a5f5, #1565c0) !important; color: #fff !important; }
 /* Kelime Düellosu odası (masa görünümü) */
 .duel-lobby .two-choices .duel-random[aria-disabled="true"] { opacity: 0.55; filter: grayscale(0.4); }
-.duel-lobby .two-choices .duel-history-open { background: linear-gradient(#5c6bc0, #3949ab); color: #fff; border-color: #283593; }
+.duel-lobby .two-choices .duel-history-open { background: linear-gradient(#6b8e3f, #3d5c22); color: #fff; border-color: #b5d17a; }
 .duel-lobby .duel-soon, .duel-lobby .duel-record { text-align: center; margin: 6px 0 0; font-size: 0.85rem; color: #ffe9a8; }
 .duel-lobby .duel-single { font-weight: 800; }
 /* Düello odası: dar ekranda panel taşmasın; karşılama yazısı */
@@ -2244,3 +2244,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Kelimelerin Kök Değeri: diğer düğmeler kadar dolgun */
 .hub .hub-right .hub-util .wordnum-util { min-height: 44px; padding: 8px 12px !important; font-size: 1.12rem !important; }
 @media (max-height: 420px) { .hub .hub-right .hub-util .wordnum-util { min-height: 34px; padding: 4px 10px !important; font-size: 1.05rem !important; } }
+/* Hata uyarısı kesilmesin: gerekirse iki satıra geçer */
+.okey .felt .hint.error { white-space: normal; overflow: visible; text-overflow: clip; }

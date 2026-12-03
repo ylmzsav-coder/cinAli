@@ -816,6 +816,7 @@ const tr = {
   "err.chooseWords": "Açmak için kelime seçin.",
   "err.tileInTwoWords": "Bir taş iki kelimede kullanılamaz.",
   "err.openNeeds": "Açmak için en az {need} gerekli, seçtikleriniz {total}.",
+  "err.duelOpenNeeds": "Açmak için en az {need} gerekli, seçtikleriniz {total}. Açamıyorsanız taşlara dokunup seçin ve Değiştir'e basın (desteden yeni taş gelir) ya da Pas geçin.",
   "err.keepOne": "Atmak için elinizde bir taş kalmalı.",
   "err.mustOpenFirst": "Önce {need} ile elinizi açmalısınız.",
   "err.wordNotFound": "Kelime bulunamadı.",

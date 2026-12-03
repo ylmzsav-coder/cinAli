@@ -811,6 +811,7 @@ const de: Messages = {
   "err.chooseWords": "Wähle Wörter zum Auslegen.",
   "err.tileInTwoWords": "Ein Stein kann nicht in zwei Wörtern stehen.",
   "err.openNeeds": "Zum Auslegen brauchst du mindestens {need}; deine Wörter ergeben {total}.",
+  "err.duelOpenNeeds": "Zum Auslegen brauchst du mindestens {need}, deine Auswahl hat {total}. Wenn du nicht auslegen kannst, tippe Steine an und drücke Tauschen (neue Steine kommen vom Stapel) oder Passen.",
   "err.keepOne": "Du musst einen Stein zum Abwerfen behalten.",
   "err.mustOpenFirst": "Du musst zuerst mit {need} auslegen.",
   "err.wordNotFound": "Wort nicht gefunden.",

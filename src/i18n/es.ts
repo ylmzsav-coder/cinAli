@@ -811,6 +811,7 @@ const es: Messages = {
   "err.chooseWords": "Elige palabras para abrir.",
   "err.tileInTwoWords": "Una ficha no puede usarse en dos palabras.",
   "err.openNeeds": "Necesitas al menos {need} para abrir; tus palabras suman {total}.",
+  "err.duelOpenNeeds": "Necesitas al menos {need} para abrir; tu selección suma {total}. Si no puedes abrir, toca fichas para elegirlas y pulsa Cambiar (llegan fichas nuevas del mazo) o Pasar.",
   "err.keepOne": "Debes quedarte con una ficha para descartar.",
   "err.mustOpenFirst": "Primero debes abrir con {need}.",
   "err.wordNotFound": "Palabra no encontrada.",

@@ -811,6 +811,7 @@ const pt: Messages = {
   "err.chooseWords": "Escolha palavras para abrir.",
   "err.tileInTwoWords": "Uma peça não pode estar em duas palavras.",
   "err.openNeeds": "Você precisa de pelo menos {need} para abrir; suas palavras somam {total}.",
+  "err.duelOpenNeeds": "Precisas de pelo menos {need} para abrir; a tua seleção vale {total}. Se não consegues abrir, toca nas peças para as escolher e carrega em Trocar (vêm peças novas do monte) ou Passar.",
   "err.keepOne": "Você precisa manter uma peça para descartar.",
   "err.mustOpenFirst": "Primeiro você precisa abrir com {need}.",
   "err.wordNotFound": "Palavra não encontrada.",
