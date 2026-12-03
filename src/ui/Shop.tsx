@@ -8,7 +8,7 @@ import { CHIP_PACKS, TEST_MODE, adsAvailable, buyPack, packSaving, purchasesAvai
 import { PurchaseConsent } from "./Terms";
 import { salesConsented } from "../terms";
 import { useWallet } from "../economy/useWallet";
-import { AD_REWARD, DAILY_BONUS, wallet } from "../economy/wallet";
+import { AD_REWARD, wallet } from "../economy/wallet";
 import { errorText, formatNumber, t } from "../i18n";
 import { KumbaraIcon } from "./Kumbara";
 import { Chips } from "./Chips";
@@ -118,16 +118,6 @@ export function Shop({ onBack, notice }: { onBack: () => void; notice?: string |
           </div>
           <button type="button" disabled={!adsAvailable() || adsLeft <= 0 || !!busy} onClick={watchAd}>
             {busy === "ad" ? t("adPlaying") : adsAvailable() ? t("watch") : t("soon")}
-          </button>
-        </div>
-        <div className="free-row">
-          <div>
-            <b>{t("dailyReward")}</b>
-            <div className="muted small">{t("dailyDesc", { n: DAILY_BONUS })}</div>
-          </div>
-          <button type="button" disabled={!wallet.canClaimDaily()}
-            onClick={() => wallet.claimDaily().then(() => setMsg(t("dailyToast", { n: DAILY_BONUS })), (e) => setMsg(errorText(e)))}>
-            {wallet.canClaimDaily() ? t("claim") : t("tomorrow")}
           </button>
         </div>
       </div>

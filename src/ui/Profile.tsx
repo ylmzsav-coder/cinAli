@@ -17,6 +17,7 @@ import { Chips } from "./Chips";
 import { loadAccount } from "../account";
 import { rateTier } from "../economy/tables";
 import { TileView } from "./TileView";
+import { FeedbackDialog } from "./Menu";
 import { FriendsPanel } from "./Friends";
 import { MyGiftsPanel, ProfileGifts, SeatGifts } from "./Gifts";
 
@@ -227,6 +228,7 @@ export function MyStatsModal({ name, onClose, onJoin, gender: genderProp, onGend
 /** Profildeki ayarlar: fotoğraf, davetler, ses ve hesabı silme (sohbet masada açılıp kapatılır). */
 function SettingsPanel({ settings, onSettings }: { settings: Settings; onSettings: (s: Settings) => void }) {
   const [ask, setAsk] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const rows: { key: keyof Settings; label: string; hint: string; on: boolean }[] = [
@@ -252,7 +254,12 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
       <div className="settings-top">
         <button type="button" className="delete-account" onClick={() => setAsk(true)}>🗑️ {t("deleteAccount")}</button>
         <RateRow />
+        <button type="button" className="rate-row feedback-row" onClick={() => setFeedbackOpen(true)}>
+          <span className="rate-star" aria-hidden>✉️</span>
+          <span className="settings-label">{t("feedback")}</span>
+        </button>
       </div>
+      {feedbackOpen && <FeedbackDialog lang={settings.uiLang} onClose={() => setFeedbackOpen(false)} />}
       {ask && (
         <div className="delete-ask" role="alertdialog" aria-label={t("deleteAccount")}>
           <p><b>⚠️ {t("deleteAccountAsk")}</b></p>

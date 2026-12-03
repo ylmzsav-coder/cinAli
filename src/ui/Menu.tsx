@@ -7,7 +7,7 @@ import { stopMusic } from "../music";
 import { buzz, tileSound } from "../feedback";
 import { useEffect, useRef, useState } from "react";
 import { useWallet } from "../economy/useWallet";
-import { DAILY_BONUS, REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet } from "../economy/wallet";
+import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet } from "../economy/wallet";
 import type { BotLevel } from "../game/bot";
 import { ENGLISH_WORDS, KURMANJI_WORDS, LANGS, LANG_ORDER, LangCode, PLAYABLE_LANGS } from "../game/lang";
 import { errorText, formatNumber, t } from "../i18n";
@@ -75,13 +75,6 @@ function PlayerIcon() {
       <circle cx="32" cy="32" r="30" fill="none" stroke="#2a2a2a" strokeWidth="1.5" />
     </svg>
   );
-}
-
-/** "🎁 Günlük ödülü al" → simge + yazı; yazı iki satıra inerse satırlar aynı hizadan başlar. */
-function iconLabel(s: string) {
-  const m = /^(\S+)\s+(.+)$/u.exec(s);
-  if (!m || /\p{L}/u.test(m[1])) return s;
-  return (<><span className="ico">{m[1]}</span><span className="lbl">{m[2]}</span></>);
 }
 
 export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, duelWaiting, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
@@ -399,23 +392,17 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <button type="button" className="big shop-hub" onClick={onShop}><CartIcon /> {t("shop")}</button>
             <button type="button" className="big rules-hub" onClick={onRules}>📖 {t("rules")}</button>
           </div>
-          {/* Şikayet / Öneri · Günlük ödül · Kapat: Pratik, Mağaza, Kurallar sırasının altında */}
+          {/* VIP Oda (iki hücre) · Kapat: Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
             <div className="hub-row hub-row3 hub-util">
-            <button type="button" className="big util-btn feedback-top" onClick={() => setFeedbackOpen(true)}>✉️ {t("feedback")}</button>
-            {/* Günlük ödül düğmesi hep yerinde durur: alındıysa soluk ve "yarın yine" yazar */}
-            {!wallet.canClaimDaily() && (
-              <button type="button" className="gift big util-btn daily-top daily-done" disabled>{iconLabel(t("dailyDone"))}</button>
-            )}
-            {wallet.canClaimDaily() && (
-              <button type="button" className="gift big util-btn daily-top" onClick={async () => {
-                try {
-                  await wallet.claimDaily();
-                  setToast(t("dailyToast", { n: DAILY_BONUS }));
-                } catch (e) {
-                  setToast(errorText(e));
-                }
-              }}>
-                {iconLabel(t("dailyClaim"))}
+            {vipRoomOpen() ? (
+              <button type="button" className="big vip-hub caylak-hub vip-util" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>
+                <span>👑 {t("vipShort")}</span>
+                <span className="sosyete-tags vip-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span><span className="chat-text">{t("vipVoiceTag")}</span></small></span>
+              </button>
+            ) : (
+              <button type="button" className="big vip-hub caylak-hub vip-closed vip-util" aria-disabled="true" onClick={() => setToast(t("vipClosedToast"))}>
+                <span>👑 {t("vipShort")}</span>
+                <span className="sosyete-tags vip-tags"><small className="pro-tag vip-soon-tag">{t("vipClosedTag")}</small></span>
               </button>
             )}
             {refillAt !== null && (refillAt <= now ? (refillFailed && (
@@ -598,7 +585,7 @@ export function DuelSetup({ settings, onStart, onBack }: PracticeProps) {
 const FEEDBACK_TYPES: FeedbackType[] = ["oneri", "sikayet", "hata", "kelime"];
 
 /** Şikâyet / öneri formu. */
-function FeedbackDialog({ lang, onClose }: { lang: string; onClose: () => void }) {
+export function FeedbackDialog({ lang, onClose }: { lang: string; onClose: () => void }) {
   const [type, setType] = useState<FeedbackType>("oneri");
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
