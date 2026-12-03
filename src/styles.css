@@ -2224,3 +2224,37 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 button.rack-discard.duel-swap { cursor: pointer; font: inherit; color: inherit; }
 button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .duel-title { margin: 0 0 6px; text-align: center; }
+
+/* Kelime Düellosu: Biten oyunlarım */
+.duel-history-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  background: linear-gradient(#5c6bc0, #3949ab); color: #fff; border: 2px solid #283593;
+  border-radius: 12px; font-weight: 800; white-space: nowrap; flex: none;
+  height: 44px; padding: 6px 10px; font-size: clamp(0.72rem, 1.65vw, 0.95rem); margin-right: 6px;
+}
+.modal.duel-history { width: min(560px, 94vw); max-height: 88vh; display: flex; flex-direction: column; padding: 12px; }
+.dh-head { display: flex; align-items: center; justify-content: space-between; }
+.dh-head h3 { margin: 0; }
+.dh-close { background: none; border: none; font-size: 1.4rem; color: inherit; padding: 4px 8px; }
+.dh-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
+.dh-all { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+.dh-all input, .dh-check { width: 22px; height: 22px; accent-color: #3949ab; }
+.dh-del { padding: 6px 10px; }
+.dh-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
+.dh-row { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+.dh-row:nth-child(even) { background: rgba(255,255,255,0.05); }
+.dh-main { flex: 1; display: flex; align-items: center; gap: 10px; background: none; border: none; color: inherit; text-align: left; padding: 4px; min-width: 0; }
+.dh-avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 1.3rem; background: #3949ab; color: #fff; border: 3px solid #1a237e; }
+.dh-won .dh-avatar { background: #2e7d32; border-color: #1b5e20; }
+.dh-lost .dh-avatar { background: #c62828; border-color: #8e0000; }
+.dh-info { display: flex; flex-direction: column; min-width: 0; }
+.dh-name { font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dh-score { font-weight: 700; }
+.dh-when { font-size: 0.85rem; opacity: 0.8; }
+.dh-result { margin-left: auto; font-size: 1.3rem; }
+.dh-x { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #e53935; color: #fff; border: none; font-weight: 900; }
+.dh-empty { padding: 16px; text-align: center; }
+.dh-detail { width: min(420px, 92vw); text-align: center; }
+.dh-detail-score { font-size: 1.2rem; font-weight: 800; }
+.dh-detail-actions { flex-direction: column; align-items: stretch; }
+.modal-bg.dh-bg { z-index: 400; }

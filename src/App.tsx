@@ -191,7 +191,7 @@ export function App() {
       // Pratik (çipsiz) masa eğitim amaçlıdır: istatistik kartına işlenmez
       if (next.tableId) recordProgress(next.state, next.payout);
       // Kelime Düellosu: ayrı çetele (masalardaki başarı oranına karışmaz)
-      if (next.state.duel) recordDuel(next.state);
+      if (next.state.duel) recordDuel(next.state, false, next.settings.level);
       saveGame(next);
       return next;
     });
@@ -220,9 +220,9 @@ export function App() {
   };
 
   /** Kelime Düellosu: bilgisayara karşı, süresiz, çipsiz. */
-  const startDuel = (s: Settings) => {
+  const startDuel = (s: Settings, opp?: string) => {
     setGameLang(s.gameLang);
-    const g = newDuel([s.name || t("defaultName"), botNames()[0]], [false, true], Date.now() % 1_000_000);
+    const g = newDuel([s.name || t("defaultName"), opp || botNames()[0]], [false, true], Date.now() % 1_000_000);
     const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0 } };
     parkDuel(null);
     setSaved(next);
@@ -328,7 +328,7 @@ export function App() {
     const tb = tableOf(prev);
     setSaved(null);
     saveGame(null);
-    if (prev.state.duel) return startDuel(prev.settings);
+    if (prev.state.duel) return startDuel(prev.settings, prev.state.players[1]?.name);
     if (!tb) return startGame(prev.settings);
     if (blockedByRate(tb)) return setScreen("hub");
     if (!wallet.spend(tb.entry, "masa-giris", tb.id)) {
@@ -362,7 +362,7 @@ export function App() {
   const finishGame = () => {
     if (saved?.carry) return leaveCarry();
     // Düellodan teslim olunca yenilgi düello çetelesine işlenir
-    if (saved?.state.duel && saved.state.phase !== "gameOver") recordDuel(saved.state, true);
+    if (saved?.state.duel && saved.state.phase !== "gameOver") recordDuel(saved.state, true, saved.settings.level);
     // Çipli masada oyun bitmeden çıkılırsa yenilgi sayılır (Pratik masa işlenmez)
     if (saved?.tableId) recordQuit(saved.state);
     setSaved(null);
@@ -553,6 +553,12 @@ export function App() {
             carry={saved.carry ? { entry: activeTable?.entry ?? 0, onReplay: replayCarry, onLeave: leaveCarry } : undefined}
             onLeave={finishGame}
             onSuspend={saved.state.duel ? suspendDuel : undefined}
+            onDuelRematch={saved.state.duel ? (opp, level) => {
+              const s = { ...saved.settings, ...(level ? { level: level as Settings["level"] } : {}) };
+              setSaved(null);
+              saveGame(null);
+              startDuel(s, opp);
+            } : undefined}
             onShop={saved.state.duel ? undefined : () => { setShopBack("game"); setScreen("shop"); }}
             tableName={saved.state.duel ? `⚔️ ${t("duelTitle")}` : activeTable ? t(`table_${activeTable.id}` as "table_vip") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
             payout={saved.payout}
