@@ -26,6 +26,7 @@ import { TeapotIcon } from "./Teapot";
 import { myRate } from "../stats";
 import { VipModal } from "./Vip";
 import { vipRoomOpen } from "../vipRoom";
+import { duelRate, loadDuelStats } from "../stats";
 import { CLOUD } from "../online/cloud";
 import { type TableInvite, blockPlayer, declineInvite, friendsStatus } from "../online/social";
 import { Avatar, MyStatsModal } from "./Profile";
@@ -45,6 +46,7 @@ interface HubProps {
   /** İki kişilik oda: rastgele oyuncu, arkadaşla ya da bilgisayara karşı. */
   onTwo: (tb: TableConfig, mode: TwoMode) => void;
   onPractice: () => void;
+  onDuel: () => void;
   onShop: () => void;
   onRules: () => void;
   onWordNum?: () => void;
@@ -79,7 +81,7 @@ function iconLabel(s: string) {
   return (<><span className="ico">{m[1]}</span><span className="lbl">{m[2]}</span></>);
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
@@ -299,16 +301,17 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Özel Oda (2 kişilik): rastgele oyuncu, arkadaş ya da bilgisayar */}
           {/* İlk sıra: VIP Oda ve Kelimelerin Kök Değeri (diğer düğmelerle aynı ebatta) */}
           <div className="hub-row">
-            {/* VIP Oda geçici olarak servis dışıyken düğme yerinde durur, "Yakında" yazar */}
+            {/* VIP Oda geçici olarak servis dışı: yerinde Kelime Düellosu */}
             {vipRoomOpen() ? (
               <button type="button" className="big vip-hub caylak-hub" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>
                 <span>👑 {t("vipShort")}</span>
                 <span className="sosyete-tags vip-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span><span className="chat-text">{t("vipVoiceTag")}</span></small></span>
               </button>
             ) : (
-              <button type="button" className="big vip-hub caylak-hub vip-closed" aria-disabled="true" onClick={() => setToast(t("vipClosedToast"))}>
-                <span>👑 {t("vipShort")}</span>
-                <span className="sosyete-tags vip-tags"><small className="pro-tag vip-soon-tag">{t("vipClosedTag")}</small></span>
+              // VIP Oda hizmet dışıyken yerinde Kelime Düellosu (iki kişilik, süresiz puan oyunu)
+              <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
+                <span>⚔️ {t("duelTitle")}</span>
+                <span className="sosyete-tags"><small className="pro-tag duel-tag">{t("duelHubSub")}</small></span>
               </button>
             )}
             {onWordNum && <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>}
@@ -542,6 +545,47 @@ export function Practice({ settings, onStart, onBack }: PracticeProps) {
       <button type="button" className="primary big" onClick={() => onStart({ ...s, name: s.name.trim() })}>
         {t("start")}
       </button>
+    </div>
+  );
+}
+
+/** Kelime Düellosu kurulumu: bilgisayara karşı (rastgele oyuncu çevrimiçi oyun açılınca). */
+export function DuelSetup({ settings, onStart, onBack }: PracticeProps) {
+  const [s, setS] = useState(settings);
+  const st = loadDuelStats();
+  return (
+    <div className="page menu practice-page duel-page">
+      <button type="button" className="link back" onClick={onBack}>{t("back")}</button>
+      <h1>⚔️ {t("duelTitle")}</h1>
+      <p className="muted">{t("duelDesc")}</p>
+      <div className="form">
+        <label>
+          {t("yourName")}
+          <input value={s.name} placeholder={t("defaultName")} maxLength={12} onChange={(e) => setS({ ...s, name: e.target.value })} />
+        </label>
+        <label>
+          {t("opponentLevel")}
+          <select value={s.level} onChange={(e) => setS({ ...s, level: e.target.value as BotLevel })}>
+            <option value="kolay">{t("level_kolay")}</option>
+            <option value="orta">{t("level_orta")}</option>
+            <option value="zor">{t("level_zor")}</option>
+          </select>
+        </label>
+        <label>
+          {t("gameSpeed")}
+          <select value={s.speed} onChange={(e) => setS({ ...s, speed: e.target.value as Settings["speed"] })}>
+            <option value="yavas">{t("speed_yavas")}</option>
+            <option value="normal">{t("speed_normal")}</option>
+            <option value="hizli">{t("speed_hizli")}</option>
+          </select>
+        </label>
+      </div>
+      <div className="duel-choices">
+        <button type="button" className="primary big duel-bot" onClick={() => onStart({ ...s, name: s.name.trim() })}>🤖 {t("duelVsBot")}</button>
+        <button type="button" className="big duel-random" disabled title={t("duelOnlineSoon")}>🎲 {t("duelVsRandom")}</button>
+      </div>
+      <p className="muted small duel-soon">{t("duelOnlineSoon")}</p>
+      {st.played > 0 && <p className="duel-record">📊 {t("duelStats")}: {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}
     </div>
   );
 }

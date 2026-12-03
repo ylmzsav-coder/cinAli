@@ -2212,3 +2212,15 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
   .page.menu.practice-page h1 { font-size: 1.6rem; }
   .page.menu.practice-page > p.muted { font-size: .88rem; }
 }
+/* Kelime Düellosu: menü düğmesi, kurulum sayfası, Değiştir/Pas kutusu */
+.hub .hub-right .duel-hub { background: linear-gradient(180deg, #7e57c2, #4527a0) !important; color: #fff !important; border: 1px solid #311b92; }
+.duel-tag { background: #ffd54f !important; color: #311b92 !important; }
+.duel-choices { display: flex; gap: 10px; justify-content: center; flex-wrap: nowrap; grid-column: 1 / -1; width: 100%; max-width: 680px; margin: 0 auto; }
+.duel-choices button { flex: 1 1 200px; max-width: 320px; }
+.duel-choices .duel-random:disabled { opacity: .55; }
+.duel-soon { margin: 0; text-align: center; grid-column: 1 / -1; }
+.duel-record { grid-column: 1 / -1; margin: 0; text-align: center; font-size: .85rem; color: #ffe082; }
+.duel-line { font-size: .85rem; padding: 4px 8px; }
+button.rack-discard.duel-swap { cursor: pointer; font: inherit; color: inherit; }
+button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
+.duel-title { margin: 0 0 6px; text-align: center; }

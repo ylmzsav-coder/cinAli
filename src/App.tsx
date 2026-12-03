@@ -14,7 +14,8 @@ import { loadDictionary } from "./online/dicts";
 import { botNames, setUiLang, t } from "./i18n";
 import { type Gender, SavedGame, Settings, loadGame, loadSettings, saveGame, saveSettings } from "./storage";
 import { Game } from "./ui/Game";
-import { Hub, Practice } from "./ui/Menu";
+import { DuelSetup, Hub, Practice } from "./ui/Menu";
+import { newDuel } from "./game/duel";
 import { RotateHint, Splash } from "./ui/Splash";
 import type { TwoMode } from "./ui/TwoPlayer";
 import { enterFullscreenLandscape } from "./display";
@@ -22,7 +23,7 @@ import { startMusic, stopMusic } from "./music";
 import { flushFeedback } from "./feedbackBox";
 import { isAdult } from "./age";
 import { rateBlockMessage } from "./ui/rateBlock";
-import { myRate, recordProgress, recordQuit, setServerCounts } from "./stats";
+import { myRate, recordDuel, recordProgress, recordQuit, setServerCounts } from "./stats";
 import { OnlineTable, type OnlineEntry } from "./ui/OnlineTable";
 import { Terms } from "./ui/Terms";
 import { Admin } from "./ui/Admin";
@@ -32,7 +33,7 @@ import { startHeartbeat } from "./online/social";
 import { Shop } from "./ui/Shop";
 import { Tables } from "./ui/Tables";
 
-type Screen = "hub" | "practice" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
+type Screen = "hub" | "practice" | "duel" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
 
 const paidGames = new Set<number>();
 
@@ -189,6 +190,8 @@ export function App() {
       const next = settle({ ...prev, state: s });
       // Pratik (çipsiz) masa eğitim amaçlıdır: istatistik kartına işlenmez
       if (next.tableId) recordProgress(next.state, next.payout);
+      // Kelime Düellosu: ayrı çetele (masalardaki başarı oranına karışmaz)
+      if (next.state.duel) recordDuel(next.state);
       saveGame(next);
       return next;
     });
@@ -211,6 +214,16 @@ export function App() {
       tableId: table?.id,
       ...(table ? { entry: table.entry, prize: winnerPrize(table) } : {}),
     };
+    setSaved(next);
+    saveGame(next);
+    setScreen("game");
+  };
+
+  /** Kelime Düellosu: bilgisayara karşı, süresiz, çipsiz. */
+  const startDuel = (s: Settings) => {
+    setGameLang(s.gameLang);
+    const g = newDuel([s.name || t("defaultName"), botNames()[0]], [false, true], Date.now() % 1_000_000);
+    const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0 } };
     setSaved(next);
     saveGame(next);
     setScreen("game");
@@ -314,6 +327,7 @@ export function App() {
     const tb = tableOf(prev);
     setSaved(null);
     saveGame(null);
+    if (prev.state.duel) return startDuel(prev.settings);
     if (!tb) return startGame(prev.settings);
     if (blockedByRate(tb)) return setScreen("hub");
     if (!wallet.spend(tb.entry, "masa-giris", tb.id)) {
@@ -471,6 +485,17 @@ export function App() {
           onBack={() => setScreen("hub")}
         />
       );
+    case "duel":
+      return (
+        <DuelSetup
+          settings={settings}
+          onBack={() => setScreen("hub")}
+          onStart={(s) => {
+            changeSettings(s);
+            startDuel(s);
+          }}
+        />
+      );
     case "practice":
       return (
         <Practice
@@ -493,7 +518,7 @@ export function App() {
             vipSeats={[wallet.isVip()]}
             level={saved.settings.level}
             speed={settings.speed}
-            turnSeconds={activeTable ? turnSecondsFor(activeTable) : TABLE_TURN_SECONDS}
+            turnSeconds={saved.state.duel ? 0 : activeTable ? turnSecondsFor(activeTable) : TABLE_TURN_SECONDS}
             sound={settings.sound}
             vibration={settings.vibration}
             chatEnabled={settings.chat}
@@ -505,8 +530,8 @@ export function App() {
             onContinue={saved.carry ? undefined : continueGame}
             carry={saved.carry ? { entry: activeTable?.entry ?? 0, onReplay: replayCarry, onLeave: leaveCarry } : undefined}
             onLeave={finishGame}
-            onShop={() => { setShopBack("game"); setScreen("shop"); }}
-            tableName={activeTable ? t(`table_${activeTable.id}` as "table_vip") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
+            onShop={saved.state.duel ? undefined : () => { setShopBack("game"); setScreen("shop"); }}
+            tableName={saved.state.duel ? `⚔️ ${t("duelTitle")}` : activeTable ? t(`table_${activeTable.id}` as "table_vip") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
             payout={saved.payout}
           />
         );
@@ -534,6 +559,7 @@ export function App() {
       onSitTable={(tb, want) => sitAt(tb, want)}
       onTwo={playTwo}
       onPractice={() => setScreen("practice")}
+      onDuel={() => setScreen("duel")}
       onShop={() => { setShopBack("hub"); setScreen("shop"); }}
       onRules={() => setScreen("rules")}
       onWordNum={() => setScreen("wordnum")}

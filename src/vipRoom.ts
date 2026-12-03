@@ -1,12 +1,11 @@
 import { VIP_ROOM_OPEN } from "./economy/config";
-import { isOwner } from "./economy/wallet";
 
 /**
  * VIP Oda bu cihazda açık mı: hizmetteyse herkese; geçici olarak kapalıyken yalnızca
- * sahip modunda (deneme için) ve otomatik testlerde (wordokey.vipOpen) açılır.
+ * otomatik testlerde (wordokey.vipOpen). Kapalıyken menüde onun yerinde Kelime Düellosu durur.
  */
 export function vipRoomOpen(): boolean {
-  if (VIP_ROOM_OPEN || isOwner()) return true;
+  if (VIP_ROOM_OPEN) return true;
   try {
     return localStorage.getItem("wordokey.vipOpen") === "1";
   } catch {

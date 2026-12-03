@@ -112,6 +112,10 @@ export interface GameState {
   minWord?: number;
   /** El açma puanı (Sosyete: 128). Yoksa RULES.openThreshold (101). */
   openNeed?: number;
+  /** Kelime Düellosu (iki kişilik puan oyunu, src/game/duel.ts): taş çekme, atma, işleme yok. */
+  duel?: boolean;
+  /** Kelime Düellosu: arka arkaya pas/değiştir sayısı (oyun sonu için). */
+  passes?: number;
 }
 
 /** Bu oyunda eli açmak için gereken puan (masaya göre: Sosyete 128, diğerleri 101). */

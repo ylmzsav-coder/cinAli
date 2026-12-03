@@ -46,6 +46,7 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
     t("rule_friends"),
     t("rule_free"),
     t("rule_idle"),
+    t("rule_duel"),
     ...(vipRoomOpen() ? [] : [t("rule_vipClosed")]),
   ];
   return (

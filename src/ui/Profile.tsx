@@ -11,7 +11,7 @@ import type { GameState } from "../game/engine";
 import { handWinsOf, totals } from "../game/engine";
 import { COLORS, type Tile } from "../game/tiles";
 import { errorText, formatNumber, t, uiLocale } from "../i18n";
-import { loadStats, myChipsWon, myRate, winRate, type PlayerStats } from "../stats";
+import { duelRate, loadDuelStats, loadStats, myChipsWon, myRate, winRate, type PlayerStats } from "../stats";
 import { RateCard } from "./RateRing";
 import { Chips } from "./Chips";
 import { loadAccount } from "../account";
@@ -119,6 +119,7 @@ function StatsDetail({ s }: { s: PlayerStats }) {
         <div className="stat"><div className="stat-label">{t("stLosses")}</div><Pie part={s.gamesLost} total={finished} color="#E53935" /><div className="stat-value">{formatNumber(s.gamesLost)}</div></div>
       </div>
       <Box cls="stat-line" label={t("stFinished")} value={finished} />
+      {(() => { const d = loadDuelStats(); return d.played > 0 ? <div className="stat-line duel-line">⚔️ <b>{t("duelStats")}</b>: {t("duelStatLine", { played: d.played, won: d.won, lost: d.lost, drawn: d.drawn, rate: duelRate(d) })}</div> : null; })()}
       {/* Rekor kelime: en uzun kelime kalıcıdır (puan gösterilmez) */}
       <div className="stat stat-hl">
         <div className="stat-label">{t("stLongestWord")}</div>
