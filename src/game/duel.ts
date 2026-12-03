@@ -5,6 +5,8 @@
  * - İşlek: sırası gelen oyuncu yerdeki (kendi ya da rakibin) kelimelerin başına/sonuna harf
  *   ekleyebilir; işlediği harflerin değeri kendi hanesine yazılır. İşledikten sonra kelime de
  *   açabilir; sırayı Eli Aç ya da "Bitir" bitirir (pas sayılmaz).
+ * - El açma: oyuncunun ilk Eli Aç'ında kelimelerin toplamı en az DUEL_OPEN_NEED (119) olmalı;
+ *   eli açmayan işlek yapamaz. Açtıktan sonra tek kelime de açılabilir.
  * - Sırası gelen oyuncu ıstakasında kelimelerini dizer ve "Eli Aç" der: kelimeler yere açılır,
  *   değerleri (harflerin alfabedeki sırası) oyuncunun hanesine yazılır; 101 şartı yoktur.
  *   Açtığı taş kadar desteden çeker (ıstaka yine 14 olur) ve sıra rakibe geçer.
@@ -21,6 +23,12 @@ import { letterValue } from "./lang";
 import { makeRng, shuffle } from "./tiles";
 
 export const DUEL_HAND = 14;
+/** Düelloda eli açmak için gereken en az puan. */
+export const DUEL_OPEN_NEED = 119;
+/** Bu düellonun açma eşiği (kural gelmeden başlamış eski düellolarda 0: eşik yok). */
+export const duelNeedOf = (s: GameState) => s.openNeed ?? 0;
+/** Oyuncu işlek yapabilir mi (eli açtı ya da bu düelloda açma kuralı yok)? */
+export const duelCanExtend = (s: GameState, i: number) => !!s.players[i].opened || !duelNeedOf(s);
 /** Deste bitmeden oyunu bitiren arka arkaya pas/değiştir sayısı (iki oyuncu ikişer kez). */
 export const DUEL_STALL_PASSES = 4;
 
@@ -28,7 +36,7 @@ const clone = (s: GameState): GameState => structuredClone(s);
 
 /** Yeni düello: iki oyuncuya 14'er taş (başlayana fazladan taş verilmez). */
 export function newDuel(names: [string, string], bots: [boolean, boolean], seed: number): GameState {
-  const s = newGame(names, bots, 1, seed);
+  const s = newGame(names, bots, 1, seed, undefined, DUEL_OPEN_NEED);
   for (const p of s.players) while (p.rack.length > DUEL_HAND) s.deck.unshift(p.rack.pop()!);
   s.duel = true;
   s.passes = 0;
@@ -72,6 +80,9 @@ export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
   const all = specs.flatMap((s) => s.tileIds);
   if (new Set(all).size !== all.length) throw new GameError("tileInTwoWords");
   const words = specs.map((s) => buildWord(dict, p.rack, s, state.minWord));
+  const sum = words.reduce((n, w) => n + placedValue(w), 0);
+  if (!p.opened && sum < duelNeedOf(state)) throw new GameError("openNeeds", { need: duelNeedOf(state), total: sum });
+  p.opened = true;
   const used = new Set(all);
   p.rack = p.rack.filter((t) => !used.has(t.id));
   let total = 0;
@@ -98,6 +109,7 @@ export function duelExtend(dict: Dictionary, prev: GameState, wordId: number, si
   const state = clone(prev);
   const i = state.current;
   const p = state.players[i];
+  if (!duelCanExtend(state, i)) throw new GameError("mustOpenFirst", { need: duelNeedOf(state) });
   const target = state.table.find((w) => w.id === wordId);
   if (!target) throw new GameError("wordNotFound");
   const ids = new Set(spec.tileIds);
@@ -206,7 +218,7 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
   const p = state.players[state.current];
   const profile = BOT_PROFILES[level];
   // Önce işlek (seviyeye göre sırada birkaç tane)
-  if ((state.turnPlays ?? 0) < 1 + profile.extraExtends) {
+  if (duelCanExtend(state, state.current) && (state.turnPlays ?? 0) < 1 + profile.extraExtends) {
     const ext = findExtension(dict, state, p.rack, profile.extendMaxTiles, 0);
     if (ext) {
       try {
@@ -216,8 +228,10 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
       }
     }
   }
-  const maxWords = profile.maxOpenWords;
+  // El açarken eşiğe ulaşmak için bir kelime fazla denenir
+  const maxWords = profile.maxOpenWords + (p.opened ? 0 : 1);
   const words = bestDuelPlay(vocabularyFor(dict, level), p.rack, maxWords);
+  let keep = new Set<number>();
   if (words) {
     let rest = p.rack.slice();
     const specs: WordSpec[] = [];
@@ -228,20 +242,27 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
       const used = new Set(spec.tileIds);
       rest = rest.filter((t) => !used.has(t.id));
     }
+    keep = new Set(specs.flatMap((s) => s.tileIds));
     if (specs.length) {
       try {
         return duelOpen(dict, state, specs);
       } catch {
-        /* sözlük dışı (yalnızca 2 harf kısıtı vb.): değiştir/pas */
+        /* açma eşiğine yetmiyor ya da sözlük dışı: değiştir/pas */
       }
     }
   }
   // İşlek yaptıysa sırayı bitirir
   if (state.turnPlays) return duelEndTurn(state);
-  // Kelime yok: en değerli (nadir) 7 harfi değiştir, deste yetmezse pas
+  // Kelime yok: en değerli (nadir) 7 harfi değiştir; eli açarken bulduğu kelimeleri tutar,
+  // kalanların düşük değerlilerini değiştirir. Deste yetmezse pas.
   const n = Math.min(7, state.deck.length);
   if (n > 0) {
-    const swap = p.rack.filter((t) => t.letter !== null).sort((a, b) => letterValue(b.letter!) - letterValue(a.letter!)).slice(0, n).map((t) => t.id);
+    const opening = !p.opened && keep.size > 0;
+    const swap = p.rack
+      .filter((t) => t.letter !== null && !keep.has(t.id))
+      .sort((a, b) => (opening ? 1 : -1) * (letterValue(a.letter!) - letterValue(b.letter!)))
+      .slice(0, n)
+      .map((t) => t.id);
     if (swap.length) return duelExchange(state, swap);
   }
   return duelPass(state);

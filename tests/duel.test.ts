@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Dictionary } from "../src/game/dictionary";
 import { setGameLang } from "../src/game/lang";
-import { DUEL_HAND, DUEL_STALL_PASSES, duelBotStep, duelEndTurn, duelExchange, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
+import { DUEL_HAND, DUEL_OPEN_NEED, DUEL_STALL_PASSES, duelBotStep, duelEndTurn, duelExchange, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
 import type { GameState } from "../src/game/engine";
 
 setGameLang("tr");
@@ -14,6 +14,8 @@ const count = (s: GameState) => s.deck.length + s.players.reduce((n, p) => n + p
 function withRack(s: GameState, letters: string[]): GameState {
   const g = structuredClone(s);
   const p = g.players[g.current];
+  // Bu testler eli açmış oyuncuyla oynanır (açma eşiği ayrı testte)
+  for (const q of g.players) q.opened = true;
   g.deck.push(...p.rack);
   p.rack = letters.map((L) => g.deck.splice(g.deck.findIndex((t) => t.letter === L), 1)[0]);
   while (p.rack.length < DUEL_HAND) p.rack.push(g.deck.splice(g.deck.findIndex((t) => t.letter === "Ğ" || t.letter === "J"), 1)[0] ?? g.deck.shift()!);
@@ -28,7 +30,7 @@ describe("Kelime Düellosu", () => {
     expect(s.duel).toBe(true);
   });
 
-  it("Eli Aç: 101 şartı yok, puan haneye yazılır, ıstaka 14'e tamamlanır, sıra geçer", () => {
+  it("Eli Aç (eli açmış oyuncu): tek kelime yeter, puan haneye yazılır, ıstaka 14'e tamamlanır, sıra geçer", () => {
     let s = withRack(newDuel(["A", "B"], [false, true], 7), ["E", "V"]);
     const me = s.current;
     const ids = s.players[me].rack.slice(0, 2).map((t) => t.id);
@@ -105,5 +107,22 @@ describe("Kelime Düellosu", () => {
     s = duelOpen(dict, s, [{ tileIds: s.players[s.current].rack.slice(0, 2).map((t) => t.id) }]);
     s = withRack(s, ["Ğ"]);
     expect(() => duelExtend(dict, s, s.table[0].id, "end", { tileIds: [s.players[s.current].rack[0].id] })).toThrow();
+  });
+
+  it("el açma: ilk açışta en az 119 puan; açmayan işlek yapamaz", () => {
+    let s = newDuel(["A", "B"], [false, true], 17);
+    expect(s.openNeed).toBe(DUEL_OPEN_NEED);
+    const g = structuredClone(s);
+    const p = g.players[g.current];
+    g.deck.push(...p.rack);
+    p.rack = ["E", "V"].map((L) => g.deck.splice(g.deck.findIndex((t) => t.letter === L), 1)[0]);
+    while (p.rack.length < DUEL_HAND) p.rack.push(g.deck.shift()!);
+    expect(() => duelOpen(dict, g, [{ tileIds: p.rack.slice(0, 2).map((t) => t.id) }])).toThrow("openNeeds");
+    const h = withRack(s, ["E", "V"]);
+    h.players.forEach((q) => (q.opened = false));
+    const opened = duelOpen(dict, { ...h, players: h.players.map((q, i) => (i === h.current ? { ...q, opened: true } : q)) }, [{ tileIds: h.players[h.current].rack.slice(0, 2).map((t) => t.id) }]);
+    // rakip eli açmadı: işlek yapamaz
+    const r = opened.players[opened.current];
+    expect(() => duelExtend(dict, opened, opened.table[0].id, "end", { tileIds: [r.rack[0].id] })).toThrow("mustOpenFirst");
   });
 });

@@ -6,7 +6,7 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react"
 import { CartIcon } from "./CartIcon";
 import { BOT_PROFILES, BotLevel, botStep } from "../game/bot";
 import { Dictionary } from "../game/dictionary";
-import { duelBotStep, duelEndTurn, duelExchange, duelExtend, duelOpen, duelPass } from "../game/duel";
+import { duelBotStep, duelCanExtend, duelNeedOf, duelEndTurn, duelExchange, duelExtend, duelOpen, duelPass } from "../game/duel";
 import { openNeedOf,
   GameError,
   GameState,
@@ -1019,7 +1019,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const seatLabel = (i: number) => t(duo || i === 2 ? "seat_across" : i === 3 ? "seat_left" : "seat_right");
 
   let hint = "";
-  if (duel) hint = canPlay ? (state.turnPlays ? t("duelHintAfter") : t("duelHintMine")) : active ? t("hintOther", { name: state.players[state.current].name }) : "";
+  if (duel) hint = canPlay ? (state.turnPlays ? t("duelHintAfter") : !me.opened && duelNeedOf(state) ? t("duelHintOpen", { need: duelNeedOf(state) }) : t("duelHintMine")) : active ? t("hintOther", { name: state.players[state.current].name }) : "";
   else if (state.phase === "draw" && state.current === ME) hint = t("hintDraw");
   else if (canPlay) hint = me.opened ? t("hintPlayOpened") : t("hintPlayClosed", { n: openNeedOf(state) });
   else if (state.phase === "draw" || state.phase === "play") hint = t("hintOther", { name: state.players[state.current].name });
@@ -1030,7 +1030,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const colorNow = COLOR_WIN_ENABLED && me.opened ? colorWinOf(me) : null;
   const dragTiles = drag?.active ? (drag.kind === "tile" ? drag.ids.map((id) => tileById.get(id)).filter((x): x is Tile => !!x) : []) : [];
   const draggingTile = !!drag?.active && drag.kind === "tile";
-  const showExtendZones = draggingTile && canPlay && (me.opened || duel) && !me.pairs;
+  const showExtendZones = draggingTile && canPlay && (duel ? duelCanExtend(state, ME) : me.opened) && !me.pairs;
 
   const renderOpp = (i: number, compact = false) => {
     const p = state.players[i];
@@ -1164,7 +1164,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           <section className="table" aria-label={t("tableAria")}>
             {state.table.length === 0 && <div className="empty">{t("noWordsYet")}</div>}
             {state.table.map((w) => {
-              const canExtend = canPlay && (me.opened || duel) && !me.pairs && !w.pair && selected.length > 0 && !draggingTile;
+              const canExtend = canPlay && (duel ? duelCanExtend(state, ME) : me.opened) && !me.pairs && !w.pair && selected.length > 0 && !draggingTile;
               return (
                 <div key={w.id} className={`word owner-${w.owner} ${w.pair ? "pair" : ""}`}>
                   <div className="word-row">
@@ -1317,7 +1317,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           <section className={`rack okey-rack ${myTurn ? "my-turn" : ""} ${timerStyle(ME) ? "timed" : ""}`} aria-label={t("rackAria")}
             style={timerStyle(ME)} data-drop="rack">
             {bubbleFor(ME)}
-            {!duel && !me.opened && !handOver && (
+            {(duel ? !!duelNeedOf(state) : true) && !me.opened && !handOver && (
               <span className="rack-need" aria-label={t("openNeedShort", { need: openNeedOf(state) })}>
                 <b>{openNeedOf(state)}</b>
                 <small>{t("pointsWord")}</small>
