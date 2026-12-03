@@ -1,5 +1,6 @@
 import { GiftShop } from "./Gifts";
 import { VipModal } from "./Vip";
+import { vipRoomOpen } from "../vipRoom";
 import { VIP_PRODUCT } from "../economy/store";
 import { VIP_BONUS_CHIPS } from "../economy/config";
 import { useState } from "react";
@@ -73,12 +74,15 @@ export function Shop({ onBack, notice }: { onBack: () => void; notice?: string |
       {TEST_MODE && <div className="test-banner">{t("testMode")}</div>}
       {msg && <div className="toast">{msg}</div>}
 
+      {/* VIP Oda servis dışıyken abonelik satılmaz */}
+      {vipRoomOpen() && <>
       <button type="button" className="vip-banner" onClick={() => setVipOpen(true)}>
         <span className="vip-banner-crown" aria-hidden>👑</span>
         <span className="vip-banner-text"><b>{t("vipTitle")}</b><small>{t("vipBannerSub", { n: formatNumber(VIP_BONUS_CHIPS) })}</small></span>
         <span className="vip-banner-price">{VIP_PRODUCT.testPrice}<small>/{t("vipMonth")}</small></span>
       </button>
       <p className="muted small sub-note">{t("vipAutoRenew", { price: VIP_PRODUCT.testPrice })}</p>
+      </>}
       {vipOpen && <VipModal onClose={() => setVipOpen(false)} />}
       <PurchaseConsent onChange={setConsent} />
 

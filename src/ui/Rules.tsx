@@ -6,6 +6,7 @@ import { t } from "../i18n";
 import { TABLE_TURN_SECONDS } from "../economy/config";
 import { COPYRIGHT_YEAR } from "./Menu";
 import { Chips } from "./Chips";
+import { vipRoomOpen } from "../vipRoom";
 
 /** Kural sayfasındaki örnek kelime (oyun dilinde). */
 const EXAMPLE: Record<LangCode, string> = {
@@ -45,6 +46,7 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
     t("rule_friends"),
     t("rule_free"),
     t("rule_idle"),
+    ...(vipRoomOpen() ? [] : [t("rule_vipClosed")]),
   ];
   return (
     <div className="page">
