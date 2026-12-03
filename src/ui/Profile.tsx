@@ -8,6 +8,7 @@ export const SETTINGS_EVENT = "wordokey:settings";
 import { blockedList, deleteAccount, unblockPlayer } from "../online/social";
 import { CLOUD } from "../online/cloud";
 import { useEffect, useState } from "react";
+import { duelsMyTurnCount } from "../duelNotify";
 import type { GameState } from "../game/engine";
 import { handWinsOf, totals } from "../game/engine";
 import { COLORS, type Tile } from "../game/tiles";
@@ -183,6 +184,7 @@ export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, on
               {duels && (
                 <button type="button" className="profile-duel-btn pd-active" onClick={() => setDuelList("active")}>
                   ▶ {t("duelActive")}{duels.active.length > 0 && <span className="pd-count">{duels.active.length}</span>}
+                  {settings?.notify !== false && duelsMyTurnCount(duels.active) > 0 && <span className="turn-badge pd-turn" aria-label={t("notifyBadge", { n: duelsMyTurnCount(duels.active) })}>{duelsMyTurnCount(duels.active)}</span>}
                 </button>
               )}
               {duels && <button type="button" className="profile-duel-btn pd-done" onClick={() => setDuelList("done")}>📜 {t("duelHistory")}</button>}
@@ -234,7 +236,7 @@ export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, on
   );
 }
 
-/** Profildeki ayarlar: fotoğraf, davetler, ses ve hesabı silme (sohbet masada açılıp kapatılır). */
+/** Profildeki ayarlar: fotoğraf, davetler, ses, bildirimler ve hesabı silme (sohbet masada açılıp kapatılır). */
 function SettingsPanel({ settings, onSettings }: { settings: Settings; onSettings: (s: Settings) => void }) {
   const [ask, setAsk] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
@@ -244,6 +246,7 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
     { key: "showPhoto", label: t("setShowPhoto"), hint: t("setShowPhotoHint"), on: settings.showPhoto !== false },
     { key: "invites", label: t("setInvites"), hint: t("setInvitesHint"), on: settings.invites !== false },
     { key: "sound", label: t("setSound"), hint: t("setSoundHint"), on: settings.sound },
+    { key: "notify", label: t("setNotify"), hint: t("setNotifyHint"), on: settings.notify !== false },
   ];
   const remove = async () => {
     setBusy(true);

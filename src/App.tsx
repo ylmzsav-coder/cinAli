@@ -1,7 +1,7 @@
 import { SETTINGS_EVENT } from "./ui/Profile";
 import { WordNumber } from "./ui/WordNumber";
 import { BACK_EVENT, setupBackButton } from "./backButton";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { doc, getDoc, onSnapshot } from "firebase/firestore";
 import { PLAYERS_PER_TABLE, TableConfig, noWinnerGame, payout, rateAllows, tableById, turnSecondsFor, winnerPrize } from "./economy/tables";
 import { TABLE_TURN_SECONDS } from "./economy/config";
@@ -16,6 +16,7 @@ import { SavedGame, Settings, loadGame, loadParkedDuels, loadSettings, parkDuel,
 import { Game } from "./ui/Game";
 import { DuelSetup, Hub, Practice } from "./ui/Menu";
 import { duelCheckTimeout, newDuel } from "./game/duel";
+import { duelOppReadyAt, onDuelNotificationTap, syncDuelNotifications } from "./duelNotify";
 import { DUEL_ENTRY, DUEL_PRIZE } from "./economy/config";
 import { RotateHint, Splash } from "./ui/Splash";
 import type { TwoMode } from "./ui/TwoPlayer";
@@ -97,7 +98,9 @@ function settle(saved: SavedGame): SavedGame {
 /** Düello: 36 saat hamle yapılmadıysa oyun biter (sırası gelen kaybeder) ve çeteleye yazılır. */
 function duelTimeout(g: SavedGame): SavedGame {
   if (!g.state.duel) return g;
-  const st = duelCheckTimeout(g.state);
+  // Rakibin sırasında çıkıldıysa: rakip düşünme süresinden sonra oynamış sayılır, süre oyuncuya o an başlar
+  const ready = duelOppReadyAt(g.state);
+  const st = ready !== null ? duelCheckTimeout(g.state, Date.now(), ready, g.state.current) : duelCheckTimeout(g.state);
   if (st === g.state) return g;
   recordDuel(st, false, g.settings.level);
   return { ...g, state: st };
@@ -437,6 +440,14 @@ export function App() {
     window.addEventListener(BACK_EVENT, onBack);
     return () => window.removeEventListener(BACK_EVENT, onBack);
   }, [screen]);
+  // Düello bildirimleri: bekleyen düellolar için telefon bildirimleri (rakibin hamlesi, süre hatırlatması)
+  useEffect(() => {
+    void syncDuelNotifications(loadParkedDuels(), settings.notify !== false);
+  }, [screen, saved?.state.seed, saved?.state.current, settings.notify]);
+  // Bildirime dokununca o düello açılır
+  const resumeRef = useRef(resumeDuel);
+  resumeRef.current = resumeDuel;
+  useEffect(() => onDuelNotificationTap((seed) => resumeRef.current(seed)), []);
   // Çevrimiçi durumu (arkadaş listesindeki yeşil nokta)
   useEffect(() => {
     if (started) startHeartbeat(settings.name, settings.invites !== false);

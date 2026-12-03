@@ -26,7 +26,7 @@
         "items": [
           "React ve React DOM — MIT. Vite, vite-plugin-pwa ve Workbox — MIT.",
           "Firebase JavaScript SDK, Firebase Admin SDK ve Cloud Functions for Firebase — Apache-2.0.",
-          "Capacitor ve eklentileri (App, Haptics, Splash Screen, Status Bar) — MIT.",
+          "Capacitor ve eklentileri (App, Haptics, Local Notifications, Share, Splash Screen, Status Bar) — MIT.",
           "Profil resmi denetimi: NSFWJS — MIT; TensorFlow.js — Apache-2.0 (cihazda çalışır, resim sunucuya gönderilmez).",
           "Bu lisansların tam metinleri ilgili paketlerin kaynak dağıtımlarında yer alır."
         ]
@@ -68,7 +68,7 @@
         "items": [
           "React and React DOM — MIT. Vite, vite-plugin-pwa and Workbox — MIT.",
           "Firebase JavaScript SDK, Firebase Admin SDK and Cloud Functions for Firebase — Apache-2.0.",
-          "Capacitor and plugins (App, Haptics, Splash Screen, Status Bar) — MIT.",
+          "Capacitor and plugins (App, Haptics, Local Notifications, Share, Splash Screen, Status Bar) — MIT.",
           "The full license texts are included in the source distributions of these packages."
         ]
       },

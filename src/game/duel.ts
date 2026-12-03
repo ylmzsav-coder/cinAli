@@ -83,11 +83,11 @@ function endDuel(state: GameState, forced?: number): GameState {
 }
 
 /** Hamle süresi (36 saat) dolduysa sırası gelen oyuncu kaybeder, rakibi kazanır. Süre dolmadıysa aynı durum döner. */
-export function duelCheckTimeout(state: GameState, now = Date.now()): GameState {
-  if (!state.duel || state.phase !== "play" || !state.turnAt) return state;
-  if (now - state.turnAt < DUEL_MOVE_HOURS * 3600_000) return state;
+export function duelCheckTimeout(state: GameState, now = Date.now(), start = state.turnAt, winner?: number): GameState {
+  if (!state.duel || state.phase !== "play" || !start) return state;
+  if (now - start < DUEL_MOVE_HOURS * 3600_000) return state;
   const s = clone(state);
-  return endDuel(s, nextIndex(s, s.current));
+  return endDuel(s, winner ?? nextIndex(s, s.current));
 }
 /** Hamle için kalan süre (ms); süre yoksa null. */
 export const duelTimeLeft = (state: GameState, now = Date.now()) =>
