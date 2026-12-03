@@ -15,7 +15,8 @@ import { botNames, setUiLang, t } from "./i18n";
 import { type Gender, SavedGame, Settings, loadGame, loadParkedDuel, loadSettings, parkDuel, saveGame, saveSettings } from "./storage";
 import { Game } from "./ui/Game";
 import { DuelSetup, Hub, Practice } from "./ui/Menu";
-import { newDuel } from "./game/duel";
+import { duelCheckTimeout, newDuel } from "./game/duel";
+import { DUEL_ENTRY, DUEL_PRIZE } from "./economy/config";
 import { RotateHint, Splash } from "./ui/Splash";
 import type { TwoMode } from "./ui/TwoPlayer";
 import { enterFullscreenLandscape } from "./display";
@@ -52,7 +53,24 @@ function tableOf(saved: SavedGame | null): TableConfig | undefined {
 /** Fiyatlar değişmeden önce başlamış (kaydında fiyat olmayan) oyunlar eski fiyatla biter. */
 const OLD_PRICES: Record<string, [number, number]> = { usta: [500, 2_000], usta5: [5_000, 20_000], ozel2u: [250, 500], ozel2b: [500, 1_000] };
 
+/** Kelime Düellosu ödemesi: kazanana ödül, berabere biterse giriş ücreti iade (ücretli düellolarda). */
+function settleDuel(saved: SavedGame): SavedGame {
+  if (saved.settled || saved.state.phase !== "gameOver" || !saved.entry) return saved;
+  const stored = loadGame();
+  if (paidGames.has(saved.state.seed) || (stored?.settled && stored.state.seed === saved.state.seed)) {
+    return { ...saved, settled: true, payout: stored?.payout ?? saved.payout };
+  }
+  const w = saved.state.lastResult?.winner;
+  const amount = w === 0 ? saved.prize ?? DUEL_PRIZE : w === null ? saved.entry : 0;
+  const next = { ...saved, settled: true, payout: amount };
+  paidGames.add(saved.state.seed);
+  saveGame(next);
+  if (amount > 0) wallet.add(amount, w === 0 ? "masa-odul" : "iade", "duel");
+  return next;
+}
+
 function settle(saved: SavedGame): SavedGame {
+  if (saved.state.duel) return settleDuel(saved);
   const table = tableOf(saved);
   if (!table || saved.settled || saved.state.phase !== "gameOver") return saved;
   const stored = loadGame();
@@ -75,6 +93,15 @@ function settle(saved: SavedGame): SavedGame {
   return next;
 }
 
+
+/** Düello: 36 saat hamle yapılmadıysa oyun biter (sırası gelen kaybeder) ve çeteleye yazılır. */
+function duelTimeout(g: SavedGame): SavedGame {
+  if (!g.state.duel) return g;
+  const st = duelCheckTimeout(g.state);
+  if (st === g.state) return g;
+  recordDuel(st, false, g.settings.level);
+  return { ...g, state: st };
+}
 
 /** Oturum içinde açılış ekranı geçildi mi (yenilemede menüye dönmek için). */
 const STARTED_KEY = "wordokey.started";
@@ -116,7 +143,7 @@ export function App() {
       saveGame(null);
       return null;
     }
-    return g ? settle(g) : null;
+    return g ? settle(duelTimeout(g)) : null;
   });
   const [dict, setDict] = useState<Dictionary | null>(null);
   const [loadError, setLoadError] = useState(false);
@@ -221,9 +248,16 @@ export function App() {
 
   /** Kelime Düellosu: bilgisayara karşı, süresiz, çipsiz. */
   const startDuel = (s: Settings, opp?: string) => {
+    // Giriş ücreti: çip yetmezse mağazaya
+    if (!wallet.spend(DUEL_ENTRY, "masa-giris", "duel")) {
+      setShopNotice(t("needChipsTable", { table: t("duelTitle"), need: DUEL_ENTRY.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
+      setShopBack("hub");
+      setScreen("shop");
+      return;
+    }
     setGameLang(s.gameLang);
     const g = newDuel([s.name || t("defaultName"), opp || botNames()[0]], [false, true], Date.now() % 1_000_000);
-    const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0 } };
+    const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0 }, entry: DUEL_ENTRY, prize: DUEL_PRIZE };
     parkDuel(null);
     setSaved(next);
     saveGame(next);
@@ -350,9 +384,10 @@ export function App() {
   /** Düello odasına giriş: yarım kalan düello varsa kaldığı yerden açılır, yoksa kurulum sayfası. */
   const openDuel = () => {
     if (saved?.state.duel && saved.state.phase !== "gameOver") return setScreen("game");
-    const parked = loadParkedDuel();
-    if (!parked) return setScreen("duel");
+    const p0 = loadParkedDuel();
+    if (!p0) return setScreen("duel");
     parkDuel(null);
+    const parked = settle(duelTimeout(p0));
     setGameLang(parked.state.lang);
     setSaved(parked);
     saveGame(parked);

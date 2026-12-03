@@ -4,6 +4,11 @@
  * VIP Oda hizmette mi. Gerçek oyuncu sayısı yeterli bir seviyeye ulaşınca true yapılır.
  * Kapalıyken menüde "Yakında" yazar, mağazada VIP abonelik satılmaz.
  */
+/** Kelime Düellosu: giriş ücreti, birinciye ödül ve hamle süresi (saat). */
+export const DUEL_ENTRY = 10_000;
+export const DUEL_PRIZE = 20_000;
+export const DUEL_MOVE_HOURS = 36;
+
 export const VIP_ROOM_OPEN = false;
 /** Hamle süresi (saniye): bütün masalarda ve Pratik'te 47 sn. */
 export const TABLE_TURN_SECONDS = 47;

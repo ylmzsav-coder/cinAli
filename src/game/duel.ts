@@ -21,6 +21,7 @@ import { BOT_PROFILES, BotLevel, candidateWords, findExtension, jokersNeeded, po
 import { DictWord } from "./dictionary";
 import { letterValue } from "./lang";
 import { makeRng, shuffle } from "./tiles";
+import { DUEL_MOVE_HOURS } from "../economy/config";
 
 export const DUEL_HAND = 14;
 /** Düelloda eli açmak için gereken en az puan. */
@@ -40,6 +41,7 @@ export function newDuel(names: [string, string], bots: [boolean, boolean], seed:
   for (const p of s.players) while (p.rack.length > DUEL_HAND) s.deck.unshift(p.rack.pop()!);
   s.duel = true;
   s.passes = 0;
+  s.turnAt = Date.now();
   s.phase = "play";
   return s;
 }
@@ -48,6 +50,7 @@ function nextTurn(state: GameState): GameState {
   state.current = nextIndex(state, state.current);
   state.phase = "play";
   state.turnPlays = 0;
+  state.turnAt = Date.now();
   return state;
 }
 
@@ -57,18 +60,30 @@ function refill(state: GameState, i: number) {
 }
 
 /** Oyun sonu: en çok puanı toplayan kazanır (eşitlikte kazanan yok, berabere). */
-function endDuel(state: GameState): GameState {
+function endDuel(state: GameState, forced?: number): GameState {
   const scores = state.players.map((p) => p.points ?? 0);
   const max = Math.max(...scores);
   const top = scores.flatMap((v, i) => (v === max ? [i] : []));
-  const winner = top.length === 1 ? top[0] : null;
+  const winner = forced ?? (top.length === 1 ? top[0] : null);
   state.history.push(scores);
   (state.results ??= []).push({ winner, colorWin: null });
-  state.lastResult = { winner, colorWin: null, scores, laidPoints: scores, rackPoints: scores.map(() => 0), bonus: 0, reason: "finished" };
+  state.lastResult = { winner, colorWin: null, scores, laidPoints: scores, rackPoints: scores.map(() => 0), bonus: 0, reason: forced !== undefined ? "timeout" : "finished" };
   state.phase = "gameOver";
-  state.log.push(winner === null ? { k: "duelTie" } : { k: "duelWon", p: { name: state.players[winner].name, n: max } });
+  if (forced !== undefined) state.log.push({ k: "duelTimeout", p: { name: state.players[state.current].name, h: DUEL_MOVE_HOURS } });
+  state.log.push(winner === null ? { k: "duelTie" } : { k: "duelWon", p: { name: state.players[winner].name, n: scores[winner] } });
   return state;
 }
+
+/** Hamle süresi (36 saat) dolduysa sırası gelen oyuncu kaybeder, rakibi kazanır. Süre dolmadıysa aynı durum döner. */
+export function duelCheckTimeout(state: GameState, now = Date.now()): GameState {
+  if (!state.duel || state.phase !== "play" || !state.turnAt) return state;
+  if (now - state.turnAt < DUEL_MOVE_HOURS * 3600_000) return state;
+  const s = clone(state);
+  return endDuel(s, nextIndex(s, s.current));
+}
+/** Hamle için kalan süre (ms); süre yoksa null. */
+export const duelTimeLeft = (state: GameState, now = Date.now()) =>
+  state.duel && state.turnAt && state.phase === "play" ? Math.max(0, state.turnAt + DUEL_MOVE_HOURS * 3600_000 - now) : null;
 
 /** Eli Aç: ıstakadaki kelimeler yere açılır, değerleri haneye yazılır, ıstaka 14'e tamamlanır. */
 export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): GameState {

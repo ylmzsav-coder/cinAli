@@ -68,7 +68,7 @@ export function DuelHistory({ onClose, onRematch, busy }: Props) {
                   <span className="dh-score">{t("duelHistoryScore", { me: r.me, them: r.them })}</span>
                   <span className="dh-when">🕓 {t("duelHistoryEnded", { when: ago(r.endedAt) })}</span>
                 </span>
-                <span className="dh-result">{r.result === "won" ? "🏆" : r.result === "drawn" ? "🤝" : r.resigned ? "🏳️" : "✖"}</span>
+                <span className="dh-result">{r.result === "won" ? "🏆" : r.result === "drawn" ? "🤝" : r.timedOut ? "⏰" : r.resigned ? "🏳️" : "✖"}</span>
               </button>
               <input type="checkbox" className="dh-check" checked={checked.includes(r.id)} onChange={() => toggle(r.id)} aria-label={r.opp} />
               <button type="button" className="dh-x" onClick={() => remove([r.id])} aria-label={t("duelHistoryDeleteOne")}>✕</button>
