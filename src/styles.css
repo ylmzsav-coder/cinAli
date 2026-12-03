@@ -2289,3 +2289,18 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .duel-lobby .two-choices .duel-history-open { background: linear-gradient(#5c6bc0, #3949ab); color: #fff; border-color: #283593; }
 .duel-lobby .duel-soon, .duel-lobby .duel-record { text-align: center; margin: 6px 0 0; font-size: 0.85rem; color: #ffe9a8; }
 .duel-lobby .duel-single { font-weight: 800; }
+/* Düello odası: dar ekranda panel taşmasın; karşılama yazısı */
+.duel-lobby .lobby-panel { max-width: calc(100% - 16px); }
+.duel-lobby .duel-single { flex-wrap: wrap; }
+@media (max-width: 700px) {
+  .duel-lobby .lobby-panel { width: 92% !important; }
+  .duel-lobby .two-choices { grid-template-columns: 1fr; }
+  .duel-lobby .duel-single { font-size: 0.95rem; }
+  .duel-lobby .leave-round { width: 72px; height: 72px; font-size: 0.62rem; }
+}
+.duel-intro-bg { z-index: 350; }
+.duel-intro { max-width: min(560px, 92vw); max-height: 88vh; overflow-y: auto; text-align: left; }
+.duel-intro h3 { text-align: center; margin: 0 0 8px; }
+.duel-intro p { margin: 0 0 8px; line-height: 1.4; }
+.duel-intro-hide { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 0.9rem; }
+@media (max-height: 420px) { .duel-intro { padding: 10px 14px; } .duel-intro p { font-size: 0.85rem; margin-bottom: 5px; line-height: 1.3; } }
