@@ -2241,3 +2241,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .duel-hub .duel-tag { display: inline-flex; align-items: center; gap: 6px; }
 .hub .duel-hub .duel-tag .player-ico { width: 1.6em; height: 1.6em; }
 .hub .duel-hub .duel-tag .duo-icons { gap: 2px; }
+/* Kelimelerin Kök Değeri: diğer düğmeler kadar dolgun */
+.hub .hub-right .hub-util .wordnum-util { min-height: 44px; padding: 8px 12px !important; font-size: 1.12rem !important; }
+@media (max-height: 420px) { .hub .hub-right .hub-util .wordnum-util { min-height: 34px; padding: 4px 10px !important; font-size: 1.05rem !important; } }
