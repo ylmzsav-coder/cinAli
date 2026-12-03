@@ -7,7 +7,8 @@ android {
         applicationId "com.wordokey.oyun"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
+        // Her derleme bir öncekinden büyük sürüm numarası alır; telefon yeni APK'yı güncelleme olarak tanır
+        versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger() + 1)
         versionName "1.0"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
