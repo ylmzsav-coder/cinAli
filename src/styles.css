@@ -2268,3 +2268,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .hub-right .hub-util .vip-util .sosyete-tags { margin: 0; }
 .settings-top .feedback-row { margin-top: 0; height: 100%; }
 @media (min-width: 521px) { .settings-top { grid-template-columns: auto 1fr auto; } }
+/* Kapat: sağ üst köşede, ses düğmelerinin sağında */
+.hub-right > .hub-toggles .close-corner { display: inline-flex; align-items: center; gap: 4px; height: 32px; min-height: 0 !important; padding: 2px 12px !important; border-radius: 10px; font-size: 0.95rem !important; font-weight: 800; width: auto; flex: none; margin-left: 4px; }
+.hub-right > .hub-toggles .close-corner .power-ico { width: 1.05em; height: 1.05em; }
+@media (max-height: 370px) { .hub-right > .hub-toggles .close-corner { height: 26px; font-size: 0.85rem !important; padding: 0 8px !important; } }
+.hub .hub-right .hub-util .vip-util { grid-column: 1 / -1; }
