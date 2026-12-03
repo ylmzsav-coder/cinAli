@@ -132,7 +132,7 @@ const LATIN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 /*
  * Taş dağılımları (Türkçe dışındaki diller): sözlüğün en sık 4.000 kelimesindeki harf sıklığına göre
  * ayarlandı ve bilgisayar oyunlarıyla Türkçe ölçüye getirildi (ilk elde açabilme ~%95, 4 kişilik
- * masada oyun ~7,5 tur). Portekizce zaten bu ölçüdeydi, değiştirilmedi.
+ * masada oyun ~7,5 tur). Portekizce zaten bu ölçüdeydi, değiştirilmedi. İspanyolcada A ve E 7 (8 ile 2 kişilik masa uzuyordu).
  */
 export const LANGS: Record<LangCode, LangPack> = {
   tr: {
@@ -156,7 +156,7 @@ export const LANGS: Record<LangCode, LangPack> = {
     code: "es", name: "Español", locale: "es-ES", playable: true,
     alphabet: split("ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"),
     //                         A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z
-    counts: counts("ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", [8, 3, 5, 5, 8, 2, 3, 2, 7, 2, 1, 5, 4, 6, 1, 7, 4, 1, 7, 5, 6, 4, 3, 1, 1, 1, 2]),
+    counts: counts("ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", [7, 3, 5, 5, 7, 2, 3, 2, 7, 2, 1, 5, 4, 7, 1, 7, 4, 1, 7, 6, 6, 4, 3, 1, 1, 1, 2]),
   },
   pt: {
     code: "pt", name: "Português", locale: "pt-BR", playable: true,
