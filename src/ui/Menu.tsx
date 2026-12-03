@@ -311,7 +311,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* İlk sıra: Kelime Düellosu (tam genişlik) */}
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
-                <span>⚔️ {t("duelTitle")}</span>
+                <span className="duel-top"><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_ENTRY} /> → <Chips amount={DUEL_PRIZE} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelActive")}` : t("duelTwoPlayers")}</small></span>
               </button>

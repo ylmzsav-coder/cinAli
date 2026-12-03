@@ -2237,3 +2237,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .profile-duel-row .pd-count { font-size: 0.78rem; padding: 0 6px; }
 /* Düello satırı tek düğme: tam genişlik */
 .hub-row.duel-row { grid-template-columns: minmax(0, 1fr) !important; }
+/* Düello düğmesinde Fifty Cent'teki iki oyuncu simgesi */
+.hub .duel-hub .duel-top { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.hub .duel-hub .player-ico { width: 1.35em; height: 1.35em; }
+.hub .duel-hub .duo-icons { gap: 4px; }
