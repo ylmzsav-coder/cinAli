@@ -641,7 +641,7 @@ const tr = {
   ageTooYoung: "Word Okey {n} yaşından küçükler için uygun değildir.",
   continue: "Devam",
   vipClosedTag: "Yakında",
-  vipClosedToast: "VIP Oda geçici olarak hizmet dışı. Oyuncu sayımız arttığında yeniden açılacak.",
+  vipClosedToast: "VIP Oda geçici olarak hizmet dışı.",
   rule_vipClosed: "VIP Oda geçici olarak hizmet dışı: Oyuncu sayısı yeterli seviyeye ulaşınca yeniden açılacaktır. Kapalıyken VIP abonelik satılmaz.",
   vipAdultOnly: "VIP Oda sohbeti 18 yaş ve üzeri içindir.",
   badge_save: "%{n} avantajlı",
