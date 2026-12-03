@@ -12,6 +12,11 @@ const config: CapacitorConfig = {
       backgroundColor: "#0f5132",
       showSpinner: false,
     },
+    LocalNotifications: {
+      // Düello bildirimleri: beyaz siluet simge (android/app/src/main/res/drawable/ic_stat_notify.xml)
+      smallIcon: "ic_stat_notify",
+      iconColor: "#6b8e3f",
+    },
   },
 };
 

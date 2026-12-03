@@ -192,3 +192,26 @@ describe("Kelime Düellosu", () => {
     expect(over.lastResult?.winner).toBe(me === 0 ? 1 : 0);
   });
 });
+
+describe("düello bildirimleri", () => {
+  it("rakip 2–8 dakika düşünür, sonra sıra oyuncuya geçmiş sayılır; süre o andan işler", async () => {
+    const { duelThinkMs, duelMyTurn, duelOppReadyAt, duelsMyTurnCount } = await import("../src/duelNotify");
+    const { duelCheckTimeout, newDuel } = await import("../src/game/duel");
+    const s = newDuel(["Sen", "Rakip"], [false, true], 42);
+    s.current = 1;
+    s.turnAt = 1_000_000;
+    const think = duelThinkMs(s);
+    expect(think).toBeGreaterThanOrEqual(2 * 60_000);
+    expect(think).toBeLessThanOrEqual(8 * 60_000);
+    expect(duelMyTurn(s, s.turnAt + think - 1)).toBe(false);
+    expect(duelMyTurn(s, s.turnAt + think)).toBe(true);
+    expect(duelsMyTurnCount([{ state: s } as never], s.turnAt + think)).toBe(1);
+    const ready = duelOppReadyAt(s)!;
+    // Rakibin hamlesinden sonra 36 saat geçince sırası gelen oyuncu kaybeder
+    const H = 36 * 3600_000;
+    expect(duelCheckTimeout(s, ready + H - 1, ready, s.current)).toBe(s);
+    const end = duelCheckTimeout(s, ready + H, ready, s.current);
+    expect(end.phase).toBe("gameOver");
+    expect(end.lastResult?.winner).toBe(1);
+  });
+});

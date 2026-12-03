@@ -2,7 +2,8 @@
  * Kelime Düellosu: "Aktif oyunlarım" listesi. Aynı anda birden fazla düello oynanabilir;
  * yarım kalan her düello burada durur, dokununca kaldığı yerden açılır.
  */
-import { duelTimeLeft } from "../game/duel";
+import { DUEL_MOVE_HOURS } from "../economy/config";
+import { duelMyTurn, duelOppReadyAt } from "../duelNotify";
 import { t } from "../i18n";
 import type { SavedGame } from "../storage";
 
@@ -29,8 +30,10 @@ export function ActiveDuels({ list, onClose, onOpen, onNew }: Props) {
           {list.map((g) => {
             const st = g.state;
             const opp = st.players[1]?.name ?? "?";
-            const mine = st.current === 0;
-            const ms = duelTimeLeft(st);
+            // Rakip düşünme süresini doldurduysa sıra oyuncuya geçmiş sayılır
+            const mine = duelMyTurn(st);
+            const start = duelOppReadyAt(st) ?? st.turnAt;
+            const ms = start ? Math.max(0, start + DUEL_MOVE_HOURS * 3600_000 - Date.now()) : null;
             return (
               <li key={st.seed} className={`dh-row ad-row${mine ? " ad-mine" : ""}`}>
                 <button type="button" className="dh-main" onClick={() => onOpen(st.seed)}>

@@ -28,6 +28,8 @@ export interface Settings {
   showPhoto?: boolean;
   /** Arkadaşlardan oyun daveti alınsın mı. */
   invites?: boolean;
+  /** Bildirimler: düelloda sıra gelince telefona ve ana menüye işaret (varsayılan açık). */
+  notify?: boolean;
   /** Davetle kurulan (özel) masalarda sohbet. `chat` ise rastgele masalardaki sohbettir. */
   chatInvite?: boolean;
 }

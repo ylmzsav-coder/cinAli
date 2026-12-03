@@ -27,6 +27,7 @@ import { TeapotIcon } from "./Teapot";
 import { myRate } from "../stats";
 import { duelRate, loadDuelStats } from "../stats";
 import { CLOUD } from "../online/cloud";
+import { duelsMyTurnCount } from "../duelNotify";
 import { type TableInvite, blockPlayer, declineInvite, friendsStatus } from "../online/social";
 import { Avatar, MyStatsModal } from "./Profile";
 import { TopHatIcon } from "./TopHat";
@@ -89,6 +90,14 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
     return () => clearTimeout(id);
   }, [toast]);
   const [statsOpen, setStatsOpen] = useState(false);
+  // Bildirimler: sırası gelen düello sayısı profil düğmesinin üstünde (rakip düşününce yarım dakikada bir güncellenir)
+  const [turnTick, setTurnTick] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setTurnTick((x) => x + 1), 30_000);
+    return () => clearInterval(id);
+  }, []);
+  void turnTick;
+  const myTurns = settings.notify === false ? 0 : duelsMyTurnCount(activeDuels ?? []);
   const [ozelOpen, setOzelOpen] = useState(false);
   const [sosyeteOpen, setSosyeteOpen] = useState(false);
   const [carliOpen, setCarliOpen] = useState(false);
@@ -223,6 +232,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                     <b style={{ color: rateTier(me.rate).tier.color }}>{tierName(me.rate)}</b>
                   </span>
                   <RateRing rate={me.rate} size={34} />
+                  {myTurns > 0 && <span className="turn-badge" role="status" aria-label={t("notifyBadge", { n: myTurns })}>{myTurns}</span>}
                 </button>
               );
             })()}
