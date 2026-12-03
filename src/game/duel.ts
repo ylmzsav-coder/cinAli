@@ -10,8 +10,8 @@
  * - Sırası gelen oyuncu ıstakasında kelimelerini dizer ve "Eli Aç" der: kelimeler yere açılır,
  *   değerleri (harflerin alfabedeki sırası) oyuncunun hanesine yazılır; 101 şartı yoktur.
  *   Açtığı taş kadar desteden çeker (ıstaka yine 14 olur) ve sıra rakibe geçer.
- * - Kelime açmayan oyuncu desteden bir taş çeker (çektiği taşla da açabilir), sonra bir taş
- *   atar; taşı atınca sıra rakibe geçer. Atılan taş oyundan çıkar. Taşı atarken ıstaka 14'ün
+ * - Kelime açmayan oyuncu desteden bir taş çeker ya da rakibin en son attığı taşı alır (onunla da
+ *   açabilir), sonra bir taş atar; taşı atınca sıra rakibe geçer. Taşı atarken ıstaka 14'ün
  *   altına indiyse (çektikten sonra kelime açtıysa) desteden 14'e tamamlanır.
  * - Deste bitince çekilecek taş kalmaz: oyun, bir oyuncu ıstakasını bitirene ya da iki oyuncu
  *   arka arkaya pas geçene kadar sürer. En çok puanı toplayan kazanır; eşitse berabere.
@@ -185,7 +185,21 @@ export function duelDraw(prev: GameState): GameState {
   return state;
 }
 
-/** Taş atar (önce taş çekilmiş olmalı): taş oyundan çıkar, ıstaka 14'ün altındaysa tamamlanır, sıra geçer. */
+/** Desteden çekmek yerine rakibin en son attığı taşı alır; sonra bir taş atılınca sıra geçer. */
+export function duelTake(prev: GameState): GameState {
+  if (!prev.duel || prev.phase !== "play" || prev.drew || prev.turnPlays) throw new GameError("notNow");
+  const state = clone(prev);
+  const pile = state.discards[nextIndex(state, state.current)];
+  const tile = pile.pop();
+  if (!tile) throw new GameError("noTileToTake");
+  const p = state.players[state.current];
+  p.rack.push(tile);
+  state.drew = true;
+  state.log.push({ k: "duelTook", p: { name: p.name, letter: tile.letter ?? "★" } });
+  return state;
+}
+
+/** Taş atar (önce taş çekilmiş/alınmış olmalı): taş yere atılır (rakip alabilir), ıstaka 14'ün altındaysa tamamlanır, sıra geçer. */
 export function duelDiscard(prev: GameState, tileId: number): GameState {
   if (!prev.duel || prev.phase !== "play") throw new GameError("notNow");
   if (!prev.drew) throw new GameError("duelDrawFirst");
@@ -289,9 +303,32 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
   if (state.drew) return duelDiscard(state, discardChoice(p, keep));
   // İşlek yaptıysa sırayı bitirir
   if (state.turnPlays) return duelEndTurn(state);
-  // Kelime yok: desteden taş çeker (sonraki adımda çektiği taşla açmayı dener ya da atar); deste bittiyse pas
+  // Kelime yok: rakibin attığı taş açmaya yarıyorsa onu alır, yoksa desteden çeker; deste bittiyse pas
+  const top = state.discards[nextIndex(state, state.current)].at(-1);
+  if (top) {
+    const took = duelTake(state);
+    if (canOpenNow(dict, took, level)) return took;
+  }
   if (state.deck.length) return duelDraw(state);
   return duelPass(state);
+}
+
+/** Bu ıstakayla bilgisayar şimdi kelime açabilir mi? */
+function canOpenNow(dict: Dictionary, state: GameState, level: BotLevel): boolean {
+  const p = state.players[state.current];
+  const words = bestDuelPlay(vocabularyFor(dict, level), p.rack, BOT_PROFILES[level].maxOpenWords + (p.opened ? 0 : 1));
+  if (!words) return false;
+  let rest = p.rack.slice();
+  const specs: WordSpec[] = [];
+  for (const w of words) {
+    const spec = specFor(w, rest);
+    if (!spec) break;
+    specs.push(spec);
+    const used = new Set(spec.tileIds);
+    rest = rest.filter((t) => !used.has(t.id));
+  }
+  if (!specs.length) return false;
+  try { duelOpen(dict, state, specs); return true; } catch { return false; }
 }
 
 function discardChoice(p: GameState["players"][number], keep: Set<number>): number {

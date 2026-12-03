@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Dictionary } from "../src/game/dictionary";
 import { setGameLang } from "../src/game/lang";
-import { duelCheckTimeout, duelTimeLeft, DUEL_HAND, DUEL_OPEN_NEED, duelBotStep, duelEndTurn, duelDraw, duelDiscard, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
+import { duelCheckTimeout, duelTimeLeft, DUEL_HAND, DUEL_OPEN_NEED, duelBotStep, duelEndTurn, duelDraw, duelDiscard, duelTake, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
 import type { GameState } from "../src/game/engine";
 
 setGameLang("tr");
@@ -64,6 +64,25 @@ describe("Kelime Düellosu", () => {
     expect(s.discards[me].map((t) => t.id)).toEqual([out]);
     expect(s.current).not.toBe(me);
     expect(s.drew).toBe(false);
+    expect(count(s)).toBe(106);
+  });
+
+  it("rakibin attığı taş desteden çekmek yerine alınabilir; sonra taş atınca sıra geçer", () => {
+    let s = newDuel(["A", "B"], [false, true], 21);
+    const a = s.current;
+    s = duelDraw(s);
+    const out = s.players[a].rack[0];
+    s = duelDiscard(s, out.id);
+    const b = s.current;
+    const deck = s.deck.length;
+    s = duelTake(s);
+    expect(s.players[b].rack.map((t) => t.id)).toContain(out.id);
+    expect(s.deck.length).toBe(deck);
+    expect(s.discards[a].length).toBe(0);
+    expect(() => duelTake(s)).toThrow();
+    s = duelDiscard(s, s.players[b].rack[0].id);
+    expect(s.current).toBe(a);
+    expect(() => duelTake(newDuel(["A", "B"], [false, true], 22))).toThrow("noTileToTake");
     expect(count(s)).toBe(106);
   });
 
