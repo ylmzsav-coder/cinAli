@@ -513,7 +513,7 @@ interface PracticeProps {
 export function Practice({ settings, onStart, onBack }: PracticeProps) {
   const [s, setS] = useState(settings);
   return (
-    <div className="page menu">
+    <div className="page menu practice-page">
       <button type="button" className="link back" onClick={onBack}>{t("back")}</button>
       <h1>{t("practiceTitle")}</h1>
       <p className="muted">{t("practiceDesc")}</p>
