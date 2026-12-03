@@ -129,6 +129,11 @@ function counts(alphabet: string, list: number[]): Record<string, number> {
 
 const LATIN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 
+/*
+ * Taş dağılımları (Türkçe dışındaki diller): sözlüğün en sık 4.000 kelimesindeki harf sıklığına göre
+ * ayarlandı ve bilgisayar oyunlarıyla Türkçe ölçüye getirildi (ilk elde açabilme ~%95, 4 kişilik
+ * masada oyun ~7,5 tur). Portekizce zaten bu ölçüdeydi, değiştirilmedi.
+ */
 export const LANGS: Record<LangCode, LangPack> = {
   tr: {
     code: "tr", name: "Türkçe", locale: "tr-TR", playable: true,
@@ -140,18 +145,18 @@ export const LANGS: Record<LangCode, LangPack> = {
     code: "en", name: "English", locale: "en-US", playable: true,
     alphabet: split(LATIN),
     //               A B C D E F G H I J K L M N O P Q R S T U V W X Y Z
-    counts: counts(LATIN, [4, 3, 5, 5, 4, 3, 4, 4, 4, 2, 3, 6, 4, 8, 4, 4, 2, 8, 6, 8, 3, 2, 2, 2, 2, 2]),
+    counts: counts(LATIN, [6, 4, 5, 4, 6, 3, 4, 4, 5, 2, 3, 5, 4, 5, 5, 4, 2, 5, 5, 5, 4, 3, 3, 2, 4, 2]),
   },
   fr: {
     code: "fr", name: "Français", locale: "fr-FR", playable: true,
     alphabet: split(LATIN),
-    counts: counts(LATIN, [4, 3, 7, 4, 4, 3, 3, 2, 4, 2, 2, 5, 5, 8, 4, 4, 2, 9, 6, 8, 4, 3, 2, 2, 2, 2]),
+    counts: counts(LATIN, [6, 4, 5, 4, 7, 3, 4, 3, 6, 2, 2, 5, 4, 6, 5, 4, 3, 6, 5, 5, 5, 3, 1, 2, 2, 2]),
   },
   es: {
     code: "es", name: "Español", locale: "es-ES", playable: true,
     alphabet: split("ABCDEFGHIJKLMNÑOPQRSTUVWXYZ"),
     //                         A B C D E F G H I J K L M N Ñ O P Q R S T U V W X Y Z
-    counts: counts("ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", [8, 3, 5, 4, 8, 3, 3, 2, 5, 2, 2, 4, 4, 7, 2, 6, 4, 2, 8, 5, 5, 3, 3, 2, 2, 1, 1]),
+    counts: counts("ABCDEFGHIJKLMNÑOPQRSTUVWXYZ", [8, 3, 5, 5, 8, 2, 3, 2, 7, 2, 1, 5, 4, 6, 1, 7, 4, 1, 7, 5, 6, 4, 3, 1, 1, 1, 2]),
   },
   pt: {
     code: "pt", name: "Português", locale: "pt-BR", playable: true,
@@ -163,14 +168,14 @@ export const LANGS: Record<LangCode, LangPack> = {
     // 26 harf + Ä Ö Ü alfabenin sonunda (27-29); ß, SS olarak yazılır
     alphabet: split("ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ"),
     //                               A B C D E F G H I J K L M N O P Q R S T U V W X Y Z Ä Ö Ü
-    counts: counts("ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ", [4, 3, 4, 3, 9, 3, 4, 5, 4, 2, 3, 5, 3, 9, 3, 2, 2, 6, 6, 5, 3, 2, 2, 2, 2, 2, 2, 2, 2]),
+    counts: counts("ABCDEFGHIJKLMNOPQRSTUVWXYZÄÖÜ", [5, 3, 4, 4, 9, 3, 4, 5, 5, 1, 3, 5, 3, 7, 4, 3, 1, 6, 5, 6, 4, 2, 3, 1, 1, 2, 2, 1, 2]),
   },
   it: {
     code: "it", name: "Italiano", locale: "it-IT", playable: true,
     // 21 harflik İtalyan alfabesi (J K W X Y yalnızca yabancı kelimelerde)
     alphabet: split("ABCDEFGHILMNOPQRSTUVZ"),
     //                       A B C D E F G H I L M N O P Q R S T U V Z
-    counts: counts("ABCDEFGHILMNOPQRSTUVZ", [8, 3, 6, 3, 8, 3, 3, 2, 6, 5, 4, 8, 8, 4, 2, 9, 6, 9, 3, 2, 2]),
+    counts: counts("ABCDEFGHILMNOPQRSTUVZ", [8, 3, 6, 4, 8, 3, 4, 2, 7, 5, 4, 6, 8, 5, 1, 7, 6, 7, 4, 3, 3]),
   },
 };
 
