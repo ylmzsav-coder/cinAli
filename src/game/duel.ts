@@ -1,7 +1,7 @@
 /**
  * Kelime Düellosu: iki kişilik, süresiz puan oyunu (Word Okey taşları ve ıstakasıyla).
  *
- * - Herkese 14 taş dağıtılır; taş çekme ve taş atma yoktur.
+ * - Herkese 14 taş dağıtılır.
  * - İşlek: sırası gelen oyuncu yerdeki (kendi ya da rakibin) kelimelerin başına/sonuna harf
  *   ekleyebilir; işlediği harflerin değeri kendi hanesine yazılır. İşledikten sonra kelime de
  *   açabilir; sırayı Eli Aç ya da "Bitir" bitirir (pas sayılmaz).
@@ -10,17 +10,17 @@
  * - Sırası gelen oyuncu ıstakasında kelimelerini dizer ve "Eli Aç" der: kelimeler yere açılır,
  *   değerleri (harflerin alfabedeki sırası) oyuncunun hanesine yazılır; 101 şartı yoktur.
  *   Açtığı taş kadar desteden çeker (ıstaka yine 14 olur) ve sıra rakibe geçer.
- * - Kelime kuramayan oyuncu seçtiği taşları desteyle değiştirebilir ya da pas geçebilir.
- * - Deste bitince oyun, bir oyuncu ıstakasını bitirene ya da iki oyuncu arka arkaya pas
- *   geçene kadar sürer. Deste bitmeden de iki oyuncu ikişer kez arka arkaya pas/değiştir
- *   yaparsa oyun biter. En çok puanı toplayan kazanır; eşitse berabere.
+ * - Kelime açmayan oyuncu desteden bir taş çeker (çektiği taşla da açabilir), sonra bir taş
+ *   atar; taşı atınca sıra rakibe geçer. Atılan taş oyundan çıkar. Taşı atarken ıstaka 14'ün
+ *   altına indiyse (çektikten sonra kelime açtıysa) desteden 14'e tamamlanır.
+ * - Deste bitince çekilecek taş kalmaz: oyun, bir oyuncu ıstakasını bitirene ya da iki oyuncu
+ *   arka arkaya pas geçene kadar sürer. En çok puanı toplayan kazanır; eşitse berabere.
  */
 import { Dictionary } from "./dictionary";
 import { GameError, GameState, PlacedTile, WordSpec, buildWord, newGame, nextIndex, placedValue, wordString } from "./engine";
 import { BOT_PROFILES, BotLevel, candidateWords, findExtension, jokersNeeded, poolOf, specFor, vocabularyFor } from "./bot";
 import { DictWord } from "./dictionary";
 import { letterValue } from "./lang";
-import { makeRng, shuffle } from "./tiles";
 import { DUEL_MOVE_HOURS } from "../economy/config";
 
 export const DUEL_HAND = 14;
@@ -50,6 +50,7 @@ function nextTurn(state: GameState): GameState {
   state.current = nextIndex(state, state.current);
   state.phase = "play";
   state.turnPlays = 0;
+  state.drew = false;
   state.turnAt = Date.now();
   return state;
 }
@@ -111,8 +112,13 @@ export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
   p.points = (p.points ?? 0) + total;
   p.plays = (p.plays ?? 0) + 1;
   state.log.push({ k: "duelOpened", p: { name: p.name, total, words: words.map(wordString).join(", ") } });
-  refill(state, i);
   state.passes = 0;
+  // Taş çektiyse sıra bir taş atınca geçer (ıstaka boşaldıysa tamamlanıp sıra geçer)
+  if (state.drew && p.rack.length > 0) {
+    state.turnPlays = (state.turnPlays ?? 0) + 1;
+    return state;
+  }
+  refill(state, i);
   if (p.rack.length === 0) return endDuel(state);
   return nextTurn(state);
 }
@@ -163,7 +169,37 @@ function finishTurn(state: GameState): GameState {
 }
 export function duelEndTurn(prev: GameState): GameState {
   if (!prev.duel || prev.phase !== "play" || !prev.turnPlays) throw new GameError("notNow");
+  if (prev.drew) throw new GameError("duelDiscardFirst");
   return finishTurn(clone(prev));
+}
+
+/** Desteden bir taş çeker (sırada kelime açmadıysa); sonra bir taş atılınca sıra geçer. */
+export function duelDraw(prev: GameState): GameState {
+  if (!prev.duel || prev.phase !== "play" || prev.drew || prev.turnPlays) throw new GameError("notNow");
+  if (!prev.deck.length) throw new GameError("duelDeckEmpty");
+  const state = clone(prev);
+  const p = state.players[state.current];
+  p.rack.push(state.deck.pop()!);
+  state.drew = true;
+  state.log.push({ k: "duelDrew", p: { name: p.name } });
+  return state;
+}
+
+/** Taş atar (önce taş çekilmiş olmalı): taş oyundan çıkar, ıstaka 14'ün altındaysa tamamlanır, sıra geçer. */
+export function duelDiscard(prev: GameState, tileId: number): GameState {
+  if (!prev.duel || prev.phase !== "play") throw new GameError("notNow");
+  if (!prev.drew) throw new GameError("duelDrawFirst");
+  const state = clone(prev);
+  const i = state.current;
+  const p = state.players[i];
+  const tile = p.rack.find((t) => t.id === tileId);
+  if (!tile) throw new GameError("chooseDiscard");
+  p.rack = p.rack.filter((t) => t.id !== tileId);
+  state.discards[i].push(tile);
+  state.log.push({ k: "duelDiscarded", p: { name: p.name, letter: tile.letter ?? "★" } });
+  refill(state, i);
+  if (p.rack.length === 0) return endDuel(state);
+  return nextTurn(state);
 }
 
 function afterPass(state: GameState): GameState {
@@ -172,31 +208,13 @@ function afterPass(state: GameState): GameState {
   return nextTurn(state);
 }
 
-/** Pas: sıra rakibe geçer. */
+/** Pas (yalnızca deste bitince; destede taş varken önce taş çekilir): sıra rakibe geçer. */
 export function duelPass(prev: GameState): GameState {
   if (!prev.duel || prev.phase !== "play") throw new GameError("notNow");
   if (prev.turnPlays) return duelEndTurn(prev);
+  if (prev.drew || prev.deck.length) throw new GameError("duelDrawFirst");
   const state = clone(prev);
   state.log.push({ k: "duelPassed", p: { name: state.players[state.current].name } });
-  return afterPass(state);
-}
-
-/** Seçilen taşları desteyle değiştirir (sıra rakibe geçer). */
-export function duelExchange(prev: GameState, tileIds: number[]): GameState {
-  if (!prev.duel || prev.phase !== "play") throw new GameError("notNow");
-  if (!tileIds.length || prev.turnPlays) return duelPass(prev);
-  if (prev.deck.length < tileIds.length) throw new GameError("duelSwapDeck", { n: prev.deck.length });
-  const state = clone(prev);
-  const p = state.players[state.current];
-  const ids = new Set(tileIds);
-  const back = p.rack.filter((t) => ids.has(t.id));
-  if (back.length !== ids.size) throw new GameError("notNow");
-  p.rack = p.rack.filter((t) => !ids.has(t.id));
-  const drawn = state.deck.splice(state.deck.length - back.length, back.length);
-  p.rack.push(...drawn);
-  const rng = makeRng(state.seed * 7919 + state.log.length);
-  state.deck = shuffle([...state.deck, ...back], rng);
-  state.log.push({ k: "duelSwapped", p: { name: p.name, n: back.length } });
   return afterPass(state);
 }
 
@@ -228,7 +246,7 @@ export function bestDuelPlay(vocab: DictWord[], rack: GameState["players"][numbe
   return best ? (best as { words: string[] }).words : null;
 }
 
-/** Bilgisayarın düello hamlesi: en değerli kelimeleri açar; açamıyorsa taş değiştirir ya da pas geçer. */
+/** Bilgisayarın düello hamlesi: en değerli kelimeleri açar; açamıyorsa desteden çeker, çektiği taşla açmayı dener, sonra bir taş atar. */
 export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel = "orta"): GameState {
   const p = state.players[state.current];
   const profile = BOT_PROFILES[level];
@@ -266,19 +284,29 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
       }
     }
   }
+  // Taş çektiyse bir taş atar: bulduğu kelimelerin taşlarını tutar; eli açarken düşük değerli,
+  // açtıysa değerli (zor kullanılan) harfi atar; joker atılmaz
+  if (state.drew) return duelDiscard(state, discardChoice(p, keep));
   // İşlek yaptıysa sırayı bitirir
   if (state.turnPlays) return duelEndTurn(state);
-  // Kelime yok: en değerli (nadir) 7 harfi değiştir; eli açarken bulduğu kelimeleri tutar,
-  // kalanların düşük değerlilerini değiştirir. Deste yetmezse pas.
-  const n = Math.min(7, state.deck.length);
-  if (n > 0) {
-    const opening = !p.opened && keep.size > 0;
-    const swap = p.rack
-      .filter((t) => t.letter !== null && !keep.has(t.id))
-      .sort((a, b) => (opening ? 1 : -1) * (letterValue(a.letter!) - letterValue(b.letter!)))
-      .slice(0, n)
-      .map((t) => t.id);
-    if (swap.length) return duelExchange(state, swap);
-  }
+  // Kelime yok: desteden taş çeker (sonraki adımda çektiği taşla açmayı dener ya da atar); deste bittiyse pas
+  if (state.deck.length) return duelDraw(state);
+  return duelPass(state);
+}
+
+function discardChoice(p: GameState["players"][number], keep: Set<number>): number {
+  const opening = !p.opened && keep.size > 0;
+  const pick = (list: typeof p.rack) => list.slice().sort((a, b) => (opening ? 1 : -1) * (letterValue(a.letter!) - letterValue(b.letter!)))[0];
+  const free = p.rack.filter((t) => t.letter !== null && !keep.has(t.id));
+  const any = p.rack.filter((t) => t.letter !== null);
+  return (pick(free) ?? pick(any) ?? p.rack[p.rack.length - 1]).id;
+}
+
+/** Süre/hata durumunda otomatik düello hamlesi: işlek yaptıysa bitirir, yoksa çekip son taşı atar ya da pas geçer. */
+export function duelAutoMove(state: GameState): GameState {
+  if (!state.duel || state.phase !== "play") return state;
+  if (state.drew) return duelDiscard(state, state.players[state.current].rack.at(-1)!.id);
+  if (state.turnPlays) return duelEndTurn(state);
+  if (state.deck.length) { const s = duelDraw(state); return duelDiscard(s, s.players[s.current].rack.at(-1)!.id); }
   return duelPass(state);
 }
