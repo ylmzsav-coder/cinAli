@@ -260,7 +260,9 @@ export function App() {
     // Açık duran yarım düello kaybolmasın: Aktif oyunlarım listesine alınır
     if (saved?.state.duel && saved.state.phase !== "gameOver") parkDuel(saved);
     // Birden fazla düello aynı anda oynanabilir: rakip adları değişsin
-    const bots = botNames();
+    // Aktif oyunlarda zaten olan rakip adları atlanır (hepsi kullanılıyorsa tüm adlardan seçilir)
+    const used = new Set(loadParkedDuels().map((d) => d.state.players[1]?.name));
+    const bots = botNames().filter((n) => !used.has(n)).length ? botNames().filter((n) => !used.has(n)) : botNames();
     const g = newDuel([s.name || t("defaultName"), opp || bots[Math.floor(Math.random() * bots.length)]], [false, true], Date.now() % 1_000_000);
     const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0 }, entry: DUEL_ENTRY, prize: DUEL_PRIZE };
     setSaved(next);
