@@ -18,7 +18,7 @@
  */
 import { Dictionary } from "./dictionary";
 import { GameError, GameState, PlacedTile, WordSpec, buildWord, newGame, nextIndex, placedValue, wordString } from "./engine";
-import { BOT_PROFILES, BotLevel, candidateWords, findExtension, jokersNeeded, poolOf, specFor, vocabularyFor } from "./bot";
+import { BOT_PROFILES, BotLevel, candidateWords, findExtension, jokersNeeded, planOpening, poolOf, specFor, vocabularyFor } from "./bot";
 import { DictWord } from "./dictionary";
 import { letterValue } from "./lang";
 import { DUEL_MOVE_HOURS } from "../economy/config";
@@ -239,6 +239,43 @@ export function duelPass(prev: GameState): GameState {
   return afterPass(state);
 }
 
+/**
+ * Bilgisayarın açacağı kelimeler, Word Okey masalarındaki bilgisayarla aynı yöntemle:
+ * - El açarken: seviyesinin kelime dağarcığındaki (en bilinen 1500 / 4000 / 10000 kelime) kelimelerle
+ *   açma şartını en az taşla karşılayan takım (en yüksek puanlı takım aranmaz).
+ * - Açtıktan sonra: sırada seviyesine göre bir (zorda iki) kelime, en bilinen önce.
+ * - İnsanlar çoğunlukla kısa, bilindik kelimeler kurar: kelime uzunluğu seviyeye göre sınırlı
+ *   (kolay 4, orta 5, zor 6 harf).
+ */
+export const DUEL_BOT_MAX_LEN: Record<BotLevel, number> = { kolay: 4, orta: 5, zor: 6 };
+const duelVocabCache = new WeakMap<Dictionary, Map<BotLevel, DictWord[]>>();
+function duelVocab(dict: Dictionary, level: BotLevel): DictWord[] {
+  let m = duelVocabCache.get(dict);
+  if (!m) duelVocabCache.set(dict, (m = new Map()));
+  let v = m.get(level);
+  if (!v) m.set(level, (v = vocabularyFor(dict, level).filter((w) => w.len <= (DUEL_BOT_MAX_LEN[level] ?? 5))));
+  return v;
+}
+export function duelPlan(dict: Dictionary, state: GameState, level: BotLevel): string[] | null {
+  const p = state.players[state.current];
+  const profile = BOT_PROFILES[level];
+  const vocab = duelVocab(dict, level);
+  if (!p.opened) return planOpening(vocab, p.rack, profile.maxOpenWords, profile.openStyle, duelNeedOf(state));
+  // Dağarcık sıklık sırasında: en bilinen kelime önce
+  const cands = candidateWords(vocab, p.rack).slice(0, 40);
+  const words: string[] = [];
+  let rest = p.rack.slice();
+  for (const w of cands) {
+    if (words.length >= profile.playsPerTurn) break;
+    const spec = specFor(w.word, rest);
+    if (!spec) continue;
+    words.push(w.word);
+    const used = new Set(spec.tileIds);
+    rest = rest.filter((t) => !used.has(t.id));
+  }
+  return words.length ? words : null;
+}
+
 /** Bilgisayar için en değerli bağımsız kelime takımı (en çok maxWords kelime). */
 export function bestDuelPlay(vocab: DictWord[], rack: GameState["players"][number]["rack"], maxWords: number): string[] | null {
   const list = candidateWords(vocab, rack).slice().sort((a, b) => b.value - a.value).slice(0, 250);
@@ -282,10 +319,8 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
       }
     }
   }
-  // El açarken eşiğe ulaşmak için bir kelime fazla denenir
-  const maxWords = profile.maxOpenWords + (p.opened ? 0 : 1);
   const mayOpen = botMayOpen(state, level);
-  const words = bestDuelPlay(vocabularyFor(dict, level), p.rack, maxWords);
+  const words = duelPlan(dict, state, level);
   let keep = new Set<number>();
   if (words) {
     let rest = p.rack.slice();
@@ -324,7 +359,7 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
 /** Bu ıstakayla bilgisayar şimdi kelime açabilir mi? */
 function canOpenNow(dict: Dictionary, state: GameState, level: BotLevel): boolean {
   const p = state.players[state.current];
-  const words = bestDuelPlay(vocabularyFor(dict, level), p.rack, BOT_PROFILES[level].maxOpenWords + (p.opened ? 0 : 1));
+  const words = duelPlan(dict, state, level);
   if (!words) return false;
   let rest = p.rack.slice();
   const specs: WordSpec[] = [];
