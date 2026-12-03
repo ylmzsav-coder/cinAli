@@ -11,7 +11,7 @@ import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet }
 import type { BotLevel } from "../game/bot";
 import { ENGLISH_WORDS, KURMANJI_WORDS, LANGS, LANG_ORDER, LangCode, PLAYABLE_LANGS } from "../game/lang";
 import { errorText, formatNumber, t } from "../i18n";
-import { type Gender, Settings } from "../storage";
+import { type Gender, type SavedGame, Settings } from "../storage";
 import { BrandLogo } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
 import { type TwoMode } from "./TwoPlayer";
@@ -33,7 +33,6 @@ import { type TableInvite, blockPlayer, declineInvite, friendsStatus } from "../
 import { Avatar, MyStatsModal } from "./Profile";
 import { TopHatIcon } from "./TopHat";
 import { MicIcon } from "./MicIcon";
-import { DuelHistory } from "./DuelHistory";
 import { LeaderButtons, type LeaderKind, LeadersModal } from "./Leaders";
 
 interface HubProps {
@@ -53,6 +52,9 @@ interface HubProps {
   duelWaiting?: boolean;
   /** Biten düellolar listesinden aynı rakibe yeni oyun. */
   onDuelRematch?: (opp: string, level?: string) => void;
+  /** Aktif oyunlarım: yarım düellolar ve birini açma. */
+  activeDuels?: SavedGame[];
+  onResumeDuel?: (seed: number) => void;
   onShop: () => void;
   onRules: () => void;
   onWordNum?: () => void;
@@ -80,7 +82,7 @@ function PlayerIcon() {
   );
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, duelWaiting, onDuelRematch, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, duelWaiting, onDuelRematch, activeDuels, onResumeDuel, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
@@ -150,7 +152,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   // Fifty Cent sohbet kuralları (ilk girişte, Sosyete gibi)
   const [ozelTerms, setOzelTerms] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
-  const [duelHistoryOpen, setDuelHistoryOpen] = useState(false);
   // Liderlik tabloları (Profilim ve Kumbara'nın altındaki iki düğme)
   const [leaders, setLeaders] = useState<LeaderKind | null>(null);
   // Yeni oyuncuya hoş geldin hediyesi (bir kez gösterilir)
@@ -196,10 +197,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
 
   return (
     <div className="page hub">
-      {duelHistoryOpen && (
-        <DuelHistory onClose={() => setDuelHistoryOpen(false)} busy={!!duelWaiting}
-          onRematch={(r) => { setDuelHistoryOpen(false); onDuelRematch?.(r.opp, r.level); }} />
-      )}
       <div className="hub-main">
         <div className="hub-left">
           <div className="hub-top">
@@ -237,10 +234,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 </button>
               );
             })()}
-            <button type="button" className="hub-duel-history" onClick={() => setDuelHistoryOpen(true)} aria-label={t("duelHistory")}>
-              <span aria-hidden>📜</span>
-              <span>{t("duelHistory")}</span>
-            </button>
             <button type="button" className="balance kumbara-balance" onClick={onShop} aria-label={t("balanceAria")}>
               <KumbaraIcon size="2.4em" />
               <span className="kumbara-text">
@@ -299,7 +292,10 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {vipOpen && <VipModal onClose={() => setVipOpen(false)} onSubscribed={() => setTimeout(() => { setVipOpen(false); openVipLobby(); }, 1200)} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onJoin={onJoinInvite}
             gender={settings.gender} onGender={(g) => onSettings({ ...settings, gender: g })}
-            settings={settings} onSettings={onSettings} />}
+            settings={settings} onSettings={onSettings}
+            duels={{ active: activeDuels ?? [], onOpen: (seed) => { setStatsOpen(false); onResumeDuel?.(seed); },
+              onRematch: (opp, level) => { setStatsOpen(false); onDuelRematch?.(opp, level); },
+              onNew: () => { setStatsOpen(false); onDuel(); } }} />}
         </div>
         <div className="hub-right">
           {/* Ses / müzik / titreşim: sağ sütunun en üstünde, sağ köşede (menü düğmeleri bunun altında) */}
@@ -335,7 +331,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
                 <span>⚔️ {t("duelTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_ENTRY} /> → <Chips amount={DUEL_PRIZE} /></span>
-                <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelResumeTag")}` : t("duelHubSub")}</small></span>
+                <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelActive")}` : t("duelHubSub")}</small></span>
               </button>
             {vipRoomOpen() ? (
               <button type="button" className="big vip-hub caylak-hub" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>

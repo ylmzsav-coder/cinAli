@@ -1423,7 +1423,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       {historyOpen && onDuelRematch && (
         <DuelHistory
           onClose={() => setHistoryOpen(false)}
-          busy={!handOver}
+          busy={false}
           onRematch={(r) => { setHistoryOpen(false); onDuelRematch(r.opp, r.level); }}
         />
       )}

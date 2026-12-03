@@ -12,7 +12,7 @@ import { LangCode, setGameLang } from "./game/lang";
 import { CLOUD, currentUser, firestore } from "./online/cloud";
 import { loadDictionary } from "./online/dicts";
 import { botNames, setUiLang, t } from "./i18n";
-import { type Gender, SavedGame, Settings, loadGame, loadParkedDuel, loadSettings, parkDuel, saveGame, saveSettings } from "./storage";
+import { type Gender, SavedGame, Settings, loadGame, loadParkedDuels, loadSettings, parkDuel, saveGame, unparkDuel, saveSettings } from "./storage";
 import { Game } from "./ui/Game";
 import { DuelSetup, Hub, Practice } from "./ui/Menu";
 import { duelCheckTimeout, newDuel } from "./game/duel";
@@ -225,6 +225,7 @@ export function App() {
   }, []);
 
   const startGame = (s: Settings, table?: TableConfig, want?: Gender) => {
+    if (saved?.state.duel && saved.state.phase !== "gameOver") parkDuel(saved);
     setGameLang(s.gameLang);
     // Pratik (çipsiz) iki kişilik; çipli masalarda masanın oyuncu sayısı (belirtilmemişse 4: Çayhane, Sosyete)
     const size = table ? table.players ?? PLAYERS_PER_TABLE : 2;
@@ -256,9 +257,12 @@ export function App() {
       return;
     }
     setGameLang(s.gameLang);
-    const g = newDuel([s.name || t("defaultName"), opp || botNames()[0]], [false, true], Date.now() % 1_000_000);
+    // Açık duran yarım düello kaybolmasın: Aktif oyunlarım listesine alınır
+    if (saved?.state.duel && saved.state.phase !== "gameOver") parkDuel(saved);
+    // Birden fazla düello aynı anda oynanabilir: rakip adları değişsin
+    const bots = botNames();
+    const g = newDuel([s.name || t("defaultName"), opp || bots[Math.floor(Math.random() * bots.length)]], [false, true], Date.now() % 1_000_000);
     const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0 }, entry: DUEL_ENTRY, prize: DUEL_PRIZE };
-    parkDuel(null);
     setSaved(next);
     saveGame(next);
     setScreen("game");
@@ -381,16 +385,25 @@ export function App() {
     saveGame(null);
     setScreen("hub");
   };
-  /** Düello odasına giriş: yarım kalan düello varsa kaldığı yerden açılır, yoksa kurulum sayfası. */
+  /** Düello odasına giriş: açık duran yarım düello Aktif oyunlarım listesine alınır, oda (masa) açılır. */
   const openDuel = () => {
-    if (saved?.state.duel && saved.state.phase !== "gameOver") return setScreen("game");
-    const p0 = loadParkedDuel();
-    if (!p0) return setScreen("duel");
-    parkDuel(null);
-    const parked = settle(duelTimeout(p0));
-    setGameLang(parked.state.lang);
-    setSaved(parked);
-    saveGame(parked);
+    if (saved?.state.duel && saved.state.phase !== "gameOver") {
+      parkDuel(saved);
+      setSaved(null);
+      saveGame(null);
+    }
+    setScreen("duel");
+  };
+  /** Aktif oyunlarım: seçilen yarım düello kaldığı yerden açılır (açık olan başka düello listeye alınır). */
+  const resumeDuel = (seed: number) => {
+    if (saved?.state.duel && saved.state.seed === seed && saved.state.phase !== "gameOver") return setScreen("game");
+    const p0 = unparkDuel(seed);
+    if (!p0) return;
+    if (saved?.state.duel && saved.state.phase !== "gameOver" && saved.state.seed !== seed) parkDuel(saved);
+    const g = settle(duelTimeout(p0));
+    setGameLang(g.state.lang);
+    setSaved(g);
+    saveGame(g);
     setScreen("game");
   };
 
@@ -586,10 +599,7 @@ export function App() {
             onLeave={finishGame}
             onSuspend={saved.state.duel ? suspendDuel : undefined}
             onDuelRematch={saved.state.duel ? (opp, level) => {
-              const s = { ...saved.settings, ...(level ? { level: level as Settings["level"] } : {}) };
-              setSaved(null);
-              saveGame(null);
-              startDuel(s, opp);
+              startDuel({ ...saved.settings, ...(level ? { level: level as Settings["level"] } : {}) }, opp);
             } : undefined}
             onShop={saved.state.duel ? undefined : () => { setShopBack("game"); setScreen("shop"); }}
             tableName={saved.state.duel ? `⚔️ ${t("duelTitle")}` : activeTable ? t(`table_${activeTable.id}` as "table_vip") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
@@ -621,7 +631,9 @@ export function App() {
       onTwo={playTwo}
       onPractice={() => setScreen("practice")}
       onDuel={openDuel}
-      duelWaiting={!!loadParkedDuel() || (!!saved?.state.duel && saved.state.phase !== "gameOver")}
+      duelWaiting={loadParkedDuels().length > 0 || (!!saved?.state.duel && saved.state.phase !== "gameOver")}
+      onResumeDuel={resumeDuel}
+      activeDuels={[...(saved?.state.duel && saved.state.phase !== "gameOver" ? [saved] : []), ...loadParkedDuels()]}
       onDuelRematch={(opp, level) => startDuel({ ...settings, ...(level ? { level: level as Settings["level"] } : {}) }, opp)}
       onShop={() => { setShopBack("hub"); setScreen("shop"); }}
       onRules={() => setScreen("rules")}
