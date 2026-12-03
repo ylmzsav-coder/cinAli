@@ -58,15 +58,17 @@ export const BOT_PROFILES: Record<BotLevel, BotProfile> = {
   zor: { vocabulary: 10000, maxWordLen: 5, maxOpenWords: 3, playsPerTurn: 1, openStyle: "az", openFromRound: 4, extraExtends: 1, extendMaxTiles: 1 },
 };
 
-const vocabCache = new WeakMap<Dictionary, Map<BotLevel, DictWord[]>>();
+const vocabCache = new WeakMap<Dictionary, Map<string, DictWord[]>>();
 
-export function vocabularyFor(dict: Dictionary, level: BotLevel): DictWord[] {
+/** Bilgisayarın bildiği kelimeler (seviyesine göre); minWord: masanın en kısa kelime kuralı (Çarli, Sosyete, Düello: 3). */
+export function vocabularyFor(dict: Dictionary, level: BotLevel, minWord = 0): DictWord[] {
   let m = vocabCache.get(dict);
   if (!m) vocabCache.set(dict, (m = new Map()));
-  let v = m.get(level);
+  const key = `${level}:${minWord}`;
+  let v = m.get(key);
   if (!v) {
     const pr = BOT_PROFILES[level];
-    m.set(level, (v = dict.entries.slice(0, pr.vocabulary).filter((w) => w.len <= pr.maxWordLen)));
+    m.set(key, (v = dict.entries.slice(0, pr.vocabulary).filter((w) => w.len <= pr.maxWordLen && w.len >= minWord)));
   }
   return v;
 }
@@ -261,7 +263,7 @@ function roundOf(state: GameState): number {
 
 /** Bilgisayar oyuncusunun tek bir hamlesini yapar (çek, aç/koy/işle veya at). */
 export function botStep(dict: Dictionary, state: GameState, level: BotLevel = "orta"): GameState {
-  const vocab = vocabularyFor(dict, level);
+  const vocab = vocabularyFor(dict, level, state.minWord ?? 0);
   const profile = BOT_PROFILES[level];
   const p = state.players[state.current];
 

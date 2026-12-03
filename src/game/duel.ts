@@ -24,6 +24,8 @@ import { letterValue } from "./lang";
 import { DUEL_MOVE_HOURS } from "../economy/config";
 
 export const DUEL_HAND = 14;
+/** Düelloda kelimeler en az 3 harfli olur (2 harfli kelime açılamaz). */
+export const DUEL_MIN_WORD = 3;
 /** Düelloda eli açmak için gereken en az puan. */
 export const DUEL_OPEN_NEED = 101;
 /** Bu düellonun açma eşiği (kural gelmeden başlamış eski düellolarda 0: eşik yok). */
@@ -42,7 +44,7 @@ const clone = (s: GameState): GameState => structuredClone(s);
 
 /** Yeni düello: iki oyuncuya 14'er taş (başlayana fazladan taş verilmez). */
 export function newDuel(names: [string, string], bots: [boolean, boolean], seed: number): GameState {
-  const s = newGame(names, bots, 1, seed, undefined, DUEL_OPEN_NEED);
+  const s = newGame(names, bots, 1, seed, DUEL_MIN_WORD, DUEL_OPEN_NEED);
   for (const p of s.players) while (p.rack.length > DUEL_HAND) s.deck.unshift(p.rack.pop()!);
   s.duel = true;
   // Eşik oyunda açıkça saklanır (101 motorun varsayılanıdır, saklanmazsa eski düello sayılıp eşiksiz kalırdı)
@@ -247,7 +249,7 @@ export function duelHasMove(dict: Dictionary, state: GameState, i: number): bool
   const min = Math.max(MIN_PLAY_LENGTH, state.minWord ?? 0);
   if (duelCanExtend(state, i) && findExtension(dict, state, p.rack, 2, 0)) return true;
   if (p.opened || !duelNeedOf(state)) return candidateWords(dict.entries, p.rack).some((w) => w.len >= min && !!specFor(w.word, p.rack));
-  return !!planOpening(dict.entries, p.rack, 5, "cok", duelNeedOf(state));
+  return !!planOpening(min > MIN_PLAY_LENGTH ? dict.entries.filter((w) => w.len >= min) : dict.entries, p.rack, 5, "cok", duelNeedOf(state));
 }
 
 /** Pas (yalnızca deste bitince; destede taş varken önce taş çekilir): sıra rakibe geçer. */
@@ -269,7 +271,7 @@ export function duelPass(prev: GameState): GameState {
 export function duelPlan(dict: Dictionary, state: GameState, level: BotLevel): string[] | null {
   const p = state.players[state.current];
   const profile = BOT_PROFILES[level];
-  const vocab = vocabularyFor(dict, level);
+  const vocab = vocabularyFor(dict, level, state.minWord ?? 0);
   if (!p.opened) return planOpening(vocab, p.rack, profile.maxOpenWords, profile.openStyle, duelNeedOf(state));
   // Dağarcık sıklık sırasında: en bilinen kelime önce
   const cands = candidateWords(vocab, p.rack).slice(0, 40);

@@ -31,15 +31,22 @@ describe("Kelime Düellosu", () => {
   });
 
   it("Eli Aç (eli açmış oyuncu): tek kelime yeter, puan haneye yazılır, ıstaka 14'e tamamlanır, sıra geçer", () => {
-    let s = withRack(newDuel(["A", "B"], [false, true], 7), ["E", "V"]);
+    let s = withRack(newDuel(["A", "B"], [false, true], 7), ["K", "A", "L"]);
     const me = s.current;
-    const ids = s.players[me].rack.slice(0, 2).map((t) => t.id);
+    const ids = s.players[me].rack.slice(0, 3).map((t) => t.id);
     s = duelOpen(dict, s, [{ tileIds: ids }]);
-    expect(s.players[me].points).toBe(6 + 27);
+    expect(s.players[me].points).toBe(14 + 1 + 15);
     expect(s.players[me].rack.length).toBe(DUEL_HAND);
     expect(s.current).not.toBe(me);
     expect(s.table.map((w) => w.owner)).toEqual([me]);
     expect(count(s)).toBe(106);
+  });
+
+  it("en az 3 harf: 2 harfli kelime (EV) açılmaz", () => {
+    const s = withRack(newDuel(["A", "B"], [false, true], 9), ["E", "V"]);
+    expect(s.minWord).toBe(3);
+    const ids = s.players[s.current].rack.slice(0, 2).map((t) => t.id);
+    expect(() => duelOpen(dict, s, [{ tileIds: ids }])).toThrow();
   });
 
   it("sözlükte olmayan kelime açılmaz", () => {
@@ -87,10 +94,10 @@ describe("Kelime Düellosu", () => {
   });
 
   it("çektikten sonra açılan kelimeyle sıra bitmez; açılan taş kadar taş hemen gelir, taş atınca sıra geçer", () => {
-    let s = withRack(newDuel(["A", "B"], [false, true], 7), ["E", "V"]);
+    let s = withRack(newDuel(["A", "B"], [false, true], 7), ["K", "A", "L"]);
     const me = s.current;
     s = duelDraw(s);
-    s = duelOpen(dict, s, [{ tileIds: s.players[me].rack.slice(0, 2).map((t) => t.id) }]);
+    s = duelOpen(dict, s, [{ tileIds: s.players[me].rack.slice(0, 3).map((t) => t.id) }]);
     expect(s.current).toBe(me);
     expect(s.players[me].rack.length).toBe(DUEL_HAND + 1);
     expect(() => duelEndTurn(s)).toThrow("duelDiscardFirst");
@@ -125,17 +132,17 @@ describe("Kelime Düellosu", () => {
   });
 
   it("işlek: rakibin kelimesine harf eklenir, harflerin değeri işleyene yazılır; Bitir sırayı bitirir (pas sayılmaz)", () => {
-    let s = withRack(newDuel(["A", "B"], [false, true], 11), ["E", "V"]);
+    let s = withRack(newDuel(["A", "B"], [false, true], 11), ["K", "A", "L"]);
     const a = s.current;
-    const ids = s.players[a].rack.slice(0, 2).map((t) => t.id);
-    s = duelOpen(dict, s, [{ tileIds: ids }]); // EV
-    s = withRack(s, ["L", "İ"]);
+    const ids = s.players[a].rack.slice(0, 3).map((t) => t.id);
+    s = duelOpen(dict, s, [{ tileIds: ids }]); // KAL
+    s = withRack(s, ["E", "M"]);
     const b = s.current;
     const before = s.players[b].points ?? 0;
     const add = s.players[b].rack.slice(0, 2).map((t) => t.id);
-    s = duelExtend(dict, s, s.table[0].id, "end", { tileIds: add }); // EVLİ
-    expect(s.table[0].tiles.map((x) => x.letter).join("")).toBe("EVLİ");
-    expect(s.players[b].points).toBe(before + 15 + 12);
+    s = duelExtend(dict, s, s.table[0].id, "end", { tileIds: add }); // KALEM
+    expect(s.table[0].tiles.map((x) => x.letter).join("")).toBe("KALEM");
+    expect(s.players[b].points).toBe(before + 6 + 16);
     expect(s.current).toBe(b);
     expect(s.players[b].rack.length).toBe(DUEL_HAND); // işlenen 2 taş kadar hemen gelir
     s = duelEndTurn(s);
@@ -146,9 +153,9 @@ describe("Kelime Düellosu", () => {
   });
 
   it("işlek: sözlükte olmayan kelime reddedilir", () => {
-    let s = withRack(newDuel(["A", "B"], [false, true], 13), ["E", "V"]);
-    s = duelOpen(dict, s, [{ tileIds: s.players[s.current].rack.slice(0, 2).map((t) => t.id) }]);
-    s = withRack(s, ["Ğ"]);
+    let s = withRack(newDuel(["A", "B"], [false, true], 13), ["K", "A", "L"]);
+    s = duelOpen(dict, s, [{ tileIds: s.players[s.current].rack.slice(0, 3).map((t) => t.id) }]);
+    s = withRack(s, ["F"]); // KALF yok
     expect(() => duelExtend(dict, s, s.table[0].id, "end", { tileIds: [s.players[s.current].rack[0].id] })).toThrow();
   });
 
@@ -158,12 +165,12 @@ describe("Kelime Düellosu", () => {
     const g = structuredClone(s);
     const p = g.players[g.current];
     g.deck.push(...p.rack);
-    p.rack = ["E", "V"].map((L) => g.deck.splice(g.deck.findIndex((t) => t.letter === L), 1)[0]);
+    p.rack = ["K", "A", "L"].map((L) => g.deck.splice(g.deck.findIndex((t) => t.letter === L), 1)[0]);
     while (p.rack.length < DUEL_HAND) p.rack.push(g.deck.shift()!);
-    expect(() => duelOpen(dict, g, [{ tileIds: p.rack.slice(0, 2).map((t) => t.id) }])).toThrow("duelOpenNeeds");
-    const h = withRack(s, ["E", "V"]);
+    expect(() => duelOpen(dict, g, [{ tileIds: p.rack.slice(0, 3).map((t) => t.id) }])).toThrow("duelOpenNeeds");
+    const h = withRack(s, ["K", "A", "L"]);
     h.players.forEach((q) => (q.opened = false));
-    const opened = duelOpen(dict, { ...h, players: h.players.map((q, i) => (i === h.current ? { ...q, opened: true } : q)) }, [{ tileIds: h.players[h.current].rack.slice(0, 2).map((t) => t.id) }]);
+    const opened = duelOpen(dict, { ...h, players: h.players.map((q, i) => (i === h.current ? { ...q, opened: true } : q)) }, [{ tileIds: h.players[h.current].rack.slice(0, 3).map((t) => t.id) }]);
     // rakip eli açmadı: işlek yapamaz
     const r = opened.players[opened.current];
     expect(() => duelExtend(dict, opened, opened.table[0].id, "end", { tileIds: [r.rack[0].id] })).toThrow("mustOpenFirst");
@@ -238,7 +245,7 @@ describe("deste bitince", () => {
   });
 
   it("kelime kurabilen oyuncunun hamlesi var sayılır", () => {
-    const s = withRack(newDuel(["Sen", "Rakip"], [false, true], 78), ["E", "V"]);
+    const s = withRack(newDuel(["Sen", "Rakip"], [false, true], 78), ["K", "A", "L"]);
     expect(duelHasMove(dict, s, s.current)).toBe(true);
   });
 });
@@ -278,14 +285,14 @@ describe("ilk açılış", () => {
     expect(s.current).not.toBe(me);
     // Sonraki hamle: kelime açınca kullandığı kadar taş hemen gelir (ıstaka 14'e tamamlanmaz)
     s.current = me;
-    s.players[me].rack.push(...["E", "V"].map(pick2(s)));
+    s.players[me].rack.push(...["K", "A", "L"].map(pick2(s)));
     const before = s.players[me].rack.length;
     const deck1 = s.deck.length;
     const r2 = s.players[me].rack;
     const ids2 = (w: string) => { const used = new Set<number>(); return [...w].map((L) => { const t = r2.find((x) => x.letter === L && !used.has(x.id))!; used.add(t.id); return t.id; }); };
-    s = duelOpen(dict, s, [{ tileIds: ids2("EV") }]);
+    s = duelOpen(dict, s, [{ tileIds: ids2("KAL") }]);
     expect(s.players[me].rack.length).toBe(before);
     expect(s.players[me].rack.length).toBeLessThan(DUEL_HAND);
-    expect(s.deck.length).toBe(deck1 - 2);
+    expect(s.deck.length).toBe(deck1 - 3);
   });
 });
