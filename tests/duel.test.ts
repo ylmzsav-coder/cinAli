@@ -152,7 +152,7 @@ describe("Kelime Düellosu", () => {
     expect(() => duelExtend(dict, s, s.table[0].id, "end", { tileIds: [s.players[s.current].rack[0].id] })).toThrow();
   });
 
-  it("el açma: ilk açışta en az 119 puan; açmayan işlek yapamaz", () => {
+  it("el açma: ilk açışta en az 101 puan; açmayan işlek yapamaz", () => {
     let s = newDuel(["A", "B"], [false, true], 17);
     expect(s.openNeed).toBe(DUEL_OPEN_NEED);
     const g = structuredClone(s);

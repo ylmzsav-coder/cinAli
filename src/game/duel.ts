@@ -5,7 +5,7 @@
  * - İşlek: sırası gelen oyuncu yerdeki (kendi ya da rakibin) kelimelerin başına/sonuna harf
  *   ekleyebilir; işlediği harflerin değeri kendi hanesine yazılır. İşledikten sonra kelime de
  *   açabilir; sırayı Eli Aç ya da "Bitir" bitirir (pas sayılmaz).
- * - El açma: oyuncunun ilk Eli Aç'ında kelimelerin toplamı en az DUEL_OPEN_NEED (119) olmalı;
+ * - El açma: oyuncunun ilk Eli Aç'ında kelimelerin toplamı en az DUEL_OPEN_NEED (101) olmalı;
  *   eli açmayan işlek yapamaz. Açtıktan sonra tek kelime de açılabilir.
  * - Sırası gelen oyuncu ıstakasında kelimelerini dizer ve "Eli Aç" der: kelimeler yere açılır,
  *   değerleri (harflerin alfabedeki sırası) oyuncunun hanesine yazılır; 101 şartı yoktur.
@@ -25,7 +25,7 @@ import { DUEL_MOVE_HOURS } from "../economy/config";
 
 export const DUEL_HAND = 14;
 /** Düelloda eli açmak için gereken en az puan. */
-export const DUEL_OPEN_NEED = 119;
+export const DUEL_OPEN_NEED = 101;
 /** Bu düellonun açma eşiği (kural gelmeden başlamış eski düellolarda 0: eşik yok). */
 export const duelNeedOf = (s: GameState) => s.openNeed ?? 0;
 /** Oyuncu işlek yapabilir mi (eli açtı ya da bu düelloda açma kuralı yok)? */
@@ -45,6 +45,8 @@ export function newDuel(names: [string, string], bots: [boolean, boolean], seed:
   const s = newGame(names, bots, 1, seed, undefined, DUEL_OPEN_NEED);
   for (const p of s.players) while (p.rack.length > DUEL_HAND) s.deck.unshift(p.rack.pop()!);
   s.duel = true;
+  // Eşik oyunda açıkça saklanır (101 motorun varsayılanıdır, saklanmazsa eski düello sayılıp eşiksiz kalırdı)
+  s.openNeed = DUEL_OPEN_NEED;
   s.passes = 0;
   s.turnAt = Date.now();
   s.phase = "play";
