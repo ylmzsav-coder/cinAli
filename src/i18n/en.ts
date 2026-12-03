@@ -811,6 +811,7 @@ const en: Messages = {
   "err.chooseWords": "Choose words to open with.",
   "err.tileInTwoWords": "A tile can't be used in two words.",
   "err.openNeeds": "You need at least {need} to open; your words total {total}.",
+  "err.duelOpenNeeds": "You need at least {need} to open; your selection is {total}. If you can't open, tap tiles to select them and press Swap (new tiles come from the deck), or Pass.",
   "err.keepOne": "You must keep one tile to discard.",
   "err.mustOpenFirst": "You must open with {need} first.",
   "err.wordNotFound": "Word not found.",

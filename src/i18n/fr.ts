@@ -811,6 +811,7 @@ const fr: Messages = {
   "err.chooseWords": "Choisissez des mots pour ouvrir.",
   "err.tileInTwoWords": "Une tuile ne peut pas servir dans deux mots.",
   "err.openNeeds": "Il faut au moins {need} pour ouvrir ; vos mots totalisent {total}.",
+  "err.duelOpenNeeds": "Il faut au moins {need} pour ouvrir ; ta sélection fait {total}. Si tu ne peux pas ouvrir, touche des tuiles pour les choisir et appuie sur Échanger (de nouvelles tuiles viennent de la pioche) ou Passer.",
   "err.keepOne": "Gardez une tuile pour la défausse.",
   "err.mustOpenFirst": "Vous devez d'abord ouvrir avec {need}.",
   "err.wordNotFound": "Mot introuvable.",

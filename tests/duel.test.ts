@@ -117,7 +117,7 @@ describe("Kelime Düellosu", () => {
     g.deck.push(...p.rack);
     p.rack = ["E", "V"].map((L) => g.deck.splice(g.deck.findIndex((t) => t.letter === L), 1)[0]);
     while (p.rack.length < DUEL_HAND) p.rack.push(g.deck.shift()!);
-    expect(() => duelOpen(dict, g, [{ tileIds: p.rack.slice(0, 2).map((t) => t.id) }])).toThrow("openNeeds");
+    expect(() => duelOpen(dict, g, [{ tileIds: p.rack.slice(0, 2).map((t) => t.id) }])).toThrow("duelOpenNeeds");
     const h = withRack(s, ["E", "V"]);
     h.players.forEach((q) => (q.opened = false));
     const opened = duelOpen(dict, { ...h, players: h.players.map((q, i) => (i === h.current ? { ...q, opened: true } : q)) }, [{ tileIds: h.players[h.current].rack.slice(0, 2).map((t) => t.id) }]);

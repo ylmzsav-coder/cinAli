@@ -811,6 +811,7 @@ const it: Messages = {
   "err.chooseWords": "Scegli le parole per aprire.",
   "err.tileInTwoWords": "Una tessera non può stare in due parole.",
   "err.openNeeds": "Per aprire servono almeno {need}; le tue parole fanno {total}.",
+  "err.duelOpenNeeds": "Servono almeno {need} per aprire; la tua selezione vale {total}. Se non puoi aprire, tocca le tessere per sceglierle e premi Cambia (arrivano tessere nuove dal mazzo) o Passa.",
   "err.keepOne": "Devi tenere una tessera da scartare.",
   "err.mustOpenFirst": "Prima devi aprire con {need}.",
   "err.wordNotFound": "Parola non trovata.",
