@@ -244,22 +244,11 @@ export function duelPass(prev: GameState): GameState {
  * - El açarken: seviyesinin kelime dağarcığındaki (en bilinen 1500 / 4000 / 10000 kelime) kelimelerle
  *   açma şartını en az taşla karşılayan takım (en yüksek puanlı takım aranmaz).
  * - Açtıktan sonra: sırada seviyesine göre bir (zorda iki) kelime, en bilinen önce.
- * - İnsanlar çoğunlukla kısa, bilindik kelimeler kurar: kelime uzunluğu seviyeye göre sınırlı
- *   (kolay 4, orta 5, zor 6 harf).
  */
-export const DUEL_BOT_MAX_LEN: Record<BotLevel, number> = { kolay: 4, orta: 5, zor: 6 };
-const duelVocabCache = new WeakMap<Dictionary, Map<BotLevel, DictWord[]>>();
-function duelVocab(dict: Dictionary, level: BotLevel): DictWord[] {
-  let m = duelVocabCache.get(dict);
-  if (!m) duelVocabCache.set(dict, (m = new Map()));
-  let v = m.get(level);
-  if (!v) m.set(level, (v = vocabularyFor(dict, level).filter((w) => w.len <= (DUEL_BOT_MAX_LEN[level] ?? 5))));
-  return v;
-}
 export function duelPlan(dict: Dictionary, state: GameState, level: BotLevel): string[] | null {
   const p = state.players[state.current];
   const profile = BOT_PROFILES[level];
-  const vocab = duelVocab(dict, level);
+  const vocab = vocabularyFor(dict, level);
   if (!p.opened) return planOpening(vocab, p.rack, profile.maxOpenWords, profile.openStyle, duelNeedOf(state));
   // Dağarcık sıklık sırasında: en bilinen kelime önce
   const cands = candidateWords(vocab, p.rack).slice(0, 40);
