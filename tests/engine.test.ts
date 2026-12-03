@@ -276,7 +276,7 @@ describe("çip ödemesi (ıstakayı ilk bitiren kazanır)", () => {
     expect(payout(usta, [1], 1, 0)).toBe(400);
     const s2 = TABLES.find((x) => x.id === "usta2")!, s5 = TABLES.find((x) => x.id === "usta5")!;
     expect([s2.entry, winnerPrize(s2), s2.players ?? 4]).toEqual([1000, 4000, 4]);
-    expect([s5.entry, winnerPrize(s5), s5.players ?? 4]).toEqual([10000, 40000, 4]);
+    expect([s5.entry, winnerPrize(s5), s5.players ?? 4]).toEqual([5000, 20000, 4]);
     const vip = TABLES.find((x) => x.vip)!;
     expect(vip.players).toBe(2);
     expect(vip.entry).toBe(100);
@@ -766,8 +766,8 @@ describe("işleme (yerdeki kelimeye harf ekleme) denetimi", () => {
 describe("bütün masaların giriş ve ödülleri", () => {
   it("VIP, Teke Tek, Sosyete, Çayhane: giriş, bitirene ödül, kaybedene 0", () => {
     const want: Record<string, [number, number, number]> = {
-      caylak25: [25, 100, 4], caylak50: [50, 200, 4], caylak: [100, 400, 4], carli: [100, 400, 4], carli2: [500, 2000, 4], carli3: [1000, 4000, 4], usta: [100, 400, 4], usta2: [1000, 4000, 4], usta5: [10000, 40000, 4],
-      ozel2: [100, 200, 2], ozel2u: [1000, 2000, 2], ozel2b: [10000, 20000, 2], vip2: [100, 200, 2],
+      caylak25: [25, 100, 4], caylak50: [50, 200, 4], caylak: [100, 400, 4], carli: [100, 400, 4], carli2: [500, 2000, 4], carli3: [1000, 4000, 4], usta: [100, 400, 4], usta2: [1000, 4000, 4], usta5: [5000, 20000, 4],
+      ozel2: [100, 200, 2], ozel2u: [1000, 2000, 2], ozel2b: [5000, 10000, 2], vip2: [100, 200, 2],
     };
     expect(TABLES.map((x) => x.id).sort()).toEqual(Object.keys(want).sort());
     for (const tb of TABLES) {
@@ -858,7 +858,7 @@ describe("hamle süresi", () => {
 import { SOSYETE_PRIVATE_TABLES, idleRefundDenied, isChatType, privateTableById, sosyetePrivateOf, turnSecondsFor } from "../src/economy/tables";
 describe("Sosyete arkadaşla oyna: iki kişilik özel oda", () => {
   it("her Sosyete girişinin 2 kişilik, sohbetli, %76 şartlı özel odası var", () => {
-    for (const [id, entry] of [["usta", 100], ["usta2", 1000], ["usta5", 10000]] as const) {
+    for (const [id, entry] of [["usta", 100], ["usta2", 1000], ["usta5", 5000]] as const) {
       const p = sosyetePrivateOf(tableById(id)!);
       expect(p.entry).toBe(entry);
       expect(p.players).toBe(2);

@@ -26,7 +26,7 @@ async function client(name, played = 10, won = 6) {
 }
 const lang = "tr";
 const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
-const TYPES = [["ozel2", 100, 200], ["ozel2u", 1000, 2000], ["ozel2b", 10000, 20000]];
+const TYPES = [["ozel2", 100, 200], ["ozel2u", 1000, 2000], ["ozel2b", 5000, 10000]];
 
 // Başarı oranı şartı %50: %49 giremez (rastgele de, arkadaş daveti de), %50 girer
 {

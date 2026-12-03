@@ -27,7 +27,7 @@ async function client(name, { played = 100, won = 90, adult = true } = {}) {
 const lang = "tr";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const tbl = async (c, id) => (await getDoc(doc(c.db, "tables", id))).data();
-const TYPES = [["usta", 100, 400], ["usta2", 1000, 4000], ["usta5", 10000, 40000]];
+const TYPES = [["usta", 100, 400], ["usta2", 1000, 4000], ["usta5", 5000, 20000]];
 
 // Başarı oranı şartı %76: %75 giremez (çip kesilmez), %76 girer
 {
@@ -96,7 +96,7 @@ for (const [type, entry, prize] of TYPES) {
 }
 
 // Arkadaşla oyna: iki kişilik Sosyete Özel (davet kodu, sohbetli, ödül iki giriş)
-for (const [type, entry] of [["ustaozel", 100], ["ustaozel2", 1000], ["ustaozel5", 10000]]) {
+for (const [type, entry] of [["ustaozel", 100], ["ustaozel2", 1000], ["ustaozel5", 5000]]) {
   const A = await client(`Ece${entry}`), B = await client(`Fırat${entry}`);
   const a0 = await A.balance();
   const p = await A.call("createPrivateTable", { type, lang, name: A.name });
