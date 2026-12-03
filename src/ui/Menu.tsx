@@ -293,6 +293,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 </button>
               );
             })}
+            {canCloseGame() && (
+              <button type="button" className="close-game close-corner" onClick={() => setCloseAsk(true)} aria-label={t("closeGame")}><svg className="power-ico" viewBox="0 0 24 24" aria-hidden><path d="M12 3v8" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /><path d="M6.3 6.8a8 8 0 1 0 11.4 0" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /></svg> {t("close")}</button>
+            )}
           </div>
           {/* Özel Oda (2 kişilik): rastgele oyuncu, arkadaş ya da bilgisayar */}
           {/* İlk sıra: VIP Oda ve Kelimelerin Kök Değeri (diğer düğmelerle aynı ebatta) */}
@@ -384,7 +387,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <button type="button" className="big shop-hub" onClick={onShop}><CartIcon /> {t("shop")}</button>
             <button type="button" className="big rules-hub" onClick={onRules}>📖 {t("rules")}</button>
           </div>
-          {/* VIP Oda (iki hücre) · Kapat: Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
+          {/* VIP Oda (tam sıra; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
             <div className="hub-row hub-row3 hub-util">
             {vipRoomOpen() ? (
               <button type="button" className="big vip-hub caylak-hub vip-util" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>
@@ -413,9 +416,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             )) : (
               <p className="muted refill-wait">{t("refillWait", { n: REFILL_CHIPS, t: refillLeft(refillAt - now) })}</p>
             ))}
-            {canCloseGame() && (
-              <button type="button" className="big util-btn close-game close-top" onClick={() => setCloseAsk(true)} aria-label={t("closeGame")}><svg className="power-ico" viewBox="0 0 24 24" aria-hidden><path d="M12 3v8" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /><path d="M6.3 6.8a8 8 0 1 0 11.4 0" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /></svg> {t("close")}</button>
-            )}
             </div>
         </div>
       </div>
