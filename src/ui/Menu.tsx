@@ -545,6 +545,7 @@ export function DuelSetup({ settings, onStart, onBack }: PracticeProps) {
               <button type="button" className="duel-friend" aria-disabled="true" onClick={() => setSoon("friend")}>👥 {t("tpFriend")}</button>
               <button type="button" className="duel-bot" onClick={() => onStart(settings)}>🤖 {t("tpBot")}</button>
             </div>
+            <p className="duel-multi">{t("duelMultiNote")}</p>
             {soon && <p className="duel-soon">{t(soon === "friend" ? "duelFriendSoon" : "duelOnlineSoon")}</p>}
             {st.played > 0 && <p className="duel-record">📊 {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}
           </div>

@@ -81,6 +81,7 @@ const tr = {
   duelPassAsk: "Destede taş kalmadı. Pas geçilsin mi? Sıra rakibe geçer.",
   duelHintMine: "Sıra sende: kelimelerini diz, Eli Aç'a bas ya da yerdeki kelimelere harf işle. Kelime yoksa desteden taş çek, sonra bir taş at.",
   duelHintDrew: "Taş çektin: istersen kelime aç, sonra bir taşı seçip At'a bas (ya da At alanına sürükle); sıra rakibe geçer.",
+  duelMultiNote: "💡 Aynı anda birden fazla düello oynayabilirsiniz; yarım kalanlar Profilim → Aktif oyunlarım'da.",
   duelTakeOpp: "Rakipten al",
   duelTieTitle: "Berabere",
   duelWinTitle: "{name} kazandı",

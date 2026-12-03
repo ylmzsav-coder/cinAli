@@ -80,6 +80,7 @@ const en: Messages = {
   duelPassAsk: "The deck is empty. Pass? Your turn ends.",
   duelHintMine: "Your turn: arrange your words and tap Open, or add letters to words on the table. No words? Draw a tile from the deck, then discard one.",
   duelHintDrew: "You drew a tile: open words if you like, then select a tile and tap Discard (or drag it there); your turn passes.",
+  duelMultiNote: "💡 You can play several duels at once; unfinished ones are in My profile → My active games.",
   duelTakeOpp: "Take",
   duelTieTitle: "Draw",
   duelWinTitle: "{name} won",
