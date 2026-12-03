@@ -6,6 +6,7 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react"
 import { CartIcon } from "./CartIcon";
 import { BOT_PROFILES, BotLevel, botStep } from "../game/bot";
 import { Dictionary } from "../game/dictionary";
+import { duelBotStep, duelExchange, duelOpen, duelPass } from "../game/duel";
 import { openNeedOf,
   GameError,
   GameState,
@@ -204,7 +205,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const preferredSlotRef = useRef<number | null>(null);
   const play = (kind: TileSound) => sound && tileSound(kind);
   /** İlk oyun eğitimi (yalnızca bilgisayara karşı): açıkken süre ve bilgisayar oyuncuları bekler. */
-  const [tutorial, setTutorial] = useState(() => !remote && shouldShowTutorial());
+  const [tutorial, setTutorial] = useState(() => !remote && !state.duel && shouldShowTutorial());
+  /** Kelime Düellosu: taş çekme/atma/işleme yok; Eli Aç, Değiştir ve Pas. */
+  const duel = !!state.duel;
 
   // Yeni elde ıstakayı baştan diz, seçimleri sıfırla
   useEffect(() => {
@@ -241,13 +244,14 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 
   /** Bilgisayar hamlesi; bir hata olursa oyun takılmasın diye desteden çekip taş atar. */
   const safeBotStep = (): GameState => {
+    const lvl = BOT_PROFILES[level] ? level : "orta";
     try {
-      const next = botStep(dict, state, BOT_PROFILES[level] ? level : "orta");
+      const next = state.duel ? duelBotStep(dict, state, lvl) : botStep(dict, state, lvl);
       if (next !== state) return next;
     } catch (e) {
       console.error("bot", e);
     }
-    return timeoutMove(state);
+    return state.duel ? duelPass(state) : timeoutMove(state);
   };
   // Güvenlik ağı: bilgisayarın sırası herhangi bir nedenle (zamanlayıcı iptali, yavaş
   // cihaz) 3 saniyeden uzun sürerse hamle hemen yapılır; süreyi asla doldurmaz.
@@ -388,7 +392,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   if (state.phase === "draw" || state.phase === "play") playBalanceRef.current = w.balance;
   const winKumbara = state.phase === "gameOver" && !carry && !!tableName && !!payout && payout > 0 && gameWinners(state).includes(ME);
   // Oyun bitince 5 sn sayaç: masadan ayrılmazsa aynı masada yeni oyun başlar
-  const autoNext = state.phase === "gameOver" ? (carry ? carry.onReplay : onContinue) : undefined;
+  const autoNext = state.phase === "gameOver" && !state.duel ? (carry ? carry.onReplay : onContinue) : undefined;
   const [autoLeft, setAutoLeft] = useState<number | null>(null);
   const autoRef = useRef(autoNext);
   autoRef.current = autoNext;
@@ -681,6 +685,19 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 
   /** Istakadaki geçerli kelime gruplarını aç (ilk açılış) ya da yere koy (açtıktan sonra). */
   const layGroups = async () => {
+    if (duel) {
+      if (!canPlay) {
+        setMessage({ text: t("hintOther", { name: state.players[state.current].name }), error: true });
+        return;
+      }
+      if (!validGroups.length) {
+        setMessage({ text: t("noValidGroups"), error: true });
+        return;
+      }
+      const dspecs = validGroups.map((g) => ({ tileIds: g.ids, jokerLetters: g.jokerLetters }));
+      await act(() => duelOpen(dict, state, dspecs), { type: "open", specs: dspecs }, t("duelOpenedOk", { n: groupTotal }), "open");
+      return;
+    }
     if (!me.opened && !canPlay) {
       if (needDrawFirst()) return;
     }
@@ -747,6 +764,21 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     discardId(selected[0]);
   };
 
+  /** Düello: seçili taşları desteyle değiştir; seçim yoksa pas (onay sorulur). */
+  const duelSwapOrPass = () => {
+    if (!canPlay) {
+      setMessage({ text: t("hintOther", { name: state.players[state.current].name }), error: true });
+      return;
+    }
+    if (selected.length) {
+      if (!confirm(t("duelSwapAsk", { n: selected.length }))) return;
+      const ids = selected.slice();
+      void act(() => duelExchange(state, ids), { type: "drawDeck" }, t("duelSwapped", { n: ids.length }), "drop");
+      return;
+    }
+    if (!confirm(t("duelPassAsk"))) return;
+    void act(() => duelPass(state), { type: "drawDeck" }, undefined, "drop");
+  };
   const drawDeck = () => void act(() => drawFromDeck(state), { type: "drawDeck" }, undefined, "drop");
   const drawTake = () => void act(() => drawFromDiscard(state), { type: "drawDiscard" }, undefined, "drop");
 
@@ -979,7 +1011,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const seatLabel = (i: number) => t(duo || i === 2 ? "seat_across" : i === 3 ? "seat_left" : "seat_right");
 
   let hint = "";
-  if (state.phase === "draw" && state.current === ME) hint = t("hintDraw");
+  if (duel) hint = canPlay ? t("duelHintMine") : active ? t("hintOther", { name: state.players[state.current].name }) : "";
+  else if (state.phase === "draw" && state.current === ME) hint = t("hintDraw");
   else if (canPlay) hint = me.opened ? t("hintPlayOpened") : t("hintPlayClosed", { n: openNeedOf(state) });
   else if (state.phase === "draw" || state.phase === "play") hint = t("hintOther", { name: state.players[state.current].name });
 
@@ -1108,14 +1141,14 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       <div className="board">
         <aside className="side side-left">
           {!duo && renderOpp(3)}
-          {/* Soldaki oyuncunun attığı taş: dokun ya da ıstakaya sürükle */}
-          <button type="button" className={`take ${nudgeDraw && discardTop ? "nudge" : ""}`} disabled={!(canDraw && discardTop)}
+          {/* Soldaki oyuncunun attığı taş: dokun ya da ıstakaya sürükle (düelloda taş alma yok) */}
+          {!duel && <button type="button" className={`take ${nudgeDraw && discardTop ? "nudge" : ""}`} disabled={!(canDraw && discardTop)}
             onClick={() => !suppressClickRef.current && drawTake()}
             onPointerDown={(e) => canDraw && discardTop && startDrag(e, "take", [])}
             aria-label={t("takeLeft")}>
             {discardTop ? <TileView tile={discardTop} /> : <span className="slot slot-lg" />}
             <span className="small">{t("takeLeft")}</span>
-          </button>
+          </button>}
         </aside>
 
         <main className="felt">
@@ -1212,9 +1245,19 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   onPointerDown={(e) => canDraw && startDrag(e, "deck", [])}
                   aria-label={t("drawDeck")}>
                   <span className="deck-stack" aria-hidden><span className="deck-count">{state.deck.length}</span></span>
-                  <span className={`deck-word ${t("drawShort").length > 5 ? "long" : ""}`}>{t("drawShort")}</span>
+                  <span className={`deck-word ${(duel ? t("duelDeck") : t("drawShort")).length > 5 ? "long" : ""}`}>{duel ? t("duelDeck") : t("drawShort")}</span>
                 </button>
             <div className="rack-actions">
+              {duel ? (
+                <button type="button" className="primary duel-open" disabled={!canPlay || !validGroups.length} onClick={() => void layGroups()}>
+                  <span className="open-title">{t("duelOpen")}{groupTotal > 0 ? ` · ${groupTotal}` : ""}</span>
+                  {validGroups.length > 0 && (
+                    <span className="open-words">
+                      {validGroups.map((g) => <span key={g.ids.join("-")} className="open-word">{g.word}<small>{g.value}</small></span>)}
+                    </span>
+                  )}
+                </button>
+              ) : <>
               {!me.opened && !handOver && (
                 <span className="group-total actions-total">
                   {groupTotal > 0 && `${groupTotal} / ${openNeedOf(state)}`}
@@ -1244,6 +1287,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   )}
                 </button>
               )}
+              </>}
             </div>
           </div>
         </aside>
@@ -1265,7 +1309,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           <section className={`rack okey-rack ${myTurn ? "my-turn" : ""} ${timerStyle(ME) ? "timed" : ""}`} aria-label={t("rackAria")}
             style={timerStyle(ME)} data-drop="rack">
             {bubbleFor(ME)}
-            {!me.opened && !handOver && (
+            {!duel && !me.opened && !handOver && (
               <span className="rack-need" aria-label={t("openNeedShort", { need: openNeedOf(state) })}>
                 <b>{openNeedOf(state)}</b>
                 <small>{t("pointsWord")}</small>
@@ -1315,7 +1359,13 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               );
             })}
           </section>
-          {/* Istakanın sağında atma yuvası: taşı sağa sürükleyip bırak */}
+          {/* Düello: atma yerine Değiştir / Pas */}
+          {duel ? (
+            <button type="button" className={`rack-discard duel-swap ${canPlay ? "ready" : ""}`} disabled={!canPlay} onClick={duelSwapOrPass}>
+              <span className="rack-discard-arrow" aria-hidden>{selected.length ? "🔄" : "⏭"}</span>
+              <span className="rack-discard-word">{selected.length ? t("duelSwap", { n: selected.length }) : t("duelPass")}</span>
+            </button>
+          ) : (
           <div className={`rack-discard ${draggingTile && canPlay ? "ready" : ""} ${drag?.target === "discard" ? "over" : ""}`} data-drop="discard"
             aria-label={t("yourDiscard")} onClick={() => canPlay && selected.length === 1 && discard()}>
             {state.discards[ME].length ? (
@@ -1325,6 +1375,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             )}
             <span className="rack-discard-word">{t("discardShort")}</span>
           </div>
+          )}
         </div>
       </div>
 
@@ -1420,7 +1471,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                 {result?.pairWin && <div className="banner">{t("pairBanner")}</div>}
               </div>
             )}
-            {!winKumbara && handOver && result && (
+            {duel && handOver && result && <DuelResult state={state} />}
+            {!duel && !winKumbara && handOver && result && (
               <>
                 <h3>
                   {result.winner === null
@@ -1436,7 +1488,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                 {result.laidPoints && <HandBreakdown state={state} />}
               </>
             )}
-            {winKumbara ? null : state.phase === "gameOver" && state.lastResult?.reason === "deckEmpty" ? (
+            {winKumbara || duel ? null : state.phase === "gameOver" && state.lastResult?.reason === "deckEmpty" ? (
               <p className="winner">🤝 {t("noWinnerTitle")}</p>
             ) : state.phase === "gameOver" && (gameWinners(state).length > 1 ? (
               <>
@@ -1447,8 +1499,15 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               <p className="winner">🏆 {t("winnerIs", { names: winnerName(state) })}</p>
             ))}
             {/* Tek elli oyunda el dökümü yeterli; çok elli (eski) oyunlarda toplam tablosu da gösterilir */}
-            {!winKumbara && !(handOver && state.totalHands === 1 && result?.laidPoints) && <ScoreTable state={state} />}
-            {state.phase === "gameOver" ? (
+            {!winKumbara && !duel && !(handOver && state.totalHands === 1 && result?.laidPoints) && <ScoreTable state={state} />}
+            {duel && !handOver && <DuelResult state={state} />}
+            {state.phase === "gameOver" && duel ? (
+              // Kelime Düellosu: rövanş (aynı rakiple yeni oyun) ya da menü; otomatik yeni oyun yok
+              <div className="modal-actions">
+                {onContinue && <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("duelRematch")}</button>}
+                <button type="button" className="next-leave" onClick={onNewGame}>{t("menu")}</button>
+              </div>
+            ) : state.phase === "gameOver" ? (
               <>
                 {carry ? (
                   <>
@@ -1501,6 +1560,36 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         </div>
       )}
     </div>
+  );
+}
+
+/** Kelime Düellosu sonucu / ara skor: oyuncuların kelime sayısı, en değerli kelimesi ve toplam puanı. */
+function DuelResult({ state }: { state: GameState }) {
+  const over = state.phase === "gameOver";
+  const r = state.lastResult;
+  const best = (i: number) => {
+    let b: { word: string; value: number } | null = null;
+    for (const w of state.table) if (w.owner === i) { const v = placedValue(w.tiles); if (!b || v > b.value) b = { word: wordString(w.tiles), value: v }; }
+    return b;
+  };
+  return (
+    <>
+      {over && r && (
+        <h3 className="duel-title">{r.winner === null ? `🤝 ${t("duelTieTitle")}` : `🏆 ${t("duelWinTitle", { name: state.players[r.winner].name })}`}</h3>
+      )}
+      <table className="scores breakdown duel-scores">
+        <thead>
+          <tr><th />{state.players.map((p, i) => <th key={i}>{p.name}</th>)}</tr>
+        </thead>
+        <tbody>
+          <tr><td>{t("duelWords")}</td>{state.players.map((_, i) => <td key={i}>{state.table.filter((w) => w.owner === i).length}</td>)}</tr>
+          <tr><td>{t("duelBestWord")}</td>{state.players.map((_, i) => { const b = best(i); return <td key={i}>{b ? `${b.word} (${b.value})` : "—"}</td>; })}</tr>
+        </tbody>
+        <tfoot>
+          <tr><th>{t("totalRow")}</th>{state.players.map((p, i) => <th key={i}>{p.points ?? 0}</th>)}</tr>
+        </tfoot>
+      </table>
+    </>
   );
 }
 

@@ -66,7 +66,7 @@ interface Pool {
   size: number;
 }
 
-function poolOf(tiles: Tile[]): Pool {
+export function poolOf(tiles: Tile[]): Pool {
   const counts = new Uint8Array(alphabet().length);
   let jokers = 0;
   for (const t of tiles) {
@@ -77,7 +77,7 @@ function poolOf(tiles: Tile[]): Pool {
 }
 
 /** Kelimeyi havuzdan kurmak için gereken joker sayısı; kurulamıyorsa -1. */
-function jokersNeeded(w: DictWord, counts: Uint8Array, jokers: number): number {
+export function jokersNeeded(w: DictWord, counts: Uint8Array, jokers: number): number {
   let need = 0;
   for (let i = 0; i < counts.length; i++) {
     const d = w.counts[i] - counts[i];

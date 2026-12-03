@@ -210,3 +210,35 @@ export function myRate(): { rate: number; won: number; played: number } {
   const s = loadStats();
   return { rate: winRate(s.gamesWon, s.gamesPlayed), won: s.gamesWon, played: s.gamesPlayed };
 }
+
+// ---- Kelime Düellosu çetelesi (masalardaki başarı oranına karışmaz) ----
+export interface DuelStats {
+  played: number;
+  won: number;
+  lost: number;
+  drawn: number;
+  bestScore: number;
+}
+const DUEL_KEY = "wordokey.duelStats";
+const DUEL_DONE_KEY = "wordokey.duelStats.done";
+export function loadDuelStats(): DuelStats {
+  return { played: 0, won: 0, lost: 0, drawn: 0, bestScore: 0, ...(read<Partial<DuelStats>>(DUEL_KEY) ?? {}) };
+}
+/** Biten düelloyu çeteleye bir kez işler (oyuncu 0 = siz). */
+export function recordDuel(state: GameState) {
+  if (!state.duel || state.phase !== "gameOver" || !state.lastResult) return;
+  const done = read<string[]>(DUEL_DONE_KEY) ?? [];
+  const key = String(state.seed);
+  if (done.includes(key)) return;
+  const s = loadDuelStats();
+  const w = state.lastResult.winner;
+  s.played++;
+  if (w === null) s.drawn++;
+  else if (w === 0) s.won++;
+  else s.lost++;
+  s.bestScore = Math.max(s.bestScore, state.players[0].points ?? 0);
+  write(DUEL_KEY, s);
+  write(DUEL_DONE_KEY, [...done.slice(-200), key]);
+}
+/** Galibiyet oranı (yüzde): kazanılan / oynanan. */
+export const duelRate = (s: DuelStats) => (s.played ? Math.round((s.won / s.played) * 100) : 0);
