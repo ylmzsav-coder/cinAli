@@ -19,11 +19,16 @@ export type BotLevel = "kolay" | "orta" | "zor";
 export interface BotProfile {
   /** Botun bildiği yaygın kelime sayısı. */
   vocabulary: number;
+  /**
+   * Bilgisayarın kurduğu en uzun kelime (harf). İnsanlar çoğunlukla kısa, bilindik kelimeler
+   * kurar; bilgisayar da öyle oynasın, oyun çabuk bitmesin.
+   */
+  maxWordLen: number;
   /** Açılışta en fazla kaç kelime kullanır. */
   maxOpenWords: number;
   /** Bir turda en fazla kaç açma/koyma/işleme yapar. */
   playsPerTurn: number;
-  /** "az": açılış eşiğine en az taşla ulaşır; "cok": açılışta olabildiğince çok taş indirir. */
+  /** "az": açılış eşiğine kısa kelimelerle, en az taşla ulaşır; "cok": açılışta olabildiğince çok taş indirir. */
   openStyle: "az" | "cok";
   /** Bilgisayarın kendine koyduğu açma eşiği (kuraldaki eşikten yüksek olabilir; oyuncular için kural değişmez). */
   openThreshold?: number;
@@ -45,9 +50,12 @@ export const BOT_PROFILES: Record<BotLevel, BotProfile> = {
   // İşleme: bilgisayar yerdeki kelimelere harf eklemeyi yeni kelime koymaktan önce dener ve
   // kelime hakkı bitse de ek işleme yapabilir. Bitirme geciktirilmez: bilgisayar da gerçek oyuncu
   // gibi bitirebildiği an bitirir (bitirme turları eşit; simülasyon: tests/economy-sim.test.ts).
-  kolay: { vocabulary: 1500, maxOpenWords: 2, playsPerTurn: 1, openStyle: "az", openFromRound: 5, extraExtends: 1, extendMaxTiles: 1 },
-  orta: { vocabulary: 4000, maxOpenWords: 3, playsPerTurn: 1, openStyle: "az", openFromRound: 4, extraExtends: 1, extendMaxTiles: 2 },
-  zor: { vocabulary: 10000, maxOpenWords: 3, playsPerTurn: 2, openStyle: "az", openFromRound: 3, extraExtends: 2, extendMaxTiles: 2 },
+  // Kelimeler insanlar gibi: sık kullanılan, kısa kelimeler (kolay en çok 4, orta/zor 5 harf), açılış
+  // 3 harfli kelimelerle; işlemede tek harf. Ölçüm (insan benzeri rakibe karşı): bilgisayar kelimeleri
+  // ortalama 5,1 harften 3,9 harfe indi, 6+ harf %33'ten %0'a; 4 kişilik oyun 6,4 turdan 7 tura uzadı.
+  kolay: { vocabulary: 1500, maxWordLen: 4, maxOpenWords: 2, playsPerTurn: 1, openStyle: "az", openFromRound: 5, extraExtends: 1, extendMaxTiles: 1 },
+  orta: { vocabulary: 4000, maxWordLen: 5, maxOpenWords: 3, playsPerTurn: 1, openStyle: "az", openFromRound: 4, extraExtends: 1, extendMaxTiles: 1 },
+  zor: { vocabulary: 10000, maxWordLen: 5, maxOpenWords: 3, playsPerTurn: 1, openStyle: "az", openFromRound: 4, extraExtends: 1, extendMaxTiles: 1 },
 };
 
 const vocabCache = new WeakMap<Dictionary, Map<BotLevel, DictWord[]>>();
@@ -56,7 +64,10 @@ export function vocabularyFor(dict: Dictionary, level: BotLevel): DictWord[] {
   let m = vocabCache.get(dict);
   if (!m) vocabCache.set(dict, (m = new Map()));
   let v = m.get(level);
-  if (!v) m.set(level, (v = dict.entries.slice(0, BOT_PROFILES[level].vocabulary)));
+  if (!v) {
+    const pr = BOT_PROFILES[level];
+    m.set(level, (v = dict.entries.slice(0, pr.vocabulary).filter((w) => w.len <= pr.maxWordLen)));
+  }
   return v;
 }
 
@@ -140,15 +151,21 @@ export function planOpening(
     .sort((a, b) => b.value - a.value)
     .slice(0, 300);
   const pool = poolOf(rack);
-  let best: { words: string[]; used: number; value: number } | null = null;
+  let best: { words: string[]; used: number; value: number; longest: number } | null = null;
   let budget = 6000;
   const chosen: DictWord[] = [];
 
   const rec = (start: number, counts: Uint8Array, jokers: number, used: number, value: number) => {
     if (--budget < 0) return;
     if (value >= threshold) {
-      const better = !best || (style === "cok" ? used > best.used : used < best.used);
-      if (better) best = { words: chosen.map((c) => c.word), used, value };
+      // "az": insan gibi kısa kelimelerle açar (en uzun kelimesi en kısa olan plan), sonra en az taş
+      const longest = Math.max(...chosen.map((c) => c.len));
+      const better =
+        !best ||
+        (style === "cok"
+          ? used > best.used
+          : longest < best.longest || (longest === best.longest && used < best.used));
+      if (better) best = { words: chosen.map((c) => c.word), used, value, longest };
       if (style === "az") return; // daha fazla kelime eklemeye gerek yok
     }
     if (chosen.length >= maxWords) return;
@@ -266,7 +283,7 @@ export function botStep(dict: Dictionary, state: GameState, level: BotLevel = "o
   // Istakada atılacak bir taş kalsın; bitirme geciktirilmez (oyuncu ve bilgisayar eşit şartlarda bitirir)
   const keep = 1;
   const tryExtend = () => {
-    const ext = findExtension(dict, state, p.rack, profile.extendMaxTiles, keep);
+    const ext = findExtension(dict, state, p.rack, profile.extendMaxTiles, keep, profile.maxWordLen);
     if (!ext) return null;
     try {
       return extendWord(dict, state, ext.wordId, ext.side, { tileIds: ext.tileIds, jokerLetters: [] });
@@ -301,12 +318,11 @@ export function botStep(dict: Dictionary, state: GameState, level: BotLevel = "o
       }
     }
   } else if (p.opened) {
-    // Önce yerdeki kelimelere işle (oyunu hareketlendirir), sonra yeni kelime koy (en uzun önce)
+    // Önce yerdeki kelimelere işle (oyunu hareketlendirir), sonra yeni kelime koy (en bilinen önce)
     const next = tryExtend();
     if (next) return next;
-    const cands = candidateWords(vocab, p.rack)
-      .filter((w) => w.len <= p.rack.length - keep)
-      .sort((a, b) => b.len - a.len || b.value - a.value);
+    // Dağarcık sıklık sırasında: en bilinen kelime önce
+    const cands = candidateWords(vocab, p.rack).filter((w) => w.len <= p.rack.length - keep);
     for (const w of cands.slice(0, 20)) {
       const spec = specFor(w.word, p.rack);
       if (!spec) continue;
@@ -324,13 +340,14 @@ export function botStep(dict: Dictionary, state: GameState, level: BotLevel = "o
 /**
  * Yerdeki kelimelere eklenebilecek en iyi harf(ler)i bulur: tek harf ya da (maxTiles 2 ise)
  * iki harf, başa veya sona. Joker işlemede harcanmaz. Daha çok harf ve daha yüksek değer önce.
- * Sözlüğün tamamı kullanılır (bilgisayar, kelimenin çekimli hâllerini de tanır).
+ * Sözlüğün tamamı kullanılır (bilgisayar, kelimenin çekimli hâllerini de tanır);
+ * oluşan kelime en fazla maxLen harf olur.
  */
-export function findExtension(dict: Dictionary, state: GameState, rack: Tile[], maxTiles: number, keep: number) {
+export function findExtension(dict: Dictionary, state: GameState, rack: Tile[], maxTiles: number, keep: number, maxLen = Infinity) {
   const letters = rack.filter((t) => t.letter !== null);
   let best: { wordId: number; side: "start" | "end"; tileIds: number[]; score: number } | null = null;
   const consider = (wordId: number, side: "start" | "end", tiles: Tile[], word: string) => {
-    if (rack.length - tiles.length < keep || !dict.has(word)) return;
+    if (rack.length - tiles.length < keep || word.length > maxLen || !dict.has(word)) return;
     const score = tiles.length * 100 + tiles.reduce((n, t) => n + letterValue(t.letter!), 0);
     if (!best || score > best.score) best = { wordId, side, tileIds: tiles.map((t) => t.id), score };
   };
