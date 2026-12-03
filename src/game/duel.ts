@@ -60,16 +60,17 @@ function nextTurn(state: GameState): GameState {
   state.phase = "play";
   state.turnPlays = 0;
   state.drew = false;
-  delete state.openedNow;
   state.turnAt = Date.now();
   return state;
 }
 
-/** Istakayı 14'e tamamlar; eli ilk kez açtığı turda taş gelmez (oyun çabuk bitmesin). */
-function refill(state: GameState, i: number) {
-  if (state.openedNow) return;
+/**
+ * Yere koyduğu taş sayısı kadar desteden taş verir (hemen). Eli ilk açtığı kelimeler için
+ * taş gelmez (oyun çabuk bitmesin); ıstaka 14'e tamamlanmaz.
+ */
+function give(state: GameState, i: number, n: number) {
   const p = state.players[i];
-  while (p.rack.length < DUEL_HAND && state.deck.length) p.rack.push(state.deck.pop()!);
+  for (let k = 0; k < n && state.deck.length; k++) p.rack.push(state.deck.pop()!);
 }
 
 /** Oyun sonu: en çok puanı toplayan kazanır (eşitlikte kazanan yok, berabere). */
@@ -98,7 +99,7 @@ export function duelCheckTimeout(state: GameState, now = Date.now(), start = sta
 export const duelTimeLeft = (state: GameState, now = Date.now()) =>
   state.duel && state.turnAt && state.phase === "play" ? Math.max(0, state.turnAt + DUEL_MOVE_HOURS * 3600_000 - now) : null;
 
-/** Eli Aç: ıstakadaki kelimeler yere açılır, değerleri haneye yazılır, ıstaka 14'e tamamlanır (ilk açılışta tamamlanmaz). */
+/** Eli Aç: ıstakadaki kelimeler yere açılır, değerleri haneye yazılır, koyduğu taş kadar taş gelir (ilk açılışta gelmez). */
 export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): GameState {
   if (!prev.duel || prev.phase !== "play") throw new GameError("notNow");
   if (!specs.length) throw new GameError("chooseWords");
@@ -110,8 +111,8 @@ export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
   const words = specs.map((s) => buildWord(dict, p.rack, s, state.minWord));
   const sum = words.reduce((n, w) => n + placedValue(w), 0);
   if (!p.opened && sum < duelNeedOf(state)) throw new GameError("duelOpenNeeds", { need: duelNeedOf(state), total: sum });
-  // İlk açılış: bu tur desteden taş gelmez (sonraki hamlelerde kullanılan kadar taş gelir)
-  if (!p.opened && duelNeedOf(state)) state.openedNow = true;
+  // İlk açılış: açılan taşlar için desteden taş gelmez (sonraki hamlelerde kullanılan kadar gelir)
+  const first = !p.opened && !!duelNeedOf(state);
   p.opened = true;
   const used = new Set(all);
   p.rack = p.rack.filter((t) => !used.has(t.id));
@@ -127,13 +128,13 @@ export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
   p.plays = (p.plays ?? 0) + 1;
   state.log.push({ k: "duelOpened", p: { name: p.name, total, words: words.map(wordString).join(", ") } });
   state.passes = 0;
-  // Taş çektiyse sıra bir taş atınca geçer (ıstaka boşaldıysa tamamlanıp sıra geçer)
-  if (state.drew && p.rack.length > 0) {
+  if (!first) give(state, i, all.length);
+  if (p.rack.length === 0) return endDuel(state);
+  // Taş çektiyse sıra bir taş atınca geçer
+  if (state.drew) {
     state.turnPlays = (state.turnPlays ?? 0) + 1;
     return state;
   }
-  refill(state, i);
-  if (p.rack.length === 0) return endDuel(state);
   return nextTurn(state);
 }
 
@@ -162,6 +163,7 @@ export function duelExtend(dict: Dictionary, prev: GameState, wordId: number, si
   if (!dict.has(w)) throw new GameError("notInDict", { word: w });
   const before = wordString(target.tiles);
   p.rack = p.rack.filter((t) => !ids.has(t.id));
+  give(state, i, ids.size);
   target.tiles = tiles;
   p.laid.push(...added.map((x) => x.tile));
   const gain = placedValue(added);
@@ -169,14 +171,13 @@ export function duelExtend(dict: Dictionary, prev: GameState, wordId: number, si
   state.turnPlays = (state.turnPlays ?? 0) + 1;
   state.passes = 0;
   state.log.push({ k: "duelExtended", p: { name: p.name, from: before, to: w, n: gain } });
-  // Istaka boşaldıysa sıra kendiliğinden biter (taş tamamlanır ya da oyun biter)
+  // Istaka boşaldıysa (deste de bittiyse) sıra kendiliğinden biter
   return p.rack.length === 0 ? finishTurn(state) : state;
 }
 
-/** İşlek yaptıktan sonra sırayı bitirir: ıstaka 14'e tamamlanır (pas sayılmaz). */
+/** İşlek yaptıktan sonra sırayı bitirir (pas sayılmaz). */
 function finishTurn(state: GameState): GameState {
   const i = state.current;
-  refill(state, i);
   state.passes = 0;
   if (state.players[i].rack.length === 0) return endDuel(state);
   return nextTurn(state);
@@ -225,7 +226,6 @@ export function duelDiscard(prev: GameState, tileId: number): GameState {
   p.rack = p.rack.filter((t) => t.id !== tileId);
   state.discards[i].push(tile);
   state.log.push({ k: "duelDiscarded", p: { name: p.name, letter: tile.letter ?? "★" } });
-  refill(state, i);
   if (p.rack.length === 0) return endDuel(state);
   return nextTurn(state);
 }
