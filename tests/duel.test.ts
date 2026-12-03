@@ -86,13 +86,13 @@ describe("Kelime Düellosu", () => {
     expect(count(s)).toBe(106);
   });
 
-  it("çektikten sonra açılan kelimeyle sıra bitmez; taş atınca ıstaka 14'e tamamlanır", () => {
+  it("çektikten sonra açılan kelimeyle sıra bitmez; açılan taş kadar taş hemen gelir, taş atınca sıra geçer", () => {
     let s = withRack(newDuel(["A", "B"], [false, true], 7), ["E", "V"]);
     const me = s.current;
     s = duelDraw(s);
     s = duelOpen(dict, s, [{ tileIds: s.players[me].rack.slice(0, 2).map((t) => t.id) }]);
     expect(s.current).toBe(me);
-    expect(s.players[me].rack.length).toBe(DUEL_HAND - 1);
+    expect(s.players[me].rack.length).toBe(DUEL_HAND + 1);
     expect(() => duelEndTurn(s)).toThrow("duelDiscardFirst");
     s = duelDiscard(s, s.players[me].rack[0].id);
     expect(s.current).not.toBe(me);
@@ -137,7 +137,7 @@ describe("Kelime Düellosu", () => {
     expect(s.table[0].tiles.map((x) => x.letter).join("")).toBe("EVLİ");
     expect(s.players[b].points).toBe(before + 15 + 12);
     expect(s.current).toBe(b);
-    expect(s.players[b].rack.length).toBe(DUEL_HAND - 2);
+    expect(s.players[b].rack.length).toBe(DUEL_HAND); // işlenen 2 taş kadar hemen gelir
     s = duelEndTurn(s);
     expect(s.current).toBe(a);
     expect(s.players[b].rack.length).toBe(DUEL_HAND);
@@ -243,6 +243,12 @@ describe("deste bitince", () => {
   });
 });
 
+const pick2 = (g: GameState) => (L: string) => {
+  const k = g.deck.findIndex((t) => t.letter === L);
+  if (k < 0) throw new Error("destede yok: " + L);
+  return g.deck.splice(k, 1)[0];
+};
+
 describe("ilk açılış", () => {
   it("eli ilk açınca desteden taş gelmez; sonraki hamlede kullanılan kadar gelir", () => {
     // Eli açılmamış oyuncu: açma eşiği yok sayılmasın diye eşikli düello, eşik ölçümü için kelime değerleri yeterli
@@ -270,6 +276,16 @@ describe("ilk açılış", () => {
     expect(s.players[me].rack.length).toBe(DUEL_HAND - 7);
     expect(s.deck.length).toBe(deck0);
     expect(s.current).not.toBe(me);
-    expect(s.openedNow).toBeUndefined();
+    // Sonraki hamle: kelime açınca kullandığı kadar taş hemen gelir (ıstaka 14'e tamamlanmaz)
+    s.current = me;
+    s.players[me].rack.push(...["E", "V"].map(pick2(s)));
+    const before = s.players[me].rack.length;
+    const deck1 = s.deck.length;
+    const r2 = s.players[me].rack;
+    const ids2 = (w: string) => { const used = new Set<number>(); return [...w].map((L) => { const t = r2.find((x) => x.letter === L && !used.has(x.id))!; used.add(t.id); return t.id; }); };
+    s = duelOpen(dict, s, [{ tileIds: ids2("EV") }]);
+    expect(s.players[me].rack.length).toBe(before);
+    expect(s.players[me].rack.length).toBeLessThan(DUEL_HAND);
+    expect(s.deck.length).toBe(deck1 - 2);
   });
 });
