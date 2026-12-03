@@ -1,7 +1,10 @@
 /**
  * Kelime Düellosu: iki kişilik, süresiz puan oyunu (Word Okey taşları ve ıstakasıyla).
  *
- * - Herkese 14 taş dağıtılır; taş çekme, taş atma ve yerdeki kelimeye işleme yoktur.
+ * - Herkese 14 taş dağıtılır; taş çekme ve taş atma yoktur.
+ * - İşlek: sırası gelen oyuncu yerdeki (kendi ya da rakibin) kelimelerin başına/sonuna harf
+ *   ekleyebilir; işlediği harflerin değeri kendi hanesine yazılır. İşledikten sonra kelime de
+ *   açabilir; sırayı Eli Aç ya da "Bitir" bitirir (pas sayılmaz).
  * - Sırası gelen oyuncu ıstakasında kelimelerini dizer ve "Eli Aç" der: kelimeler yere açılır,
  *   değerleri (harflerin alfabedeki sırası) oyuncunun hanesine yazılır; 101 şartı yoktur.
  *   Açtığı taş kadar desteden çeker (ıstaka yine 14 olur) ve sıra rakibe geçer.
@@ -11,8 +14,8 @@
  *   yaparsa oyun biter. En çok puanı toplayan kazanır; eşitse berabere.
  */
 import { Dictionary } from "./dictionary";
-import { GameError, GameState, WordSpec, buildWord, newGame, nextIndex, placedValue, wordString } from "./engine";
-import { BOT_PROFILES, BotLevel, candidateWords, jokersNeeded, poolOf, specFor, vocabularyFor } from "./bot";
+import { GameError, GameState, PlacedTile, WordSpec, buildWord, newGame, nextIndex, placedValue, wordString } from "./engine";
+import { BOT_PROFILES, BotLevel, candidateWords, findExtension, jokersNeeded, poolOf, specFor, vocabularyFor } from "./bot";
 import { DictWord } from "./dictionary";
 import { letterValue } from "./lang";
 import { makeRng, shuffle } from "./tiles";
@@ -88,6 +91,54 @@ export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
   return nextTurn(state);
 }
 
+/** İşlek: yerdeki kelimenin başına/sonuna harf ekler; eklenen harflerin değeri işleyenin hanesine yazılır. */
+export function duelExtend(dict: Dictionary, prev: GameState, wordId: number, side: "start" | "end", spec: WordSpec): GameState {
+  if (!prev.duel || prev.phase !== "play") throw new GameError("notNow");
+  if (!spec.tileIds.length) throw new GameError("chooseTileToAdd");
+  const state = clone(prev);
+  const i = state.current;
+  const p = state.players[i];
+  const target = state.table.find((w) => w.id === wordId);
+  if (!target) throw new GameError("wordNotFound");
+  const ids = new Set(spec.tileIds);
+  if (ids.size !== spec.tileIds.length) throw new GameError("tileInTwoWords");
+  let j = 0;
+  const added: PlacedTile[] = spec.tileIds.map((id) => {
+    const tile = p.rack.find((t) => t.id === id);
+    if (!tile) throw new GameError("notNow");
+    const letter = tile.letter ?? spec.jokerLetters?.[j++];
+    if (!letter) throw new GameError("chooseJoker");
+    return { tile, letter };
+  });
+  const tiles = side === "start" ? [...added, ...target.tiles] : [...target.tiles, ...added];
+  const w = wordString(tiles);
+  if (!dict.has(w)) throw new GameError("notInDict", { word: w });
+  const before = wordString(target.tiles);
+  p.rack = p.rack.filter((t) => !ids.has(t.id));
+  target.tiles = tiles;
+  p.laid.push(...added.map((x) => x.tile));
+  const gain = placedValue(added);
+  p.points = (p.points ?? 0) + gain;
+  state.turnPlays = (state.turnPlays ?? 0) + 1;
+  state.passes = 0;
+  state.log.push({ k: "duelExtended", p: { name: p.name, from: before, to: w, n: gain } });
+  // Istaka boşaldıysa sıra kendiliğinden biter (taş tamamlanır ya da oyun biter)
+  return p.rack.length === 0 ? finishTurn(state) : state;
+}
+
+/** İşlek yaptıktan sonra sırayı bitirir: ıstaka 14'e tamamlanır (pas sayılmaz). */
+function finishTurn(state: GameState): GameState {
+  const i = state.current;
+  refill(state, i);
+  state.passes = 0;
+  if (state.players[i].rack.length === 0) return endDuel(state);
+  return nextTurn(state);
+}
+export function duelEndTurn(prev: GameState): GameState {
+  if (!prev.duel || prev.phase !== "play" || !prev.turnPlays) throw new GameError("notNow");
+  return finishTurn(clone(prev));
+}
+
 function afterPass(state: GameState): GameState {
   state.passes = (state.passes ?? 0) + 1;
   if ((state.deck.length === 0 && state.passes >= state.players.length) || state.passes >= DUEL_STALL_PASSES) return endDuel(state);
@@ -97,6 +148,7 @@ function afterPass(state: GameState): GameState {
 /** Pas: sıra rakibe geçer. */
 export function duelPass(prev: GameState): GameState {
   if (!prev.duel || prev.phase !== "play") throw new GameError("notNow");
+  if (prev.turnPlays) return duelEndTurn(prev);
   const state = clone(prev);
   state.log.push({ k: "duelPassed", p: { name: state.players[state.current].name } });
   return afterPass(state);
@@ -105,7 +157,7 @@ export function duelPass(prev: GameState): GameState {
 /** Seçilen taşları desteyle değiştirir (sıra rakibe geçer). */
 export function duelExchange(prev: GameState, tileIds: number[]): GameState {
   if (!prev.duel || prev.phase !== "play") throw new GameError("notNow");
-  if (!tileIds.length) return duelPass(prev);
+  if (!tileIds.length || prev.turnPlays) return duelPass(prev);
   if (prev.deck.length < tileIds.length) throw new GameError("duelSwapDeck", { n: prev.deck.length });
   const state = clone(prev);
   const p = state.players[state.current];
@@ -152,7 +204,19 @@ export function bestDuelPlay(vocab: DictWord[], rack: GameState["players"][numbe
 /** Bilgisayarın düello hamlesi: en değerli kelimeleri açar; açamıyorsa taş değiştirir ya da pas geçer. */
 export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel = "orta"): GameState {
   const p = state.players[state.current];
-  const maxWords = BOT_PROFILES[level].maxOpenWords;
+  const profile = BOT_PROFILES[level];
+  // Önce işlek (seviyeye göre sırada birkaç tane)
+  if ((state.turnPlays ?? 0) < 1 + profile.extraExtends) {
+    const ext = findExtension(dict, state, p.rack, profile.extendMaxTiles, 0);
+    if (ext) {
+      try {
+        return duelExtend(dict, state, ext.wordId, ext.side, { tileIds: ext.tileIds, jokerLetters: [] });
+      } catch {
+        /* geçersizse kelime açmaya geç */
+      }
+    }
+  }
+  const maxWords = profile.maxOpenWords;
   const words = bestDuelPlay(vocabularyFor(dict, level), p.rack, maxWords);
   if (words) {
     let rest = p.rack.slice();
@@ -172,6 +236,8 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
       }
     }
   }
+  // İşlek yaptıysa sırayı bitirir
+  if (state.turnPlays) return duelEndTurn(state);
   // Kelime yok: en değerli (nadir) 7 harfi değiştir, deste yetmezse pas
   const n = Math.min(7, state.deck.length);
   if (n > 0) {
