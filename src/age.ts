@@ -1,7 +1,7 @@
 /**
  * Yaş kapısı: girişte doğum yılı bir kez sorulur.
  *  - 15 yaşından küçükler oyuna giremez (Gizlilik Politikası, mağaza kuralları);
- *  - 18 yaşından küçükler VIP Oda'ya (serbest sohbet) giremez.
+ *  - 18 yaşından küçükler sohbetli masalarda (Sosyete, Fifty Cent) sohbete katılamaz.
  * Beyan esaslıdır; sunucuya yalnızca "18+ mı" bilgisi gönderilir (heartbeat).
  */
 const KEY = "wordokey.birthYear";

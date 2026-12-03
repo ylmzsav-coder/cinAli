@@ -8,11 +8,11 @@
  *  - aynı masada 3 küfür denemesi -> 10 dakika yazışma kapalı
  * Küfürlü mesaj masaya HİÇ gönderilmez.
  *
- * Bütün sohbetli odalarda (VIP, Sosyete, Sosyete Özel) küfür VE hakaret filtresi açık
+ * Bütün sohbetli odalarda (Sosyete, Sosyete Özel, Fifty Cent) küfür VE hakaret filtresi açık
  * (masanın dili + arayüz dili): küfürlü ya da hakaretli mesaj gönderilmez;
  * aynı masada 3 deneme -> 10 dakika sohbet kapalı.
  *
- * VIP odada ayrıca yasa dışı içerik filtresi (illegal.ts): uyuşturucu, silah,
+ * Ayrıca yasa dışı içerik filtresi (illegal.ts): uyuşturucu, silah,
  * kumar, satış teklifi ve iletişim/ödeme bilgisi içeren mesaj gönderilmez,
  * moderation koleksiyonuna kaydedilir; 2. ihlalde 24 saat, 4. ihlalde 30 gün
  * sohbet yasağı gelir ve hesap yönetici incelemesine düşer.
@@ -81,7 +81,7 @@ export const sendText = onCall(async (req) => {
   const metaRef = tableRef.collection("chatmeta").doc(uid);
   const user = (await db.collection("users").doc(uid).get()).data() ?? {};
   if (user.banned) fail("accountBanned", {}, "permission-denied");
-  if (user.adult === false) fail("vipAdultOnly", {}, "permission-denied");
+  if (user.adult === false) fail("chatAdultOnly", {}, "permission-denied");
   const bannedUntil = (user.chatBannedUntil as number | undefined) ?? 0;
   if (bannedUntil > Date.now()) fail("chatBanned", { h: Math.max(1, Math.ceil((bannedUntil - Date.now()) / 3_600_000)) }, "permission-denied");
   const ip = req.rawRequest?.ip ?? null;
@@ -95,9 +95,8 @@ export const sendText = onCall(async (req) => {
     const [tSnap, mSnap] = await Promise.all([t.get(tableRef), t.get(metaRef)]);
     const table = tSnap.data();
     if (!table || !(table.uids as string[]).includes(uid)) fail("notAtTable", {}, "permission-denied");
-    // Oyuncular arası serbest yazışma: VIP Oda ve Sosyete (başarı oranı %76+ oyuncuların masası).
-    // Küfür ve yasa dışı içerik filtresi ikisinde de uygulanır. VIP'te ayrıca sesli sohbet var.
-    if (!isTextChatType(table.type as string)) fail("chatVipOnly");
+    // Oyuncular arası serbest yazışma: Sosyete ve Fifty Cent (küfür ve yasa dışı içerik filtreli).
+    if (!isTextChatType(table.type as string)) fail("chatRoomOnly");
     const now = Date.now();
     const meta: ChatMeta = (mSnap.data() as ChatMeta) ?? { last: 0, windowStart: now, windowCount: 0, strikes: 0, mutedUntil: 0 };
     if (meta.mutedUntil > now) fail("chatMuted", { n: Math.ceil((meta.mutedUntil - now) / 60_000) }, "resource-exhausted");

@@ -2,7 +2,7 @@ import { t } from "../i18n";
 
 export type TwoMode = "random" | "friend" | "bot";
 
-/** İki kişilik odalarda (Özel Oda ve VIP) ortak oyun düğmeleri. */
+/** İki kişilik odalarda (Fifty Cent) ortak oyun düğmeleri. */
 export function TwoPlayerChoices({ onRandom, onFriend, onBot, disabled }: { onRandom: () => void; onFriend: () => void; onBot: () => void; disabled?: boolean }) {
   return (
     <div className="two-choices">

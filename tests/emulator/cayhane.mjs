@@ -1,6 +1,6 @@
 // Emülatöre karşı Çayhane'nin üç masası: 25 → 100, 50 → 200, 100 → 400.
 // Giriş ücreti, şartsız oturma, aynı masada buluşma, ödül, iade, toplam kazanılan çip,
-// arkadaş masası yok, VIP yalnızca 100'lük masada bekleyenle eşleşir.
+// arkadaş masası yok.
 // node tests/emulator/cayhane.mjs
 import { initializeApp } from "firebase/app";
 import { connectAuthEmulator, getAuth, signInAnonymously } from "firebase/auth";
@@ -57,16 +57,6 @@ for (const [type, entry, prize] of [["caylak25", 25, 100], ["caylak50", 50, 200]
   const jx = await X.call("joinTable", { type: "caylak25", lang, name: "Xenia" });
   const jy = await Y.call("joinTable", { type: "caylak50", lang, name: "Yusuf" });
   check("Çayhane 25 ve 50 oyuncuları farklı masalarda bekler", jx.tableId !== jy.tableId && (await tbl(X, jx.tableId)).type === "caylak25" && (await tbl(Y, jy.tableId)).type === "caylak50");
-}
-
-// VIP yalnızca giriş 100 olan Çayhane masasında bekleyenle eşleşir
-{
-  const K = await client("Kamil"), V = await client("Vural");
-  await V.call("testSubscribeVip");
-  const jk = await K.call("joinTable", { type: "caylak25", lang: "it", name: "Kamil" });
-  const jv = await V.call("joinTable", { type: "vip2", lang: "it", name: "Vural" });
-  const kt = await tbl(K, jk.tableId);
-  check("VIP, Çayhane 25'te bekleyenle eşleşmez (masası bozulmaz)", jv.tableId !== jk.tableId && kt.type === "caylak25" && kt.seats.length === 1);
 }
 
 console.log(ok ? "\nHEPSİ GEÇTİ" : "\nHATA VAR");

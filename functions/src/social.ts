@@ -32,7 +32,7 @@ export const heartbeat = onCall(async (req) => {
   if (raw.trim()) patch.name = cleanName(raw, uid, "en");
   // Profil ayarı: arkadaşlardan oyun daveti alınsın mı
   if (typeof req.data?.invites === "boolean") patch.allowInvites = req.data.invites;
-  // Yaş beyanı: 18 yaşından küçükler VIP Oda'ya (serbest sohbet) giremez
+  // Yaş beyanı: 18 yaşından küçükler sohbetli masalarda yazışamaz
   if (typeof req.data?.adult === "boolean") patch.adult = req.data.adult;
   await userRef(uid).set(patch, { merge: true });
   return { ok: true };
@@ -93,7 +93,6 @@ export interface FriendStatus {
   name: string;
   online: boolean;
   tableStatus: "waiting" | "playing" | null;
-  vipUntil: number | null;
 }
 
 /**
@@ -111,7 +110,6 @@ export const friendsStatus = onCall(async (req) => {
   const invTables = invites.empty ? [] : await db.getAll(...invites.docs.map((d) => tableRef(d.id)));
   const inviteTables = new Map(invTables.map((s) => [s.id, s.data()?.status as string | undefined]));
   const users = friends.empty ? [] : await db.getAll(...friends.docs.map((d) => userRef(d.id)));
-  const wallets = friends.empty ? [] : await db.getAll(...friends.docs.map((d) => db.collection("wallets").doc(d.id)));
   const tableIds = [...new Set(users.map((u) => u.data()?.activeTable as string | undefined).filter((x): x is string => !!x))];
   const tables = tableIds.length ? await db.getAll(...tableIds.map(tableRef)) : [];
   const tableById = new Map(tables.map((s) => [s.id, s.data()]));
@@ -125,8 +123,6 @@ export const friendsStatus = onCall(async (req) => {
       name: (u.name as string) || (d.data().name as string) || "?",
       online: typeof u.lastSeen === "number" && now - u.lastSeen < ONLINE_MS,
       tableStatus: st,
-      // VIP rozeti: üyelik sürüyorsa bitiş anı
-      vipUntil: ((wallets[i]?.data()?.vipUntil as number | undefined) ?? 0) > now ? (wallets[i]!.data()!.vipUntil as number) : null,
     };
   });
   // Çevrimiçi olanlar ve masada oynayanlar önce
@@ -148,8 +144,7 @@ export const INVITE_MS = 60 * 60_000;
 const inviteRef = (uid: string, tableId: string) => userRef(uid).collection("invites").doc(tableId);
 
 /**
- * Özel masadan arkadaşa doğrudan davet. VIP odada misafir abonelik şartı olmadan
- * ve ücretsiz oturur. Davet, arkadaşın profilinde ve ana menüsünde görünür.
+ * Özel masadan arkadaşa doğrudan davet. Davet, arkadaşın profilinde ve ana menüsünde görünür.
  */
 export const inviteFriend = onCall(async (req) => {
   const uid = uidOf(req);

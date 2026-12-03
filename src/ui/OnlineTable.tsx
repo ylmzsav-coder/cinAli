@@ -13,7 +13,7 @@ import { call, currentUser, firestore } from "../online/cloud";
 import { loadDictionary } from "../online/dicts";
 import type { ChatEvent, SendTextResult } from "../online/chat";
 import { rotatedState, type Action, type PublicView, type SeatInfo } from "../online/view";
-import { type Gender, type Settings } from "../storage";
+import { type Settings } from "../storage";
 import { Game, type ChatChannel, type PlayerMenu, type RemoteControl } from "./Game";
 import { useVoice } from "../online/voice";
 
@@ -55,7 +55,7 @@ interface TableDoc {
 
 /** Masaya nasıl girildiği. */
 export type OnlineEntry =
-  | { kind: "public"; table: TableConfig; want?: Gender; bot?: boolean; again?: number }
+  | { kind: "public"; table: TableConfig; bot?: boolean; again?: number }
   | { kind: "create"; table: TableConfig }
   | { kind: "join"; code: string };
 
@@ -108,8 +108,6 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
                 type: entry.table.id,
                 lang: settings.gameLang,
                 name,
-                // VIP odada bayan/erkek oyuncu arama
-                ...(entry.kind === "public" && entry.want ? { want: entry.want, gender: settings.gender } : {}),
               });
         if (alive) setTableId(res.tableId);
         // "Bilgisayara karşı oyna": masa açılır açılmaz bilgisayarla başlar
@@ -202,7 +200,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
     return {
       events,
       send: (kind, id) => addDoc(collection(firestore(), "tables", tableId, "chat"), { uid, kind, id, at: serverTimestamp() }),
-      // Oyuncular arası serbest yazışma: VIP Oda ve Sosyete (küfür filtresi sunucuda); 18 yaş altına kapalı. VIP'te ayrıca sesli sohbet var
+      // Oyuncular arası serbest yazışma: Sosyete ve Fifty Cent (küfür filtresi sunucuda); 18 yaş altına kapalı
       sendText: isTextChatType(doc_.type) && isAdult()
         ? (text: string) => call<SendTextResult>("sendText", { tableId, text, uiLang: uiLang() })
         : undefined,
@@ -259,7 +257,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
     };
   }, [doc_, rack, tableId, muted, blocked]);
 
-  // Sesli sohbet (VIP Oda ve Sosyete, 18+): masadaki diğer gerçek oyuncularla; mikrofonunu açan herkes
+  // Sesli sohbet (Sosyete, 18+): masadaki diğer gerçek oyuncularla; mikrofonunu açan herkes
   // mikrofonunu açan herkesle konuşur. Susturulan ya da engellenen oyuncunun sesi çalınmaz
   const voicePeers = useMemo(() => (doc_ && uid && isVoiceType(doc_.type) && isAdult() && (doc_.status === "playing" || doc_.status === "finished")
     ? doc_.seats.filter((s) => s.uid && s.uid !== uid && !s.bot).map((s) => s.uid as string) : []), [doc_, uid]);
@@ -289,19 +287,19 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
   if (!cfg) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
 
   if (doc_.status === "waiting" && (cfg.players ?? 4) === 2 && !doc_.private) {
-    // VIP rastgele eşleşme: başka bir VIP oyuncu aranır
+    // İki kişilik rastgele eşleşme: çevrimiçi rakip aranır
     const left = Math.max(0, Math.ceil((doc_.startAt - now) / 1000));
     return (
-      <div className="page menu vip-searching">
-        <div className="vip-radar" aria-hidden><span>{cfg.vip ? "👑" : "🎲"}</span></div>
-        <h1>{entry.kind === "public" && entry.want ? t(entry.want === "kadin" ? "vipSearchingF" : "vipSearchingM") : t("vipSearching")}</h1>
-        <p className="muted">{t("vipSearchingDesc", { n: left })}</p>
+      <div className="page menu opp-searching">
+        <div className="room-radar" aria-hidden><span>🎲</span></div>
+        <h1>{t("oppSearching")}</h1>
+        <p className="muted">{t("oppSearchingDesc", { n: left })}</p>
         <div className="waiting-seats">
           <div className="waiting-seat taken">{doc_.seats[0]?.name}</div>
-          <div className="waiting-seat searching">🔎 {t("vipSearchSeat")}</div>
+          <div className="waiting-seat searching">🔎 {t("oppSearchSeat")}</div>
         </div>
-        <button type="button" className="primary big" onClick={() => void call("startTable", { tableId }).catch(() => {})}>🤖 {t("vipPlayBotNow")}</button>
-        <button type="button" className="big" onClick={leave}>{t("vipCancelSearch")}</button>
+        <button type="button" className="primary big" onClick={() => void call("startTable", { tableId }).catch(() => {})}>🤖 {t("playBotNow")}</button>
+        <button type="button" className="big" onClick={leave}>{t("cancelSearch")}</button>
       </div>
     );
   }
@@ -313,10 +311,10 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
     return (
       <div className="page menu">
         <h1>{t("waitingTitle")}</h1>
-        <p className="muted">{t("tableTitle", { name: t(`table_${cfg.id}` as "table_vip") })}</p>
+        <p className="muted">{t("tableTitle", { name: t(`table_${cfg.id}` as "table_caylak") })}</p>
         <div className="waiting-seats">
           {seats.map((s, i) => (
-            s ? <div key={i} className="waiting-seat taken">{s.name}{s.guest && <small className="guest-tag"> · {t("guestTag")}</small>}</div>
+            s ? <div key={i} className="waiting-seat taken">{s.name}</div>
               : doc_.private && friendsAllowed(cfg)
                 ? <InviteSeat key={i} className="waiting-seat" onInvite={() => void shareInvite(doc_.code ?? undefined)} />
                 : <EmptySeat key={i} className="waiting-seat" />
@@ -324,7 +322,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
         </div>
         {doc_.private ? (
           <PrivateLobby code={doc_.code ?? ""} isHost={doc_.seats[0]?.uid === uid} onStart={() => call("startTable", { tableId })}
-            tableId={tableId!} vip={!!cfg.vip} seatedUids={doc_.uids} invitedMap={doc_.invited ?? {}} declinedMap={doc_.declined ?? {}} />
+            tableId={tableId!} seatedUids={doc_.uids} invitedMap={doc_.invited ?? {}} declinedMap={doc_.declined ?? {}} />
         ) : (
           <>
             <p className="muted">{t("waitingDesc", { n: left })}</p>
@@ -363,10 +361,6 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
         const s = doc_.seats[(i + rack.seat) % doc_.seats.length];
         return s && !s.bot && typeof s.rate === "number" ? s.rate : null;
       })}
-      vipSeats={doc_.seats.map((_, i) => {
-        const s = doc_.seats[(i + rack.seat) % doc_.seats.length];
-        return !s?.bot && !!s?.vipUntil && s.vipUntil > Date.now();
-      })}
       dict={dict}
       state={state}
       level={cfg.level}
@@ -379,7 +373,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
       onNewGame={onDone}
       onContinue={onAgain && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined}
       onLeave={doc_.status === "playing" ? leave : undefined}
-      tableName={t(`table_${cfg.id}` as "table_vip")} tableId={cfg.id} prize={winnerPrize(cfg)}
+      tableName={t(`table_${cfg.id}` as "table_caylak")} tableId={cfg.id} prize={winnerPrize(cfg)}
       payout={doc_.payouts?.[uid]}
       idleStreak={isChatType(doc_.type) ? doc_.seats.find((x) => x.uid === uid)?.autoStreak ?? 0 : 0}
     />
@@ -387,8 +381,8 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
 }
 
 /** Özel masa bekleme alanı: davet kodu, paylaş, (kurucu için) başlat. */
-function PrivateLobby({ code, isHost, onStart, tableId, vip, seatedUids, invitedMap, declinedMap }: { code: string; isHost: boolean; onStart: () => Promise<unknown>; tableId: string; vip: boolean; seatedUids: string[]; invitedMap: Record<string, string>; declinedMap: Record<string, string> }) {
-  // Arkadaş listesinden doğrudan davet (VIP odada misafir: abonelik ve ücret yok).
+function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, declinedMap }: { code: string; isHost: boolean; onStart: () => Promise<unknown>; tableId: string; seatedUids: string[]; invitedMap: Record<string, string>; declinedMap: Record<string, string> }) {
+  // Arkadaş listesinden doğrudan davet.
   // Liste 10 sn'de bir yenilenir: çevrimiçi / oyunda / çevrimdışı durumu canlı görünür.
   const [friends, setFriends] = useState<FriendStatus[] | null>(null);
   const [sent, setSent] = useState<Set<string>>(new Set());
@@ -453,7 +447,6 @@ function PrivateLobby({ code, isHost, onStart, tableId, vip, seatedUids, invited
       <div className="muted small">{t("tableCode")}</div>
       <div className="invite-code" aria-label={t("tableCode")}>{code}</div>
       <button type="button" className="primary big" onClick={share}>📨 {t("invite")}</button>
-      {vip && <p className="muted small">{t("vipGuestNote")}</p>}
       {msg && <div className="toast">{msg}</div>}
       {isHost ? (
         <button type="button" className="big" disabled={starting} onClick={() => {

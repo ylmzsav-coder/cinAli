@@ -51,7 +51,7 @@ for (const [type, entry, prize] of TYPES) {
   await A.call("startTable", { tableId: ja.tableId });
   let t = await tbl(A, ja.tableId);
   check(`Sosyete ${entry}: 4 kişilik (2 insan + 2 bilgisayar)`, t.seats.length === 4 && t.seats.filter((x) => x.bot).length === 2 && t.type === type);
-  check(`Sosyete ${entry}: ücretsiz sohbet (VIP gerekmeden yazışma)`, (await A.call("sendText", { tableId: ja.tableId, text: "iyi oyunlar", uiLang: "tr" })).ok === true);
+  check(`Sosyete ${entry}: ücretsiz serbest yazışma`, (await A.call("sendText", { tableId: ja.tableId, text: "iyi oyunlar", uiLang: "tr" })).ok === true);
   await sleep(2100); // art arda hızlı mesaj (flood) koruması
   const bad = await A.call("sendText", { tableId: ja.tableId, text: "siktir git", uiLang: "tr" });
   check(`Sosyete ${entry}: küfürlü mesaj gönderilmez`, bad.ok === false && bad.blocked === true, JSON.stringify(bad));

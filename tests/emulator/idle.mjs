@@ -1,4 +1,4 @@
-// Emülatöre karşı: sohbetli odada (Sosyete, VIP) hamlelerinin en az yarısını kendisi yapmayan
+// Emülatöre karşı: sohbetli odada (Sosyete, Fifty Cent) hamlelerinin en az yarısını kendisi yapmayan
 // oyuncunun girişi, kimse bitiremezse iade edilmez (çipi yanar). Sohbetsiz masada kural yok.
 // node tests/emulator/idle.mjs
 import { initializeApp } from "firebase/app";

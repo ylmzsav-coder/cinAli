@@ -21,10 +21,6 @@ export interface SeatInfo {
   uid: string | null;
   name: string;
   bot: boolean;
-  /** VIP odaya davetle gelen misafir (abonelik ve giriş ücreti yok). */
-  guest?: boolean;
-  /** VIP üyeliğin bittiği an: rozet bu ana kadar gösterilir. */
-  vipUntil?: number;
   /** Oturduğu andaki başarı oranı (yüzde); avatarın altında gösterilir. */
   rate?: number;
   /** Oturduğu andaki toplam kazanılan çip (hayatı boyunca masalardan). */

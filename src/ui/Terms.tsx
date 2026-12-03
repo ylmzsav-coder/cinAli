@@ -1,6 +1,6 @@
 import { t, uiLang } from "../i18n";
 import { useState } from "react";
-import { acceptVipTerms, communityFor, licensesFor, privacyFor, salesConsented, salesFor, setSalesConsent, termsFor } from "../terms";
+import { acceptChatTerms, communityFor, licensesFor, privacyFor, salesConsented, salesFor, setSalesConsent, termsFor } from "../terms";
 
 /** Kullanım Koşulları ya da Gizlilik Politikası sayfası. */
 export type LegalKind = "terms" | "privacy" | "community" | "licenses" | "sales";
@@ -24,30 +24,30 @@ export function Terms({ onBack, kind = "terms" }: { onBack: () => void; kind?: L
   );
 }
 
-/** VIP Oda'ya ilk girişte gösterilen kurallar ve kayıt uyarısı: kabul edilmeden oda açılmaz. */
 /** Tam ekran yasal metin (giriş ekranından açılır). */
 export function LegalOverlay({ kind, onClose }: { kind: LegalKind; onClose: () => void }) {
   return <div className="legal-overlay"><Terms kind={kind} onBack={onClose} /></div>;
 }
 
-export function VipTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommunity, room = "vip" }: { onAccept: () => void; onClose: () => void; onRead: () => void; onPrivacy?: () => void; onCommunity?: () => void; room?: "vip" | "sosyete" | "fifty" }) {
-  const title = room === "sosyete" ? t("sosyeteTermsTitle") : room === "fifty" ? t("fiftyTermsTitle") : t("vipTermsTitle");
+/** Sohbetli odaya (Sosyete, Fifty Cent) ilk girişte gösterilen kurallar ve kayıt uyarısı: kabul edilmeden oda açılmaz. */
+export function ChatTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommunity, room }: { onAccept: () => void; onClose: () => void; onRead: () => void; onPrivacy?: () => void; onCommunity?: () => void; room: "sosyete" | "fifty" }) {
+  const title = room === "sosyete" ? t("sosyeteTermsTitle") : t("fiftyTermsTitle");
   return (
     <div className="modal-bg" onClick={onClose}>
-      <div className="modal vip-terms" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={title}>
+      <div className="modal chat-terms" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={title}>
         <h3>⚠️ {title}</h3>
         <ul>
-          <li>🚫 {t("vipTerms1")}</li>
-          <li>📵 {t("vipTerms2")}</li>
-          <li>🗂️ {t("vipTerms3")}</li>
-          <li>⛔ {t("vipTerms4")}</li>
-          {(room === "vip" || room === "sosyete") && (
+          <li>🚫 {t("chatTerms1")}</li>
+          <li>📵 {t("chatTerms2")}</li>
+          <li>🗂️ {t("chatTerms3")}</li>
+          <li>⛔ {t("chatTerms4")}</li>
+          {room === "sosyete" && (
             <>
-              <li>🎙️ {room === "sosyete" ? t("sosyeteTermsVoice1") : t("vipTermsVoice1")}</li>
-              <li>🔇 {t("vipTermsVoice2")}</li>
+              <li>🎙️ {t("sosyeteTermsVoice1")}</li>
+              <li>🔇 {t("chatTermsVoice2")}</li>
             </>
           )}
-          <li>🔞 {room === "sosyete" ? t("sosyeteTerms5") : room === "fifty" ? t("fiftyTerms5") : t("vipTerms5")}</li>
+          <li>🔞 {room === "sosyete" ? t("sosyeteTerms5") : t("fiftyTerms5")}</li>
         </ul>
         <div className="legal-links">
           <button type="button" className="link" onClick={onRead}>{t("termsOnly")}</button>
@@ -55,7 +55,7 @@ export function VipTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommunit
           {onPrivacy && <button type="button" className="link" onClick={onPrivacy}>{t("privacyLink")}</button>}
         </div>
         <div className="modal-actions">
-          <button type="button" className="primary" onClick={() => { acceptVipTerms(); onAccept(); }}>{t("vipTermsAccept")}</button>
+          <button type="button" className="primary" onClick={() => { acceptChatTerms(); onAccept(); }}>{t("chatTermsAccept")}</button>
           <button type="button" onClick={onClose}>{t("cancel")}</button>
         </div>
       </div>

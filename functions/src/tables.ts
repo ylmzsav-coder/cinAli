@@ -44,8 +44,8 @@ import { publicView, type Action, type PublicView, type SeatInfo } from "../../s
 
 /** Masanın başlamadan önce oyuncu beklediği süre. */
 export const WAIT_MS = 8_000;
-/** VIP odada rastgele eşleşme: rakip VIP oyuncu için bekleme süresi. */
-export const VIP_WAIT_MS = 60_000;
+/** İki kişilik masada rastgele eşleşme: çevrimiçi rakip için bekleme süresi. */
+export const TWO_WAIT_MS = 60_000;
 /** Hamle süresi (sunucu tarafı; istemcideki çerçeveyle aynı). */
 /** Varsayılan hamle süresi (ms); masaya göre: turnSecondsFor. */
 export const TURN_MS = 60_000;
@@ -89,9 +89,6 @@ export interface TableDoc {
   view: string | null;
   payouts?: Record<string, number>;
   /** Masayı izleyenler (arkadaşlar). */
-  /** VIP eşleşme: masayı açanın cinsiyeti ve aradığı rakibin cinsiyeti. */
-  hostGender?: Gender;
-  seekGender?: Gender;
 }
 
 const tableRef = (id: string) => db.collection("tables").doc(id);
@@ -118,10 +115,6 @@ function joinableConfig(type: unknown): TableConfig {
   return c;
 }
 
-export type Gender = "erkek" | "kadin";
-const genderOf = (v: unknown): Gender | null => (v === "erkek" || v === "kadin" ? v : null);
-
-/** VIP masaya yalnızca aboneliği süren oyuncular oturur. */
 /** Sosyete giriş şartı: başarı oranı en az %76 (sunucudaki istatistiğe göre). */
 function requireRate(cfg: TableConfig, user: FirebaseFirestore.DocumentData) {
   const played = Number(user.gamesPlayed ?? 0), won = Number(user.gamesWon ?? 0);
@@ -132,13 +125,6 @@ function requireRate(cfg: TableConfig, user: FirebaseFirestore.DocumentData) {
   if (!rateAllows(cfg, rate, played)) fail(cfg.id.startsWith("ozel") ? "rateTooLowOzel" : cfg.id.startsWith("carli") ? "rateTooLowCarli" : "rateTooLow", { need: cfg.minRate ?? 0, rate, won, played });
 }
 
-function requireVip(cfg: TableConfig, w: WalletDoc) {
-  if (cfg.vip && !(w.vipUntil && w.vipUntil > Date.now())) fail("vipOnly", {}, "permission-denied");
-}
-
-
-/** Oturan oyuncunun VIP rozeti: üyelik sürüyorsa bitiş anı koltuğa yazılır (istemci süreye göre gösterir). */
-const vipOf = (w: WalletDoc | undefined): { vipUntil?: number } => (w?.vipUntil && w.vipUntil > Date.now() ? { vipUntil: w.vipUntil } : {});
 
 function langOf(v: unknown): LangCode {
   if (typeof v === "string" && v in LANGS && LANGS[v as LangCode].playable) return v as LangCode;
@@ -196,13 +182,13 @@ function countAuto(table: TableDoc, state: GameState) {
 async function settle(t: Transaction, table: TableDoc, state: GameState, wallets: Map<string, WalletDoc>) {
   const cfg = configFor(table.type);
   const payouts: Record<string, number> = {};
-  // Kimse bitiremedi: kaybeden yok, giriş ücreti kesintisiz iade (davetli misafir ücret ödemedi).
-  // Sohbetli odalarda (VIP, Sosyete) hamlelerinin en az yarısını kendisi yapmayan (çoğu süre
+  // Kimse bitiremedi: kaybeden yok, giriş ücreti kesintisiz iade.
+  // Sohbetli odalarda (Sosyete, Fifty Cent) hamlelerinin en az yarısını kendisi yapmayan (çoğu süre
   // dolunca otomatik oynanan) oyuncunun girişi iade edilmez: çipi yanar.
   if (noWinnerGame(state)) {
     const chat = isChatType(table.type);
     table.seats.forEach((seat) => {
-      if (!seat.uid || seat.guest) return;
+      if (!seat.uid) return;
       if (chat && idleSeat(seat)) {
         payouts[seat.uid] = 0;
         return;
@@ -323,7 +309,6 @@ export const createPrivateTable = onCall(async (req) => {
       if (active) return { tableId: active, resumed: true, code: null };
       const w = (await t.get(walletRef(uid))).data() as WalletDoc | undefined;
       if (!w) return fail("noWallet");
-      requireVip(cfg, w);
       const me = (await t.get(userRef(uid))).data() ?? {};
       requireRate(cfg, me); // alt sınır (masanın şartı) ve üst sınır (seviye)
       if (w.balance < cfg.entry) fail("notEnoughChips", { need: cfg.entry, have: w.balance });
@@ -332,7 +317,7 @@ export const createPrivateTable = onCall(async (req) => {
       const now = Date.now();
       const table: TableDoc = {
         type: cfg.id, private: true, code, lang, status: "waiting",
-        seats: [{ uid, name, bot: false, rate: rateOfUser(me), chipsWon: Number(me.chipsWon ?? 0), ...vipOf(w) }], uids: [uid],
+        seats: [{ uid, name, bot: false, rate: rateOfUser(me), chipsWon: Number(me.chipsWon ?? 0) }], uids: [uid],
         createdAt: now, startAt: now + 24 * 3600_000, deadline: null, version: 0, view: null,
       };
       t.set(tableRef(id), table);
@@ -363,20 +348,15 @@ export const joinPrivateTable = onCall(async (req) => {
     if (table.seats.length >= (cfg.players ?? 4)) fail("tableFull");
     const w = (await t.get(walletRef(uid))).data() as WalletDoc | undefined;
     if (!w) return fail("noWallet");
-    // VIP abonenin özel odasına davetle gelen misafir: abonelik şartı yok, ücretsiz oturur
-    const guest = !!cfg.vip;
     const me = (await t.get(userRef(uid))).data() ?? {};
-    if (guest && me.adult === false) fail("vipAdultOnly", {}, "permission-denied");
     requireRate(cfg, me); // alt sınır (masanın şartı) ve üst sınır (seviye)
-    if (!guest) {
-      if (w.balance < cfg.entry) fail("notEnoughChips", { need: cfg.entry, have: w.balance });
-      applyTx(t, uid, w, -cfg.entry, "masa-giris", cfg.id);
-    }
+    if (w.balance < cfg.entry) fail("notEnoughChips", { need: cfg.entry, have: w.balance });
+    applyTx(t, uid, w, -cfg.entry, "masa-giris", cfg.id);
     const name = cleanName(rawName, uid, table.lang);
     t.delete(userRef(uid).collection("invites").doc(snap.id));
     t.set(tableRef(snap.id), {
       ...table,
-      seats: [...table.seats, { uid, name, bot: false, rate: rateOfUser(me), chipsWon: Number(me.chipsWon ?? 0), ...(guest ? { guest: true } : {}), ...vipOf(w) }],
+      seats: [...table.seats, { uid, name, bot: false, rate: rateOfUser(me), chipsWon: Number(me.chipsWon ?? 0) }],
       uids: [...table.uids, uid],
       version: table.version + 1,
     });
@@ -402,102 +382,31 @@ export const joinTable = onCall(async (req) => {
     }
     const w = (await t.get(walletRef(uid))).data() as WalletDoc | undefined;
     if (!w) return fail("noWallet");
-    if (cfg.vip && user.adult === false) fail("vipAdultOnly", {}, "permission-denied");
-    requireVip(cfg, w);
     requireRate(cfg, user);
     if (w.balance < cfg.entry) fail("notEnoughChips", { need: cfg.entry, have: w.balance });
 
     const now = Date.now();
-    // VIP odada bayan/erkek oyuncu arama: karşılıklı uyan masa aranır
-    // (aranan cinsiyette açan ve benim cinsiyetimde rakip arayan)
-    const gender = genderOf(req.data?.gender);
-    const want = genderOf(req.data?.want);
-    // Cinsiyetli arama yalnızca ikisi de verilince; yoksa rastgele VIP oyuncu
-    const byGender = !!(cfg.vip && gender && want);
-    let q = db.collection("tables")
+    const open = await t.get(db.collection("tables")
       .where("status", "==", "waiting")
       .where("private", "==", false)
       .where("type", "==", cfg.id)
-      .where("lang", "==", lang);
-    const base = q.where("startAt", ">", now + 500).limit(5);
-    let open = await t.get(byGender ? q.where("hostGender", "==", want).where("seekGender", "==", gender).where("startAt", ">", now + 500).limit(5) : base);
-    // Aranan cinsiyette uyan masa yoksa bekleyen herhangi bir VIP oyuncuyla eşleş
-    // (bayan bulunamazsa erkek, erkek bulunamazsa bayan); hiç yoksa yeni masa açılır,
-    // 60 sn içinde kimse gelmezse bilgisayar rakip oturur.
-    if (byGender && open.empty) open = await t.get(base);
+      .where("lang", "==", lang)
+      .where("startAt", ">", now + 500).limit(5));
     // Engel: birbirini engellemiş oyuncular aynı masaya oturtulmaz
     const free = async (d: FirebaseFirestore.QueryDocumentSnapshot) => {
       const tb = d.data() as TableDoc;
       return tb.seats.length < (cfg.players ?? 4) && !tb.uids.includes(uid) && !(await blockedWithAny(uid, tb.uids));
     };
     let candidate: FirebaseFirestore.QueryDocumentSnapshot | undefined;
-    let fromOzel = false;
-    // Seviye masasında (VIP değil) tek başına bekleyen, 18 yaşından büyük gerçek oyuncu
-    const lone = async (d: FirebaseFirestore.QueryDocumentSnapshot) => {
-      const tb = d.data() as TableDoc;
-      if (tb.seats.length !== 1 || tb.seats[0].bot || tb.uids.includes(uid) || (await blockedWithAny(uid, tb.uids))) return false;
-      return (await t.get(userRef(tb.seats[0].uid!))).data()?.adult !== false;
-    };
-    // VIP oyuncu sırası: 1) ekli arkadaş, 2) VIP oyuncu, 3) Fifty Cent, 4) Sosyete (yalnızca VIP oyuncunun
-    // başarı oranı Sosyete şartını, %76'yı karşılıyorsa), 5) Çarli, 6) en son Çayhane.
-    // Seviye masalarından yalnızca VIP ile AYNI girişli (100) masada tek başına bekleyen oyuncu alınır;
-    // yüksek girişli masalardan oyuncu alınmaz, çip iadesi gerekmez. Ondan abonelik istenmez,
-    // masa VIP masasına dönüşür (sohbetli). 18 yaş altı oyuncu VIP odaya (sohbet) alınmaz.
-    if (cfg.vip) {
-      const same = (x: TableConfig) => !x.vip && x.entry === cfg.entry;
-      const sosyete = TABLES.find((x) => x.id === "usta")!;
-      const myRate = ratePercent(Number(user.gamesWon ?? 0), Number(user.gamesPlayed ?? 0));
-      const tiers = [
-        TABLES.filter((x) => same(x) && x.players === 2).map((x) => x.id),
-        rateAllows(sosyete, myRate) ? TABLES.filter((x) => same(x) && x.id.startsWith("usta")).map((x) => x.id) : [],
-        TABLES.filter((x) => same(x) && x.id.startsWith("carli")).map((x) => x.id),
-        TABLES.filter((x) => same(x) && x.id === "caylak").map((x) => x.id),
-      ];
-      const tierDocs: FirebaseFirestore.QueryDocumentSnapshot[][] = [];
-      for (const types of tiers) {
-        const docs: FirebaseFirestore.QueryDocumentSnapshot[] = [];
-        for (const oz of types) {
-          const os = await t.get(db.collection("tables").where("status", "==", "waiting").where("private", "==", false)
-            .where("type", "==", oz).where("lang", "==", lang).where("startAt", ">", now + 500).limit(5));
-          docs.push(...os.docs);
-        }
-        tierDocs.push(docs);
-      }
-      // 1) Arkadaş önceliği: bekleyen VIP masasında ya da sıradaki seviye masalarında tek başına bekleyen ekli arkadaş
-      const friends = new Set((await t.get(userRef(uid).collection("friends").limit(200))).docs.map((d) => d.id));
-      const host = (d: FirebaseFirestore.QueryDocumentSnapshot) => (d.data() as TableDoc).seats[0]?.uid ?? "";
-      if (friends.size) {
-        const vipAll = byGender ? (await t.get(base)).docs : open.docs;
-        for (const d of vipAll) if (friends.has(host(d)) && (await free(d))) { candidate = d; break; }
-        if (!candidate) {
-          search: for (const docs of tierDocs) for (const d of docs) {
-            if (friends.has(host(d)) && (await lone(d))) { candidate = d; fromOzel = true; break search; }
-          }
-        }
-      }
-      // 2) VIP oyuncu
-      if (!candidate) for (const d of open.docs) if (await free(d)) { candidate = d; break; }
-      // 3–6) Seviye masaları sırayla
-      if (!candidate) {
-        search: for (const docs of tierDocs) for (const d of docs) {
-          if (await lone(d)) { candidate = d; fromOzel = true; break search; }
-        }
-      }
-    } else {
-      for (const d of open.docs) if (await free(d)) { candidate = d; break; }
-    }
+    for (const d of open.docs) if (await free(d)) { candidate = d; break; }
 
     applyTx(t, uid, w, -cfg.entry, "masa-giris", cfg.id);
     let id: string;
     if (candidate) {
       id = candidate.id;
       const table = candidate.data() as TableDoc;
-      const seats = [...table.seats, { uid, name, bot: false, rate: rateOfUser(user), chipsWon: Number(user.chipsWon ?? 0), ...vipOf(w) }];
-      const next: TableDoc = {
-        ...table, seats, uids: [...table.uids, uid], version: table.version + 1,
-        // Özel odadan gelen eşleşmede masa VIP masası olur (izleyici yok, sohbet açık)
-        ...(fromOzel ? { type: cfg.id } : {}),
-      };
+      const seats = [...table.seats, { uid, name, bot: false, rate: rateOfUser(user), chipsWon: Number(user.chipsWon ?? 0) }];
+      const next: TableDoc = { ...table, seats, uids: [...table.uids, uid], version: table.version + 1 };
       if (seats.length === (cfg.players ?? 4)) {
         const started = startGame(next, now % 1_000_000);
         await persist(t, id, started.table, started.state, new Map());
@@ -508,9 +417,8 @@ export const joinTable = onCall(async (req) => {
       id = db.collection("tables").doc().id;
       const table: TableDoc = {
         type: cfg.id, private: false, code: null, lang, status: "waiting",
-        seats: [{ uid, name, bot: false, rate: rateOfUser(user), chipsWon: Number(user.chipsWon ?? 0), ...vipOf(w) }], uids: [uid],
-        createdAt: now, startAt: now + (cfg.vip || cfg.players === 2 ? VIP_WAIT_MS : WAIT_MS), deadline: null, version: 0, view: null,
-        ...(byGender ? { hostGender: gender!, seekGender: want! } : {}),
+        seats: [{ uid, name, bot: false, rate: rateOfUser(user), chipsWon: Number(user.chipsWon ?? 0) }], uids: [uid],
+        createdAt: now, startAt: now + (cfg.players === 2 ? TWO_WAIT_MS : WAIT_MS), deadline: null, version: 0, view: null,
       };
       t.set(tableRef(id), table);
     }
@@ -531,7 +439,7 @@ export const startTable = onCall(async (req) => {
       // Özel masayı yalnızca kuran kişi başlatır
       if (table.seats[0]?.uid !== uid) fail("hostOnly", {}, "permission-denied");
     }
-    // Herkese açık masada (Çaylak ve VIP arama) masadaki oyuncu beklemeden başlatabilir;
+    // Herkese açık masada (Çayhane ve iki kişilik rastgele arama) masadaki oyuncu beklemeden başlatabilir;
     // boş koltuklara bilgisayar oyuncuları oturur
     const started = startGame(table, Date.now() % 1_000_000);
     await persist(t, id, started.table, started.state, new Map());
@@ -684,7 +592,7 @@ export const leaveTable = onCall(async (req) => {
     if (table.status === "waiting") {
       // Başlamamış masadan kalkan oyuncuya giriş ücreti iade edilir.
       // Misafir ücret ödemediği için iade yok
-      if (w && !table.seats[seat].guest) applyTx(t, uid, w, configFor(table.type).entry, "iade", table.type);
+      if (w) applyTx(t, uid, w, configFor(table.type).entry, "iade", table.type);
       const rest = table.seats.filter((_, i) => i !== seat);
       t.set(tableRef(id), { ...table, seats: rest, uids, status: rest.length ? "waiting" : "abandoned", version: table.version + 1 });
       return { ok: true };

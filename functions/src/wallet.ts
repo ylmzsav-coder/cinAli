@@ -1,5 +1,5 @@
 import { onCall } from "firebase-functions/v2/https";
-import { AD_DAILY_LIMIT, AD_REWARD, DAILY_BONUS, REFILL_CHIPS, REFILL_MS, VIP_BONUS_CHIPS, VIP_MS, WELCOME_CHIPS, dayKey } from "../../src/economy/config";
+import { AD_DAILY_LIMIT, AD_REWARD, DAILY_BONUS, REFILL_CHIPS, REFILL_MS, WELCOME_CHIPS, dayKey } from "../../src/economy/config";
 import { IS_EMULATOR, WalletDoc, applyTx, db, fail, uidOf, walletRef } from "./common";
 import { cleanName } from "./profanity";
 
@@ -81,7 +81,6 @@ export const testPurchase = onCall(async (req) => {
   });
 });
 
-/** Test VIP aboneliği: yalnızca emülatörde. Gerçek abonelik RevenueCat web kancasıyla gelecek. */
 /** Yalnızca emülatörde: başarı oranı testleri için oyuncunun oyun sayılarını ayarlar. */
 /** Yalnızca emülatör testleri: kumbarayı ve "çipi bitti" anını ayarlar (12 saatlik bekleme testi). */
 export const testSetWallet = onCall(async (req) => {
@@ -105,15 +104,4 @@ export const testSetStats = onCall(async (req) => {
   if (req.data?.banned !== undefined) extra.banned = !!req.data.banned;
   await db.collection("users").doc(uid).set({ gamesPlayed: played, gamesWon: won, ...extra }, { merge: true });
   return { ok: true };
-});
-
-export const testSubscribeVip = onCall(async (req) => {
-  const uid = uidOf(req);
-  if (!IS_EMULATOR) fail("storeSoon");
-  return db.runTransaction(async (t) => {
-    const w = (await t.get(walletRef(uid))).data() as WalletDoc | undefined;
-    if (!w) return fail("noWallet");
-    const from = Math.max(Date.now(), w.vipUntil ?? 0);
-    return view(applyTx(t, uid, w, VIP_BONUS_CHIPS, "vip", "wordokey_vip_haftalik", { vipUntil: from + VIP_MS }));
-  });
 });

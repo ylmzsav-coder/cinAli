@@ -11,22 +11,20 @@ import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet }
 import type { BotLevel } from "../game/bot";
 import { ENGLISH_WORDS, KURMANJI_WORDS, LANGS, LANG_ORDER, LangCode, PLAYABLE_LANGS } from "../game/lang";
 import { errorText, formatNumber, t } from "../i18n";
-import { type Gender, type SavedGame, Settings } from "../storage";
+import { type SavedGame, Settings } from "../storage";
 import { BrandLogo } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
 import { type TwoMode } from "./TwoPlayer";
 import { SosyeteLobby, TwoLobby } from "./Lobby";
-import { VipTermsModal } from "./Terms";
-import { vipTermsAccepted } from "../terms";
+import { ChatTermsModal } from "./Terms";
+import { chatTermsAccepted } from "../terms";
 import { KumbaraIcon } from "./Kumbara";
 import { DiceIcon } from "./Dice";
 import { Chips } from "./Chips";
-import { type TableConfig, isVipType, rateTier, sosyetePrivateOf, tableById, winnerPrize } from "../economy/tables";
+import { type TableConfig, rateTier, sosyetePrivateOf, tableById, winnerPrize } from "../economy/tables";
 import { RateRing, tierName } from "./RateRing";
 import { TeapotIcon } from "./Teapot";
 import { myRate } from "../stats";
-import { VipModal } from "./Vip";
-import { vipRoomOpen } from "../vipRoom";
 import { duelRate, loadDuelStats } from "../stats";
 import { CLOUD } from "../online/cloud";
 import { type TableInvite, blockPlayer, declineInvite, friendsStatus } from "../online/social";
@@ -43,7 +41,7 @@ interface HubProps {
   onResume: () => void;
   onTables: () => void;
   /** Masaya doğrudan otur (Çaylak / Usta). */
-  onSitTable: (tb: TableConfig, want?: Gender) => void;
+  onSitTable: (tb: TableConfig) => void;
   /** İki kişilik oda: rastgele oyuncu, arkadaşla ya da bilgisayara karşı. */
   onTwo: (tb: TableConfig, mode: TwoMode) => void;
   onPractice: () => void;
@@ -91,7 +89,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
     return () => clearTimeout(id);
   }, [toast]);
   const [statsOpen, setStatsOpen] = useState(false);
-  const [vipOpen, setVipOpen] = useState(false);
   const [ozelOpen, setOzelOpen] = useState(false);
   const [sosyeteOpen, setSosyeteOpen] = useState(false);
   const [carliOpen, setCarliOpen] = useState(false);
@@ -103,19 +100,14 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
       else if (carliOpen) setCarliOpen(false);
       else if (cayhaneOpen) setCayhaneOpen(false);
       else if (ozelOpen) setOzelOpen(false);
-      else if (vipLobby) setVipLobby(false);
       else setCloseAsk(true);
     };
     window.addEventListener(BACK_EVENT, onBack);
     return () => window.removeEventListener(BACK_EVENT, onBack);
   });
-  const [vipLobby, setVipLobby] = useState(false);
-  const [vipTerms, setVipTerms] = useState(false);
-  /** VIP Oda: kurallar kabul edilmeden açılmaz. */
-  // Sosyete sohbetli masa: yetişkin oyuncu ilk girişte sohbet kurallarını onaylar (VIP ile aynı kurallar)
+  // Sosyete sohbetli masa: yetişkin oyuncu ilk girişte sohbet kurallarını onaylar (Fifty Cent ile aynı kurallar)
   const [sosyeteTerms, setSosyeteTerms] = useState(false);
-  const openSosyete = () => (isAdult() && !vipTermsAccepted() ? setSosyeteTerms(true) : setSosyeteOpen(true));
-  const openVipLobby = () => (!isAdult() ? setToast(t("vipAdultOnly")) : vipTermsAccepted() ? setVipLobby(true) : setVipTerms(true));
+  const openSosyete = () => (isAdult() && !chatTermsAccepted() ? setSosyeteTerms(true) : setSosyeteOpen(true));
   const ownerTaps = useRef(0);
   // Gelen masa davetleri (sunucu açıkken yarım dakikada bir bakılır)
   const [invite, setInvite] = useState<TableInvite | null>(null);
@@ -225,7 +217,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               const me = myRate();
               return (
                 <button type="button" className="profile-chip hub-rate" onClick={() => setStatsOpen(true)} aria-label={t("myProfile")}>
-                  <Avatar name={settings.name || t("defaultName")} seat={0} size="md" vip={wallet.isVip()} />
+                  <Avatar name={settings.name || t("defaultName")} seat={0} size="md" />
                   <span className="hub-rate-text">
                     <span>{t("myProfile")}</span>
                     <b style={{ color: rateTier(me.rate).tier.color }}>{tierName(me.rate)}</b>
@@ -280,16 +272,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <TwoLobby name={settings.name || t("defaultName")} onClose={() => setOzelOpen(false)}
               onPick={(tb, mode) => { setOzelOpen(false); onTwo(tb, mode); }} />
           )}
-          {vipLobby && (
-            <TwoLobby vip name={settings.name || t("defaultName")} gender={settings.gender}
-              onGender={(g) => onSettings({ ...settings, gender: g })} onClose={() => setVipLobby(false)}
-              onPick={(tb, mode) => { setVipLobby(false); onTwo(tb, mode); }}
-              onSeek={(tb, want) => { setVipLobby(false); onSitTable(tb, want); }} />
-          )}
-          {ozelTerms && <VipTermsModal room="fifty" onAccept={() => { setOzelTerms(false); setOzelOpen(true); }} onClose={() => setOzelTerms(false)} onRead={() => { setOzelTerms(false); onTerms(); }} onPrivacy={() => { setOzelTerms(false); onPrivacy(); }} onCommunity={() => { setOzelTerms(false); onCommunity(); }} />}
-          {sosyeteTerms && <VipTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
-          {vipTerms && <VipTermsModal onAccept={() => { setVipTerms(false); setVipLobby(true); }} onClose={() => setVipTerms(false)} onRead={() => { setVipTerms(false); onTerms(); }} onPrivacy={() => { setVipTerms(false); onPrivacy(); }} onCommunity={() => { setVipTerms(false); onCommunity(); }} />}
-          {vipOpen && <VipModal onClose={() => setVipOpen(false)} onSubscribed={() => setTimeout(() => { setVipOpen(false); openVipLobby(); }, 1200)} />}
+          {ozelTerms && <ChatTermsModal room="fifty" onAccept={() => { setOzelTerms(false); setOzelOpen(true); }} onClose={() => setOzelTerms(false)} onRead={() => { setOzelTerms(false); onTerms(); }} onPrivacy={() => { setOzelTerms(false); onPrivacy(); }} onCommunity={() => { setOzelTerms(false); onCommunity(); }} />}
+          {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onJoin={onJoinInvite}
             settings={settings} onSettings={onSettings}
             duels={{ active: activeDuels ?? [], onOpen: (seed) => { setStatsOpen(false); onResumeDuel?.(seed); },
@@ -324,40 +308,27 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             )}
           </div>
           {/* Özel Oda (2 kişilik): rastgele oyuncu, arkadaş ya da bilgisayar */}
-          {/* İlk sıra: VIP Oda ve Kelimelerin Kök Değeri (diğer düğmelerle aynı ebatta) */}
-          <div className="hub-row">
-            {/* Kelime Düellosu (VIP Oda alt sıraya taşındı) */}
+          {/* İlk sıra: Kelime Düellosu (tam genişlik) */}
+          <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
                 <span>⚔️ {t("duelTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_ENTRY} /> → <Chips amount={DUEL_PRIZE} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelActive")}` : t("duelHubSub")}</small></span>
               </button>
-            {vipRoomOpen() ? (
-              <button type="button" className="big vip-hub caylak-hub" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>
-                <span>👑 {t("vipShort")}</span>
-                <span className="sosyete-tags vip-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span><span className="chat-text">{t("vipVoiceTag")}</span></small></span>
-              </button>
-            ) : (
-              <button type="button" className="big vip-hub caylak-hub vip-closed" aria-disabled="true" onClick={() => setToast(t("vipClosedToast"))}>
-                <span>👑 {t("vipShort")}</span>
-                <span className="sosyete-tags vip-tags"><small className="pro-tag vip-soon-tag">{t("vipClosedTag")}</small></span>
-              </button>
-            )}
           </div>
           {invite && onJoinInvite && (
             <div className="modal-bg">
               <div className="modal invite-modal" role="alertdialog" aria-label={t("inviteTitle")}>
-                <div className="invite-icon" aria-hidden>{isVipType(invite.type) ? "👑" : "🎲"}</div>
+                <div className="invite-icon" aria-hidden>🎲</div>
                 <h3>{t("inviteTitle")}</h3>
-                {/* Hangi odaya davet edildiği: VIP Masa ya da Teke Tek Oda (giriş ve ödülüyle) */}
-                <div className={`invite-room ${isVipType(invite.type) ? "vip" : "ozel"}`}>
-                  {isVipType(invite.type) ? `👑 ${t("inviteToVip")}` : invite.type.startsWith("ozel") ? `🎲 ${t("inviteToOzel")}` : t("inviteToTable", { table: t(`table_${invite.type}` as "table_vip") })}
-                  {tableById(invite.type) && !isVipType(invite.type) && (
+                {/* Hangi odaya davet edildiği: Teke Tek Oda (giriş ve ödülüyle) */}
+                <div className="invite-room ozel">
+                  {invite.type.startsWith("ozel") ? `🎲 ${t("inviteToOzel")}` : t("inviteToTable", { table: t(`table_${invite.type}` as "table_caylak") })}
+                  {tableById(invite.type) && (
                     <small>{t("entry")} <Chips amount={tableById(invite.type)!.entry} /> → {t("toWinner")} <Chips amount={winnerPrize(tableById(invite.type)!)} /></small>
                   )}
                 </div>
-                <p className="invite-text">{t("inviteWaiting", { name: invite.name, table: isVipType(invite.type) ? t("vipShort") : invite.type.startsWith("ozel") ? t("ozelShort") : t(`table_${invite.type}` as "table_vip") })}</p>
-                {isVipType(invite.type) && <p className="muted small">{t("inviteVipFree")}</p>}
+                <p className="invite-text">{t("inviteWaiting", { name: invite.name, table: invite.type.startsWith("ozel") ? t("ozelShort") : t(`table_${invite.type}` as "table_caylak") })}</p>
                 <div className="modal-actions">
                   <button type="button" className="primary" onClick={() => { const c = invite.code; setInvite(null); onJoinInvite(c); }}>✅ {t("inviteAccept")}</button>
                   <button type="button" className="danger" onClick={() => { void declineInvite(invite.tableId); setInvite(null); }}>✖ {t("decline")}</button>
@@ -403,7 +374,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             </button>
           </div>
           <div className="hub-row">
-            <button type="button" className="big ozel-hub caylak-hub" onClick={() => (isAdult() && !vipTermsAccepted() ? setOzelTerms(true) : setOzelOpen(true))}>
+            <button type="button" className="big ozel-hub caylak-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setOzelTerms(true) : setOzelOpen(true))}>
               <span className="sosyete-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden>💬</span><span className="chat-text">{t("sosyeteChatTag")}</span></small></span>
               <span className="ozel-top"><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("ozelShort")}</span>
               <span className="ozel-rate">{t("rateTag", { n: tableById("ozel2")!.minRate ?? 50 })}</span>
@@ -423,7 +394,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <button type="button" className="big shop-hub" onClick={onShop}><CartIcon /> {t("shop")}</button>
             <button type="button" className="big rules-hub" onClick={onRules}>📖 {t("rules")}</button>
           </div>
-          {/* Kelimelerin Kök Değeri (tam sıra, ince; VIP Oda üstte Kelime Düellosu'nun yanında; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
+          {/* Kelimelerin Kök Değeri (tam sıra, ince; Kelime Düellosu en üstte; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
             <div className="hub-row hub-row3 hub-util">
             {onWordNum && <button type="button" className="big wordnum-hub wordnum-util" onClick={onWordNum}>{t("wordNumTitle")}</button>}
             </div>
@@ -487,7 +458,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
         ownerTaps.current = 0;
         const on = !isOwner();
         setOwner(on);
-        setToast(on ? "🔓 Sahip modu açık: bütün masalar ve VIP açık, çip bitmez (yalnızca bu cihaz)" : "🔒 Sahip modu kapalı");
+        setToast(on ? "🔓 Sahip modu açık: bütün masalar açık, çip bitmez (yalnızca bu cihaz)" : "🔒 Sahip modu kapalı");
       }}>{t("legal")} {t("copyright", { year: COPYRIGHT_YEAR })}{typeof __APP_VERSION__ !== "undefined" && ` · v ${__APP_VERSION__}`}{isOwner() && " · 🔓 Sahip modu"}</p>
     </div>
   );
@@ -561,14 +532,14 @@ export function DuelSetup({ settings, onStart, onBack }: PracticeProps) {
     <div className="lobby ozel-lobby duel-lobby">
       <div className="lobby-felt">
         <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
-        <div className="seat-top vip-search-seat"><span className="vip-radar small" aria-hidden><span>⚔️</span></span> {t("duelTitle")} · {t("duelTwoPlayers")}</div>
+        <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>⚔️</span></span> {t("duelTitle")} · {t("duelTwoPlayers")}</div>
         <div className="lobby-me">
-          <Avatar name={name} seat={0} size="md" vip={wallet.isVip()} rate={myRate().rate} />
+          <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
           <span>{name}</span>
         </div>
         <div className="lobby-panel">
           <div className="lobby-info">
-            <div className="vip-single duel-single">{t("entry")} <Chips amount={DUEL_ENTRY} /> → {t("toWinner")} <Chips amount={DUEL_PRIZE} /></div>
+            <div className="room-single duel-single">{t("entry")} <Chips amount={DUEL_ENTRY} /> → {t("toWinner")} <Chips amount={DUEL_PRIZE} /></div>
             <div className="two-choices">
               <button type="button" className="primary duel-random" aria-disabled="true" onClick={() => setSoon("random")}>🎲 {t("tpRandom")}</button>
               <button type="button" className="duel-friend" aria-disabled="true" onClick={() => setSoon("friend")}>👥 {t("tpFriend")}</button>

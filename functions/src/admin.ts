@@ -118,13 +118,12 @@ export const adminResolve = onCall(async (req) => {
   return { ok: true };
 });
 
-/** Oda grubu: Çayhane, Sosyete (usta*), Teke Tek (ozel*), VIP (vip*). */
-function roomOf(type: string): "caylak" | "carli" | "sosyete" | "teketek" | "vip" | null {
+/** Oda grubu: Çayhane, Çarli, Sosyete (usta*), Fifty Cent (ozel*). */
+function roomOf(type: string): "caylak" | "carli" | "sosyete" | "teketek" | null {
   if (type.startsWith("caylak")) return "caylak";
   if (type.startsWith("carli")) return "carli";
   if (type.startsWith("usta")) return "sosyete";
   if (type.startsWith("ozel")) return "teketek";
-  if (type.startsWith("vip")) return "vip";
   return null;
 }
 
@@ -139,7 +138,7 @@ export const adminTableReport = onCall(async (req) => {
   const since = Date.now() - days * 86_400_000;
   const tables = await db.collection("tables").where("createdAt", ">=", since).get();
   const rooms: Record<string, { games: number; players: Set<string>; byType: Record<string, number> }> = {};
-  for (const name of ["caylak", "carli", "sosyete", "teketek", "vip"]) rooms[name] = { games: 0, players: new Set(), byType: {} };
+  for (const name of ["caylak", "carli", "sosyete", "teketek"]) rooms[name] = { games: 0, players: new Set(), byType: {} };
   for (const d of tables.docs) {
     const t = d.data();
     const room = roomOf(String(t.type ?? ""));

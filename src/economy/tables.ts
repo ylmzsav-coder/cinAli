@@ -1,5 +1,5 @@
 import type { BotLevel } from "../game/bot";
-import { CAYHANE_KUCUK_ENTRY, CAYHANE_KUCUK_PRIZE, CAYHANE_ORTA_ENTRY, CAYHANE_ORTA_PRIZE, CARLI_ENTRY, CARLI_PRIZE, CARLI_ORTA_ENTRY, CARLI_ORTA_PRIZE, CARLI_BUYUK_ENTRY, CARLI_BUYUK_PRIZE, TABLE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, USTA_ENTRY, USTA_PRIZE, SOSYETE_ORTA_ENTRY, SOSYETE_ORTA_PRIZE, SOSYETE_BUYUK_ENTRY, SOSYETE_BUYUK_PRIZE, VIP_USTA_ENTRY, VIP_USTA_PRIZE, VIP_ORTA_ENTRY, VIP_ORTA_PRIZE, OZEL_ENTRY, OZEL_PRIZE, OZEL_USTA_ENTRY, OZEL_USTA_PRIZE, OZEL_BUYUK_ENTRY, OZEL_BUYUK_PRIZE, VIP_ENTRY, VIP_PRIZE } from "./config";
+import { CAYHANE_KUCUK_ENTRY, CAYHANE_KUCUK_PRIZE, CAYHANE_ORTA_ENTRY, CAYHANE_ORTA_PRIZE, CARLI_ENTRY, CARLI_PRIZE, CARLI_ORTA_ENTRY, CARLI_ORTA_PRIZE, CARLI_BUYUK_ENTRY, CARLI_BUYUK_PRIZE, TABLE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, USTA_ENTRY, USTA_PRIZE, SOSYETE_ORTA_ENTRY, SOSYETE_ORTA_PRIZE, SOSYETE_BUYUK_ENTRY, SOSYETE_BUYUK_PRIZE, OZEL_ENTRY, OZEL_PRIZE, OZEL_USTA_ENTRY, OZEL_USTA_PRIZE, OZEL_BUYUK_ENTRY, OZEL_BUYUK_PRIZE } from "./config";
 
 /** Sosyete masalarında eli açmak için gereken puan (diğer masalarda 101). */
 export const SOSYETE_OPEN_NEED = 119;
@@ -16,15 +16,13 @@ export interface TableConfig {
   prize?: number;
   /** Oyuncu sayısı (varsayılan 4). */
   players?: number;
-  /** Yalnızca VIP abonelere açık; izleyici kabul etmez, serbest sohbet var. */
-  vip?: boolean;
   /** En kısa kelime (Sosyete profesyonel masa: 3, iki harfli kelime yok). */
   minWord?: number;
   /** Masaya oturmak için gereken en düşük başarı oranı (yüzde). Sosyete: 76. */
   minRate?: number;
   /** Hamle süresi (saniye); verilmezse TABLE_TURN_SECONDS (60). */
   turnSeconds?: number;
-  /** Oyuncular arası serbest sohbet (küfür filtreli). VIP'te abonelikle, Sosyete'de ücretsiz. */
+  /** Oyuncular arası serbest sohbet (küfür filtreli). Sosyete ve Fifty Cent'te ücretsiz. */
   chat?: boolean;
 }
 
@@ -61,9 +59,8 @@ export function rateTier(rate: number): { tier: RateTier; next: RateTier | null 
 export function rateTierIndex(rate: number): number {
   return RATE_TIERS.indexOf(rateTier(rate).tier);
 }
-/** Masa türünün seviye sırası; VIP Oda ve seviyesiz masalar için null (sınır yok). */
+/** Masa türünün seviye sırası; seviyesiz masalar için null (sınır yok). */
 export function tableTierIndex(t: TableConfig): number | null {
-  if (t.vip) return null;
   if (t.id.startsWith("caylak")) return 0;
   if (t.id.startsWith("carli")) return 1;
   if (t.id.startsWith("ozel")) return 2;
@@ -108,7 +105,7 @@ export function gameOutcome(state: { phase: string; lastResult: { reason: string
   return winners.includes(seat) ? "won" : "lost";
 }
 
-/** Sohbetli odada (VIP, Sosyete) kimse bitiremezse iade için gereken en az kendi hamle oranı (yüzde). */
+/** Sohbetli odada (Sosyete, Fifty Cent) kimse bitiremezse iade için gereken en az kendi hamle oranı (yüzde). */
 export const IDLE_MIN_MANUAL_PERCENT = 50;
 /**
  * Sohbetli odada iade yok mu: oyuncu sıralarının yarısından azını kendisi oynadıysa
@@ -141,9 +138,6 @@ export const TABLES: TableConfig[] = [
   { id: "ozel2", name: "Fifty Cent", entry: OZEL_ENTRY, hands: 1, level: "orta", prize: OZEL_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
   { id: "ozel2u", name: "Fifty Cent 1000", entry: OZEL_USTA_ENTRY, hands: 1, level: "zor", prize: OZEL_USTA_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
   { id: "ozel2b", name: "Fifty Cent 5000", entry: OZEL_BUYUK_ENTRY, hands: 1, level: "zor", prize: OZEL_BUYUK_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
-  // VIP iki kişilik özel oda: karşılıklı, yalnızca VIP aboneler
-  { id: "vip2", name: "VIP", entry: VIP_ENTRY, hands: 1, level: "zor", prize: VIP_PRIZE, players: 2, vip: true, minWord: 3 },
-  // VIP Usta: aynı oda, yüksek giriş (VIP kartındaki giriş seçiminden)
 ];
 
 /**
@@ -164,11 +158,11 @@ export function sosyetePrivateOf(t: TableConfig): TableConfig {
 }
 
 /**
- * Arkadaşla oynanabilen masalar: VIP Oda, Fifty Cent ve Sosyete (Sosyete Özel).
+ * Arkadaşla oynanabilen masalar: Fifty Cent ve Sosyete (Sosyete Özel).
  * Çayhane ve Çarli'de arkadaş daveti yoktur. Arkadaş da masanın başarı oranı şartını karşılamalıdır.
  */
 export function friendsAllowed(t: TableConfig | undefined): boolean {
-  return !!t && (!!t.vip || t.id.startsWith("ozel") || SOSYETE_PRIVATE_TABLES.some((x) => x.id === t.id));
+  return !!t && (t.id.startsWith("ozel") || SOSYETE_PRIVATE_TABLES.some((x) => x.id === t.id));
 }
 
 /** Özel masa (davet kodlu) kurulabilen türler: yalnızca arkadaşla oynanabilen masalar. */
@@ -177,31 +171,24 @@ export function privateTableById(id: string | undefined): TableConfig | undefine
   return friendsAllowed(t) ? t : undefined;
 }
 
-/** VIP oda türü mü (serbest sohbet, izleyici yok, süre yok). */
-/** Masanın hamle süresi (saniye): bütün masalarda 60 (VIP, Sosyete Özel dahil). */
+/** Masanın hamle süresi (saniye): bütün masalarda 60 (Sosyete Özel dahil). */
 export function turnSecondsFor(t: TableConfig): number {
   return t.turnSeconds ?? TABLE_TURN_SECONDS;
 }
 
-export const isVipType = (type: string | undefined) => !!tableById(type)?.vip;
-
-/** Oyuncular arası serbest sohbet açık mı: VIP Oda ve Sosyete (küfür filtreli). */
-export const isChatType = (type: string | undefined) => { const tb = tableById(type); return !!(tb?.vip || tb?.chat); };
-/** Serbest yazılı sohbet olan masa: VIP Oda ve Sosyete (VIP'te ayrıca sesli sohbet var, hazır mesaj yok). */
-export const isTextChatType = (type: string | undefined) => { const tb = tableById(type); return !!(tb?.chat || tb?.vip); };
+/** Oyuncular arası serbest sohbet açık mı: Sosyete ve Fifty Cent (küfür filtreli). */
+export const isChatType = (type: string | undefined) => !!tableById(type)?.chat;
+/** Serbest yazılı sohbet olan masa: Sosyete ve Fifty Cent. */
+export const isTextChatType = (type: string | undefined) => !!tableById(type)?.chat;
 /**
- * Sesli sohbet olan masa: VIP Oda ve Sosyete (4 kişilik ve 2 kişilik özel oda).
- * firestore.rules'taki liste ile aynı: vip2, vip2m, vip2u, usta, usta2, usta5, ustaozel, ustaozel2, ustaozel5.
+ * Sesli sohbet olan masa: Sosyete (4 kişilik ve 2 kişilik özel oda).
+ * firestore.rules'taki liste ile aynı: usta, usta2, usta5, ustaozel, ustaozel2, ustaozel5.
  */
-export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb?.vip || !!tb?.id.startsWith("usta"); };
+export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb?.id.startsWith("usta"); };
 
 /** Eski masalar: yalnızca önceki sürümde başlamış oyunların ödemesi için. */
 const LEGACY_TABLES: TableConfig[] = [
   { id: "sampiyon", name: "Şampiyon", entry: 10_000, hands: 5, level: "zor" },
-  { id: "vip", name: "VIP", entry: 50_000, hands: 5, level: "zor" },
-  // VIP Oda artık tek masa (100 → 200): sohbet ve sakin oyun için. Eski seçenekler yalnızca sürmekte olan oyunlar için.
-  { id: "vip2m", name: "VIP 250", entry: VIP_ORTA_ENTRY, hands: 1, level: "zor", prize: VIP_ORTA_PRIZE, players: 2, vip: true, minWord: 3 },
-  { id: "vip2u", name: "VIP 500", entry: VIP_USTA_ENTRY, hands: 1, level: "zor", prize: VIP_USTA_PRIZE, players: 2, vip: true, minWord: 3 },
 ];
 
 export function tableById(id: string | undefined): TableConfig | undefined {

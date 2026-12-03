@@ -57,7 +57,7 @@ describe("oyuncu adları", () => {
   });
 });
 
-describe("VIP: küfür var, hakaret yok", () => {
+describe("küfür var, hakaret yok", () => {
   it("küfür yakalanır, hakaret serbest", () => {
     for (const txt of ["siktir git", "amk", "orospu çocuğu", "fuck you", "va te faire enculer"]) expect([txt, containsProfanity(txt, ["tr", "en", "fr"], true)]).toEqual([txt, true]);
     for (const txt of ["şerefsiz", "serefsiz adam", "bastard", "connard", "pendejo", "stronzo"]) expect([txt, containsProfanity(txt, ["tr", "en", "fr", "es", "it"], true)]).toEqual([txt, false]);

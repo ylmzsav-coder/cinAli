@@ -57,7 +57,7 @@ function playDetail(tableId: string, skill: BotLevel, seed: number) {
 describe.skipIf(!RUN)("ekonomi simülasyonu", () => {
   it("oda raporu: sonuçlar ve tur sayıları", () => {
     const rows: unknown[] = [];
-    for (const id of (process.env.SIM_ROOMS ?? "caylak,usta,usta2,usta5,ozel2,ozel2u,ozel2b,vip2").split(",")) {
+    for (const id of (process.env.SIM_ROOMS ?? "caylak,usta,usta2,usta5,ozel2,ozel2u,ozel2b").split(",")) {
       for (const skill of ["kolay", "orta", "zor"] as BotLevel[]) {
         for (let k = 0; k < N; k++) rows.push({ id, skill, ...playDetail(id, skill, 1000 + k * 7) });
       }
@@ -67,7 +67,7 @@ describe.skipIf(!RUN)("ekonomi simülasyonu", () => {
 
   it.skipIf(!!process.env.SIM_ROOMS_ONLY)("kazanma oranları", () => {
     const out: Record<string, Record<string, { won: number; lost: number; none: number }>> = {};
-    for (const id of ["caylak", "usta", "ozel2", "ozel2u", "vip2"]) {
+    for (const id of ["caylak", "usta", "ozel2", "ozel2u"]) {
       out[id] = {};
       for (const skill of ["kolay", "orta", "zor"] as BotLevel[]) {
         const r = { won: 0, lost: 0, none: 0 };

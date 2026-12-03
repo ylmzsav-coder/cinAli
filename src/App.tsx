@@ -12,7 +12,7 @@ import { LangCode, setGameLang } from "./game/lang";
 import { CLOUD, currentUser, firestore } from "./online/cloud";
 import { loadDictionary } from "./online/dicts";
 import { botNames, setUiLang, t } from "./i18n";
-import { type Gender, SavedGame, Settings, loadGame, loadParkedDuels, loadSettings, parkDuel, saveGame, unparkDuel, saveSettings } from "./storage";
+import { SavedGame, Settings, loadGame, loadParkedDuels, loadSettings, parkDuel, saveGame, unparkDuel, saveSettings } from "./storage";
 import { Game } from "./ui/Game";
 import { DuelSetup, Hub, Practice } from "./ui/Menu";
 import { duelCheckTimeout, newDuel } from "./game/duel";
@@ -116,8 +116,6 @@ export function App() {
   /** İzlenen arkadaş masası. */
   /** Bekleme masasındaki (oyun başlamadan önce) masa. */
   const [lobbyTable, setLobbyTable] = useState<TableConfig | null>(null);
-  /** VIP bekleme masasında aranan rakip cinsiyeti (cihazda bilgisayar rakibin adı buna göre). */
-  const [lobbyWant, setLobbyWant] = useState<Gender | null>(null);
   // Açılış ekranı (dokunmadan tam ekran/müzik başlatılamaz)
   // Aynı oturumda sayfa yenilenirse (ör. yeni sürüm yüklenince) açılışa geri dönülmez
   const [started, setStarted] = useState(() => {
@@ -137,6 +135,12 @@ export function App() {
     }
     // Eski sürümün hatası: 4 kişilik masada (Çayhane, Sosyete) 2 kişilik başlamış, bitmemiş oyun
     // silinir ve giriş ücreti iade edilir; masaya yeniden oturulunca 4 kişilik başlar.
+    // Kaldırılan VIP Oda'da yarım kalmış oyun: giriş iade edilir, oyun silinir
+    if (g?.tableId?.startsWith("vip")) {
+      if (g.state.phase !== "gameOver" && !g.settled) wallet.add(g.entry ?? 100, "iade", g.tableId);
+      saveGame(null);
+      return null;
+    }
     const tb = tableById(g?.tableId);
     if (g && tb && g.state.phase !== "gameOver" && g.state.players.length !== (tb.players ?? PLAYERS_PER_TABLE)) {
       wallet.add(g.entry ?? tb.entry, "iade", tb.id);
@@ -224,13 +228,12 @@ export function App() {
     });
   }, []);
 
-  const startGame = (s: Settings, table?: TableConfig, want?: Gender) => {
+  const startGame = (s: Settings, table?: TableConfig) => {
     if (saved?.state.duel && saved.state.phase !== "gameOver") parkDuel(saved);
     setGameLang(s.gameLang);
     // Pratik (çipsiz) iki kişilik; çipli masalarda masanın oyuncu sayısı (belirtilmemişse 4: Çayhane, Sosyete)
     const size = table ? table.players ?? PLAYERS_PER_TABLE : 2;
-    // İki kişilik VIP odada bilgisayar rakip aranan cinsiyette (bot adları: kadın, erkek, kadın)
-    const bots = size === 2 && want ? [botNames()[want === "kadin" ? 0 : 1]] : botNames();
+    const bots = botNames();
     const names = [s.name || t("defaultName"), ...bots].slice(0, size);
     // Oyun tek el: taşlarını ilk bitiren olunca oyun biter
     const hands = table?.hands ?? GAME_HANDS;
@@ -279,32 +282,28 @@ export function App() {
     setRateBlock(rateBlockMessage(tb, me));
     return true;
   };
-  const sitAt = (tb: TableConfig, want?: Gender) => {
-    // VIP oda yalnızca abonelere (Masalar sayfası da kontrol eder)
-    if (tb.vip && !wallet.isVip()) return;
+  const sitAt = (tb: TableConfig) => {
     // Sosyete: başarı oranı %76'nın altındaki oyuncu oturamaz; nedeni uyarıyla söylenir
     if (blockedByRate(tb)) return;
     if (CLOUD) {
       // Giriş ücretini ve masayı sunucu yönetir
-      setOnline({ kind: "public", table: tb, want });
+      setOnline({ kind: "public", table: tb });
       setScreen("online");
       return;
     }
     if (wallet.snapshot.balance < tb.entry) {
-      setShopNotice(t("needChipsTable", { table: t(`table_${tb.id}` as "table_vip"), need: tb.entry.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
+      setShopNotice(t("needChipsTable", { table: t(`table_${tb.id}` as "table_caylak"), need: tb.entry.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
       setShopBack("hub");
       setScreen("shop");
       return;
     }
     // Önce bekleme masası: boş koltuklara davet, süre dolunca bilgisayar oyuncuları
     setLobbyTable(tb);
-    setLobbyWant(want ?? null);
     setScreen("lobby");
   };
 
-  /** İki kişilik oda (Fifty Cent / VIP) ve Sosyete: rastgele oyuncu, arkadaşla (özel masa) ya da bilgisayara karşı. */
+  /** İki kişilik oda (Fifty Cent) ve Sosyete: rastgele oyuncu, arkadaşla (özel masa) ya da bilgisayara karşı. */
   const playTwo = (tb: TableConfig, mode: TwoMode) => {
-    if (tb.vip && !wallet.isVip()) return;
     if (blockedByRate(tb)) return;
     if (mode === "random") return sitAt(tb);
     if (mode === "friend") {
@@ -337,7 +336,7 @@ export function App() {
       setScreen("shop");
       return;
     }
-    startGame(settings, tb, lobbyWant ?? undefined);
+    startGame(settings, tb);
   };
 
   /** Kimse bitiremedi: aynı masada ücretsiz yeni oyun (giriş ücreti aktarılır). */
@@ -372,7 +371,7 @@ export function App() {
     if (!tb) return startGame(prev.settings);
     if (blockedByRate(tb)) return setScreen("hub");
     if (!wallet.spend(tb.entry, "masa-giris", tb.id)) {
-      setShopNotice(t("needChipsTable", { table: t(`table_${tb.id}` as "table_vip"), need: tb.entry.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
+      setShopNotice(t("needChipsTable", { table: t(`table_${tb.id}` as "table_caylak"), need: tb.entry.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
       setShopBack("hub");
       setScreen("shop");
       return;
@@ -533,7 +532,7 @@ export function App() {
     case "lobby":
       if (!lobbyTable) return null;
       return (
-        <TableLobby table={lobbyTable} name={settings.name || t("defaultName")} want={lobbyWant ?? undefined}
+        <TableLobby table={lobbyTable} name={settings.name || t("defaultName")}
           onStart={startFromLobby} onLeave={() => { setLobbyTable(null); setScreen("hub"); }} />
       );
     case "shop":
@@ -543,8 +542,6 @@ export function App() {
         <Tables
           onPick={sitAt}
           onTwo={playTwo}
-          gender={settings.gender}
-          onGender={(g) => changeSettings({ ...settings, gender: g })}
           onCreatePrivate={(tb) => {
             setOnline({ kind: "create", table: tb });
             setScreen("online");
@@ -584,7 +581,6 @@ export function App() {
           <Game
             dict={dict}
             state={saved.state}
-            vipSeats={[wallet.isVip()]}
             level={saved.settings.level}
             speed={settings.speed}
             turnSeconds={saved.state.duel ? 0 : activeTable ? turnSecondsFor(activeTable) : TABLE_TURN_SECONDS}
@@ -592,7 +588,7 @@ export function App() {
             vibration={settings.vibration}
             chatEnabled={settings.chat}
             onChatEnabled={(on) => changeSettings({ ...settings, chat: on })}
-            chatRoom={!!(activeTable?.vip || activeTable?.chat) && isAdult()}
+            chatRoom={!!activeTable?.chat && isAdult()}
             onChange={update}
             onExit={() => setScreen("hub")}
             onNewGame={finishGame}
@@ -604,7 +600,7 @@ export function App() {
               startDuel({ ...saved.settings, ...(level ? { level: level as Settings["level"] } : {}) }, opp);
             } : undefined}
             onShop={saved.state.duel ? undefined : () => { setShopBack("game"); setScreen("shop"); }}
-            tableName={saved.state.duel ? `⚔️ ${t("duelTitle")}` : activeTable ? t(`table_${activeTable.id}` as "table_vip") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
+            tableName={saved.state.duel ? `⚔️ ${t("duelTitle")}` : activeTable ? t(`table_${activeTable.id}` as "table_caylak") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
             payout={saved.payout}
           />
         );
@@ -620,16 +616,16 @@ export function App() {
         online
           ? online.kind === "join"
             ? t("privateTable")
-            : t("resumeTable", { name: t(`table_${online.table.id}` as "table_vip") })
+            : t("resumeTable", { name: t(`table_${online.table.id}` as "table_caylak") })
           : inProgress
           ? activeTable
-            ? t("resumeTable", { name: t(`table_${activeTable.id}` as "table_vip") })
+            ? t("resumeTable", { name: t(`table_${activeTable.id}` as "table_caylak") })
             : t("resumeGame")
           : t("seeResult")
       }
       onResume={() => setScreen(online ? "online" : "game")}
       onTables={() => setScreen("tables")}
-      onSitTable={(tb, want) => sitAt(tb, want)}
+      onSitTable={(tb) => sitAt(tb)}
       onTwo={playTwo}
       onPractice={() => setScreen("practice")}
       onDuel={openDuel}

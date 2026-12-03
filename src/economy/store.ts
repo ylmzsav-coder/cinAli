@@ -32,12 +32,6 @@ export const CHIP_PACKS: ChipPack[] = [
   { productId: "wordokey_cip_100k", chips: 100_000, testPrice: "₺ 949,99", priceTry: 949.99, badge: "badge_best" },
 ];
 
-/**
- * VIP abonelik: haftalık yenilenen abonelik ürünü. Play Console / App Store Connect'te
- * "wordokey_vip_haftalik" kimliğiyle, haftalık 399 TL fiyatla oluşturulacak.
- */
-export const VIP_PRODUCT = { productId: "wordokey_vip_haftalik", testPrice: "₺ 399" };
-
 /** Geliştirme sunucusu ve test yapıları (GitHub Pages, debug APK) taklit mağaza kullanır. */
 export const TEST_MODE = import.meta.env.DEV || import.meta.env.VITE_TEST_STORE === "1";
 
@@ -51,12 +45,6 @@ export async function buyPack(pack: ChipPack): Promise<number> {
   if (!TEST_MODE) throw Object.assign(new Error("storeSoon"), { code: "storeSoon" });
   await wait(600);
   return pack.chips;
-}
-
-/** VIP abonelik satın alma (test modunda taklit). */
-export async function buyVip(): Promise<void> {
-  if (!TEST_MODE) throw Object.assign(new Error("storeSoon"), { code: "storeSoon" });
-  await wait(700);
 }
 
 /** Ödüllü reklam gösterir; sonuna kadar izlendiyse true. */
@@ -94,14 +82,14 @@ export async function buyAutoPer(): Promise<void> {
 }
 
 /**
- * Satın alımları geri yükle (App Store zorunluluğu): mağazadaki aktif abonelik ve
+ * Satın alımları geri yükle (App Store zorunluluğu): mağazadaki
  * tüketilmeyen ürünleri (Otomatik Per) hesaba yeniden tanımlar. Gerçek mağaza
  * (RevenueCat) bağlanınca burası mağazadan sorgular; test modunda cihazdakini döndürür.
  */
-export async function restorePurchases(): Promise<{ vip: boolean; autoPer: boolean }> {
+export async function restorePurchases(): Promise<{ autoPer: boolean }> {
   if (!TEST_MODE) throw Object.assign(new Error("storeSoon"), { code: "storeSoon" });
   await wait(600);
-  return { vip: false, autoPer: ownsAutoPer() };
+  return { autoPer: ownsAutoPer() };
 }
 
 /** Paketin, en küçük paketin çip başı fiyatına göre yüzde kaç avantajlı olduğu (tam sayı). */

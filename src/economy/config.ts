@@ -1,19 +1,12 @@
 /** Çip ekonomisi sabitleri: istemci ve sunucu (functions/) aynı değerleri kullanır. */
 /** Masa giriş ücreti ve birinciye ödenen çip. */
-/**
- * VIP Oda hizmette mi. Gerçek oyuncu sayısı yeterli bir seviyeye ulaşınca true yapılır.
- * Kapalıyken menüde "Yakında" yazar, mağazada VIP abonelik satılmaz.
- */
 /** Kelime Düellosu: giriş ücreti, birinciye ödül ve hamle süresi (saat). */
 export const DUEL_ENTRY = 100;
 export const DUEL_PRIZE = 200;
 export const DUEL_MOVE_HOURS = 36;
 
-export const VIP_ROOM_OPEN = false;
 /** Hamle süresi (saniye): bütün masalarda ve Pratik'te 47 sn. */
 export const TABLE_TURN_SECONDS = 47;
-/** VIP Oda hamle süresi: bütün masalar gibi 47 saniye. */
-export const VIP_TURN_SECONDS = 47;
 /** Çayhane (4 kişi, şart yok): 25 → 100, 50 → 200, 100 → 400. */
 export const CAYHANE_KUCUK_ENTRY = 25;
 export const CAYHANE_KUCUK_PRIZE = 100;
@@ -45,23 +38,10 @@ export const OZEL_USTA_PRIZE = 2_000;
 /** Fifty Cent en yüksek giriş: giriş 5.000, kazanana 10.000. */
 export const OZEL_BUYUK_ENTRY = 5_000;
 export const OZEL_BUYUK_PRIZE = 10_000;
-/** VIP Usta oda (2 kişi): giriş ve kazanana ödül. */
-export const VIP_USTA_ENTRY = 500;
-export const VIP_USTA_PRIZE = 1_000;
-/** VIP orta masa: giriş 250, kazanana 500. */
-export const VIP_ORTA_ENTRY = 250;
-export const VIP_ORTA_PRIZE = 500;
 /** Yeni oyuncuya hoş geldin hediyesi: 5 oyunluk çip. */
 export const WELCOME_GAMES = 9;
 export const WELCOME_CHIPS = 999;
 export const DAILY_BONUS = 100;
-/** VIP abonelik: haftalık, abone olana hediye çip; VIP masa yalnızca abonelere açık. */
-export const VIP_BONUS_CHIPS = 1_000;
-export const VIP_DAYS = 7;
-export const VIP_MS = VIP_DAYS * 86_400_000;
-/** VIP iki kişilik masa: giriş ve birinciye ödenen çip. */
-export const VIP_ENTRY = 100;
-export const VIP_PRIZE = 200;
 /**
  * Ücretsiz destek: çipi biten (en küçük masanın girişi 25'in altına düşen) oyuncunun kumbarasına
  * 12 saat sonra 100 çip otomatik yüklenir: Çayhane'nin 25'lik masasında 4 oyun hakkı.
@@ -76,7 +56,7 @@ export const nextBrokeSince = (balance: number, prev: number | null | undefined,
 export const AD_REWARD = 50;
 export const AD_DAILY_LIMIT = 5;
 
-export type TxReason = "hosgeldin" | "gunluk" | "reklam" | "satin-alma" | "masa-giris" | "masa-odul" | "iade" | "destek" | "el-bonus" | "vip" | "hediye-gonder" | "hediye-cip";
+export type TxReason = "hosgeldin" | "gunluk" | "reklam" | "satin-alma" | "masa-giris" | "masa-odul" | "iade" | "destek" | "el-bonus" | "hediye-gonder" | "hediye-cip";
 
 /** UTC gününe göre anahtar (günlük ödül ve reklam sınırı için). */
 export const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);

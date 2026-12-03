@@ -1,9 +1,8 @@
-import { isVipType } from "../economy/tables";
 import { useEffect, useState } from "react";
 import { errorText, t } from "../i18n";
 import { CLOUD } from "../online/cloud";
 import { type FriendRequest, type FriendStatus, type TableInvite, declineInvite, friendsStatus, removeFriend, respondFriendRequest } from "../online/social";
-import { Avatar, vipActive } from "./Profile";
+import { Avatar } from "./Profile";
 
 /**
  * Profildeki arkadaş listesi: bekleyen istekler, çevrimiçi durum ve masada
@@ -62,8 +61,8 @@ export function FriendsPanel({ onJoin }: { onJoin?: (code: string) => void }) {
           {invites.map((v) => (
             <div key={v.tableId} className="friend-row invite-row">
               <span className="friend-name">
-                {isVipType(v.type) ? "👑 " : ""}{v.name}
-                <small className="muted">{isVipType(v.type) ? t("inviteVipGuest") : t("inviteTable")}</small>
+                {v.name}
+                <small className="muted">{t("inviteTable")}</small>
               </span>
               {onJoin && <button type="button" className="primary small-btn" onClick={() => onJoin(v.code)}>{t("joinFree")}</button>}
               <button type="button" className="small-btn" onClick={() => void declineInvite(v.tableId).then(load)}>{t("decline")}</button>
@@ -94,7 +93,7 @@ export function FriendsPanel({ onJoin }: { onJoin?: (code: string) => void }) {
           {friends.map((f, i) => (
             <div key={f.uid} className="friend-row">
               <span className="friend-ava">
-                <Avatar name={f.name} seat={(i % 5) + 1} size="sm" vip={vipActive(f.vipUntil)} />
+                <Avatar name={f.name} seat={(i % 5) + 1} size="sm" />
                 <i className={`presence ${f.online ? "on" : ""}`} aria-hidden />
               </span>
               <span className="friend-name">

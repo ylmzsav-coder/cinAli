@@ -59,7 +59,7 @@ export const BOT_REPLIES: Partial<Record<ChatMessageId, ChatMessageId[]>> = {
   helloSosyete: ["helloSosyete", "hello"],
 };
 
-/** Masaya selam mesajı (masa türüne göre); VIP Oda ve Pratik'te yok. */
+/** Masaya selam mesajı (masa türüne göre); Pratik'te yok. */
 export function helloFor(tableId: string | undefined): ChatMessageId | null {
   if (!tableId) return null;
   if (tableId.startsWith("caylak")) return "helloCayhane";

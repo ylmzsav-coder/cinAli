@@ -1,5 +1,5 @@
 /**
- * Sesli sohbet (VIP Oda ve Sosyete): masadaki oyuncular arasında doğrudan (eşler arası, WebRTC)
+ * Sesli sohbet (Sosyete): masadaki oyuncular arasında doğrudan (eşler arası, WebRTC)
  * şifreli ses. Mikrofonunu açan her oyuncu, mikrofonunu açan diğer bütün oyuncularla konuşur
  * (4 kişilik masada en fazla 6 ayrı bağlantı: herkes herkese).
  *

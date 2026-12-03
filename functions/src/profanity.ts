@@ -78,7 +78,7 @@ export function tokens(text: string, lang: string): string[] {
 const TR_DOTLESS_STEMS = ["siktir", "sikeyim", "sikerim", "sikiyim", "sktr", "orospu", "amına", "amina"];
 
 /**
- * Küfür sayılmayan hakaretler (VIP odada serbest): kaba/müstehcen olmayan aşağılama
+ * Küfür sayılmayan hakaretler: kaba/müstehcen olmayan aşağılama
  * sözleri. "Küfür var, hakaret yok" seçeneğinde bu köklerle başlayan kelimeler atlanır.
  */
 export const INSULT_STEMS = [

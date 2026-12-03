@@ -7,12 +7,11 @@ import { DuelHistory } from "./DuelHistory";
 export const SETTINGS_EVENT = "wordokey:settings";
 import { blockedList, deleteAccount, unblockPlayer } from "../online/social";
 import { CLOUD } from "../online/cloud";
-import { wallet } from "../economy/wallet";
 import { useEffect, useState } from "react";
 import type { GameState } from "../game/engine";
 import { handWinsOf, totals } from "../game/engine";
 import { COLORS, type Tile } from "../game/tiles";
-import { errorText, formatNumber, t, uiLocale } from "../i18n";
+import { errorText, formatNumber, t } from "../i18n";
 import { duelRate, loadDuelStats, loadStats, myChipsWon, myRate, winRate, type PlayerStats } from "../stats";
 import { RateCard } from "./RateRing";
 import { Chips } from "./Chips";
@@ -57,25 +56,21 @@ export function setFacebookPhoto(url: string | null) {
 }
 
 /** Profil resmi: fotoğraf (sizin için) ya da adın baş harfi. Dokununca profil açılır. */
-/** VIP rozeti: üyelik sürerken avatarda altın çerçeve ve taç; üyelik bitince kendiliğinden kalkar. */
-export const vipActive = (until: number | null | undefined) => !!until && until > Date.now();
-
-export function Avatar({ name, seat, size = "md", onClick, photo, vip = false, rate, tierColor = false }: { name: string; seat: number; size?: "sm" | "md" | "lg"; onClick?: () => void; photo?: string | null; vip?: boolean; rate?: number | null; tierColor?: boolean }) {
+export function Avatar({ name, seat, size = "md", onClick, photo, rate, tierColor = false }: { name: string; seat: number; size?: "sm" | "md" | "lg"; onClick?: () => void; photo?: string | null; rate?: number | null; tierColor?: boolean }) {
   const pic = photo !== undefined ? photo : seat === 0 ? loadPhoto() : null;
   const letter = ([...name.trim()][0] ?? "?").toLocaleUpperCase();
   // tierColor: profil rengi oyuncunun seviyesinin (masasının) rengi: Çayhane turuncu, Çarli sarı, Fifty Cent mavi, Sosyete kırmızı
   const tier = tierColor && rate != null ? rateTier(rate).tier : null;
   const style = pic ? { backgroundImage: `url(${pic})` } : tier ? { background: tier.color, color: tier.table === "carli" ? "#3b2500" : "#fff" } : { background: AVATAR_COLORS[seat % AVATAR_COLORS.length] };
-  const cls = `avatar avatar-${size} ${pic ? "avatar-photo" : ""} ${vip ? "avatar-vip" : ""} ${rate != null ? "avatar-rated" : ""} ${tier ? "avatar-tier" : ""}`;
-  const crown = vip ? <span className="vip-crown" title={t("vipBadge")}>👑</span> : null;
+  const cls = `avatar avatar-${size} ${pic ? "avatar-photo" : ""} ${rate != null ? "avatar-rated" : ""} ${tier ? "avatar-tier" : ""}`;
   // Başarı oranı: avatarın altında, seviyesinin renginde (Çayhane turuncu … Sosyete kırmızı)
   const badge = rate != null ? <span className="avatar-rate" style={{ background: rateTier(rate).tier.color, color: rateTier(rate).tier.table === "usta" ? "#fff" : "#111" }} title={t("stWinRate")}>{rate}</span> : null;
   return onClick ? (
-    <button type="button" className={cls} style={style} onClick={onClick} aria-label={t("profileOf", { name }) + (vip ? ` · ${t("vipBadge")}` : "") + (rate != null ? ` · ${t("stWinRate")} %${rate}` : "")}>
-      {pic ? "" : letter}{crown}{badge}
+    <button type="button" className={cls} style={style} onClick={onClick} aria-label={t("profileOf", { name }) + (rate != null ? ` · ${t("stWinRate")} %${rate}` : "")}>
+      {pic ? "" : letter}{badge}
     </button>
   ) : (
-    <span className={cls} style={style} aria-hidden>{pic ? "" : letter}{crown}{badge}</span>
+    <span className={cls} style={style} aria-hidden>{pic ? "" : letter}{badge}</span>
   );
 }
 
@@ -171,7 +166,7 @@ export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, on
       <div className={`modal profile-modal${tab === "detail" || tab === "settings" ? " profile-detail" : ""}`} onClick={(e) => e.stopPropagation()}>
         <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
         <div className="profile-banner">
-          <Avatar name={shown} seat={0} size="lg" photo={photo} vip={wallet.isVip()} rate={myRate().rate} />
+          <Avatar name={shown} seat={0} size="lg" photo={photo} rate={myRate().rate} />
           {editName && settings && onSettings ? (
             <form className="name-edit" onSubmit={(e) => { e.preventDefault(); setEditName(false); }}>
               <input autoFocus value={settings.name} maxLength={12} placeholder={t("defaultName")} aria-label={t("yourName")}
@@ -183,7 +178,6 @@ export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, on
               {shown}{settings && onSettings && <span className="name-pen" aria-hidden> ✏️</span>}
             </button>
           )}
-          {wallet.isVip() && <div className="vip-badge-line">👑 {t("vipBadge")}{wallet.snapshot.vipUntil && wallet.snapshot.vipUntil > Date.now() ? ` · ${t("vipUntilDate", { date: new Date(wallet.snapshot.vipUntil).toLocaleDateString(uiLocale()) })}` : ""}</div>}
           {duels && (
             <div className="profile-duel-row">
               {duels && (
@@ -388,7 +382,7 @@ function GamesBar({ s }: { s: PlayerStats }) {
 }
 
 /** Masadaki bir oyuncunun bu oyundaki istatistikleri. */
-export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, vip = false, vipRoom = false, rate, chipsWon, loadGifts, actions }: { state: GameState; seat: number; onClose: () => void; onAddFriend?: () => void; onGift?: () => void; vip?: boolean; vipRoom?: boolean; rate?: number | null; chipsWon?: number | null; loadGifts?: () => Promise<{ giftId: string; count: number }[]>; actions?: { key: string; label: string; danger?: boolean; onClick: () => void }[] }) {
+export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, rate, chipsWon, loadGifts, actions }: { state: GameState; seat: number; onClose: () => void; onAddFriend?: () => void; onGift?: () => void; rate?: number | null; chipsWon?: number | null; loadGifts?: () => Promise<{ giftId: string; count: number }[]>; actions?: { key: string; label: string; danger?: boolean; onClick: () => void }[] }) {
   if (seat === 0) return <MyStatsModal name={state.players[0].name} onClose={onClose} standalone />;
   const p = state.players[seat];
   const sums = totals(state);
@@ -402,10 +396,8 @@ export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, vip 
       <div className="modal profile-modal" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
         <div className="profile-banner">
-          <Avatar name={p.name} seat={seat} size="lg" vip={vip} rate={rate} />
+          <Avatar name={p.name} seat={seat} size="lg" rate={rate} />
           <div className="profile-name">{p.name}</div>
-          {vip && <div className="vip-badge-line">👑 {t("vipBadge")}</div>}
-          {vipRoom && !vip && !p.isBot && <div className="opp-vip">{t("oppNotVip")}</div>}
           <div className="muted small">{p.isBot ? t("computerPlayer") : t("thisGame")}</div>
         </div>
         <div className="profile-summary">

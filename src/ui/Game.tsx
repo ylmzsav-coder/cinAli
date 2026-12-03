@@ -144,9 +144,9 @@ interface Props {
   chatEnabled?: boolean;
   /** Sohbet balonlarını aç/kapat (masadaki sohbet panelinden). */
   onChatEnabled?: (on: boolean) => void;
-  /** Serbest yazışma (sohbet) açık mı: yalnızca VIP odada, filtresiz. Diğer masalarda yalnızca hazır mesaj ve emoji. */
+  /** Serbest yazışma (sohbet) açık mı: Sosyete ve Fifty Cent'te, küfür filtreli. Diğer masalarda yalnızca hazır mesaj ve emoji. */
   chatRoom?: boolean;
-  /** VIP Oda sesli sohbeti (iki gerçek oyuncu varken). */
+  /** Sosyete sesli sohbeti (masada gerçek oyuncular varken). */
   voice?: VoiceControl;
   playerMenu?: PlayerMenu;
   /** Masayı izleyen kişi sayısı (çevrimiçi). */
@@ -176,8 +176,6 @@ interface Props {
   tableName?: string;
   /** Kimse bitiremedi: ücretsiz yeni oyun ya da iadeyle çıkış. */
   carry?: { entry: number; onReplay: () => void; onLeave: () => void };
-  /** Oturan oyuncuların VIP rozeti (gösterilen koltuk sırasıyla). */
-  vipSeats?: boolean[];
   /** Koltuklardaki oyuncuların başarı oranı (bilgisayar oyuncusunda null); verilmezse yalnızca sizinki. */
   seatRates?: (number | null)[];
   /** Koltuklardaki oyuncuların toplam kazanılan çipi (bilgisayar oyuncusunda null). */
@@ -195,7 +193,7 @@ interface Props {
 /** Oyun bitince yeni oyuna kadar bekleme (sn). */
 export const AUTO_NEXT_SECONDS = 5;
 
-export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onSuspend, onDuelRematch, onShop, tableName, carry, tableId, vipSeats = [], seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
+export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onSuspend, onDuelRematch, onShop, tableName, carry, tableId, seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
   // Başarı oranı rozetleri: sizinki her zaman (güncel), çevrimiçi rakiplerinki sunucudan
   const rates = state.players.map((p, i) => (i === ME && !p.isBot ? myRate().rate : seatRates?.[i] ?? null));
   const chipsTotals = state.players.map((p, i) => (i === ME && !p.isBot ? myChipsWon() : seatChips?.[i] ?? null));
@@ -332,7 +330,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     const text = draft.trim();
     if (!text || !chatRoom) return;
     if (!chat?.sendText) {
-      // Cihazda (bilgisayara karşı) VIP oda: mesaj yerel, bilgisayar bazen emojiyle cevap verir
+      // Cihazda (bilgisayara karşı) sohbetli oda: mesaj yerel, bilgisayar bazen emojiyle cevap verir
       setLocalChat((prev) => [...prev.slice(-20), { seat: ME, kind: "text", id: "", text, at: Date.now() }]);
       setDraft("");
       if (Math.random() < 0.5) {
@@ -1032,7 +1030,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   });
 
   // Rakipler: sol (taşını aldığınız), karşı, sağ
-  // İki kişilik (VIP) masada rakip karşıda oturur; sol ve sağ koltuk yoktur
+  // İki kişilik masada rakip karşıda oturur; sol ve sağ koltuk yoktur
   const duo = state.players.length === 2;
   const seatLabel = (i: number) => t(duo || i === 2 ? "seat_across" : i === 3 ? "seat_left" : "seat_right");
 
@@ -1058,7 +1056,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         style={timerStyle(i)}>
         {bubbleFor(i)}
         <div className="opp-name">
-          <Avatar name={p.name} seat={i} size="sm" vip={!!vipSeats[i]} rate={rates[i]} onClick={() => setProfileSeat(i)} />{" "}
+          <Avatar name={p.name} seat={i} size="sm" rate={rates[i]} onClick={() => setProfileSeat(i)} />{" "}
           {playerMenu?.available(i) ? (
             <button type="button" className="name-btn" onClick={() => setProfileSeat(i)}
               aria-label={t("profileOf", { name: p.name })}>
@@ -1068,9 +1066,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             <button type="button" className="name-btn" onClick={() => setProfileSeat(i)}>{p.name}</button>
           )}{" "}
           <span className="muted">({seatLabel(i)})</span>
-          {!compact && tableId?.startsWith("vip") && !p.isBot && (
-            <span className={`opp-vip ${vipSeats[i] ? "on" : ""}`}>{vipSeats[i] ? `👑 ${t("oppVip")}` : t("oppNotVip")}</span>
-          )}
         </div>
         <div className="opp-info">
           <span className="badge">{t("tilesN", { n: p.rack.length })}</span>
@@ -1100,7 +1095,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         {/* Menü bağlantısı yalnızca "Oyundan çık" yokken (el bittiğinde, izlerken) */}
         {!(onLeave && !handOver) && <button type="button" className="link" onClick={onExit}>{t("menu")}</button>}
         <div className="title">
-          {tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{tableId?.startsWith("vip") && "👑 "}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}
+          {tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}
         </div>
         <div className="topbar-center">
           {duel && onDuelRematch && (
@@ -1128,12 +1123,12 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         <div className="topbar-actions">
           {/* Oyuncu profili (S): Satın al ile mesaj düğmesinin arasında */}
           <button type="button" className="me-slot topbar-me" onClick={() => setProfileSeat(ME)} aria-label={t("profileOf", { name: me.name })}>
-            <Avatar name={me.name} seat={ME} size="sm" vip={!!vipSeats[ME]} rate={rates[ME]} />
+            <Avatar name={me.name} seat={ME} size="sm" rate={rates[ME]} />
             <span className="topbar-me-name">{me.name}</span>
           </button>
-          {/* VIP Oda: sesli sohbet (iki oyuncu da açınca konuşulur) */}
+          {/* Sosyete: sesli sohbet (oyuncular mikrofonu açınca konuşulur) */}
           {voice && <VoiceButton voice={voice} onNote={(text, error) => setMessage({ text, error })} />}
-          {/* Sarı mesaj düğmesi: bütün masalarda aynı (VIP ve Sosyete'de serbest yazı, diğerlerinde hazır mesaj ve emoji) */}
+          {/* Sarı mesaj düğmesi: bütün masalarda aynı (Sosyete ve Fifty Cent'te serbest yazı, diğerlerinde hazır mesaj ve emoji) */}
           <button type="button" className={`chat-btn chat-room-btn ${chatOpen ? "on" : ""}`} onClick={() => setChatOpen((v) => !v)}
             aria-label={t("chatOpen")} aria-expanded={chatOpen}>💬<span className="chat-room-label"> {t("chatNow")}</span></button>
           {onLeave && !handOver && (
@@ -1143,7 +1138,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         </div>
       </header>
       {profileSeat !== null && (
-        <SeatStatsModal loadGifts={playerMenu?.loadGifts && playerMenu.available(profileSeat) ? () => playerMenu.loadGifts!(profileSeat) : undefined} state={state} seat={profileSeat} rate={rates[profileSeat]} chipsWon={chipsTotals[profileSeat]} vip={!!vipSeats[profileSeat]} vipRoom={!!tableId?.startsWith("vip")} onClose={() => setProfileSeat(null)}
+        <SeatStatsModal loadGifts={playerMenu?.loadGifts && playerMenu.available(profileSeat) ? () => playerMenu.loadGifts!(profileSeat) : undefined} state={state} seat={profileSeat} rate={rates[profileSeat]} chipsWon={chipsTotals[profileSeat]} onClose={() => setProfileSeat(null)}
           onAddFriend={playerMenu?.addFriend && playerMenu.available(profileSeat) ? () => addFriendAt(profileSeat) : undefined}
           onGift={canGift(profileSeat) ? () => setGiftSeat(profileSeat) : undefined}
           actions={playerMenu && playerMenu.available(profileSeat) ? (() => {
@@ -1235,13 +1230,12 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   <button type="button" key={e} onClick={() => sendChat("emoji", e)}>{e}</button>
                 ))}
               </div>
-              {/* VIP Oda'da hazır mesaj yok: yazılı sohbet (yazı kutusu) ve sesli sohbet var */}
-              {!tableId?.startsWith("vip") && <div className="chat-msgs">
+              <div className="chat-msgs">
                 {/* Masaya selam (yalnızca bu masanınki) en başta, ardından genel hazır mesajlar */}
                 {[...(helloFor(tableId) ? [helloFor(tableId)!] : []), ...CHAT_MESSAGES.filter((m) => !HELLO_MESSAGES.includes(m))].map((m) => (
                   <button type="button" key={m} className={HELLO_MESSAGES.includes(m) ? "chat-hello" : undefined} onClick={() => sendChat("msg", m)}>{t(`chat_${m}`)}{HELLO_MESSAGES.includes(m) && <> <HelloFace /></>}</button>
                 ))}
-              </div>}
+              </div>
               {chatRoom && (
                 <>
                   {textHistory.length > 0 && (

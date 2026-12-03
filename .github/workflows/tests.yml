@@ -42,13 +42,13 @@ jobs:
       matrix:
         include:
           - part: "1/4"
-            files: tests/emulator/account.mjs tests/emulator/chat.mjs tests/emulator/idle.mjs tests/emulator/carli.mjs tests/emulator/sosyete.mjs tests/emulator/vipcarli.mjs
+            files: tests/emulator/account.mjs tests/emulator/chat.mjs tests/emulator/idle.mjs tests/emulator/carli.mjs tests/emulator/sosyete.mjs
           - part: "2/4"
             files: tests/emulator/admin.mjs tests/emulator/entries.mjs tests/emulator/invites.mjs tests/emulator/rate.mjs tests/emulator/tables.mjs tests/emulator/wallet.mjs
           - part: "3/4"
             files: tests/emulator/fiftycent.mjs tests/emulator/cayhane.mjs tests/emulator/leaders.mjs tests/emulator/refill.mjs tests/emulator/usta.mjs
           - part: "4/4"
-            files: tests/emulator/blocks.mjs tests/emulator/gifts.mjs tests/emulator/wordnum.mjs tests/emulator/social.mjs tests/emulator/vip.mjs
+            files: tests/emulator/blocks.mjs tests/emulator/gifts.mjs tests/emulator/wordnum.mjs tests/emulator/social.mjs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
