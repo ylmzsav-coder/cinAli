@@ -80,6 +80,8 @@ const fr: Messages = {
   duelPassAsk: "La pioche est vide. Passer ? Ton tour se termine.",
   duelHintMine: "À toi : place tes mots et touche Poser, ou ajoute des lettres aux mots de la table. Pas de mot ? Pioche une tuile, puis défausse-en une.",
   duelHintDrew: "Tu as pioché : pose des mots si tu veux, puis choisis une tuile et touche Jeter (ou fais-la glisser) ; ton tour passe.",
+  duelHintDeckOut: "La pioche est vide : tu peux poser des mots ou ajouter des lettres aux mots de la table. Si tu ne peux pas jouer, touche PASSER ; quand les deux passent à la suite, la partie se termine.",
+  duelHintNoMove: "La pioche est vide et tes tuiles ne permettent ni mot ni ajout. Touche PASSER : si l'adversaire ne peut pas jouer non plus, la partie se termine aussitôt.",
   duelMultiNote: "💡 Tu peux jouer plusieurs duels à la fois ; les parties en cours sont dans Mon profil → Mes parties en cours.",
   duelTakeOpp: "Prendre",
   duelTieTitle: "Match nul",

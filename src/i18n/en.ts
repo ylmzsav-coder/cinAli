@@ -80,6 +80,8 @@ const en: Messages = {
   duelPassAsk: "The deck is empty. Pass? Your turn ends.",
   duelHintMine: "Your turn: arrange your words and tap Open, or add letters to words on the table. No words? Draw a tile from the deck, then discard one.",
   duelHintDrew: "You drew a tile: open words if you like, then select a tile and tap Discard (or drag it there); your turn passes.",
+  duelHintDeckOut: "The deck is empty: you can lay words or add letters to words on the table. If you can't move, tap PASS; when both players pass in a row, the game ends.",
+  duelHintNoMove: "The deck is empty and your tiles can't make a word or an addition. Tap PASS: if your opponent can't move either, the game ends right away.",
   duelMultiNote: "💡 You can play several duels at once; unfinished ones are in My profile → My active games.",
   duelTakeOpp: "Take",
   duelTieTitle: "Draw",
