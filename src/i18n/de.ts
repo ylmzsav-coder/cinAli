@@ -637,7 +637,7 @@ const de: Messages = {
   ageTooYoung: "Word Okey ist nicht für Kinder unter {n} Jahren geeignet.",
   continue: "Weiter",
   vipClosedTag: "Bald",
-  vipClosedToast: "Der VIP-Raum ist vorübergehend geschlossen. Er öffnet wieder, sobald es mehr Spieler gibt.",
+  vipClosedToast: "Der VIP-Raum ist vorübergehend geschlossen.",
   rule_vipClosed: "VIP-Raum vorübergehend geschlossen: Er öffnet wieder, sobald es genug Spieler gibt. Solange er geschlossen ist, werden keine VIP-Abos verkauft.",
   vipAdultOnly: "Der Chat im VIP-Raum ist ab 18 Jahren.",
   badge_save: "{n} % günstiger",
