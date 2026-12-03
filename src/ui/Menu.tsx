@@ -297,20 +297,12 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Özel Oda (2 kişilik): rastgele oyuncu, arkadaş ya da bilgisayar */}
           {/* İlk sıra: VIP Oda ve Kelimelerin Kök Değeri (diğer düğmelerle aynı ebatta) */}
           <div className="hub-row">
-            {/* VIP Oda geçici olarak servis dışı: yerinde Kelime Düellosu */}
-            {vipRoomOpen() ? (
-              <button type="button" className="big vip-hub caylak-hub" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>
-                <span>👑 {t("vipShort")}</span>
-                <span className="sosyete-tags vip-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span><span className="chat-text">{t("vipVoiceTag")}</span></small></span>
-              </button>
-            ) : (
-              // VIP Oda hizmet dışıyken yerinde Kelime Düellosu (iki kişilik, süresiz puan oyunu)
+            {/* Kelime Düellosu (VIP Oda alt sıraya taşındı) */}
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
                 <span>⚔️ {t("duelTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_ENTRY} /> → <Chips amount={DUEL_PRIZE} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelResumeTag")}` : t("duelHubSub")}</small></span>
               </button>
-            )}
             {onWordNum && <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>}
           </div>
           {invite && onJoinInvite && (
