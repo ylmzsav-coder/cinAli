@@ -43,7 +43,7 @@ check("yönetici tanındı", (await Y.call("adminWhoAmI")).admin === true);
 await put("moderation/m1", { uid: { stringValue: K.uid }, name: { stringValue: "Kötü" }, text: { stringValue: "k0kain var" }, category: { stringValue: "drugs" },
   strikes: { integerValue: "1" }, tableId: { stringValue: "t1" }, ip: { stringValue: "1.2.3.4" }, status: { stringValue: "open" }, at: { timestampValue: now } });
 await put("chatLogs/c1", { uid: { stringValue: K.uid }, name: { stringValue: "Kötü" }, text: { stringValue: "selam" }, tableId: { stringValue: "t1" },
-  tableType: { stringValue: "vip2" }, ip: { stringValue: "1.2.3.4" }, at: { timestampValue: now } });
+  tableType: { stringValue: "usta" }, ip: { stringValue: "1.2.3.4" }, at: { timestampValue: now } });
 await put(`users/${K.uid}`, { name: { stringValue: "Kötü" }, modStrikes: { integerValue: "4" }, modReview: { booleanValue: true } });
 
 const ov = await Y.call("adminOverview");

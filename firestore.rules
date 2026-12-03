@@ -44,7 +44,7 @@ service cloud.firestore {
       // Hazır mesajlar ve emojiler: yalnızca masadaki oyuncular okur/yazar; serbest metin yok,
       // yalnızca izin verilen kimlikler (src/online/chat.ts ile aynı liste).
       match /chat/{msgId} {
-        // Hazır mesaj ve emoji her masada; serbest yazışma (kind "text") yalnızca sunucudan, VIP odada
+        // Hazır mesaj ve emoji her masada; serbest yazışma (kind "text") yalnızca sunucudan, sohbetli odalarda
         function seated() {
           return request.auth != null
             && request.auth.uid in get(/databases/$(database)/documents/tables/$(tableId)).data.uids;
@@ -62,14 +62,14 @@ service cloud.firestore {
                  "👋", "👌", "✌️", "🙏"]));
         allow update, delete: if false;
       }
-      // Sesli sohbet (VIP Oda ve Sosyete): bağlantı kurmak için teklif/cevap (SDP) ve ağ adayları (ICE).
+      // Sesli sohbet (Sosyete): bağlantı kurmak için teklif/cevap (SDP) ve ağ adayları (ICE).
       // Ses Firestore'dan geçmez (oyuncular arasında doğrudan). Yalnızca bu masalarda, masadaki
       // oyuncular okur; herkes yalnızca kendi belgelerini yazar.
       match /voice/{vuid} {
         function seatedVoice() {
           let tb = get(/databases/$(database)/documents/tables/$(tableId)).data;
           return request.auth != null && request.auth.uid in tb.uids
-            && tb.type in ["vip2", "vip2m", "vip2u", "usta", "usta2", "usta5", "ustaozel", "ustaozel2", "ustaozel5"];
+            && tb.type in ["usta", "usta2", "usta5", "ustaozel", "ustaozel2", "ustaozel5"];
         }
         allow read: if seatedVoice();
         allow write: if seatedVoice() && request.auth.uid == vuid

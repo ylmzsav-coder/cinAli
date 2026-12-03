@@ -5,7 +5,7 @@ import { connectFirestoreEmulator, doc, getDoc, getFirestore } from "firebase/fi
 import { connectFunctionsEmulator, getFunctions, httpsCallable } from "firebase/functions";
 let ok = true;
 const check = (l, c, x = "") => { console.log(`${c ? "✓" : "✗"} ${l}${x ? " — " + x : ""}`); if (!c) ok = false; };
-const want = { caylak: [100, 4], carli: [100, 4], carli2: [500, 4], carli3: [1000, 4], usta: [100, 4], usta2: [1000, 4], usta5: [5000, 4], ozel2: [100, 2], ozel2u: [1000, 2], ozel2b: [5000, 2], vip2: [100, 2] };
+const want = { caylak: [100, 4], carli: [100, 4], carli2: [500, 4], carli3: [1000, 4], usta: [100, 4], usta2: [1000, 4], usta5: [5000, 4], ozel2: [100, 2], ozel2u: [1000, 2], ozel2b: [5000, 2] };
 let k = 0;
 for (const [type, [entry, n]] of Object.entries(want)) {
   const app = initializeApp({ projectId: "demo-cinali", apiKey: "demo-key" }, "c" + k++);
@@ -17,7 +17,6 @@ for (const [type, [entry, n]] of Object.entries(want)) {
   await call("bootstrap", { name: "T" });
   await call("testPurchase", { chips: 15000, productId: "wordokey_cip_15k" });
   await call("testSetStats", { played: 9, won: 8 }); // Sosyete şartı: başarı oranı en az %76
-  if (type.startsWith("vip")) { await call("testSubscribeVip"); await call("heartbeat", { name: "T", adult: true }); }
   const bal = async () => (await getDoc(doc(db, "wallets", user.uid))).data().balance;
   const b0 = await bal();
   const j = await call("joinTable", { type, lang: "tr", name: "T" });

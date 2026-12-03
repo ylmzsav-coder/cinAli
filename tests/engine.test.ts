@@ -268,7 +268,7 @@ import { TABLES, payout, tableById, winnerPrize } from "../src/economy/tables";
 describe("çip ödemesi (ıstakayı ilk bitiren kazanır)", () => {
   const t = tableById("caylak")!; // Çayhane 100: giriş 100, birinciye 400
   it("giriş 100, birinci 300 çip alır", () => {
-    expect(TABLES.filter((x) => !x.vip).map((x) => x.id)).toEqual(["caylak25", "caylak50", "caylak", "carli", "carli2", "carli3", "usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
+    expect(TABLES.map((x) => x.id)).toEqual(["caylak25", "caylak50", "caylak", "carli", "carli2", "carli3", "usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
     const ozel = TABLES.find((x) => x.id === "ozel2")!;
     expect([ozel.players, ozel.entry, winnerPrize(ozel)]).toEqual([2, 100, 200]);
     const usta = TABLES.find((x) => x.id === "usta")!;
@@ -277,10 +277,6 @@ describe("çip ödemesi (ıstakayı ilk bitiren kazanır)", () => {
     const s2 = TABLES.find((x) => x.id === "usta2")!, s5 = TABLES.find((x) => x.id === "usta5")!;
     expect([s2.entry, winnerPrize(s2), s2.players ?? 4]).toEqual([1000, 4000, 4]);
     expect([s5.entry, winnerPrize(s5), s5.players ?? 4]).toEqual([5000, 20000, 4]);
-    const vip = TABLES.find((x) => x.vip)!;
-    expect(vip.players).toBe(2);
-    expect(vip.entry).toBe(100);
-    expect(winnerPrize(vip)).toBe(200);
     expect(t.entry).toBe(100);
     expect(winnerPrize(t)).toBe(400);
     expect(payout(t, [0], 0, 0)).toBe(400);
@@ -455,9 +451,8 @@ describe("iki harfli kelimeler", () => {
   });
   it("Sosyete (en az 3 harf): iki harfli kelime ne açılışta ne sonra geçerli", () => {
     // İki harfli kelime yalnızca Çayhane (ve masasız Pratik) oyununda geçerli
-    expect(TABLES.filter((x) => x.minWord === 3).map((x) => x.id)).toEqual(["carli", "carli2", "carli3", "usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b", "vip2"]);
+    expect(TABLES.filter((x) => x.minWord === 3).map((x) => x.id)).toEqual(["carli", "carli2", "carli3", "usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
     expect(TABLES.filter((x) => !x.minWord).map((x) => x.id)).toEqual(["caylak25", "caylak50", "caylak"]);
-    for (const id of ["vip2m", "vip2u"]) expect(tableById(id)?.minWord, id).toBe(3);
     const pro = { ...base, minWord: 3 };
     const kalem = tiles("KALEM"), cay = tiles("ÇAY"), tuz = tiles("TUZ"), ek = tiles("EK"), at = tiles("AT"), b = t("B");
     const s = rig(pro, [...kalem, ...cay, ...tuz, ...ek, ...at, b]);
@@ -529,8 +524,8 @@ describe("iki harfli kelimeler", () => {
       expect(o.table.map((w) => w.tiles.map((x) => x.letter).join("")).sort(), id).toEqual(["AT", "EK", "KALEM", "KARA", "KUZU", "SÜT"]);
     }
   });
-  it("VIP ve Teke Tek: iki harfli kelime ne açılışta ne sonra geçerli; 3 ve 4 harfli geçerli", () => {
-    for (const id of ["vip2", "ozel2", "ozel2u", "ozel2b"]) {
+  it("Teke Tek: iki harfli kelime ne açılışta ne sonra geçerli; 3 ve 4 harfli geçerli", () => {
+    for (const id of ["ozel2", "ozel2u", "ozel2b"]) {
       const cfg = TABLES.find((x) => x.id === id)!;
       const g = newGame(["A", "B"], [false, true], 1, 5, cfg.minWord);
       expect(g.minWord, id).toBe(3);
@@ -764,10 +759,10 @@ describe("işleme (yerdeki kelimeye harf ekleme) denetimi", () => {
 });
 
 describe("bütün masaların giriş ve ödülleri", () => {
-  it("VIP, Teke Tek, Sosyete, Çayhane: giriş, bitirene ödül, kaybedene 0", () => {
+  it("Teke Tek, Sosyete, Çarli, Çayhane: giriş, bitirene ödül, kaybedene 0", () => {
     const want: Record<string, [number, number, number]> = {
       caylak25: [25, 100, 4], caylak50: [50, 200, 4], caylak: [100, 400, 4], carli: [100, 400, 4], carli2: [500, 2000, 4], carli3: [1000, 4000, 4], usta: [100, 400, 4], usta2: [1000, 4000, 4], usta5: [5000, 20000, 4],
-      ozel2: [100, 200, 2], ozel2u: [1000, 2000, 2], ozel2b: [5000, 10000, 2], vip2: [100, 200, 2],
+      ozel2: [100, 200, 2], ozel2u: [1000, 2000, 2], ozel2b: [5000, 10000, 2],
     };
     expect(TABLES.map((x) => x.id).sort()).toEqual(Object.keys(want).sort());
     for (const tb of TABLES) {
@@ -792,7 +787,7 @@ describe("kimse bitiremedi (deste bitti)", () => {
 
 import { CARLI_MIN_RATE, SOSYETE_MIN_RATE, TEKE_TEK_MIN_RATE, isChatType, rateAllows, allowedTierTables, turnSecondsFor as turnFor } from "../src/economy/tables";
 describe("Sosyete giriş şartı (başarı oranı)", () => {
-  it("Sosyete %76, Fifty Cent %50, Çarli %31; üst sınır: kendi seviyesi ve bir alt grup; VIP'te şart yok", () => {
+  it("Sosyete %76, Fifty Cent %50, Çarli %31; üst sınır: kendi seviyesi ve bir alt grup", () => {
     expect(SOSYETE_MIN_RATE).toBe(76);
     expect(TEKE_TEK_MIN_RATE).toBe(50);
     expect(CARLI_MIN_RATE).toBe(31);
@@ -800,9 +795,9 @@ describe("Sosyete giriş şartı (başarı oranı)", () => {
     // Alt sınır (masanın şartı) ve üst sınır (oyuncu kendi seviyesinde ve bir alt grupta oynar)
     for (const tb of TABLES) {
       const pro = tb.id.startsWith("usta"), teke = tb.id.startsWith("ozel"), carli = tb.id.startsWith("carli"), cay = tb.id.startsWith("caylak");
-      expect(rateAllows(tb, 100), tb.id).toBe(!carli && !cay); // Sosyete oyuncusu: Sosyete, Fifty Cent (ve VIP)
+      expect(rateAllows(tb, 100), tb.id).toBe(!carli && !cay); // Sosyete oyuncusu: Sosyete, Fifty Cent
       expect(rateAllows(tb, 76), tb.id).toBe(!carli && !cay);
-      expect(rateAllows(tb, 75), tb.id).toBe(!pro && !cay); // Fifty Cent oyuncusu: Fifty Cent, Çarli (ve VIP)
+      expect(rateAllows(tb, 75), tb.id).toBe(!pro && !cay); // Fifty Cent oyuncusu: Fifty Cent, Çarli
       expect(rateAllows(tb, 50), tb.id).toBe(!pro && !cay);
       expect(rateAllows(tb, 49), tb.id).toBe(!pro && !teke); // Çarli oyuncusu: Çarli, Çayhane
       expect(rateAllows(tb, 31), tb.id).toBe(!pro && !teke);
@@ -826,8 +821,8 @@ describe("Sosyete giriş şartı (başarı oranı)", () => {
       expect([tb.players ?? 4, tb.minWord, isChatType(id), turnFor(tb)], id).toEqual([4, 3, false, 47]);
     }
   });
-  it("serbest sohbet VIP (ücretli), Sosyete ve Fifty Cent'te (ücretsiz); Çayhane ve Çarli'de yok", () => {
-    expect(TABLES.filter((x) => isChatType(x.id)).map((x) => x.id)).toEqual(["usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b", "vip2"]);
+  it("serbest sohbet Sosyete ve Fifty Cent'te (ücretsiz); Çayhane ve Çarli'de yok", () => {
+    expect(TABLES.filter((x) => isChatType(x.id)).map((x) => x.id)).toEqual(["usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
   });
 });
 
@@ -850,7 +845,7 @@ describe("başarı oranı (sunucu ve cihaz aynı kural)", () => {
 
 import { turnSecondsFor } from "../src/economy/tables";
 describe("hamle süresi", () => {
-  it("bütün masalarda (VIP dahil) hamle süresi 47 sn", () => {
+  it("bütün masalarda hamle süresi 47 sn", () => {
     for (const tb of TABLES) expect(turnSecondsFor(tb), tb.id).toBe(47);
   });
 });

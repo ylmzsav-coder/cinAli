@@ -32,15 +32,14 @@ async function fresh(browser, device, opts = {}) {
     localStorage.clear();
     localStorage.setItem("wordokey.account", '{"method":"guest"}');
     localStorage.setItem("wordokey.birthYear", "1980");
-    localStorage.setItem("wordokey.vipOpen", "1");
-    localStorage.setItem("wordokey.vipTerms", "2026-12-01"); localStorage.setItem("wordokey.vipOpen", "1");
+    localStorage.setItem("wordokey.chatTerms", "2026-12-01");
     localStorage.setItem("wordokey.welcomeSeen", "1");
     localStorage.setItem("wordokey.news.words3", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
-    localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: o.lang || "tr", gameLang: o.lang || "tr", music: false, sound: false, gender: "erkek", speed: "hizli" }));
+    localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: o.lang || "tr", gameLang: o.lang || "tr", music: false, sound: false, speed: "hizli" }));
     // Başarı oranı (Sosyete şartı %76): varsayılan 10 oyunda 9 galibiyet (%90)
     localStorage.setItem("wordokey.stats", JSON.stringify({ gamesPlayed: o.played ?? 10, gamesWon: o.won ?? 9, gamesLost: (o.played ?? 10) - (o.won ?? 9) }));
-    localStorage.setItem("cinali.wallet", JSON.stringify({ balance: o.balance ?? 50000, vipUntil: o.vip === false ? null : Date.now() + 864e5 * 5, lastDaily: new Date().toISOString().slice(0, 10) }));
+    localStorage.setItem("cinali.wallet", JSON.stringify({ balance: o.balance ?? 50000, lastDaily: new Date().toISOString().slice(0, 10) }));
   }, opts);
   await p.reload();
   await p.locator(".splash-hit").tap();
@@ -76,15 +75,14 @@ async function topbarOverlaps(p) {
 }
 
 const TABLES = [
-  { name: "Çayhane", entry: 100, prize: 400, n: 4, open: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 300); if (!(await p.locator(".cayhane-lobby").count())) throw new Error("Çayhane lobisi açılmadı: " + (await p.evaluate(() => { const h = document.querySelector(".cayhane-hub"); if (!h) return "düğme yok"; const r = h.getBoundingClientRect(); const t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return `düğme ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)}, ekran ${innerWidth}x${innerHeight}, ortadaki: ${t ? t.tagName + "." + t.className : "yok"}, açık: ${[...document.querySelectorAll(".page, .modal, [role=dialog], .overlay")].map((x) => x.className).join(" | ")}`; }))); await p.locator(".cayhane-lobby .vip-stake button").nth(2).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } },
-  ...[0, 1].map((i) => ({ name: `Çayhane ${[25, 50][i]}`, entry: [25, 50][i], prize: [100, 200][i], n: 4, open: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 300); await p.locator(".cayhane-lobby .vip-stake button").nth(i).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
-  ...[0, 1, 2].map((i) => ({ name: `Çarli ${[100, 500, 1000][i]}`, entry: [100, 500, 1000][i], prize: [400, 2000, 4000][i], n: 4, open: async (p) => { await p.locator(".carli-hub").tap(); await W(p, 300); await p.locator(".carli-lobby .vip-stake button").nth(i).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
-  ...[0, 1, 2].map((i) => ({ name: `Sosyete ${[100, 1000, 5000][i]}`, entry: [100, 1000, 5000][i], prize: [400, 4000, 20000][i], n: 4, open: async (p) => { await p.locator(".usta-hub").tap(); await W(p, 300); await p.locator(".sosyete-lobby .vip-stake button").nth(i).tap(); await p.locator(".sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
+  { name: "Çayhane", entry: 100, prize: 400, n: 4, open: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 300); if (!(await p.locator(".cayhane-lobby").count())) throw new Error("Çayhane lobisi açılmadı: " + (await p.evaluate(() => { const h = document.querySelector(".cayhane-hub"); if (!h) return "düğme yok"; const r = h.getBoundingClientRect(); const t = document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2); return `düğme ${Math.round(r.x)},${Math.round(r.y)} ${Math.round(r.width)}x${Math.round(r.height)}, ekran ${innerWidth}x${innerHeight}, ortadaki: ${t ? t.tagName + "." + t.className : "yok"}, açık: ${[...document.querySelectorAll(".page, .modal, [role=dialog], .overlay")].map((x) => x.className).join(" | ")}`; }))); await p.locator(".cayhane-lobby .room-stake button").nth(2).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } },
+  ...[0, 1].map((i) => ({ name: `Çayhane ${[25, 50][i]}`, entry: [25, 50][i], prize: [100, 200][i], n: 4, open: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 300); await p.locator(".cayhane-lobby .room-stake button").nth(i).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
+  ...[0, 1, 2].map((i) => ({ name: `Çarli ${[100, 500, 1000][i]}`, entry: [100, 500, 1000][i], prize: [400, 2000, 4000][i], n: 4, open: async (p) => { await p.locator(".carli-hub").tap(); await W(p, 300); await p.locator(".carli-lobby .room-stake button").nth(i).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
+  ...[0, 1, 2].map((i) => ({ name: `Sosyete ${[100, 1000, 5000][i]}`, entry: [100, 1000, 5000][i], prize: [400, 4000, 20000][i], n: 4, open: async (p) => { await p.locator(".usta-hub").tap(); await W(p, 300); await p.locator(".sosyete-lobby .room-stake button").nth(i).tap(); await p.locator(".sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
   ...[0, 1, 2].map((i) => ({ name: `Fifty Cent ${[100, 1000, 5000][i]}`, entry: [100, 1000, 5000][i], prize: [200, 2000, 10000][i], n: 2, open: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 300); await p.locator(".ozel-stake button").nth(i).tap(); await p.locator(".two-choices button").nth(2).tap(); } })),
-  { name: "VIP", entry: 100, prize: 200, n: 2, open: async (p) => { await p.locator(".vip-hub").tap(); await W(p, 300); await p.locator(".two-choices button").nth(2).tap(); } },
 ];
 // Seviye sınırı: oyuncu kendi seviyesinde ve bir alt grupta oynar. Masayı açmadan önce başarı oranı o masaya uygun
-// yapılır (Çayhane %20, Çarli %40, Fifty Cent %60, Sosyete %90; VIP herkese açık)
+// yapılır (Çayhane %20, Çarli %40, Fifty Cent %60, Sosyete %90)
 const RATE_FOR = (name) => (name.startsWith("Çayhane") ? [10, 2, 0] : name.startsWith("Çarli") ? [10, 4, 1] : name.startsWith("Fifty") ? [10, 6, 2] : name.startsWith("Sosyete") ? [10, 9, 3] : null);
 for (const tb of TABLES) {
   const open = tb.open, r = RATE_FOR(tb.name);
@@ -332,8 +330,6 @@ for (const tb of TABLES) {
     check("menüde geri tuşu kapatma onayı sorar", (await p.locator(".quit-modal").count()) === 1);
     await p.locator(".quit-modal button:not(.danger)").tap();
     await p.evaluate(() => { localStorage.setItem("wordokey.birthYear", "2010"); }); await p.reload(); await W(p, 500); if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap(); await W(p, 400);
-    await p.locator(".vip-hub").tap(); await W(p, 300);
-    check("18 yaş altı VIP odaya giremez", (await p.locator(".vip-lobby").count()) === 0);
     await p.evaluate(() => { localStorage.setItem("wordokey.birthYear", "2016"); localStorage.removeItem("wordokey.account"); sessionStorage.clear(); }); await p.reload(); await W(p, 500);
     await p.locator(".login-guest").tap(); await W(p, 300);
     check("15 yaş altı oyuna giremez", (await p.locator(".age-gate").count()) === 1 && (await p.locator(".hub-right").count()) === 0);
@@ -373,20 +369,13 @@ for (const tb of TABLES) {
   {
     const p = await fresh(browser, "Pixel 7 landscape");
     const pick = (n) => TABLES.find((x) => x.name === n);
-    for (const d of half5[0] ? ["Pixel 7 landscape", "iPhone SE landscape", "Galaxy S8 landscape"] : []) {
-      const q = await fresh(browser, d);
-      await q.locator(".vip-hub").tap(); await W(q, 400);
-      const r = await q.evaluate(() => { const g = (s) => document.querySelector(s).getBoundingClientRect(); const a = g(".vip-search-seat"), i = g(".lobby-info"), m = g(".lobby-me"); return { top: i.top - a.bottom, bot: m.top - i.bottom, note: !!document.querySelector(".vip-opp-note") }; });
-      check(`VIP lobi (${d}): "rakip VIP olmak zorunda değil" notu var, başlık ve oyuncu rozetiyle çakışmıyor`, r.note && r.top >= 0 && r.bot >= 0, JSON.stringify(r));
-      await q.context().close();
-    }
 
     const WORDS = [["EK", 20], ["SÜT", 72], ["KUZU", 93], ["KALEM", 52], ["GÜNEŞ", 80], ["ŞİMŞEK", 94], ["BALİNA", 48], ["OKYANUS", 125], ["KİTAPÇI", 86], ["ÖĞRETMEN", 118], ["ÇALIŞKAN", 86], ["GÜLÜMSEME", 141], ["ÇAMAŞIRCI", 91], ["KZAL", null]];
     // İki harfli kelime yalnızca Çayhane ve Pratik (çipsiz) masada geçerli
     const pratik = { name: "Pratik", open: async (p) => { await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".page .primary.big").last().tap(); } };
-    const all = [pick("VIP"), pick("Fifty Cent 100"), pick("Fifty Cent 1000"), pick("Fifty Cent 5000"), pick("Çayhane 25"), pick("Çayhane 50"), pick("Çayhane"), pratik, pick("Çarli 100"), pick("Çarli 500"), pick("Çarli 1000"), pick("Sosyete 100"), pick("Sosyete 1000"), pick("Sosyete 5000")];
-    // 5: ilk dört masa, 5b: sonraki dört, 5c: sonraki üç, 5d: son üç (CI'da dört parça aynı anda)
-    for (const tb of all.filter((_, i) => half5[i < 4 ? 0 : i < 8 ? 1 : i < 11 ? 2 : 3])) {
+    const all = [pick("Fifty Cent 100"), pick("Fifty Cent 1000"), pick("Fifty Cent 5000"), pick("Çayhane 25"), pick("Çayhane 50"), pick("Çayhane"), pratik, pick("Çarli 100"), pick("Çarli 500"), pick("Çarli 1000"), pick("Sosyete 100"), pick("Sosyete 1000"), pick("Sosyete 5000")];
+    // 5: ilk üç masa, 5b: sonraki dört, 5c: sonraki üç, 5d: son üç (CI'da dört parça aynı anda)
+    for (const tb of all.filter((_, i) => half5[i < 3 ? 0 : i < 7 ? 1 : i < 10 ? 2 : 3])) {
       const pro = !(tb.name.startsWith("Çayhane") || tb.name === "Pratik");
       for (const [word, value] of WORDS) {
         // Art arda açılıp bırakılan oyunlar oranı düşürür; Sosyete (%76) şartı için oran yenilenir
@@ -687,12 +676,12 @@ for (const tb of TABLES) {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 0, won: 0 });
       const sub = (await h.locator(".cayhane-hub .caylak-sub").innerText()).replace(/\s+/g, " ");
       await h.locator(".cayhane-hub").tap(); await W(h, 400);
-      const opts = (await h.locator(".cayhane-lobby .vip-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim());
+      const opts = (await h.locator(".cayhane-lobby .room-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim());
       const fit = await h.evaluate(() => { const r = document.querySelector(".cayhane-lobby .lobby-info").getBoundingClientRect(); return r.right <= innerWidth && r.bottom <= innerHeight; });
       check("Çayhane menüde 'Giriş 25 – 100'; lobide 25→100, 50→200, 100→400 (yeni oyuncu da oturabilir)", /25.*100/.test(sub) && opts.length === 3 && /25.*100/.test(opts[0]) && /50.*200/.test(opts[1]) && /100.*400/.test(opts[2]) && fit && (await h.locator(".cayhane-lobby .sosyete-sit").count()) === 1, JSON.stringify({ sub, opts, fit }));
       await h.context().close();
     }
-    // Arkadaşla oyna yalnızca VIP Oda, Sosyete ve Fifty Cent'te: Çayhane ve Çarli bekleme masasında davet yok
+    // Arkadaşla oyna yalnızca Sosyete ve Fifty Cent'te: Çayhane ve Çarli bekleme masasında davet yok
     // (9 oyunda %67: yeni oyuncu koruması sayesinde Çayhane, Çarli ve Fifty Cent'in üçüne de oturabilir)
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 9, won: 6 });
@@ -764,21 +753,13 @@ for (const tb of TABLES) {
       check("12 saat dolunca düğmeye basmadan kumbaraya 100 çip yüklendi (10 → 110), '4 oyun hakkın var' bildirimi", r.bal === 110 && /100 çip yüklendi/.test(r.toast) && /4 oyun/.test(r.toast) && !r.button, JSON.stringify(r));
       await h.context().close();
     }
-    // VIP üyelik fiyatı: haftalık 399 ₺ (mağaza kartı ve otomatik yenileme notu)
-    {
-      const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 9 });
-      await h.locator(".kumbara-balance").tap(); await W(h, 600);
-      const txt = await h.evaluate(() => document.body.innerText);
-      check("VIP üyelik haftalık ₺ 399 (eski ₺ 299 yok)", /₺ 399/.test(txt) && !/₺ 299(?![,.]\d)/.test(txt) && /399 \/ hafta/.test(txt), (txt.match(/[^\n]*399[^\n]*/g) || []).slice(0, 2).join(" | "));
-      await h.context().close();
-    }
     // Sosyete simgesi: kırmızı kuşaksız siyah silindir şapka (özgün SVG); menüdeki düğmede ve lobide; araba hiçbir yerde yok
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 9 });
       const btn = await h.evaluate(() => ({ hat: !!document.querySelector(".usta-hub .top-hat-icon") && !document.querySelector(".usta-hub").textContent.includes("🎩"), car: !!document.querySelector(".usta-hub .car-icon") || document.querySelector(".usta-hub").textContent.includes("🚘") }));
       await h.locator(".usta-hub").tap(); await W(h, 400);
-      const lobby = (await h.locator(".sosyete-lobby .vip-search-seat").innerText().catch(() => ""));
-      const lobbyHat = await h.locator(".sosyete-lobby .vip-search-seat .top-hat-icon").count();
+      const lobby = (await h.locator(".sosyete-lobby .room-seat").innerText().catch(() => ""));
+      const lobbyHat = await h.locator(".sosyete-lobby .room-seat .top-hat-icon").count();
       check("Sosyete düğmesinde ve lobisinde siyah silindir şapka (kırmızı kuşaksız çizim), araba yok", btn.hat && !btn.car && lobbyHat === 1 && !lobby.includes("🎩") && !lobby.includes("🚘"), JSON.stringify({ btn, lobby, lobbyHat }));
       await h.locator(".leave-round").tap(); await W(h, 300);
       const pos = await h.evaluate(() => { const b = document.querySelector(".usta-hub").getBoundingClientRect(); const c = (q) => { const r = document.querySelector(q).getBoundingClientRect(); return Math.round(r.left + r.width / 2 - (b.left + b.width / 2)); }; return { chatText: c(".usta-hub .chat-text"), name: c(".usta-hub .sosyete-name") }; });
@@ -814,11 +795,11 @@ for (const tb of TABLES) {
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
       const tag = await h.locator(".ozel-hub .chat-tag").innerText().catch(() => "");
-      await h.evaluate(() => localStorage.removeItem("wordokey.vipTerms"));
+      await h.evaluate(() => localStorage.removeItem("wordokey.chatTerms"));
       await h.locator(".ozel-hub").tap(); await W(h, 400);
-      const rules = await h.locator(".vip-terms").innerText().catch(() => "");
-      await h.locator(".vip-terms .primary").tap().catch(() => {}); await W(h, 400);
-      const lobbyTag = await h.locator(".vip-chat-tag").innerText().catch(() => "");
+      const rules = await h.locator(".chat-terms").innerText().catch(() => "");
+      await h.locator(".chat-terms .primary").tap().catch(() => {}); await W(h, 400);
+      const lobbyTag = await h.locator(".room-tag").innerText().catch(() => "");
       check("Fifty Cent: menüde 'Ücretsiz sohbet' etiketi, ilk girişte sohbet kuralları, lobide 'Sohbetli oyun'", /ÜCRETSİZ SOHBET|Ücretsiz sohbet/.test(tag) && /Fifty Cent sohbet kuralları/.test(rules) && /Sohbetli oyun/.test(lobbyTag), JSON.stringify({ tag, rules: rules.slice(0, 40), lobbyTag }));
       await h.context().close();
     }
@@ -909,7 +890,7 @@ for (const tb of TABLES) {
     for (const d of ["iPhone SE landscape", "Galaxy S8 landscape"]) {
       const q = await fresh(browser, d, { played: 12, won: 7 });
       await q.locator(".usta-hub").tap(); await W(q, 400);
-      const r = await q.evaluate(() => { const g = (x) => document.querySelector(x).getBoundingClientRect(); const i = g(".lobby-info"), h = g(".vip-search-seat"), m = g(".lobby-me"); return { top: i.top - h.bottom, bot: m.top - i.bottom }; });
+      const r = await q.evaluate(() => { const g = (x) => document.querySelector(x).getBoundingClientRect(); const i = g(".lobby-info"), h = g(".room-seat"), m = g(".lobby-me"); return { top: i.top - h.bottom, bot: m.top - i.bottom }; });
       check(`Sosyete uyarısı (${d}): başlık ve oyuncu rozetiyle çakışmıyor`, r.top >= 0 && r.bot >= 0, JSON.stringify(r));
       await q.context().close();
     }
@@ -943,7 +924,7 @@ for (const tb of TABLES) {
   for (const d of ["iPhone SE landscape", "Galaxy S8 landscape"]) {
     const q = await fresh(browser, d, { played: 100, won: 49 });
     await q.locator(".ozel-hub").tap(); await W(q, 400);
-    const r = await q.evaluate(() => { const g = (x) => document.querySelector(x).getBoundingClientRect(); const i = g(".ozel-lobby .lobby-info"), h = g(".ozel-lobby .vip-search-seat"), m = g(".ozel-lobby .lobby-me"); return { top: i.top - h.bottom, bot: m.top - i.bottom }; });
+    const r = await q.evaluate(() => { const g = (x) => document.querySelector(x).getBoundingClientRect(); const i = g(".ozel-lobby .lobby-info"), h = g(".ozel-lobby .room-seat"), m = g(".ozel-lobby .lobby-me"); return { top: i.top - h.bottom, bot: m.top - i.bottom }; });
     check(`Fifty Cent uyarısı (${d}): başlık ve oyuncu rozetiyle çakışmıyor`, r.top >= 0 && r.bot >= 0, JSON.stringify(r));
     await q.context().close();
   }
@@ -980,7 +961,7 @@ for (const tb of TABLES) {
   for (const d of ["iPhone SE landscape", "Galaxy S8 landscape"]) {
     const q = await fresh(browser, d, { played: 10, won: 3 });
     await q.locator(".carli-hub").tap(); await W(q, 400);
-    const r = await q.evaluate(() => { const g = (x) => document.querySelector(x).getBoundingClientRect(); const i = g(".carli-lobby .lobby-info"), h = g(".carli-lobby .vip-search-seat"), m = g(".carli-lobby .lobby-me"); return { top: i.top - h.bottom, bot: m.top - i.bottom }; });
+    const r = await q.evaluate(() => { const g = (x) => document.querySelector(x).getBoundingClientRect(); const i = g(".carli-lobby .lobby-info"), h = g(".carli-lobby .room-seat"), m = g(".carli-lobby .lobby-me"); return { top: i.top - h.bottom, bot: m.top - i.bottom }; });
     check(`Çarli uyarısı (${d}): başlık ve oyuncu rozetiyle çakışmıyor`, r.top >= 0 && r.bot >= 0, JSON.stringify(r));
     await q.context().close();
   }
@@ -1006,11 +987,11 @@ for (const tb of TABLES) {
   {
     // Yetişkin: ilk girişte sohbet kuralları onayı; oyunda serbest yazı kutusu
     const p = await fresh(browser, "Pixel 7 landscape");
-    await p.evaluate(() => localStorage.removeItem("wordokey.vipTerms"));
+    await p.evaluate(() => localStorage.removeItem("wordokey.chatTerms"));
     await p.locator(".usta-hub").tap(); await W(p, 400);
-    check("Sosyete ilk girişte sohbet kuralları penceresi", (await p.locator(".vip-terms").count()) === 1 && /Sosyete/.test(await p.locator(".vip-terms h3").innerText()));
-    await p.locator(".vip-terms .primary").tap(); await W(p, 300);
-    check("lobide 'Sohbetli oyun · ücretsiz' etiketi", /Sohbetli oyun/.test(await p.locator(".sosyete-lobby .vip-chat-tag").innerText().catch(() => "")));
+    check("Sosyete ilk girişte sohbet kuralları penceresi", (await p.locator(".chat-terms").count()) === 1 && /Sosyete/.test(await p.locator(".chat-terms h3").innerText()));
+    await p.locator(".chat-terms .primary").tap(); await W(p, 300);
+    check("lobide 'Sohbetli oyun · ücretsiz' etiketi", /Sohbetli oyun/.test(await p.locator(".sosyete-lobby .room-tag").innerText().catch(() => "")));
     await p.locator(".sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); await W(p, 1500);
     await p.locator(".chat-room-btn").first().tap(); await W(p, 400);
     check("Sosyete oyununda serbest yazı kutusu var (yetişkin)", (await p.locator(".chat-panel input, .chat-text input, input[type=text]").count()) > 0);
@@ -1032,15 +1013,6 @@ for (const tb of TABLES) {
       check(`${tb.name}: serbest yazı kutusu yok`, (await q.locator("input[type=text]").count()) === 0);
       await q.context().close();
     }
-    // VIP Oda: yazı kutusu ve emoji var, hazır mesaj yok (ayrıca çevrimiçi rakiple sesli sohbet)
-    {
-      const q = await fresh(browser, "Pixel 7 landscape");
-      await TABLES.find((x) => x.name === "VIP").open(q); await W(q, 1500);
-      if (await q.locator(".vip-terms .primary").count()) { await q.locator(".vip-terms .primary").tap(); await W(q, 300); }
-      await q.locator(".chat-room-btn").first().tap().catch(() => {}); await W(q, 400);
-      check("VIP: yazılı sohbet kutusu var, emoji var, hazır mesaj yok", (await q.locator(".chat-input input").count()) === 1 && (await q.locator(".chat-emojis button").count()) > 0 && (await q.locator(".chat-msgs").count()) === 0);
-      await q.context().close();
-    }
     // 18 yaş altı: Sosyete'de oynar ama yazamaz
     const m = await fresh(browser, "Pixel 7 landscape");
     await m.evaluate(() => localStorage.setItem("wordokey.birthYear", "2012")); await m.reload(); await W(m, 600);
@@ -1054,19 +1026,19 @@ for (const tb of TABLES) {
   }
 
   if (want("9")) {
-  console.log("\n== 9. Hamle süresi: bütün masalarda (VIP dahil) 47 sn");
-  for (const [name, secs] of [["Çayhane 25", 47], ["Çayhane 50", 47], ["Çayhane", 47], ["Çarli 100", 47], ["Çarli 500", 47], ["Çarli 1000", 47], ["Fifty Cent 100", 47], ["Fifty Cent 1000", 47], ["Fifty Cent 5000", 47], ["Sosyete 100", 47], ["Sosyete 1000", 47], ["Sosyete 5000", 47], ["VIP", 47]]) {
+  console.log("\n== 9. Hamle süresi: bütün masalarda 47 sn");
+  for (const [name, secs] of [["Çayhane 25", 47], ["Çayhane 50", 47], ["Çayhane", 47], ["Çarli 100", 47], ["Çarli 500", 47], ["Çarli 1000", 47], ["Fifty Cent 100", 47], ["Fifty Cent 1000", 47], ["Fifty Cent 5000", 47], ["Sosyete 100", 47], ["Sosyete 1000", 47], ["Sosyete 5000", 47]]) {
     const ctx = await browser.newContext({ ...devices["Pixel 7 landscape"] });
     const p = await ctx.newPage(); p.errors = []; p.on("pageerror", (e) => p.errors.push(e.message));
     await p.clock.install();
     await p.goto(BASE);
     await p.evaluate(() => {
       localStorage.clear();
-      localStorage.setItem("wordokey.news.words3", "1"); localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980"); localStorage.setItem("wordokey.vipTerms", "2026-12-01"); localStorage.setItem("wordokey.vipOpen", "1"); localStorage.setItem("wordokey.welcomeSeen", "1");
+      localStorage.setItem("wordokey.news.words3", "1"); localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980"); localStorage.setItem("wordokey.chatTerms", "2026-12-01"); localStorage.setItem("wordokey.welcomeSeen", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
       localStorage.setItem("wordokey.stats", JSON.stringify({ gamesPlayed: 10, gamesWon: 9, gamesLost: 1 }));
-      localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: "tr", gameLang: "tr", music: false, sound: false, gender: "erkek" }));
-      localStorage.setItem("cinali.wallet", JSON.stringify({ balance: 50000, vipUntil: Date.now() + 864e5 * 5, lastDaily: new Date().toISOString().slice(0, 10) }));
+      localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: "tr", gameLang: "tr", music: false, sound: false }));
+      localStorage.setItem("cinali.wallet", JSON.stringify({ balance: 50000, lastDaily: new Date().toISOString().slice(0, 10) }));
     });
     await p.reload(); await p.clock.runFor(900); if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap(); await p.clock.runFor(400);
     await TABLES.find((x) => x.name === name).open(p); await p.clock.runFor(1200);

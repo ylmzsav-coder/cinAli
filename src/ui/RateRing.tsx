@@ -23,7 +23,7 @@ export function RateRing({ rate, size = 96 }: { rate: number; size?: number }) {
 
 /** Oyuncunun seviyesi: yalnızca masa adı (Çayhane, Çarli, Fifty Cent, Sosyete). */
 export function tierName(rate: number): string {
-  return t(`table_${rateTier(rate).tier.table}` as "table_vip");
+  return t(`table_${rateTier(rate).tier.table}` as "table_caylak");
 }
 
 /** Profil kartı: halka, seviye adı ve bir üst seviyeye ne kadar kaldığı. */
@@ -37,7 +37,7 @@ export function RateCard({ rate, won, played }: { rate: number; won: number; pla
       <div className="rate-card-games muted small">{t("tierGames", { won, played })}</div>
       <p className="rate-card-hint">
         {next
-          ? t("tierNext", { room: t(`table_${next.table}` as "table_vip"), need: next.min, left: next.min - rate })
+          ? t("tierNext", { room: t(`table_${next.table}` as "table_caylak"), need: next.min, left: next.min - rate })
           : t("tierTop")}
       </p>
     </div>

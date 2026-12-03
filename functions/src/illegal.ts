@@ -1,5 +1,5 @@
 /**
- * Yasa dışı içerik filtresi (VIP odadaki serbest sohbet için).
+ * Yasa dışı içerik filtresi (sohbetli odalardaki serbest yazışma için).
  *
  * Engellenen konular: uyuşturucu, silah, yasa dışı bahis/kumar, satış/alım-satım
  * teklifleri ve iletişim/ödeme bilgisi paylaşımı (telefon, IBAN, Telegram, WhatsApp...).

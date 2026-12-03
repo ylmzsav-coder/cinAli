@@ -30,7 +30,7 @@ const exists = async (path) => (await fetch(`${BASE}/${path}`, { headers: owner 
 const A = await client("Ali"), B = await client("Bea");
 await A.call("sendFriendRequest", { targetUid: B.uid });
 await B.call("sendFriendRequest", { targetUid: A.uid });
-// Arkadaşla oyun yalnızca VIP Oda, Fifty Cent ve Sosyete Özel'de (Fifty Cent: başarı oranı %50+)
+// Arkadaşla oyun yalnızca Fifty Cent ve Sosyete Özel'de (Fifty Cent: başarı oranı %50+)
 await A.call("testSetStats", { played: 10, won: 9 });
 for (const type of ["caylak", "carli", "usta"]) {
   check(`${type} masasında arkadaşla özel masa açılamaz`, (await errCode(A.call("createPrivateTable", { type, lang: "tr", name: "Ali" }))) === "badRequest");
@@ -56,9 +56,8 @@ check("kumbara silindi", !(await exists(`wallets/${A.uid}`)));
 check("arkadaşlık alt koleksiyonu silindi", !(await exists(`users/${A.uid}/friends/${B.uid}`)));
 check("Bea'nın listesinden çıktı", (await B.call("friendsStatus")).friends.every((f) => f.uid !== A.uid));
 check("silme kaydı tutuldu", await exists(`deletedAccounts/${A.uid}`));
-// Yaş kapısı: 18 yaşından küçük beyanı VIP Oda'yı kapatır
+// Kaldırılan VIP Oda: eski masa türüne oturulamaz
 const K = await client("Genç");
-await K.call("heartbeat", { name: "Genç", adult: false });
-check("18 yaş altı VIP masaya oturamaz", (await errCode(K.call("joinTable", { type: "vip2", lang: "tr", name: "Genç" }))) === "vipAdultOnly");
+check("eski VIP masa türü kapalı", (await errCode(K.call("joinTable", { type: "vip2", lang: "tr", name: "Genç" }))) === "badRequest");
 console.log(ok ? "\nHEPSİ GEÇTİ" : "\nHATA VAR");
 process.exit(ok ? 0 : 1);

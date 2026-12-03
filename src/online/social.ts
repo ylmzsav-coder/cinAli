@@ -7,15 +7,13 @@ export interface FriendStatus {
   name: string;
   online: boolean;
   tableStatus: "waiting" | "playing" | null;
-  /** VIP üyeliğin bittiği an (rozet). */
-  vipUntil?: number | null;
 }
 export interface FriendRequest {
   uid: string;
   name: string;
 }
 
-/** Gelen masa daveti (VIP odada misafir olarak ücretsiz). */
+/** Gelen masa daveti. */
 export interface TableInvite {
   tableId: string;
   name: string;

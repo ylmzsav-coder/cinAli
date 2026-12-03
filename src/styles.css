@@ -254,7 +254,6 @@ button.big { width: 100%; max-width: 320px; padding: 14px; font-size: 1.1rem; }
 }
 .tc-name { font-weight: 800; font-size: 1.15rem; }
 .tc-row { display: flex; justify-content: space-between; align-items: center; }
-.tc-vip { border-color: var(--accent); background: linear-gradient(160deg, rgba(255, 201, 77, 0.18), rgba(0, 0, 0, 0.25)); }
 .pack { justify-items: center; padding-top: 22px; }
 .pack-badge {
   position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap;
@@ -968,33 +967,8 @@ button.avatar { cursor: pointer; min-height: 0; }
 /* İzleyici sayısı rozeti */
 /* ---- İzleyici ekranı ---- */
 
-/* ---- VIP ---- */
-.vip-modal { max-width: 440px; text-align: center; position: relative; max-height: 92vh; overflow-y: auto; }
-@media (max-height: 500px) { .vip-crown { font-size: 2rem; } .vip-perks { gap: 4px; } .vip-perks li { padding: 4px 10px; font-size: 0.9rem; } .vip-price { font-size: 1.5rem; } }
-.vip-crown { font-size: 3rem; line-height: 1; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.4)); }
-.vip-perks { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; text-align: left; }
-.vip-perks li { background: rgba(0, 0, 0, 0.22); border-radius: 10px; padding: 7px 10px; font-weight: 700; }
-.vip-price { font-size: 2rem; font-weight: 900; color: #ffd54f; margin: 4px 0; }
-.vip-price small { font-size: 0.9rem; color: var(--muted); }
-.vip-active { color: #b9f5c9; font-weight: 800; margin: 4px 0; }
-.vip-buy, .vip-hub {
-  background: linear-gradient(#ffe082, #f0a500); color: #3b2500; font-weight: 900; border: 2px solid #8a5a00;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.6), 0 3px 8px rgba(0, 0, 0, 0.35);
-}
-.vip-modal .vip-buy { width: 100%; padding: 12px; font-size: 1.1rem; margin-top: 6px; }
-.vip-banner {
-  display: flex; align-items: center; gap: 12px; width: 100%; margin: 4px 0 14px; padding: 10px 14px; border-radius: 14px; text-align: left;
-  background: linear-gradient(135deg, #2a1f00, #5a4100); color: #fff; border: 2px solid #f0a500; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-}
-.vip-banner-crown { font-size: 2rem; }
-.vip-banner-text { flex: 1; display: flex; flex-direction: column; }
-.vip-banner-text small { color: #ffe082; font-weight: 600; }
-.vip-banner-price { font-weight: 900; font-size: 1.3rem; color: #ffd54f; }
-.vip-banner-price small { font-size: 0.75rem; color: #ffe082; }
-.tc-vip2 { background: linear-gradient(160deg, #3b2a00, #1a1200) !important; border: 2px solid #f0a500 !important; }
-.tc-vip2 .tc-name { color: #ffd54f; }
-.lobby-felt.vip { border-color: #b8860b; box-shadow: inset 0 0 0 3px #6b4e00, inset 0 0 30px rgba(0, 0, 0, 0.35), 0 6px 18px rgba(0, 0, 0, 0.45); }
-.vip-chat-tag {
+/* ---- Oda lobileri (ortak) ---- */
+.room-tag {
   display: inline-block; justify-self: center; align-self: flex-start; padding: 3px 12px; border-radius: 999px; font-weight: 900; font-size: 0.85rem;
   background: linear-gradient(#ffe082, #f0a500); color: #3b2500; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
 }
@@ -1011,8 +985,6 @@ button.avatar { cursor: pointer; min-height: 0; }
   background: linear-gradient(135deg, #2a1f00, #5a4100); border: 2px solid #f0a500; color: #fff;
 }
 .invite-banner > span { flex: 1; }
-.vip-perks li.vip-perk-hl { background: linear-gradient(#ffe082, #f0a500); color: #3b2500; border: 2px solid #8a5a00; font-weight: 900; }
-.vip-guest-note { font-size: 0.8rem; font-weight: 800; color: #ffe082; text-align: center; }
 
 /* ---- Hediyeler ---- */
 .gift-shop { margin-top: 18px; }
@@ -1052,52 +1024,38 @@ button.avatar { cursor: pointer; min-height: 0; }
 .gift-emoji .gift-svg { width: 1.15em; height: 1.15em; }
 .gift-joke { font-size: 0.68rem; font-weight: 700; color: #ffe082; text-align: center; line-height: 1.15; }
 
-/* ---- VIP oyuncu arama ---- */
-.vip-searching { text-align: center; }
-.vip-radar { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 96px; font-size: 2.6rem; }
-.vip-radar::before, .vip-radar::after {
-  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid #f0a500; animation: vip-ping 1.8s ease-out infinite;
+/* ---- Rakip arama ---- */
+.opp-searching { text-align: center; }
+.room-radar { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 96px; height: 96px; font-size: 2.6rem; }
+.room-radar::before, .room-radar::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; border: 3px solid #f0a500; animation: room-ping 1.8s ease-out infinite;
 }
-.vip-radar::after { animation-delay: 0.9s; }
-.vip-radar.small { width: 36px; height: 36px; font-size: 1.2rem; }
-@keyframes vip-ping { 0% { transform: scale(0.5); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } }
+.room-radar::after { animation-delay: 0.9s; }
+.room-radar.small { width: 36px; height: 36px; font-size: 1.2rem; }
+@keyframes room-ping { 0% { transform: scale(0.5); opacity: 0.9; } 100% { transform: scale(1.4); opacity: 0; } }
 .waiting-seat.searching { border-style: dashed; border-color: #f0a500; color: #ffe082; animation: pulse 1.4s infinite; }
-.vip-search-seat {
+.room-seat {
   position: absolute; display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 260px; height: 58px;
   background: linear-gradient(#2a1f00, #1a1200); color: #ffe082; border: 2px dashed #f0a500; border-radius: 10px; font-weight: 900;
 }
-.vip-search-btn { font-weight: 900; }
-.page.menu.vip-searching { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
-.vip-searching h1 { margin: 0; }
-.vip-searching p { margin: 0; max-width: 560px; }
-.vip-searching .waiting-seats { max-width: 420px; }
-.vip-searching > .big { width: 100% !important; max-width: 520px !important; }
-@media (max-height: 500px) { .vip-searching .vip-radar { width: 64px; height: 64px; font-size: 1.8rem; } }
+.page.menu.opp-searching { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.opp-searching h1 { margin: 0; }
+.opp-searching p { margin: 0; max-width: 560px; }
+.opp-searching .waiting-seats { max-width: 420px; }
+.opp-searching > .big { width: 100% !important; max-width: 520px !important; }
+@media (max-height: 500px) { .opp-searching .room-radar { width: 64px; height: 64px; font-size: 1.8rem; } }
 
-/* ---- VIP bayan/erkek arama ---- */
-.vip-search-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.vip-search-row .vip-search-btn { padding: 9px 4px; font-size: 0.9rem; }
-.vip-search-btn.vip-f { background: linear-gradient(#f48fb1, #d81b60) !important; color: #fff !important; }
-.vip-search-btn.vip-m { background: linear-gradient(#64b5f6, #1565c0) !important; color: #fff !important; }
-.gender-modal { max-width: 380px; text-align: center; }
-.gender-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
-.gender-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 14px 8px; font-weight: 900; font-size: 1rem; }
-.gender-btn span { font-size: 2.4rem; }
-.gender-toggle { display: flex; gap: 6px; }
-.gender-toggle button { padding: 3px 12px; min-height: 0; font-size: 0.8rem; font-weight: 800; background: rgba(0, 0, 0, 0.25); color: #fff; border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; }
-.gender-toggle button.on { background: #fbf6e8; color: #0f3d2b; border-color: #f57c00; box-shadow: 0 0 0 2px #f57c00; } /* seçili cinsiyet turuncu çerçeveli */
 
 /* Ana menüde Çaylak masa düğmesi: alt satırda giriş ve ödül */
 .caylak-hub { display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.15; }
 .caylak-hub .caylak-sub { font-size: 0.62em; font-weight: 600; opacity: 0.85; display: inline-flex; align-items: center; gap: 4px; }
 .usta-hub.primary { background: linear-gradient(180deg, #f3d38a, #c8962e); color: #3a2400; }
 
-/* VIP oda giriş seçimi */
-.vip-stake-label { margin-top: 4px; }
-.vip-stake { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.vip-stake button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; background: rgba(255,255,255,0.06); border: 2px solid rgba(240,165,0,0.35); color: #fff3c4; font-weight: 700; }
-.vip-stake button .vip-stake-arrow { font-size: 0.8em; opacity: 0.85; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; }
-.vip-stake button.on { background: linear-gradient(180deg, #ffd54f, #f0a500); border-color: #ffe082; color: #2b1d00; box-shadow: 0 0 10px rgba(255,213,79,0.5); }
+/* Oda giriş seçimi */
+.room-stake { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.room-stake button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; background: rgba(255,255,255,0.06); border: 2px solid rgba(240,165,0,0.35); color: #fff3c4; font-weight: 700; }
+.room-stake button .room-stake-arrow { font-size: 0.8em; opacity: 0.85; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; }
+.room-stake button.on { background: linear-gradient(180deg, #ffd54f, #f0a500); border-color: #ffe082; color: #2b1d00; box-shadow: 0 0 10px rgba(255,213,79,0.5); }
 /* Pratik düğmesi: sarı */
 button.practice-hub { background: var(--accent); color: #2a1f00; }
 /* Mağaza düğmesi: mor, sepetli */
@@ -1237,16 +1195,16 @@ button.rules-hub { background: linear-gradient(180deg, #42a5f5, #1565c0); color:
 .okey-rack .rack-need { left: 2px; }
 .okey-rack .rack-need { left: 5px; }
 .hub .toast { z-index: 9; }
-/* VIP: Sohbet düğmesi üst çubuğa sığsın */
+/* Sohbet düğmesi üst çubuğa sığsın */
 .okey .topbar-actions .chat-room-btn { min-width: 0 !important; height: 40px; padding: 4px 10px; font-size: 0.85rem; white-space: nowrap; flex: none; }
 /* Üst çubuktaki karşı oyuncu kutusu: taşmasın */
 .okey .topbar-center .topbar-opp .opp-compact { overflow: hidden; padding: 1px 6px !important; }
 .okey .topbar-center .topbar-opp .opp-info { flex-wrap: nowrap; line-height: 1; }
 .okey .topbar-center .topbar-opp .opp-info .tile { --tile-sm: 15px; }
 .okey .topbar-center .topbar-opp .opp-name .avatar { width: 18px; height: 18px; font-size: 0.65rem; }
-/* Dar ekranda VIP sohbet düğmesi yalnızca simge */
+/* Dar ekranda sohbet düğmesi yalnızca simge */
 @media (max-width: 1100px) { .okey .chat-room-btn .chat-room-label { display: none; } .okey .topbar-actions .chat-room-btn { font-size: 1.3rem; padding: 4px 12px; } }
-/* VIP sohbet paneli: yazı kutusu ve geçmiş en üstte (kaydırmadan görünsün) */
+/* Sohbet paneli: yazı kutusu ve geçmiş en üstte (kaydırmadan görünsün) */
 .okey .chat-panel { display: flex; flex-direction: column; gap: 6px; }
 .okey .chat-panel .chat-bubbles-toggle { order: -3; flex: none; }
 .okey .chat-panel .chat-history { order: -2; }
@@ -1343,15 +1301,8 @@ button.ozel-hub .ozel-top + span { font-size: 0.7em; opacity: 0.95; }
 .hub-top .daily-slot:empty { display: none; }
 button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !important; color: #fff !important; border: 1px solid #0d47a1; padding: 6px 16px !important; font-size: 0.95rem !important; width: auto; }
 .hub-top .daily-slot .refill-wait { margin: 0; font-size: 0.75rem; }
-/* VIP penceresi: fiyat ve Abone ol düğmesi altta hep görünür */
-.vip-modal .vip-buy-bar { position: sticky; bottom: -16px; margin: 8px -16px -16px; padding: 8px 16px 12px; background: linear-gradient(180deg, rgba(16,58,38,0.85), #103a26 30%); border-top: 1px solid rgba(255,213,79,0.35); z-index: 2; }
-.vip-modal .vip-buy-bar .vip-price { margin: 0 0 4px; }
-/* VIP Oda en üstte geniş; Özel Oda Pratik'in yanında */
-.hub-right > .vip-hub { width: 100%; }
 .hub-row > .ozel-hub .ozel-top { font-size: 1em; }
-/* Ana menü: VIP Oda pembe, Özel Oda sarı */
-.hub button.vip-hub { background: linear-gradient(180deg, #ff6fb1, #d81b60) !important; color: #fff !important; border: 2px solid #ad1457 !important; text-shadow: 0 1px 1px rgba(0,0,0,0.35); }
-.hub button.vip-hub .caylak-sub { color: #fff; }
+/* Ana menü: Özel Oda sarı */
 .hub button.ozel-hub { background: var(--accent) !important; color: #2a1f00 !important; border: 1px solid rgba(0,0,0,0.15) !important; }
 /* Özel Oda giriş seçimi (sarı tema) */
 .ozel-stake button { border-color: rgba(255,201,77,0.4); color: #fff3c4; }
@@ -1363,7 +1314,7 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .ozel-lobby { position: fixed; inset: 0; z-index: 30; background: var(--bg, #0f3d26); }
 .ozel-lobby .two-choices { grid-template-columns: repeat(3, 1fr); }
 .ozel-lobby .two-choices button { font-size: 0.85rem; padding: 9px 4px; }
-.ozel-lobby .vip-stake button { padding: 4px; }
+.ozel-lobby .room-stake button { padding: 4px; }
 /* Oyuncu profili Eli Aç'ın altında */
 .okey .side-controls { grid-template-rows: auto minmax(0, 1fr) auto !important; }
 .okey .side-controls > .deck { grid-row: 1 / -1 !important; }
@@ -1395,9 +1346,8 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .invite-modal .modal-actions { display: flex; gap: 10px; justify-content: center; }
 .invite-modal .modal-actions button { flex: 1; padding: 10px; font-weight: 800; }
 .invite-modal .danger { background: #c62828; color: #fff; }
-/* VIP üç giriş seçeneği */
-.vip-lobby .vip-stake { grid-template-columns: repeat(3, 1fr); }
-.ozel-lobby:not(.vip-lobby) .vip-stake { grid-template-columns: repeat(3, 1fr); }
+/* Özel Oda üç giriş seçeneği */
+.ozel-lobby .room-stake { grid-template-columns: repeat(3, 1fr); }
 /* Oyuncu profili üst çubukta (Oyundan çık'ın solunda); sağda yalnızca Eli Aç */
 .topbar-me { display: flex; align-items: center; flex: none; }
 .topbar-me .avatar { width: 34px; height: 34px; font-size: 1rem; border-width: 2px; cursor: pointer; }
@@ -1407,7 +1357,7 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .okey .side-controls .actions-total { display: none; }
 .title-ico { display: inline-flex; vertical-align: -0.2em; margin-right: 4px; }
 .shop-notice { background: #7a1f1f; border: 2px solid #ff8a80; color: #fff; font-weight: 700; padding: 10px 14px; border-radius: 12px; margin-bottom: 10px; text-align: center; }
-.sosyete-lobby .vip-stake { grid-template-columns: repeat(3, 1fr); }
+.sosyete-lobby .room-stake { grid-template-columns: repeat(3, 1fr); }
 .sosyete-sit { width: 100%; margin-top: 8px; }
 .sosyete-lobby .lobby-info > .sosyete-sit { grid-column: 1 / -1; width: 100%; }
 .sosyete-lobby button.sosyete-sit { max-width: none; }
@@ -1417,11 +1367,11 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .sosyete-friend-note { font-size: 0.62em; font-weight: 600; opacity: 0.8; }
 .terms-link { display: block; margin: 6px auto 0; font-size: 0.8rem; opacity: 0.85; }
 .terms-page h2 { font-size: 1.05rem; margin: 14px 0 4px; }
-.vip-terms { max-width: 560px; text-align: left; }
-.vip-terms ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; font-size: 0.92rem; }
-.vip-terms .link { display: block; margin: 4px 0 8px; }
+.chat-terms { max-width: 560px; text-align: left; }
+.chat-terms ul { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; font-size: 0.92rem; }
+.chat-terms .link { display: block; margin: 4px 0 8px; }
 .chat-logged { font-size: 0.7rem; opacity: 0.75; text-align: center; margin: 2px 0; }
-.vip-terms { max-height: 94vh; overflow-y: auto; padding-top: 10px; padding-bottom: 10px; } .vip-terms h3 { margin: 0 0 4px; } @media (max-height: 500px) { .vip-terms ul { font-size: 0.8rem; gap: 3px; margin: 4px 0; } .vip-terms .link { margin: 2px 0 4px; } }
+.chat-terms { max-height: 94vh; overflow-y: auto; padding-top: 10px; padding-bottom: 10px; } .chat-terms h3 { margin: 0 0 4px; } @media (max-height: 500px) { .chat-terms ul { font-size: 0.8rem; gap: 3px; margin: 4px 0; } .chat-terms .link { margin: 2px 0 4px; } }
 .admin-page { max-width: 980px; }
 .admin-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 .admin-tabs button.on { background: var(--accent); color: #2b1d00; }
@@ -1434,12 +1384,7 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .admin-help { background: rgba(0,0,0,0.25); padding: 10px; border-radius: 10px; }
 .admin-uid { display: block; padding: 8px; background: #000a; border-radius: 6px; user-select: all; word-break: break-all; }
 .admin-log { max-width: 760px; max-height: 92vh; overflow-y: auto; text-align: left; }
-/* VIP rozeti: altın çerçeve + taç (üyelik bitince kendiliğinden kalkar) */
 .avatar { position: relative; }
-.avatar-vip { border-color: #ffd54f !important; box-shadow: 0 0 0 2px #b8860b, 0 0 8px rgba(255, 213, 79, 0.75); }
-.vip-crown { position: absolute; top: -0.62em; right: -0.42em; font-size: 0.72em; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,0.6)); pointer-events: none; }
-.avatar-sm .vip-crown { font-size: 0.85em; top: -0.7em; right: -0.5em; }
-.vip-badge-line { display: inline-block; margin-top: 4px; padding: 2px 10px; border-radius: 999px; background: linear-gradient(#ffe082, #ffb300); color: #4a3000; font-weight: 800; font-size: 0.85rem; }
 .okey .topbar > .topbar-center, .okey .topbar > .topbar-actions, .okey .topbar > .topbar-me { grid-row: 1; }
 .okey .side-controls .actions-total { display: none !important; }
 .legal-links { display: flex; gap: 8px; justify-content: center; align-items: center; flex-wrap: wrap; }
@@ -1477,7 +1422,6 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .restore-btn { display: block; margin: 10px auto; }
 .age-gate { max-width: 420px; text-align: center; }
 .age-gate select { font-size: 1.1rem; padding: 8px 12px; border-radius: 10px; margin: 8px 0 12px; min-width: 160px; }
-.vip-modal .purchase-consent { font-size: 0.66rem; margin: 2px 0 6px; line-height: 1.3; } .vip-modal .purchase-consent input { width: 16px; height: 16px; }
 /* Dar telefonlar (≤ 800 px yatay): üst çubuk sığsın */
 @media (max-width: 800px) {
   .okey .topbar { gap: 4px; }
@@ -1494,7 +1438,7 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
   .okey .topbar .title { font-size: 0.8rem; }
   .okey .topbar-me .avatar { width: 28px; height: 28px; font-size: 0.85rem; }
 }
-@media (max-height: 520px) { .vip-modal .vip-buy-bar { position: static; margin: 8px 0 0; padding: 6px 0 0; background: none; } .vip-terms ul { font-size: 0.72rem; gap: 2px; } .vip-terms h3 { font-size: 1rem; } }
+@media (max-height: 520px) { .chat-terms ul { font-size: 0.72rem; gap: 2px; } .chat-terms h3 { font-size: 1rem; } }
 /* Oyuncu kartı (profil ve ayarlar): yeşil degrade */
 .modal.profile-modal { background: linear-gradient(135deg, #2d7e31 0%, #378c3b 50%, #3e9a43 100%); }
 .profile-modal .settings-list li { border-bottom-color: rgba(255, 255, 255, 0.18); }
@@ -1509,15 +1453,13 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .store-btn { background: #111; color: #fff; padding: 8px 14px; border-radius: 10px; font-weight: 800; text-decoration: none; }
 .store-btn.off { opacity: 0.55; }
 .app-version { text-align: center; margin: 8px 0 0; }
-.vip-single { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 900; font-size: 1.15rem; background: linear-gradient(#ffe082, #f0a500); color: #3b2500; border-radius: 12px; padding: 8px 12px; }
+.room-single { display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 900; font-size: 1.15rem; background: linear-gradient(#ffe082, #f0a500); color: #3b2500; border-radius: 12px; padding: 8px 12px; }
 /* Üst çubuktaki oyuncu düğmesi: kare (köşeleri hafif yuvarlak) */
 .okey .topbar-me .avatar { border-radius: 9px; width: 36px; height: 36px; }
-.okey .topbar-me .avatar-vip { border-radius: 9px; }
 @media (max-width: 800px) { .okey .topbar-me .avatar { width: 30px; height: 30px; border-radius: 7px; } }
 .lobby-friends .friend-row.is-offline { opacity: 0.55; }
 .lobby-friends { max-height: 40vh; overflow-y: auto; }
 .invite-room { display: grid; gap: 4px; justify-items: center; font-weight: 900; font-size: 1.15rem; padding: 10px 14px; border-radius: 12px; margin: 6px 0 4px; }
-.invite-room.vip { background: linear-gradient(#f06292, #c2185b); color: #fff; }
 .invite-room.ozel { background: linear-gradient(#ffe082, #f0a500); color: #3b2500; }
 .invite-room small { font-size: 0.85rem; font-weight: 700; display: inline-flex; gap: 4px; align-items: center; }
 /* S düğmesi ile "Oyundan çık" arası 1 cm */
@@ -1615,26 +1557,6 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .okey .topbar-actions > .topbar-me::after { inset: 0 !important; border-radius: 10px; box-shadow: none; border: 2px solid rgba(255, 255, 255, 0.18); }
 .pro-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #1a1a1a; color: #ffd54f; font-size: 0.62em; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: middle; border: 1px solid rgba(255,213,79,0.6); }
 
-/* VIP oda: rakibin VIP olması gerekmez bilgisi */
-.vip-opp-note { margin: 0; font-size: 0.7rem; line-height: 1.3; color: #f3e6c4; text-align: center; }
-.opp-vip { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 8px; font-size: 0.7rem; font-weight: 700; background: rgba(255,255,255,0.12); color: #e8e1d0; white-space: nowrap; }
-.opp-vip.on { background: #f5c542; color: #3a2600; }
-/* VIP lobi: bilgi notu sığsın, üstteki VIP başlığı ve alttaki oyuncu rozetiyle çakışmasın */
-.vip-lobby .lobby-info { gap: 6px; padding-top: 8px; padding-bottom: 8px; }
-.vip-lobby .vip-single { padding: 5px 12px; }
-.vip-lobby .two-choices button { padding: 6px 4px; }
-.vip-lobby .vip-search-row .vip-search-btn { padding: 7px 4px; }
-.vip-lobby .lobby-felt { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 4px; padding: 6px 0; }
-.vip-lobby .lobby-felt > .vip-search-seat, .vip-lobby .lobby-felt > .lobby-panel, .vip-lobby .lobby-felt > .lobby-me { position: static; transform: none; flex: none; }
-.vip-lobby .lobby-panel { width: min(66%, 600px); order: 2; }
-.vip-lobby .lobby-felt > .lobby-me { order: 3; }
-@media (max-height: 420px) {
-  .vip-lobby .vip-search-seat { height: 40px; }
-  .vip-lobby .vip-chat-tag { display: none; }
-  .vip-lobby .lobby-panel { width: min(70%, 600px); }
-  .vip-lobby .two-choices button, .vip-lobby .vip-search-row .vip-search-btn { padding: 5px 4px; font-size: 0.8rem; }
-  .vip-lobby .vip-opp-note { font-size: 0.64rem; }
-}
 
 /* Kurallar: masalar ve ücretler tablosu */
 .fee-wrap { overflow-x: auto; }
@@ -1652,13 +1574,13 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .rate-block { display: grid; gap: 4px; padding: 10px 12px; border-radius: 12px; background: rgba(198, 40, 40, 0.18); border: 2px solid #e57373; color: #ffe0e0; text-align: center; font-size: 0.92rem; line-height: 1.35; }
 .rate-block b { color: #fff; font-size: 1rem; }
 .rate-modal p { line-height: 1.4; }
-/* Sosyete lobi: uyarı yazısıyla da başlık ve oyuncu rozetiyle çakışmasın (VIP lobi gibi alt alta) */
+/* Sosyete lobi: uyarı yazısıyla da başlık ve oyuncu rozetiyle çakışmasın (alt alta) */
 .sosyete-lobby .lobby-felt { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 4px; padding: 6px 0; }
-.sosyete-lobby .lobby-felt > .vip-search-seat, .sosyete-lobby .lobby-felt > .lobby-panel, .sosyete-lobby .lobby-felt > .lobby-me { position: static; transform: none; flex: none; }
+.sosyete-lobby .lobby-felt > .room-seat, .sosyete-lobby .lobby-felt > .lobby-panel, .sosyete-lobby .lobby-felt > .lobby-me { position: static; transform: none; flex: none; }
 .sosyete-lobby .lobby-panel { width: min(66%, 600px); order: 2; }
 .sosyete-lobby .lobby-felt > .lobby-me { order: 3; }
 @media (max-height: 420px) {
-  .sosyete-lobby .vip-search-seat { height: 40px; }
+  .sosyete-lobby .room-seat { height: 40px; }
   .sosyete-lobby .lobby-panel { width: min(72%, 600px); }
   .sosyete-lobby .rate-block { font-size: 0.74rem; padding: 6px 10px; gap: 2px; line-height: 1.25; }
   .sosyete-lobby .rate-block b { font-size: 0.82rem; }
@@ -1676,18 +1598,18 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .usta-hub { min-width: 0; }
 .sosyete-tags .pro-tag { max-width: 100%; white-space: normal; text-align: center; }
 @media (max-height: 420px) {
-  .ozel-lobby:not(.vip-lobby) .rate-block { font-size: 0.74rem; padding: 6px 10px; gap: 2px; line-height: 1.25; }
+  .ozel-lobby .rate-block { font-size: 0.74rem; padding: 6px 10px; gap: 2px; line-height: 1.25; }
 }
-/* Teke Tek lobi: uyarı yazısıyla da başlık ve oyuncu rozetiyle çakışmasın (VIP ve Sosyete gibi alt alta) */
-.ozel-lobby:not(.vip-lobby):not(.sosyete-lobby) .lobby-felt { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 4px; padding: 6px 0; }
-.ozel-lobby:not(.vip-lobby):not(.sosyete-lobby) .lobby-felt > .vip-search-seat,
-.ozel-lobby:not(.vip-lobby):not(.sosyete-lobby) .lobby-felt > .lobby-panel,
-.ozel-lobby:not(.vip-lobby):not(.sosyete-lobby) .lobby-felt > .lobby-me { position: static; transform: none; flex: none; }
-.ozel-lobby:not(.vip-lobby):not(.sosyete-lobby) .lobby-panel { width: min(68%, 600px); order: 2; }
-.ozel-lobby:not(.vip-lobby):not(.sosyete-lobby) .lobby-felt > .lobby-me { order: 3; }
+/* Teke Tek lobi: uyarı yazısıyla da başlık ve oyuncu rozetiyle çakışmasın (Sosyete gibi alt alta) */
+.ozel-lobby:not(.sosyete-lobby) .lobby-felt { display: flex; flex-direction: column; align-items: center; justify-content: space-evenly; gap: 4px; padding: 6px 0; }
+.ozel-lobby:not(.sosyete-lobby) .lobby-felt > .room-seat,
+.ozel-lobby:not(.sosyete-lobby) .lobby-felt > .lobby-panel,
+.ozel-lobby:not(.sosyete-lobby) .lobby-felt > .lobby-me { position: static; transform: none; flex: none; }
+.ozel-lobby:not(.sosyete-lobby) .lobby-panel { width: min(68%, 600px); order: 2; }
+.ozel-lobby:not(.sosyete-lobby) .lobby-felt > .lobby-me { order: 3; }
 @media (max-height: 420px) {
-  .ozel-lobby:not(.vip-lobby):not(.sosyete-lobby) .vip-search-seat { height: 40px; }
-  .ozel-lobby:not(.vip-lobby):not(.sosyete-lobby) .lobby-panel { width: min(72%, 600px); }
+  .ozel-lobby:not(.sosyete-lobby) .room-seat { height: 40px; }
+  .ozel-lobby:not(.sosyete-lobby) .lobby-panel { width: min(72%, 600px); }
 }
 
 /* Ana menü: Çarli düğmesi (iki zar) ve üçlü satır (Pratik, Mağaza, Kurallar) */
@@ -1922,9 +1844,8 @@ button.wordnum-famous-btn { display: block; width: 100%; max-width: none !import
 /* Kapat: üst sıranın en sağında küçük düğme (simge + "Kapat") */
 .hub-top button.close-top { width: auto; padding: 5px 10px !important; font-size: 0.85rem !important; min-height: 34px; border-radius: 10px; flex: none; }
 @media (max-width: 800px) { .hub-top button.close-top { padding: 4px 7px !important; font-size: 0.76rem !important; } }
-/* VIP Oda ve Kelimelerin Kök Değeri yan yana, diğer düğmelerle aynı ebat */
-.hub-row > .vip-hub, .hub-row > .wordnum-hub { width: 100%; min-width: 0; }
-.hub-row > .vip-hub .caylak-sub { font-size: 0.78em; }
+/* Kelimelerin Kök Değeri düğmesi diğer düğmelerle aynı ebat */
+.hub-row > .wordnum-hub { width: 100%; min-width: 0; }
 /* Nasıl sayılır? ET örneği: çizgi çizgi */
 .stroke-demo { margin: 16px 0 10px; padding: 12px 14px; border-radius: 14px; background: rgba(0, 0, 0, 0.22); border: 1px solid rgba(255, 213, 79, 0.4); }
 .stroke-demo .wordnum-h { margin-top: 0; }
@@ -2093,7 +2014,7 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 /* Birinciye kupa: biraz daha büyük */
 .leaders-list li:first-child .leader-rank { font-size: 1.35rem; }
 .leader-rank { width: 2.2rem; }
-/* VIP Oda sesli sohbet düğmesi */
+/* Sesli sohbet düğmesi */
 .topbar .voice-btn.voice-off { background: #2b3b33; }
 .topbar .voice-btn.voice-waiting, .topbar .voice-btn.voice-connecting { background: #7a5a00 !important; }
 .topbar .voice-btn.voice-on { background: linear-gradient(#43a047, #1b5e20) !important; box-shadow: 0 0 0 2px #a5d6a7; }
@@ -2124,9 +2045,6 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 /* Liderlik düğmeleri: sağdan ve soldan yaklaşık 1 cm dar */
 .hub-left > .hub-leaders { width: calc(100% - 76px); max-width: 420px; margin-left: auto; margin-right: auto; box-sizing: border-box; }
 .hub .ozel-hub .chat-tag { display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; }
-/* VIP Oda kartında yeşil zeminli "Sesli sohbet" etiketi (Sosyete etiketi gibi) */
-.hub .vip-hub .vip-tags { margin-top: 2px; }
-.hub .vip-hub .chat-tag { display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; font-size: 0.62em; }
 /* Liderlik düğmeleri: dokunma alanı büyük (en az 42 px), aralarında boşluk; yanlışlıkla diğerine basılmasın */
 .hub-left > .hub-leaders { gap: 10px; }
 .hub-left > .hub-leaders .leader-btn { min-height: 42px; padding: 6px 12px; font-size: 0.95rem; }
@@ -2136,7 +2054,6 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 @media (max-height: 370px) { .hub-left > .hub-leaders .leader-btn { min-height: 38px; } }
 /* Dar ya da çok alçak ekranlarda (eski küçük telefonlar) liderlik düğmeleri biraz ince, yine de rahat basılır */
 @media (max-height: 345px), (max-width: 700px) { .hub-left > .hub-leaders { gap: 6px; } .hub-left > .hub-leaders .leader-btn { min-height: 32px; padding: 1px 10px; font-size: 0.8rem; } }
-@media (max-height: 370px), (max-width: 700px) { .hub .vip-hub .vip-tags { margin-top: 0; } .hub .vip-hub .chat-tag { font-size: 0.5em; padding-top: 0; padding-bottom: 0; } }
 .news-modal { max-width: 560px; text-align: center; padding-top: 12px; padding-bottom: 12px; }
 .news-modal h3 { margin: 0 0 6px; }
 .news-modal > p { margin: 6px 0; }
@@ -2200,9 +2117,6 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .hub .hub-right .hub-util .util-btn.daily-top .lbl { text-align: left; }
 /* Kök sayfası: kuruluş tarihi, kader sayısı kutusunun hemen üstünde küçük yazı */
 .wordnum-founded { margin: 0 0 4px 6px; font-size: 0.78rem; color: rgba(255,255,255,.72); font-style: italic; }
-/* VIP Oda geçici olarak servis dışı: düğme soluk, "Yakında" etiketi */
-.hub .hub-right .vip-hub.vip-closed { filter: grayscale(.55) brightness(.85); opacity: .8; }
-.vip-soon-tag { background: #455a64 !important; color: #fff !important; border: 1px solid #ffd54f; }
 /* Pratik sayfası: alçak yatay ekranda Başla düğmesi de ekrana sığsın */
 .page.menu.practice-page { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 8px; gap: 6px; }
 .page.menu.practice-page h1 { margin: 0; }
@@ -2263,16 +2177,12 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .duel-clock.urgent { color: #fff; background: #c62828; }
 .duel-timeout { color: #ffab91; font-weight: 700; text-align: center; margin: 4px 0; }
 .duel-payout { color: #ffd54f; font-weight: 800; text-align: center; margin: 4px 0; }
-/* Alt sıra: VIP Oda iki hücre, yanında Kapat */
-.hub .hub-right .hub-util .vip-util { grid-column: span 2; min-height: 0; padding: 4px 8px !important; display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 10px; }
-.hub .hub-right .hub-util .vip-util .sosyete-tags { margin: 0; }
 .settings-top .feedback-row { margin-top: 0; height: 100%; }
 @media (min-width: 521px) { .settings-top { grid-template-columns: auto 1fr auto; } }
 /* Kapat: sağ üst köşede, ses düğmelerinin sağında */
 .hub-right > .hub-toggles .close-corner { display: inline-flex; align-items: center; gap: 4px; height: 32px; min-height: 0 !important; padding: 2px 12px !important; border-radius: 10px; font-size: 0.95rem !important; font-weight: 800; width: auto; flex: none; margin-left: 4px; }
 .hub-right > .hub-toggles .close-corner .power-ico { width: 1.05em; height: 1.05em; }
 @media (max-height: 370px) { .hub-right > .hub-toggles .close-corner { height: 26px; font-size: 0.85rem !important; padding: 0 8px !important; } }
-.hub .hub-right .hub-util .vip-util { grid-column: 1 / -1; }
 /* Alt sıra: Kelimelerin Kök Değeri ince uzun, tam genişlik */
 .hub .hub-right .hub-util .wordnum-util { grid-column: 1 / -1; min-height: 0; padding: 4px 8px !important; }
 /* Biten oyunlarım: Oyundan çık ile aynı ölçü; dar ekranda iki satıra iner, taşmaz */
@@ -2307,7 +2217,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .duel-lobby .two-choices .duel-friend[aria-disabled="true"] { opacity: 0.55; filter: grayscale(0.4); }
 /* Profilim: Aktif oyunlarım · Kadın/Erkek · Biten oyunlarım tek sırada */
 .profile-duel-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
-.profile-duel-row .gender-toggle { margin: 0; }
 .profile-duel-btn {
   border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 0.85rem; min-height: 0; white-space: nowrap;
   color: #fff; border: 2px solid rgba(0, 0, 0, 0.25); display: inline-flex; align-items: center; gap: 6px;
@@ -2319,14 +2228,12 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ad-play { color: #2e7d32; }
 .profile-duel-row { gap: 5px; flex-wrap: nowrap; }
 .profile-duel-row .profile-duel-btn { font-size: 0.74rem; padding: 4px 8px; }
-.profile-duel-row .gender-toggle { gap: 4px; }
-.profile-duel-row .gender-toggle button { padding: 3px 8px; font-size: 0.74rem; }
 .profile-duel-row { flex-wrap: wrap; }
-.profile-duel-row .gender-toggle button, .profile-duel-row .profile-duel-btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; }
 .profile-duel-row { gap: 4px; max-width: 100%; }
-.profile-duel-row .gender-toggle button, .profile-duel-row .profile-duel-btn { font-size: 0.68rem; padding: 3px 7px; }
 .profile-duel-row .pd-count { font-size: 0.68rem; padding: 0 5px; }
 /* Kadın/Erkek kaldırıldı: iki düello düğmesi rahat ölçüde */
 .profile-duel-row { gap: 8px; }
 .profile-duel-row .profile-duel-btn { font-size: 0.82rem; padding: 5px 14px; }
 .profile-duel-row .pd-count { font-size: 0.78rem; padding: 0 6px; }
+/* Düello satırı tek düğme: tam genişlik */
+.hub-row.duel-row { grid-template-columns: minmax(0, 1fr) !important; }

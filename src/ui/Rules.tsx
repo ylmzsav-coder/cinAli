@@ -6,7 +6,6 @@ import { t } from "../i18n";
 import { TABLE_TURN_SECONDS } from "../economy/config";
 import { COPYRIGHT_YEAR } from "./Menu";
 import { Chips } from "./Chips";
-import { vipRoomOpen } from "../vipRoom";
 
 /** Kural sayfasındaki örnek kelime (oyun dilinde). */
 const EXAMPLE: Record<LangCode, string> = {
@@ -47,7 +46,6 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
     t("rule_free"),
     t("rule_idle"),
     t("rule_duel"),
-    ...(vipRoomOpen() ? [] : [t("rule_vipClosed")]),
   ];
   return (
     <div className="page">
@@ -67,7 +65,7 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
           </thead>
           <tbody>
             {TABLES.map((tb) => {
-              const group = tb.id.startsWith("caylak") ? t("table_caylak") : tb.id.startsWith("carli") ? t("playCarli") : tb.id.startsWith("usta") ? t("table_usta") : tb.vip ? t("vipShort") : t("ozelShort");
+              const group = tb.id.startsWith("caylak") ? t("table_caylak") : tb.id.startsWith("carli") ? t("playCarli") : tb.id.startsWith("usta") ? t("table_usta") : t("ozelShort");
               return (
                 <tr key={tb.id}>
                   <td>{group}</td>
