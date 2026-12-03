@@ -51,6 +51,8 @@ interface HubProps {
   onDuel: () => void;
   /** Yarım kalan düello var: düğmede "Devam et" etiketi. */
   duelWaiting?: boolean;
+  /** Biten düellolar listesinden aynı rakibe yeni oyun. */
+  onDuelRematch?: (opp: string, level?: string) => void;
   onShop: () => void;
   onRules: () => void;
   onWordNum?: () => void;
@@ -78,7 +80,7 @@ function PlayerIcon() {
   );
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, duelWaiting, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, duelWaiting, onDuelRematch, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
@@ -148,6 +150,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   // Fifty Cent sohbet kuralları (ilk girişte, Sosyete gibi)
   const [ozelTerms, setOzelTerms] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [duelHistoryOpen, setDuelHistoryOpen] = useState(false);
   // Liderlik tabloları (Profilim ve Kumbara'nın altındaki iki düğme)
   const [leaders, setLeaders] = useState<LeaderKind | null>(null);
   // Yeni oyuncuya hoş geldin hediyesi (bir kez gösterilir)
@@ -193,6 +196,10 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
 
   return (
     <div className="page hub">
+      {duelHistoryOpen && (
+        <DuelHistory onClose={() => setDuelHistoryOpen(false)} busy={!!duelWaiting}
+          onRematch={(r) => { setDuelHistoryOpen(false); onDuelRematch?.(r.opp, r.level); }} />
+      )}
       <div className="hub-main">
         <div className="hub-left">
           <div className="hub-top">
@@ -230,6 +237,10 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 </button>
               );
             })()}
+            <button type="button" className="hub-duel-history" onClick={() => setDuelHistoryOpen(true)} aria-label={t("duelHistory")}>
+              <span aria-hidden>📜</span>
+              <span>{t("duelHistory")}</span>
+            </button>
             <button type="button" className="balance kumbara-balance" onClick={onShop} aria-label={t("balanceAria")}>
               <KumbaraIcon size="2.4em" />
               <span className="kumbara-text">
@@ -544,10 +555,9 @@ export function Practice({ settings, onStart, onBack }: PracticeProps) {
 /** "Bir daha gösterme" işaretlenince düello karşılama yazısı açılmaz. */
 const DUEL_INTRO_KEY = "wordokey.duelIntroHide";
 
-export function DuelSetup({ settings, onStart, onBack, onRematch }: PracticeProps & { onRematch?: (opp: string, level?: string) => void }) {
+export function DuelSetup({ settings, onStart, onBack }: PracticeProps) {
   const st = loadDuelStats();
-  const [soon, setSoon] = useState(false);
-  const [history, setHistory] = useState(false);
+  const [soon, setSoon] = useState<"random" | "friend" | null>(null);
   const [intro, setIntro] = useState(() => { try { return localStorage.getItem(DUEL_INTRO_KEY) !== "1"; } catch { return true; } });
   const [introHide, setIntroHide] = useState(false);
   const closeIntro = () => { if (introHide) { try { localStorage.setItem(DUEL_INTRO_KEY, "1"); } catch { /* yok */ } } setIntro(false); };
@@ -565,11 +575,11 @@ export function DuelSetup({ settings, onStart, onBack, onRematch }: PracticeProp
           <div className="lobby-info">
             <div className="vip-single duel-single">{t("entry")} <Chips amount={DUEL_ENTRY} /> → {t("toWinner")} <Chips amount={DUEL_PRIZE} /></div>
             <div className="two-choices">
-              <button type="button" className="primary duel-random" aria-disabled="true" onClick={() => setSoon(true)}>🎲 {t("tpRandom")}</button>
-              <button type="button" className="duel-history-open" onClick={() => setHistory(true)}>📜 {t("duelHistory")}</button>
+              <button type="button" className="primary duel-random" aria-disabled="true" onClick={() => setSoon("random")}>🎲 {t("tpRandom")}</button>
+              <button type="button" className="duel-friend" aria-disabled="true" onClick={() => setSoon("friend")}>👥 {t("tpFriend")}</button>
               <button type="button" className="duel-bot" onClick={() => onStart(settings)}>🤖 {t("tpBot")}</button>
             </div>
-            {soon && <p className="duel-soon">{t("duelOnlineSoon")}</p>}
+            {soon && <p className="duel-soon">{t(soon === "friend" ? "duelFriendSoon" : "duelOnlineSoon")}</p>}
             {st.played > 0 && <p className="duel-record">📊 {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}
           </div>
         </div>
@@ -583,9 +593,6 @@ export function DuelSetup({ settings, onStart, onBack, onRematch }: PracticeProp
             <div className="modal-actions"><button type="button" className="primary duel-intro-ok" onClick={closeIntro}>{t("duelIntroOk")}</button></div>
           </div>
         </div>
-      )}
-      {history && onRematch && (
-        <DuelHistory onClose={() => setHistory(false)} busy={false} onRematch={(r) => { setHistory(false); onRematch(r.opp, r.level); }} />
       )}
     </div>
   );
