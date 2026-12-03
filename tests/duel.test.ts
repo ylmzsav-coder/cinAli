@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Dictionary } from "../src/game/dictionary";
 import { setGameLang } from "../src/game/lang";
-import { DUEL_HAND, DUEL_STALL_PASSES, duelBotStep, duelExchange, duelOpen, duelPass, newDuel } from "../src/game/duel";
+import { DUEL_HAND, DUEL_STALL_PASSES, duelBotStep, duelEndTurn, duelExchange, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
 import type { GameState } from "../src/game/engine";
 
 setGameLang("tr");
@@ -77,5 +77,33 @@ describe("Kelime Düellosu", () => {
       if (w !== null) expect(pts[w]).toBe(Math.max(...pts));
       else expect(pts[0]).toBe(pts[1]);
     }
+  });
+
+  it("işlek: rakibin kelimesine harf eklenir, harflerin değeri işleyene yazılır; Bitir sırayı bitirir (pas sayılmaz)", () => {
+    let s = withRack(newDuel(["A", "B"], [false, true], 11), ["E", "V"]);
+    const a = s.current;
+    const ids = s.players[a].rack.slice(0, 2).map((t) => t.id);
+    s = duelOpen(dict, s, [{ tileIds: ids }]); // EV
+    s = withRack(s, ["L", "İ"]);
+    const b = s.current;
+    const before = s.players[b].points ?? 0;
+    const add = s.players[b].rack.slice(0, 2).map((t) => t.id);
+    s = duelExtend(dict, s, s.table[0].id, "end", { tileIds: add }); // EVLİ
+    expect(s.table[0].tiles.map((x) => x.letter).join("")).toBe("EVLİ");
+    expect(s.players[b].points).toBe(before + 15 + 12);
+    expect(s.current).toBe(b);
+    expect(s.players[b].rack.length).toBe(DUEL_HAND - 2);
+    s = duelEndTurn(s);
+    expect(s.current).toBe(a);
+    expect(s.players[b].rack.length).toBe(DUEL_HAND);
+    expect(s.passes).toBe(0);
+    expect(count(s)).toBe(106);
+  });
+
+  it("işlek: sözlükte olmayan kelime reddedilir", () => {
+    let s = withRack(newDuel(["A", "B"], [false, true], 13), ["E", "V"]);
+    s = duelOpen(dict, s, [{ tileIds: s.players[s.current].rack.slice(0, 2).map((t) => t.id) }]);
+    s = withRack(s, ["Ğ"]);
+    expect(() => duelExtend(dict, s, s.table[0].id, "end", { tileIds: [s.players[s.current].rack[0].id] })).toThrow();
   });
 });

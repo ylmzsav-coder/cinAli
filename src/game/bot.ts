@@ -326,7 +326,7 @@ export function botStep(dict: Dictionary, state: GameState, level: BotLevel = "o
  * iki harf, başa veya sona. Joker işlemede harcanmaz. Daha çok harf ve daha yüksek değer önce.
  * Sözlüğün tamamı kullanılır (bilgisayar, kelimenin çekimli hâllerini de tanır).
  */
-function findExtension(dict: Dictionary, state: GameState, rack: Tile[], maxTiles: number, keep: number) {
+export function findExtension(dict: Dictionary, state: GameState, rack: Tile[], maxTiles: number, keep: number) {
   const letters = rack.filter((t) => t.letter !== null);
   let best: { wordId: number; side: "start" | "end"; tileIds: number[]; score: number } | null = null;
   const consider = (wordId: number, side: "start" | "end", tiles: Tile[], word: string) => {
