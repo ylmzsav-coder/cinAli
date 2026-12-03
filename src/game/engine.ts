@@ -118,6 +118,8 @@ export interface GameState {
   turnAt?: number;
   /** Kelime Düellosu: arka arkaya pas/değiştir sayısı (oyun sonu için). */
   passes?: number;
+  /** Kelime Düellosu: sıradaki oyuncu bu turda desteden taş çekti (sıra bir taş atınca geçer). */
+  drew?: boolean;
 }
 
 /** Bu oyunda eli açmak için gereken puan (masaya göre: Sosyete 128, diğerleri 101). */

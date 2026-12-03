@@ -1,14 +1,14 @@
-// Kelime Düellosu: dağıtım, Eli Aç (101 şartı yok, ıstaka 14'e tamamlanır), değiştir, pas ve oyun sonu.
+// Kelime Düellosu: dağıtım, Eli Aç (ıstaka 14'e tamamlanır), taş çek + taş at, pas ve oyun sonu.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Dictionary } from "../src/game/dictionary";
 import { setGameLang } from "../src/game/lang";
-import { duelCheckTimeout, duelTimeLeft, DUEL_HAND, DUEL_OPEN_NEED, DUEL_STALL_PASSES, duelBotStep, duelEndTurn, duelExchange, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
+import { duelCheckTimeout, duelTimeLeft, DUEL_HAND, DUEL_OPEN_NEED, duelBotStep, duelEndTurn, duelDraw, duelDiscard, duelExtend, duelOpen, duelPass, newDuel } from "../src/game/duel";
 import type { GameState } from "../src/game/engine";
 
 setGameLang("tr");
 const dict = Dictionary.fromText(readFileSync("public/dict/tr.txt", "utf-8"));
-const count = (s: GameState) => s.deck.length + s.players.reduce((n, p) => n + p.rack.length, 0) + s.table.reduce((n, w) => n + w.tiles.length, 0);
+const count = (s: GameState) => s.deck.length + s.players.reduce((n, p) => n + p.rack.length, 0) + s.table.reduce((n, w) => n + w.tiles.length, 0) + s.discards.reduce((n, d) => n + d.length, 0);
 
 /** Sıradaki oyuncunun ıstakasına verilen harfleri desteden koyar. */
 function withRack(s: GameState, letters: string[]): GameState {
@@ -48,19 +48,43 @@ describe("Kelime Düellosu", () => {
     expect(() => duelOpen(dict, s, [{ tileIds: ids }])).toThrow();
   });
 
-  it("değiştir: taş sayısı korunur, sıra geçer", () => {
+  it("taş çek + taş at: çekmeden atılmaz, çekince ıstaka 15, atınca 14 ve sıra geçer; destede taş varken pas yok", () => {
     let s = newDuel(["A", "B"], [false, true], 11);
     const me = s.current;
-    const ids = s.players[me].rack.slice(0, 5).map((t) => t.id);
-    s = duelExchange(s, ids);
+    expect(() => duelDiscard(s, s.players[me].rack[0].id)).toThrow("duelDrawFirst");
+    expect(() => duelPass(s)).toThrow("duelDrawFirst");
+    const deck = s.deck.length;
+    s = duelDraw(s);
+    expect(s.players[me].rack.length).toBe(DUEL_HAND + 1);
+    expect(s.deck.length).toBe(deck - 1);
+    expect(() => duelDraw(s)).toThrow();
+    const out = s.players[me].rack[3].id;
+    s = duelDiscard(s, out);
     expect(s.players[me].rack.length).toBe(DUEL_HAND);
-    expect(count(s)).toBe(106);
+    expect(s.discards[me].map((t) => t.id)).toEqual([out]);
     expect(s.current).not.toBe(me);
+    expect(s.drew).toBe(false);
+    expect(count(s)).toBe(106);
   });
 
-  it("arka arkaya pas/değiştir oyunu bitirir; en çok puan kazanır", () => {
+  it("çektikten sonra açılan kelimeyle sıra bitmez; taş atınca ıstaka 14'e tamamlanır", () => {
+    let s = withRack(newDuel(["A", "B"], [false, true], 7), ["E", "V"]);
+    const me = s.current;
+    s = duelDraw(s);
+    s = duelOpen(dict, s, [{ tileIds: s.players[me].rack.slice(0, 2).map((t) => t.id) }]);
+    expect(s.current).toBe(me);
+    expect(s.players[me].rack.length).toBe(DUEL_HAND - 1);
+    expect(() => duelEndTurn(s)).toThrow("duelDiscardFirst");
+    s = duelDiscard(s, s.players[me].rack[0].id);
+    expect(s.current).not.toBe(me);
+    expect(s.players[me].rack.length).toBe(DUEL_HAND);
+    expect(count(s)).toBe(106);
+  });
+
+  it("deste bitince iki oyuncu arka arkaya pas geçerse oyun biter", () => {
     let s = newDuel(["A", "B"], [false, true], 13);
-    for (let k = 0; k < DUEL_STALL_PASSES; k++) s = duelPass(s);
+    s = { ...s, deck: [] };
+    for (let k = 0; k < 2; k++) s = duelPass(s);
     expect(s.phase).toBe("gameOver");
     expect(s.lastResult?.winner).toBeNull(); // 0-0 berabere
   });
@@ -69,7 +93,7 @@ describe("Kelime Düellosu", () => {
     for (let seed = 1; seed <= 8; seed++) {
       let s = newDuel(["A", "B"], [true, true], seed * 17);
       let k = 0;
-      while (s.phase !== "gameOver" && k++ < 400) {
+      while (s.phase !== "gameOver" && k++ < 3000) {
         s = duelBotStep(dict, s, seed % 2 ? "orta" : "zor");
         expect(count(s)).toBe(106);
       }

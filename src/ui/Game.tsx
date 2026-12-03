@@ -8,7 +8,7 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react"
 import { CartIcon } from "./CartIcon";
 import { BOT_PROFILES, BotLevel, botStep } from "../game/bot";
 import { Dictionary } from "../game/dictionary";
-import { duelBotStep, duelCheckTimeout, duelTimeLeft, duelCanExtend, duelNeedOf, duelEndTurn, duelExchange, duelExtend, duelOpen, duelPass } from "../game/duel";
+import { duelBotStep, duelCheckTimeout, duelTimeLeft, duelCanExtend, duelNeedOf, duelEndTurn, duelExtend, duelOpen, duelPass, duelDraw, duelDiscard, duelAutoMove } from "../game/duel";
 import { openNeedOf,
   GameError,
   GameState,
@@ -255,7 +255,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     } catch (e) {
       console.error("bot", e);
     }
-    return state.duel ? duelPass(state) : timeoutMove(state);
+    return state.duel ? duelAutoMove(state) : timeoutMove(state);
   };
   // Güvenlik ağı: bilgisayarın sırası herhangi bir nedenle (zamanlayıcı iptali, yavaş
   // cihaz) 3 saniyeden uzun sürerse hamle hemen yapılır; süreyi asla doldurmaz.
@@ -756,10 +756,22 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   };
 
   const discardId = (id: number) => {
+    if (duel) {
+      if (!canPlay) return setMessage({ text: t("hintOther", { name: state.players[state.current].name }), error: true });
+      if (!state.drew) { setMessage({ text: t("err.duelDrawFirst"), error: true }); setNudgeDraw(Date.now()); return; }
+      void act(() => duelDiscard(state, id), { type: "discard", tileId: id }, undefined, "discard");
+      return;
+    }
     if (needDrawFirst()) return;
     void act(() => discardTile(state, id), { type: "discard", tileId: id }, undefined, "discard");
   };
 
+  /** Düello: At alanına dokunma: önce taş çekilmeli, sonra tek taş seçilip atılır. */
+  const discardTapDuel = () => {
+    if (!canPlay) return setMessage({ text: t("hintOther", { name: state.players[state.current].name }), error: true });
+    if (!state.drew) { setMessage({ text: t("err.duelDrawFirst"), error: true }); setNudgeDraw(Date.now()); return; }
+    discard();
+  };
   const discard = () => {
     if (selected.length !== 1) {
       setMessage({ text: t("oneToDiscard"), error: true });
@@ -768,27 +780,20 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     discardId(selected[0]);
   };
 
-  /** Düello: seçili taşları desteyle değiştir; seçim yoksa pas (onay sorulur). */
-  const duelSwapOrPass = () => {
+  /** Düello: işlek/açma yaptıysa sırayı bitirir; deste bittiyse pas (onay sorulur). */
+  const duelEndOrPass = () => {
     if (!canPlay) {
       setMessage({ text: t("hintOther", { name: state.players[state.current].name }), error: true });
       return;
     }
-    // İşlek yaptıysa düğme "Bitir": sıra biter, ıstaka tamamlanır (pas sayılmaz)
     if (state.turnPlays) {
       void act(() => duelEndTurn(state), { type: "drawDeck" }, undefined, "drop");
-      return;
-    }
-    if (selected.length) {
-      if (!confirm(t("duelSwapAsk", { n: selected.length }))) return;
-      const ids = selected.slice();
-      void act(() => duelExchange(state, ids), { type: "drawDeck" }, t("duelSwapped", { n: ids.length }), "drop");
       return;
     }
     if (!confirm(t("duelPassAsk"))) return;
     void act(() => duelPass(state), { type: "drawDeck" }, undefined, "drop");
   };
-  const drawDeck = () => void act(() => drawFromDeck(state), { type: "drawDeck" }, undefined, "drop");
+  const drawDeck = () => void act(() => (state.duel ? duelDraw(state) : drawFromDeck(state)), { type: "drawDeck" }, undefined, "drop");
   const drawTake = () => void act(() => drawFromDiscard(state), { type: "drawDiscard" }, undefined, "drop");
 
   // ---- Kelimeye harf eklenince genel toplam kısa bir süre parlar (yeni değer yerinde yazılır) ----
@@ -865,7 +870,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const [drag, setDrag] = useState<DragState | null>(null);
   const dragRef = useRef<DragState | null>(null);
   const suppressClickRef = useRef(false);
-  const canDraw = myTurn && state.phase === "draw";
+  const canDraw = state.duel ? myTurn && state.phase === "play" && !state.drew && !state.turnPlays && state.deck.length > 0 : myTurn && state.phase === "draw";
 
   const targetAt = (x: number, y: number): string | null => {
     const el = document.elementFromPoint(x, y)?.closest("[data-drop]") as HTMLElement | null;
@@ -1035,7 +1040,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const seatLabel = (i: number) => t(duo || i === 2 ? "seat_across" : i === 3 ? "seat_left" : "seat_right");
 
   let hint = "";
-  if (duel) hint = canPlay ? (state.turnPlays ? t("duelHintAfter") : !me.opened && duelNeedOf(state) ? t("duelHintOpen", { need: duelNeedOf(state) }) : t("duelHintMine")) : active ? t("hintOther", { name: state.players[state.current].name }) : "";
+  if (duel) hint = canPlay ? (state.drew ? t("duelHintDrew") : state.turnPlays ? t("duelHintAfter") : !me.opened && duelNeedOf(state) ? t("duelHintOpen", { need: duelNeedOf(state) }) : t("duelHintMine")) : active ? t("hintOther", { name: state.players[state.current].name }) : "";
   else if (state.phase === "draw" && state.current === ME) hint = t("hintDraw");
   else if (canPlay) hint = me.opened ? t("hintPlayOpened") : t("hintPlayClosed", { n: openNeedOf(state) });
   else if (state.phase === "draw" || state.phase === "play") hint = t("hintOther", { name: state.players[state.current].name });
@@ -1387,15 +1392,15 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               );
             })}
           </section>
-          {/* Düello: atma yerine Değiştir / Pas */}
-          {duel ? (
-            <button type="button" className={`rack-discard duel-swap ${canPlay ? "ready" : ""}`} disabled={!canPlay} onClick={duelSwapOrPass}>
-              <span className="rack-discard-arrow" aria-hidden>{state.turnPlays ? "✅" : selected.length ? "🔄" : "⏭"}</span>
-              <span className="rack-discard-word">{state.turnPlays ? t("duelEndTurn") : selected.length ? t("duelSwap", { n: selected.length }) : t("duelPass")}</span>
+          {/* Düello: taş çektiyse (ya da çekebilecekken) At; çekmeden işlek/açma yaptıysa Bitir; deste bittiyse Pas */}
+          {duel && (state.turnPlays && !state.drew || !state.drew && !state.deck.length) ? (
+            <button type="button" className={`rack-discard duel-swap ${canPlay ? "ready" : ""}`} disabled={!canPlay} onClick={duelEndOrPass}>
+              <span className="rack-discard-arrow" aria-hidden>{state.turnPlays ? "✅" : "⏭"}</span>
+              <span className="rack-discard-word">{state.turnPlays ? t("duelEndTurn") : t("duelPass")}</span>
             </button>
           ) : (
-          <div className={`rack-discard ${draggingTile && canPlay ? "ready" : ""} ${drag?.target === "discard" ? "over" : ""}`} data-drop="discard"
-            aria-label={t("yourDiscard")} onClick={() => canPlay && selected.length === 1 && discard()}>
+          <div className={`rack-discard ${(duel ? state.drew : draggingTile) && canPlay ? "ready" : ""} ${drag?.target === "discard" ? "over" : ""}`} data-drop="discard"
+            aria-label={t("yourDiscard")} onClick={() => (duel ? discardTapDuel() : canPlay && selected.length === 1 && discard())}>
             {state.discards[ME].length ? (
               <TileView tile={state.discards[ME][state.discards[ME].length - 1]} />
             ) : (
