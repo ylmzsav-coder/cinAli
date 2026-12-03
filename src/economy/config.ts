@@ -1,5 +1,10 @@
 /** Çip ekonomisi sabitleri: istemci ve sunucu (functions/) aynı değerleri kullanır. */
 /** Masa giriş ücreti ve birinciye ödenen çip. */
+/**
+ * VIP Oda hizmette mi. Gerçek oyuncu sayısı yeterli bir seviyeye ulaşınca true yapılır.
+ * Kapalıyken menüde "Yakında" yazar, mağazada VIP abonelik satılmaz.
+ */
+export const VIP_ROOM_OPEN = false;
 /** Hamle süresi (saniye): bütün masalarda ve Pratik'te 47 sn. */
 export const TABLE_TURN_SECONDS = 47;
 /** VIP Oda hamle süresi: bütün masalar gibi 47 saniye. */

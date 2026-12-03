@@ -25,6 +25,7 @@ import { RateRing, tierName } from "./RateRing";
 import { TeapotIcon } from "./Teapot";
 import { myRate } from "../stats";
 import { VipModal } from "./Vip";
+import { vipRoomOpen } from "../vipRoom";
 import { CLOUD } from "../online/cloud";
 import { type TableInvite, blockPlayer, declineInvite, friendsStatus } from "../online/social";
 import { Avatar, MyStatsModal } from "./Profile";
@@ -298,10 +299,18 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Özel Oda (2 kişilik): rastgele oyuncu, arkadaş ya da bilgisayar */}
           {/* İlk sıra: VIP Oda ve Kelimelerin Kök Değeri (diğer düğmelerle aynı ebatta) */}
           <div className="hub-row">
-            <button type="button" className="big vip-hub caylak-hub" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>
-              <span>👑 {t("vipShort")}</span>
-              <span className="sosyete-tags vip-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span><span className="chat-text">{t("vipVoiceTag")}</span></small></span>
-            </button>
+            {/* VIP Oda geçici olarak servis dışıyken düğme yerinde durur, "Yakında" yazar */}
+            {vipRoomOpen() ? (
+              <button type="button" className="big vip-hub caylak-hub" onClick={() => (!isAdult() ? setToast(t("vipAdultOnly")) : wallet.isVip() ? openVipLobby() : setVipOpen(true))}>
+                <span>👑 {t("vipShort")}</span>
+                <span className="sosyete-tags vip-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span><span className="chat-text">{t("vipVoiceTag")}</span></small></span>
+              </button>
+            ) : (
+              <button type="button" className="big vip-hub caylak-hub vip-closed" aria-disabled="true" onClick={() => setToast(t("vipClosedToast"))}>
+                <span>👑 {t("vipShort")}</span>
+                <span className="sosyete-tags vip-tags"><small className="pro-tag vip-soon-tag">{t("vipClosedTag")}</small></span>
+              </button>
+            )}
             {onWordNum && <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>}
           </div>
           {invite && onJoinInvite && (

@@ -35,6 +35,7 @@ async function player(browser, name) {
     localStorage.clear();
     localStorage.setItem("wordokey.account", '{"method":"guest"}');
     localStorage.setItem("wordokey.birthYear", "1980");
+    localStorage.setItem("wordokey.vipOpen", "1");
     localStorage.setItem("wordokey.welcomeSeen", "1");
     localStorage.setItem("wordokey.news.words3", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));

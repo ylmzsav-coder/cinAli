@@ -2200,3 +2200,6 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .hub .hub-right .hub-util .util-btn.daily-top .lbl { text-align: left; }
 /* Kök sayfası: kuruluş tarihi, kader sayısı kutusunun hemen üstünde küçük yazı */
 .wordnum-founded { margin: 0 0 4px 6px; font-size: 0.78rem; color: rgba(255,255,255,.72); font-style: italic; }
+/* VIP Oda geçici olarak servis dışı: düğme soluk, "Yakında" etiketi */
+.hub .hub-right .vip-hub.vip-closed { filter: grayscale(.55) brightness(.85); opacity: .8; }
+.vip-soon-tag { background: #455a64 !important; color: #fff !important; border: 1px solid #ffd54f; }

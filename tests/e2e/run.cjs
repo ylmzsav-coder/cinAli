@@ -32,6 +32,7 @@ async function fresh(browser, device, opts = {}) {
     localStorage.clear();
     localStorage.setItem("wordokey.account", '{"method":"guest"}');
     localStorage.setItem("wordokey.birthYear", "1980");
+    localStorage.setItem("wordokey.vipOpen", "1");
     localStorage.setItem("wordokey.vipTerms", "2026-12-01");
     localStorage.setItem("wordokey.welcomeSeen", "1");
     localStorage.setItem("wordokey.news.words3", "1");
