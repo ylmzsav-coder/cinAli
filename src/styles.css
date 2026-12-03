@@ -2222,7 +2222,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   color: #fff; border: 2px solid rgba(0, 0, 0, 0.25); display: inline-flex; align-items: center; gap: 6px;
 }
 .profile-duel-btn.pd-active { background: linear-gradient(#43a047, #2e7d32); }
-.profile-duel-btn.pd-done { background: linear-gradient(#5c6bc0, #3949ab); }
+.profile-duel-btn.pd-done { background: linear-gradient(#6b8e3f, #3d5c22); border: 2px solid #b5d17a; }
 .pd-count { background: #ffca28; color: #3b2500; border-radius: 999px; padding: 0 7px; font-size: 0.8rem; }
 .ad-row.ad-mine .dh-when { color: #2e7d32; font-weight: 800; }
 .ad-play { color: #2e7d32; }
