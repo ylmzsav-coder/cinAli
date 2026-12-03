@@ -32,6 +32,7 @@ const es: Messages = {
   duelRematch: "Revancha",
   duelTitle: "Duelo de palabras",
   duelHubSub: "2 jugadores · 36 h por jugada",
+  duelTwoPlayers: "2 jugadores",
   "log.duelTimeout": "{name} no jugó en {h} horas.",
   duelRefund: "Empate: se devolvió tu entrada de {n} fichas.",
   duelPrizeWon: "+{n} fichas añadidas a tu hucha.",

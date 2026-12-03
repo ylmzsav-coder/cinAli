@@ -2284,3 +2284,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .refill-slot:empty { display: none; }
 .hub .refill-slot .refill-left { margin: 6px 0 0; font-size: 0.85rem; text-align: center; color: #ffe9a8; }
 .hub .refill-slot .refill-btn { margin-top: 6px; padding: 6px 14px !important; font-size: 0.9rem !important; background: linear-gradient(180deg, #42a5f5, #1565c0) !important; color: #fff !important; }
+/* Kelime Düellosu odası (masa görünümü) */
+.duel-lobby .two-choices .duel-random[aria-disabled="true"] { opacity: 0.55; filter: grayscale(0.4); }
+.duel-lobby .two-choices .duel-history-open { background: linear-gradient(#5c6bc0, #3949ab); color: #fff; border-color: #283593; }
+.duel-lobby .duel-soon, .duel-lobby .duel-record { text-align: center; margin: 6px 0 0; font-size: 0.85rem; color: #ffe9a8; }
+.duel-lobby .duel-single { font-weight: 800; }

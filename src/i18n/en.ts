@@ -32,6 +32,7 @@ const en: Messages = {
   duelRematch: "Rematch",
   duelTitle: "Word Duel",
   duelHubSub: "2 players · 36 h per move",
+  duelTwoPlayers: "2 players",
   "log.duelTimeout": "{name} didn't move within {h} hours.",
   duelRefund: "Draw: your {n}-chip entry was refunded.",
   duelPrizeWon: "+{n} chips added to your piggy bank.",

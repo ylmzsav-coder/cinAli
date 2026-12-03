@@ -32,6 +32,7 @@ const de: Messages = {
   duelRematch: "Revanche",
   duelTitle: "Wortduell",
   duelHubSub: "2 Spieler · 36 Std. pro Zug",
+  duelTwoPlayers: "2 Spieler",
   "log.duelTimeout": "{name} hat {h} Stunden lang nicht gezogen.",
   duelRefund: "Unentschieden: dein Einsatz von {n} Chips wurde erstattet.",
   duelPrizeWon: "+{n} Chips in dein Sparschwein.",
