@@ -32,6 +32,8 @@ const en: Messages = {
   duelRematch: "Rematch",
   duelTitle: "Word Duel",
   duelHubSub: "2 players · no timer",
+  duelResumeTag: "Unfinished · continue",
+  surrenderDuel: "If you resign you lose this duel; the result is added to your duel record.",
   duelDesc: "A two-player, untimed, chip-free points game. Arrange words on your rack and tap Open: they go on the table and their values are added to your score. No 101 rule, no discarding, no adding to words; you draw as many tiles as you laid. When the tiles run out, the highest score wins.",
   duelVsBot: "Against the computer",
   duelVsRandom: "Random player",

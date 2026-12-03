@@ -32,6 +32,8 @@ const de: Messages = {
   duelRematch: "Revanche",
   duelTitle: "Wortduell",
   duelHubSub: "2 Spieler · ohne Zeit",
+  duelResumeTag: "Unfertig · weiterspielen",
+  surrenderDuel: "Wenn du aufgibst, verlierst du dieses Duell; das Ergebnis kommt in deine Duell-Bilanz.",
   duelDesc: "Ein Punktespiel für zwei, ohne Zeitlimit und ohne Chips. Lege Wörter auf deinem Bänkchen und tippe auf Auslegen: Sie kommen auf den Tisch, ihre Werte zählen für dich. Keine 101-Regel, kein Abwerfen, kein Anlegen; du ziehst so viele Steine nach, wie du gelegt hast. Sind die Steine aufgebraucht, gewinnt die höchste Punktzahl.",
   duelVsBot: "Gegen den Computer",
   duelVsRandom: "Zufälliger Spieler",

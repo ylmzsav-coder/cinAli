@@ -32,6 +32,8 @@ const it: Messages = {
   duelRematch: "Rivincita",
   duelTitle: "Duello di parole",
   duelHubSub: "2 giocatori · senza tempo",
+  duelResumeTag: "In sospeso · riprendi",
+  surrenderDuel: "Se ti arrendi perdi questo duello; il risultato va nel tuo bilancio dei duelli.",
   duelDesc: "Un gioco a punti per due, senza tempo e senza fiches. Disponi le parole sul leggio e tocca Apri: vanno sul tavolo e il loro valore si somma al tuo punteggio. Niente regola del 101, niente scarti, niente aggiunte alle parole; peschi tante tessere quante ne hai messe. Finite le tessere, vince il punteggio più alto.",
   duelVsBot: "Contro il computer",
   duelVsRandom: "Giocatore casuale",

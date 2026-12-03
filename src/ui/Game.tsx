@@ -164,6 +164,8 @@ interface Props {
   onContinue?: () => void;
   /** Çevrimiçi masada "Masadan kalk". */
   onLeave?: () => void;
+  /** Kelime Düellosu: "Oyundan çık" oyunu silmez, kenara alır (odaya girince kaldığı yerden açılır). */
+  onSuspend?: () => void;
   /** Oyundan mağazayı aç (yerel oyunda). */
   onShop?: () => void;
   /** Çipli masa adı (pratikte boş). */
@@ -189,7 +191,7 @@ interface Props {
 /** Oyun bitince yeni oyuna kadar bekleme (sn). */
 export const AUTO_NEXT_SECONDS = 5;
 
-export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onShop, tableName, carry, tableId, vipSeats = [], seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
+export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onSuspend, onShop, tableName, carry, tableId, vipSeats = [], seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
   // Başarı oranı rozetleri: sizinki her zaman (güncel), çevrimiçi rakiplerinki sunucudan
   const rates = state.players.map((p, i) => (i === ME && !p.isBot ? myRate().rate : seatRates?.[i] ?? null));
   const chipsTotals = state.players.map((p, i) => (i === ME && !p.isBot ? myChipsWon() : seatChips?.[i] ?? null));
@@ -808,9 +810,10 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 
   // ---- Oyundan çıkış (onaylı) ----
   const [quitAsk, setQuitAsk] = useState(false);
+  const askQuit = () => (onSuspend ? onSuspend() : setQuitAsk(true));
   // Android geri tuşu oyunda: çıkış onayı (masa yoksa menüye)
   useEffect(() => {
-    const onBack = () => (onLeave && !handOver ? setQuitAsk(true) : onExit());
+    const onBack = () => (onLeave && !handOver ? askQuit() : onExit());
     window.addEventListener(BACK_EVENT, onBack);
     return () => window.removeEventListener(BACK_EVENT, onBack);
   });
@@ -1078,7 +1081,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         </div>
         <div className="topbar-center">
           {onLeave && !handOver && (
-            <button type="button" className="quit-btn" onClick={() => setQuitAsk(true)}><svg className="door-ico" viewBox="0 0 40 56" aria-hidden>
+            <button type="button" className="quit-btn" onClick={askQuit}><svg className="door-ico" viewBox="0 0 40 56" aria-hidden>
                 {/* siyah kapı: kasa, iki panel, kulp */}
                 <rect x="3" y="2" width="34" height="52" rx="3" fill="#1a1a1a" stroke="#000" strokeWidth="2" />
                 <rect x="9" y="8" width="22" height="17" rx="1.5" fill="#2e2e2e" stroke="#444" strokeWidth="1.5" />
@@ -1390,7 +1393,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         <div className="modal-bg" onClick={() => setSurrenderAsk(false)}>
           <div className="modal quit-modal" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={t("surrenderTitle")}>
             <h3>🏳️ {t("surrenderTitle")}</h3>
-            <p>{remote ? t("surrenderOnline") : tableName ? t("surrenderChip") : t("surrenderPractice")}</p>
+            <p>{remote ? t("surrenderOnline") : duel ? t("surrenderDuel") : tableName ? t("surrenderChip") : t("surrenderPractice")}</p>
             <div className="modal-actions">
               <button type="button" className="danger" onClick={() => { setSurrenderAsk(false); onLeave(); }}>🏳️ {t("surrenderYes")}</button>
               <button type="button" onClick={() => setSurrenderAsk(false)}>{t("cancel")}</button>

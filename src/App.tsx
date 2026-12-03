@@ -12,7 +12,7 @@ import { LangCode, setGameLang } from "./game/lang";
 import { CLOUD, currentUser, firestore } from "./online/cloud";
 import { loadDictionary } from "./online/dicts";
 import { botNames, setUiLang, t } from "./i18n";
-import { type Gender, SavedGame, Settings, loadGame, loadSettings, saveGame, saveSettings } from "./storage";
+import { type Gender, SavedGame, Settings, loadGame, loadParkedDuel, loadSettings, parkDuel, saveGame, saveSettings } from "./storage";
 import { Game } from "./ui/Game";
 import { DuelSetup, Hub, Practice } from "./ui/Menu";
 import { newDuel } from "./game/duel";
@@ -224,6 +224,7 @@ export function App() {
     setGameLang(s.gameLang);
     const g = newDuel([s.name || t("defaultName"), botNames()[0]], [false, true], Date.now() % 1_000_000);
     const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0 } };
+    parkDuel(null);
     setSaved(next);
     saveGame(next);
     setScreen("game");
@@ -339,8 +340,29 @@ export function App() {
     startGame(settings, tb);
   };
 
+  /** Kelime Düellosu: oyundan çıkınca oyun silinmez, kenara alınır. */
+  const suspendDuel = () => {
+    if (saved?.state.duel && saved.state.phase !== "gameOver") parkDuel(saved);
+    setSaved(null);
+    saveGame(null);
+    setScreen("hub");
+  };
+  /** Düello odasına giriş: yarım kalan düello varsa kaldığı yerden açılır, yoksa kurulum sayfası. */
+  const openDuel = () => {
+    if (saved?.state.duel && saved.state.phase !== "gameOver") return setScreen("game");
+    const parked = loadParkedDuel();
+    if (!parked) return setScreen("duel");
+    parkDuel(null);
+    setGameLang(parked.state.lang);
+    setSaved(parked);
+    saveGame(parked);
+    setScreen("game");
+  };
+
   const finishGame = () => {
     if (saved?.carry) return leaveCarry();
+    // Düellodan teslim olunca yenilgi düello çetelesine işlenir
+    if (saved?.state.duel && saved.state.phase !== "gameOver") recordDuel(saved.state, true);
     // Çipli masada oyun bitmeden çıkılırsa yenilgi sayılır (Pratik masa işlenmez)
     if (saved?.tableId) recordQuit(saved.state);
     setSaved(null);
@@ -530,6 +552,7 @@ export function App() {
             onContinue={saved.carry ? undefined : continueGame}
             carry={saved.carry ? { entry: activeTable?.entry ?? 0, onReplay: replayCarry, onLeave: leaveCarry } : undefined}
             onLeave={finishGame}
+            onSuspend={saved.state.duel ? suspendDuel : undefined}
             onShop={saved.state.duel ? undefined : () => { setShopBack("game"); setScreen("shop"); }}
             tableName={saved.state.duel ? `⚔️ ${t("duelTitle")}` : activeTable ? t(`table_${activeTable.id}` as "table_vip") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
             payout={saved.payout}
@@ -559,7 +582,8 @@ export function App() {
       onSitTable={(tb, want) => sitAt(tb, want)}
       onTwo={playTwo}
       onPractice={() => setScreen("practice")}
-      onDuel={() => setScreen("duel")}
+      onDuel={openDuel}
+      duelWaiting={!!loadParkedDuel() || (!!saved?.state.duel && saved.state.phase !== "gameOver")}
       onShop={() => { setShopBack("hub"); setScreen("shop"); }}
       onRules={() => setScreen("rules")}
       onWordNum={() => setScreen("wordnum")}
