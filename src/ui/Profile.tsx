@@ -1,5 +1,7 @@
 import { appStoreUrl, openStoreReview, playUrl } from "../rate";
-import { loadSettings, saveSettings, type Settings } from "../storage";
+import { loadSettings, saveSettings, type SavedGame, type Settings } from "../storage";
+import { ActiveDuels } from "./ActiveDuels";
+import { DuelHistory } from "./DuelHistory";
 
 /** Ayarlar oyun içinden (masadaki profil kartı) değişince uygulamaya haber verilir. */
 export const SETTINGS_EVENT = "wordokey:settings";
@@ -131,7 +133,15 @@ function StatsDetail({ s }: { s: PlayerStats }) {
 }
 
 /** Sizin profil kartınız: fotoğraf, başarı yüzdesi, özet ve ayrıntılı istatistikler. */
-export function MyStatsModal({ name, onClose, onJoin, gender: genderProp, onGender: onGenderProp, settings: settingsProp, onSettings: onSettingsProp, standalone = false }: { name: string; onClose: () => void; onJoin?: (code: string) => void; gender?: "erkek" | "kadin"; onGender?: (g: "erkek" | "kadin") => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean }) {
+/** Profilim penceresindeki Kelime Düellosu düğmeleri (Aktif oyunlarım / Biten oyunlarım). */
+export interface ProfileDuels {
+  active: SavedGame[];
+  onOpen: (seed: number) => void;
+  onRematch: (opp: string, level?: string) => void;
+  onNew: () => void;
+}
+
+export function MyStatsModal({ name, onClose, onJoin, gender: genderProp, onGender: onGenderProp, settings: settingsProp, onSettings: onSettingsProp, standalone = false, duels }: { duels?: ProfileDuels; name: string; onClose: () => void; onJoin?: (code: string) => void; gender?: "erkek" | "kadin"; onGender?: (g: "erkek" | "kadin") => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean }) {
   // Oyun masasından açılınca ayarlar doğrudan kaydedilir ve uygulamaya olayla bildirilir
   const [localSettings, setLocalSettings] = useState<Settings>(() => settingsProp ?? loadSettings());
   const settings = settingsProp ?? (standalone ? localSettings : undefined);
@@ -140,6 +150,7 @@ export function MyStatsModal({ name, onClose, onJoin, gender: genderProp, onGend
   const onGender = onGenderProp ?? (standalone && onSettings && settings ? (g: "erkek" | "kadin") => onSettings({ ...settings, gender: g }) : undefined);
   const s = loadStats();
   const [editName, setEditName] = useState(false);
+  const [duelList, setDuelList] = useState<"active" | "done" | null>(null);
   const shown = (settings?.name ?? name) || t("defaultName");
   const photo = settings?.showPhoto === false ? null : loadPhoto();
   const [tab, setTab] = useState<"summary" | "detail" | "friends" | "gifts" | "settings">("summary");
@@ -175,13 +186,25 @@ export function MyStatsModal({ name, onClose, onJoin, gender: genderProp, onGend
             </button>
           )}
           {wallet.isVip() && <div className="vip-badge-line">👑 {t("vipBadge")}{wallet.snapshot.vipUntil && wallet.snapshot.vipUntil > Date.now() ? ` · ${t("vipUntilDate", { date: new Date(wallet.snapshot.vipUntil).toLocaleDateString(uiLocale()) })}` : ""}</div>}
-          {onGender && (
-            <div className="gender-toggle" role="radiogroup" aria-label={t("genderLabel")}>
-              <button type="button" role="radio" aria-checked={gender === "kadin"} className={gender === "kadin" ? "on" : ""} onClick={() => onGender("kadin")}>👩 {t("genderF")}</button>
-              <button type="button" role="radio" aria-checked={gender === "erkek"} className={gender === "erkek" ? "on" : ""} onClick={() => onGender("erkek")}>👨 {t("genderM")}</button>
+          {(onGender || duels) && (
+            <div className="profile-duel-row">
+              {duels && (
+                <button type="button" className="profile-duel-btn pd-active" onClick={() => setDuelList("active")}>
+                  ▶ {t("duelActive")}{duels.active.length > 0 && <span className="pd-count">{duels.active.length}</span>}
+                </button>
+              )}
+              {onGender && (
+                <div className="gender-toggle" role="radiogroup" aria-label={t("genderLabel")}>
+                  <button type="button" role="radio" aria-checked={gender === "kadin"} className={gender === "kadin" ? "on" : ""} onClick={() => onGender("kadin")}>👩 {t("genderF")}</button>
+                  <button type="button" role="radio" aria-checked={gender === "erkek"} className={gender === "erkek" ? "on" : ""} onClick={() => onGender("erkek")}>👨 {t("genderM")}</button>
+                </div>
+              )}
+              {duels && <button type="button" className="profile-duel-btn pd-done" onClick={() => setDuelList("done")}>📜 {t("duelHistory")}</button>}
             </div>
           )}
         </div>
+        {duels && duelList === "active" && <ActiveDuels list={duels.active} onClose={() => setDuelList(null)} onOpen={duels.onOpen} onNew={duels.onNew} />}
+        {duels && duelList === "done" && <DuelHistory onClose={() => setDuelList(null)} busy={false} onRematch={(r) => duels.onRematch(r.opp, r.level)} />}
         {tab === "settings" && settings && onSettings ? (
           <SettingsPanel settings={settings} onSettings={onSettings} />
         ) : tab === "gifts" ? (

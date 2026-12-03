@@ -119,10 +119,34 @@ export const loadGame = (): SavedGame | null => {
 };
 export const saveGame = (g: SavedGame | null) => write(KEY_GAME, g);
 
-/** Kelime Düellosu: oyundan çıkınca yarım kalan düello burada bekler, odaya girince kaldığı yerden açılır. */
-const KEY_DUEL = "wordokey.duelSaved";
-export const loadParkedDuel = (): SavedGame | null => {
-  const g = read<SavedGame>(KEY_DUEL);
-  return g && g.version === 2 && g.state?.duel && g.state.phase !== "gameOver" ? g : null;
+/**
+ * Kelime Düellosu: aynı anda birden fazla düello oynanabilir. Oyundan çıkınca yarım kalan düello
+ * bu listede bekler; Profilim → "Aktif oyunlarım"dan seçilip kaldığı yerden açılır.
+ */
+const KEY_DUELS = "wordokey.duelsActive";
+/** Eski sürüm: tek bekleyen düello (listeye taşınır). */
+const KEY_DUEL_OLD = "wordokey.duelSaved";
+const isActiveDuel = (g: SavedGame | null | undefined): g is SavedGame =>
+  !!g && g.version === 2 && !!g.state?.duel && g.state.phase !== "gameOver";
+export const loadParkedDuels = (): SavedGame[] => {
+  let list = (read<SavedGame[]>(KEY_DUELS) ?? []).filter(isActiveDuel);
+  const old = read<SavedGame>(KEY_DUEL_OLD);
+  if (old) {
+    if (isActiveDuel(old) && !list.some((g) => g.state.seed === old.state.seed)) list = [old, ...list];
+    write(KEY_DUELS, list);
+    write(KEY_DUEL_OLD, null);
+  }
+  return list;
 };
-export const parkDuel = (g: SavedGame | null) => write(KEY_DUEL, g);
+/** Düelloyu bekleyen listeye koyar (aynı oyun varsa yerine yazar). */
+export const parkDuel = (g: SavedGame) => {
+  if (!isActiveDuel(g)) return;
+  write(KEY_DUELS, [g, ...loadParkedDuels().filter((x) => x.state.seed !== g.state.seed)]);
+};
+/** Düelloyu bekleyen listeden çıkarır ve döndürür. */
+export const unparkDuel = (seed: number): SavedGame | null => {
+  const list = loadParkedDuels();
+  const g = list.find((x) => x.state.seed === seed) ?? null;
+  write(KEY_DUELS, list.filter((x) => x.state.seed !== seed));
+  return g;
+};
