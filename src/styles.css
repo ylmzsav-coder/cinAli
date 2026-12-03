@@ -2247,4 +2247,4 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Hata uyarısı kesilmesin: gerekirse iki satıra geçer */
 .okey .felt .hint.error { white-space: normal; overflow: visible; text-overflow: clip; }
 /* Düello odası: birden fazla oyun notu */
-.duel-lobby .duel-multi { margin: 6px 0 0; text-align: center; font-size: 0.82rem; font-weight: 700; color: #fff3c4; line-height: 1.3; }
+.duel-lobby .duel-multi { margin: 6px 0 0; text-align: center; font-size: 0.86rem; font-weight: 900; color: #ffd54f; line-height: 1.3; }
