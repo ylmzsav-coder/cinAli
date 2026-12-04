@@ -298,7 +298,7 @@ for (const tb of TABLES) {
         await TABLES[0].open(p); await W(p, 1200);
         const o4 = await topbarOverlaps(p);
         await p.locator(".quit-btn").tap(); await W(p, 300); await p.locator(".quit-modal button.danger").tap(); await W(p, 600);
-        await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".primary.big").last().tap(); await W(p, 1000);
+        await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".practice-start").tap(); await W(p, 1000);
         const o2 = await topbarOverlaps(p);
         await p.locator(".chat-room-btn").tap(); await W(p, 300);
         check(`${k}: üst çubuk düzgün (4 ve 2 kişi)`, o4 === 0 && o2 === 0, `çakışma ${o4}/${o2}`);
