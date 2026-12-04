@@ -686,17 +686,31 @@ describe("işleme (yerdeki kelimeye harf ekleme) denetimi", () => {
     expect(() => extendWord(dict, o, o.table[k].id, "start", { tileIds: [j.id] })).toThrow(GameError);
   });
 
-  it("elde son taş kalmalı: son taşla işleme yapılamaz", () => {
+  it("son 3 taşla kelime koyan (per yapan) eli bitirir; taş atmak gerekmez", () => {
+    const o = opened([]);
+    const me = o.current;
+    const kir = tiles("KIR");
+    o.players[me].rack = kir;
+    const done = layWord(dict, o, { tileIds: kir.map((x) => x.id) });
+    expect(done.players[me].rack.length).toBe(0);
+    expect(done.lastResult?.winner).toBe(me);
+  });
+
+  it("son taşlarla işleme yapan eli bitirir (son taşı atmak gerekmez)", () => {
     const g = start();
     const s = structuredClone(g);
     s.phase = "play";
     const kalem = tiles("KALEM"), cay = tiles("ÇAY"), tuz = tiles("TUZ"), li = tiles("Lİ");
     s.players[s.current].rack = [...kalem, ...cay, ...tuz, ...li, t("B")];
     let o = openHand(dict, s, [kalem, cay, tuz].map((w) => ({ tileIds: w.map((x) => x.id) })));
-    // ıstakada Lİ + B: Lİ eklenince B kalır (geçerli); B'yi de eklemeye çalışınca taş kalmaz
+    // ıstakada yalnız Lİ kalır: KALEM'e eklenince (KALEMLİ) ıstaka boşalır ve el biter
     const k = o.table.findIndex((w) => w.tiles.map((x) => x.letter).join("") === "KALEM");
     o.players[o.current].rack = o.players[o.current].rack.filter((x) => x.letter !== "B");
-    expectErr(() => extendWord(dict, o, o.table[k].id, "end", { tileIds: li.map((x) => x.id) }), "keepOne");
+    const me = o.current;
+    const done = extendWord(dict, o, o.table[k].id, "end", { tileIds: li.map((x) => x.id) });
+    expect(done.players[me].rack.length).toBe(0);
+    expect(done.lastResult?.winner).toBe(me);
+    expect(done.lastResult?.reason).toBe("finished");
   });
 
   it("eli açmamış oyuncu işleyemez", () => {

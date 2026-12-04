@@ -852,7 +852,7 @@ const es: Messages = {
   rule_open: "Abrir: las palabras con las que abres deben sumar al menos {need}. En las mesas de Alta Sociedad (profesionales) el mínimo es {sosyete} puntos.",
   rule_after: "Después de abrir: puedes colocar nuevas palabras y añadir letras al principio o al final de cualquier palabra de la mesa (tuya o de un rival) para formar una nueva palabra válida.",
   rule_joker: "Comodín: sustituye a cualquier letra y vale lo mismo que ella.",
-  rule_finish: "Fin de la partida: una partida es una sola mano. Termina en cuanto un jugador se queda sin fichas (descarta su última ficha). También termina si se acaba el mazo.",
+  rule_finish: "Fin de la partida: una partida es una sola mano. Termina en cuanto un jugador se queda sin fichas (pone sus últimas fichas como palabra o descarta la última; para terminar no hace falta descartar). También termina si se acaba el mazo.",
   openPairs: "Ir a parejas ({n}/{need})",
   layPairs: "Poner parejas",
   pairsCount: "Parejas: {n}/{need}",

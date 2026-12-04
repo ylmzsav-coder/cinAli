@@ -326,7 +326,6 @@ export function openHand(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
   if (total < openNeedOf(state)) {
     throw new GameError("openNeeds", { need: openNeedOf(state), total });
   }
-  if (p.rack.length - allIds.length < 1) throw new GameError("keepOne");
   removeFromRack(p, new Set(allIds));
   for (const w of words) {
     state.table.push({ id: state.nextWordId++, owner: state.current, tiles: w });
@@ -336,7 +335,7 @@ export function openHand(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
   p.opened = true;
   state.turnPlays++;
   state.log.push({ k: "opened", p: { name: p.name, total, words: words.map(wordString).join(", ") } });
-  return state;
+  return finishedByLaying(state);
 }
 
 /** Açılmış oyuncu yere yeni kelime koyar. */
@@ -347,14 +346,13 @@ export function layWord(dict: Dictionary, prev: GameState, spec: WordSpec): Game
   if (!p.opened) throw new GameError("mustOpenFirst", { need: openNeedOf(state) });
   if (p.pairs) throw new GameError("pairsOnly");
   const word = buildWord(dict, p.rack, spec, state.minWord);
-  if (p.rack.length - word.length < 1) throw new GameError("keepOne");
   removeFromRack(p, new Set(spec.tileIds));
   state.table.push({ id: state.nextWordId++, owner: state.current, tiles: word });
   p.laid.push(...word.map((x) => x.tile));
   addPlay(p, placedValue(word));
   state.turnPlays++;
   state.log.push({ k: "laid", p: { name: p.name, word: wordString(word) } });
-  return state;
+  return finishedByLaying(state);
 }
 
 /** Yerdeki bir kelimenin başına veya sonuna harf ekler (işleme). */
@@ -378,7 +376,6 @@ export function extendWord(
   const tiles = side === "start" ? [...added, ...target.tiles] : [...target.tiles, ...added];
   const w = wordString(tiles);
   if (!dict.has(w)) throw new GameError("notInDict", { word: w });
-  if (p.rack.length - added.length < 1) throw new GameError("keepOne");
   removeFromRack(p, new Set(spec.tileIds));
   const before = wordString(target.tiles);
   target.tiles = tiles;
@@ -387,7 +384,7 @@ export function extendWord(
   addPlay(p, placedValue(added));
   state.turnPlays++;
   state.log.push({ k: "extended", p: { name: p.name, from: before, to: w } });
-  return state;
+  return finishedByLaying(state);
 }
 
 // ---- Çifte gitme --------------------------------------------------------
@@ -415,7 +412,6 @@ export function openPairs(prev: GameState, specs: WordSpec[]): GameState {
   const allIds = specs.flatMap((s) => s.tileIds);
   if (new Set(allIds).size !== allIds.length) throw new GameError("tileInTwoWords");
   const pairs = specs.map((s) => buildPair(p.rack, s));
-  if (p.rack.length - allIds.length < 1) throw new GameError("keepOne");
   removeFromRack(p, new Set(allIds));
   for (const w of pairs) {
     state.table.push({ id: state.nextWordId++, owner: state.current, tiles: w, pair: true });
@@ -426,7 +422,7 @@ export function openPairs(prev: GameState, specs: WordSpec[]): GameState {
   p.pairs = true;
   state.turnPlays++;
   state.log.push({ k: "openedPairs", p: { name: p.name, n: pairs.length, words: pairs.map(wordString).join(" ") } });
-  return state;
+  return finishedByLaying(state);
 }
 
 /** Çifte giden oyuncu yere yeni bir çift koyar. */
@@ -437,14 +433,21 @@ export function layPair(prev: GameState, spec: WordSpec): GameState {
   const p = state.players[state.current];
   if (!p.opened || !p.pairs) throw new GameError("notPairPlayer");
   const pair = buildPair(p.rack, spec);
-  if (p.rack.length - 2 < 1) throw new GameError("keepOne");
   removeFromRack(p, new Set(spec.tileIds));
   state.table.push({ id: state.nextWordId++, owner: state.current, tiles: pair, pair: true });
   p.laid.push(...pair.map((x) => x.tile));
   addPlay(p, placedValue(pair));
   state.turnPlays++;
   state.log.push({ k: "laid", p: { name: p.name, word: wordString(pair) } });
-  return state;
+  return finishedByLaying(state);
+}
+
+/**
+ * Son taşlarını kelime olarak yere koyan (açma, koyma, işleme) eli bitirir: bitirmek için
+ * son taşı yere atmak gerekmez.
+ */
+function finishedByLaying(state: GameState): GameState {
+  return state.players[state.current].rack.length === 0 ? endHand(state, state.current) : state;
 }
 
 /** Taş atar; son taşı atan eli bitirir. */

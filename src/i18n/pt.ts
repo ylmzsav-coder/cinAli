@@ -852,7 +852,7 @@ const pt: Messages = {
   rule_open: "Abrir: as palavras com que você abre devem somar pelo menos {need}. Nas mesas Alta Sociedade (profissionais) o mínimo é {sosyete} pontos.",
   rule_after: "Depois de abrir: você pode baixar novas palavras e adicionar letras no início ou no fim de qualquer palavra da mesa (sua ou dos adversários) formando uma nova palavra válida.",
   rule_joker: "Curinga: substitui qualquer letra e vale o mesmo que ela.",
-  rule_finish: "Fim do jogo: uma partida é uma única rodada. Termina assim que um jogador fica sem peças (descarta a última). Também termina se o monte acabar.",
+  rule_finish: "Fim do jogo: uma partida é uma única rodada. Termina assim que um jogador fica sem peças (coloca as últimas peças como palavra ou descarta a última; para terminar não é preciso descartar). Também termina se o monte acabar.",
   openPairs: "Ir de pares ({n}/{need})",
   layPairs: "Baixar pares",
   pairsCount: "Pares: {n}/{need}",

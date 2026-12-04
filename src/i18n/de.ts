@@ -852,7 +852,7 @@ const de: Messages = {
   rule_open: "Auslegen: Die Wörter, mit denen du auslegst, müssen zusammen mindestens {need} ergeben. An den Schickeria-Tischen (Profi) liegt die Grenze bei {sosyete} Punkten.",
   rule_after: "Nach dem Auslegen: Du darfst neue Wörter legen und Buchstaben vorne oder hinten an jedes Wort auf dem Tisch (deine oder fremde) anlegen, sodass ein neues gültiges Wort entsteht.",
   rule_joker: "Joker: steht für jeden Buchstaben und zählt dessen Wert.",
-  rule_finish: "Spielende: Ein Spiel ist eine einzige Runde. Es endet, sobald ein Spieler alle Steine los ist (seinen letzten Stein ablegt). Es endet auch, wenn der Stapel leer ist.",
+  rule_finish: "Spielende: Ein Spiel ist eine einzige Runde. Es endet, sobald ein Spieler alle Steine los ist (die letzten Steine als Wort auslegt oder den letzten Stein abwirft; zum Beenden muss man nicht abwerfen). Es endet auch, wenn der Stapel leer ist.",
   openPairs: "Paare ({n}/{need})",
   layPairs: "Paare legen",
   pairsCount: "Paare: {n}/{need}",

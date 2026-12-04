@@ -852,7 +852,7 @@ const en: Messages = {
   rule_open: "Opening: the words you lay down to open must total at least {need}. At High Society tables (professional) the limit is {sosyete} points.",
   rule_after: "After opening: you may lay new words and add letters to the start or end of any word on the table (yours or your opponents') to make a new valid word.",
   rule_joker: "Joker: stands for any letter and is worth that letter's value.",
-  rule_finish: "End of the game: a game is a single hand. It ends as soon as one player gets rid of all their tiles (discards their last tile). It also ends if the deck runs out.",
+  rule_finish: "End of the game: a game is a single hand. It ends as soon as one player gets rid of all their tiles (lays their last tiles as words or discards their last tile; you don't need to discard to finish). It also ends if the deck runs out.",
   openPairs: "Go Pairs ({n}/{need})",
   layPairs: "Lay Pairs",
   pairsCount: "Pairs: {n}/{need}",

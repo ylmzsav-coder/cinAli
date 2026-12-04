@@ -859,7 +859,7 @@ const tr = {
   rule_open: "El açma: Yere açılan kelimelerin toplam değeri en az {need} olmalıdır. Sosyete masalarında (profesyonel masa) bu sınır {sosyete} puandır.",
   rule_after: "Açtıktan sonra: Yere yeni kelimeler koyabilir, yerdeki (kendinizin veya rakiplerin) kelimelerin başına ya da sonuna harf ekleyerek yeni geçerli bir kelime yapabilirsiniz.",
   rule_joker: "Joker: Her harfin yerine geçer ve temsil ettiği harfin değerini alır.",
-  rule_finish: "Oyunun sonu: Bir oyun tek eldir. Elindeki bütün taşları ilk bitiren oyuncu olunca (son taşını atınca) oyun biter. Deste biterse de oyun biter.",
+  rule_finish: "Oyunun sonu: Bir oyun tek eldir. Elindeki bütün taşları ilk bitiren oyuncu olunca (son taşlarını kelime olarak yere koyunca ya da son taşını atınca; bitirmek için taş atmak gerekmez) oyun biter. Deste biterse de oyun biter.",
   openPairs: "Çifte Git ({n}/{need})",
   layPairs: "Çift Koy",
   pairsCount: "Çift: {n}/{need}",
