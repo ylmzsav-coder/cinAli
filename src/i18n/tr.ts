@@ -97,6 +97,7 @@ const tr = {
   rule_duel: "Kelime Düellosu: İki kişilik puan oyunu. Giriş 100 çip, birinciye 200 çip; berabere biterse giriş iade edilir. Her hamle için 36 saat süre var: süresinde hamle yapmayan kaybeder, giriş ücreti iade edilmez ve rakibi 200 çipi kazanır. Herkese 14 taş verilir. Sırası gelen oyuncu kelimelerini Eli Aç ile yere açar. Kelimeler en az 3 harfli olmalı; 2 harfli kelime açılmaz. İlk açışta kelimelerin toplamı en az 101 puan olmalı; eli açmayan işlek yapamaz. İlk açışta desteden taş gelmez. Açtıktan sonra tek kelime de açılabilir; kelimelerin değeri hanesine yazılır. Yerdeki (kendi ya da rakibin) kelimelerin başına veya sonuna harf işleyebilir; işlediği harflerin değeri hanesine eklenir. Kelime açınca ya da işleyince kullandığı kadar taş hemen desteden gelir (ilk açışta gelmez). Kelime açmayan oyuncu desteden bir taş çeker ya da rakibin en son attığı taşı alır (onunla da açabilir), sonra bir taş atar; taşı atınca sıra rakibe geçer. Deste bitince bir oyuncu taşlarını bitirene ya da iki oyuncu arka arkaya pas geçene kadar oynanır. En çok puanı toplayan kazanır; sonuç profildeki Kelime Düellosu çetelesine işlenir.",
   practiceTitle: "Pratik",
   practiceDesc: "Yeni öğrenenler için eğitim masası: yalnızca bilgisayara karşı, çip harcamadan, iki kişilik oynanır. Gerçek oyuncular bu masaya katılamaz. Kazanma ve kaybetme profil kartına ve başarı oranına işlenmez.",
+  practiceFree: "Çipsiz eğitim masası",
   yourName: "Adınız",
   handCount: "El sayısı",
   opponentLevel: "Rakip seviyesi",
