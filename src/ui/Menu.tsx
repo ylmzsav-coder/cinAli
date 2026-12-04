@@ -8,7 +8,6 @@ import { buzz, tileSound } from "../feedback";
 import { useEffect, useRef, useState } from "react";
 import { useWallet } from "../economy/useWallet";
 import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet } from "../economy/wallet";
-import type { BotLevel } from "../game/bot";
 import { ENGLISH_WORDS, KURMANJI_WORDS, LANGS, LANG_ORDER, LangCode, PLAYABLE_LANGS } from "../game/lang";
 import { errorText, formatNumber, t } from "../i18n";
 import { type SavedGame, Settings } from "../storage";
@@ -487,38 +486,32 @@ interface PracticeProps {
   onBack: () => void;
 }
 
+/**
+ * Pratik odası: düello odası gibi masa görünümü (yeşil çuha, Masadan ayrıl, oyuncu).
+ * Ad, rakip seviyesi ve oyun hızı sorulmaz: profildeki ad kullanılır, rakip seviyesi
+ * ve oyun hızı kendiliğinden "Orta" / "Normal".
+ */
 export function Practice({ settings, onStart, onBack }: PracticeProps) {
-  const [s, setS] = useState(settings);
+  const name = settings.name || t("defaultName");
   return (
-    <div className="page menu practice-page">
-      <button type="button" className="link back" onClick={onBack}>{t("back")}</button>
-      <h1>{t("practiceTitle")}</h1>
-      <p className="muted">{t("practiceDesc")}</p>
-      <div className="form">
-        <label>
-          {t("yourName")}
-          <input value={s.name} placeholder={t("defaultName")} maxLength={12} onChange={(e) => setS({ ...s, name: e.target.value })} />
-        </label>
-        <label>
-          {t("opponentLevel")}
-          <select value={s.level} onChange={(e) => setS({ ...s, level: e.target.value as BotLevel })}>
-            <option value="kolay">{t("level_kolay")}</option>
-            <option value="orta">{t("level_orta")}</option>
-            <option value="zor">{t("level_zor")}</option>
-          </select>
-        </label>
-        <label>
-          {t("gameSpeed")}
-          <select value={s.speed} onChange={(e) => setS({ ...s, speed: e.target.value as Settings["speed"] })}>
-            <option value="yavas">{t("speed_yavas")}</option>
-            <option value="normal">{t("speed_normal")}</option>
-            <option value="hizli">{t("speed_hizli")}</option>
-          </select>
-        </label>
+    <div className="lobby ozel-lobby duel-lobby practice-lobby">
+      <div className="lobby-felt">
+        <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
+        <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>🎓</span></span> {t("practiceTitle")} · {t("duelTwoPlayers")}</div>
+        <div className="lobby-me">
+          <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
+          <span>{name}</span>
+        </div>
+        <div className="lobby-panel">
+          <div className="lobby-info">
+            <div className="room-single duel-single">{t("practiceFree")} · {t("opponentLevel")}: {t("level_orta")}</div>
+            <div className="two-choices">
+              <button type="button" className="duel-bot practice-start" onClick={() => onStart({ ...settings, level: "orta", speed: "normal" })}>🤖 {t("tpBot")}</button>
+            </div>
+            <p className="practice-note">{t("practiceDesc")}</p>
+          </div>
+        </div>
       </div>
-      <button type="button" className="primary big" onClick={() => onStart({ ...s, name: s.name.trim() })}>
-        {t("start")}
-      </button>
     </div>
   );
 }

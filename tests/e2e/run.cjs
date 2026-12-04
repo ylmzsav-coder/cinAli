@@ -217,7 +217,7 @@ for (const tb of TABLES) {
     await p.reload(); await W(p, 600); if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap(); await W(p, 400);
     const stats = () => p.evaluate(() => localStorage.getItem("wordokey.stats"));
     const s0 = await stats(), b0 = await bal(p);
-    await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".page .primary.big").last().tap(); await W(p, 1000);
+    await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".practice-start").tap(); await W(p, 1000);
     check("Pratik başladı (çipsiz, masa yok)", (await game(p))?.state && !(await game(p)).tableId);
     await p.evaluate(() => { const g = JSON.parse(localStorage.getItem("cinali.game")); g.state.players[0].isBot = true; localStorage.setItem("cinali.game", JSON.stringify(g)); const _set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k !== "cinali.game") _set.call(this, k, v); }; });
     await p.reload(); await W(p, 600); if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap(); await W(p, 400);
@@ -236,7 +236,7 @@ for (const tb of TABLES) {
     const p = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
     const stats = () => p.evaluate(() => localStorage.getItem("wordokey.stats"));
     const s0 = await stats();
-    await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".page .primary.big").last().tap(); await W(p, 1000);
+    await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".practice-start").tap(); await W(p, 1000);
     await p.locator(".quit-btn").tap(); await W(p, 300); await p.locator(".quit-modal button.danger").tap(); await W(p, 600);
     check("Pratikten çıkınca yenilgi sayılmaz, kart değişmez", (await stats()) === s0, `${s0} → ${await stats()}`);
     await p.locator(".profile-chip").tap(); await W(p, 300);
@@ -372,7 +372,7 @@ for (const tb of TABLES) {
 
     const WORDS = [["EK", 20], ["SÜT", 72], ["KUZU", 93], ["KALEM", 52], ["GÜNEŞ", 80], ["ŞİMŞEK", 94], ["BALİNA", 48], ["OKYANUS", 125], ["KİTAPÇI", 86], ["ÖĞRETMEN", 118], ["ÇALIŞKAN", 86], ["GÜLÜMSEME", 141], ["ÇAMAŞIRCI", 91], ["KZAL", null]];
     // İki harfli kelime yalnızca Çayhane ve Pratik (çipsiz) masada geçerli
-    const pratik = { name: "Pratik", open: async (p) => { await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".page .primary.big").last().tap(); } };
+    const pratik = { name: "Pratik", open: async (p) => { await p.locator(".practice-hub").tap(); await W(p, 300); await p.locator(".practice-start").tap(); } };
     const all = [pick("Fifty Cent 100"), pick("Fifty Cent 1000"), pick("Fifty Cent 5000"), pick("Çayhane 25"), pick("Çayhane 50"), pick("Çayhane"), pratik, pick("Çarli 100"), pick("Çarli 500"), pick("Çarli 1000"), pick("Sosyete 100"), pick("Sosyete 1000"), pick("Sosyete 5000")];
     // 5: ilk üç masa, 5b: sonraki dört, 5c: sonraki üç, 5d: son üç (CI'da dört parça aynı anda)
     for (const tb of all.filter((_, i) => half5[i < 3 ? 0 : i < 7 ? 1 : i < 10 ? 2 : 3])) {

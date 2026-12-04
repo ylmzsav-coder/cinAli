@@ -2267,3 +2267,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 @keyframes pass-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { .rack-discard.duel-swap.pass-now { animation: none; } }
 .okey .felt .hint.wrap { white-space: normal; text-overflow: clip; overflow: visible; color: #ffe082; font-weight: 700; }
+
+/* Pratik odası: düello odasıyla aynı masa; tek düğme ortada */
+.practice-lobby .lobby-info .two-choices { grid-template-columns: minmax(0, 420px); justify-content: center; }
+.practice-lobby .practice-note { margin: 4px 0 0; font-size: 0.82rem; color: #e8f5e9; text-align: center; line-height: 1.3; }
