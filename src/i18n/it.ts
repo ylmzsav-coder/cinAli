@@ -852,7 +852,7 @@ const it: Messages = {
   rule_open: "Apertura: le parole con cui apri devono valere in totale almeno {need}. Ai tavoli Alta Società (professionali) la soglia è {sosyete} punti.",
   rule_after: "Dopo l'apertura: puoi calare nuove parole e aggiungere lettere all'inizio o alla fine di qualsiasi parola sul tavolo (tua o degli avversari) formando una nuova parola valida.",
   rule_joker: "Jolly: sostituisce qualsiasi lettera e ne prende il valore.",
-  rule_finish: "Fine della partita: una partita è una sola mano. Finisce appena un giocatore resta senza tessere (scarta l'ultima). Finisce anche se il mazzo si esaurisce.",
+  rule_finish: "Fine della partita: una partita è una sola mano. Finisce appena un giocatore resta senza tessere (posa le ultime tessere come parola o scarta l'ultima; per finire non serve scartare). Finisce anche se il mazzo si esaurisce.",
   openPairs: "Coppie ({n}/{need})",
   layPairs: "Cala coppie",
   pairsCount: "Coppie: {n}/{need}",

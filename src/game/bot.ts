@@ -173,7 +173,7 @@ export function planOpening(
     if (chosen.length >= maxWords) return;
     for (let i = start; i < list.length; i++) {
       const w = list[i];
-      if (used + w.len > pool.size - 1) continue;
+      if (used + w.len > pool.size) continue;
       const need = jokersNeeded(w, counts, jokers);
       if (need < 0) continue;
       const next = counts.slice();
@@ -282,8 +282,8 @@ export function botStep(dict: Dictionary, state: GameState, level: BotLevel = "o
     return drawFromDeck(state);
   }
 
-  // Istakada atılacak bir taş kalsın; bitirme geciktirilmez (oyuncu ve bilgisayar eşit şartlarda bitirir)
-  const keep = 1;
+  // Son taşlar da kelime olarak yere konabilir (bitirmek için taş atmak gerekmez); oyuncuyla eşit şartlar
+  const keep = 0;
   const tryExtend = () => {
     const ext = findExtension(dict, state, p.rack, profile.extendMaxTiles, keep, profile.maxWordLen);
     if (!ext) return null;

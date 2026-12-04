@@ -852,7 +852,7 @@ const fr: Messages = {
   rule_open: "Ouverture : les mots posés pour ouvrir doivent totaliser au moins {need}. Aux tables Haute Société (professionnelles), le seuil est de {sosyete} points.",
   rule_after: "Après l'ouverture : vous pouvez poser de nouveaux mots et ajouter des lettres au début ou à la fin de n'importe quel mot de la table (le vôtre ou celui d'un adversaire) pour former un nouveau mot valide.",
   rule_joker: "Joker : remplace n'importe quelle lettre et en prend la valeur.",
-  rule_finish: "Fin de la partie : une partie se joue en une seule manche. Elle se termine dès qu'un joueur s'est débarrassé de toutes ses tuiles (pose sa dernière tuile). Elle se termine aussi si la pioche est vide.",
+  rule_finish: "Fin de la partie : une partie se joue en une seule manche. Elle se termine dès qu'un joueur s'est débarrassé de toutes ses tuiles (pose ses dernières tuiles en mot ou défausse la dernière ; pas besoin de défausser pour finir). Elle se termine aussi si la pioche est vide.",
   openPairs: "Paires ({n}/{need})",
   layPairs: "Poser paires",
   pairsCount: "Paires : {n}/{need}",
