@@ -2,7 +2,7 @@
  * Çifte Telli: masa seçimi (giriş ücreti), oyun ekranı ve sonuç penceresi.
  * Diğer üç oyuncu şimdilik bilgisayar. Oyun cihazda saklanır; çıkıp dönünce kaldığı yerden sürer.
  */
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { CState, CTile, FigId, PAIRS_TO_WIN, SPECIES, botStep, discardTile, drawTile, newCifte, pairCount, prevOf, speciesOf, sexOf, takeDiscard } from "../cifte/engine";
 import { FigPhoto, JokerArt } from "../cifte/art";
 import { CIFTE_STAKES } from "../economy/config";
@@ -17,6 +17,16 @@ const ME = 0;
 const SAVE_KEY = "wordokey.cifte";
 const STAKE_KEY = "wordokey.cifteStake";
 const INTRO_KEY = "wordokey.cifteIntroHide";
+
+interface Drag {
+  kind: "deck" | "take" | "tile";
+  id?: number;
+  x: number; y: number; sx: number; sy: number; w: number; h: number;
+  active: boolean;
+  target: "rack" | "discard" | null;
+  /** Istakada araya girilecek sıra (sürüklenen taş hariç) */
+  at: number | null;
+}
 
 interface Saved { state: CState; entry: number; prize: number; settled?: boolean; payout?: number }
 
@@ -36,11 +46,13 @@ export const figName = (f: FigId | null) => {
   return `${name} (${t(sexOf(f) === "e" ? "ctSexE" : "ctSexD")})`;
 };
 
-export function FigTile({ tile, selected, onClick, small, paired }: { tile: CTile; selected?: boolean; onClick?: () => void; small?: boolean; paired?: boolean }) {
+export function FigTile({ tile, selected, onClick, small, paired, extra, onPointerDown }: {
+  tile: CTile; selected?: boolean; onClick?: () => void; small?: boolean; paired?: boolean; extra?: string; onPointerDown?: (e: React.PointerEvent) => void;
+}) {
   const f = tile.fig;
   const name = figName(f);
   return (
-    <button type="button" className={`ct-tile ${selected ? "sel" : ""} ${small ? "small" : ""} ${f ? "" : "joker"} ${paired ? "paired" : ""}`} onClick={onClick} aria-label={name} aria-pressed={selected}>
+    <button type="button" className={`ct-tile ${selected ? "sel" : ""} ${small ? "small" : ""} ${f ? "" : "joker"} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
       <span className="ct-art">
         {f ? <FigPhoto fig={f} /> : <JokerArt />}
         {!f && <span className="ct-joker-j top" aria-hidden>J</span>}
@@ -93,6 +105,19 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
   const sound = settings.sound !== false;
 
   const save = (s: Saved | null) => { setSaved(s); write(SAVE_KEY, s); };
+
+  // Sürükle-bırak: desteden / soldakinin taşından ıstakaya, ıstaka içinde yer değiştirme, At'a bırakma
+  const [drag, setDrag] = useState<Drag | null>(null);
+  const dragRef = useRef<Drag | null>(null);
+  const suppressClick = useRef(false);
+  const dropRef = useRef<(d: Drag) => void>(() => {});
+  // Yeni gelen taş birkaç saniye parlar (oyuncu hangi taşın geldiğini görsün)
+  const [newId, setNewId] = useState<number | null>(null);
+  useEffect(() => {
+    if (newId === null) return;
+    const id = setTimeout(() => setNewId(null), 3000);
+    return () => clearTimeout(id);
+  }, [newId]);
   useEffect(() => {
     if (!msg) return;
     const id = setTimeout(() => setMsg(null), 2800);
@@ -205,6 +230,98 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
     }
     setSelected(selected === id ? null : id);
   };
+  const canDraw = myTurn && state.phase === "draw";
+  const canDiscard = myTurn && state.phase === "discard";
+  /** Desteden çeker ya da soldakinin taşını alır; yeni taş istenen sıraya girer ve parlar. */
+  const pull = (kind: "deck" | "take", at?: number | null) => {
+    if (!canDraw) return;
+    const before = new Set(state.players[ME].rack.map((x) => x.id));
+    try {
+      const next = (kind === "deck" ? drawTile : takeDiscard)(state);
+      const got = next.players[ME].rack.find((x) => !before.has(x.id));
+      if (got) {
+        const ids = rack.map((x) => x.id);
+        ids.splice(at ?? ids.length, 0, got.id);
+        setOrder(ids);
+        setNewId(got.id);
+      }
+      if (sound) tileSound("pick");
+      setSelected(null);
+      save({ ...saved, state: next });
+    } catch (e) {
+      setMsg(tk(`ctErr_${(e as Error).message}`));
+    }
+  };
+  /** Bırakma yeri: taşın ortası (parmağın biraz üstü) ıstakadaysa en yakın taşın önü/arkası, At düğmesiyse atış. */
+  const resolve = (x: number, y: number, h: number, dragId?: number): Pick<Drag, "target" | "at"> => {
+    const py = y - h * 0.45;
+    const el = document.elementFromPoint(x, py)?.closest("[data-drop]") as HTMLElement | null;
+    if (el?.dataset.drop === "discard") return { target: "discard", at: null };
+    const rr = document.querySelector(".ct-rack")?.getBoundingClientRect();
+    if (!rr || x < rr.left - 30 || x > rr.right + 30 || py < rr.top - 50 || py > rr.bottom + 30) return { target: null, at: null };
+    const tiles = Array.from(document.querySelectorAll<HTMLElement>(".ct-rack .ct-tile[data-id]")).filter((e) => Number(e.dataset.id) !== dragId);
+    let best = -1, bd = Infinity, after = false;
+    tiles.forEach((e, i) => {
+      const r = e.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const d = (cx - x) ** 2 + ((cy - py) * 1.6) ** 2;
+      if (d < bd) { bd = d; best = i; after = x > cx; }
+    });
+    return { target: "rack", at: best < 0 ? 0 : best + (after ? 1 : 0) };
+  };
+  dropRef.current = (d: Drag) => {
+    if (d.kind !== "tile") {
+      if (d.target === "rack") pull(d.kind, d.at);
+      return;
+    }
+    if (d.id === undefined) return;
+    if (d.target === "discard" && canDiscard) { act((s) => discardTile(s, d.id!), "discard"); return; }
+    if (d.target === "rack" && d.at !== null) {
+      const ids = rack.map((x) => x.id).filter((x) => x !== d.id);
+      ids.splice(d.at, 0, d.id);
+      setOrder(ids);
+      setSelected(null);
+      if (sound) tileSound("pick");
+    }
+  };
+  const startDrag = (e: React.PointerEvent, kind: Drag["kind"], id?: number) => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (kind !== "tile" && !canDraw) return;
+    // Hayalet taş ıstakadaki taş boyutunda görünür
+    const ref = document.querySelector(".ct-rack .ct-tile")?.getBoundingClientRect() ?? (e.currentTarget as HTMLElement).getBoundingClientRect();
+    dragRef.current = { kind, id, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, w: ref.width, h: ref.height, active: false, target: null, at: null };
+    const move = (ev: PointerEvent) => {
+      const d = dragRef.current;
+      if (!d) return;
+      if (!d.active && Math.hypot(ev.clientX - d.sx, ev.clientY - d.sy) < 8) return;
+      if (!d.active) { d.active = true; if (sound) tileSound("pick"); }
+      Object.assign(d, resolve(ev.clientX, ev.clientY, d.h, d.id), { x: ev.clientX, y: ev.clientY });
+      setDrag({ ...d });
+    };
+    const end = (ok: boolean) => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+      const d = dragRef.current;
+      dragRef.current = null;
+      setDrag(null);
+      if (!d || !d.active || !ok) return;
+      suppressClick.current = true;
+      setTimeout(() => (suppressClick.current = false), 120);
+      dropRef.current(d);
+    };
+    const up = () => end(true);
+    const cancel = () => end(false);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
+  };
+  const dragging = drag?.active ? drag : null;
+  const others = rack.filter((x) => x.id !== dragging?.id);
+  const insBefore = dragging?.target === "rack" && dragging.at !== null ? others[dragging.at]?.id : undefined;
+  const insAfter = dragging?.target === "rack" && dragging.at !== null && dragging.at >= others.length ? others[others.length - 1]?.id : undefined;
+  const ghostTile = dragging?.kind === "take" ? leftTop : dragging?.kind === "tile" ? rack.find((x) => x.id === dragging.id) : undefined;
+
   const hint = state.phase === "over" ? "" : !myTurn ? t("ctHintOther", { name: state.players[state.current].name })
     : state.phase === "draw" ? t("ctHintDraw") : state.turns === 0 ? t("ctHintFirst") : t("ctHintDiscard");
   // Oturma düzeni: sol = bir önceki (taşını aldığım), üst = karşı, sağ = bir sonraki
@@ -227,13 +344,15 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
             <div key={i} className={`ct-seat ct-${pos} ${state.current === i && !over ? "turn" : ""}`}>
               <Avatar name={p.name} seat={i} size="sm" />
               <span className="ct-seat-name">{p.name} · {p.rack.length}</span>
-              <span className="ct-pile">{top ? <FigTile tile={top} small onClick={i === prevOf(ME) && myTurn && state.phase === "draw" ? () => act(takeDiscard, "pick") : undefined} /> : <span className="ct-empty" />}</span>
+              <span className="ct-pile">{top ? <FigTile tile={top} small extra={i === prevOf(ME) && canDraw ? "ct-drag-src" : ""}
+                onPointerDown={i === prevOf(ME) && canDraw ? (e) => startDrag(e, "take") : undefined}
+                onClick={i === prevOf(ME) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>
               {i === prevOf(ME) && myTurn && state.phase === "draw" && leftTop && <span className="ct-take-tag">⬇ {t("ctTake")}</span>}
             </div>
           );
         })}
         <div className="ct-center">
-          <button type="button" className={`ct-deck ${myTurn && state.phase === "draw" ? "ready" : ""}`} disabled={!(myTurn && state.phase === "draw")} onClick={() => act(drawTile, "pick")} aria-label={t("ctDeck")}>
+          <button type="button" className={`ct-deck ${myTurn && state.phase === "draw" ? "ready" : ""}`} disabled={!canDraw} onPointerDown={(e) => startDrag(e, "deck")} onClick={() => { if (!suppressClick.current) pull("deck"); }} aria-label={t("ctDeck")}>
             <span className="ct-deck-n">{state.deck.length}</span>
             <span>{t("ctDeck")}</span>
           </button>
@@ -241,17 +360,27 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
         </div>
       </div>
       <div className="ct-rack-row">
-        <div className="ct-rack" role="list">
-          {rack.map((x) => <FigTile key={x.id} tile={x} paired={paired.has(x.id)} selected={selected === x.id} onClick={() => onTile(x.id)} />)}
+        <div className={`ct-rack ${dragging?.target === "rack" ? "drop-over" : ""}`} role="list">
+          {rack.map((x) => (
+            <FigTile key={x.id} tile={x} paired={paired.has(x.id)} selected={selected === x.id}
+              extra={`${x.id === newId ? "new" : ""} ${dragging?.kind === "tile" && dragging.id === x.id ? "dragged" : ""} ${x.id === insBefore ? "ins-before" : ""} ${x.id === insAfter ? "ins-after" : ""}`}
+              onPointerDown={(e) => startDrag(e, "tile", x.id)}
+              onClick={() => { if (!suppressClick.current) onTile(x.id); }} />
+          ))}
         </div>
         <div className="ct-actions">
           <button type="button" className="ct-sort" onClick={() => { setOrder(sortRack(rack).map((x) => x.id)); setSelected(null); }}>↕ {t("ctSort")}</button>
-          <button type="button" className={`ct-discard ${myTurn && state.phase === "discard" && selected !== null ? "ready" : ""}`}
+          <button type="button" data-drop="discard" className={`ct-discard ${canDiscard && (selected !== null || dragging?.kind === "tile") ? "ready" : ""} ${dragging?.target === "discard" ? "over" : ""}`}
             disabled={!(myTurn && state.phase === "discard")}
             onClick={() => (selected === null ? setMsg(t("ctPickTile")) : act((s) => discardTile(s, selected), "discard"))}>➜ {t("ctDiscard")}</button>
         </div>
       </div>
       {msg && <div className="ct-msg" role="status" onClick={() => setMsg(null)}>{msg}</div>}
+      {dragging && (
+        <div className="ct-ghost" style={{ left: dragging.x, top: dragging.y, width: dragging.w, height: dragging.h }} aria-hidden>
+          {ghostTile ? <FigTile tile={ghostTile} /> : <span className="ct-tile ct-back"><span>?</span></span>}
+        </div>
+      )}
 
       {leaveAsk && (
         <div className="modal-bg" onClick={() => setLeaveAsk(false)}>
