@@ -1,26 +1,24 @@
 /**
- * Kelime Düellosu: iki kişilik, süresiz puan oyunu (Word Okey taşları ve ıstakasıyla).
+ * Kelime Düellosu: iki kişilik, süresiz puan oyunu. Kendi destesi vardır (Word Okey'in taşları değişmez).
  *
- * - Herkese 14 taş dağıtılır.
- * - İşlek: sırası gelen oyuncu yerdeki (kendi ya da rakibin) kelimelerin başına/sonuna harf
- *   ekleyebilir; işlediği harflerin değeri kendi hanesine yazılır. İşledikten sonra kelime de
- *   açabilir; sırayı Eli Aç ya da "Bitir" bitirir (pas sayılmaz).
- * - El açma: oyuncunun ilk Eli Aç'ında kelimelerin toplamı en az DUEL_OPEN_NEED (101) olmalı;
- *   eli açmayan işlek yapamaz. Açtıktan sonra tek kelime de açılabilir.
- * - Sırası gelen oyuncu ıstakasında kelimelerini dizer ve "Eli Aç" der: kelimeler yere açılır,
- *   değerleri (harflerin alfabedeki sırası) oyuncunun hanesine yazılır; 101 şartı yoktur.
- *   Açtığı taş kadar desteden çeker (ıstaka yine 14 olur) ve sıra rakibe geçer.
- * - Kelime açmayan oyuncu desteden bir taş çeker ya da rakibin en son attığı taşı alır (onunla da
- *   açabilir), sonra bir taş atar; taşı atınca sıra rakibe geçer. Taşı atarken ıstaka 14'ün
- *   altına indiyse (çektikten sonra kelime açtıysa) desteden 14'e tamamlanır.
- * - Deste bitince çekilecek taş kalmaz: oyun, bir oyuncu ıstakasını bitirene ya da iki oyuncu
- *   arka arkaya pas geçene kadar sürer. En çok puanı toplayan kazanır; eşitse berabere.
+ * Kurallar (sürüm 2):
+ * - Deste: Türkçede 74 harf + 2 joker = 76 taş (DUEL_TILE_COUNTS_TR); diğer dillerde oyunun destesi.
+ * - Her oyuncuya 19 taş dağıtılır; ilk başlayan 20 taşla başlar (ilk sırasında taş çekmez).
+ * - Sırası gelen önce desteden bir taş çeker ya da rakibin en son attığı taşı alır; sonra kelime
+ *   açabilir, yerdeki kelimelere harf işleyebilir; bir taş atınca sıra rakibe geçer.
+ * - El açma: ilk açışta kelimelerin toplamı en az DUEL_OPEN_NEED (101); eli açmayan işlek yapamaz.
+ *   Kelimeler en az 3 harfli. Açılan taşların yerine taş verilmez: taş yalnızca çekilerek gelir.
+ * - Her taş kendi değeriyle (harfin sırası) hanesine yazılır.
+ * - Oyun, bir oyuncu ıstakasını bitirince ya da deste bitip iki oyuncu arka arkaya pas geçince biter.
+ *   Istakada kalan taşların toplamı yere açtığı puandan düşülür; en çok puanı toplayan kazanır.
+ * Sürüm 1 (eski, yarım kalan düellolar): 14 taş, açılan taş kadar taş gelir, kalan taşlar düşülmez.
  */
 import { Dictionary, MIN_PLAY_LENGTH } from "./dictionary";
 import { GameError, GameState, PlacedTile, WordSpec, buildWord, newGame, nextIndex, placedValue, wordString } from "./engine";
 import { BOT_PROFILES, BotLevel, candidateWords, findExtension, jokersNeeded, planOpening, poolOf, specFor, vocabularyFor } from "./bot";
 import { DictWord } from "./dictionary";
-import { letterValue } from "./lang";
+import { gameLang, letterValue } from "./lang";
+import { Letter, Tile, makeRng, shuffle, tilePenalty, COLORS, createTileSet } from "./tiles";
 import { DUEL_MOVE_HOURS } from "../economy/config";
 
 export const DUEL_HAND = 14;
@@ -42,11 +40,40 @@ const botMayOpen = (state: GameState, level: BotLevel) =>
 
 const clone = (s: GameState): GameState => structuredClone(s);
 
-/** Yeni düello: iki oyuncuya 14'er taş (başlayana fazladan taş verilmez). */
+/** Düello destesi (Türkçe): 74 harf (C yok) + 2 joker = 76 taş. */
+export const DUEL_TILE_COUNTS_TR: Partial<Record<Letter, number>> = {
+  A: 5, B: 2, Ç: 2, D: 4, E: 5, F: 1, G: 2, Ğ: 1, H: 2, I: 2, İ: 3, J: 1, K: 4, L: 4,
+  M: 4, N: 4, O: 3, Ö: 1, P: 1, R: 3, S: 3, Ş: 2, T: 4, U: 3, Ü: 1, V: 2, Y: 3, Z: 2,
+} as Partial<Record<Letter, number>>;
+export const DUEL_JOKERS = 2;
+/** Düelloda dağıtılan taş: herkese 19, ilk başlayana 20. */
+export const DUEL_DEAL = 19;
+
+/** Düello taş seti: Türkçede düelloya özel deste, diğer dillerde oyunun destesi. */
+export function createDuelTileSet(): Tile[] {
+  const { code, alphabet } = gameLang();
+  if (code !== "tr") return createTileSet();
+  const tiles: Tile[] = [];
+  let id = 0;
+  let c = 0;
+  for (const letter of alphabet) {
+    for (let i = 0; i < (DUEL_TILE_COUNTS_TR[letter as Letter] ?? 0); i++) tiles.push({ id: id++, letter: letter as Letter, color: COLORS[c++ % 4] });
+  }
+  for (let i = 0; i < DUEL_JOKERS; i++) tiles.push({ id: id++, letter: null, color: COLORS[i % 4] });
+  return tiles;
+}
+
+/** Yeni düello: düello destesi karılır, herkese 19 taş, ilk başlayana 20 (ilk sırasında çekmez). */
 export function newDuel(names: [string, string], bots: [boolean, boolean], seed: number): GameState {
   const s = newGame(names, bots, 1, seed, DUEL_MIN_WORD, DUEL_OPEN_NEED);
-  for (const p of s.players) while (p.rack.length > DUEL_HAND) s.deck.unshift(p.rack.pop()!);
+  const tiles = shuffle(createDuelTileSet(), makeRng(seed * 1000 + 77));
+  const starter = s.current;
+  s.players.forEach((p, i) => (p.rack = tiles.splice(0, DUEL_DEAL + (i === starter ? 1 : 0))));
+  s.deck = tiles;
   s.duel = true;
+  s.duelV = 2;
+  // İlk başlayan 20 taşla başlar: taş çekmiş sayılır (açabilir, sonra bir taş atar)
+  s.drew = true;
   // Eşik oyunda açıkça saklanır (101 motorun varsayılanıdır, saklanmazsa eski düello sayılıp eşiksiz kalırdı)
   s.openNeed = DUEL_OPEN_NEED;
   s.passes = 0;
@@ -61,6 +88,7 @@ function nextTurn(state: GameState): GameState {
   state.current = nextIndex(state, state.current);
   state.phase = "play";
   state.turnPlays = 0;
+  state.turnOpens = 0;
   state.drew = false;
   state.turnAt = Date.now();
   return state;
@@ -77,13 +105,16 @@ function give(state: GameState, i: number, n: number) {
 
 /** Oyun sonu: en çok puanı toplayan kazanır (eşitlikte kazanan yok, berabere). */
 function endDuel(state: GameState, forced?: number): GameState {
-  const scores = state.players.map((p) => p.points ?? 0);
+  // Sürüm 2: ıstakada kalan taşların toplamı yere açılan puandan düşülür
+  const laid = state.players.map((p) => p.points ?? 0);
+  const rackPts = state.players.map((p) => (state.duelV === 2 ? p.rack.reduce((n, t) => n + tilePenalty(t), 0) : 0));
+  const scores = laid.map((v, i) => v - rackPts[i]);
   const max = Math.max(...scores);
   const top = scores.flatMap((v, i) => (v === max ? [i] : []));
   const winner = forced ?? (top.length === 1 ? top[0] : null);
   state.history.push(scores);
   (state.results ??= []).push({ winner, colorWin: null });
-  state.lastResult = { winner, colorWin: null, scores, laidPoints: scores, rackPoints: scores.map(() => 0), bonus: 0, reason: forced !== undefined ? "timeout" : "finished" };
+  state.lastResult = { winner, colorWin: null, scores, laidPoints: laid, rackPoints: rackPts, bonus: 0, reason: forced !== undefined ? "timeout" : "finished" };
   state.phase = "gameOver";
   if (forced !== undefined) state.log.push({ k: "duelTimeout", p: { name: state.players[state.current].name, h: DUEL_MOVE_HOURS } });
   state.log.push(winner === null ? { k: "duelTie" } : { k: "duelWon", p: { name: state.players[winner].name, n: scores[winner] } });
@@ -105,6 +136,7 @@ export const duelTimeLeft = (state: GameState, now = Date.now()) =>
 export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): GameState {
   if (!prev.duel || prev.phase !== "play") throw new GameError("notNow");
   if (!specs.length) throw new GameError("chooseWords");
+  mustHaveDrawn(prev);
   const state = clone(prev);
   const i = state.current;
   const p = state.players[i];
@@ -130,7 +162,8 @@ export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
   p.plays = (p.plays ?? 0) + 1;
   state.log.push({ k: "duelOpened", p: { name: p.name, total, words: words.map(wordString).join(", ") } });
   state.passes = 0;
-  if (!first) give(state, i, all.length);
+  state.turnOpens = (state.turnOpens ?? 0) + 1;
+  if (!first && state.duelV !== 2) give(state, i, all.length);
   if (p.rack.length === 0) return endDuel(state);
   // Taş çektiyse sıra bir taş atınca geçer
   if (state.drew) {
@@ -144,6 +177,7 @@ export function duelOpen(dict: Dictionary, prev: GameState, specs: WordSpec[]): 
 export function duelExtend(dict: Dictionary, prev: GameState, wordId: number, side: "start" | "end", spec: WordSpec): GameState {
   if (!prev.duel || prev.phase !== "play") throw new GameError("notNow");
   if (!spec.tileIds.length) throw new GameError("chooseTileToAdd");
+  mustHaveDrawn(prev);
   const state = clone(prev);
   const i = state.current;
   const p = state.players[i];
@@ -165,7 +199,7 @@ export function duelExtend(dict: Dictionary, prev: GameState, wordId: number, si
   if (!dict.has(w)) throw new GameError("notInDict", { word: w });
   const before = wordString(target.tiles);
   p.rack = p.rack.filter((t) => !ids.has(t.id));
-  give(state, i, ids.size);
+  if (state.duelV !== 2) give(state, i, ids.size);
   target.tiles = tiles;
   p.laid.push(...added.map((x) => x.tile));
   const gain = placedValue(added);
@@ -175,6 +209,11 @@ export function duelExtend(dict: Dictionary, prev: GameState, wordId: number, si
   state.log.push({ k: "duelExtended", p: { name: p.name, from: before, to: w, n: gain } });
   // Istaka boşaldıysa (deste de bittiyse) sıra kendiliğinden biter
   return p.rack.length === 0 ? finishTurn(state) : state;
+}
+
+/** Sürüm 2: kelime açmadan/işlemeden önce taş çekilir (deste bittiyse çekmeden oynanır). */
+function mustHaveDrawn(s: GameState) {
+  if (s.duelV === 2 && !s.drew && s.deck.length) throw new GameError("duelDrawFirst");
 }
 
 /** İşlek yaptıktan sonra sırayı bitirir (pas sayılmaz). */
@@ -320,6 +359,16 @@ export function bestDuelPlay(vocab: DictWord[], rack: GameState["players"][numbe
 export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel = "orta"): GameState {
   const p = state.players[state.current];
   const profile = BOT_PROFILES[level];
+  const mayOpen = botMayOpen(state, level);
+  // Sürüm 2: sıra başında önce taş alınır: rakibin attığı taş açmaya yarıyorsa onu, yoksa desteden
+  if (state.duelV === 2 && !state.drew && state.deck.length) {
+    const top = state.discards[nextIndex(state, state.current)].at(-1);
+    if (top && mayOpen && !p.opened) {
+      const took = duelTake(state);
+      if (canOpenNow(dict, took, level)) return took;
+    }
+    return duelDraw(state);
+  }
   // Önce işlek (seviyeye göre sırada birkaç tane)
   if (duelCanExtend(state, state.current) && (state.turnPlays ?? 0) < 1 + profile.extraExtends) {
     const ext = findExtension(dict, state, p.rack, profile.extendMaxTiles, 0);
@@ -331,8 +380,7 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
       }
     }
   }
-  const mayOpen = botMayOpen(state, level);
-  const words = duelPlan(dict, state, level);
+  const words = (state.turnOpens ?? 0) < 1 ? duelPlan(dict, state, level) : null;
   let keep = new Set<number>();
   if (words) {
     let rest = p.rack.slice();

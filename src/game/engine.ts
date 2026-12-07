@@ -120,6 +120,10 @@ export interface GameState {
   passes?: number;
   /** Kelime Düellosu: sıradaki oyuncu bu turda desteden taş çekti (sıra bir taş atınca geçer). */
   drew?: boolean;
+  /** Kelime Düellosu kural sürümü: 2 = kendi destesi (76 taş), 19/20 taş, önce çek, açılana taş gelmez. */
+  duelV?: number;
+  /** Kelime Düellosu: bu sırada yapılan kelime açma sayısı (bilgisayar sırada bir kez açar). */
+  turnOpens?: number;
   /** Kelime Düellosu: her oyuncunun bitirdiği sıra sayısı (bilgisayarın açma zamanı için). */
   turnsDone?: number[];
 }
