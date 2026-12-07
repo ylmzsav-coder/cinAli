@@ -1094,17 +1094,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           {tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}
         </div>
         <div className="topbar-center">
-          {onLeave && !handOver && (
-            <button type="button" className="quit-btn" onClick={askQuit}><svg className="door-ico" viewBox="0 0 40 56" aria-hidden>
-                {/* siyah kapı: kasa, iki panel, kulp */}
-                <rect x="3" y="2" width="34" height="52" rx="3" fill="#1a1a1a" stroke="#000" strokeWidth="2" />
-                <rect x="9" y="8" width="22" height="17" rx="1.5" fill="#2e2e2e" stroke="#444" strokeWidth="1.5" />
-                <rect x="9" y="30" width="22" height="18" rx="1.5" fill="#2e2e2e" stroke="#444" strokeWidth="1.5" />
-                <circle cx="31" cy="29" r="2.4" fill="#c9c9c9" />
-              </svg>
-              {t("quitGame")}</button>
-          )}
-          {/* Karşıdaki oyuncu: üst çubukta, Oyundan çık ile Satın al arasında */}
+          {/* Karşıdaki oyuncu: üst çubukta, Satın al'ın solunda */}
           <div className="topbar-opp">{renderOpp(duo ? 1 : 2, true)}</div>
           {onShop && (
             <button type="button" className="buy-btn" onClick={onShop}>
@@ -1128,6 +1118,17 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             <button type="button" className="scores-btn surrender-btn" onClick={() => setSurrenderAsk(true)} title={t("surrender")}>🏳️<span className="scores-label">{t("surrender")}</span></button>
           )}
           <button type="button" className="scores-btn" onClick={() => setShowScores(true)} title={t("scores")}>📊<span className="scores-label">{t("scores")}</span></button>
+          {/* Oyundan çık: ana menüdeki Kapat gibi en sağ köşede (bütün salonlarda) */}
+          {onLeave && !handOver && (
+            <button type="button" className="quit-btn" onClick={askQuit}><svg className="door-ico" viewBox="0 0 40 56" aria-hidden>
+                {/* siyah kapı: kasa, iki panel, kulp */}
+                <rect x="3" y="2" width="34" height="52" rx="3" fill="#1a1a1a" stroke="#000" strokeWidth="2" />
+                <rect x="9" y="8" width="22" height="17" rx="1.5" fill="#2e2e2e" stroke="#444" strokeWidth="1.5" />
+                <rect x="9" y="30" width="22" height="18" rx="1.5" fill="#2e2e2e" stroke="#444" strokeWidth="1.5" />
+                <circle cx="31" cy="29" r="2.4" fill="#c9c9c9" />
+              </svg>
+              {t("quitGame")}</button>
+          )}
         </div>
       </header>
       {profileSeat !== null && (

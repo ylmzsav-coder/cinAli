@@ -364,10 +364,11 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
   return (
     <div className="ct-game">
       <div className="ct-top">
-        <button type="button" className="ct-leave" onClick={() => (over ? (save(null), onBack()) : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
         <span className="ct-title">💞 {t("ctTitle")} · {t("toWinner")} <Chips amount={saved.prize} /></span>
         {secondsLeft !== null && <span className={`ct-timer ${secondsLeft <= 10 ? "low" : ""}`} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {secondsLeft}</span>}
         <span className="ct-pairs" aria-live="polite">{t("ctPairs", { n: pairs, total: PAIRS_TO_WIN })}</span>
+        {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
+        <button type="button" className="ct-leave" onClick={() => (over ? (save(null), onBack()) : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
       </div>
       <div className="ct-table">
         {seats.map(([i, pos]) => {
