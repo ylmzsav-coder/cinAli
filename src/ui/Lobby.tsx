@@ -121,7 +121,7 @@ export function SitFriendChoices({ onSit, onFriend, note, friendSoon }: { onSit:
 export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name: string; onClose: () => void; onPick: (tb: TableConfig, mode?: "random" | "friend") => void; room?: "sosyete" | "carli" | "cayhane" }) {
   // Aynı lobi Sosyete (3 masa, sohbetli), Çarli (3 masa) ve Çayhane (3 masa) için kullanılır
   const cayhane = room === "cayhane";
-  const carli = room === "carli" || cayhane; // Çarli ve Çayhane: sohbetsiz masalar
+  const carli = room === "carli" || cayhane; // Çarli ve Çayhane: sesli sohbet yok (Çarli'de yazılı sohbet var)
   const ids = cayhane ? (["caylak25", "caylak50", "caylak"] as const) : room === "carli" ? (["carli", "carli2", "carli3"] as const) : (["usta", "usta2", "usta5"] as const);
   const [id, setId] = useState<string>(ids[0]);
   const tb = tableById(id)!;
@@ -142,7 +142,7 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
         </div>
         <div className="lobby-panel">
           <div className="lobby-info">
-            {!carli && <div className="room-tag">💬 {t("sosyeteChat")}</div>}
+            {!cayhane && <div className="room-tag">💬 {t("sosyeteChat")}</div>}
             <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("stakeLabel")}>
               {ids.map((k) => {
                 const x = tableById(k)!;

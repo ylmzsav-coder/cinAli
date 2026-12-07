@@ -125,10 +125,10 @@ export const TABLES: TableConfig[] = [
   { id: "caylak25", name: "Çayhane 25", entry: CAYHANE_KUCUK_ENTRY, hands: 1, level: "orta", prize: CAYHANE_KUCUK_PRIZE },
   { id: "caylak50", name: "Çayhane 50", entry: CAYHANE_ORTA_ENTRY, hands: 1, level: "orta", prize: CAYHANE_ORTA_PRIZE },
   { id: "caylak", name: "Çayhane", entry: TABLE_ENTRY, hands: 1, level: "orta", prize: TABLE_PRIZE },
-  // Çarli: dört kişilik, başarı oranı %31+; iki harfli kelime yok
-  { id: "carli", name: "Çarli", entry: CARLI_ENTRY, hands: 1, level: "orta", prize: CARLI_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE },
-  { id: "carli2", name: "Çarli 500", entry: CARLI_ORTA_ENTRY, hands: 1, level: "orta", prize: CARLI_ORTA_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE },
-  { id: "carli3", name: "Çarli 1000", entry: CARLI_BUYUK_ENTRY, hands: 1, level: "orta", prize: CARLI_BUYUK_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE },
+  // Çarli: dört kişilik, başarı oranı %31+; iki harfli kelime yok; yazılı sohbet (ücretsiz, küfür filtreli)
+  { id: "carli", name: "Çarli", entry: CARLI_ENTRY, hands: 1, level: "orta", prize: CARLI_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE, chat: true },
+  { id: "carli2", name: "Çarli 500", entry: CARLI_ORTA_ENTRY, hands: 1, level: "orta", prize: CARLI_ORTA_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE, chat: true },
+  { id: "carli3", name: "Çarli 1000", entry: CARLI_BUYUK_ENTRY, hands: 1, level: "orta", prize: CARLI_BUYUK_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE, chat: true },
   // Sosyete: dört kişilik profesyonel masalar (100 → 400, 1.000 → 4.000, 10.000 → 40.000)
   { id: "usta", name: "Sosyete", entry: USTA_ENTRY, hands: 1, level: "zor", prize: USTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
   { id: "usta2", name: "Sosyete 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "zor", prize: SOSYETE_ORTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
@@ -202,9 +202,9 @@ export function turnSecondsFor(t: TableConfig): number {
   return t.turnSeconds ?? TABLE_TURN_SECONDS;
 }
 
-/** Oyuncular arası serbest sohbet açık mı: Sosyete ve Fifty Cent (küfür filtreli). */
+/** Oyuncular arası serbest sohbet açık mı: Sosyete, Fifty Cent ve Çarli (küfür filtreli). */
 export const isChatType = (type: string | undefined) => !!tableById(type)?.chat;
-/** Serbest yazılı sohbet olan masa: Sosyete ve Fifty Cent. */
+/** Serbest yazılı sohbet olan masa: Sosyete, Fifty Cent ve Çarli (özel odaları dahil). */
 export const isTextChatType = (type: string | undefined) => !!tableById(type)?.chat;
 /**
  * Sesli sohbet olan masa: Sosyete (4 kişilik ve 2 kişilik özel oda).

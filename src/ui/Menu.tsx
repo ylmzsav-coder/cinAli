@@ -153,6 +153,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   const [closeAsk, setCloseAsk] = useState(false);
   // Fifty Cent sohbet kuralları (ilk girişte, Sosyete gibi)
   const [ozelTerms, setOzelTerms] = useState(false);
+  const [carliTerms, setCarliTerms] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   // Liderlik tabloları (Profilim ve Kumbara'nın altındaki iki düğme)
   const [leaders, setLeaders] = useState<LeaderKind | null>(null);
@@ -270,6 +271,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <TwoLobby name={settings.name || t("defaultName")} onClose={() => setOzelOpen(false)}
               onPick={(tb, mode) => { setOzelOpen(false); onTwo(tb, mode); }} />
           )}
+          {carliTerms && <ChatTermsModal room="carli" onAccept={() => { setCarliTerms(false); setCarliOpen(true); }} onClose={() => setCarliTerms(false)} onRead={() => { setCarliTerms(false); onTerms(); }} onPrivacy={() => { setCarliTerms(false); onPrivacy(); }} onCommunity={() => { setCarliTerms(false); onCommunity(); }} />}
           {ozelTerms && <ChatTermsModal room="fifty" onAccept={() => { setOzelTerms(false); setOzelOpen(true); }} onClose={() => setOzelTerms(false)} onRead={() => { setOzelTerms(false); onTerms(); }} onPrivacy={() => { setOzelTerms(false); onPrivacy(); }} onCommunity={() => { setOzelTerms(false); onCommunity(); }} />}
           {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onJoin={onJoinInvite}
@@ -370,7 +372,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="tier-rate rookie-tag"><span aria-hidden>🪖</span> {t("cayhaneRookie")}</span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("caylak25")!.entry} /> – <Chips amount={tableById("caylak")!.entry} /></span>
             </button>
-            <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub carli-hub`} onClick={() => setCarliOpen(true)}>
+            <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub carli-hub`} onClick={() => (isAdult() && !chatTermsAccepted() ? setCarliTerms(true) : setCarliOpen(true))}>
+              {/* Yazılı sohbet var: köşede yalnızca sohbet simgesi */}
+              <span className="carli-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span>
               <span className="carli-top"><DiceIcon /> {t("playCarli")}</span>
               <span className="tier-rate">{t("rateTag", { n: tableById("carli")!.minRate ?? 31 })}</span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("carli")!.entry} /> – <Chips amount={tableById("carli3")!.entry} /></span>

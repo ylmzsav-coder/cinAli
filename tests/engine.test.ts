@@ -799,7 +799,7 @@ describe("kimse bitiremedi (deste bitti)", () => {
   });
 });
 
-import { CARLI_MIN_RATE, SOSYETE_MIN_RATE, TEKE_TEK_MIN_RATE, isChatType, rateAllows, allowedTierTables, turnSecondsFor as turnFor } from "../src/economy/tables";
+import { CARLI_MIN_RATE, SOSYETE_MIN_RATE, TEKE_TEK_MIN_RATE, isChatType, isTextChatType, rateAllows, allowedTierTables, turnSecondsFor as turnFor } from "../src/economy/tables";
 describe("Sosyete giriş şartı (başarı oranı)", () => {
   it("Sosyete %76, Fifty Cent %50, Çarli %31; üst sınır: kendi seviyesi ve bir alt grup", () => {
     expect(SOSYETE_MIN_RATE).toBe(76);
@@ -829,14 +829,17 @@ describe("Sosyete giriş şartı (başarı oranı)", () => {
     expect(allowedTierTables(60)).toEqual(["ozel2", "carli"]);
     expect(allowedTierTables(40)).toEqual(["carli", "caylak"]);
     expect(allowedTierTables(10)).toEqual(["caylak"]);
-    // Çarli: 4 kişi, en az 3 harf, serbest sohbet yok, 47 sn
+    // Çarli: 4 kişi, en az 3 harf, yazılı sohbet var, 47 sn
     for (const id of ["carli", "carli2", "carli3"]) {
       const tb = TABLES.find((x) => x.id === id)!;
-      expect([tb.players ?? 4, tb.minWord, isChatType(id), turnFor(tb)], id).toEqual([4, 3, false, 47]);
+      expect([tb.players ?? 4, tb.minWord, isChatType(id), turnFor(tb)], id).toEqual([4, 3, true, 47]);
     }
   });
-  it("serbest sohbet Sosyete ve Fifty Cent'te (ücretsiz); Çayhane ve Çarli'de yok", () => {
-    expect(TABLES.filter((x) => isChatType(x.id)).map((x) => x.id)).toEqual(["usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
+  it("serbest sohbet Çarli, Sosyete ve Fifty Cent'te (ücretsiz); Çayhane'de yok", () => {
+    expect(TABLES.filter((x) => isChatType(x.id)).map((x) => x.id)).toEqual(["carli", "carli2", "carli3", "usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
+    // Çarli'nin arkadaş odalarında da yazılı sohbet var, Çayhane'ninkilerde yok
+    expect(["carliozel", "carliozel2", "carliozel3"].every((id) => isTextChatType(id))).toBe(true);
+    expect(["caylakozel25", "caylakozel50", "caylakozel"].some((id) => isTextChatType(id))).toBe(false);
   });
 });
 

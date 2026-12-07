@@ -29,9 +29,9 @@ export function LegalOverlay({ kind, onClose }: { kind: LegalKind; onClose: () =
   return <div className="legal-overlay"><Terms kind={kind} onBack={onClose} /></div>;
 }
 
-/** Sohbetli odaya (Sosyete, Fifty Cent) ilk girişte gösterilen kurallar ve kayıt uyarısı: kabul edilmeden oda açılmaz. */
-export function ChatTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommunity, room }: { onAccept: () => void; onClose: () => void; onRead: () => void; onPrivacy?: () => void; onCommunity?: () => void; room: "sosyete" | "fifty" }) {
-  const title = room === "sosyete" ? t("sosyeteTermsTitle") : t("fiftyTermsTitle");
+/** Sohbetli odaya (Sosyete, Fifty Cent, Çarli) ilk girişte gösterilen kurallar ve kayıt uyarısı: kabul edilmeden oda açılmaz. */
+export function ChatTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommunity, room }: { onAccept: () => void; onClose: () => void; onRead: () => void; onPrivacy?: () => void; onCommunity?: () => void; room: "sosyete" | "fifty" | "carli" }) {
+  const title = room === "sosyete" ? t("sosyeteTermsTitle") : room === "carli" ? t("carliTermsTitle") : t("fiftyTermsTitle");
   return (
     <div className="modal-bg" onClick={onClose}>
       <div className="modal chat-terms" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={title}>
@@ -47,7 +47,7 @@ export function ChatTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommuni
               <li>🔇 {t("chatTermsVoice2")}</li>
             </>
           )}
-          <li>🔞 {room === "sosyete" ? t("sosyeteTerms5") : t("fiftyTerms5")}</li>
+          <li>🔞 {room === "sosyete" ? t("sosyeteTerms5") : room === "carli" ? t("carliTerms5") : t("fiftyTerms5")}</li>
         </ul>
         <div className="legal-links">
           <button type="button" className="link" onClick={onRead}>{t("termsOnly")}</button>
