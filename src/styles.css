@@ -2123,7 +2123,7 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
   .page.menu.practice-page > p.muted { font-size: .88rem; }
 }
 /* Kelime Düellosu: menü düğmesi, kurulum sayfası, Değiştir/Pas kutusu */
-.hub .hub-right .duel-hub { background: linear-gradient(180deg, #6b8e3f, #3d5c22) !important; color: #fff !important; border: 2px solid #b5d17a !important; }
+.hub .hub-right .duel-hub { background: linear-gradient(180deg, #5c6bc0, #303f9f) !important; color: #fff !important; border: 2px solid #9fa8da !important; }
 .duel-tag { background: #ffd54f !important; color: #1e3315 !important; }
 .duel-choices { display: flex; gap: 10px; justify-content: center; flex-wrap: nowrap; grid-column: 1 / -1; width: 100%; max-width: 680px; margin: 0 auto; }
 .duel-choices button { flex: 1 1 200px; max-width: 320px; }
@@ -2223,5 +2223,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 @media (max-width: 700px) { .duel-lobby .duel-stake { font-size: 0.74rem; } }
 
 /* Ana menü: düellonun sağındaki yeni oyun düğmesi (yakında) */
-.hub .hub-right .newgame-hub { background: linear-gradient(180deg, #5c6bc0, #303f9f) !important; color: #fff !important; border: 2px solid #9fa8da !important; }
+.hub .hub-right .newgame-hub { background: linear-gradient(180deg, #6b8e3f, #3d5c22) !important; color: #fff !important; border: 2px solid #b5d17a !important; }
 .hub .newgame-hub .newgame-tag { background: #ffd54f; color: #3b2500; }
