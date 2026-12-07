@@ -213,7 +213,7 @@ const de: Messages = {
   feedbackEmpty: "Bitte schreib eine Nachricht.",
   "err.feedbackLimit": "Du kannst höchstens {n} Nachrichten pro Tag senden.",
   welcomeTitle: "Willkommen!",
-  welcomeText: "Wir schenken dir {chips} Chips für {games} Spiele. Du kannst sofort am Tisch „Teehaus“ loslegen.",
+  welcomeText: "Wir schenken dir {chips} Chips für {games} Spiele. Du kannst sofort am Tisch „Teehaus 25“ loslegen.",
   welcomePlay: "Jetzt spielen",
   welcomeOk: "Danke",
   closeGame: "Spiel schließen",

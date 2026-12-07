@@ -410,8 +410,8 @@ import { WELCOME_CHIPS, WELCOME_GAMES } from "../src/economy/config";
 describe("hoş geldin hediyesi", () => {
   it("999 çip = Çayhane'de 9 oyunluk çip", () => {
     expect(WELCOME_CHIPS).toBe(999);
-    expect(WELCOME_GAMES).toBe(9);
-    expect(Math.floor(WELCOME_CHIPS / tableById("caylak")!.entry)).toBe(WELCOME_GAMES);
+    expect(WELCOME_GAMES).toBe(39);
+    expect(Math.floor(WELCOME_CHIPS / tableById("caylak25")!.entry)).toBe(WELCOME_GAMES);
     // Çayhane 25 masasında 39 oyunluk
     expect(Math.floor(WELCOME_CHIPS / tableById("caylak25")!.entry)).toBe(39);
   });
