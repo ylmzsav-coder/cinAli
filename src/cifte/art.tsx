@@ -294,7 +294,7 @@ export function FigArt({ fig }: { fig: FigId }) {
   );
 }
 
-/** Tarzan (joker): her hayvanın eksik eşinin yerine geçer. Altın zemin ve yıldız işareti. */
+/** Tarzan (joker): her hayvanın eksik eşinin yerine geçer. Altın zemin; taşın köşelerinde Word Okey okey taşındaki gibi J harfi. */
 export function JokerArt() {
   return (
     <svg viewBox="0 0 100 100" aria-hidden>
@@ -306,8 +306,6 @@ export function JokerArt() {
       <circle cx="50" cy="50" r="48" fill="#ffe082" />
       <g clipPath="url(#ct-clip-j)">{human(false)}</g>
       <circle cx="50" cy="50" r="48" fill="none" stroke="#c79a00" strokeWidth="3" />
-      <circle cx="87" cy="13" r="11" fill="#f9a825" stroke="#fff" strokeWidth="2" />
-      <text x="87" y="18.5" textAnchor="middle" fontSize="15" fontWeight="900" fill="#fff">★</text>
     </svg>
   );
 }

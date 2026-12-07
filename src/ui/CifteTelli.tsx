@@ -36,6 +36,8 @@ export function FigTile({ tile, selected, onClick, small }: { tile: CTile; selec
     <button type="button" className={`ct-tile ${selected ? "sel" : ""} ${small ? "small" : ""} ${f ? "" : "joker"}`} onClick={onClick} aria-label={name} aria-pressed={selected}>
       <span className="ct-art">
         {f ? <FigPhoto fig={f} /> : <JokerArt />}
+        {!f && <span className="ct-joker-j top" aria-hidden>J</span>}
+        {!f && <span className="ct-joker-j bottom" aria-hidden>J</span>}
       </span>
       <span className="ct-name">{name}</span>
     </button>

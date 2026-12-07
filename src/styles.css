@@ -2261,6 +2261,11 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   background: linear-gradient(#fffdf5, #efe6cf); color: #3b2500; border: 1px solid #b89a6a; border-radius: 8px; box-shadow: 0 2px 0 #8a6a3a; transition: transform 0.12s; aspect-ratio: 3 / 3.6; }
 .ct-rack .ct-tile { height: clamp(52px, calc((100dvh - 210px) / 2), 92px); aspect-ratio: auto; }
 .ct-tile.joker { background: linear-gradient(#fff3c4, #ffd54f); border-color: #c79a00; }
+.ct-tile.joker .ct-art { position: relative; }
+.ct-joker-j { position: absolute; font-weight: 900; color: #3a3a3a; line-height: 1; font-size: clamp(0.75rem, 2.6vw, 1.15rem); pointer-events: none; }
+.ct-joker-j.top { left: 1px; top: 0; }
+.ct-joker-j.bottom { right: 1px; bottom: 0; transform: rotate(180deg); }
+.ct-tile.small .ct-joker-j { font-size: 0.6rem; }
 .ct-tile.sel { transform: translateY(-6px); outline: 3px solid #ff9800; outline-offset: 0; }
 .ct-art { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
 .ct-art img, .ct-art svg { max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; }
