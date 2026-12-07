@@ -308,7 +308,17 @@ button.big { width: 100%; max-width: 320px; padding: 14px; font-size: 1.1rem; }
 .ad-btn-ico { position: relative; font-size: 1.55rem; line-height: 1; }
 .ad-btn-coin { position: absolute; right: -6px; bottom: -3px; font-size: 0.8rem; }
 .ad-btn-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.05; padding-left: 4px; }
-.ad-btn-text b { font-size: 0.82rem; font-weight: 900; letter-spacing: 0.3px; color: #ffe082; text-shadow: 0 1px 0 #0006; }
+.ad-btn-text b {
+  font-size: 0.95rem; font-weight: 900; letter-spacing: 0.5px; color: #ff9800;
+  -webkit-text-stroke: 0.6px #5a2600; paint-order: stroke fill;
+  text-shadow: 0 1px 0 #7a3300, 0 2px 0 #4a1f00, 0 0 8px rgba(255, 152, 0, 0.75), 0 0 14px rgba(255, 200, 0, 0.45);
+  animation: ad-glow 1.8s ease-in-out infinite;
+}
+@keyframes ad-glow {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.25); }
+}
+@media (prefers-reduced-motion: reduce) { .ad-btn-text b { animation: none; } }
 .ad-btn-text small { font-size: 0.68rem; font-weight: 800; opacity: 0.9; }
 .ad-toast {
   position: fixed; left: 50%; top: 14px; transform: translateX(-50%); z-index: 70;
