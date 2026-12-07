@@ -28,7 +28,7 @@ export const cifteWaiting = () => { const s = loadCifte(); return !!s && s.state
 /** Figür resimleri: dosyası eklenen figürler (public/cifte/<figür>.png). Boşsa geçici çizim gösterilir. */
 const IMAGES = new Set<string>([]);
 const SPECIES_COLOR: Record<string, string> = {
-  aslan: "#e0a030", koyun: "#9e9e9e", sigir: "#8d6e63", tavuk: "#e53935", geyik: "#a1662f", goril: "#455a64", fil: "#78909c",
+  tarzan: "#6d4c41", aslan: "#e0a030", koyun: "#9e9e9e", sigir: "#8d6e63", tavuk: "#e53935", geyik: "#a1662f", goril: "#455a64", fil: "#78909c",
 };
 
 /** Taş üzerindeki ad: erkek/dişi ayrımı yazılmaz (ör. iki gorilde de GORİL). */

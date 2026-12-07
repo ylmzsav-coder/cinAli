@@ -2250,7 +2250,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-deck-n { font-size: 1.25rem; }
 .ct-hint { margin: 0; text-align: center; font-weight: 700; font-size: 0.85rem; background: rgba(0, 0, 0, 0.28); border-radius: 10px; padding: 4px 10px; max-width: 100%; }
 .ct-rack-row { flex: none; display: flex; gap: 6px; align-items: stretch; background: linear-gradient(#c8955a, #9c6a35); border: 3px solid #6d4520; border-radius: 14px; padding: 5px; }
-.ct-rack { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 4px; }
+.ct-rack { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
 .ct-actions { flex: none; display: flex; flex-direction: column; gap: 6px; width: clamp(64px, 11vw, 96px); }
 .ct-actions button { flex: 1; border-radius: 10px; font-weight: 900; font-size: 0.85rem; border: 2px solid rgba(255, 255, 255, 0.5); color: #fff; }
 .ct-sort { background: linear-gradient(#6b8e3f, #3d5c22); }

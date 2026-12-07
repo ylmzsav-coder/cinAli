@@ -1,4 +1,4 @@
-// Çifte Telli: deste, dağıtım, çift sayımı (Tarzan ile), çek-at akışı ve bilgisayarla oyun sonu.
+// Çifte Telli: deste, dağıtım, çift sayımı , çek-at akışı ve bilgisayarla oyun sonu.
 import { describe, expect, it } from "vitest";
 import { CTile, FIGURES, FigId, botStep, createSet, discardTile, drawTile, isComplete, newCifte, pairCount, prevOf, takeDiscard } from "../src/cifte/engine";
 
@@ -6,31 +6,29 @@ const tiles = (figs: (FigId | null)[]): CTile[] => figs.map((fig, id) => ({ id, 
 const count = (s: ReturnType<typeof newCifte>) => s.deck.length + s.players.reduce((n, p) => n + p.rack.length, 0) + s.discards.reduce((n, d) => n + d.length, 0);
 
 describe("Çifte Telli", () => {
-  it("114 taş: 14 figürden 8'er, 2 Tarzan; herkese 14, başlayana 15", () => {
+  it("128 taş: 16 figürden 8'er, joker yok; herkese 16, başlayana 17", () => {
     const set = createSet();
-    expect(set.length).toBe(114);
-    expect(FIGURES.length).toBe(14);
+    expect(set.length).toBe(128);
+    expect(FIGURES.length).toBe(16);
     for (const f of FIGURES) expect(set.filter((t) => t.fig === f).length).toBe(8);
-    expect(set.filter((t) => t.fig === null).length).toBe(2);
+    expect(set.filter((t) => t.fig === null).length).toBe(0);
     const s = newCifte(["A", "B", "C", "D"], [false, true, true, true], 7);
-    expect(s.players.map((p) => p.rack.length).sort()).toEqual([14, 14, 14, 15]);
-    expect(s.players[s.current].rack.length).toBe(15);
+    expect(s.players.map((p) => p.rack.length).sort()).toEqual([16, 16, 16, 17]);
+    expect(s.players[s.current].rack.length).toBe(17);
     expect(s.phase).toBe("discard");
-    expect(count(s)).toBe(114);
+    expect(count(s)).toBe(128);
   });
 
-  it("7 çift: erkek + dişi; Tarzan her figürün yerine geçer, iki Tarzan da çift", () => {
-    const seven: FigId[] = ["aslan-e", "aslan-d", "koyun-e", "koyun-d", "sigir-e", "sigir-d", "tavuk-e", "tavuk-d", "geyik-e", "geyik-d", "goril-e", "goril-d", "fil-e", "fil-d"];
-    expect(isComplete(tiles(seven))).toBe(true);
+  it("8 çift: erkek + dişi (Tarzan ile kadın da bir çift)", () => {
+    const eight: FigId[] = ["aslan-e", "aslan-d", "koyun-e", "koyun-d", "sigir-e", "sigir-d", "tavuk-e", "tavuk-d", "geyik-e", "geyik-d", "goril-e", "goril-d", "fil-e", "fil-d", "tarzan-e", "tarzan-d"];
+    expect(isComplete(tiles(eight))).toBe(true);
     // iki erkek aslan çift değildir
-    expect(isComplete(tiles(["aslan-e", "aslan-e", ...seven.slice(2)]))).toBe(false);
-    expect(pairCount(tiles(["aslan-e", "aslan-e", ...seven.slice(2)]))).toBe(6);
-    // Tarzan eşsiz taşın eşi olur
-    expect(isComplete(tiles(["aslan-e", null, ...seven.slice(2)]))).toBe(true);
-    // iki Tarzan bir çift
-    expect(isComplete(tiles([null, null, ...seven.slice(2)]))).toBe(true);
-    // 14 taş değilse bitmez
-    expect(isComplete(tiles(seven.slice(0, 12)))).toBe(false);
+    expect(isComplete(tiles(["aslan-e", "aslan-e", ...eight.slice(2)]))).toBe(false);
+    expect(pairCount(tiles(["aslan-e", "aslan-e", ...eight.slice(2)]))).toBe(7);
+    // iki Tarzan çift değildir
+    expect(isComplete(tiles([...eight.slice(0, 14), "tarzan-e", "tarzan-e"]))).toBe(false);
+    // 16 taş değilse bitmez
+    expect(isComplete(tiles(eight.slice(0, 14)))).toBe(false);
   });
 
   it("çek-at: önce çekilir/alınır, sonra atılır; sıra sağa geçer, soldakinin taşı alınabilir", () => {
@@ -46,23 +44,23 @@ describe("Çifte Telli", () => {
     expect(prevOf(b)).toBe(a);
     s = takeDiscard(s);
     expect(s.players[b].rack.map((t) => t.id)).toContain(out);
-    expect(s.players[b].rack.length).toBe(15);
+    expect(s.players[b].rack.length).toBe(17);
     s = discardTile(s, s.players[b].rack[0].id);
     const c = s.current;
     const deck = s.deck.length;
     s = drawTile(s);
     expect(s.deck.length).toBe(deck - 1);
-    expect(s.players[c].rack.length).toBe(15);
-    expect(count(s)).toBe(114);
+    expect(s.players[c].rack.length).toBe(17);
+    expect(count(s)).toBe(128);
   });
 
-  it("taşı atınca 7 çift tamamlanan kazanır", () => {
+  it("taşı atınca 8 çift tamamlanan kazanır", () => {
     const s = newCifte(["A", "B", "C", "D"], [false, true, true, true], 3);
     const g = structuredClone(s);
-    const seven: FigId[] = ["aslan-e", "aslan-d", "koyun-e", "koyun-d", "sigir-e", "sigir-d", "tavuk-e", "tavuk-d", "geyik-e", "geyik-d", "goril-e", "goril-d", "fil-e", "fil-d"];
-    g.players[g.current].rack = tiles([...seven, "fil-e"]).map((t) => ({ ...t, id: 1000 + t.id }));
+    const eight: FigId[] = ["aslan-e", "aslan-d", "koyun-e", "koyun-d", "sigir-e", "sigir-d", "tavuk-e", "tavuk-d", "geyik-e", "geyik-d", "goril-e", "goril-d", "fil-e", "fil-d", "tarzan-e", "tarzan-d"];
+    g.players[g.current].rack = tiles([...eight, "fil-e"]).map((t) => ({ ...t, id: 1000 + t.id }));
     const w = g.current;
-    const e = discardTile(g, 1014);
+    const e = discardTile(g, 1016);
     expect(e.phase).toBe("over");
     expect(e.winner).toBe(w);
   });
@@ -76,11 +74,11 @@ describe("Çifte Telli", () => {
     expect(s.winner).toBeNull();
   });
 
-  it("bilgisayarlar oyunu bitirir, taş kaybolmaz; kazananın 14 taşı 7 çift", () => {
+  it("bilgisayarlar oyunu bitirir, taş kaybolmaz; kazananın 16 taşı 8 çift", () => {
     for (let seed = 1; seed <= 30; seed++) {
       let s = newCifte(["A", "B", "C", "D"], [true, true, true, true], seed);
       let k = 0;
-      while (s.phase !== "over" && k++ < 3000) { s = botStep(s); expect(count(s)).toBe(114); }
+      while (s.phase !== "over" && k++ < 3000) { s = botStep(s); expect(count(s)).toBe(128); }
       expect(s.phase).toBe("over");
       if (s.winner != null) expect(isComplete(s.players[s.winner].rack)).toBe(true);
     }
