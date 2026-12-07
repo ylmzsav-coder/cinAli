@@ -17,6 +17,8 @@ export const DUEL_STAKES: readonly { entry: number; prize: number }[] = [
 ];
 /** Kelime Düellosu: masadayken her hamle için sayaç (saniye). */
 export const DUEL_TURN_SECONDS = 57;
+/** Çifte Telli hamle süresi (saniye): dolarsa taş otomatik çekilir ve atılır. */
+export const CIFTE_TURN_SECONDS = 38;
 
 /** Hamle süresi (saniye): bütün masalarda ve Pratik'te 47 sn. */
 export const TABLE_TURN_SECONDS = 47;

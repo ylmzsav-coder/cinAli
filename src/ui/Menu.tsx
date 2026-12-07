@@ -1,6 +1,5 @@
 import { BACK_EVENT } from "../backButton";
 import { CIFTE_STAKES, DUEL_STAKES } from "../economy/config";
-import { cifteWaiting } from "./CifteTelli";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -321,7 +320,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <button type="button" className="big newgame-hub cifte-hub caylak-hub" onClick={onCifte}>
                 <span>💞 {t("ctTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={CIFTE_STAKES[0].entry} /> – <Chips amount={CIFTE_STAKES[CIFTE_STAKES.length - 1].entry} /></span>
-                <span className="sosyete-tags"><small className="pro-tag newgame-tag">{cifteWaiting() ? `▶ ${t("duelContinue")}` : `👥 ${t("ctFourPlayers")}`}</small></span>
+                <span className="sosyete-tags"><small className="pro-tag newgame-tag">{`👥 ${t("ctFourPlayers")}`}</small></span>
               </button>
           </div>
           {invite && onJoinInvite && (

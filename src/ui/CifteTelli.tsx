@@ -3,9 +3,9 @@
  * Diğer üç oyuncu şimdilik bilgisayar. Oyun cihazda saklanır; çıkıp dönünce kaldığı yerden sürer.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
-import { CState, CTile, FigId, PAIRS_TO_WIN, SPECIES, botStep, discardTile, drawTile, newCifte, pairCount, prevOf, speciesOf, sexOf, takeDiscard } from "../cifte/engine";
+import { CState, CTile, FigId, PAIRS_TO_WIN, SPECIES, botStep, discardTile, drawTile, newCifte, pairCount, prevOf, speciesOf, sexOf, takeDiscard, autoStep } from "../cifte/engine";
 import { FigPhoto, JokerArt } from "../cifte/art";
-import { CIFTE_STAKES } from "../economy/config";
+import { CIFTE_STAKES, CIFTE_TURN_SECONDS } from "../economy/config";
 import { wallet } from "../economy/wallet";
 import { botNames, t, tk } from "../i18n";
 import { tileSound } from "../feedback";
@@ -35,6 +35,7 @@ const write = (k: string, v: unknown) => { try { if (v === null) localStorage.re
 export const loadCifte = (): Saved | null => { const s = read<Saved>(SAVE_KEY); return s?.state?.v === 1 ? s : null; };
 /** Ana menü için: yarım kalan Çifte Telli oyunu var mı? */
 export const cifteWaiting = () => { const s = loadCifte(); return !!s && s.state.phase !== "over"; };
+// (Çıkınca yenilmiş sayıldığı için ana menüde "devam et" gösterilmez.)
 
 /** Taş üzerindeki ad (ör. HOROZ, TAVUK; adı aynı olanlarda GORİL (E), GORİL (D)). */
 export const figName = (f: FigId | null) => {
@@ -93,6 +94,12 @@ function sortRack(rack: CTile[]): CTile[] {
 }
 
 export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; onBack: () => void; onShop: () => void }) {
+  // Oyun bitmeden çıkılmışsa (uygulama kapatıldı, geri tuşu vb.) oyuncu yenilmiş sayılır: yarım oyun silinir
+  const [forfeited] = useState(() => {
+    const s = loadCifte();
+    if (s && s.state.phase !== "over") { write(SAVE_KEY, null); return true; }
+    return false;
+  });
   const [saved, setSaved] = useState<Saved | null>(() => loadCifte());
   const [entry, setEntry] = useState(() => read<number>(STAKE_KEY) ?? CIFTE_STAKES[0].entry);
   const [intro, setIntro] = useState(() => read<string>(INTRO_KEY) !== "1");
@@ -143,6 +150,30 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
     save({ ...saved, settled: true, payout: amount });
   }, [saved]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Hamle süresi: sıra oyuncuya gelince sayaç başlar; dolarsa taş otomatik çekilir ve atılır
+  const myTurnKey = saved && saved.state.phase !== "over" && saved.state.current === ME ? saved.state.turns : null;
+  const [deadline, setDeadline] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    setDeadline(myTurnKey === null ? null : Date.now() + CIFTE_TURN_SECONDS * 1000);
+    setNow(Date.now());
+  }, [myTurnKey]);
+  useEffect(() => {
+    if (deadline === null) return;
+    const id = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(id);
+  }, [deadline]);
+  useEffect(() => {
+    if (deadline === null || now < deadline || !saved) return;
+    let s = saved.state;
+    for (let k = 0; k < 3 && s.phase !== "over" && s.current === ME; k++) s = autoStep(s);
+    setDeadline(null);
+    setSelected(null);
+    setMsg(t("ctTimeUp"));
+    save({ ...saved, state: s });
+  }, [now, deadline]); // eslint-disable-line react-hooks/exhaustive-deps
+  const secondsLeft = deadline === null ? null : Math.max(0, Math.ceil((deadline - now) / 1000));
+
   // Bilgisayarların sırası
   const state = saved?.state;
   useEffect(() => {
@@ -186,6 +217,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
                 <button type="button" className="ct-rules-btn" onClick={() => setIntro(true)}>📖 {t("ctRules")}</button>
                 <button type="button" className="duel-bot ct-start" onClick={() => start()}>🤖 {t("tpBot")}</button>
               </div>
+              {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t("ctForfeited")}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
             </div>
           </div>
@@ -334,6 +366,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
       <div className="ct-top">
         <button type="button" className="ct-leave" onClick={() => (over ? (save(null), onBack()) : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
         <span className="ct-title">💞 {t("ctTitle")} · {t("toWinner")} <Chips amount={saved.prize} /></span>
+        {secondsLeft !== null && <span className={`ct-timer ${secondsLeft <= 10 ? "low" : ""}`} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {secondsLeft}</span>}
         <span className="ct-pairs" aria-live="polite">{t("ctPairs", { n: pairs, total: PAIRS_TO_WIN })}</span>
       </div>
       <div className="ct-table">
@@ -389,7 +422,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
             <p>{t("ctLeaveAsk", { n: saved.entry.toLocaleString() })}</p>
             <div className="modal-actions">
               <button type="button" className="danger" onClick={() => { setLeaveAsk(false); save(null); onBack(); }}>{t("ctLeaveYes")}</button>
-              <button type="button" onClick={() => { setLeaveAsk(false); onBack(); }}>{t("ctLeaveLater")}</button>
+              <button type="button" onClick={() => setLeaveAsk(false)}>{t("ctLeaveLater")}</button>
             </div>
           </div>
         </div>
