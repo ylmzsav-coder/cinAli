@@ -2253,8 +2253,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .duel-hub .duel-tag .player-ico { width: 1.6em; height: 1.6em; }
 .hub .duel-hub .duel-tag .duo-icons { gap: 2px; }
 /* Kelimelerin Kök Değeri: diğer düğmeler kadar dolgun */
-.hub .hub-right .hub-util .wordnum-util { min-height: 44px; padding: 8px 12px !important; font-size: 1.12rem !important; }
-@media (max-height: 420px) { .hub .hub-right .hub-util .wordnum-util { min-height: 34px; padding: 4px 10px !important; font-size: 1.05rem !important; } }
+.hub .hub-right .hub-util .wordnum-util { min-height: 66px; padding: 8px 12px !important; font-size: 1.25rem !important; } /* Kök Değeri: aşağı doğru kalın */
+@media (max-height: 420px) { .hub .hub-right .hub-util .wordnum-util { min-height: 54px; padding: 4px 10px !important; font-size: 1.12rem !important; } }
 /* Hata uyarısı kesilmesin: gerekirse iki satıra geçer */
 .okey .felt .hint.error { white-space: normal; overflow: visible; text-overflow: clip; }
 
