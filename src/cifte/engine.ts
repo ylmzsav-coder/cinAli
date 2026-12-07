@@ -1,15 +1,15 @@
 /**
  * Çifte Telli: 4 kişilik eşleştirme oyunu (okey gibi çek-at).
  *
- * - 16 figür (7 hayvanın erkeği ve dişisi + Tarzan ile kadın), her figürden 8 taş = 128 taş. Joker yok.
- * - Herkese 16 taş dağıtılır, ilk başlayana 17 (ilk sırasında taş çekmez, bir taş atar).
+ * - 14 figür (7 hayvanın erkeği ve dişisi), her figürden 8 taş = 112 taş + 2 Tarzan (joker) = 114 taş.
+ * - Herkese 14 taş dağıtılır, ilk başlayana 15 (ilk sırasında taş çekmez, bir taş atar).
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun (bir önceki) attığı son taşı alır,
- *   sonra bir taş atar. Attıktan sonra ıstakasındaki 16 taş 8 farklı çift (her türün erkeği + dişisi,
- *   her türden yalnız bir çift) oluyorsa kazanır. (Joker desteği motorda durur: JOKERS = 0.)
+ *   sonra bir taş atar. Attıktan sonra ıstakasındaki 14 taş 7 farklı çift (her hayvanın erkeği + dişisi,
+ *   her türden yalnız bir çift) oluyorsa kazanır. Tarzan eksik eşin yerine geçer; iki Tarzan bir çift sayılır.
  * - Deste biterse kimse kazanamaz: berabere, giriş ücretleri iade edilir.
  */
 
-export const SPECIES = ["aslan", "koyun", "sigir", "tavuk", "geyik", "goril", "fil", "tarzan"] as const;
+export const SPECIES = ["aslan", "koyun", "sigir", "tavuk", "geyik", "goril", "fil"] as const;
 export type Species = (typeof SPECIES)[number];
 export type Sex = "e" | "d";
 /** Figür kimliği: hayvan + cinsiyet (ör. "sigir-e" = boğa, "sigir-d" = inek). */
@@ -17,14 +17,14 @@ export type FigId = `${Species}-${Sex}`;
 export const FIGURES: FigId[] = SPECIES.flatMap((s) => [`${s}-e`, `${s}-d`] as FigId[]);
 
 export const PER_FIGURE = 8;
-export const JOKERS = 0;
-export const HAND = 16;
+export const JOKERS = 2;
+export const HAND = 14;
 export const PLAYERS = 4;
 export const PAIRS_TO_WIN = HAND / 2;
 
 export interface CTile {
   id: number;
-  /** null = joker (şimdilik destede yok) */
+  /** null = Tarzan (joker) */
   fig: FigId | null;
 }
 
@@ -108,13 +108,14 @@ export function pairInfo(rack: CTile[]) {
   return { pairs, half, jokers };
 }
 
-/** Tamamlanan farklı çift sayısı (joker eksik eşin yerine geçer). */
+/** Tamamlanan farklı çift sayısı: Tarzan eksik eşin yerine geçer, artan iki Tarzan eksik bir türün çifti olur. */
 export function pairCount(rack: CTile[]): number {
   const { pairs, half, jokers } = pairInfo(rack);
-  return Math.min(SPECIES.length, pairs + Math.min(half, jokers));
+  const used = Math.min(half, jokers);
+  return Math.min(SPECIES.length, pairs + used + Math.floor((jokers - used) / 2));
 }
 
-/** 16 taş 8 farklı çift mi (her türün erkeği ve dişisi birer kez)? */
+/** 14 taş 7 farklı çift mi (her hayvanın erkeği ve dişisi; Tarzan eksiğin yerine)? */
 export function isComplete(rack: CTile[]): boolean {
   return rack.length === HAND && pairCount(rack) >= PAIRS_TO_WIN;
 }
@@ -150,7 +151,7 @@ export function takeDiscard(prev: CState): CState {
   return s;
 }
 
-/** Taş atar; kalan 16 taş 8 çiftse oyuncu kazanır, değilse sıra sağdakine geçer. */
+/** Taş atar; kalan 14 taş 7 farklı çiftse oyuncu kazanır, değilse sıra sağdakine geçer. */
 export function discardTile(prev: CState, tileId: number): CState {
   if (prev.phase !== "discard") throw new CifteError("drawFirst");
   const s = clone(prev);

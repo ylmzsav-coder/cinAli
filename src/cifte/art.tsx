@@ -1,5 +1,5 @@
 /**
- * Çifte Telli figür çizimleri: 16 özgün SVG portre (7 hayvanın erkeği ve dişisi, Tarzan ile kadın).
+ * Çifte Telli figür çizimleri: 14 özgün SVG portre (7 hayvanın erkeği ve dişisi) ve Tarzan (joker).
  * Hepsi bu projede elle çizildi; dış kaynaklı görsel kullanılmaz.
  */
 import type { ReactNode } from "react";
@@ -268,10 +268,10 @@ const human = (female: boolean) => (
 );
 
 const DRAW: Record<string, (female: boolean) => ReactNode> = {
-  aslan: lion, koyun: sheep, sigir: cattle, tavuk: chicken, geyik: deer, goril: gorilla, fil: elephant, tarzan: human,
+  aslan: lion, koyun: sheep, sigir: cattle, tavuk: chicken, geyik: deer, goril: gorilla, fil: elephant,
 };
 const BG: Record<string, string> = {
-  aslan: "#fff0c2", koyun: "#dff0d8", sigir: "#d7ecd0", tavuk: "#fff3d6", geyik: "#e4efd9", goril: "#d6e8c6", fil: "#e3eef8", tarzan: "#cfe8c4",
+  aslan: "#fff0c2", koyun: "#dff0d8", sigir: "#d7ecd0", tavuk: "#fff3d6", geyik: "#e4efd9", goril: "#d6e8c6", fil: "#e3eef8",
 };
 
 /** Figürün tam çizimi (yuvarlak zemin + portre + cinsiyet işareti). */
@@ -290,6 +290,24 @@ export function FigArt({ fig }: { fig: FigId }) {
       <circle cx="50" cy="50" r="48" fill="none" stroke="#0002" strokeWidth="2" />
       <circle cx="87" cy="13" r="11" fill={female ? "#e91e63" : "#1e63c9"} stroke="#fff" strokeWidth="2" />
       <text x="87" y="18" textAnchor="middle" fontSize="15" fontWeight="900" fill="#fff">{female ? "♀" : "♂"}</text>
+    </svg>
+  );
+}
+
+/** Tarzan (joker): her hayvanın eksik eşinin yerine geçer. Altın zemin ve yıldız işareti. */
+export function JokerArt() {
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden>
+      <defs>
+        <clipPath id="ct-clip-j">
+          <circle cx="50" cy="50" r="48" />
+        </clipPath>
+      </defs>
+      <circle cx="50" cy="50" r="48" fill="#ffe082" />
+      <g clipPath="url(#ct-clip-j)">{human(false)}</g>
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#c79a00" strokeWidth="3" />
+      <circle cx="87" cy="13" r="11" fill="#f9a825" stroke="#fff" strokeWidth="2" />
+      <text x="87" y="18.5" textAnchor="middle" fontSize="15" fontWeight="900" fill="#fff">★</text>
     </svg>
   );
 }
