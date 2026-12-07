@@ -79,6 +79,8 @@ const es: Messages = {
   "ctFig_goril-d": "GORILA",
   "ctFig_fil-e": "ELEFANTE",
   "ctFig_fil-d": "ELEFANTE",
+  ctSexE: "M",
+  ctSexD: "H",
   ctFig_tarzan: "TARZÁN",
   duelContinue: "Continuar partida",
   duelIntroText: "Aquí dos jugadores compiten con sus palabras. En la mesa hay un contador de 57 segundos por jugada; si se acaba, el sistema roba y descarta una ficha por ti y el turno pasa a tu rival.\nLos duelos tienen su propio mazo. Cada jugador recibe 19 fichas; quien empieza recibe 20 y juega su primer turno sin robar.\nEn tu turno, primero roba una ficha del mazo o toma el descarte del rival. Luego puedes poner tus palabras y añadir letras a las palabras de la mesa. Al descartar una ficha, el turno pasa a tu rival.\nLa primera apertura debe sumar al menos 101; las palabras tienen al menos 3 letras. Después basta una sola palabra.\nLas fichas que pones no se reponen; las fichas solo llegan robando. Cada ficha vale su propio valor.\nAl terminar, el total de las fichas que quedan en tu atril se resta de tu puntuación; gana la mayor puntuación.\nSe juega un solo duelo a la vez. Si sales, tu partida no se pierde: toca Duelo de palabras para seguir donde lo dejaste.\nElige una de tres mesas: entrada 100 fichas (200 para el ganador), 250 fichas (500 para el ganador) o 500 fichas (1.000 para el ganador). Si empatan, se devuelve la entrada.\n¡Buena partida y buenas palabras!",

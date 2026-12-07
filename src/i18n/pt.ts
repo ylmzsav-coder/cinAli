@@ -79,6 +79,8 @@ const pt: Messages = {
   "ctFig_goril-d": "GORILA",
   "ctFig_fil-e": "ELEFANTE",
   "ctFig_fil-d": "ELEFANTE",
+  ctSexE: "M",
+  ctSexD: "F",
   ctFig_tarzan: "TARZAN",
   duelContinue: "Continuar jogo",
   duelIntroText: "Aqui dois jogadores disputam com suas palavras. Na mesa há um contador de 57 segundos por jogada; se o tempo acabar, o sistema compra e descarta uma peça por você e a vez passa ao adversário.\nOs duelos têm o próprio monte. Cada jogador recebe 19 peças; quem começa recebe 20 e joga a primeira vez sem comprar.\nNa sua vez, primeiro compre uma peça do monte ou pegue o descarte do adversário. Depois pode colocar suas palavras e acrescentar letras às palavras da mesa. Ao descartar uma peça, a vez passa ao adversário.\nA primeira abertura deve somar pelo menos 101; as palavras têm pelo menos 3 letras. Depois basta uma palavra.\nAs peças colocadas não são repostas; as peças só chegam comprando. Cada peça vale o próprio valor.\nNo fim, o total das peças que ficaram no seu suporte é descontado da sua pontuação; vence a maior pontuação.\nJoga-se um duelo de cada vez. Se você sair, o jogo não se perde: toque em Duelo de palavras para continuar de onde parou.\nEscolha uma de três mesas: entrada de 100 fichas (200 para o vencedor), 250 fichas (500 para o vencedor) ou 500 fichas (1.000 para o vencedor). Em caso de empate, a entrada é devolvida.\nBom jogo e boas palavras!",

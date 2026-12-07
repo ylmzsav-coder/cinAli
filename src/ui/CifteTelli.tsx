@@ -26,8 +26,15 @@ export const loadCifte = (): Saved | null => { const s = read<Saved>(SAVE_KEY); 
 /** Ana menü için: yarım kalan Çifte Telli oyunu var mı? */
 export const cifteWaiting = () => { const s = loadCifte(); return !!s && s.state.phase !== "over"; };
 
-/** Taş üzerindeki ad: erkek/dişi ayrımı yazılmaz (ör. iki gorilde de GORİL). */
-export const figName = (f: FigId | null) => tk(f ? `ctFig_${f}` : "ctFig_tarzan");
+/** Taş üzerindeki ad (ör. HOROZ, TAVUK; adı aynı olanlarda GORİL (E), GORİL (D)). */
+export const figName = (f: FigId | null) => {
+  if (!f) return tk("ctFig_tarzan");
+  const name = tk(`ctFig_${f}`);
+  // Erkeğiyle dişisinin adı aynı olan hayvanlarda (aslan, goril, fil) adın sonuna (E) / (D) eklenir
+  const sp = speciesOf(f);
+  if (tk(`ctFig_${sp}-e`) !== tk(`ctFig_${sp}-d`)) return name;
+  return `${name} (${t(sexOf(f) === "e" ? "ctSexE" : "ctSexD")})`;
+};
 
 export function FigTile({ tile, selected, onClick, small, paired }: { tile: CTile; selected?: boolean; onClick?: () => void; small?: boolean; paired?: boolean }) {
   const f = tile.fig;

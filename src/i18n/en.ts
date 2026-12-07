@@ -79,6 +79,8 @@ const en: Messages = {
   "ctFig_goril-d": "GORILLA",
   "ctFig_fil-e": "ELEPHANT",
   "ctFig_fil-d": "ELEPHANT",
+  ctSexE: "M",
+  ctSexD: "F",
   ctFig_tarzan: "TARZAN",
   duelContinue: "Continue game",
   duelIntroText: "Here two players compete with their words. At the table there is a 57-second timer for each move; if time runs out, the system draws a tile and discards one for you, and your turn passes.\nDuels have their own deck. Each player is dealt 19 tiles; the player who starts gets 20 and plays the first turn without drawing.\nOn your turn, first draw a tile from the deck or take your opponent's discard. Then you can lay your words and add letters to words on the table. When you discard a tile, your turn passes.\nYour first opening must total at least 101; words have at least 3 letters. After opening, a single word is enough.\nYou get no new tiles for the tiles you lay; tiles only come by drawing. Each tile scores its own value.\nWhen the game ends, the total of the tiles left on your rack is subtracted from your score; the highest score wins.\nYou play one duel at a time. If you leave, your game is not lost: tap Word Duel to continue where you left off.\nChoose one of three tables: entry 100 chips (200 to the winner), 250 chips (500 to the winner) or 500 chips (1,000 to the winner). A draw refunds the entry.\nHave fun and may the words be with you!",

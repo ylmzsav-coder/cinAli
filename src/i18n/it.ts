@@ -79,6 +79,8 @@ const it: Messages = {
   "ctFig_goril-d": "GORILLA",
   "ctFig_fil-e": "ELEFANTE",
   "ctFig_fil-d": "ELEFANTE",
+  ctSexE: "M",
+  ctSexD: "F",
   ctFig_tarzan: "TARZAN",
   duelContinue: "Riprendi la partita",
   duelIntroText: "Qui due giocatori si sfidano con le parole. Al tavolo ogni mossa ha un timer di 57 secondi; se scade, il sistema pesca e scarta una tessera per te e il turno passa all'avversario.\nI duelli hanno un proprio mazzo. Ogni giocatore riceve 19 tessere; chi inizia ne riceve 20 e gioca il primo turno senza pescare.\nAl tuo turno, prima pesca una tessera dal mazzo o prendi lo scarto dell'avversario. Poi puoi posare le tue parole e aggiungere lettere alle parole sul tavolo. Scartando una tessera, il turno passa all'avversario.\nLa prima apertura deve valere almeno 101; le parole hanno almeno 3 lettere. Dopo basta una sola parola.\nLe tessere posate non vengono rimpiazzate; le tessere arrivano solo pescando. Ogni tessera vale il proprio valore.\nA fine partita il totale delle tessere rimaste sul leggio viene tolto dal tuo punteggio; vince il punteggio più alto.\nSi gioca un solo duello alla volta. Se esci, la partita non si perde: tocca Duello di parole per riprendere.\nScegli uno dei tre tavoli: ingresso 100 fiches (200 al vincitore), 250 fiches (500 al vincitore) o 500 fiches (1.000 al vincitore). In caso di pareggio l'ingresso viene restituito.\nBuon divertimento e belle parole!",
