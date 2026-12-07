@@ -204,9 +204,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             {/* Kelime dili seçicisi kaldırıldı: kelime dili, oynanabilir bir dilse arayüz diliyle birlikte değişir (changeUi) */}
             <div className="lang-bar">
               <LangPicker value={settings.uiLang} onChange={changeUi} />
-              <AdButton />
               {/* Yönetici paneli (yalnızca sahip modunda), kaldırılan kelime dili seçicisinin yerinde */}
               {isOwner() && <button type="button" className="admin-link admin-top" onClick={onAdmin}>🛡️ Yönetici paneli</button>}
+              <AdButton />
             </div>
           </div>
           <Logo />
