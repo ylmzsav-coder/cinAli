@@ -1,6 +1,6 @@
 import { RULES } from "../game/engine";
 import { SOSYETE_OPEN_NEED, TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
-import { ENGLISH_WORDS, KURMANJI_WORDS, LangCode, gameLang } from "../game/lang";
+import { LangCode, gameLang } from "../game/lang";
 import { JOKER_COUNT, letterTileTotal, letterValue } from "../game/tiles";
 import { t } from "../i18n";
 import { TABLE_TURN_SECONDS } from "../economy/config";
@@ -33,8 +33,6 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
     t("rule_winner"),
     t("rule_nowinner"),
     t("rule_pro"),
-    // Yalnızca Türkçe oyunda: Kürtçe 3 harfli kelimeler
-    ...(lang.code === "tr" ? [t("rule_kurmanji", { list: KURMANJI_WORDS.join(", ") }), t("rule_english", { list: ENGLISH_WORDS.join(", ") })] : []),
     t("rule_rate"),
     t("rule_sosyete_chat"),
     t("rule_rate_ozel"),

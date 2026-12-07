@@ -2119,11 +2119,6 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 @media (max-height: 370px) { .hub-left > .hub-leaders .leader-btn { min-height: 38px; } }
 /* Dar ya da çok alçak ekranlarda (eski küçük telefonlar) liderlik düğmeleri biraz ince, yine de rahat basılır */
 @media (max-height: 345px), (max-width: 700px) { .hub-left > .hub-leaders { gap: 6px; } .hub-left > .hub-leaders .leader-btn { min-height: 32px; padding: 1px 10px; font-size: 0.8rem; } }
-.news-modal { max-width: 560px; text-align: center; padding-top: 12px; padding-bottom: 12px; }
-.news-modal h3 { margin: 0 0 6px; }
-.news-modal > p { margin: 6px 0; }
-.news-examples { font-size: 0.9rem; line-height: 1.5; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 6px 10px; }
-.news-modal .modal-actions { justify-content: center; gap: 10px; }
 /* Dar ekranda masa düğmelerindeki "Giriş … – …" satırı taşmasın: sığmazsa alt satıra kayar
    (taşan yazı yandaki düğmenin üstüne binip dokunuşu çalıyordu) */
 .hub .hub-right .caylak-hub .caylak-sub { flex-wrap: wrap; justify-content: center; white-space: normal; max-width: 100%; row-gap: 0; }

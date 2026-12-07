@@ -414,7 +414,7 @@ for (const tb of TABLES) {
     const kb = await p.evaluate(() => { const el = document.querySelector(".kumbara-balance"); return { icon: !!el?.querySelector(".kumbara-icon"), label: el?.querySelector(".kumbara-label")?.textContent ?? "" }; });
     const KB = { tr: "Kumbara", en: "Money box", de: "Spardose", fr: "Tirelire", es: "Hucha", it: "Salvadanaio", pt: "Cofrinho" };
     check(`Menü (${lang}): çipler kumbarada — resim ve "${KB[lang]}" yazısı`, kb.icon && kb.label === KB[lang], JSON.stringify(kb));
-    check(`Kurallar (${lang}): ${lang === "tr" ? 27 : 25} madde (Türkçede Kürtçe ve İngilizce kelimeler maddeleri var; Kelime Düellosu ve Çifte Telli maddeleri), 13 satırlık masa tablosu, taşma yok`, r.rows === 13 && r.items === (lang === "tr" ? 27 : 25) && !r.hscroll && !r.raw, JSON.stringify(r));
+    check(`Kurallar (${lang}): 25 madde (Kelime Düellosu ve Çifte Telli maddeleri dahil; Kürtçe/İngilizce kelime maddesi yok), 13 satırlık masa tablosu, taşma yok`, r.rows === 13 && r.items === 25 && !r.hscroll && !r.raw, JSON.stringify(r));
     await p.context().close();
   }
   }
@@ -776,24 +776,16 @@ for (const tb of TABLES) {
   if (want("7n")) {
   console.log("\n== 7n. Duyuru, Fifty Cent sohbeti, sayaç, seviye sınırı, liderlik, Sosyete şartı");
   {
-    // Yenilik duyurusu: Türkçe oyuncuya bir kez çıkar (Kürtçe ve İngilizce 3 harfli kelimeler), Kurallar'a götürür
+    // Kürtçe/İngilizce kelime duyurusu kaldırıldı: ana menüde ve Kurallar'da gösterilmez (kelimeler yine geçerli)
     {
       const h = await fresh(browser, "Pixel 7 landscape");
       await h.evaluate(() => localStorage.removeItem("wordokey.news.words3")); await h.reload(); await W(h, 500);
       if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 500);
-      const txt = await h.locator(".news-modal").innerText().catch(() => "");
-      check("Yenilik duyurusu: Kürtçe ve İngilizce kelimeler, örneklerle", /Kürtçe ve İngilizce/.test(txt) && /ROJ|NAN/.test(txt) && /CAT|YES|AND/.test(txt), txt.replace(/\n/g, " · ").slice(0, 160));
-      await h.locator(".news-rules").tap(); await W(h, 400);
+      check("Kürtçe/İngilizce kelime duyurusu çıkmaz", (await h.locator("[role=dialog]").filter({ hasText: "Kürtçe" }).count()) === 0);
+      await h.locator(".rules-hub, button:has-text('Kurallar')").first().tap(); await W(h, 400);
       const rules = await h.locator(".page").innerText().catch(() => "");
-      check("duyurudan 'Listenin tamamı' → Kurallar: Kürtçe ve İngilizce kelime maddeleri", /Kürtçe kelimeler/.test(rules) && /İngilizce kelimeler/.test(rules));
-      await h.reload(); await W(h, 500); if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 500);
-      check("duyuru bir daha çıkmaz", (await h.locator(".news-modal").count()) === 0);
+      check("Kurallar'da Kürtçe/İngilizce kelime maddesi yok", !/Kürtçe kelimeler/.test(rules) && !/İngilizce kelimeler/.test(rules));
       await h.context().close();
-      const e = await fresh(browser, "Pixel 7 landscape", { lang: "en" });
-      await e.evaluate(() => localStorage.removeItem("wordokey.news.words3")); await e.reload(); await W(e, 500);
-      if (await e.locator(".splash-hit").count()) await e.locator(".splash-hit").tap(); await W(e, 500);
-      check("kelime dili İngilizce olan oyuncuya duyuru çıkmaz", (await e.locator(".news-modal").count()) === 0);
-      await e.context().close();
     }
     // Fifty Cent: menüde "Ücretsiz sohbet" etiketi; ilk girişte sohbet kuralları
     {
