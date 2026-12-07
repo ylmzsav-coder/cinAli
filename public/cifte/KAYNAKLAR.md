@@ -13,7 +13,7 @@ Wikimedia Commons'tan alınıp kırpılmış, 256×256'ya küçültülmüştür.
 | tavuk-e.jpg | Clément Bardot | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Rooster_portrait,_France.jpg |
 | tavuk-d.jpg | Stephen Mierendorf | CC0 | https://commons.wikimedia.org/wiki/File:Portrait_of_a_Hen_(Unsplash).jpg |
 | geyik-e.jpg | Mehmet Karatay; Massimo Catarinella | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:RedDeerStag.jpg |
-| geyik-d.jpg | cazalegg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Female_Roe_deer.jpg |
+| geyik-d.jpg (ceylan) | Cbaile19 | CC0 | https://commons.wikimedia.org/wiki/File:Fawn,_Odocoileus_virginianus,_United_Cemeteries,_2015-06-08._02.jpg |
 | goril-e.jpg | JosepMGracia | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Portrait_of_western_lowland_silverback_in_rainforest.jpg |
 | goril-d.jpg | Charles J. Sharp | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:Mountain_gorilla_(Gorilla_beringei_beringei)_female_2.jpg |
 | fil-e.jpg | Timothy Akolamazima | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:African_elephant_front_view_portrait.jpg |
