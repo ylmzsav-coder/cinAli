@@ -19,6 +19,11 @@ export const DUEL_STAKES: readonly { entry: number; prize: number }[] = [
 export const DUEL_TURN_SECONDS = 57;
 /** Çifte Telli hamle süresi (saniye): dolarsa taş otomatik çekilir ve atılır. */
 export const CIFTE_TURN_SECONDS = 38;
+/**
+ * Ana menüdeki "Çevrimiçi" düğmesi, aynı anda çevrimiçi oyuncu sayısı ilk kez bu sayıya
+ * ulaşınca görünür; o andan sonra (sayı düşse de) hep görünür kalır.
+ */
+export const ONLINE_SHOW_AT = 999;
 
 /** Hamle süresi (saniye): bütün masalarda ve Pratik'te 47 sn. */
 export const TABLE_TURN_SECONDS = 47;

@@ -2395,14 +2395,15 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 
 /* Çevrimiçi oyuncu düğmesi sağ sütunun üst sırasında: sola yaslı, ses düğmeleriyle aynı yükseklikte */
 .hub-right > .hub-toggles .online-btn { margin-right: auto; height: 32px; min-height: 0; padding: 0 10px 0 8px; border-radius: 10px; }
-.hub-right > .hub-toggles .online-text { flex-direction: row; align-items: center; gap: 6px; }
-.hub-right > .hub-toggles .online-n { background: rgba(0, 0, 0, 0.22); border-radius: 999px; padding: 0 7px; font-size: 0.85rem; }
+.hub-right > .hub-toggles .online-text { flex-direction: column; align-items: center; gap: 0; }
+.hub-right > .hub-toggles .online-text b { font-size: 0.62rem; }
+.hub-right > .hub-toggles .online-n { font-size: 0.85rem; line-height: 1; }
 @media (max-height: 370px) { .hub-right > .hub-toggles .online-btn { height: 26px; } .hub-right > .hub-toggles .online-text b { font-size: 0.7rem; } }
 .hub-right > .hub-toggles { min-width: 0; }
 .hub-right > .hub-toggles .online-btn { flex: 0 1 auto; min-width: 0; }
 @media (max-width: 940px) {
   .hub-right > .hub-toggles .online-btn { padding: 0 7px 0 6px; gap: 5px; }
-  .hub-right > .hub-toggles .online-text b { white-space: normal; font-size: 0.58rem; line-height: 1; max-width: 6.2em; text-align: left; }
+  .hub-right > .hub-toggles .online-text b { font-size: 0.56rem; }
   .hub-right > .hub-toggles .online-dot { width: 8px; height: 8px; }
 }
 /* Dar ekran (≤700px): Kapat yalnızca simge, çevrimiçi yazısı küçük; üst sıra taşmaz */
@@ -2411,6 +2412,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   .hub-right > .hub-toggles .close-label { display: none; }
   .hub-right > .hub-toggles .close-game { padding-left: 8px !important; padding-right: 8px !important; }
   .hub-right > .hub-toggles .toggle { padding: 2px 6px !important; }
-  .hub-right > .hub-toggles .online-text b { font-size: 0.52rem; }
+  .hub-right > .hub-toggles .online-text b { font-size: 0.5rem; }
 }
 @media (max-width: 700px) { .lang-bar .admin-top .admin-label { display: none; } .lang-bar .admin-top { padding: 6px 10px; } }

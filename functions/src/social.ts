@@ -12,6 +12,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { onCall } from "firebase-functions/v2/https";
 import { db, fail, uidOf } from "./common";
 import { cleanName } from "./profanity";
+import { ONLINE_SHOW_AT } from "../../src/economy/config";
 
 /** Son görülme bundan yeniyse çevrimiçi sayılır (istemci dakikada bir bildirir). */
 export const ONLINE_MS = 2.5 * 60_000;
@@ -39,17 +40,28 @@ export const heartbeat = onCall(async (req) => {
 });
 
 /**
- * Ana menüdeki "Çevrimiçi oyuncu" sayısı: son görülmesi ONLINE_MS içinde olan kullanıcılar.
- * Gerçek sayı (uydurma yok); maliyet için sonuç 30 saniye bellekte tutulur.
+ * Ana menüdeki "Çevrimiçi" sayısı: son görülmesi ONLINE_MS içinde olan kullanıcılar (gerçek sayı).
+ * Sayı ilk kez ONLINE_SHOW_AT'e ulaşınca meta/online.shown kalıcı olarak açılır; düğme o andan
+ * sonra herkese hep görünür. Maliyet için sonuç 30 saniye bellekte tutulur.
  */
-let onlineCache: { at: number; n: number } | null = null;
+let onlineCache: { at: number; n: number; shown: boolean } | null = null;
 export const onlineCount = onCall(async (req) => {
   uidOf(req);
   const now = Date.now();
-  if (onlineCache && now - onlineCache.at < 30_000) return { count: onlineCache.n };
-  const snap = await db.collection("users").where("lastSeen", ">", now - ONLINE_MS).count().get();
-  onlineCache = { at: now, n: snap.data().count };
-  return { count: onlineCache.n };
+  if (onlineCache && now - onlineCache.at < 30_000) return { count: onlineCache.n, shown: onlineCache.shown };
+  const metaRef = db.collection("meta").doc("online");
+  const [snap, meta] = await Promise.all([
+    db.collection("users").where("lastSeen", ">", now - ONLINE_MS).count().get(),
+    metaRef.get(),
+  ]);
+  const n = snap.data().count;
+  let shown = meta.data()?.shown === true;
+  if (!shown && n >= ONLINE_SHOW_AT) {
+    shown = true;
+    await metaRef.set({ shown: true, shownAt: now, count: n }, { merge: true });
+  }
+  onlineCache = { at: now, n, shown };
+  return { count: n, shown };
 });
 
 /**
