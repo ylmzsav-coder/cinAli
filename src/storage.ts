@@ -119,8 +119,9 @@ export const loadGame = (): SavedGame | null => {
 export const saveGame = (g: SavedGame | null) => write(KEY_GAME, g);
 
 /**
- * Kelime Düellosu: aynı anda birden fazla düello oynanabilir. Oyundan çıkınca yarım kalan düello
- * bu listede bekler; Profilim → "Aktif oyunlarım"dan seçilip kaldığı yerden açılır.
+ * Kelime Düellosu: aynı anda tek düello oynanır. Oyundan çıkınca yarım kalan düello burada bekler;
+ * Kelime Düellosu düğmesine dokununca kaldığı yerden açılır. (Eski sürümden kalan birden çok
+ * bekleyen düello olabilir: sırayla açılır.)
  */
 const KEY_DUELS = "wordokey.duelsActive";
 /** Eski sürüm: tek bekleyen düello (listeye taşınır). */

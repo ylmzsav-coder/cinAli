@@ -661,7 +661,6 @@ button.big { width: 100%; max-width: 320px; padding: 14px; font-size: 1.1rem; }
 .okey .felt-bottom .color-hint { position: static; }
 .brand-sub { letter-spacing: 0.18em; padding-left: 0.18em; }
 
-
 /* ---- Yatay telefon: masa ve ıstaka dengesi ---- */
 .game.okey {
   --actions-w: 88px;
@@ -712,7 +711,6 @@ button.big { width: 100%; max-width: 320px; padding: 14px; font-size: 1.1rem; }
 .okey .rack-actions > .primary { min-height: 0; }
 .okey .open-words { overflow: hidden; }
 .okey .open-word { font-size: 0.74rem; padding: 0 4px; }
-
 
 /* Kelime anlamı */
 .table .word-tiles { cursor: pointer; border-radius: 6px; }
@@ -1044,7 +1042,6 @@ button.avatar { cursor: pointer; min-height: 0; }
 .opp-searching .waiting-seats { max-width: 420px; }
 .opp-searching > .big { width: 100% !important; max-width: 520px !important; }
 @media (max-height: 500px) { .opp-searching .room-radar { width: 64px; height: 64px; font-size: 1.8rem; } }
-
 
 /* Ana menüde Çaylak masa düğmesi: alt satırda giriş ve ödül */
 .caylak-hub { display: flex; flex-direction: column; align-items: center; gap: 2px; line-height: 1.15; }
@@ -1556,7 +1553,6 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .okey .topbar-actions > .topbar-me::before { display: none !important; content: none !important; animation: none !important; }
 .okey .topbar-actions > .topbar-me::after { inset: 0 !important; border-radius: 10px; box-shadow: none; border: 2px solid rgba(255, 255, 255, 0.18); }
 .pro-tag { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: #1a1a1a; color: #ffd54f; font-size: 0.62em; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; vertical-align: middle; border: 1px solid rgba(255,213,79,0.6); }
-
 
 /* Kurallar: masalar ve ücretler tablosu */
 .fee-wrap { overflow-x: auto; }
@@ -2139,39 +2135,6 @@ button.rack-discard.duel-swap { cursor: pointer; font: inherit; color: inherit; 
 button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .duel-title { margin: 0 0 6px; text-align: center; }
 
-/* Kelime Düellosu: Biten oyunlarım */
-.duel-history-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-  background: linear-gradient(#6b8e3f, #3d5c22); color: #fff; border: 2px solid #b5d17a;
-  border-radius: 12px; font-weight: 800; white-space: nowrap; flex: none;
-  height: 44px; padding: 6px 10px; font-size: clamp(0.72rem, 1.65vw, 0.95rem); margin-right: 6px;
-}
-.modal.duel-history { width: min(560px, 94vw); max-height: 88vh; display: flex; flex-direction: column; padding: 12px; }
-.dh-head { display: flex; align-items: center; justify-content: space-between; }
-.dh-head h3 { margin: 0; }
-.dh-close { background: none; border: none; font-size: 1.4rem; color: inherit; padding: 4px 8px; }
-.dh-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0; }
-.dh-all { display: flex; align-items: center; gap: 6px; font-weight: 700; }
-.dh-all input, .dh-check { width: 22px; height: 22px; accent-color: #3949ab; }
-.dh-del { padding: 6px 10px; }
-.dh-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; flex: 1; }
-.dh-row { display: flex; align-items: center; gap: 8px; padding: 6px 4px; border-bottom: 1px solid rgba(255,255,255,0.12); }
-.dh-row:nth-child(even) { background: rgba(255,255,255,0.05); }
-.dh-main { flex: 1; display: flex; align-items: center; gap: 10px; background: none; border: none; color: inherit; text-align: left; padding: 4px; min-width: 0; }
-.dh-avatar { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 900; font-size: 1.3rem; background: #3949ab; color: #fff; border: 3px solid #1a237e; }
-.dh-won .dh-avatar { background: #2e7d32; border-color: #1b5e20; }
-.dh-lost .dh-avatar { background: #c62828; border-color: #8e0000; }
-.dh-info { display: flex; flex-direction: column; min-width: 0; }
-.dh-name { font-size: 1.05rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.dh-score { font-weight: 700; }
-.dh-when { font-size: 0.85rem; opacity: 0.8; }
-.dh-result { margin-left: auto; font-size: 1.3rem; }
-.dh-x { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #e53935; color: #fff; border: none; font-weight: 900; }
-.dh-empty { padding: 16px; text-align: center; }
-.dh-detail { width: min(420px, 92vw); text-align: center; }
-.dh-detail-score { font-size: 1.2rem; font-weight: 800; }
-.dh-detail-actions { flex-direction: column; align-items: stretch; }
-.modal-bg.dh-bg { z-index: 400; }
 .duel-fee { font-weight: 800; text-align: center; grid-column: 1 / -1; margin: 4px 0; }
 .duel-clock { display: block; margin-top: 4px; padding: 2px 6px; border-radius: 8px; background: rgba(0,0,0,0.35); color: #ffe082; font-weight: 800; font-size: 0.8rem; text-align: center; white-space: nowrap; }
 .duel-clock.urgent { color: #fff; background: #c62828; }
@@ -2185,9 +2148,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 @media (max-height: 370px) { .hub-right > .hub-toggles .close-corner { height: 26px; font-size: 0.85rem !important; padding: 0 8px !important; } }
 /* Alt sıra: Kelimelerin Kök Değeri ince uzun, tam genişlik */
 .hub .hub-right .hub-util .wordnum-util { grid-column: 1 / -1; min-height: 0; padding: 4px 8px !important; }
-/* Biten oyunlarım: Oyundan çık ile aynı ölçü; dar ekranda iki satıra iner, taşmaz */
-.okey .topbar-center > .duel-history-btn { width: clamp(96px, 14vw, 160px) !important; height: 44px !important; flex: none; margin: 0; padding: 2px 4px !important; white-space: normal; line-height: 1.05; text-align: center; overflow: hidden; box-sizing: border-box; font-size: clamp(0.7rem, 1.6vw, 0.9rem) !important; border-radius: 10px; }
-@media (max-width: 800px) { .okey .topbar-center > .duel-history-btn { width: 12.5vw !important; height: 40px !important; font-size: 0.58rem !important; } }
+
 .okey .topbar-center > .topbar-opp { flex: none; }
 /* Çip bitti yazısı: sol sütunda, liderlik düğmelerinin altında */
 .hub .refill-slot { display: flex; justify-content: center; width: 100%; }
@@ -2196,7 +2157,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .refill-slot .refill-btn { margin-top: 6px; padding: 6px 14px !important; font-size: 0.9rem !important; background: linear-gradient(180deg, #42a5f5, #1565c0) !important; color: #fff !important; }
 /* Kelime Düellosu odası (masa görünümü) */
 .duel-lobby .two-choices .duel-random[aria-disabled="true"] { opacity: 0.55; filter: grayscale(0.4); }
-.duel-lobby .two-choices .duel-history-open { background: linear-gradient(#6b8e3f, #3d5c22); color: #fff; border-color: #b5d17a; }
+
 .duel-lobby .duel-soon, .duel-lobby .duel-record { text-align: center; margin: 6px 0 0; font-size: 0.85rem; color: #ffe9a8; }
 .duel-lobby .duel-single { font-weight: 800; }
 /* Düello odası: dar ekranda panel taşmasın; karşılama yazısı */
@@ -2215,26 +2176,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .duel-intro-hide { display: flex; align-items: center; gap: 8px; margin: 6px 0; font-size: 0.9rem; }
 @media (max-height: 420px) { .duel-intro { padding: 10px 14px; } .duel-intro p { font-size: 0.85rem; margin-bottom: 5px; line-height: 1.3; } }
 .duel-lobby .two-choices .duel-friend[aria-disabled="true"] { opacity: 0.55; filter: grayscale(0.4); }
-/* Profilim: Aktif oyunlarım · Kadın/Erkek · Biten oyunlarım tek sırada */
-.profile-duel-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
-.profile-duel-btn {
-  border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: 0.85rem; min-height: 0; white-space: nowrap;
-  color: #fff; border: 2px solid rgba(0, 0, 0, 0.25); display: inline-flex; align-items: center; gap: 6px;
-}
-.profile-duel-btn.pd-active { background: linear-gradient(#6b8e3f, #3d5c22); border: 2px solid #b5d17a; }
-.profile-duel-btn.pd-done { background: linear-gradient(#6b8e3f, #3d5c22); border: 2px solid #b5d17a; }
-.pd-count { background: #ffca28; color: #3b2500; border-radius: 999px; padding: 0 7px; font-size: 0.8rem; }
-.ad-row.ad-mine .dh-when { color: #2e7d32; font-weight: 800; }
-.ad-play { color: #2e7d32; }
-.profile-duel-row { gap: 5px; flex-wrap: nowrap; }
-.profile-duel-row .profile-duel-btn { font-size: 0.74rem; padding: 4px 8px; }
-.profile-duel-row { flex-wrap: wrap; }
-.profile-duel-row { gap: 4px; max-width: 100%; }
-.profile-duel-row .pd-count { font-size: 0.68rem; padding: 0 5px; }
-/* Kadın/Erkek kaldırıldı: iki düello düğmesi rahat ölçüde */
-.profile-duel-row { gap: 8px; }
-.profile-duel-row .profile-duel-btn { font-size: 0.82rem; padding: 5px 14px; }
-.profile-duel-row .pd-count { font-size: 0.78rem; padding: 0 6px; }
+
 /* Düello satırı tek düğme: tam genişlik */
 .hub-row.duel-row { grid-template-columns: minmax(0, 1fr) !important; }
 /* Düello düğmesinde Fifty Cent'teki iki oyuncu simgesi */
@@ -2246,8 +2188,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 @media (max-height: 420px) { .hub .hub-right .hub-util .wordnum-util { min-height: 34px; padding: 4px 10px !important; font-size: 1.05rem !important; } }
 /* Hata uyarısı kesilmesin: gerekirse iki satıra geçer */
 .okey .felt .hint.error { white-space: normal; overflow: visible; text-overflow: clip; }
-/* Düello odası: birden fazla oyun notu */
-.duel-lobby .duel-multi { margin: 6px 0 0; text-align: center; font-size: 0.86rem; font-weight: 900; color: #ffd54f; line-height: 1.3; }
 
 /* Bildirimler: sırası gelen düello sayısı (ana menüde profil düğmesinin üstünde, profilde Aktif oyunlarım'da) */
 .hub-me > .hub-rate { position: relative; overflow: visible; }
@@ -2257,8 +2197,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   background: #e53935; color: #fff; font-weight: 900; font-size: 0.8rem; line-height: 1;
   border: 2px solid #fff; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45); animation: turn-pulse 1.6s ease-in-out infinite; z-index: 2;
 }
-.profile-duel-btn.pd-active { position: relative; overflow: visible; }
-.turn-badge.pd-turn { top: -8px; right: -6px; min-width: 20px; height: 20px; font-size: 0.72rem; }
+
 @keyframes turn-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .turn-badge { animation: none; } }
 

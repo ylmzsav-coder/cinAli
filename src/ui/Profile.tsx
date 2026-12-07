@@ -1,14 +1,11 @@
 import { appStoreUrl, openStoreReview, playUrl } from "../rate";
-import { loadSettings, saveSettings, type SavedGame, type Settings } from "../storage";
-import { ActiveDuels } from "./ActiveDuels";
-import { DuelHistory } from "./DuelHistory";
+import { loadSettings, saveSettings, type Settings } from "../storage";
 
 /** Ayarlar oyun içinden (masadaki profil kartı) değişince uygulamaya haber verilir. */
 export const SETTINGS_EVENT = "wordokey:settings";
 import { blockedList, deleteAccount, unblockPlayer } from "../online/social";
 import { CLOUD } from "../online/cloud";
 import { useEffect, useState } from "react";
-import { duelsMyTurnCount } from "../duelNotify";
 import type { GameState } from "../game/engine";
 import { handWinsOf, totals } from "../game/engine";
 import { COLORS, type Tile } from "../game/tiles";
@@ -129,22 +126,13 @@ function StatsDetail({ s }: { s: PlayerStats }) {
 }
 
 /** Sizin profil kartınız: fotoğraf, başarı yüzdesi, özet ve ayrıntılı istatistikler. */
-/** Profilim penceresindeki Kelime Düellosu düğmeleri (Aktif oyunlarım / Biten oyunlarım). */
-export interface ProfileDuels {
-  active: SavedGame[];
-  onOpen: (seed: number) => void;
-  onRematch: (opp: string, level?: string) => void;
-  onNew: () => void;
-}
-
-export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, onSettings: onSettingsProp, standalone = false, duels }: { duels?: ProfileDuels; name: string; onClose: () => void; onJoin?: (code: string) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean }) {
+export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, onSettings: onSettingsProp, standalone = false }: { name: string; onClose: () => void; onJoin?: (code: string) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean }) {
   // Oyun masasından açılınca ayarlar doğrudan kaydedilir ve uygulamaya olayla bildirilir
   const [localSettings, setLocalSettings] = useState<Settings>(() => settingsProp ?? loadSettings());
   const settings = settingsProp ?? (standalone ? localSettings : undefined);
   const onSettings = onSettingsProp ?? (standalone ? (s: Settings) => { setLocalSettings(s); saveSettings(s); window.dispatchEvent(new CustomEvent(SETTINGS_EVENT)); } : undefined);
   const s = loadStats();
   const [editName, setEditName] = useState(false);
-  const [duelList, setDuelList] = useState<"active" | "done" | null>(null);
   const shown = (settings?.name ?? name) || t("defaultName");
   const photo = settings?.showPhoto === false ? null : loadPhoto();
   const [tab, setTab] = useState<"summary" | "detail" | "friends" | "gifts" | "settings">("summary");
@@ -179,20 +167,7 @@ export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, on
               {shown}{settings && onSettings && <span className="name-pen" aria-hidden> ✏️</span>}
             </button>
           )}
-          {duels && (
-            <div className="profile-duel-row">
-              {duels && (
-                <button type="button" className="profile-duel-btn pd-active" onClick={() => setDuelList("active")}>
-                  ▶ {t("duelActive")}{duels.active.length > 0 && <span className="pd-count">{duels.active.length}</span>}
-                  {settings?.notify !== false && duelsMyTurnCount(duels.active) > 0 && <span className="turn-badge pd-turn" aria-label={t("notifyBadge", { n: duelsMyTurnCount(duels.active) })}>{duelsMyTurnCount(duels.active)}</span>}
-                </button>
-              )}
-              {duels && <button type="button" className="profile-duel-btn pd-done" onClick={() => setDuelList("done")}>📜 {t("duelHistory")}</button>}
-            </div>
-          )}
         </div>
-        {duels && duelList === "active" && <ActiveDuels list={duels.active} onClose={() => setDuelList(null)} onOpen={duels.onOpen} onNew={duels.onNew} />}
-        {duels && duelList === "done" && <DuelHistory onClose={() => setDuelList(null)} busy={false} onRematch={(r) => duels.onRematch(r.opp, r.level)} />}
         {tab === "settings" && settings && onSettings ? (
           <SettingsPanel settings={settings} onSettings={onSettings} />
         ) : tab === "gifts" ? (

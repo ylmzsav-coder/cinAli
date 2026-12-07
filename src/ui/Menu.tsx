@@ -49,10 +49,8 @@ interface HubProps {
   /** Yarım kalan düello var: düğmede "Devam et" etiketi. */
   duelWaiting?: boolean;
   /** Biten düellolar listesinden aynı rakibe yeni oyun. */
-  onDuelRematch?: (opp: string, level?: string) => void;
   /** Aktif oyunlarım: yarım düellolar ve birini açma. */
   activeDuels?: SavedGame[];
-  onResumeDuel?: (seed: number) => void;
   onShop: () => void;
   onRules: () => void;
   onWordNum?: () => void;
@@ -80,7 +78,7 @@ function PlayerIcon() {
   );
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, duelWaiting, onDuelRematch, activeDuels, onResumeDuel, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
@@ -284,10 +282,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {ozelTerms && <ChatTermsModal room="fifty" onAccept={() => { setOzelTerms(false); setOzelOpen(true); }} onClose={() => setOzelTerms(false)} onRead={() => { setOzelTerms(false); onTerms(); }} onPrivacy={() => { setOzelTerms(false); onPrivacy(); }} onCommunity={() => { setOzelTerms(false); onCommunity(); }} />}
           {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onJoin={onJoinInvite}
-            settings={settings} onSettings={onSettings}
-            duels={{ active: activeDuels ?? [], onOpen: (seed) => { setStatsOpen(false); onResumeDuel?.(seed); },
-              onRematch: (opp, level) => { setStatsOpen(false); onDuelRematch?.(opp, level); },
-              onNew: () => { setStatsOpen(false); onDuel(); } }} />}
+            settings={settings} onSettings={onSettings} />}
         </div>
         <div className="hub-right">
           {/* Ses / müzik / titreşim: sağ sütunun en üstünde, sağ köşede (menü düğmeleri bunun altında) */}
@@ -322,7 +317,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
                 <span>⚔️ {t("duelTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_ENTRY} /> → <Chips amount={DUEL_PRIZE} /></span>
-                <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelActive")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
+                <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
               </button>
           </div>
           {invite && onJoinInvite && (
@@ -548,7 +543,6 @@ export function DuelSetup({ settings, onStart, onBack }: PracticeProps) {
               <button type="button" className="duel-friend" aria-disabled="true" onClick={() => setSoon("friend")}>👥 {t("tpFriend")}</button>
               <button type="button" className="duel-bot" onClick={() => onStart(settings)}>🤖 {t("tpBot")}</button>
             </div>
-            <p className="duel-multi">{t("duelMultiNote")}</p>
             {soon && <p className="duel-soon">{t(soon === "friend" ? "duelFriendSoon" : "duelOnlineSoon")}</p>}
             {st.played > 0 && <p className="duel-record">📊 {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}
           </div>

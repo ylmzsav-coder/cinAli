@@ -255,6 +255,8 @@ export function App() {
 
   /** Kelime Düellosu: bilgisayara karşı, süresiz, çipsiz. */
   const startDuel = (s: Settings, opp?: string) => {
+    // Aynı anda tek düello: yarım kalan varsa yeni oyun açılmaz, o oyun açılır
+    if ((saved?.state.duel && saved.state.phase !== "gameOver") || loadParkedDuels().length) return openDuel();
     // Giriş ücreti: çip yetmezse mağazaya
     if (!wallet.spend(DUEL_ENTRY, "masa-giris", "duel")) {
       setShopNotice(t("needChipsTable", { table: t("duelTitle"), need: DUEL_ENTRY.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
@@ -263,12 +265,7 @@ export function App() {
       return;
     }
     setGameLang(s.gameLang);
-    // Açık duran yarım düello kaybolmasın: Aktif oyunlarım listesine alınır
-    if (saved?.state.duel && saved.state.phase !== "gameOver") parkDuel(saved);
-    // Birden fazla düello aynı anda oynanabilir: rakip adları değişsin
-    // Aktif oyunlarda zaten olan rakip adları atlanır (hepsi kullanılıyorsa tüm adlardan seçilir)
-    const used = new Set(loadParkedDuels().map((d) => d.state.players[1]?.name));
-    const bots = botNames().filter((n) => !used.has(n)).length ? botNames().filter((n) => !used.has(n)) : botNames();
+    const bots = botNames();
     const g = newDuel([s.name || t("defaultName"), opp || bots[Math.floor(Math.random() * bots.length)]], [false, true], Date.now() % 1_000_000);
     const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0 }, entry: DUEL_ENTRY, prize: DUEL_PRIZE };
     setSaved(next);
@@ -389,16 +386,18 @@ export function App() {
     saveGame(null);
     setScreen("hub");
   };
-  /** Düello odasına giriş: açık duran yarım düello Aktif oyunlarım listesine alınır, oda (masa) açılır. */
+  /**
+   * Düello odasına giriş: aynı anda tek düello oynanır. Yarım kalan düello varsa doğrudan kaldığı
+   * yerden açılır; yoksa düello odası (yeni oyun) açılır. (Eski sürümde birden çok düello kenara
+   * alınmış olabilir: sırayla, biri bitince öteki açılır.)
+   */
   const openDuel = () => {
-    if (saved?.state.duel && saved.state.phase !== "gameOver") {
-      parkDuel(saved);
-      setSaved(null);
-      saveGame(null);
-    }
+    if (saved?.state.duel && saved.state.phase !== "gameOver") return setScreen("game");
+    const parked = loadParkedDuels()[0];
+    if (parked) return resumeDuel(parked.state.seed);
     setScreen("duel");
   };
-  /** Aktif oyunlarım: seçilen yarım düello kaldığı yerden açılır (açık olan başka düello listeye alınır). */
+  /** Yarım düelloyu kaldığı yerden açar (bildirime dokununca da). */
   const resumeDuel = (seed: number) => {
     if (saved?.state.duel && saved.state.seed === seed && saved.state.phase !== "gameOver") return setScreen("game");
     const p0 = unparkDuel(seed);
@@ -607,9 +606,6 @@ export function App() {
             carry={saved.carry ? { entry: activeTable?.entry ?? 0, onReplay: replayCarry, onLeave: leaveCarry } : undefined}
             onLeave={finishGame}
             onSuspend={saved.state.duel ? suspendDuel : undefined}
-            onDuelRematch={saved.state.duel ? (opp, level) => {
-              startDuel({ ...saved.settings, ...(level ? { level: level as Settings["level"] } : {}) }, opp);
-            } : undefined}
             onShop={saved.state.duel ? undefined : () => { setShopBack("game"); setScreen("shop"); }}
             tableName={saved.state.duel ? `⚔️ ${t("duelTitle")}` : activeTable ? t(`table_${activeTable.id}` as "table_caylak") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
             payout={saved.payout}
@@ -641,9 +637,7 @@ export function App() {
       onPractice={() => setScreen("practice")}
       onDuel={openDuel}
       duelWaiting={loadParkedDuels().length > 0 || (!!saved?.state.duel && saved.state.phase !== "gameOver")}
-      onResumeDuel={resumeDuel}
       activeDuels={[...(saved?.state.duel && saved.state.phase !== "gameOver" ? [saved] : []), ...loadParkedDuels()]}
-      onDuelRematch={(opp, level) => startDuel({ ...settings, ...(level ? { level: level as Settings["level"] } : {}) }, opp)}
       onShop={() => { setShopBack("hub"); setScreen("shop"); }}
       onRules={() => setScreen("rules")}
       onWordNum={() => setScreen("wordnum")}
