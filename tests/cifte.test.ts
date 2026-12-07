@@ -19,7 +19,7 @@ describe("Çifte Telli", () => {
     expect(count(s)).toBe(128);
   });
 
-  it("8 çift: erkek + dişi (Tarzan ile kadın da bir çift)", () => {
+  it("8 farklı çift: her türün erkeği + dişisi, aynı türden ikinci çift sayılmaz", () => {
     const eight: FigId[] = ["aslan-e", "aslan-d", "koyun-e", "koyun-d", "sigir-e", "sigir-d", "tavuk-e", "tavuk-d", "geyik-e", "geyik-d", "goril-e", "goril-d", "fil-e", "fil-d", "tarzan-e", "tarzan-d"];
     expect(isComplete(tiles(eight))).toBe(true);
     // iki erkek aslan çift değildir
@@ -27,6 +27,12 @@ describe("Çifte Telli", () => {
     expect(pairCount(tiles(["aslan-e", "aslan-e", ...eight.slice(2)]))).toBe(7);
     // iki Tarzan çift değildir
     expect(isComplete(tiles([...eight.slice(0, 14), "tarzan-e", "tarzan-e"]))).toBe(false);
+    // aynı türden ikinci çift sayılmaz: iki Tarzan-kadın çifti, fil çifti yok
+    const twoTarzan: FigId[] = [...eight.slice(0, 12), "tarzan-e", "tarzan-d", "tarzan-e", "tarzan-d"];
+    expect(pairCount(tiles(twoTarzan))).toBe(7);
+    expect(isComplete(tiles(twoTarzan))).toBe(false);
+    // iki aslan çifti de bir sayılır
+    expect(pairCount(tiles(["aslan-e", "aslan-d", "aslan-e", "aslan-d"]))).toBe(1);
     // 16 taş değilse bitmez
     expect(isComplete(tiles(eight.slice(0, 14)))).toBe(false);
   });

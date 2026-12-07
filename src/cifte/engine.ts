@@ -4,8 +4,8 @@
  * - 16 figür (7 hayvanın erkeği ve dişisi + Tarzan ile kadın), her figürden 8 taş = 128 taş. Joker yok.
  * - Herkese 16 taş dağıtılır, ilk başlayana 17 (ilk sırasında taş çekmez, bir taş atar).
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun (bir önceki) attığı son taşı alır,
- *   sonra bir taş atar. Attıktan sonra ıstakasındaki 16 taş 8 çift (aynı türün erkeği + dişisi)
- *   oluyorsa kazanır. (Joker desteği motorda durur: JOKERS = 0.)
+ *   sonra bir taş atar. Attıktan sonra ıstakasındaki 16 taş 8 farklı çift (her türün erkeği + dişisi,
+ *   her türden yalnız bir çift) oluyorsa kazanır. (Joker desteği motorda durur: JOKERS = 0.)
  * - Deste biterse kimse kazanamaz: berabere, giriş ücretleri iade edilir.
  */
 
@@ -89,37 +89,34 @@ export function newCifte(names: string[], bots: boolean[], seed: number): CState
 export const prevOf = (i: number) => (i + PLAYERS - 1) % PLAYERS;
 export const nextOf = (i: number) => (i + 1) % PLAYERS;
 
-/** Istakadaki taşların çift sayımı: tamam çiftler, eşsiz taşlar ve Tarzan sayısı. */
+/** Istakadaki çiftler: her türden en fazla bir çift sayılır (aynı türün ikinci çifti sayılmaz). */
 export function pairInfo(rack: CTile[]) {
-  const n = new Map<FigId, number>();
+  const have = new Set<FigId>();
   let jokers = 0;
   for (const t of rack) {
     if (t.fig === null) jokers++;
-    else n.set(t.fig, (n.get(t.fig) ?? 0) + 1);
+    else have.add(t.fig);
   }
   let pairs = 0;
-  let single = 0;
+  let half = 0;
   for (const s of SPECIES) {
-    const e = n.get(`${s}-e`) ?? 0;
-    const d = n.get(`${s}-d`) ?? 0;
-    pairs += Math.min(e, d);
-    single += Math.abs(e - d);
+    const e = have.has(`${s}-e`);
+    const d = have.has(`${s}-d`);
+    if (e && d) pairs++;
+    else if (e || d) half++;
   }
-  return { pairs, single, jokers };
+  return { pairs, half, jokers };
 }
 
-/** 16 taş 8 çift oluyor mu? Eşsiz her taşa bir Tarzan gerekir; artan Tarzanlar kendi aralarında çift olur. */
-export function isComplete(rack: CTile[]): boolean {
-  if (rack.length !== HAND) return false;
-  const { single, jokers } = pairInfo(rack);
-  return single <= jokers;
-}
-
-/** Tamamlanan çift sayısı (Tarzanlarla birlikte en iyi eşleşme). */
+/** Tamamlanan farklı çift sayısı (joker eksik eşin yerine geçer). */
 export function pairCount(rack: CTile[]): number {
-  const { pairs, single, jokers } = pairInfo(rack);
-  const withJoker = Math.min(single, jokers);
-  return pairs + withJoker + Math.floor((jokers - withJoker) / 2);
+  const { pairs, half, jokers } = pairInfo(rack);
+  return Math.min(SPECIES.length, pairs + Math.min(half, jokers));
+}
+
+/** 16 taş 8 farklı çift mi (her türün erkeği ve dişisi birer kez)? */
+export function isComplete(rack: CTile[]): boolean {
+  return rack.length === HAND && pairCount(rack) >= PAIRS_TO_WIN;
 }
 
 export class CifteError extends Error {}
@@ -170,8 +167,8 @@ export function discardTile(prev: CState, tileId: number): CState {
   s.current = nextOf(s.current);
   s.turns++;
   s.phase = "draw";
-  // Sıradaki oyuncu çekemiyor ve alacak taş da işine yaramıyorsa oyun deste bitince biter
-  if (!s.deck.length && !s.discards[prevOf(s.current)].length) return endDraw(s);
+  // Deste bitti ve kimse kazanamadı: berabere (atılan taşlar elden ele dolaşıp oyun uzamasın)
+  if (!s.deck.length) return endDraw(s);
   return s;
 }
 
@@ -194,7 +191,9 @@ export function discardChoice(s: CState, i = s.current, r: () => number = Math.r
     if (t.fig === null) continue;
     const rest = rack.filter((x) => x.id !== t.id);
     // Atınca çift sayısı düşmüyorsa iyi aday; eşi masada çok görülmüşse daha da iyi
-    const score = pairCount(rest) * 10 + (seen.get(mateOf(t.fig)) ?? 0) + r() * 0.5;
+    const dup = rest.some((x) => x.fig === t.fig) ? 5 : 0;
+    const mateHeld = rest.some((x) => x.fig === mateOf(t.fig!)) ? 0 : 2;
+    const score = pairCount(rest) * 10 + dup + mateHeld + (seen.get(mateOf(t.fig)) ?? 0) * 0.5 + r() * 0.5;
     if (score > bestScore) { bestScore = score; best = t; }
   }
   return (best ?? rack[rack.length - 1]).id;
