@@ -806,13 +806,14 @@ for (const tb of TABLES) {
     // Fifty Cent: menüde "Ücretsiz sohbet" etiketi; ilk girişte sohbet kuralları
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
-      const tag = await h.locator(".ozel-hub .chat-tag").innerText().catch(() => "");
+      const tag = await h.locator(".ozel-hub .carli-chat").innerText().catch(() => "");
+      const oldTag = await h.locator(".ozel-hub .chat-tag").count();
       await h.evaluate(() => localStorage.removeItem("wordokey.chatTerms"));
       await h.locator(".ozel-hub").tap(); await W(h, 400);
       const rules = await h.locator(".chat-terms").innerText().catch(() => "");
       await h.locator(".chat-terms .primary").tap().catch(() => {}); await W(h, 400);
       const lobbyTag = await h.locator(".room-tag").innerText().catch(() => "");
-      check("Fifty Cent: menüde 'Ücretsiz sohbet' etiketi, ilk girişte sohbet kuralları, lobide 'Sohbetli oyun'", /ÜCRETSİZ SOHBET|Ücretsiz sohbet/.test(tag) && /Fifty Cent sohbet kuralları/.test(rules) && /Sohbetli oyun/.test(lobbyTag), JSON.stringify({ tag, rules: rules.slice(0, 40), lobbyTag }));
+      check("Fifty Cent: menüde yalnızca 💬 simgesi (yazı yok, Çarli gibi), ilk girişte sohbet kuralları, lobide 'Sohbetli oyun'", tag.includes("💬") && oldTag === 0 && /Fifty Cent sohbet kuralları/.test(rules) && /Sohbetli oyun/.test(lobbyTag), JSON.stringify({ tag, rules: rules.slice(0, 40), lobbyTag }));
       await h.context().close();
     }
     // El açma sayacı: ıstakanın solunda Sosyete'de 119, diğer masalarda 101
