@@ -755,7 +755,7 @@ const tr = {
   rateTag: "Başarı oranı %{n}",
   cayhaneRookie: "Acemi Birliği",
   sosyeteChatTag: "Ücretsiz sohbet",
-  sosyeteVoiceTag: "Ücretsiz sesli sohbet",
+  sosyeteVoiceTag: "Sesli sohbet",
   sosyeteChat: "Sohbetli oyun · ücretsiz",
   rule_sosyete_chat: "Sosyete sohbetli masadır: başarı oranı %76 ve üzeri olan oyuncular masada kendi aralarında ücretsiz yazışabilir. Küfür, hakaret ve yasa dışı içerik filtresi uygulanır, mesajlar kayıt altında tutulur. Yazışma 18 yaşından büyükler içindir.",
   rateBlockTitleOzel: "Fifty Cent masasına oturamazsın",

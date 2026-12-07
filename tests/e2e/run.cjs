@@ -986,7 +986,7 @@ for (const tb of TABLES) {
 
   if (want("8")) {
   console.log("\n== 8. Sosyete sohbetli masa (ücretsiz, küfür filtreli)");
-  const CHAT = { tr: "Ücretsiz sesli sohbet", en: "Free voice chat", de: "Gratis-Sprachchat", fr: "Chat vocal gratuit", es: "Chat de voz gratis", it: "Chat vocale gratis", pt: "Chat de voz grátis" };
+  const CHAT = { tr: "Sesli sohbet", en: "Voice chat", de: "Sprachchat", fr: "Chat vocal", es: "Chat de voz", it: "Chat vocale", pt: "Chat de voz" };
   for (const lang of LANGS) {
     const p = await fresh(browser, "Pixel 7 landscape", { lang });
     // Ekranda büyük harfle gösterilir; asıl metin (textContent) karşılaştırılır (Türkçe İ/i farkı)

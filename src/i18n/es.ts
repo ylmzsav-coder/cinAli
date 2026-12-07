@@ -751,7 +751,7 @@ const es: Messages = {
   rateTag: "Victorias {n} %",
   cayhaneRookie: "Novatos",
   sosyeteChatTag: "Chat gratis",
-  sosyeteVoiceTag: "Chat de voz gratis",
+  sosyeteVoiceTag: "Chat de voz",
   sosyeteChat: "Partida con chat · gratis",
   rule_sosyete_chat: "Alta Sociedad es una mesa con chat: los jugadores con un porcentaje de victorias de al menos 76 % pueden chatear gratis entre ellos en la mesa. Se aplica un filtro de palabrotas, insultos y contenido ilegal, y los mensajes se registran. El chat es para mayores de 18.",
   rateBlockTitleOzel: "No puedes sentarte en la mesa Fifty Cent",
