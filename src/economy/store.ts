@@ -22,14 +22,14 @@ export interface ChipPack {
 }
 
 export const CHIP_PACKS: ChipPack[] = [
-  // Masa girişi 100 çip: 1.000 çip = 10 oyun
-  { productId: "wordokey_cip_1k", chips: 1_000, testPrice: "₺ 19,00", priceTry: 19 },
-  { productId: "wordokey_cip_5k", chips: 5_000, testPrice: "₺ 75,99", priceTry: 75.99, badge: "badge_popular" },
-  { productId: "wordokey_cip_15k", chips: 15_000, testPrice: "₺ 189,99", priceTry: 189.99 },
+  // Masa girişi 100 çip: 1.000 çip = 10 oyun (1.000 çip 9,90 TL)
+  { productId: "wordokey_cip_1k", chips: 1_000, testPrice: "₺ 9,90", priceTry: 9.9 },
+  { productId: "wordokey_cip_5k", chips: 5_000, testPrice: "₺ 39,90", priceTry: 39.9, badge: "badge_popular" },
+  { productId: "wordokey_cip_15k", chips: 15_000, testPrice: "₺ 99,90", priceTry: 99.9 },
   // Büyük paketler: paket büyüdükçe çip başı fiyat düşer (1.000'lik pakete göre %39 / %43 / %50 avantaj)
-  { productId: "wordokey_cip_30k", chips: 30_000, testPrice: "₺ 349,99", priceTry: 349.99 },
-  { productId: "wordokey_cip_50k", chips: 50_000, testPrice: "₺ 539,99", priceTry: 539.99 },
-  { productId: "wordokey_cip_100k", chips: 100_000, testPrice: "₺ 949,99", priceTry: 949.99, badge: "badge_best" },
+  { productId: "wordokey_cip_30k", chips: 30_000, testPrice: "₺ 179,90", priceTry: 179.9 },
+  { productId: "wordokey_cip_50k", chips: 50_000, testPrice: "₺ 279,90", priceTry: 279.9 },
+  { productId: "wordokey_cip_100k", chips: 100_000, testPrice: "₺ 494,90", priceTry: 494.9, badge: "badge_best" },
 ];
 
 /** Geliştirme sunucusu ve test yapıları (GitHub Pages, debug APK) taklit mağaza kullanır. */
