@@ -129,10 +129,10 @@ export const TABLES: TableConfig[] = [
   { id: "carli", name: "Çarli", entry: CARLI_ENTRY, hands: 1, level: "orta", prize: CARLI_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE },
   { id: "carli2", name: "Çarli 500", entry: CARLI_ORTA_ENTRY, hands: 1, level: "orta", prize: CARLI_ORTA_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE },
   { id: "carli3", name: "Çarli 1000", entry: CARLI_BUYUK_ENTRY, hands: 1, level: "orta", prize: CARLI_BUYUK_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE },
-  // Sosyete: dört kişilik profesyonel masalar (100 → 400, 1.000 → 4.000, 5.000 → 20.000)
+  // Sosyete: dört kişilik profesyonel masalar (100 → 400, 1.000 → 4.000, 10.000 → 40.000)
   { id: "usta", name: "Sosyete", entry: USTA_ENTRY, hands: 1, level: "zor", prize: USTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
   { id: "usta2", name: "Sosyete 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "zor", prize: SOSYETE_ORTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
-  { id: "usta5", name: "Sosyete 5000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "zor", prize: SOSYETE_BUYUK_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
+  { id: "usta5", name: "Sosyete 10000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "zor", prize: SOSYETE_BUYUK_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
   // Özel oda: herkese açık iki kişilik masa (rastgele oyuncu / arkadaş / bilgisayar).
   // İki harfli kelime yalnızca Çayhane ve Pratik masada geçerli; diğer masalarda en az 3 harf.
   { id: "ozel2", name: "Fifty Cent", entry: OZEL_ENTRY, hands: 1, level: "orta", prize: OZEL_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
@@ -149,7 +149,7 @@ export const TABLES: TableConfig[] = [
 export const SOSYETE_PRIVATE_TABLES: TableConfig[] = [
   { id: "ustaozel", name: "Sosyete Özel", entry: USTA_ENTRY, hands: 1, level: "zor", prize: USTA_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
   { id: "ustaozel2", name: "Sosyete Özel 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "zor", prize: SOSYETE_ORTA_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
-  { id: "ustaozel5", name: "Sosyete Özel 5000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "zor", prize: SOSYETE_BUYUK_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
+  { id: "ustaozel5", name: "Sosyete Özel 10000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "zor", prize: SOSYETE_BUYUK_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
 ];
 
 /**

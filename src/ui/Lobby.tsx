@@ -117,7 +117,7 @@ export function SitFriendChoices({ onSit, onFriend, note, friendSoon }: { onSit:
   );
 }
 
-/** Sosyete: dört kişilik yüksek girişli masalar (100 → 400, 1.000 → 4.000, 5.000 → 20.000). */
+/** Sosyete: dört kişilik yüksek girişli masalar (100 → 400, 1.000 → 4.000, 10.000 → 40.000). */
 export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name: string; onClose: () => void; onPick: (tb: TableConfig, mode?: "random" | "friend") => void; room?: "sosyete" | "carli" | "cayhane" }) {
   // Aynı lobi Sosyete (3 masa, sohbetli), Çarli (3 masa) ve Çayhane (3 masa) için kullanılır
   const cayhane = room === "cayhane";
