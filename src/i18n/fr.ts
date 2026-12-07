@@ -33,6 +33,8 @@ const fr: Messages = {
   duelTitle: "Duel de mots",
   duelTwoPlayers: "2 joueurs",
   duelIntroTitle: "Bienvenue dans le Duel de mots !",
+  newGameTitle: "Nouveau jeu",
+  newGameSoon: "Notre nouveau jeu arrive bientôt ici ! Nous le préparons.",
   duelContinue: "Reprendre la partie",
   duelIntroText: "Ici, deux joueurs s'affrontent avec leurs mots. À la table, chaque coup a un chrono de 57 secondes ; s'il expire, le système pioche et défausse une tuile pour vous, et c'est à votre adversaire.\nLes duels ont leur propre pioche. Chaque joueur reçoit 19 tuiles ; celui qui commence en reçoit 20 et joue son premier tour sans piocher.\nÀ votre tour, piochez d'abord une tuile ou prenez la défausse de l'adversaire. Ensuite vous pouvez poser vos mots et ajouter des lettres aux mots de la table. Quand vous défaussez une tuile, c'est à l'adversaire.\nLa première pose doit totaliser au moins 101 ; les mots ont au moins 3 lettres. Ensuite, un seul mot suffit.\nLes tuiles posées ne sont pas remplacées ; les tuiles ne viennent qu'en piochant. Chaque tuile compte sa propre valeur.\nEn fin de partie, le total des tuiles restées sur votre chevalet est retiré de votre score ; le meilleur score gagne.\nOn joue un seul duel à la fois. Si vous quittez, la partie n'est pas perdue : touchez Duel de mots pour reprendre.\nChoisissez l'une des trois tables : mise 100 jetons (200 au gagnant), 250 jetons (500 au gagnant) ou 500 jetons (1 000 au gagnant). En cas d'égalité, la mise est remboursée.\nBonne partie et beaux mots !",
   duelFriendSoon: "Bientôt : invitez un ami et jouez vos coups quand vous voulez.",

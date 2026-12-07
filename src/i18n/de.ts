@@ -33,6 +33,8 @@ const de: Messages = {
   duelTitle: "Wortduell",
   duelTwoPlayers: "2 Spieler",
   duelIntroTitle: "Willkommen beim Wortduell!",
+  newGameTitle: "Neues Spiel",
+  newGameSoon: "Unser neues Spiel kommt bald hierher! Wir bereiten es gerade vor.",
   duelContinue: "Spiel fortsetzen",
   duelIntroText: "Hier treten zwei Spieler mit ihren Wörtern gegeneinander an. Am Tisch hast du für jeden Zug 57 Sekunden; läuft die Zeit ab, zieht das System für dich einen Stein und wirft einen ab, dann ist dein Gegner dran.\nDuelle haben einen eigenen Stapel. Jeder bekommt 19 Steine; wer beginnt, bekommt 20 und spielt den ersten Zug ohne zu ziehen.\nWenn du dran bist, ziehe zuerst einen Stein vom Stapel oder nimm den abgeworfenen Stein des Gegners. Dann kannst du Wörter auslegen und an Wörter auf dem Tisch anlegen. Mit dem Abwerfen eines Steins ist der Gegner dran.\nDas erste Auslegen muss mindestens 101 ergeben; Wörter haben mindestens 3 Buchstaben. Danach genügt ein einzelnes Wort.\nFür ausgelegte Steine gibt es keine neuen; Steine kommen nur durch Ziehen. Jeder Stein zählt seinen eigenen Wert.\nAm Ende wird die Summe der Steine auf deinem Bänkchen von deinen Punkten abgezogen; die höchste Punktzahl gewinnt.\nEs wird immer nur ein Duell gespielt. Verlässt du das Spiel, geht es nicht verloren: Tippe auf Wortduell und spiele weiter.\nWähle einen von drei Tischen: Einsatz 100 Chips (200 für den Sieger), 250 Chips (500 für den Sieger) oder 500 Chips (1.000 für den Sieger). Bei Unentschieden gibt es den Einsatz zurück.\nViel Spaß und gute Wörter!",
   duelFriendSoon: "Bald: Lade einen Freund ein und zieht, wann ihr wollt.",

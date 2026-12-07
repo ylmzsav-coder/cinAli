@@ -2178,7 +2178,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .duel-lobby .two-choices .duel-friend[aria-disabled="true"] { opacity: 0.55; filter: grayscale(0.4); }
 
 /* Düello satırı tek düğme: tam genişlik */
-.hub-row.duel-row { grid-template-columns: minmax(0, 1fr) !important; }
+.hub-row.duel-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
 /* Düello düğmesinde Fifty Cent'teki iki oyuncu simgesi */
 .hub .duel-hub .duel-tag { display: inline-flex; align-items: center; gap: 6px; }
 .hub .duel-hub .duel-tag .player-ico { width: 1.6em; height: 1.6em; }
@@ -2221,3 +2221,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .duel-lobby .duel-stake span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
 .duel-lobby .duel-stake.on { border-color: #ffd54f; background: linear-gradient(#6b8e3f, #3d5c22); box-shadow: 0 0 0 2px rgba(255, 213, 79, 0.45); }
 @media (max-width: 700px) { .duel-lobby .duel-stake { font-size: 0.74rem; } }
+
+/* Ana menü: düellonun sağındaki yeni oyun düğmesi (yakında) */
+.hub .hub-right .newgame-hub { background: linear-gradient(180deg, #5c6bc0, #303f9f) !important; color: #fff !important; border: 2px solid #9fa8da !important; }
+.hub .newgame-hub .newgame-tag { background: #ffd54f; color: #3b2500; }

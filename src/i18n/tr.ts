@@ -34,6 +34,8 @@ const tr = {
   duelTitle: "Kelime Düellosu",
   duelTwoPlayers: "2 kişilik",
   duelIntroTitle: "Kelime Düellosuna hoş geldiniz!",
+  newGameTitle: "Yeni oyun",
+  newGameSoon: "Yeni oyunumuz çok yakında burada! Hazırlıklarımız sürüyor.",
   duelContinue: "Oyuna devam et",
   duelIntroText: "Burada iki oyuncu kelimeleriyle yarışır. Masada her hamle için 57 saniyelik bir sayaç vardır; süre dolarsa sistem sizin yerinize desteden taş çekip bir taş atar ve sıra rakibinize geçer.\nDüelloda 76 taş vardır (74 harf, 2 joker). Her oyuncuya 19 taş dağıtılır; ilk başlayan 20 taşla başlar ve ilk sırasında taş çekmeden oynar.\nSıranız gelince önce desteden bir taş çekin ya da rakibinizin attığı taşı alın. Sonra kelimelerinizi yere açabilir, yerdeki kelimelere harf işleyebilirsiniz. Bir taş atınca sıra rakibinize geçer.\nİlk açışta (el açma) kelimelerinizin toplamı en az 101 olmalı; kelimeler en az 3 harflidir. Eli açtıktan sonra tek kelime de açabilirsiniz.\nAçtığınız taşların yerine yeni taş gelmez; taş yalnızca desteden çekilerek gelir. Her taş kendi değeriyle puanınıza yazılır.\nOyun bitince ıstakanızda kalan taşların toplamı puanınızdan düşülür; en çok puanı toplayan kazanır.\nAynı anda tek düello oynanır. Oyundan çıksanız da oyununuz silinmez: Kelime Düellosu düğmesine dokununca kaldığınız yerden devam edersiniz.\nÜç masadan birini seçersiniz: giriş 100 çip (birinciye 200), 250 çip (birinciye 500) ya da 500 çip (birinciye 1.000). Berabere biterse giriş ücreti iade edilir.\nBol kelimeli, keyifli oyunlar dileriz!",
   duelFriendSoon: "Yakında: arkadaşınıza davet gönderip istediğiniz zaman hamle yaparak oynayabileceksiniz.",

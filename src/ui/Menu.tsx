@@ -94,6 +94,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
     return () => clearInterval(id);
   }, []);
   void turnTick;
+  const [newGameSoon, setNewGameSoon] = useState(false);
   const myTurns = settings.notify === false ? 0 : duelsMyTurnCount(activeDuels ?? []);
   const [ozelOpen, setOzelOpen] = useState(false);
   const [sosyeteOpen, setSosyeteOpen] = useState(false);
@@ -319,7 +320,21 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
               </button>
+              {/* Sağdaki yer: yakında eklenecek yeni oyunun düğmesi */}
+              <button type="button" className="big newgame-hub caylak-hub" onClick={() => setNewGameSoon(true)}>
+                <span>🎮 {t("newGameTitle")}</span>
+                <span className="sosyete-tags"><small className="pro-tag newgame-tag">⏳ {t("soon")}</small></span>
+              </button>
           </div>
+          {newGameSoon && (
+            <div className="modal-bg" onClick={() => setNewGameSoon(false)}>
+              <div className="modal newgame-soon" role="dialog" aria-label={t("newGameTitle")} onClick={(e) => e.stopPropagation()}>
+                <h3>🎮 {t("newGameTitle")}</h3>
+                <p>{t("newGameSoon")}</p>
+                <div className="modal-actions"><button type="button" className="primary" onClick={() => setNewGameSoon(false)}>{t("close")}</button></div>
+              </div>
+            </div>
+          )}
           {invite && onJoinInvite && (
             <div className="modal-bg">
               <div className="modal invite-modal" role="alertdialog" aria-label={t("inviteTitle")}>
