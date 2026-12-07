@@ -18,6 +18,7 @@ import { SitFriendChoices, SosyeteLobby, TwoLobby } from "./Lobby";
 import { ChatTermsModal } from "./Terms";
 import { LangPicker } from "./LangPicker";
 import { AdButton } from "./AdButton";
+import { OnlineCount } from "./OnlineCount";
 import { chatTermsAccepted } from "../terms";
 import { KumbaraIcon } from "./Kumbara";
 import { DiceIcon } from "./Dice";
@@ -201,7 +202,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <div className="lang-bar">
               <LangPicker value={settings.uiLang} onChange={changeUi} />
               {/* Yönetici paneli (yalnızca sahip modunda), kaldırılan kelime dili seçicisinin yerinde */}
-              {isOwner() && <button type="button" className="admin-link admin-top" onClick={onAdmin}>🛡️ Yönetici paneli</button>}
+              {isOwner() && <button type="button" className="admin-link admin-top" onClick={onAdmin} aria-label="Yönetici paneli">🛡️<span className="admin-label"> Yönetici paneli</span></button>}
               <AdButton />
             </div>
           </div>
@@ -277,6 +278,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
         <div className="hub-right">
           {/* Ses / müzik / titreşim: sağ sütunun en üstünde, sağ köşede (menü düğmeleri bunun altında) */}
           <div className="toggles hub-toggles">
+            {/* Çevrimiçi oyuncu: İzle kazan'ın sağında, ses düğmelerinin solunda */}
+            <OnlineCount />
             {([
               ["music", "🎵", "🎵"],
               ["sound", "🔊", "🔇"],
@@ -298,7 +301,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               );
             })}
             {canCloseGame() && (
-              <button type="button" className="close-game close-corner" onClick={() => setCloseAsk(true)} aria-label={t("closeGame")}><svg className="power-ico" viewBox="0 0 24 24" aria-hidden><path d="M12 3v8" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /><path d="M6.3 6.8a8 8 0 1 0 11.4 0" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /></svg> {t("close")}</button>
+              <button type="button" className="close-game close-corner" onClick={() => setCloseAsk(true)} aria-label={t("closeGame")}><svg className="power-ico" viewBox="0 0 24 24" aria-hidden><path d="M12 3v8" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /><path d="M6.3 6.8a8 8 0 1 0 11.4 0" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /></svg> <span className="close-label">{t("close")}</span></button>
             )}
           </div>
           {/* Özel Oda (2 kişilik): rastgele oyuncu, arkadaş ya da bilgisayar */}

@@ -360,6 +360,8 @@ const fr: Messages = {
   freeChips: "Jetons gratuits",
   watchAd: "Regarder une pub",
   watchEarn: "REGARDE & GAGNE",
+  onlinePlayers: "JOUEURS EN LIGNE",
+  onlinePlayersSoon: "Le jeu en ligne arrive bientôt ; le nombre de joueurs s'affichera ici.",
   adDesc: "+{n} jetons · encore {left} aujourd'hui",
   watch: "Regarder",
   adPlaying: "Publicité en cours…",

@@ -35,6 +35,9 @@ export const unblockPlayer = (targetUid: string) => call("unblockPlayer", { targ
 export const blockedList = () => call<{ blocked: { uid: string; name: string }[] }>("blockedList");
 export const removeFriend = (friendUid: string) => call("removeFriend", { friendUid });
 
+/** Şu an çevrimiçi (uygulaması açık) oyuncu sayısı. */
+export const onlineCount = () => call<{ count: number }>("onlineCount");
+
 let beat: ReturnType<typeof setInterval> | null = null;
 /** Uygulama açıkken dakikada bir "çevrimiçiyim" bildirir (arkadaş listesindeki yeşil nokta). */
 export function startHeartbeat(name: string, invites = true) {

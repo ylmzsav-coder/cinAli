@@ -39,6 +39,20 @@ export const heartbeat = onCall(async (req) => {
 });
 
 /**
+ * Ana menüdeki "Çevrimiçi oyuncu" sayısı: son görülmesi ONLINE_MS içinde olan kullanıcılar.
+ * Gerçek sayı (uydurma yok); maliyet için sonuç 30 saniye bellekte tutulur.
+ */
+let onlineCache: { at: number; n: number } | null = null;
+export const onlineCount = onCall(async (req) => {
+  uidOf(req);
+  const now = Date.now();
+  if (onlineCache && now - onlineCache.at < 30_000) return { count: onlineCache.n };
+  const snap = await db.collection("users").where("lastSeen", ">", now - ONLINE_MS).count().get();
+  onlineCache = { at: now, n: snap.data().count };
+  return { count: onlineCache.n };
+});
+
+/**
  * Arkadaş ekle (tek taraflı): oyuncu istediği kişiyi kendi arkadaş listesine kaydeder.
  * Eklenen kişiye istek ya da bildirim gitmez, haberi olmaz; kendi listesi değişmez.
  * (İşlev adı eski sürümlerle uyum için aynı kaldı.)

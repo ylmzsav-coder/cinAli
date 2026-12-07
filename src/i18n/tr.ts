@@ -363,6 +363,8 @@ const tr = {
   freeChips: "Bedava çip",
   watchAd: "Reklam izle",
   watchEarn: "İZLE KAZAN",
+  onlinePlayers: "ÇEVRİMİÇİ OYUNCU",
+  onlinePlayersSoon: "Çevrimiçi oyun yakında açılacak; o zaman oyuncu sayısı burada görünecek.",
   adDesc: "+{n} çip · bugün {left} hakkınız kaldı",
   watch: "İzle",
   adPlaying: "Reklam oynuyor…",

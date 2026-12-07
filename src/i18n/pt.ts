@@ -360,6 +360,8 @@ const pt: Messages = {
   freeChips: "Fichas grátis",
   watchAd: "Assistir anúncio",
   watchEarn: "ASSISTA E GANHE",
+  onlinePlayers: "JOGADORES ONLINE",
+  onlinePlayersSoon: "O jogo online chega em breve; o número de jogadores aparecerá aqui.",
   adDesc: "+{n} fichas · restam {left} hoje",
   watch: "Assistir",
   adPlaying: "Anúncio em andamento…",

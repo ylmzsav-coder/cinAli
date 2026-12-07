@@ -360,6 +360,8 @@ const es: Messages = {
   freeChips: "Fichas gratis",
   watchAd: "Ver anuncio",
   watchEarn: "MIRA Y GANA",
+  onlinePlayers: "JUGADORES EN LÍNEA",
+  onlinePlayersSoon: "El juego en línea llegará pronto; aquí se verá el número de jugadores.",
   adDesc: "+{n} fichas · te quedan {left} hoy",
   watch: "Ver",
   adPlaying: "Reproduciendo anuncio…",

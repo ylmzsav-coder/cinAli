@@ -360,6 +360,8 @@ const de: Messages = {
   freeChips: "Gratis-Chips",
   watchAd: "Werbung ansehen",
   watchEarn: "ANSEHEN & GEWINNEN",
+  onlinePlayers: "SPIELER ONLINE",
+  onlinePlayersSoon: "Online-Spiel kommt bald; dann erscheint hier die Spielerzahl.",
   adDesc: "+{n} Chips · heute noch {left}×",
   watch: "Ansehen",
   adPlaying: "Werbung läuft…",

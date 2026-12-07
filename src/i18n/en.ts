@@ -360,6 +360,8 @@ const en: Messages = {
   freeChips: "Free chips",
   watchAd: "Watch an ad",
   watchEarn: "WATCH & WIN",
+  onlinePlayers: "PLAYERS ONLINE",
+  onlinePlayersSoon: "Online play is coming soon; the player count will appear here.",
   adDesc: "+{n} chips · {left} left today",
   watch: "Watch",
   adPlaying: "Ad playing…",
