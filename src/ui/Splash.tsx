@@ -106,7 +106,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
     );
 
   return (
-    <div className="splash">
+    <div className={`splash ${panel !== null ? "with-panel" : ""}`}>
       <img className="splash-icon" src={APP_ICON} alt="" aria-hidden />
       <BrandLogo size="lg" />
       {panel === null && (

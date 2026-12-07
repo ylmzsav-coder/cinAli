@@ -2308,3 +2308,17 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 @media (orientation: landscape) {
   .hub p.legal { white-space: nowrap; font-size: min(0.75rem, 1.4vw); overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* Giriş ekranında panel açıkken (Facebook / e-posta) her şey tek ekrana sığar, sayfa kaymaz */
+.splash { overflow: hidden; overscroll-behavior: none; touch-action: manipulation; }
+.splash.with-panel { gap: 2.5vh; }
+.splash.with-panel .splash-icon { display: none; }
+.splash.with-panel .login-panel { width: min(92vw, 560px); padding: 12px 18px; gap: 8px; }
+.splash.with-panel .login-panel p { font-size: 0.92rem; line-height: 1.35; }
+.splash.with-panel .login-panel-actions { flex-wrap: nowrap; }
+.splash.with-panel .login-panel-actions .login-btn { width: auto; flex: 1; height: 44px; font-size: 0.95rem; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .splash.with-panel .brand-lg .brand-tile { --s: clamp(26px, 9vh, 40px); }
+  .splash.with-panel .login-panel h3 { font-size: 1.05rem; }
+  .splash.with-panel .login-panel p { font-size: 0.85rem; }
+}
