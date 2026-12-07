@@ -1,5 +1,4 @@
 import { BACK_EVENT } from "../backButton";
-import { DUEL_MOVE_HOURS } from "../economy/config";
 import type { VoiceControl } from "../online/voice";
 import { VoiceButton } from "./Voice";
 import { TeaGlass } from "./GiftIcon";
@@ -7,7 +6,7 @@ import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react"
 import { CartIcon } from "./CartIcon";
 import { BOT_PROFILES, BotLevel, botStep } from "../game/bot";
 import { Dictionary } from "../game/dictionary";
-import { duelHasMove, duelBotStep, duelCheckTimeout, duelTimeLeft, duelCanExtend, duelNeedOf, duelEndTurn, duelExtend, duelOpen, duelPass, duelDraw, duelDiscard, duelAutoMove, duelTake } from "../game/duel";
+import { duelHasMove, duelBotStep, duelCanExtend, duelNeedOf, duelEndTurn, duelExtend, duelOpen, duelPass, duelDraw, duelDiscard, duelAutoMove, duelTake } from "../game/duel";
 import { openNeedOf,
   GameError,
   GameState,
@@ -831,19 +830,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   });
   const [surrenderAsk, setSurrenderAsk] = useState(false);
   // Düello hamle süresi (36 saat): kalan süre her dakika güncellenir; dolarsa sırası gelen kaybeder
-  const [nowTick, setNowTick] = useState(() => Date.now());
-  useEffect(() => {
-    if (!duel) return;
-    const id = setInterval(() => setNowTick(Date.now()), 30_000);
-    return () => clearInterval(id);
-  }, [duel]);
-  const duelLeft = duel ? duelTimeLeft(state, nowTick) : null;
-  useEffect(() => {
-    if (!duel || duelLeft !== 0) return;
-    const next = duelCheckTimeout(state);
-    if (next !== state) onChange(next);
-  }, [duel, duelLeft, state, onChange]);
-
   // ---- Kelime anlamı: yerdeki kelimeye dokununca Vikisözlük'ten ----
   const [meaning, setMeaning] = useState<{ word: string; status: "loading" | "ok" | "none" | "error"; data?: Meaning } | null>(null);
   const meaningReq = useRef(0);
@@ -1277,11 +1263,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   <span className="deck-stack" aria-hidden><span className="deck-count">{state.deck.length}</span></span>
                   <span className={`deck-word ${(duel ? t("duelDeck") : t("drawShort")).length > 5 ? "long" : ""}`}>{duel ? t("duelDeck") : t("drawShort")}</span>
                 </button>
-                {duel && duelLeft !== null && state.current === ME && (
-                  <span className={`duel-clock ${duelLeft < 3 * 3600_000 ? "urgent" : ""}`} title={t("duelMoveLimit", { h: DUEL_MOVE_HOURS })}>
-                    ⏳ {Math.floor(duelLeft / 3600_000)}{t("hourShort")} {Math.floor((duelLeft % 3600_000) / 60_000)}{t("minuteShort")}
-                  </span>
-                )}
             <div className="rack-actions">
               {duel ? (
                 <button type="button" className="primary duel-open" disabled={!canPlay || !validGroups.length} onClick={() => void layGroups()}>
@@ -1612,7 +1593,6 @@ function DuelResult({ state, payout }: { state: GameState; payout?: number }) {
       {over && r && (
         <h3 className="duel-title">{r.winner === null ? `🤝 ${t("duelTieTitle")}` : `🏆 ${t("duelWinTitle", { name: state.players[r.winner].name })}`}</h3>
       )}
-      {over && r?.reason === "timeout" && <p className="duel-timeout">⏰ {t("duelTimeoutText", { name: state.players[r.winner === 0 ? 1 : 0].name, h: DUEL_MOVE_HOURS })}</p>}
       {over && !!payout && <p className="duel-payout">🪙 {r?.winner === 0 ? t("duelPrizeWon", { n: payout.toLocaleString() }) : t("duelRefund", { n: payout.toLocaleString() })}</p>}
       <table className="scores breakdown duel-scores">
         <thead>

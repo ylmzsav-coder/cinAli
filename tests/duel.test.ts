@@ -3,8 +3,9 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Dictionary } from "../src/game/dictionary";
 import { setGameLang } from "../src/game/lang";
-import { DUEL_BOT_OPEN_TURN, DUEL_DEAL, DUEL_TILE_COUNTS_TR, createDuelTileSet, duelCheckTimeout, duelTimeLeft, DUEL_OPEN_NEED, duelBotStep, duelEndTurn, duelDraw, duelDiscard, duelTake, duelExtend, duelOpen, duelPass, newDuel, duelHasMove } from "../src/game/duel";
+import { DUEL_BOT_OPEN_TURN, DUEL_DEAL, DUEL_TILE_COUNTS_TR, createDuelTileSet, DUEL_OPEN_NEED, duelBotStep, duelEndTurn, duelDraw, duelDiscard, duelTake, duelExtend, duelOpen, duelPass, newDuel, duelHasMove } from "../src/game/duel";
 import type { GameState } from "../src/game/engine";
+import * as duelMod from "../src/game/duel";
 
 setGameLang("tr");
 const dict = Dictionary.fromText(readFileSync("public/dict/tr.txt", "utf-8"));
@@ -222,22 +223,17 @@ describe("Kelime Düellosu", () => {
     }
   });
 
-  it("36 saat hamle yapmayan kaybeder, rakibi kazanır", () => {
+  it("hamle süresi yok: uzun süre beklenen düello bitmez", () => {
     const s = newDuel(["A", "B"], [false, true], 19);
-    const me = s.current;
-    expect(duelCheckTimeout(s, s.turnAt! + 35 * 3600_000)).toBe(s);
-    expect(duelTimeLeft(s, s.turnAt! + 35 * 3600_000)).toBe(3600_000);
-    const over = duelCheckTimeout(s, s.turnAt! + 36 * 3600_000);
-    expect(over.phase).toBe("gameOver");
-    expect(over.lastResult?.reason).toBe("timeout");
-    expect(over.lastResult?.winner).toBe(me === 0 ? 1 : 0);
+    expect(s.phase).toBe("play");
+    expect("duelCheckTimeout" in duelMod).toBe(false);
   });
 });
 
 describe("düello bildirimleri", () => {
-  it("rakip 2–8 dakika düşünür, sonra sıra oyuncuya geçmiş sayılır; süre o andan işler", async () => {
+  it("rakip 2–8 dakika düşünür, sonra sıra oyuncuya geçmiş sayılır", async () => {
     const { duelThinkMs, duelMyTurn, duelOppReadyAt, duelsMyTurnCount } = await import("../src/duelNotify");
-    const { duelCheckTimeout, newDuel } = await import("../src/game/duel");
+    const { newDuel } = await import("../src/game/duel");
     const s = newDuel(["Sen", "Rakip"], [false, true], 42);
     s.current = 1;
     s.turnAt = 1_000_000;
@@ -247,13 +243,7 @@ describe("düello bildirimleri", () => {
     expect(duelMyTurn(s, s.turnAt + think - 1)).toBe(false);
     expect(duelMyTurn(s, s.turnAt + think)).toBe(true);
     expect(duelsMyTurnCount([{ state: s } as never], s.turnAt + think)).toBe(1);
-    const ready = duelOppReadyAt(s)!;
-    // Rakibin hamlesinden sonra 36 saat geçince sırası gelen oyuncu kaybeder
-    const H = 36 * 3600_000;
-    expect(duelCheckTimeout(s, ready + H - 1, ready, s.current)).toBe(s);
-    const end = duelCheckTimeout(s, ready + H, ready, s.current);
-    expect(end.phase).toBe("gameOver");
-    expect(end.lastResult?.winner).toBe(1);
+    expect(duelOppReadyAt(s)).toBe(s.turnAt + think);
   });
 });
 

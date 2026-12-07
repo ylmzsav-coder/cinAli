@@ -7,7 +7,6 @@
  */
 import { Capacitor } from "@capacitor/core";
 import { LocalNotifications } from "@capacitor/local-notifications";
-import { DUEL_MOVE_HOURS } from "./economy/config";
 import type { GameState } from "./game/engine";
 import { t } from "./i18n";
 import type { SavedGame } from "./storage";
@@ -35,8 +34,6 @@ export function duelMyTurn(s: GameState, now = Date.now()): boolean {
 
 export const duelsMyTurnCount = (list: SavedGame[], now = Date.now()) => list.filter((g) => duelMyTurn(g.state, now)).length;
 
-/** Hamle süresinin bitmesinden bu kadar önce hatırlatılır. */
-const REMIND_BEFORE_MS = 3 * 3600_000;
 const ID_BASE = 7000;
 let asked = false;
 
@@ -68,12 +65,6 @@ export async function syncDuelNotifications(parked: SavedGame[], enabled: boolea
       const title = `⚔️ ${t("duelTitle")}`;
       if (ready !== null && ready > now) {
         list.push({ id: ID_BASE + k * 2, title, body: t("notifyDuelTurn", { name: opp }), schedule: { at: new Date(ready), allowWhileIdle: true }, extra: { seed: s.seed } });
-      }
-      // Sıra oyuncuya geçtikten sonra hamle süresi işler: rakibin sırasıysa süre onun hamlesinden başlar
-      const start = ready ?? s.turnAt;
-      const remind = start + DUEL_MOVE_HOURS * 3600_000 - REMIND_BEFORE_MS;
-      if (remind > now) {
-        list.push({ id: ID_BASE + k * 2 + 1, title, body: t("notifyDuelRemind", { name: opp, h: 3 }), schedule: { at: new Date(remind), allowWhileIdle: true }, extra: { seed: s.seed } });
       }
     });
     if (list.length) await LocalNotifications.schedule({ notifications: list.map((n) => ({ ...n, smallIcon: "ic_stat_notify", iconColor: "#6b8e3f" })) });

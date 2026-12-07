@@ -1,5 +1,5 @@
 import { BACK_EVENT } from "../backButton";
-import { DUEL_ENTRY, DUEL_PRIZE } from "../economy/config";
+import { DUEL_STAKES } from "../economy/config";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -316,7 +316,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
                 <span>⚔️ {t("duelTitle")}</span>
-                <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_ENTRY} /> → <Chips amount={DUEL_PRIZE} /></span>
+                <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
               </button>
           </div>
@@ -519,7 +519,11 @@ export function Practice({ settings, onStart, onBack }: PracticeProps) {
 /** "Bir daha gösterme" işaretlenince düello karşılama yazısı açılmaz. */
 const DUEL_INTRO_KEY = "wordokey.duelIntroHide";
 
-export function DuelSetup({ settings, onStart, onBack }: PracticeProps) {
+/** Düello odasında son seçilen masa (giriş ücreti). */
+const DUEL_STAKE_KEY = "wordokey.duelStake";
+export function DuelSetup({ settings, onStart, onBack }: { settings: Settings; onStart: (s: Settings, entry: number) => void; onBack: () => void }) {
+  const [entry, setEntry] = useState(() => { try { return Number(localStorage.getItem(DUEL_STAKE_KEY)) || DUEL_STAKES[0].entry; } catch { return DUEL_STAKES[0].entry; } });
+  const pickStake = (e: number) => { setEntry(e); try { localStorage.setItem(DUEL_STAKE_KEY, String(e)); } catch { /* yok */ } };
   const st = loadDuelStats();
   const [soon, setSoon] = useState<"random" | "friend" | null>(null);
   const [intro, setIntro] = useState(() => { try { return localStorage.getItem(DUEL_INTRO_KEY) !== "1"; } catch { return true; } });
@@ -537,11 +541,18 @@ export function DuelSetup({ settings, onStart, onBack }: PracticeProps) {
         </div>
         <div className="lobby-panel">
           <div className="lobby-info">
-            <div className="room-single duel-single">{t("entry")} <Chips amount={DUEL_ENTRY} /> → {t("toWinner")} <Chips amount={DUEL_PRIZE} /></div>
+            <div className="duel-stakes" role="radiogroup" aria-label={t("entry")}>
+              {DUEL_STAKES.map((x) => (
+                <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={`duel-stake ${entry === x.entry ? "on" : ""}`} onClick={() => pickStake(x.entry)}>
+                  <span>{t("entry")} <Chips amount={x.entry} /></span>
+                  <span>→ {t("toWinner")} <Chips amount={x.prize} /></span>
+                </button>
+              ))}
+            </div>
             <div className="two-choices">
               <button type="button" className="primary duel-random" aria-disabled="true" onClick={() => setSoon("random")}>🎲 {t("tpRandom")}</button>
               <button type="button" className="duel-friend" aria-disabled="true" onClick={() => setSoon("friend")}>👥 {t("tpFriend")}</button>
-              <button type="button" className="duel-bot" onClick={() => onStart(settings)}>🤖 {t("tpBot")}</button>
+              <button type="button" className="duel-bot" onClick={() => onStart(settings, entry)}>🤖 {t("tpBot")}</button>
             </div>
             {soon && <p className="duel-soon">{t(soon === "friend" ? "duelFriendSoon" : "duelOnlineSoon")}</p>}
             {st.played > 0 && <p className="duel-record">📊 {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}

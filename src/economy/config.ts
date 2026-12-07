@@ -3,7 +3,12 @@
 /** Kelime Düellosu: giriş ücreti, birinciye ödül ve hamle süresi (saat). */
 export const DUEL_ENTRY = 100;
 export const DUEL_PRIZE = 200;
-export const DUEL_MOVE_HOURS = 36;
+/** Kelime Düellosu masaları: giriş → birinciye ödül. */
+export const DUEL_STAKES: readonly { entry: number; prize: number }[] = [
+  { entry: 100, prize: 200 },
+  { entry: 250, prize: 500 },
+  { entry: 500, prize: 1000 },
+];
 /** Kelime Düellosu: masadayken her hamle için sayaç (saniye). */
 export const DUEL_TURN_SECONDS = 57;
 
