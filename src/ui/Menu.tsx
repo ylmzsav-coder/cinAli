@@ -26,6 +26,7 @@ import { Chips } from "./Chips";
 import { type TableConfig, privateOf, rateTier, tableById, winnerPrize } from "../economy/tables";
 import { RateRing, tierName } from "./RateRing";
 import { TeapotIcon } from "./Teapot";
+import { TwoHeartsIcon } from "./TwoHearts";
 import { myRate } from "../stats";
 import { duelRate, loadDuelStats } from "../stats";
 import { CLOUD } from "../online/cloud";
@@ -316,7 +317,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               </button>
               {/* Sağda: Çifte Telli (4 kişilik eşleştirme oyunu) */}
               <button type="button" className="big newgame-hub cifte-hub caylak-hub" onClick={onCifte}>
-                <span>💞 {t("ctTitle")}</span>
+                <span><TwoHeartsIcon /> {t("ctTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={CIFTE_STAKES[0].entry} /> – <Chips amount={CIFTE_STAKES[CIFTE_STAKES.length - 1].entry} /></span>
                 <span className="sosyete-tags"><small className="pro-tag newgame-tag">{`👥 ${t("ctFourPlayers")}`}</small></span>
               </button>

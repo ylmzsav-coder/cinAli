@@ -12,6 +12,7 @@ import { tileSound } from "../feedback";
 import type { Settings } from "../storage";
 import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
+import { TwoHeartsIcon } from "./TwoHearts";
 import { SitFriendChoices } from "./Lobby";
 
 const ME = 0;
@@ -240,7 +241,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
       <div className="lobby ozel-lobby duel-lobby ct-lobby">
         <div className="lobby-felt">
           <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
-          <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>💞</span></span> {t("ctTitle")} · {t("ctFourPlayers")}</div>
+          <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span><TwoHeartsIcon size="1.1em" /></span></span> {t("ctTitle")} · {t("ctFourPlayers")}</div>
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
@@ -264,7 +265,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
         {intro && (
           <div className="modal-bg duel-intro-bg" onClick={() => setIntro(false)}>
             <div className="modal duel-intro" role="dialog" aria-label={t("ctTitle")} onClick={(e) => e.stopPropagation()}>
-              <h3>💞 {t("ctIntroTitle")}</h3>
+              <h3><TwoHeartsIcon /> {t("ctIntroTitle")}</h3>
               {t("ctIntroText").split("\n").map((line, i) => <p key={i}>{line}</p>)}
               <label className="duel-intro-hide"><input type="checkbox" checked={introHide} onChange={(e) => setIntroHide(e.target.checked)} /> {t("duelIntroHide")}</label>
               <div className="modal-actions"><button type="button" className="primary duel-intro-ok" onClick={() => { if (introHide) write(INTRO_KEY, "1"); setIntro(false); }}>{t("duelIntroOk")}</button></div>
@@ -412,7 +413,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
   return (
     <div className="ct-game">
       <div className="ct-top">
-        <span className="ct-title">💞 {t("ctTitle")} · {t("toWinner")} <Chips amount={saved.prize} /></span>
+        <span className="ct-title"><TwoHeartsIcon /> {t("ctTitle")} · {t("toWinner")} <Chips amount={saved.prize} /></span>
         {secondsLeft !== null && <span className={`ct-timer ${secondsLeft <= 10 ? "low" : ""}`} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {secondsLeft}</span>}
         <span className="ct-pairs" aria-live="polite">{t("ctPairs", { n: pairs, total: PAIRS_TO_WIN })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
@@ -485,7 +486,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
       {over && (
         <div className="modal-bg">
           <div className="modal ct-over" role="dialog">
-            <h3>{w === ME ? `🎉 ${t("ctWin")}` : w === null ? `🤝 ${t("ctDrawn")}` : `💞 ${t("ctLost", { name: state.players[w].name })}`}</h3>
+            <h3>{w === ME ? `🎉 ${t("ctWin")}` : w === null ? `🤝 ${t("ctDrawn")}` : <><TwoHeartsIcon /> {t("ctLost", { name: state.players[w].name })}</>}</h3>
             {w !== null && <div className="ct-win-rack">{sortRack(state.players[w].rack).map((x) => <FigTile key={x.id} tile={x} small />)}</div>}
             <p>{w === ME ? <>+<Chips amount={saved.prize} /></> : w === null ? <>{t("ctRefund")} <Chips amount={saved.entry} /></> : t("ctLostChips", { n: saved.entry.toLocaleString() })}</p>
             <div className="modal-actions">
