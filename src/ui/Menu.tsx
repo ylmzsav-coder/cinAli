@@ -8,7 +8,7 @@ import { buzz, tileSound } from "../feedback";
 import { useEffect, useRef, useState } from "react";
 import { useWallet } from "../economy/useWallet";
 import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet } from "../economy/wallet";
-import { ENGLISH_WORDS, KURMANJI_WORDS, LANGS, LANG_ORDER, LangCode } from "../game/lang";
+import { ENGLISH_WORDS, KURMANJI_WORDS, LANGS, LangCode } from "../game/lang";
 import { errorText, formatNumber, t } from "../i18n";
 import { type SavedGame, Settings } from "../storage";
 import { BrandLogo } from "./BrandLogo";
@@ -16,6 +16,7 @@ import { CartIcon } from "./CartIcon";
 import { type TwoMode } from "./TwoPlayer";
 import { SosyeteLobby, TwoLobby } from "./Lobby";
 import { ChatTermsModal } from "./Terms";
+import { LangPicker } from "./LangPicker";
 import { chatTermsAccepted } from "../terms";
 import { KumbaraIcon } from "./Kumbara";
 import { DiceIcon } from "./Dice";
@@ -201,13 +202,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           <div className="hub-top">
             {/* Kelime dili seçicisi kaldırıldı: kelime dili, oynanabilir bir dilse arayüz diliyle birlikte değişir (changeUi) */}
             <div className="lang-bar">
-              <label>
-                <span aria-hidden>🌐</span>
-                <span className="sr-only">{t("language")}</span>
-                <select value={settings.uiLang} onChange={(e) => changeUi(e.target.value as LangCode)} aria-label={t("language")}>
-                  {LANG_ORDER.map((c) => <option key={c} value={c}>{LANGS[c].name}</option>)}
-                </select>
-              </label>
+              <LangPicker value={settings.uiLang} onChange={changeUi} />
               {/* Yönetici paneli (yalnızca sahip modunda), kaldırılan kelime dili seçicisinin yerinde */}
               {isOwner() && <button type="button" className="admin-link admin-top" onClick={onAdmin}>🛡️ Yönetici paneli</button>}
             </div>
