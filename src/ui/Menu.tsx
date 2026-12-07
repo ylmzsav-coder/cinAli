@@ -307,21 +307,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <button type="button" className="close-game close-corner" onClick={() => setCloseAsk(true)} aria-label={t("closeGame")}><svg className="power-ico" viewBox="0 0 24 24" aria-hidden><path d="M12 3v8" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /><path d="M6.3 6.8a8 8 0 1 0 11.4 0" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" fill="none" /></svg> <span className="close-label">{t("close")}</span></button>
             )}
           </div>
-          {/* Özel Oda (2 kişilik): rastgele oyuncu, arkadaş ya da bilgisayar */}
-          {/* İlk sıra: Kelime Düellosu (tam genişlik) */}
-          <div className="hub-row duel-row">
-              <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
-                <span>⚔️ {t("duelTitle")}</span>
-                <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
-                <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
-              </button>
-              {/* Sağda: Çifte Telli (4 kişilik eşleştirme oyunu) */}
-              <button type="button" className="big newgame-hub cifte-hub caylak-hub" onClick={onCifte}>
-                <span><TwoHeartsIcon /> {t("ctTitle")}</span>
-                <span className="caylak-sub">{t("entry")} <Chips amount={CIFTE_STAKES[0].entry} /> – <Chips amount={CIFTE_STAKES[CIFTE_STAKES.length - 1].entry} /></span>
-                <span className="sosyete-tags"><small className="pro-tag newgame-tag">{`👥 ${t("ctFourPlayers")}`}</small></span>
-              </button>
-          </div>
           {invite && onJoinInvite && (
             <div className="modal-bg">
               <div className="modal invite-modal" role="alertdialog" aria-label={t("inviteTitle")}>
@@ -403,7 +388,21 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <button type="button" className="big shop-hub" onClick={onShop}><CartIcon /> {t("shop")}</button>
             <button type="button" className="big rules-hub" onClick={onRules}>📖 {t("rules")}</button>
           </div>
-          {/* Kelimelerin Kök Değeri (tam sıra, ince; Kelime Düellosu en üstte; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
+          {/* Kelime Düellosu ve Çifte Telli: Pratik/Mağaza/Kurallar sırasının altında, Kök Değeri'nin hemen üstünde */}
+          <div className="hub-row duel-row">
+              <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
+                <span>⚔️ {t("duelTitle")}</span>
+                <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
+                <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
+              </button>
+              {/* Sağda: Çifte Telli (4 kişilik eşleştirme oyunu) */}
+              <button type="button" className="big newgame-hub cifte-hub caylak-hub" onClick={onCifte}>
+                <span><TwoHeartsIcon /> {t("ctTitle")}</span>
+                <span className="caylak-sub">{t("entry")} <Chips amount={CIFTE_STAKES[0].entry} /> – <Chips amount={CIFTE_STAKES[CIFTE_STAKES.length - 1].entry} /></span>
+                <span className="sosyete-tags"><small className="pro-tag newgame-tag">{`👥 ${t("ctFourPlayers")}`}</small></span>
+              </button>
+          </div>
+          {/* Kelimelerin Kök Değeri (tam sıra, ince; hemen üstünde Kelime Düellosu ve Çifte Telli; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
             <div className="hub-row hub-row3 hub-util">
             {onWordNum && <button type="button" className="big wordnum-hub wordnum-util" onClick={onWordNum}>{t("wordNumTitle")}</button>}
             </div>
