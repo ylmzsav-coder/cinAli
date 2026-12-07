@@ -209,6 +209,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                   {LANG_ORDER.map((c) => <option key={c} value={c}>{LANGS[c].name}</option>)}
                 </select>
               </label>
+              {/* Yönetici paneli (yalnızca sahip modunda), kaldırılan kelime dili seçicisinin yerinde */}
+              {isOwner() && <button type="button" className="admin-link admin-top" onClick={onAdmin}>🛡️ Yönetici paneli</button>}
             </div>
           </div>
           <Logo />
@@ -454,8 +456,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
         <button type="button" className="link small" onClick={onCommunity}>{t("communityLink")}</button>
         <span aria-hidden>·</span>
         <button type="button" className="link small" onClick={onPrivacy}>{t("privacyLink")}</button>
-        {/* Yönetici paneli (yalnızca sahip modunda) */}
-        {isOwner() && <><span aria-hidden>·</span><button type="button" className="link small admin-link" onClick={onAdmin}>🛡️ Yönetici paneli</button></>}
       </div>
       <p className="muted small legal" onClick={() => {
         // Sahip (kontrol) modu: sürüm yazısına 7 kez dokun
