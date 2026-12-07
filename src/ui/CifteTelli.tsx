@@ -24,7 +24,7 @@ interface Drag {
   x: number; y: number; sx: number; sy: number; w: number; h: number;
   active: boolean;
   target: "rack" | "discard" | null;
-  /** Istakada araya girilecek sıra (sürüklenen taş hariç) */
+  /** Istakada bırakılacak yuva */
   at: number | null;
 }
 
@@ -93,6 +93,45 @@ function sortRack(rack: CTile[]): CTile[] {
   return out.concat(rack.filter((x) => !used.has(x.id)).sort((a, b) => key(a) - key(b)));
 }
 
+/** Istaka yuvası sayısı: iki sıra × 8 (en çok 15 taş; boş yuvalar oyuncunun istediği gibi dizmesi için). */
+export const RACK_SLOTS = 16;
+type Slots = (number | null)[];
+
+/**
+ * Kayıtlı yuvalar + eldeki taşlar → güncel yuvalar (okey ıstakası gibi): ıstakadan çıkan taşın
+ * yeri boş kalır, ıstakaya yeni gelen taş (yeri belirtilmemişse) ilk boş yuvaya oturur.
+ */
+export function layoutSlots(slots: Slots, rack: CTile[]): Slots {
+  const ids = new Set(rack.map((x) => x.id));
+  const seen = new Set<number>();
+  const out: Slots = Array.from({ length: Math.max(RACK_SLOTS, slots.length) }, (_, i) => {
+    const v = slots[i] ?? null;
+    if (v === null || !ids.has(v) || seen.has(v)) return null;
+    seen.add(v);
+    return v;
+  });
+  for (const x of rack) {
+    if (seen.has(x.id)) continue;
+    const j = out.indexOf(null);
+    if (j >= 0) out[j] = x.id; else out.push(x.id);
+    seen.add(x.id);
+  }
+  return out;
+}
+
+/** Taşı yuvaya koyar; yuva doluysa taşlar en yakın boş yuvaya doğru bir kayar (araya sokma). */
+export function placeAt(slots: Slots, idx: number, id: number): Slots {
+  const s = slots.slice();
+  if (s[idx] === null || s[idx] === undefined) { s[idx] = id; return s; }
+  let r = -1, l = -1;
+  for (let j = idx + 1; j < s.length; j++) if (s[j] === null) { r = j; break; }
+  for (let j = idx - 1; j >= 0; j--) if (s[j] === null) { l = j; break; }
+  if (r >= 0 && (l < 0 || r - idx <= idx - l)) { for (let j = r; j > idx; j--) s[j] = s[j - 1]; s[idx] = id; return s; }
+  if (l >= 0) { for (let j = l; j < idx; j++) s[j] = s[j + 1]; s[idx] = id; return s; }
+  s.push(id);
+  return s;
+}
+
 export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; onBack: () => void; onShop: () => void }) {
   // Oyun bitmeden çıkılmışsa (uygulama kapatıldı, geri tuşu vb.) oyuncu yenilmiş sayılır: yarım oyun silinir
   const [forfeited] = useState(() => {
@@ -105,7 +144,8 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
   const [intro, setIntro] = useState(() => read<string>(INTRO_KEY) !== "1");
   const [introHide, setIntroHide] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
-  const [order, setOrder] = useState<number[]>([]);
+  // Istaka yuvaları (taş kimlikleri; null = boş yuva)
+  const [slots, setSlots] = useState<Slots>([]);
   const [leaveAsk, setLeaveAsk] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const name = settings.name || t("defaultName");
@@ -137,7 +177,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
     const pool = botNames().slice().sort(() => Math.random() - 0.5);
     const state = newCifte([name, pool[0], pool[1], pool[2]], [false, true, true, true], Date.now() % 1_000_000);
     setSelected(null);
-    setOrder([]);
+    setSlots([]);
     save({ state, entry: stake.entry, prize: stake.prize });
   };
 
@@ -186,13 +226,10 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
     return () => clearTimeout(id);
   }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Istaka sırası: oyuncunun dizdiği sıra korunur, yeni gelen taş sona eklenir
-  const rack = useMemo(() => {
-    const r = state?.players[ME].rack ?? [];
-    const byId = new Map(r.map((x) => [x.id, x]));
-    const kept = order.filter((id) => byId.has(id)).map((id) => byId.get(id)!);
-    return kept.concat(r.filter((x) => !order.includes(x.id)));
-  }, [state, order]);
+  // Istaka yuvaları: oyuncunun koyduğu yer korunur; alınan taşın yeri boş kalır
+  const layout = useMemo(() => layoutSlots(slots, state?.players[ME].rack ?? []), [state, slots]);
+  const byId = useMemo(() => new Map((state?.players[ME].rack ?? []).map((x) => [x.id, x])), [state]);
+  const rack = useMemo(() => layout.filter((id): id is number => id !== null).map((id) => byId.get(id)!), [layout, byId]);
   // Sayılan çiftlerdeki taşlar yeşil çerçeveyle işaretlenir
   const paired = useMemo(() => new Set(pairsOf(rack).flat()), [rack]);
 
@@ -253,14 +290,23 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
   const onTile = (id: number) => {
     // Seçili taştan sonra başka bir taşa dokununca yer değiştirir (ıstakayı elle dizmek için)
     if (selected !== null && selected !== id) {
-      const ids = rack.map((x) => x.id);
-      const a = ids.indexOf(selected), b = ids.indexOf(id);
-      [ids[a], ids[b]] = [ids[b], ids[a]];
-      setOrder(ids);
+      const s = layout.slice();
+      const a = s.indexOf(selected), b = s.indexOf(id);
+      [s[a], s[b]] = [s[b], s[a]];
+      setSlots(s);
       setSelected(null);
       return;
     }
     setSelected(selected === id ? null : id);
+  };
+  /** Boş yuvaya dokununca seçili taş oraya taşınır. */
+  const onSlot = (i: number) => {
+    if (selected === null) return;
+    const s = layout.slice();
+    s[s.indexOf(selected)] = null;
+    s[i] = selected;
+    setSlots(s);
+    setSelected(null);
   };
   const canDraw = myTurn && state.phase === "draw";
   const canDiscard = myTurn && state.phase === "discard";
@@ -272,9 +318,8 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
       const next = (kind === "deck" ? drawTile : takeDiscard)(state);
       const got = next.players[ME].rack.find((x) => !before.has(x.id));
       if (got) {
-        const ids = rack.map((x) => x.id);
-        ids.splice(at ?? ids.length, 0, got.id);
-        setOrder(ids);
+        const free = layout.indexOf(null);
+        setSlots(placeAt(layout, at ?? (free >= 0 ? free : layout.length), got.id));
         setNewId(got.id);
       }
       if (sound) tileSound("pick");
@@ -284,22 +329,22 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
       setMsg(tk(`ctErr_${(e as Error).message}`));
     }
   };
-  /** Bırakma yeri: taşın ortası (parmağın biraz üstü) ıstakadaysa en yakın taşın önü/arkası, At düğmesiyse atış. */
+  /** Bırakma yeri: taşın ortası (parmağın biraz üstü) ıstakadaysa en yakın yuva, At düğmesiyse atış. */
   const resolve = (x: number, y: number, h: number, dragId?: number): Pick<Drag, "target" | "at"> => {
     const py = y - h * 0.45;
     const el = document.elementFromPoint(x, py)?.closest("[data-drop]") as HTMLElement | null;
     if (el?.dataset.drop === "discard") return { target: "discard", at: null };
     const rr = document.querySelector(".ct-rack")?.getBoundingClientRect();
     if (!rr || x < rr.left - 30 || x > rr.right + 30 || py < rr.top - 50 || py > rr.bottom + 30) return { target: null, at: null };
-    const tiles = Array.from(document.querySelectorAll<HTMLElement>(".ct-rack .ct-tile[data-id]")).filter((e) => Number(e.dataset.id) !== dragId);
-    let best = -1, bd = Infinity, after = false;
-    tiles.forEach((e, i) => {
+    void dragId;
+    let best = -1, bd = Infinity;
+    document.querySelectorAll<HTMLElement>(".ct-rack [data-slot]").forEach((e) => {
       const r = e.getBoundingClientRect();
       const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       const d = (cx - x) ** 2 + ((cy - py) * 1.6) ** 2;
-      if (d < bd) { bd = d; best = i; after = x > cx; }
+      if (d < bd) { bd = d; best = Number(e.dataset.slot); }
     });
-    return { target: "rack", at: best < 0 ? 0 : best + (after ? 1 : 0) };
+    return { target: "rack", at: best < 0 ? null : best };
   };
   dropRef.current = (d: Drag) => {
     if (d.kind !== "tile") {
@@ -309,9 +354,12 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
     if (d.id === undefined) return;
     if (d.target === "discard" && canDiscard) { act((s) => discardTile(s, d.id!), "discard"); return; }
     if (d.target === "rack" && d.at !== null) {
-      const ids = rack.map((x) => x.id).filter((x) => x !== d.id);
-      ids.splice(d.at, 0, d.id);
-      setOrder(ids);
+      // Taş kaldırıldığı yerden çıkar (yeri boş kalır), bırakıldığı yuvaya oturur
+      const s = layout.slice();
+      const from = s.indexOf(d.id);
+      if (from === d.at) return;
+      if (from >= 0) s[from] = null;
+      setSlots(placeAt(s, d.at, d.id));
       setSelected(null);
       if (sound) tileSound("pick");
     }
@@ -349,9 +397,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
     window.addEventListener("pointercancel", cancel);
   };
   const dragging = drag?.active ? drag : null;
-  const others = rack.filter((x) => x.id !== dragging?.id);
-  const insBefore = dragging?.target === "rack" && dragging.at !== null ? others[dragging.at]?.id : undefined;
-  const insAfter = dragging?.target === "rack" && dragging.at !== null && dragging.at >= others.length ? others[others.length - 1]?.id : undefined;
+  const dropSlot = dragging?.target === "rack" ? dragging.at : null;
   const ghostTile = dragging?.kind === "take" ? leftTop : dragging?.kind === "tile" ? rack.find((x) => x.id === dragging.id) : undefined;
 
   const hint = state.phase === "over" ? "" : !myTurn ? t("ctHintOther", { name: state.players[state.current].name })
@@ -395,15 +441,21 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
       </div>
       <div className="ct-rack-row">
         <div className={`ct-rack ${dragging?.target === "rack" ? "drop-over" : ""}`} role="list">
-          {rack.map((x) => (
-            <FigTile key={x.id} tile={x} paired={paired.has(x.id)} selected={selected === x.id}
-              extra={`${x.id === newId ? "new" : ""} ${dragging?.kind === "tile" && dragging.id === x.id ? "dragged" : ""} ${x.id === insBefore ? "ins-before" : ""} ${x.id === insAfter ? "ins-after" : ""}`}
-              onPointerDown={(e) => startDrag(e, "tile", x.id)}
-              onClick={() => { if (!suppressClick.current) onTile(x.id); }} />
-          ))}
+          {layout.map((id, i) => {
+            const x = id !== null ? byId.get(id) : undefined;
+            return (
+              <div key={i} data-slot={i} className={`ct-slot ${x ? "" : "empty"} ${dropSlot === i ? "target" : ""}`}
+                onClick={x ? undefined : () => onSlot(i)}>
+                {x && <FigTile key={x.id} tile={x} paired={paired.has(x.id)} selected={selected === x.id}
+                  extra={`${x.id === newId ? "new" : ""} ${dragging?.kind === "tile" && dragging.id === x.id ? "dragged" : ""}`}
+                  onPointerDown={(e) => startDrag(e, "tile", x.id)}
+                  onClick={() => { if (!suppressClick.current) onTile(x.id); }} />}
+              </div>
+            );
+          })}
         </div>
         <div className="ct-actions">
-          <button type="button" className="ct-sort" onClick={() => { setOrder(sortRack(rack).map((x) => x.id)); setSelected(null); }}>↕ {t("ctSort")}</button>
+          <button type="button" className="ct-sort" onClick={() => { const ids: Slots = sortRack(rack).map((x) => x.id); while (ids.length < RACK_SLOTS) ids.push(null); setSlots(ids); setSelected(null); }}>↕ {t("ctSort")}</button>
           <button type="button" data-drop="discard" className={`ct-discard ${canDiscard && (selected !== null || dragging?.kind === "tile") ? "ready" : ""} ${dragging?.target === "discard" ? "over" : ""}`}
             disabled={!(myTurn && state.phase === "discard")}
             onClick={() => (selected === null ? setMsg(t("ctPickTile")) : act((s) => discardTile(s, selected), "discard"))}>➜ {t("ctDiscard")}</button>
