@@ -4,7 +4,7 @@ import type { TableConfig } from "../economy/tables";
 import { friendsAllowed, rateAllows, tableById, winnerPrize } from "../economy/tables";
 import { myRate } from "../stats";
 import { rateBlockMessage } from "./rateBlock";
-import { TwoPlayerChoices, type TwoMode } from "./TwoPlayer";
+import { type TwoMode } from "./TwoPlayer";
 import { formatNumber, t } from "../i18n";
 import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
@@ -104,11 +104,24 @@ export function TableLobby({ table, name, onStart, onLeave }: { table: TableConf
   );
 }
 
+/** Bütün oda girişlerinde aynı iki düğme: Otur ve Arkadaşla oyna (Sosyete düzeni). */
+export function SitFriendChoices({ onSit, onFriend, note, friendSoon }: { onSit: () => void; onFriend: () => void; note: string; friendSoon?: boolean }) {
+  return (
+    <div className="sosyete-choices">
+      <button type="button" className="primary big sosyete-sit" onClick={onSit}>{t("sit")}</button>
+      <button type="button" className="big sosyete-friend" aria-disabled={friendSoon || undefined} onClick={onFriend}>
+        <span>👥 {t("tpFriend")}</span>
+        <small className="sosyete-friend-note">{note}</small>
+      </button>
+    </div>
+  );
+}
+
 /** Sosyete: dört kişilik yüksek girişli masalar (100 → 400, 1.000 → 4.000, 5.000 → 20.000). */
 export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name: string; onClose: () => void; onPick: (tb: TableConfig, mode?: "random" | "friend") => void; room?: "sosyete" | "carli" | "cayhane" }) {
   // Aynı lobi Sosyete (3 masa, sohbetli), Çarli (3 masa) ve Çayhane (3 masa) için kullanılır
   const cayhane = room === "cayhane";
-  const carli = room === "carli" || cayhane; // Çarli ve Çayhane'de yalnızca Otur (arkadaş daveti yok)
+  const carli = room === "carli" || cayhane; // Çarli ve Çayhane: sohbetsiz masalar
   const ids = cayhane ? (["caylak25", "caylak50", "caylak"] as const) : room === "carli" ? (["carli", "carli2", "carli3"] as const) : (["usta", "usta2", "usta5"] as const);
   const [id, setId] = useState<string>(ids[0]);
   const tb = tableById(id)!;
@@ -142,18 +155,9 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
               })}
             </div>
             {allowed ? (
-              carli ? (
-                <button type="button" className="primary big sosyete-sit" onClick={() => onPick(tb)}>{t("sit")}</button>
-              ) : (
-                // Sosyete: rastgele oyuncularla otur ya da arkadaşla iki kişilik özel odada (davet kodu, sohbetli) oyna
-                <div className="sosyete-choices">
-                  <button type="button" className="primary big sosyete-sit" onClick={() => onPick(tb, "random")}>{t("sit")}</button>
-                  <button type="button" className="big sosyete-friend" onClick={() => onPick(tb, "friend")}>
-                    <span>👥 {t("tpFriend")}</span>
-                    <small className="sosyete-friend-note">{t("sosyeteFriendNote")}</small>
-                  </button>
-                </div>
-              )
+              // Rastgele oyuncularla otur ya da arkadaşla iki kişilik özel odada (davet kodu) oyna
+              <SitFriendChoices onSit={() => onPick(tb, "random")} onFriend={() => onPick(tb, "friend")}
+                note={carli ? t("friendRoomNote") : t("sosyeteFriendNote")} />
             ) : (
               <div className="rate-block" role="alert">
                 <b>⛔ {rateBlockMessage(tb, me).title}</b>
@@ -168,8 +172,8 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
 }
 
 /**
- * İki kişilik oda giriş ekranı (Fifty Cent): Çayhane/Sosyete bekleme masasıyla aynı görünüm.
- * Ortada giriş seçimi ve Rastgele oyuncu / Arkadaşla oyna / Bilgisayara karşı oyna düğmeleri.
+ * İki kişilik oda giriş ekranı (Fifty Cent): Sosyete ile aynı görünüm.
+ * Ortada giriş seçimi ve Otur (rakip gelmezse bilgisayar oturur) / Arkadaşla oyna düğmeleri.
  */
 export function TwoLobby({ name, onClose, onPick }: {
   name: string;
@@ -207,7 +211,7 @@ export function TwoLobby({ name, onClose, onPick }: {
                 })}
               </div>
             {allowed ? (
-              <TwoPlayerChoices onRandom={() => onPick(tb, "random")} onFriend={() => onPick(tb, "friend")} onBot={() => onPick(tb, "bot")} />
+              <SitFriendChoices onSit={() => onPick(tb, "random")} onFriend={() => onPick(tb, "friend")} note={t("sosyeteFriendNote")} />
             ) : (
               <div className="rate-block" role="alert">
                 <b>⛔ {rateBlockMessage(tb, me).title}</b>

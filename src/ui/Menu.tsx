@@ -14,7 +14,7 @@ import { type SavedGame, Settings } from "../storage";
 import { BrandLogo } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
 import { type TwoMode } from "./TwoPlayer";
-import { SosyeteLobby, TwoLobby } from "./Lobby";
+import { SitFriendChoices, SosyeteLobby, TwoLobby } from "./Lobby";
 import { ChatTermsModal } from "./Terms";
 import { LangPicker } from "./LangPicker";
 import { AdButton } from "./AdButton";
@@ -22,7 +22,7 @@ import { chatTermsAccepted } from "../terms";
 import { KumbaraIcon } from "./Kumbara";
 import { DiceIcon } from "./Dice";
 import { Chips } from "./Chips";
-import { type TableConfig, rateTier, sosyetePrivateOf, tableById, winnerPrize } from "../economy/tables";
+import { type TableConfig, privateOf, rateTier, tableById, winnerPrize } from "../economy/tables";
 import { RateRing, tierName } from "./RateRing";
 import { TeapotIcon } from "./Teapot";
 import { myRate } from "../stats";
@@ -259,15 +259,15 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {leaders && <LeadersModal kind={leaders} name={settings.name || t("defaultName")} onClose={() => setLeaders(null)} />}
           {sosyeteOpen && (
             <SosyeteLobby name={settings.name || t("defaultName")} onClose={() => setSosyeteOpen(false)}
-              onPick={(tb, mode) => { setSosyeteOpen(false); if (mode === "friend") onTwo(sosyetePrivateOf(tb), "friend"); else onSitTable(tb); }} />
+              onPick={(tb, mode) => { setSosyeteOpen(false); if (mode === "friend") onTwo(privateOf(tb), "friend"); else onSitTable(tb); }} />
           )}
           {cayhaneOpen && (
             <SosyeteLobby room="cayhane" name={settings.name || t("defaultName")} onClose={() => setCayhaneOpen(false)}
-              onPick={(tb) => { setCayhaneOpen(false); onSitTable(tb); }} />
+              onPick={(tb, mode) => { setCayhaneOpen(false); if (mode === "friend") onTwo(privateOf(tb), "friend"); else onSitTable(tb); }} />
           )}
           {carliOpen && (
             <SosyeteLobby room="carli" name={settings.name || t("defaultName")} onClose={() => setCarliOpen(false)}
-              onPick={(tb) => { setCarliOpen(false); onSitTable(tb); }} />
+              onPick={(tb, mode) => { setCarliOpen(false); if (mode === "friend") onTwo(privateOf(tb), "friend"); else onSitTable(tb); }} />
           )}
           {ozelOpen && (
             <TwoLobby name={settings.name || t("defaultName")} onClose={() => setOzelOpen(false)}
@@ -539,19 +539,16 @@ export function DuelSetup({ settings, onStart, onBack }: { settings: Settings; o
         </div>
         <div className="lobby-panel">
           <div className="lobby-info">
-            <div className="duel-stakes" role="radiogroup" aria-label={t("entry")}>
+            <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
               {DUEL_STAKES.map((x) => (
-                <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={`duel-stake ${entry === x.entry ? "on" : ""}`} onClick={() => pickStake(x.entry)}>
-                  <span>{t("entry")} <Chips amount={x.entry} /></span>
-                  <span>→ {t("toWinner")} <Chips amount={x.prize} /></span>
+                <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => pickStake(x.entry)}>
+                  <span><Chips amount={x.entry} /></span>
+                  <span className="room-stake-arrow">→ <Chips amount={x.prize} /></span>
                 </button>
               ))}
             </div>
-            <div className="two-choices">
-              <button type="button" className="primary duel-random" aria-disabled="true" onClick={() => setSoon("random")}>🎲 {t("tpRandom")}</button>
-              <button type="button" className="duel-friend" aria-disabled="true" onClick={() => setSoon("friend")}>👥 {t("tpFriend")}</button>
-              <button type="button" className="duel-bot" onClick={() => onStart(settings, entry)}>🤖 {t("tpBot")}</button>
-            </div>
+            {/* Otur: çevrimiçi eşleşme açılana kadar bilgisayara karşı başlar */}
+            <SitFriendChoices onSit={() => onStart(settings, entry)} onFriend={() => setSoon("friend")} note={t("soon")} friendSoon />
             {soon && <p className="duel-soon">{t(soon === "friend" ? "duelFriendSoon" : "duelOnlineSoon")}</p>}
             {st.played > 0 && <p className="duel-record">📊 {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}
           </div>

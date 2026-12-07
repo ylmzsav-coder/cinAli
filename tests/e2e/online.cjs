@@ -346,7 +346,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       { name: "Çayhane", n: 4, sit: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 400); await p.locator(".cayhane-lobby .room-stake button").nth(2).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); } },
       { name: "Çarli", n: 4, sit: async (p) => { await p.locator(".carli-hub").tap(); await W(p, 400); await p.locator(".carli-lobby .room-stake button").nth(0).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); } },
       { name: "Sosyete", n: 4, sit: async (p) => { await p.locator(".usta-hub").tap(); await W(p, 400); await p.locator(".sosyete-lobby .room-stake button").nth(0).tap(); await p.locator(".sosyete-sit").tap(); } },
-      { name: "Fifty Cent", n: 2, sit: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 400); if (await p.locator(".chat-terms .primary").count()) { await p.locator(".chat-terms .primary").tap(); await W(p, 300); } await p.locator(".ozel-stake button").nth(0).tap(); await p.locator(".two-choices button").nth(0).tap(); } },
+      { name: "Fifty Cent", n: 2, sit: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 400); if (await p.locator(".chat-terms .primary").count()) { await p.locator(".chat-terms .primary").tap(); await W(p, 300); } await p.locator(".ozel-stake button").nth(0).tap(); await p.locator(".ozel-lobby .sosyete-sit").tap(); } },
     ];
     const NAMES = [["Lale", "Mert"], ["Nil", "Oğuz"], ["Pelin", "Rıza"], ["Sena", "Tarık"]];
     for (const [k, room] of ROOMS.entries()) {

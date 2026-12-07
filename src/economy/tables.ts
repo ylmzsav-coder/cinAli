@@ -152,22 +152,48 @@ export const SOSYETE_PRIVATE_TABLES: TableConfig[] = [
   { id: "ustaozel5", name: "Sosyete Özel 5000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "zor", prize: SOSYETE_BUYUK_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
 ];
 
+/**
+ * Çayhane ve Çarli'de "Arkadaşla oyna" ile açılan iki kişilik özel odalar: masanın kuralları
+ * (giriş, kelime uzunluğu, başarı oranı şartı) aynıdır; yalnızca davet koduyla girilir ve
+ * birinciye iki girişin toplamı ödenir.
+ */
+const friendRoom = (baseId: string, id: string): TableConfig => {
+  const b = TABLES.find((x) => x.id === baseId)!;
+  return { ...b, id, name: `${b.name} Özel`, players: 2, prize: b.entry * 2 };
+};
+export const ROOM_PRIVATE_TABLES: TableConfig[] = [
+  friendRoom("caylak25", "caylakozel25"),
+  friendRoom("caylak50", "caylakozel50"),
+  friendRoom("caylak", "caylakozel"),
+  friendRoom("carli", "carliozel"),
+  friendRoom("carli2", "carliozel2"),
+  friendRoom("carli3", "carliozel3"),
+];
+
 /** Sosyete masasının (usta, usta2, usta5) arkadaşlarla oynanan iki kişilik özel odası. */
 export function sosyetePrivateOf(t: TableConfig): TableConfig {
   return SOSYETE_PRIVATE_TABLES.find((x) => x.entry === t.entry) ?? SOSYETE_PRIVATE_TABLES[0];
 }
 
+/** Masanın arkadaşla oynanan iki kişilik özel odası (Sosyete, Çayhane, Çarli; Fifty Cent'in kendisi). */
+export function privateOf(t: TableConfig): TableConfig {
+  if (t.id.startsWith("usta")) return sosyetePrivateOf(t);
+  const m = /^(caylak|carli)(.*)$/.exec(t.id);
+  if (m) return ROOM_PRIVATE_TABLES.find((x) => x.id === `${m[1]}ozel${m[2]}`) ?? t;
+  return t;
+}
+
 /**
- * Arkadaşla oynanabilen masalar: Fifty Cent ve Sosyete (Sosyete Özel).
- * Çayhane ve Çarli'de arkadaş daveti yoktur. Arkadaş da masanın başarı oranı şartını karşılamalıdır.
+ * Arkadaşla oynanabilen masalar: Fifty Cent ve Sosyete, Çayhane, Çarli'nin iki kişilik özel odaları.
+ * Arkadaş da masanın başarı oranı şartını karşılamalıdır.
  */
 export function friendsAllowed(t: TableConfig | undefined): boolean {
-  return !!t && (t.id.startsWith("ozel") || SOSYETE_PRIVATE_TABLES.some((x) => x.id === t.id));
+  return !!t && (t.id.startsWith("ozel") || [...SOSYETE_PRIVATE_TABLES, ...ROOM_PRIVATE_TABLES].some((x) => x.id === t.id));
 }
 
 /** Özel masa (davet kodlu) kurulabilen türler: yalnızca arkadaşla oynanabilen masalar. */
 export function privateTableById(id: string | undefined): TableConfig | undefined {
-  const t = TABLES.find((x) => x.id === id) ?? SOSYETE_PRIVATE_TABLES.find((x) => x.id === id);
+  const t = TABLES.find((x) => x.id === id) ?? SOSYETE_PRIVATE_TABLES.find((x) => x.id === id) ?? ROOM_PRIVATE_TABLES.find((x) => x.id === id);
   return friendsAllowed(t) ? t : undefined;
 }
 
@@ -192,7 +218,7 @@ const LEGACY_TABLES: TableConfig[] = [
 ];
 
 export function tableById(id: string | undefined): TableConfig | undefined {
-  return TABLES.find((t) => t.id === id) ?? SOSYETE_PRIVATE_TABLES.find((t) => t.id === id) ?? LEGACY_TABLES.find((t) => t.id === id);
+  return TABLES.find((t) => t.id === id) ?? SOSYETE_PRIVATE_TABLES.find((t) => t.id === id) ?? ROOM_PRIVATE_TABLES.find((t) => t.id === id) ?? LEGACY_TABLES.find((t) => t.id === id);
 }
 
 /** Birinciye ödenen tutar. */

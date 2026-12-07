@@ -910,3 +910,24 @@ describe("başarı oranı halkası: seviye ve renk", () => {
     expect(rateTier(80).next).toBeNull();
   });
 });
+
+describe("Arkadaşla oyna: bütün odalarda iki kişilik özel oda", async () => {
+  const { privateOf, ROOM_PRIVATE_TABLES, friendsAllowed, privateTableById } = await import("../src/economy/tables");
+  it("Çayhane ve Çarli masalarının özel odası aynı girişli, 2 kişilik, birinciye iki giriş", () => {
+    for (const id of ["caylak25", "caylak50", "caylak", "carli", "carli2", "carli3"]) {
+      const b = tableById(id)!, p = privateOf(b);
+      expect(p.id).not.toBe(b.id);
+      expect(p.entry).toBe(b.entry);
+      expect(p.players).toBe(2);
+      expect(p.prize).toBe(b.entry * 2);
+      expect(p.minRate).toBe(b.minRate);
+      expect(p.minWord).toBe(b.minWord);
+      expect(friendsAllowed(p)).toBe(true);
+      expect(privateTableById(p.id)?.id).toBe(p.id);
+      expect(tableById(p.id)?.id).toBe(p.id);
+    }
+    expect(ROOM_PRIVATE_TABLES).toHaveLength(6);
+    expect(privateOf(tableById("usta2")!).id).toBe("ustaozel2");
+    expect(privateOf(tableById("ozel2")!).id).toBe("ozel2");
+  });
+});

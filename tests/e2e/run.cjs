@@ -79,7 +79,7 @@ const TABLES = [
   ...[0, 1].map((i) => ({ name: `Çayhane ${[25, 50][i]}`, entry: [25, 50][i], prize: [100, 200][i], n: 4, open: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 300); await p.locator(".cayhane-lobby .room-stake button").nth(i).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
   ...[0, 1, 2].map((i) => ({ name: `Çarli ${[100, 500, 1000][i]}`, entry: [100, 500, 1000][i], prize: [400, 2000, 4000][i], n: 4, open: async (p) => { await p.locator(".carli-hub").tap(); await W(p, 300); await p.locator(".carli-lobby .room-stake button").nth(i).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
   ...[0, 1, 2].map((i) => ({ name: `Sosyete ${[100, 1000, 5000][i]}`, entry: [100, 1000, 5000][i], prize: [400, 4000, 20000][i], n: 4, open: async (p) => { await p.locator(".usta-hub").tap(); await W(p, 300); await p.locator(".sosyete-lobby .room-stake button").nth(i).tap(); await p.locator(".sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
-  ...[0, 1, 2].map((i) => ({ name: `Fifty Cent ${[100, 1000, 5000][i]}`, entry: [100, 1000, 5000][i], prize: [200, 2000, 10000][i], n: 2, open: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 300); await p.locator(".ozel-stake button").nth(i).tap(); await p.locator(".two-choices button").nth(2).tap(); } })),
+  ...[0, 1, 2].map((i) => ({ name: `Fifty Cent ${[100, 1000, 5000][i]}`, entry: [100, 1000, 5000][i], prize: [200, 2000, 10000][i], n: 2, open: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 300); await p.locator(".ozel-stake button").nth(i).tap(); await p.locator(".ozel-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
 ];
 // Seviye sınırı: oyuncu kendi seviyesinde ve bir alt grupta oynar. Masayı açmadan önce başarı oranı o masaya uygun
 // yapılır (Çayhane %20, Çarli %40, Fifty Cent %60, Sosyete %90)
@@ -686,21 +686,26 @@ for (const tb of TABLES) {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 9, won: 6 });
       const seats = async () => h.evaluate(() => ({ invite: document.querySelectorAll(".invite-seat:not(.empty-seat)").length, empty: document.querySelectorAll(".invite-seat.empty-seat").length, text: [...document.querySelectorAll(".invite-seat")].map((x) => x.textContent).join("|") }));
       await h.locator(".cayhane-hub").tap(); await W(h, 400);
-      check("Çayhane lobisinde 'Arkadaşla oyna' yok", (await h.locator(".sosyete-friend, .two-choices").count()) === 0);
+      check("Çayhane lobisinde Otur ve 'Arkadaşla oyna' var (Sosyete düzeni)", (await h.locator(".cayhane-lobby .sosyete-friend").count()) === 1 && (await h.locator(".cayhane-lobby .sosyete-sit").count()) === 1 && (await h.locator(".two-choices").count()) === 0);
       await h.locator(".cayhane-lobby .sosyete-sit").tap(); await W(h, 500);
       const cay = await seats();
       check("Çayhane bekleme masası: davet yok, 3 koltuk 'Bekleniyor'", cay.invite === 0 && cay.empty === 3 && cay.text.includes("Bekleniyor"), JSON.stringify(cay));
       await h.locator(".leave-round").tap(); await W(h, 400);
       await h.locator(".carli-hub").tap(); await W(h, 400);
-      check("Çarli lobisinde 'Arkadaşla oyna' yok", (await h.locator(".sosyete-friend, .two-choices").count()) === 0);
+      check("Çarli lobisinde Otur ve 'Arkadaşla oyna' var (Sosyete düzeni)", (await h.locator(".carli-lobby .sosyete-friend").count()) === 1 && (await h.locator(".two-choices").count()) === 0);
       await h.locator(".carli-lobby .sosyete-sit").tap(); await W(h, 500);
       const car = await seats();
       check("Çarli bekleme masası: davet yok, 3 koltuk 'Bekleniyor'", car.invite === 0 && car.empty === 3, JSON.stringify(car));
       await h.locator(".leave-round").tap(); await W(h, 400);
       await h.locator(".ozel-hub").tap(); await W(h, 400);
-      await h.locator(".two-choices button").nth(1).tap(); await W(h, 500);
+      await h.locator(".ozel-lobby .sosyete-friend").tap(); await W(h, 500);
       const oz = await seats();
       check("Fifty Cent 'Arkadaşla oyna': davet koltuğu var", oz.invite === 1 && oz.empty === 0, JSON.stringify(oz));
+      await h.locator(".leave-round").tap(); await W(h, 400);
+      await h.locator(".cayhane-hub").tap(); await W(h, 400);
+      await h.locator(".cayhane-lobby .sosyete-friend").tap(); await W(h, 500);
+      const cf = await seats();
+      check("Çayhane 'Arkadaşla oyna': 2 kişilik özel oda, davet koltuğu var", cf.invite === 1 && cf.empty === 0, JSON.stringify(cf));
       await h.context().close();
     }
     // Mağaza ve Kurallar: Pratik gibi sarı, yazı siyah
@@ -876,10 +881,10 @@ for (const tb of TABLES) {
       check(`profilde başarı oranı kartı %${won * 10} (${tier}), "oyuncusu" yazmıyor`, card.includes(tier) && !card.includes("oyuncusu") && card.includes(`10 oyunda ${won} galibiyet`), card.replace(/\n/g, " · "));
       await h.context().close();
     }
-    // Çarli'de yalnızca Otur (arkadaş düğmesi yok)
+    // Çarli: Otur ve Arkadaşla oyna (Sosyete düzeni)
     const c = await fresh(browser, "Pixel 7 landscape", { played: 25, won: 12 }); // %48 Çarli oyuncusu
     await c.locator(".carli-hub").tap(); await W(c, 400);
-    check("Çarli'de 'Arkadaşla oyna' düğmesi yok (yalnızca Otur)", (await c.locator(".sosyete-friend").count()) === 0 && (await c.locator(".carli-lobby .sosyete-sit").count()) === 1);
+    check("Çarli'de Otur ve 'Arkadaşla oyna' düğmeleri var", (await c.locator(".carli-lobby .sosyete-friend").count()) === 1 && (await c.locator(".carli-lobby .sosyete-sit").count()) === 1);
     await c.context().close();
   }
   {
@@ -908,7 +913,7 @@ for (const tb of TABLES) {
     const p = await fresh(browser, "Pixel 7 landscape", { lang, played: 100, won: 49 });
     const b0 = await bal(p);
     await p.locator(".ozel-hub").tap(); await W(p, 400);
-    const r = await p.evaluate(() => ({ choices: document.querySelectorAll(".ozel-lobby .two-choices button").length, text: document.querySelector(".ozel-lobby .rate-block")?.textContent ?? "" }));
+    const r = await p.evaluate(() => ({ choices: document.querySelectorAll(".ozel-lobby .sosyete-choices button").length, text: document.querySelector(".ozel-lobby .rate-block")?.textContent ?? "" }));
     check(`Fifty Cent (${lang}) %49: oyun düğmeleri yok, uyarı var (%50 ve %49 yazıyor)`, r.choices === 0 && r.text.includes("50") && r.text.includes("49"), r.text.slice(0, 80));
     await p.locator(".leave-round").tap(); await W(p, 300);
     check(`Fifty Cent (${lang}) %49: oyun açılmadı, çip alınmadı`, !(await game(p)) && (await bal(p)) === b0);
@@ -930,7 +935,7 @@ for (const tb of TABLES) {
   {
     const p = await fresh(browser, "Pixel 7 landscape", { played: 0, won: 0 });
     await p.locator(".ozel-hub").tap(); await W(p, 400);
-    check("yeni oyuncu (%0) Fifty Cent'e oturamaz", (await p.locator(".ozel-lobby .two-choices button").count()) === 0 && (await p.locator(".ozel-lobby .rate-block").count()) === 1);
+    check("yeni oyuncu (%0) Fifty Cent'e oturamaz", (await p.locator(".ozel-lobby .sosyete-choices button").count()) === 0 && (await p.locator(".ozel-lobby .rate-block").count()) === 1);
     await p.context().close();
   }
   }
