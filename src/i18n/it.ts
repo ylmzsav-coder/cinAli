@@ -27,7 +27,7 @@ const it: Messages = {
   seeResult: "Vedi risultato",
   kumbara: "Salvadanaio",
   balanceAria: "Salvadanaio: il tuo saldo fiches, vai al negozio",
-  legal: "Le fiches sono valuta di gioco virtuale; non sono convertibili in denaro reale né trasferibili.",
+  legal: "Le fiches sono valuta di gioco virtuale; non sono convertibili in denaro reale.",
 
   duelRematch: "Rivincita",
   duelTitle: "Duello di parole",

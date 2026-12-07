@@ -27,7 +27,7 @@ const en: Messages = {
   seeResult: "See result",
   kumbara: "Money box",
   balanceAria: "Money box: your chip balance, go to shop",
-  legal: "Chips are virtual game currency; they cannot be exchanged for real money or transferred.",
+  legal: "Chips are virtual game currency; they cannot be exchanged for real money.",
 
   duelRematch: "Rematch",
   duelTitle: "Word Duel",

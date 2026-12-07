@@ -27,7 +27,7 @@ const es: Messages = {
   seeResult: "Ver resultado",
   kumbara: "Hucha",
   balanceAria: "Hucha: tu saldo de fichas, ir a la tienda",
-  legal: "Las fichas son dinero virtual del juego; no se pueden canjear por dinero real ni transferir.",
+  legal: "Las fichas son dinero virtual del juego; no se pueden canjear por dinero real.",
 
   duelRematch: "Revancha",
   duelTitle: "Duelo de palabras",

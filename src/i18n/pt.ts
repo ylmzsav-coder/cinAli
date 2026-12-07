@@ -27,7 +27,7 @@ const pt: Messages = {
   seeResult: "Ver resultado",
   kumbara: "Cofrinho",
   balanceAria: "Cofrinho: seu saldo de fichas, ir à loja",
-  legal: "Fichas são moeda virtual do jogo; não podem ser trocadas por dinheiro real nem transferidas.",
+  legal: "Fichas são moeda virtual do jogo; não podem ser trocadas por dinheiro real.",
 
   duelRematch: "Revanche",
   duelTitle: "Duelo de palavras",

@@ -2301,3 +2301,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-win-rack { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin: 8px 0; }
 .ct-lobby .ct-choices { grid-template-columns: 1fr 1fr !important; }
 .ct-lobby .ct-rules-btn { background: linear-gradient(#6b8e3f, #3d5c22); color: #fff; border-color: #b5d17a; }
+
+/* Ana menü alt bilgisi tek satır: dar ekranda yazı küçülür, alt satıra düşmez */
+@media (orientation: landscape) {
+  .hub p.legal { white-space: nowrap; font-size: min(0.75rem, 1.4vw); overflow: hidden; text-overflow: ellipsis; }
+}

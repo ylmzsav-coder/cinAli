@@ -27,7 +27,7 @@ const tr = {
   seeResult: "Sonucu gör",
   kumbara: "Kumbara",
   balanceAria: "Kumbara: çip bakiyen, mağazaya git",
-  legal: "Çipler sanal oyun parasıdır; gerçek paraya çevrilemez, devredilemez.",
+  legal: "Çipler sanal oyun parasıdır; gerçek paraya çevrilemez.",
 
   // Pratik
   duelRematch: "Rövanş",

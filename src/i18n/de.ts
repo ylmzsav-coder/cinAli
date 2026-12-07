@@ -27,7 +27,7 @@ const de: Messages = {
   seeResult: "Ergebnis ansehen",
   kumbara: "Spardose",
   balanceAria: "Spardose: dein Chip-Guthaben, zum Shop",
-  legal: "Chips sind virtuelles Spielgeld; sie können nicht in echtes Geld getauscht oder übertragen werden.",
+  legal: "Chips sind virtuelles Spielgeld; sie können nicht in echtes Geld getauscht werden.",
 
   duelRematch: "Revanche",
   duelTitle: "Wortduell",

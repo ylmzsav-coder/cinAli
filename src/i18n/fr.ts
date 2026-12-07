@@ -27,7 +27,7 @@ const fr: Messages = {
   seeResult: "Voir le résultat",
   kumbara: "Tirelire",
   balanceAria: "Tirelire : ton solde de jetons, aller à la boutique",
-  legal: "Les jetons sont une monnaie de jeu virtuelle : ni échangeables contre de l'argent réel, ni transférables.",
+  legal: "Les jetons sont une monnaie de jeu virtuelle, non échangeable contre de l'argent réel.",
 
   duelRematch: "Revanche",
   duelTitle: "Duel de mots",
