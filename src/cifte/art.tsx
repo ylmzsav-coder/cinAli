@@ -311,3 +311,22 @@ export function JokerArt() {
     </svg>
   );
 }
+
+/** Fotoğraflı figür: public/cifte/<figür>.jpg (Wikimedia Commons, kaynaklar public/cifte/KAYNAKLAR.md). */
+export function FigPhoto({ fig }: { fig: FigId }) {
+  const female = fig.endsWith("-d");
+  return (
+    <svg viewBox="0 0 100 100" aria-hidden>
+      <defs>
+        <clipPath id="ct-clip-p">
+          <circle cx="50" cy="50" r="48" />
+        </clipPath>
+      </defs>
+      <circle cx="50" cy="50" r="48" fill="#cbb994" />
+      <image href={`${import.meta.env.BASE_URL}cifte/${fig}.jpg`} x="2" y="2" width="96" height="96" preserveAspectRatio="xMidYMid slice" clipPath="url(#ct-clip-p)" />
+      <circle cx="50" cy="50" r="48" fill="none" stroke="#0003" strokeWidth="2" />
+      <circle cx="87" cy="13" r="11" fill={female ? "#e91e63" : "#1e63c9"} stroke="#fff" strokeWidth="2" />
+      <text x="87" y="18" textAnchor="middle" fontSize="15" fontWeight="900" fill="#fff">{female ? "♀" : "♂"}</text>
+    </svg>
+  );
+}

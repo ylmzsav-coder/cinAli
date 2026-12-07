@@ -4,7 +4,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { CState, CTile, FigId, PAIRS_TO_WIN, SPECIES, botStep, discardTile, drawTile, newCifte, pairCount, prevOf, speciesOf, sexOf, takeDiscard } from "../cifte/engine";
-import { FigArt, JokerArt } from "../cifte/art";
+import { FigPhoto, JokerArt } from "../cifte/art";
 import { CIFTE_STAKES } from "../economy/config";
 import { wallet } from "../economy/wallet";
 import { botNames, t, tk } from "../i18n";
@@ -35,7 +35,7 @@ export function FigTile({ tile, selected, onClick, small }: { tile: CTile; selec
   return (
     <button type="button" className={`ct-tile ${selected ? "sel" : ""} ${small ? "small" : ""} ${f ? "" : "joker"}`} onClick={onClick} aria-label={name} aria-pressed={selected}>
       <span className="ct-art">
-        {f ? <FigArt fig={f} /> : <JokerArt />}
+        {f ? <FigPhoto fig={f} /> : <JokerArt />}
       </span>
       <span className="ct-name">{name}</span>
     </button>
