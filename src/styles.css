@@ -1738,6 +1738,8 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .wordnum-author .author-name { color: #ffa726; } /* başlıkla aynı turuncu */
 .wordnum-suggest-btn { display: block; margin-top: 8px; padding: 9px 10px; border-radius: 12px; background: linear-gradient(#42a5f5, #1565c0); color: #fff; border: 2px solid rgba(255, 255, 255, 0.25); font-weight: 900; font-size: 0.95rem; text-decoration: none; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 2px 6px rgba(0, 0, 0, 0.35); }
 .wordnum-suggest-btn:active { transform: translateY(1px); }
+.wordnum-fb-btn { margin-top: 8px; min-width: 0; width: 100%; height: 46px; box-sizing: border-box; padding: 0 8px; font-size: 0.82rem; letter-spacing: 0; line-height: 1.1; text-decoration: none; }
+.wordnum-fb-btn .login-ico { font-size: 1.5em; width: 1.4em; margin-right: 0.35em; }
 .wordnum-author figcaption { margin-top: 4px; font-size: 0.85rem; font-weight: 700; color: #ffd54f; }
 @media (max-width: 560px) { .wordnum-top { flex-direction: column-reverse; align-items: center; } .wordnum-top-text { width: 100%; } .wordnum-author { flex-basis: auto; width: 150px; } }
 .wordnum-input { scroll-margin-top: 8px; width: 100%; box-sizing: border-box; font-size: 1.3rem; padding: 12px 14px 12px 48px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.06em;
