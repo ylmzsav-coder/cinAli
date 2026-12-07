@@ -59,8 +59,9 @@ for (const [type, entry, prize] of [["carli", 100, 400], ["carli2", 500, 2000], 
   await B.call("joinTable", { type, lang, name: B.name });
   const a1 = await A.balance(), b1 = await B.balance();
   await A.call("startTable", { tableId: jc.tableId });
-  await A.call("testRunTimeouts", { tableId: jc.tableId });
-  check(`Çarli ${entry}: kimse bitiremeyince ${entry} iade`, (await A.balance()) === a1 + entry && (await B.balance()) === b1 + entry);
+  // Çarli sohbetli masa: kimse bitiremeyince iade, oyuncu sıralarının en az yarısını kendisi oynadıysa yapılır
+  await A.call("testRunTimeouts", { tableId: jc.tableId, manualFor: { uid: A.uid, turns: 1000 } });
+  check(`Çarli ${entry}: kimse bitiremeyince kendi oynayana ${entry} iade, hiç oynamayana iade yok (sohbetli masa)`, (await A.balance()) === a1 + entry && (await B.balance()) === b1, JSON.stringify([(await A.balance()) - a1, (await B.balance()) - b1]));
   check(`Çarli ${entry}: arkadaşla özel masa açılamaz`, (await err(A.call("createPrivateTable", { type, lang, name: A.name }))).code === "badRequest");
 }
 

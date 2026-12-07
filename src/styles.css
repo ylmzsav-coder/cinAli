@@ -1499,7 +1499,11 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .sub-note { font-size: 0.72rem; line-height: 1.35; margin: 6px 0; }
 .restore-btn { display: block; margin: 10px auto; }
 .age-gate { max-width: 420px; text-align: center; }
-.age-gate select { font-size: 1.1rem; padding: 8px 12px; border-radius: 10px; margin: 8px 0 12px; min-width: 160px; }
+.age-gate .year-pick { margin: 8px auto 12px; min-width: 170px; justify-content: center; font-size: 1.1rem; }
+.year-modal { width: min(520px, 94vw); }
+.year-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+@media (orientation: landscape) { .year-grid { grid-template-columns: repeat(6, 1fr); } }
+.year-opt { justify-content: center; text-align: center; padding: 8px 4px; font-size: 1.05rem; }
 /* Dar telefonlar (≤ 800 px yatay): üst çubuk sığsın */
 @media (max-width: 800px) {
   .okey .topbar { gap: 4px; }

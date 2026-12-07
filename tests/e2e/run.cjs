@@ -341,7 +341,9 @@ for (const tb of TABLES) {
     // Yeni oyuncu: giriş → yaş → Gizlilik Politikası ve Hizmet Şartları onayı → oyun
     await p.evaluate(() => { localStorage.removeItem("wordokey.birthYear"); localStorage.removeItem("wordokey.account"); localStorage.removeItem("wordokey.legalConsent"); sessionStorage.clear(); }); await p.reload(); await W(p, 500);
     await p.locator(".login-guest").tap(); await W(p, 300);
-    await p.locator(".age-gate select").selectOption("1990"); await p.locator(".age-gate .primary").tap(); await W(p, 300);
+    await p.locator(".age-gate .year-pick").tap(); await W(p, 200);
+    check("yaş sorusunda yıl listesi nefti yeşil pencerede açılır (telefonun siyah listesi değil)", (await p.locator(".age-gate select").count()) === 0 && (await p.locator(".year-modal .year-opt").count()) === 100 && (await p.locator(".year-modal").evaluate((e) => getComputedStyle(e).backgroundImage)).includes("rgb(36, 87, 59)"));
+    await p.locator(".year-modal .year-opt", { hasText: "1990" }).tap(); await W(p, 200); await p.locator(".age-gate .primary").tap(); await W(p, 300);
     const cg = p.locator(".consent-gate");
     const docs = await cg.locator(".consent-doc").allInnerTexts().catch(() => []);
     check("yaş sorusundan sonra onay paneli açılır: Gizlilik Politikası ve Hizmet Şartları", (await cg.count()) === 1 && docs.length === 2 && /Gizlilik Politikası/.test(docs[0]) && /Hizmet Şartları/.test(docs[1]) && (await p.locator(".hub-right").count()) === 0, docs.join(" | "));
