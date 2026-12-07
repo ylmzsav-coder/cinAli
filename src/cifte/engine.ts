@@ -1,0 +1,219 @@
+/**
+ * Çifte Telli: 4 kişilik eşleştirme oyunu (okey gibi çek-at).
+ *
+ * - 14 figür (7 hayvanın erkeği ve dişisi), her figürden 10 taş = 140 taş, 4 Tarzan (joker) = 144 taş.
+ * - Herkese 14 taş dağıtılır, ilk başlayana 15 (ilk sırasında taş çekmez, bir taş atar).
+ * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun (bir önceki) attığı son taşı alır,
+ *   sonra bir taş atar. Attıktan sonra ıstakasındaki 14 taş 7 çift (aynı hayvanın erkeği + dişisi)
+ *   oluyorsa kazanır. Tarzan her figürün yerine geçer; iki Tarzan da bir çift sayılır.
+ * - Deste biterse kimse kazanamaz: berabere, giriş ücretleri iade edilir.
+ */
+
+export const SPECIES = ["aslan", "koyun", "sigir", "tavuk", "geyik", "goril", "fil"] as const;
+export type Species = (typeof SPECIES)[number];
+export type Sex = "e" | "d";
+/** Figür kimliği: hayvan + cinsiyet (ör. "sigir-e" = boğa, "sigir-d" = inek). */
+export type FigId = `${Species}-${Sex}`;
+export const FIGURES: FigId[] = SPECIES.flatMap((s) => [`${s}-e`, `${s}-d`] as FigId[]);
+
+export const PER_FIGURE = 10;
+export const JOKERS = 4;
+export const HAND = 14;
+export const PLAYERS = 4;
+export const PAIRS_TO_WIN = HAND / 2;
+
+export interface CTile {
+  id: number;
+  /** null = Tarzan (joker) */
+  fig: FigId | null;
+}
+
+export interface CPlayer {
+  name: string;
+  bot: boolean;
+  rack: CTile[];
+}
+
+export interface CState {
+  v: 1;
+  seed: number;
+  players: CPlayer[];
+  deck: CTile[];
+  /** Her oyuncunun attığı taşlar (son atılan en sonda). */
+  discards: CTile[][];
+  current: number;
+  /** "draw": taş çekecek/alacak; "discard": taş atacak; "over": oyun bitti. */
+  phase: "draw" | "discard" | "over";
+  /** Kazanan oyuncu; null = berabere (deste bitti). */
+  winner?: number | null;
+  turns: number;
+}
+
+export const speciesOf = (f: FigId) => f.split("-")[0] as Species;
+export const sexOf = (f: FigId) => f.split("-")[1] as Sex;
+export const mateOf = (f: FigId): FigId => `${speciesOf(f)}-${sexOf(f) === "e" ? "d" : "e"}` as FigId;
+
+/** Basit, tekrarlanabilir rastgele sayı üreteci. */
+export function rng(seed: number) {
+  let a = seed >>> 0 || 1;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let x = Math.imul(a ^ (a >>> 15), 1 | a);
+    x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+    return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+export function createSet(): CTile[] {
+  const tiles: CTile[] = [];
+  let id = 0;
+  for (const f of FIGURES) for (let i = 0; i < PER_FIGURE; i++) tiles.push({ id: id++, fig: f });
+  for (let i = 0; i < JOKERS; i++) tiles.push({ id: id++, fig: null });
+  return tiles;
+}
+
+export function newCifte(names: string[], bots: boolean[], seed: number): CState {
+  const r = rng(seed);
+  const tiles = createSet();
+  for (let i = tiles.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+  }
+  const starter = Math.floor(r() * PLAYERS);
+  const players = names.map((name, i) => ({ name, bot: bots[i], rack: tiles.splice(0, HAND + (i === starter ? 1 : 0)) }));
+  return { v: 1, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "discard", turns: 0 };
+}
+
+/** Bir önceki (soldaki) oyuncu: sıra 0 → 1 → 2 → 3 yönünde döner. */
+export const prevOf = (i: number) => (i + PLAYERS - 1) % PLAYERS;
+export const nextOf = (i: number) => (i + 1) % PLAYERS;
+
+/** Istakadaki taşların çift sayımı: tamam çiftler, eşsiz taşlar ve Tarzan sayısı. */
+export function pairInfo(rack: CTile[]) {
+  const n = new Map<FigId, number>();
+  let jokers = 0;
+  for (const t of rack) {
+    if (t.fig === null) jokers++;
+    else n.set(t.fig, (n.get(t.fig) ?? 0) + 1);
+  }
+  let pairs = 0;
+  let single = 0;
+  for (const s of SPECIES) {
+    const e = n.get(`${s}-e`) ?? 0;
+    const d = n.get(`${s}-d`) ?? 0;
+    pairs += Math.min(e, d);
+    single += Math.abs(e - d);
+  }
+  return { pairs, single, jokers };
+}
+
+/** 14 taş 7 çift oluyor mu? Eşsiz her taşa bir Tarzan gerekir; artan Tarzanlar kendi aralarında çift olur. */
+export function isComplete(rack: CTile[]): boolean {
+  if (rack.length !== HAND) return false;
+  const { single, jokers } = pairInfo(rack);
+  return single <= jokers;
+}
+
+/** Tamamlanan çift sayısı (Tarzanlarla birlikte en iyi eşleşme). */
+export function pairCount(rack: CTile[]): number {
+  const { pairs, single, jokers } = pairInfo(rack);
+  const withJoker = Math.min(single, jokers);
+  return pairs + withJoker + Math.floor((jokers - withJoker) / 2);
+}
+
+export class CifteError extends Error {}
+
+const clone = (s: CState): CState => structuredClone(s);
+
+function endDraw(s: CState): CState {
+  s.phase = "over";
+  s.winner = null;
+  return s;
+}
+
+/** Desteden taş çeker. */
+export function drawTile(prev: CState): CState {
+  if (prev.phase !== "draw") throw new CifteError("notNow");
+  const s = clone(prev);
+  if (!s.deck.length) return endDraw(s);
+  s.players[s.current].rack.push(s.deck.pop()!);
+  s.phase = "discard";
+  return s;
+}
+
+/** Soldaki oyuncunun attığı son taşı alır. */
+export function takeDiscard(prev: CState): CState {
+  if (prev.phase !== "draw") throw new CifteError("notNow");
+  const pile = prev.discards[prevOf(prev.current)];
+  if (!pile.length) throw new CifteError("nothingToTake");
+  const s = clone(prev);
+  s.players[s.current].rack.push(s.discards[prevOf(s.current)].pop()!);
+  s.phase = "discard";
+  return s;
+}
+
+/** Taş atar; kalan 14 taş 7 çiftse oyuncu kazanır, değilse sıra sağdakine geçer. */
+export function discardTile(prev: CState, tileId: number): CState {
+  if (prev.phase !== "discard") throw new CifteError("drawFirst");
+  const s = clone(prev);
+  const p = s.players[s.current];
+  const k = p.rack.findIndex((t) => t.id === tileId);
+  if (k < 0) throw new CifteError("noTile");
+  const [t] = p.rack.splice(k, 1);
+  s.discards[s.current].push(t);
+  if (isComplete(p.rack)) {
+    s.phase = "over";
+    s.winner = s.current;
+    return s;
+  }
+  s.current = nextOf(s.current);
+  s.turns++;
+  s.phase = "draw";
+  // Sıradaki oyuncu çekemiyor ve alacak taş da işine yaramıyorsa oyun deste bitince biter
+  if (!s.deck.length && !s.discards[prevOf(s.current)].length) return endDraw(s);
+  return s;
+}
+
+// ---- Bilgisayar ----
+
+/** Bu taş ıstakaya girince eşsiz taş sayısı azalıyor mu (çift tamamlıyor mu)? */
+export function helps(rack: CTile[], t: CTile): boolean {
+  if (t.fig === null) return true;
+  return pairCount(rack.concat(t)) > pairCount(rack);
+}
+
+/** Atılacak taş: Tarzan atılmaz; eşsiz taşlardan, eşi en çok tükenmiş (masada en çok atılmış) olan. */
+export function discardChoice(s: CState, i = s.current, r: () => number = Math.random): number {
+  const rack = s.players[i].rack;
+  const seen = new Map<FigId, number>();
+  for (const pile of s.discards) for (const t of pile) if (t.fig) seen.set(t.fig, (seen.get(t.fig) ?? 0) + 1);
+  let best: CTile | null = null;
+  let bestScore = -Infinity;
+  for (const t of rack) {
+    if (t.fig === null) continue;
+    const rest = rack.filter((x) => x.id !== t.id);
+    // Atınca çift sayısı düşmüyorsa iyi aday; eşi masada çok görülmüşse daha da iyi
+    const score = pairCount(rest) * 10 + (seen.get(mateOf(t.fig)) ?? 0) + r() * 0.5;
+    if (score > bestScore) { bestScore = score; best = t; }
+  }
+  return (best ?? rack[rack.length - 1]).id;
+}
+
+/** Bilgisayar hamlesi: işine yarıyorsa soldakinin taşını alır, yoksa çeker; sonra bir taş atar. */
+export function botStep(s: CState, r: () => number = Math.random): CState {
+  if (s.phase === "over") return s;
+  if (s.phase === "draw") {
+    const pile = s.discards[prevOf(s.current)];
+    const top = pile[pile.length - 1];
+    // Bazen fırsatı kaçırır (oyun hep bilgisayara gitmesin)
+    if (top && helps(s.players[s.current].rack, top) && r() < 0.85) return takeDiscard(s);
+    if (s.deck.length) return drawTile(s);
+    if (top) return takeDiscard(s);
+    return endDraw(clone(s));
+  }
+  return discardTile(s, discardChoice(s, s.current, r));
+}
+
+/** Süre/çıkış durumunda insan oyuncu için otomatik hamle. */
+export const autoStep = (s: CState) => botStep(s, () => 0.99);

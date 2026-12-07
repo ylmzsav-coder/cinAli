@@ -3,6 +3,12 @@
 /** Kelime Düellosu: giriş ücreti, birinciye ödül ve hamle süresi (saat). */
 export const DUEL_ENTRY = 100;
 export const DUEL_PRIZE = 200;
+/** Çifte Telli masaları (4 kişilik): giriş → birinciye ödül. */
+export const CIFTE_STAKES: readonly { entry: number; prize: number }[] = [
+  { entry: 100, prize: 400 },
+  { entry: 250, prize: 1000 },
+  { entry: 500, prize: 2000 },
+];
 /** Kelime Düellosu masaları: giriş → birinciye ödül. */
 export const DUEL_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 100, prize: 200 },

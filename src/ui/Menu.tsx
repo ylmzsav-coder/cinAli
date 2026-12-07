@@ -1,5 +1,6 @@
 import { BACK_EVENT } from "../backButton";
-import { DUEL_STAKES } from "../economy/config";
+import { CIFTE_STAKES, DUEL_STAKES } from "../economy/config";
+import { cifteWaiting } from "./CifteTelli";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -48,6 +49,7 @@ interface HubProps {
   onDuel: () => void;
   /** Yarım kalan düello var: düğmede "Devam et" etiketi. */
   duelWaiting?: boolean;
+  onCifte: () => void;
   /** Biten düellolar listesinden aynı rakibe yeni oyun. */
   /** Aktif oyunlarım: yarım düellolar ve birini açma. */
   activeDuels?: SavedGame[];
@@ -78,7 +80,7 @@ function PlayerIcon() {
   );
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
@@ -94,7 +96,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
     return () => clearInterval(id);
   }, []);
   void turnTick;
-  const [newGameSoon, setNewGameSoon] = useState(false);
   const myTurns = settings.notify === false ? 0 : duelsMyTurnCount(activeDuels ?? []);
   const [ozelOpen, setOzelOpen] = useState(false);
   const [sosyeteOpen, setSosyeteOpen] = useState(false);
@@ -320,21 +321,13 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
               </button>
-              {/* Sağdaki yer: yakında eklenecek yeni oyunun düğmesi */}
-              <button type="button" className="big newgame-hub caylak-hub" onClick={() => setNewGameSoon(true)}>
-                <span>🎮 {t("newGameTitle")}</span>
-                <span className="sosyete-tags"><small className="pro-tag newgame-tag">⏳ {t("soon")}</small></span>
+              {/* Sağda: Çifte Telli (4 kişilik eşleştirme oyunu) */}
+              <button type="button" className="big newgame-hub cifte-hub caylak-hub" onClick={onCifte}>
+                <span>💞 {t("ctTitle")}</span>
+                <span className="caylak-sub">{t("entry")} <Chips amount={CIFTE_STAKES[0].entry} /> – <Chips amount={CIFTE_STAKES[CIFTE_STAKES.length - 1].entry} /></span>
+                <span className="sosyete-tags"><small className="pro-tag newgame-tag">{cifteWaiting() ? `▶ ${t("duelContinue")}` : `👥 ${t("ctFourPlayers")}`}</small></span>
               </button>
           </div>
-          {newGameSoon && (
-            <div className="modal-bg" onClick={() => setNewGameSoon(false)}>
-              <div className="modal newgame-soon" role="dialog" aria-label={t("newGameTitle")} onClick={(e) => e.stopPropagation()}>
-                <h3>🎮 {t("newGameTitle")}</h3>
-                <p>{t("newGameSoon")}</p>
-                <div className="modal-actions"><button type="button" className="primary" onClick={() => setNewGameSoon(false)}>{t("close")}</button></div>
-              </div>
-            </div>
-          )}
           {invite && onJoinInvite && (
             <div className="modal-bg">
               <div className="modal invite-modal" role="alertdialog" aria-label={t("inviteTitle")}>

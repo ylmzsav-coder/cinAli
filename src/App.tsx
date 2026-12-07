@@ -15,6 +15,7 @@ import { botNames, setUiLang, t } from "./i18n";
 import { SavedGame, Settings, loadGame, loadParkedDuels, loadSettings, parkDuel, saveGame, unparkDuel, saveSettings } from "./storage";
 import { Game } from "./ui/Game";
 import { DuelSetup, Hub, Practice } from "./ui/Menu";
+import { CifteTelli } from "./ui/CifteTelli";
 import { newDuel } from "./game/duel";
 import { onDuelNotificationTap, syncDuelNotifications } from "./duelNotify";
 import { DUEL_STAKES, DUEL_PRIZE } from "./economy/config";
@@ -35,7 +36,7 @@ import { startHeartbeat } from "./online/social";
 import { Shop } from "./ui/Shop";
 import { Tables } from "./ui/Tables";
 
-type Screen = "hub" | "practice" | "duel" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
+type Screen = "hub" | "practice" | "duel" | "cifte" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
 
 const paidGames = new Set<number>();
 
@@ -554,6 +555,8 @@ export function App() {
           onBack={() => setScreen("hub")}
         />
       );
+    case "cifte":
+      return <CifteTelli settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "duel":
       return (
         <DuelSetup
@@ -626,6 +629,7 @@ export function App() {
       onTwo={playTwo}
       onPractice={() => setScreen("practice")}
       onDuel={openDuel}
+      onCifte={() => setScreen("cifte")}
       duelWaiting={loadParkedDuels().length > 0 || (!!saved?.state.duel && saved.state.phase !== "gameOver")}
       activeDuels={[...(saved?.state.duel && saved.state.phase !== "gameOver" ? [saved] : []), ...loadParkedDuels()]}
       onShop={() => { setShopBack("hub"); setScreen("shop"); }}
