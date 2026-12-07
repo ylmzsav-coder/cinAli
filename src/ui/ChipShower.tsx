@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
  * Kazanana çip yağmuru: kaybeden oyuncuların yerinden kazananın ödül yazısına doğru
  * altın çipler kavis çizerek uçar. Hareket azaltma tercihi açıksa gösterilmez.
  */
-export function ChipShower({ target, onDone }: { target: string; onDone?: () => void }) {
+export function ChipShower({ target, onDone, from = ".opp, .topbar-center .name-btn" }: { target: string; onDone?: () => void; from?: string }) {
   const layer = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = layer.current;
@@ -23,7 +23,7 @@ export function ChipShower({ target, onDone }: { target: string; onDone?: () => 
       const tr = tEl?.getBoundingClientRect();
       // Hedef Kumbara simgesiyse çipler üstteki para deliğine düşer
       const to = tr ? (tEl?.classList.contains("kumbara-icon") ? { x: tr.left + tr.width / 2, y: tr.top + tr.height * 0.32 } : center(tr)) : { x: innerWidth / 2, y: innerHeight / 2 };
-      const srcEls = [...document.querySelectorAll(".opp, .topbar-center .name-btn")];
+      const srcEls = [...document.querySelectorAll(from)];
       const sources = srcEls.length ? srcEls.map((e) => center(e.getBoundingClientRect())) : [{ x: innerWidth / 2, y: 0 }];
       const PER = Math.max(8, Math.round(30 / sources.length));
       let last = 0;

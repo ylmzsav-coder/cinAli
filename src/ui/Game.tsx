@@ -391,7 +391,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const w = useWallet();
   const playBalanceRef = useRef<number | null>(null);
   if (state.phase === "draw" || state.phase === "play") playBalanceRef.current = w.balance;
-  const winKumbara = state.phase === "gameOver" && !carry && !!tableName && !!payout && payout > 0 && gameWinners(state).includes(ME);
+  // Kazanan: düelloda oyunun sonucu, Word Okey'de en çok el kazanan(lar)
+  const iWon = state.duel ? state.lastResult?.winner === ME : gameWinners(state).includes(ME);
+  const winKumbara = state.phase === "gameOver" && !carry && !!tableName && !!payout && payout > 0 && iWon;
   // Oyun bitince 5 sn sayaç: masadan ayrılmazsa aynı masada yeni oyun başlar
   const autoNext = state.phase === "gameOver" && !state.duel ? (carry ? carry.onReplay : onContinue) : undefined;
   const [autoLeft, setAutoLeft] = useState<number | null>(null);
@@ -416,7 +418,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const [shownPayout, setShownPayout] = useState<number | null>(null);
   const showeredRef = useRef<number | null>(null);
   useEffect(() => {
-    if (state.phase !== "gameOver" || !payout || payout <= 0 || !gameWinners(state).includes(ME)) return;
+    if (state.phase !== "gameOver" || !payout || payout <= 0 || !iWon) return;
     if (showeredRef.current === state.seed) return;
     showeredRef.current = state.seed;
     setShower(true);
@@ -1488,7 +1490,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                 {result?.pairWin && <div className="banner">{t("pairBanner")}</div>}
               </div>
             )}
-            {duel && handOver && result && <DuelResult state={state} payout={payout} />}
+            {duel && handOver && result && <DuelResult state={state} payout={winKumbara ? undefined : payout} hideTitle={winKumbara} />}
             {!duel && !winKumbara && handOver && result && (
               <>
                 <h3>
@@ -1581,7 +1583,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 }
 
 /** Kelime Düellosu sonucu / ara skor: oyuncuların kelime sayısı, en değerli kelimesi ve toplam puanı. */
-function DuelResult({ state, payout }: { state: GameState; payout?: number }) {
+function DuelResult({ state, payout, hideTitle }: { state: GameState; payout?: number; hideTitle?: boolean }) {
   const over = state.phase === "gameOver";
   const r = state.lastResult;
   const best = (i: number) => {
@@ -1591,7 +1593,7 @@ function DuelResult({ state, payout }: { state: GameState; payout?: number }) {
   };
   return (
     <>
-      {over && r && (
+      {over && r && !hideTitle && (
         <h3 className="duel-title">{r.winner === null ? `🤝 ${t("duelTieTitle")}` : `🏆 ${t("duelWinTitle", { name: state.players[r.winner].name })}`}</h3>
       )}
       {over && !!payout && <p className="duel-payout">🪙 {r?.winner === 0 ? t("duelPrizeWon", { n: payout.toLocaleString() }) : t("duelRefund", { n: payout.toLocaleString() })}</p>}

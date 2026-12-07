@@ -13,6 +13,7 @@ import type { Settings } from "../storage";
 import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
 import { TwoHeartsIcon } from "./TwoHearts";
+import { WinKumbara } from "./WinKumbara";
 import { SitFriendChoices } from "./Lobby";
 
 const ME = 0;
@@ -487,9 +488,11 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
       {over && (
         <div className="modal-bg">
           <div className="modal ct-over" role="dialog">
-            <h3>{w === ME ? `🎉 ${t("ctWin")}` : w === null ? `🤝 ${t("ctDrawn")}` : <><TwoHeartsIcon /> {t("ctLost", { name: state.players[w].name })}</>}</h3>
+            {/* Kazanınca Word Okey'deki gibi: çipler rakiplerden uçup Kumbara'ya düşer */}
+            {w === ME && saved.settled && (saved.payout ?? 0) > 0 ? <WinKumbara prize={saved.payout!} from=".ct-seat" sound={sound} vibration={settings.vibration !== false} />
+              : <h3>{w === ME ? `🎉 ${t("ctWin")}` : w === null ? `🤝 ${t("ctDrawn")}` : <><TwoHeartsIcon /> {t("ctLost", { name: state.players[w].name })}</>}</h3>}
             {w !== null && <div className="ct-win-rack">{sortRack(state.players[w].rack).map((x) => <FigTile key={x.id} tile={x} small />)}</div>}
-            <p>{w === ME ? <>+<Chips amount={saved.prize} /></> : w === null ? <>{t("ctRefund")} <Chips amount={saved.entry} /></> : t("ctLostChips", { n: saved.entry.toLocaleString() })}</p>
+            {w !== ME && <p>{w === null ? <>{t("ctRefund")} <Chips amount={saved.entry} /></> : t("ctLostChips", { n: saved.entry.toLocaleString() })}</p>}
             <div className="modal-actions">
               <button type="button" className="primary ct-again" onClick={() => start(saved.entry)}>{t("ctAgain")}</button>
               <button type="button" onClick={() => { save(null); onBack(); }}>{t("ctMenu")}</button>
