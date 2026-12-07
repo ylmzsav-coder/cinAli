@@ -370,13 +370,6 @@ export function App() {
     startGame(settings, tb);
   };
 
-  /** Kelime Düellosu: oyundan çıkınca oyun silinmez, kenara alınır. */
-  const suspendDuel = () => {
-    if (saved?.state.duel && saved.state.phase !== "gameOver") parkDuel(saved);
-    setSaved(null);
-    saveGame(null);
-    setScreen("hub");
-  };
   /**
    * Düello odasına giriş: aynı anda tek düello oynanır. Yarım kalan düello varsa doğrudan kaldığı
    * yerden açılır; yoksa düello odası (yeni oyun) açılır. (Eski sürümde birden çok düello kenara
@@ -598,7 +591,6 @@ export function App() {
             onContinue={saved.carry ? undefined : continueGame}
             carry={saved.carry ? { entry: activeTable?.entry ?? 0, onReplay: replayCarry, onLeave: leaveCarry } : undefined}
             onLeave={finishGame}
-            onSuspend={saved.state.duel ? suspendDuel : undefined}
             onShop={saved.state.duel ? undefined : () => { setShopBack("game"); setScreen("shop"); }}
             tableName={saved.state.duel ? `⚔️ ${t("duelTitle")}` : activeTable ? t(`table_${activeTable.id}` as "table_caylak") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
             payout={saved.payout}
