@@ -4,6 +4,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { CState, CTile, FigId, PAIRS_TO_WIN, SPECIES, botStep, discardTile, drawTile, newCifte, pairCount, prevOf, speciesOf, sexOf, takeDiscard } from "../cifte/engine";
+import { FigArt } from "../cifte/art";
 import { CIFTE_STAKES } from "../economy/config";
 import { wallet } from "../economy/wallet";
 import { botNames, t, tk } from "../i18n";
@@ -25,29 +26,19 @@ export const loadCifte = (): Saved | null => { const s = read<Saved>(SAVE_KEY); 
 /** Ana menü için: yarım kalan Çifte Telli oyunu var mı? */
 export const cifteWaiting = () => { const s = loadCifte(); return !!s && s.state.phase !== "over"; };
 
-/** Figür resimleri: dosyası eklenen figürler (public/cifte/<figür>.png). Boşsa geçici çizim gösterilir. */
-const IMAGES = new Set<string>([]);
-const SPECIES_COLOR: Record<string, string> = {
-  tarzan: "#6d4c41", aslan: "#e0a030", koyun: "#9e9e9e", sigir: "#8d6e63", tavuk: "#e53935", geyik: "#a1662f", goril: "#455a64", fil: "#78909c",
-};
-
 /** Taş üzerindeki ad: erkek/dişi ayrımı yazılmaz (ör. iki gorilde de GORİL). */
 export const figName = (f: FigId | null) => tk(f ? `ctFig_${f}` : "ctFig_tarzan");
 
 export function FigTile({ tile, selected, onClick, small }: { tile: CTile; selected?: boolean; onClick?: () => void; small?: boolean }) {
   const f = tile.fig;
-  const img = IMAGES.has(f ?? "tarzan") ? `${import.meta.env.BASE_URL}cifte/${f ?? "tarzan"}.png` : null;
-  const color = f ? SPECIES_COLOR[speciesOf(f)] : "#f9a825";
   const name = figName(f);
   return (
     <button type="button" className={`ct-tile ${selected ? "sel" : ""} ${small ? "small" : ""} ${f ? "" : "joker"}`} onClick={onClick} aria-label={name} aria-pressed={selected}>
       <span className="ct-art">
-        {img ? <img src={img} alt="" draggable={false} /> : (
-          // Geçici özgün çizim: hayvanın rengi, adının baş harfi ve cinsiyet işareti
+        {f ? <FigArt fig={f} /> : (
           <svg viewBox="0 0 40 40" aria-hidden>
-            <circle cx="20" cy="20" r="17" fill={color} stroke="#0003" strokeWidth="2" />
-            <text x="20" y="26" textAnchor="middle" fontSize="17" fontWeight="900" fill="#fff">{f ? name.slice(0, 1) : "★"}</text>
-            {f && <text x="33" y="11" textAnchor="middle" fontSize="11" fontWeight="900" fill={sexOf(f) === "e" ? "#1565c0" : "#c2185b"}>{sexOf(f) === "e" ? "♂" : "♀"}</text>}
+            <circle cx="20" cy="20" r="17" fill="#f9a825" stroke="#0003" strokeWidth="2" />
+            <text x="20" y="26" textAnchor="middle" fontSize="17" fontWeight="900" fill="#fff">★</text>
           </svg>
         )}
       </span>
