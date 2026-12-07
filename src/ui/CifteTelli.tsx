@@ -12,6 +12,7 @@ import { tileSound } from "../feedback";
 import type { Settings } from "../storage";
 import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
+import { SitFriendChoices } from "./Lobby";
 
 const ME = 0;
 const SAVE_KEY = "wordokey.cifte";
@@ -143,6 +144,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
   const [entry, setEntry] = useState(() => read<number>(STAKE_KEY) ?? CIFTE_STAKES[0].entry);
   const [intro, setIntro] = useState(() => read<string>(INTRO_KEY) !== "1");
   const [introHide, setIntroHide] = useState(false);
+  const [friendSoon, setFriendSoon] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   // Istaka yuvaları (taş kimlikleri; null = boş yuva)
   const [slots, setSlots] = useState<Slots>([]);
@@ -242,18 +244,18 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
-              <div className="duel-stakes" role="radiogroup" aria-label={t("entry")}>
+              <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
                 {CIFTE_STAKES.map((x) => (
-                  <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={`duel-stake ${entry === x.entry ? "on" : ""}`} onClick={() => { setEntry(x.entry); write(STAKE_KEY, x.entry); }}>
-                    <span>{t("entry")} <Chips amount={x.entry} /></span>
-                    <span>→ {t("toWinner")} <Chips amount={x.prize} /></span>
+                  <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => { setEntry(x.entry); write(STAKE_KEY, x.entry); }}>
+                    <span><Chips amount={x.entry} /></span>
+                    <span className="room-stake-arrow">→ <Chips amount={x.prize} /></span>
                   </button>
                 ))}
               </div>
-              <div className="two-choices ct-choices">
-                <button type="button" className="ct-rules-btn" onClick={() => setIntro(true)}>📖 {t("ctRules")}</button>
-                <button type="button" className="duel-bot ct-start" onClick={() => start()}>🤖 {t("tpBot")}</button>
-              </div>
+              {/* Otur: çevrimiçi eşleşme açılana kadar bilgisayarlarla başlar */}
+              <SitFriendChoices onSit={() => start()} onFriend={() => setFriendSoon(true)} note={t("soon")} friendSoon />
+              {friendSoon && <p className="duel-soon">{t("duelFriendSoon")}</p>}
+              <button type="button" className="link ct-rules-link" onClick={() => setIntro(true)}>📖 {t("ctRules")}</button>
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t("ctForfeited")}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
             </div>

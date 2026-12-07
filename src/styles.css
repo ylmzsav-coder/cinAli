@@ -2374,8 +2374,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-msg { position: fixed; left: 50%; bottom: 46%; transform: translateX(-50%); z-index: 50; background: rgba(0, 0, 0, 0.82); padding: 8px 14px; border-radius: 12px; font-weight: 700; max-width: 90vw; text-align: center; }
 .modal.ct-over { text-align: center; width: min(560px, 94vw); }
 .ct-win-rack { display: flex; flex-wrap: wrap; justify-content: center; gap: 3px; margin: 8px 0; }
-.ct-lobby .ct-choices { grid-template-columns: 1fr 1fr !important; }
-.ct-lobby .ct-rules-btn { background: linear-gradient(#6b8e3f, #3d5c22); color: #fff; border-color: #b5d17a; }
+.ct-lobby .ct-rules-link { display: block; margin: 8px auto 0; color: #ffe082; font-weight: 700; }
 
 /* Ana menü alt bilgisi tek satır: dar ekranda yazı küçülür, alt satıra düşmez */
 @media (orientation: landscape) {
