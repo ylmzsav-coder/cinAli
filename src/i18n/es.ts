@@ -201,7 +201,7 @@ const es: Messages = {
   wordNumOceanTitle: "Océanos",
   wordNumOcean16: "Exactamente 16 → valor raíz 7 ({n} nombres)",
   wordNumOcean17: "Exactamente 17 → valor raíz 8 ({n} nombres)",
-  wordNumFacebook: "MI PÁGINA DE FACEBOOK",
+  wordNumFacebook: "FACEBOOK",
   wordNumSpaceNote: "Nota: la probabilidad de que las seis palabras del espacio tengan el mismo valor raíz es de 1 entre 59.049 (aprox. 0,0017 %); que las seis sumen exactamente 16, de aprox. 1 entre 400.000.",
   wordNumWord: "Palabra",
   wordNumStrokes: "Trazos",
