@@ -352,6 +352,7 @@ const fr: Messages = {
   soon: "Bientôt",
   freeChips: "Jetons gratuits",
   watchAd: "Regarder une pub",
+  watchEarn: "REGARDE & GAGNE",
   adDesc: "+{n} jetons · encore {left} aujourd'hui",
   watch: "Regarder",
   adPlaying: "Publicité en cours…",

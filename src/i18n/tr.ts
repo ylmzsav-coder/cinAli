@@ -355,6 +355,7 @@ const tr = {
   soon: "Yakında",
   freeChips: "Bedava çip",
   watchAd: "Reklam izle",
+  watchEarn: "İZLE KAZAN",
   adDesc: "+{n} çip · bugün {left} hakkınız kaldı",
   watch: "İzle",
   adPlaying: "Reklam oynuyor…",

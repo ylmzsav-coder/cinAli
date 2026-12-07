@@ -352,6 +352,7 @@ const de: Messages = {
   soon: "Bald verfügbar",
   freeChips: "Gratis-Chips",
   watchAd: "Werbung ansehen",
+  watchEarn: "ANSEHEN & GEWINNEN",
   adDesc: "+{n} Chips · heute noch {left}×",
   watch: "Ansehen",
   adPlaying: "Werbung läuft…",

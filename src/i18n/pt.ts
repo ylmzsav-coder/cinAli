@@ -352,6 +352,7 @@ const pt: Messages = {
   soon: "Em breve",
   freeChips: "Fichas grátis",
   watchAd: "Assistir anúncio",
+  watchEarn: "ASSISTA E GANHE",
   adDesc: "+{n} fichas · restam {left} hoje",
   watch: "Assistir",
   adPlaying: "Anúncio em andamento…",

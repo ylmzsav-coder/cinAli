@@ -352,6 +352,7 @@ const es: Messages = {
   soon: "Próximamente",
   freeChips: "Fichas gratis",
   watchAd: "Ver anuncio",
+  watchEarn: "MIRA Y GANA",
   adDesc: "+{n} fichas · te quedan {left} hoy",
   watch: "Ver",
   adPlaying: "Reproduciendo anuncio…",

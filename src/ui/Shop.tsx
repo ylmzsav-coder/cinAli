@@ -1,10 +1,10 @@
 import { GiftShop } from "./Gifts";
 import { useState } from "react";
-import { CHIP_PACKS, TEST_MODE, adsAvailable, buyPack, packSaving, purchasesAvailable, restorePurchases, showRewardedAd } from "../economy/store";
+import { CHIP_PACKS, TEST_MODE, buyPack, packSaving, purchasesAvailable, restorePurchases } from "../economy/store";
 import { PurchaseConsent } from "./Terms";
 import { salesConsented } from "../terms";
 import { useWallet } from "../economy/useWallet";
-import { AD_REWARD, wallet } from "../economy/wallet";
+import { wallet } from "../economy/wallet";
 import { errorText, t } from "../i18n";
 import { KumbaraIcon } from "./Kumbara";
 import { Chips } from "./Chips";
@@ -13,7 +13,6 @@ export function Shop({ onBack, notice }: { onBack: () => void; notice?: string |
   const w = useWallet();
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
-  const adsLeft = wallet.adsLeftToday();
   const [consent, setConsent] = useState(salesConsented);
   const restore = async () => {
     setBusy("restore");
@@ -36,21 +35,6 @@ export function Shop({ onBack, notice }: { onBack: () => void; notice?: string |
       const chips = await buyPack(pack);
       await wallet.purchase(chips, productId);
       setMsg(t("purchased", { n: chips }));
-    } catch (e) {
-      setMsg(errorText(e));
-    } finally {
-      setBusy(null);
-    }
-  };
-
-  const watchAd = async () => {
-    setBusy("ad");
-    setMsg(null);
-    try {
-      if (await showRewardedAd()) {
-        await wallet.rewardAd();
-        setMsg(t("adRewarded", { n: AD_REWARD }));
-      }
     } catch (e) {
       setMsg(errorText(e));
     } finally {
@@ -94,18 +78,6 @@ export function Shop({ onBack, notice }: { onBack: () => void; notice?: string |
 
       <GiftShop />
 
-      <h2>{t("freeChips")}</h2>
-      <div className="free">
-        <div className="free-row">
-          <div>
-            <b>{t("watchAd")}</b>
-            <div className="muted small">{t("adDesc", { n: AD_REWARD, left: Math.max(0, adsLeft) })}</div>
-          </div>
-          <button type="button" disabled={!adsAvailable() || adsLeft <= 0 || !!busy} onClick={watchAd}>
-            {busy === "ad" ? t("adPlaying") : adsAvailable() ? t("watch") : t("soon")}
-          </button>
-        </div>
-      </div>
       <p className="muted small legal">{t("legalLong")}</p>
     </div>
   );

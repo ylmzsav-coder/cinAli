@@ -352,6 +352,7 @@ const en: Messages = {
   soon: "Coming soon",
   freeChips: "Free chips",
   watchAd: "Watch an ad",
+  watchEarn: "WATCH & WIN",
   adDesc: "+{n} chips · {left} left today",
   watch: "Watch",
   adPlaying: "Ad playing…",

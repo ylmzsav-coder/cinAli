@@ -352,6 +352,7 @@ const it: Messages = {
   soon: "Presto",
   freeChips: "Fiches gratis",
   watchAd: "Guarda una pubblicità",
+  watchEarn: "GUARDA E VINCI",
   adDesc: "+{n} fiches · ancora {left} oggi",
   watch: "Guarda",
   adPlaying: "Pubblicità in corso…",
