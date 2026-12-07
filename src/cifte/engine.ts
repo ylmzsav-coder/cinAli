@@ -1,7 +1,7 @@
 /**
  * Çifte Telli: 4 kişilik eşleştirme oyunu (okey gibi çek-at).
  *
- * - 14 figür (7 hayvanın erkeği ve dişisi), her figürden 10 taş = 140 taş, 4 Tarzan (joker) = 144 taş.
+ * - 14 figür (7 hayvanın erkeği ve dişisi), her figürden 8 taş = 112 taş, 2 Tarzan (joker) = 114 taş.
  * - Herkese 14 taş dağıtılır, ilk başlayana 15 (ilk sırasında taş çekmez, bir taş atar).
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun (bir önceki) attığı son taşı alır,
  *   sonra bir taş atar. Attıktan sonra ıstakasındaki 14 taş 7 çift (aynı hayvanın erkeği + dişisi)
@@ -16,8 +16,8 @@ export type Sex = "e" | "d";
 export type FigId = `${Species}-${Sex}`;
 export const FIGURES: FigId[] = SPECIES.flatMap((s) => [`${s}-e`, `${s}-d`] as FigId[]);
 
-export const PER_FIGURE = 10;
-export const JOKERS = 4;
+export const PER_FIGURE = 8;
+export const JOKERS = 2;
 export const HAND = 14;
 export const PLAYERS = 4;
 export const PAIRS_TO_WIN = HAND / 2;

@@ -6,17 +6,17 @@ const tiles = (figs: (FigId | null)[]): CTile[] => figs.map((fig, id) => ({ id, 
 const count = (s: ReturnType<typeof newCifte>) => s.deck.length + s.players.reduce((n, p) => n + p.rack.length, 0) + s.discards.reduce((n, d) => n + d.length, 0);
 
 describe("Çifte Telli", () => {
-  it("144 taş: 14 figürden 10'ar, 4 Tarzan; herkese 14, başlayana 15", () => {
+  it("114 taş: 14 figürden 8'er, 2 Tarzan; herkese 14, başlayana 15", () => {
     const set = createSet();
-    expect(set.length).toBe(144);
+    expect(set.length).toBe(114);
     expect(FIGURES.length).toBe(14);
-    for (const f of FIGURES) expect(set.filter((t) => t.fig === f).length).toBe(10);
-    expect(set.filter((t) => t.fig === null).length).toBe(4);
+    for (const f of FIGURES) expect(set.filter((t) => t.fig === f).length).toBe(8);
+    expect(set.filter((t) => t.fig === null).length).toBe(2);
     const s = newCifte(["A", "B", "C", "D"], [false, true, true, true], 7);
     expect(s.players.map((p) => p.rack.length).sort()).toEqual([14, 14, 14, 15]);
     expect(s.players[s.current].rack.length).toBe(15);
     expect(s.phase).toBe("discard");
-    expect(count(s)).toBe(144);
+    expect(count(s)).toBe(114);
   });
 
   it("7 çift: erkek + dişi; Tarzan her figürün yerine geçer, iki Tarzan da çift", () => {
@@ -53,7 +53,7 @@ describe("Çifte Telli", () => {
     s = drawTile(s);
     expect(s.deck.length).toBe(deck - 1);
     expect(s.players[c].rack.length).toBe(15);
-    expect(count(s)).toBe(144);
+    expect(count(s)).toBe(114);
   });
 
   it("taşı atınca 7 çift tamamlanan kazanır", () => {
@@ -80,7 +80,7 @@ describe("Çifte Telli", () => {
     for (let seed = 1; seed <= 30; seed++) {
       let s = newCifte(["A", "B", "C", "D"], [true, true, true, true], seed);
       let k = 0;
-      while (s.phase !== "over" && k++ < 3000) { s = botStep(s); expect(count(s)).toBe(144); }
+      while (s.phase !== "over" && k++ < 3000) { s = botStep(s); expect(count(s)).toBe(114); }
       expect(s.phase).toBe("over");
       if (s.winner != null) expect(isComplete(s.players[s.winner].rack)).toBe(true);
     }
