@@ -4,7 +4,7 @@ import { BACK_EVENT, setupBackButton } from "./backButton";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { doc, getDoc, onSnapshot } from "firebase/firestore";
 import { PLAYERS_PER_TABLE, TableConfig, noWinnerGame, payout, rateAllows, tableById, turnSecondsFor, winnerPrize } from "./economy/tables";
-import { TABLE_TURN_SECONDS } from "./economy/config";
+import { DUEL_TURN_SECONDS, TABLE_TURN_SECONDS } from "./economy/config";
 import { isOwner, wallet } from "./economy/wallet";
 import { Dictionary } from "./game/dictionary";
 import { GAME_HANDS, GameState, colorWinsOf, newGame, gameWinners } from "./game/engine";
@@ -593,7 +593,7 @@ export function App() {
             state={saved.state}
             level={saved.settings.level}
             speed={settings.speed}
-            turnSeconds={saved.state.duel ? 0 : activeTable ? turnSecondsFor(activeTable) : TABLE_TURN_SECONDS}
+            turnSeconds={saved.state.duel ? DUEL_TURN_SECONDS : activeTable ? turnSecondsFor(activeTable) : TABLE_TURN_SECONDS}
             sound={settings.sound}
             vibration={settings.vibration}
             chatEnabled={settings.chat}

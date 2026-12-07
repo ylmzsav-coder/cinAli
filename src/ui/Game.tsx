@@ -442,7 +442,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const active = state.phase === "draw" || state.phase === "play";
   const timerOn = turnSeconds > 0 && active && !tutorial;
   // Sıra her el ve her atılan taşla değişir
-  const turnKey = `${state.handNo}:${state.current}:${state.discards.reduce((n, d) => n + d.length, 0)}`;
+  // Düelloda sıra, sayılan turla değişir (rakibin taşını almak sayacı sıfırlamasın)
+  const turnKey = state.duel ? `d:${state.current}:${(state.turnsDone ?? []).join(",")}` : `${state.handNo}:${state.current}:${state.discards.reduce((n, d) => n + d.length, 0)}`;
   // Son tarih, ait olduğu turla birlikte tutulur: tur değiştiği ilk anda
   // eski (geçmiş) son tarih yüzünden yanlışlıkla süre dolmuş sayılmaz.
   const [timer, setTimer] = useState<{ key: string; at: number }>({ key: "", at: 0 });
@@ -603,7 +604,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     firedRef.current = turnKey;
     setJokerPrompt(null);
     setSelected([]);
-    onChange(timeoutMove(state, groupKeepIds));
+    // Düello: süre dolunca sistem taş çekip bir taş atar (işlek yaptıysa sırayı bitirir)
+    onChange(state.duel ? duelAutoMove(state) : timeoutMove(state, groupKeepIds));
     setMessage(null);
   });
 

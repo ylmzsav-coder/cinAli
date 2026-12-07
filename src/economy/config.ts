@@ -4,6 +4,8 @@
 export const DUEL_ENTRY = 100;
 export const DUEL_PRIZE = 200;
 export const DUEL_MOVE_HOURS = 36;
+/** Kelime Düellosu: masadayken her hamle için sayaç (saniye). */
+export const DUEL_TURN_SECONDS = 57;
 
 /** Hamle süresi (saniye): bütün masalarda ve Pratik'te 47 sn. */
 export const TABLE_TURN_SECONDS = 47;
