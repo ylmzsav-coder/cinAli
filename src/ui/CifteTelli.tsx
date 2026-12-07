@@ -96,7 +96,7 @@ function sortRack(rack: CTile[]): CTile[] {
 }
 
 /** Istaka yuvası sayısı: iki sıra × 8 (en çok 15 taş; boş yuvalar oyuncunun istediği gibi dizmesi için). */
-export const RACK_SLOTS = 16;
+export const RACK_SLOTS = 18; // 9 sütun × 2 sıra (Diz ve At ıstakanın üstünde, destenin yanında)
 type Slots = (number | null)[];
 
 /**
@@ -435,10 +435,17 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
           );
         })}
         <div className="ct-center">
-          <button type="button" className={`ct-deck ${myTurn && state.phase === "draw" ? "ready" : ""}`} disabled={!canDraw} onPointerDown={(e) => startDrag(e, "deck")} onClick={() => { if (!suppressClick.current) pull("deck"); }} aria-label={t("ctDeck")}>
-            <span className="ct-deck-n">{state.deck.length}</span>
-            <span>{t("ctDeck")}</span>
-          </button>
+          {/* Diz ve At: ıstakada yer açmak için destenin iki yanında */}
+          <div className="ct-center-row">
+            <button type="button" className="ct-sort" onClick={() => { const ids: Slots = sortRack(rack).map((x) => x.id); while (ids.length < RACK_SLOTS) ids.push(null); setSlots(ids); setSelected(null); }}>↕ {t("ctSort")}</button>
+            <button type="button" className={`ct-deck ${myTurn && state.phase === "draw" ? "ready" : ""}`} disabled={!canDraw} onPointerDown={(e) => startDrag(e, "deck")} onClick={() => { if (!suppressClick.current) pull("deck"); }} aria-label={t("ctDeck")}>
+              <span className="ct-deck-n">{state.deck.length}</span>
+              <span>{t("ctDeck")}</span>
+            </button>
+            <button type="button" data-drop="discard" className={`ct-discard ${canDiscard && (selected !== null || dragging?.kind === "tile") ? "ready" : ""} ${dragging?.target === "discard" ? "over" : ""}`}
+              disabled={!(myTurn && state.phase === "discard")}
+              onClick={() => (selected === null ? setMsg(t("ctPickTile")) : act((s) => discardTile(s, selected), "discard"))}>➜ {t("ctDiscard")}</button>
+          </div>
           <p className="ct-hint">{hint}</p>
         </div>
       </div>
@@ -456,12 +463,6 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
               </div>
             );
           })}
-        </div>
-        <div className="ct-actions">
-          <button type="button" className="ct-sort" onClick={() => { const ids: Slots = sortRack(rack).map((x) => x.id); while (ids.length < RACK_SLOTS) ids.push(null); setSlots(ids); setSelected(null); }}>↕ {t("ctSort")}</button>
-          <button type="button" data-drop="discard" className={`ct-discard ${canDiscard && (selected !== null || dragging?.kind === "tile") ? "ready" : ""} ${dragging?.target === "discard" ? "over" : ""}`}
-            disabled={!(myTurn && state.phase === "discard")}
-            onClick={() => (selected === null ? setMsg(t("ctPickTile")) : act((s) => discardTile(s, selected), "discard"))}>➜ {t("ctDiscard")}</button>
         </div>
       </div>
       {msg && <div className="ct-msg" role="status" onClick={() => setMsg(null)}>{msg}</div>}
