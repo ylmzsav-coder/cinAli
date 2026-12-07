@@ -29,11 +29,11 @@ export const cifteWaiting = () => { const s = loadCifte(); return !!s && s.state
 /** Taş üzerindeki ad: erkek/dişi ayrımı yazılmaz (ör. iki gorilde de GORİL). */
 export const figName = (f: FigId | null) => tk(f ? `ctFig_${f}` : "ctFig_tarzan");
 
-export function FigTile({ tile, selected, onClick, small }: { tile: CTile; selected?: boolean; onClick?: () => void; small?: boolean }) {
+export function FigTile({ tile, selected, onClick, small, paired }: { tile: CTile; selected?: boolean; onClick?: () => void; small?: boolean; paired?: boolean }) {
   const f = tile.fig;
   const name = figName(f);
   return (
-    <button type="button" className={`ct-tile ${selected ? "sel" : ""} ${small ? "small" : ""} ${f ? "" : "joker"}`} onClick={onClick} aria-label={name} aria-pressed={selected}>
+    <button type="button" className={`ct-tile ${selected ? "sel" : ""} ${small ? "small" : ""} ${f ? "" : "joker"} ${paired ? "paired" : ""}`} onClick={onClick} aria-label={name} aria-pressed={selected}>
       <span className="ct-art">
         {f ? <FigPhoto fig={f} /> : <JokerArt />}
         {!f && <span className="ct-joker-j top" aria-hidden>J</span>}
@@ -44,18 +44,33 @@ export function FigTile({ tile, selected, onClick, small }: { tile: CTile; selec
   );
 }
 
-/** Istakayı hayvanlara göre dizer: çiftler yan yana, Tarzanlar sonda. */
-function sortRack(rack: CTile[]): CTile[] {
-  const key = (x: CTile) => (x.fig ? SPECIES.indexOf(speciesOf(x.fig)) * 2 + (sexOf(x.fig) === "e" ? 0 : 1) : 99);
-  const sorted = rack.slice().sort((a, b) => key(a) - key(b));
-  // erkek-dişi-erkek-dişi sırası
-  const out: CTile[] = [];
+/**
+ * Sayılan çiftler (her hayvandan bir çift): önce erkek + dişi, sonra eşi eksik taş + Tarzan,
+ * artan iki Tarzan da bir çift. Dönen her dizi bir çifttir (taş kimlikleri).
+ */
+function pairsOf(rack: CTile[]): number[][] {
+  const jokers = rack.filter((x) => !x.fig).map((x) => x.id);
+  const pairs: number[][] = [];
+  const halves: number[] = [];
   for (const s of SPECIES) {
-    const e = sorted.filter((x) => x.fig === `${s}-e`);
-    const d = sorted.filter((x) => x.fig === `${s}-d`);
-    for (let i = 0; i < Math.max(e.length, d.length); i++) { if (e[i]) out.push(e[i]); if (d[i]) out.push(d[i]); }
+    const e = rack.find((x) => x.fig === `${s}-e`);
+    const d = rack.find((x) => x.fig === `${s}-d`);
+    if (e && d) pairs.push([e.id, d.id]);
+    else if (e || d) halves.push((e ?? d)!.id);
   }
-  return out.concat(sorted.filter((x) => !x.fig));
+  for (const h of halves) { if (!jokers.length) break; pairs.push([h, jokers.shift()!]); }
+  while (jokers.length >= 2 && pairs.length < SPECIES.length) pairs.push([jokers.shift()!, jokers.shift()!]);
+  return pairs;
+}
+
+/** Istakayı dizer: önce çiftler (erkek + dişi yan yana, okeydeki per gibi), sonra kalan taşlar hayvanlara göre. */
+function sortRack(rack: CTile[]): CTile[] {
+  const byId = new Map(rack.map((x) => [x.id, x]));
+  const used = new Set<number>();
+  const out: CTile[] = [];
+  for (const p of pairsOf(rack)) for (const id of p) { used.add(id); out.push(byId.get(id)!); }
+  const key = (x: CTile) => (x.fig ? SPECIES.indexOf(speciesOf(x.fig)) * 2 + (sexOf(x.fig) === "e" ? 0 : 1) : 99);
+  return out.concat(rack.filter((x) => !used.has(x.id)).sort((a, b) => key(a) - key(b)));
 }
 
 export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; onBack: () => void; onShop: () => void }) {
@@ -115,6 +130,8 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
     const kept = order.filter((id) => byId.has(id)).map((id) => byId.get(id)!);
     return kept.concat(r.filter((x) => !order.includes(x.id)));
   }, [state, order]);
+  // Sayılan çiftlerdeki taşlar yeşil çerçeveyle işaretlenir
+  const paired = useMemo(() => new Set(pairsOf(rack).flat()), [rack]);
 
   if (!saved || !state) {
     return (
@@ -218,7 +235,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
       </div>
       <div className="ct-rack-row">
         <div className="ct-rack" role="list">
-          {rack.map((x) => <FigTile key={x.id} tile={x} selected={selected === x.id} onClick={() => onTile(x.id)} />)}
+          {rack.map((x) => <FigTile key={x.id} tile={x} paired={paired.has(x.id)} selected={selected === x.id} onClick={() => onTile(x.id)} />)}
         </div>
         <div className="ct-actions">
           <button type="button" className="ct-sort" onClick={() => { setOrder(sortRack(rack).map((x) => x.id)); setSelected(null); }}>↕ {t("ctSort")}</button>

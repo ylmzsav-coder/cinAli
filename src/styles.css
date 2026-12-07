@@ -2272,6 +2272,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-joker-j.top { left: 1px; top: 0; }
 .ct-joker-j.bottom { right: 1px; bottom: 0; transform: rotate(180deg); }
 .ct-tile.small .ct-joker-j { font-size: 0.6rem; }
+.ct-tile.paired { border: 2px solid #2e7d32; background: linear-gradient(#f3fff0, #d7efc9); box-shadow: 0 2px 0 #1b5e20; }
+.ct-tile.joker.paired { background: linear-gradient(#fff3c4, #ffd54f); }
 .ct-tile.sel { transform: translateY(-6px); outline: 3px solid #ff9800; outline-offset: 0; }
 .ct-art { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; }
 .ct-art img, .ct-art svg { max-width: 100%; max-height: 100%; width: auto; height: 100%; object-fit: contain; }
