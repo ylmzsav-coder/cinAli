@@ -2502,7 +2502,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .hub-row.hub-wordnum-row { grid-template-columns: minmax(0, 1fr) !important; }
 .hub .hub-wordnum-row .wordnum-hub { width: 100%; }
 /* Pratik (çipsiz) koyu yeşil (alt sırada da) */
-.hub .hub-right .practice-hub.practice-green { background: linear-gradient(#2e7d32, #1b5e20 55%, #0d3d12) !important; color: #fff !important; border: 2px solid rgba(165, 214, 167, 0.5); font-weight: 900; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.35); }
 /* Uzay, Kelime Düellosu'nun yanında: yazı büyük */
 .hub .hub-right .space-hub.uzay-duel-row { font-size: clamp(1rem, 2.6vw, 1.5rem) !important; font-weight: 900; }
 .hub .hub-wordnum-row .wordnum-hub { min-height: clamp(36px, 10vh, 54px); font-size: clamp(0.95rem, 2.2vw, 1.25rem) !important; }

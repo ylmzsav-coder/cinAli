@@ -401,7 +401,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           </div>
           {/* Pratik (çipsiz), Mağaza, Kurallar. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
           <div className="hub-row hub-row3">
-            <button type="button" className="big practice-hub practice-green" onClick={onPractice}>{t("practice")}</button>
+            <button type="button" className="big practice-hub" onClick={onPractice}>{t("practice")}</button>
             <button type="button" className="big shop-hub" onClick={onShop}><CartIcon /> {t("shop")}</button>
             <button type="button" className="big rules-hub" onClick={onRules}>📖 {t("rules")}</button>
           </div>
