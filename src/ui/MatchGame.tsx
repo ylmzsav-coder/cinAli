@@ -525,7 +525,6 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
             {/* Kazanınca Word Okey'deki gibi: çipler rakiplerden uçup Kumbara'ya düşer */}
             {w === ME && saved.settled && (saved.payout ?? 0) > 0 ? <WinKumbara prize={saved.payout!} from=".ct-seat" sound={sound} vibration={settings.vibration !== false} />
               : <h3>{w === ME ? `🎉 ${t(K.win)}` : w === null ? `🤝 ${t("ctDrawn")}` : <><Icon /> {t(K.lost, { name: state.players[w].name })}</>}</h3>}
-            {w !== null && <div className="ct-win-rack">{V.sortRack(state.players[w].rack).map((x) => <Tile key={x.id} tile={x} small />)}</div>}
             {w !== ME && <p>{w === null ? <>{t("ctRefund")} <Chips amount={saved.entry} /></> : t("ctLostChips", { n: saved.entry.toLocaleString() })}</p>}
             <div className="modal-actions">
               <button type="button" className="primary ct-again" onClick={() => start(saved.entry)}>{t("ctAgain")}</button>
