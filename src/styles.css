@@ -803,10 +803,6 @@ button.big { width: 100%; max-width: 320px; padding: 14px; font-size: 1.1rem; }
 .meaning-src { display: block; text-align: right; font-size: 0.8rem; opacity: 0.85; color: inherit; }
 .modal.meaning .modal-actions { display: flex; justify-content: center; margin-top: 8px; }
 
-/* Çifte gitme */
-.rack-actions .primary.pair-mode { background: linear-gradient(#ffb74d, #f57c00); color: #2b1600; }
-.pair-chip { border-color: #ffb74d !important; color: #ffe0b2 !important; }
-.table .word.pair .word-tiles { cursor: default; }
 
 /* Okey taşı resmi */
 .tile-joker-img { width: 58%; height: 66%; margin-bottom: 8%; object-fit: contain; pointer-events: none; user-select: none; }
@@ -963,15 +959,9 @@ button.avatar { cursor: pointer; min-height: 0; }
   border: 2px solid rgba(0, 0, 0, 0.35); padding: 6px 14px; border-radius: 10px;
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.4), 0 2px 6px rgba(0, 0, 0, 0.35);
 }
-/* Istakanın sağı: üstte Çifte Git, altında Eli Aç */
+/* Istakanın sağı: Eli Aç */
 .okey .rack-row > .rack-actions { display: flex; flex-direction: column; gap: 5px; }
 .okey .rack-row > .rack-actions > .primary { flex: 1; }
-.pair-toggle {
-  flex: none; background: linear-gradient(#3fb0ff, #0b6fd6); color: #fff; font-weight: 900; font-size: 0.78rem;
-  border: 2px solid rgba(255, 255, 255, 0.55); border-radius: 10px; padding: 6px 4px; line-height: 1.1;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 2px 6px rgba(0, 0, 0, 0.35); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
-}
-.pair-toggle.on { background: linear-gradient(#ffb74d, #f57c00); color: #2b1600; text-shadow: none; }
 .buy-btn { display: inline-flex; align-items: center; gap: 6px; }
 .cart-ico { width: 1.7em; height: 1.7em; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.35)); }
 
@@ -1173,14 +1163,13 @@ button.rules-hub { background: linear-gradient(180deg, #42a5f5, #1565c0); color:
 /* Istaka biraz sağa: kenardan boşluk */
 .okey .rack-row { padding-left: 10px; }
 
-/* Sağ sütun: Ayşe'nin altında deste (Çek) + Çifte Git + Eli Aç */
+/* Sağ sütun: Ayşe'nin altında deste (Çek) + Eli Aç */
 .okey .side-right .opp { flex: none; }
 .okey .side-controls { flex: 1; min-height: 0; display: flex; gap: 5px; align-items: stretch; }
 .okey .side-controls > .deck { flex: none; width: 54px; padding: 3px 2px; justify-content: center; }
 .okey .side-controls > .deck .deck-word { font-size: 0.85rem; }
 .okey .side-controls > .rack-actions { width: auto; flex: 1; min-width: 0; display: flex !important; flex-direction: column; gap: 4px; height: auto; overflow: hidden; }
 .okey .side-controls > .rack-actions > .primary { flex: 1; min-height: 0; grid-row: auto; }
-.okey .side-controls .pair-toggle { flex: none; font-size: 0.72rem; padding: 4px 2px; }
 .okey .side-controls .actions-total { font-size: 0.66rem; }
 .okey .side-controls .open-words { display: none; }
 .okey .side-right > .opp-compact { flex-direction: column; align-items: flex-start; gap: 2px; padding: 4px 6px !important; align-self: stretch; }
@@ -1201,10 +1190,9 @@ button.rules-hub { background: linear-gradient(180deg, #42a5f5, #1565c0); color:
   box-shadow: inset 0 0 0 2px #b8860b, inset 0 -3px 6px rgba(0, 0, 0, 0.35), 0 3px 6px rgba(0, 0, 0, 0.45);
 }
 .okey .side-controls > .rack-actions > .primary:disabled { opacity: 0.75; filter: saturate(0.8); }
-/* Sağ alt kontroller: sol sütun Çifte Git + deste, sağ sütun "86 puan açar" + Eli Aç parası */
+/* Sağ alt kontroller: sol sütun deste, sağ sütun "86 puan açar" + Eli Aç parası */
 .okey .side-controls { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto minmax(0, 1fr); gap: 4px; }
 .okey .side-controls > .rack-actions { display: contents !important; }
-.okey .side-controls .pair-toggle { grid-column: 1; grid-row: 1; align-self: start; }
 .okey .side-controls > .deck { grid-column: 1; grid-row: 2; width: auto; min-height: 0; }
 .okey .side-controls .actions-total { grid-column: 2; grid-row: 1; align-self: center; }
 .okey .side-controls > .rack-actions > .primary { grid-column: 2; grid-row: 2; justify-self: center; align-self: center; width: 100%; max-width: 100%; height: auto; max-height: 100%; font-size: 0.9rem; }
@@ -1234,26 +1222,22 @@ button.rules-hub { background: linear-gradient(180deg, #42a5f5, #1565c0); color:
 .okey-rack .rack-need small { font-size: clamp(0.7rem, 2.2vh, 0.95rem); font-weight: 900; -webkit-text-stroke: 4px #fff; text-transform: uppercase; }
 .okey-rack .rack-need { top: 50%; transform: translateY(-50%); }
 .okey .side-controls .actions-total:empty { visibility: hidden; }
-/* Çifte Git üst çubukta, emoji düğmesinin yanında */
-.topbar .top-pair { height: 40px; padding: 4px 12px; font-size: 0.9rem; white-space: nowrap; flex: none; }
 /* Sağ kontroller: deste + Eli Aç parası yan yana */
 .okey .side-controls { grid-template-rows: auto minmax(0, 1fr); }
 .okey .side-controls > .deck { grid-row: 1 / -1; }
 .okey .side-controls > .rack-actions > .primary { grid-row: 1 / -1; }
 .okey .side-controls .actions-total { grid-column: 2; grid-row: 1; position: relative; z-index: 2; }
 .topbar .scores-btn { height: 40px; width: 44px; padding: 0; font-size: 1.3rem; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; flex: none; }
-.topbar .top-pair { height: 40px; padding: 4px 9px; font-size: 0.8rem; }
 .okey .quit-btn, .okey .buy-btn { width: clamp(100px, 14vw, 150px); }
 .okey .topbar-actions { gap: 5px; }
 /* Eli Aç parası tam yuvarlak */
 .okey .side-controls > .rack-actions > .primary { width: 100%; height: auto; max-height: 100%; aspect-ratio: 1 / 1; align-self: center; justify-self: center; }
 .okey .quit-btn .door-ico, .okey .buy-btn .cart-ico { flex: none; }
 .okey .quit-btn, .okey .buy-btn { font-size: clamp(0.72rem, 1.65vw, 0.95rem); gap: 4px; overflow: hidden; }
-/* Üst çubuk orta grup: 4 eşit kutu (Oyundan çık, karşı oyuncu, Satın al, Çifte Git) */
+/* Üst çubuk orta grup: eşit kutular (Oyundan çık, karşı oyuncu, Satın al) */
 .okey .topbar-center { --tb-w: clamp(104px, 15vw, 160px); display: grid; grid-template-columns: repeat(4, var(--tb-w)); gap: 6px; align-items: stretch; }
 .okey .topbar-center > * { width: 100% !important; height: 44px !important; min-width: 0; margin: 0; box-sizing: border-box; }
-.okey .topbar-center .quit-btn, .okey .topbar-center .buy-btn, .okey .topbar-center .top-pair { padding: 4px 6px; font-size: clamp(0.72rem, 1.6vw, 0.95rem); border-radius: 10px; }
-.okey .topbar-center .top-pair { display: inline-flex; align-items: center; justify-content: center; }
+.okey .topbar-center .quit-btn, .okey .topbar-center .buy-btn { padding: 4px 6px; font-size: clamp(0.72rem, 1.6vw, 0.95rem); border-radius: 10px; }
 .okey .topbar-center .topbar-opp { display: flex; }
 .okey .topbar-center .topbar-opp .opp-compact { width: 100%; height: 100%; justify-content: center; gap: 4px; padding: 2px 6px !important; border-radius: 10px; box-sizing: border-box; }
 .okey .topbar-center .topbar-opp .opp-name { font-size: clamp(0.72rem, 1.6vw, 0.9rem); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -1304,8 +1288,7 @@ button.rules-hub { background: linear-gradient(180deg, #42a5f5, #1565c0); color:
 .okey-rack .rack-score b { font-size: clamp(1.3rem, 4.6vh, 2rem); font-weight: 900; font-style: italic; letter-spacing: -1px; animation: score-pop 0.6s ease-out; }
 .okey-rack .rack-score small { font-size: clamp(0.6rem, 2vh, 0.85rem); font-weight: 900; -webkit-text-stroke: 4px #fff; text-transform: uppercase; color: #111; }
 @keyframes score-pop { 0% { transform: scale(1.6); } 100% { transform: scale(1); } }
-.okey .topbar-center .top-pair:disabled { opacity: 0.45; filter: grayscale(0.4); }
-/* Çifte Git kaldırıldı: üst çubukta 3 eşit kutu */
+/* Üst çubukta 3 eşit kutu */
 .okey .topbar-center { grid-template-columns: repeat(3, var(--tb-w)); --tb-w: clamp(118px, 17vw, 170px); }
 /* Geçerli per: yeşil çerçeve (oyuncu kelimenin geçerli olduğunu görür) */
 .rack-slot.grp-ok::before { border-color: #43e07a !important; background: rgba(67, 224, 122, 0.2); box-shadow: 0 0 8px rgba(67, 224, 122, 0.45); }

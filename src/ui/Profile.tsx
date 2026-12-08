@@ -368,7 +368,7 @@ export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, rate
   const score = sums[seat] + (active ? p.points ?? 0 : 0);
   const live = sums.map((v, i) => v + (active ? state.players[i].points ?? 0 : 0));
   const rank = [...live].sort((a, b) => b - a).indexOf(score) + 1;
-  const words = state.table.filter((w) => w.owner === seat && !w.pair);
+  const words = state.table.filter((w) => w.owner === seat);
   return (
     <div className="modal-bg" onClick={onClose}>
       <div className="modal profile-modal" onClick={(e) => e.stopPropagation()}>

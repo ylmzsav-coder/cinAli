@@ -24,7 +24,6 @@ export interface PlayerStats {
   handsPlayed: number;
   handsWon: number;
   colorWins: number;
-  pairWins: number;
   /** Bütün ellerin puan toplamı. */
   totalPoints: number;
   /** Tek eldeki en yüksek puan. */
@@ -57,7 +56,6 @@ export const emptyStats = (): PlayerStats => ({
   handsPlayed: 0,
   handsWon: 0,
   colorWins: 0,
-  pairWins: 0,
   totalPoints: 0,
   bestHand: 0,
   wordsLaid: 0,
@@ -139,11 +137,10 @@ export function recordProgress(state: GameState, payout?: number) {
     if (r.winner === 0) {
       s.handsWon++;
       if (r.colorWin) s.colorWins++;
-      if (r.pairWin) s.pairWins++;
     }
     // Son elin kelimeleri hâlâ yerde: sizin açtıklarınız
     if (i === results.length - 1) {
-      for (const w of state.table.filter((x) => x.owner === 0 && !x.pair)) {
+      for (const w of state.table.filter((x) => x.owner === 0)) {
         s.wordsLaid++;
         const word = wordString(w.tiles);
         const value = placedValue(w.tiles);

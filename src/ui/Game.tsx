@@ -10,7 +10,7 @@ import { duelHasMove, duelBotStep, duelCanExtend, duelNeedOf, duelEndTurn, duelE
 import { openNeedOf,
   GameError,
   GameState,
-  RULES,
+
   TableWord,
   WordSpec,
   colorWinOf,
@@ -27,9 +27,6 @@ import { openNeedOf,
   timeoutMove,
   totals,
   placedValue,
-  layPair,
-  openPairs,
-  PAIRS_ENABLED,
   wordString,
   gameWinners,
 } from "../game/engine";
@@ -72,8 +69,6 @@ interface GroupInfo {
   /** Jokerin alabileceği harf seçenekleri (birden fazlaysa oyuncu seçebilir). */
   options: Letter[][];
   valid: boolean;
-  /** İki aynı harf (ya da harf + joker): çift. */
-  pair: boolean;
 }
 
 /** Sürükleme: ıstakadan taş(lar) ya da desteden/soldan çekilecek taş. */
@@ -484,22 +479,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const groups: GroupInfo[] = useMemo(() => {
     return groupsOf(slots).map((g) => {
       const tiles = g.ids.map((id) => tileById.get(id)).filter((x): x is Tile => !!x);
-      const base: GroupInfo = { ids: g.ids, slots: g.slots, word: null, value: 0, jokerLetters: [], options: [], valid: false, pair: false };
+      const base: GroupInfo = { ids: g.ids, slots: g.slots, word: null, value: 0, jokerLetters: [], options: [], valid: false };
       // Sosyete (profesyonel masa): en az 3 harfli kelime; iki harfli grup kelime sayılmaz
       if (tiles.length < (state.minWord ?? 2)) return { ...base, word: tiles.map((x) => x.letter ?? "?").join("") };
-      if (tiles.length === 2) {
-        const [a, b] = tiles;
-        const l = a.letter ?? b.letter;
-        // Aynı iki harf: çift (iki sesli ya da iki sessiz olduğu için kelime olamaz)
-        if (a.letter !== null && a.letter === b.letter) return { ...base, pair: true, word: a.letter + a.letter, value: letterValue(a.letter) * 2 };
-        // Harf + joker: hem çift (AA) hem iki harfli kelime (AK) olabilir; aşağıdaki joker hesabı kelimeyi bulur
-        if (l && (a.letter === null || b.letter === null)) base.pair = true;
-        else if (a.letter && b.letter) {
-          const word = a.letter + b.letter;
-          const valid = (state.minWord ?? 2) <= 2 && dict.has(word);
-          return { ...base, word, valid, value: valid ? letterValue(a.letter) + letterValue(b.letter) : 0 };
-        }
-      }
       if (tiles.length < 2) return base;
       const pattern = tiles.map((x) => x.letter);
       if (!pattern.includes(null)) {
@@ -523,14 +505,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const groupTotal = validGroups.reduce((s, g) => s + g.value, 0);
   /** Istakadaki puan sayacı: açmadan önce ıstakadaki geçerli perlerin toplamı (101'e doğru), açtıktan sonra yere açılan ve işlenen puan. */
   const liveScore = (me.points ?? 0) + (me.opened ? 0 : groupTotal);
-  /** Oyuncu "Çifte Git" düğmesine bastı mı (el başında sıfırlanır). */
-  const [pairChoice, setPairChoice] = useState(false);
-  useEffect(() => setPairChoice(false), [state.handNo]);
-  const pairGroups = PAIRS_ENABLED ? groups.filter((g) => g.pair) : [];
-  /** Çifte gitme: açmadıysa 5 çift ve kelimeler açma eşiğine yetmiyorsa; çifte gittiyse hep. */
-  const pairMode = !PAIRS_ENABLED ? false : me.pairs ? true : !me.opened && (pairChoice || (pairGroups.length >= RULES.pairsToOpen && groupTotal < openNeedOf(state)));
-  /** Süre dolunca otomatik atılmaması gereken taşlar: geçerli kelime grupları ve çiftler. */
-  const groupKeepIds = new Set([...validGroups, ...pairGroups].flatMap((g) => g.ids));
+  /** Süre dolunca otomatik atılmaması gereken taşlar: geçerli kelime grupları. */
+  const groupKeepIds = new Set(validGroups.flatMap((g) => g.ids));
 
   /**
    * Hamle yapar: yerel modda motoru doğrudan çalıştırır, çevrimiçi modda
@@ -623,11 +599,11 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       ? ({ "--p": `${(fraction * 100).toFixed(1)}%`, "--tc": timerColor } as CSSProperties)
       : undefined;
 
-  /** Yere açılabilecek grup: sözlükte olan kelime; çifte gidebilecek/giden oyuncu için çift. */
-  const isLayableGroup = (g: GroupInfo) => g.valid || (g.pair && (me.pairs || !me.opened));
+  /** Yere açılabilecek grup: sözlükte olan kelime. */
+  const isLayableGroup = (g: GroupInfo) => g.valid;
   const toggle = (id: number) => {
     play("pick");
-    // Geçerli bir per'in (sözlükte olan kelime ya da çifte gidende çift) herhangi bir
+    // Geçerli bir per'in (sözlükte olan kelime) herhangi bir
     // taşına dokunmak bütün per'i seçer; anlamsız gruplarda yalnızca o taş seçilir.
     const g = groups.find((x) => x.ids.includes(id));
     if (g && isLayableGroup(g)) {
@@ -677,11 +653,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   /** Seçili taşlarla (seçim sırasıyla) kelime koy. */
   const laySelected = () => {
     if (needDrawFirst()) return;
-    if (me.pairs) {
-      const spec: WordSpec = { tileIds: selected.slice() };
-      void act(() => layPair(state, spec), { type: "layPair", spec }, undefined, "open");
-      return;
-    }
     const pattern = selectedTiles.map((x) => x.letter);
     resolveJokers(pattern, t("jokerWhich"), (jokerLetters) => {
       let j = 0;
@@ -714,23 +685,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       if (needDrawFirst()) return;
     }
     if (me.opened && needDrawFirst()) return;
-    if (pairMode) {
-      const pspecs = pairGroups.map((g) => ({ tileIds: g.ids }));
-      if (!me.opened) {
-        await act(() => openPairs(state, pspecs), { type: "openPairs", specs: pspecs }, t("openedPairsOk"), "open");
-        return;
-      }
-      if (!pspecs.length) {
-        setMessage({ text: t("noValidGroups"), error: true });
-        return;
-      }
-      if (remote) {
-        for (const spec of pspecs) if (!(await act(() => state, { type: "layPair", spec }, undefined, "open"))) break;
-        return;
-      }
-      await act(() => pspecs.reduce((s, spec) => layPair(s, spec), state), { type: "layPair", spec: pspecs[0] }, t("wordLaid", { word: pairGroups.map((g) => g.word).join(", ") }), "open");
-      return;
-    }
     if (!validGroups.length) {
       setMessage({ text: t("noValidGroups"), error: true });
       return;
@@ -1051,7 +1005,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const colorNow = COLOR_WIN_ENABLED && me.opened ? colorWinOf(me) : null;
   const dragTiles = drag?.active ? (drag.kind === "tile" ? drag.ids.map((id) => tileById.get(id)).filter((x): x is Tile => !!x) : []) : [];
   const draggingTile = !!drag?.active && drag.kind === "tile";
-  const showExtendZones = draggingTile && canPlay && (duel ? duelCanExtend(state, ME) : me.opened) && !me.pairs;
+  const showExtendZones = draggingTile && canPlay && (duel ? duelCanExtend(state, ME) : me.opened);
 
   const renderOpp = (i: number, compact = false) => {
     const p = state.players[i];
@@ -1183,19 +1137,19 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           <section className="table" aria-label={t("tableAria")}>
             {state.table.length === 0 && <div className="empty">{t("noWordsYet")}</div>}
             {state.table.map((w) => {
-              const canExtend = canPlay && (duel ? duelCanExtend(state, ME) : me.opened) && !me.pairs && !w.pair && selected.length > 0 && !draggingTile;
+              const canExtend = canPlay && (duel ? duelCanExtend(state, ME) : me.opened) && selected.length > 0 && !draggingTile;
               return (
-                <div key={w.id} className={`word owner-${w.owner} ${w.pair ? "pair" : ""}`}>
+                <div key={w.id} className={`word owner-${w.owner}`}>
                   <div className="word-row">
-                  {showExtendZones && !w.pair && (
+                  {showExtendZones && (
                     <span className={`word-drop ${drag?.target === `extend:${w.id}:start` ? "over" : ""}`} data-drop={`extend:${w.id}:start`}>+</span>
                   )}
                   {canExtend && (
                     <button type="button" className="plus" onClick={() => extendWith(w, "start", selected.slice())} aria-label={t("addStart")}>+</button>
                   )}
-                  <div className="word-tiles" role={w.pair ? undefined : "button"} tabIndex={w.pair ? undefined : 0} title={w.pair ? undefined : t("tapForMeaning")}
-                    onClick={() => !w.pair && showMeaning(wordString(w.tiles))}
-                    onKeyDown={(e) => !w.pair && (e.key === "Enter" || e.key === " ") && showMeaning(wordString(w.tiles))}>
+                  <div className="word-tiles" role="button" tabIndex={0} title={t("tapForMeaning")}
+                    onClick={() => showMeaning(wordString(w.tiles))}
+                    onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && showMeaning(wordString(w.tiles))}>
                     {w.tiles.map((pt) => (
                       <TileView key={pt.tile.id} tile={pt.tile} as={pt.letter} size="sm" />
                     ))}
@@ -1203,12 +1157,12 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   {canExtend && (
                     <button type="button" className="plus" onClick={() => extendWith(w, "end", selected.slice())} aria-label={t("addEnd")}>+</button>
                   )}
-                  {showExtendZones && !w.pair && (
+                  {showExtendZones && (
                     <span className={`word-drop ${drag?.target === `extend:${w.id}:end` ? "over" : ""}`} data-drop={`extend:${w.id}:end`}>+</span>
                   )}
                   </div>
                   <div className="word-foot">
-                    <span className="word-owner">{state.players[w.owner].name} {w.pair ? <span className="word-info">{t("pairChip")}</span> : <span className="word-info" aria-hidden>📖</span>}</span>
+                    <span className="word-owner">{state.players[w.owner].name} <span className="word-info" aria-hidden>📖</span></span>
                     <span className={`word-total ${wordGain[w.id] ? "gained" : ""}`} key={wordGain[w.id]?.key ?? 0}>
                       {t("wordTotal", { n: placedValue(w.tiles) })}
                     </span>
@@ -1264,7 +1218,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         {/* Sağdaki oyuncu (attığınız taş ıstakanın yanındaki kutuda görünür) */}
         <aside className="side side-right">
           {!duo && renderOpp(1, true)}
-          {/* Ayşe'nin altında: deste (Çek), Çifte Git ve Eli Aç */}
+          {/* Ayşe'nin altında: deste (Çek) ve Eli Aç */}
           <div className="side-controls">
                 <button type="button" className={`deck ${nudgeDraw ? "nudge" : ""}`} disabled={!canDraw}
                   onClick={() => !suppressClickRef.current && drawDeck()}
@@ -1287,21 +1241,10 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               {!me.opened && !handOver && (
                 <span className="group-total actions-total">
                   {groupTotal > 0 && `${groupTotal} / ${openNeedOf(state)}`}
-                  {pairGroups.length > 0 && <>{groupTotal > 0 && <br />}{t("pairsCount", { n: pairGroups.length, need: RULES.pairsToOpen })}</>}
                 </span>
               )}
-              {me.opened && (me.pairs ? selected.length === 2 : selected.length >= 2) ? (
-                <button type="button" className="primary" onClick={laySelected}>{me.pairs ? t("layPairs") : t("layWord")}</button>
-              ) : pairMode ? (
-                <button type="button" className="primary pair-mode" disabled={me.opened ? !pairGroups.length : pairGroups.length < RULES.pairsToOpen}
-                  onClick={() => void layGroups()}>
-                  <span className="open-title">{me.opened ? t("layPairs") : t("openPairs", { n: pairGroups.length, need: RULES.pairsToOpen })}</span>
-                  {pairGroups.length > 0 && (
-                    <span className="open-words">
-                      {pairGroups.map((g) => <span key={g.ids.join("-")} className="open-word">{g.word}</span>)}
-                    </span>
-                  )}
-                </button>
+              {me.opened && selected.length >= 2 ? (
+                <button type="button" className="primary" onClick={laySelected}>{t("layWord")}</button>
               ) : (
                 <button type="button" className="primary" disabled={me.opened ? !validGroups.length : groupTotal < openNeedOf(state)}
                   onClick={() => void layGroups()}>
@@ -1321,10 +1264,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 
       <div className="rack-area">
         <div className="rack-groups" aria-live="polite">
-          {(!me.opened || me.pairs) && pairGroups.map((g) => (
-            <span key={`p${g.slots[0]}`} className="group-chip ok pair-chip">{g.word} · {t("pairChip")}</span>
-          ))}
-          {!me.pairs && groups.filter((g) => !(g.pair && g.ids.length === 2 && !g.valid) && g.ids.length >= 2 && (g.valid || g.ids.length <= 8)).map((g) => (
+          {groups.filter((g) => g.ids.length >= 2 && (g.valid || g.ids.length <= 8)).map((g) => (
             <button type="button" key={g.slots[0]} className={`group-chip ${g.valid ? "ok" : "bad"} ${g.options.length > 1 ? "has-joker" : ""}`}
               onClick={() => chooseGroupJoker(g)} disabled={g.options.length < 2}>
               {g.word ?? "…"} {g.valid ? `· ${g.value}` : "✗"}{g.options.length > 1 ? " ★" : ""}
@@ -1494,7 +1434,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                 </div>
                 <div className="win-kumbara-plus">{t("chipsWon", { n: shownPayout ?? payout ?? 0 })}</div>
                 {result?.colorWin && <div className="banner">{t("colorBanner", { color: t(`color_${result.colorWin}`) })}</div>}
-                {result?.pairWin && <div className="banner">{t("pairBanner")}</div>}
               </div>
             )}
             {duel && handOver && result && <DuelResult state={state} payout={winKumbara ? undefined : payout} hideTitle={winKumbara} />}
@@ -1505,9 +1444,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                     ? t("deckEmptyTitle")
                     : t("finishedTitle", { name: state.players[result.winner].name })}
                 </h3>
-                {result.pairWin && (
-                  <div className="banner">{t("pairBanner")}</div>
-                )}
                 {result.colorWin && (
                   <div className="banner">{t("colorBanner", { color: t(`color_${result.colorWin}`) })}</div>
                 )}

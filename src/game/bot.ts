@@ -238,7 +238,6 @@ function usableNow(dict: Dictionary, vocab: DictWord[], state: GameState, rack: 
   if (words.some((w) => specFor(w.word, [...rack, top]) !== null)) return true;
   if (rack.length < 1) return false;
   for (const tw of state.table) {
-    if (tw.pair) continue;
     const base = wordString(tw.tiles);
     if ((dict.has(base + l) && knows(vocab, base + l)) || (dict.has(l + base) && knows(vocab, l + base))) return true;
   }
@@ -354,7 +353,6 @@ export function findExtension(dict: Dictionary, state: GameState, rack: Tile[], 
     if (!best || score > best.score) best = { wordId, side, tileIds: tiles.map((t) => t.id), score };
   };
   for (const tw of state.table) {
-    if (tw.pair) continue; // çiftler işlenmez
     const base = wordString(tw.tiles);
     for (let i = 0; i < letters.length; i++) {
       const a = letters[i];
