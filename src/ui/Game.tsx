@@ -1090,11 +1090,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           <div className="topbar-opp">{renderOpp(duo ? 1 : 2, true)}</div>
         </div>
         <div className="topbar-actions">
-          {/* Oyuncu profili (S): Satın al ile mesaj düğmesinin arasında */}
-          <button type="button" className="me-slot topbar-me" onClick={() => setProfileSeat(ME)} aria-label={t("profileOf", { name: me.name })}>
-            <Avatar name={me.name} seat={ME} size="sm" rate={rates[ME]} />
-            <span className="topbar-me-name">{me.name}</span>
-          </button>
           {/* Sosyete: sesli sohbet (oyuncular mikrofonu açınca konuşulur) */}
           {voice && <VoiceButton voice={voice} onNote={(text, error) => setMessage({ text, error })} />}
           {/* Sarı mesaj düğmesi: bütün masalarda aynı (Sosyete ve Fifty Cent'te serbest yazı, diğerlerinde hazır mesaj ve emoji) */}

@@ -630,8 +630,8 @@ for (const tb of TABLES) {
       await h.locator(".profile-close").tap(); await W(h, 300);
       // %77 Sosyete oyuncusu: kendi masası Sosyete'de (seviye sınırı: Çayhane'ye oturamaz)
       await TABLES.find((x) => x.name === "Sosyete 100").open(h); await W(h, 1200);
-      const g = await h.evaluate(() => ({ me: document.querySelector(".topbar-me .avatar-rate")?.textContent ?? null, bots: document.querySelectorAll(".opp .avatar-rate").length }));
-      check("oyun masasında kendi rozetin (77) var, bilgisayar oyuncularında rozet yok", g.me === "77" && g.bots === 0, JSON.stringify(g));
+      const g = await h.evaluate(() => ({ me: document.querySelectorAll(".topbar-me").length, bots: document.querySelectorAll(".opp .avatar-rate").length }));
+      check("oyun masasında üst çubukta kendi profil kutun yok (Uzay'daki gibi), bilgisayar oyuncularında rozet yok", g.me === 0 && g.bots === 0, JSON.stringify(g));
       await h.context().close();
     }
     // Profil resmi: uygulamada yükleme yok; Facebook hesabında Facebook resmi, e-postada baş harf
