@@ -2585,3 +2585,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   .hub-row3 .narrow-only { display: inline-flex !important; }
   .hub-row.hub-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 }
+/* Pratik (çipsiz): kazanılan yerle büyüdü, Kelimelerin Kök Değeri düğmesi boyunda */
+.hub .hub-row3 .practice-hub { min-height: clamp(36px, 10vh, 54px); font-size: clamp(0.95rem, 2.2vw, 1.25rem) !important; font-weight: 900; }

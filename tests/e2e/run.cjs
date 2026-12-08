@@ -875,11 +875,11 @@ for (const tb of TABLES) {
       check(`liderlik testinde tarayıcı hatası yok (${d})`, !h.errors.length, h.errors.slice(0, 2).join(" | "));
       await h.context().close();
     }
-    // Sosyete düğmesinde "PROF." (Profesyonel kısaltıldı)
+    // Sosyete düğmesinde "PROF." etiketi, Fifty Cent'te "2 KİŞİLİK" etiketi yok (kaldırıldı)
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
-      const tag = (await h.locator(".usta-hub .pro-tag:not(.chat-tag)").innerText()).trim();
-      check("Sosyete etiketi kısaltıldı: PROF.", tag === "PROF.", tag);
+      const n = await h.evaluate(() => document.querySelectorAll(".usta-hub .pro-tag, .ozel-hub .pro-tag").length);
+      check("Sosyete'de PROF., Fifty Cent'te 2 KİŞİLİK etiketi yok", n === 0, String(n));
       await h.context().close();
     }
     // Başarı oranı halkası: ana menüde ve profilde, seviyesinin renginde

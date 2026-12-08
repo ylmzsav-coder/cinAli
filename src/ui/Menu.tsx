@@ -379,8 +379,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="ozel-top">{t("ozelShort")}</span>
               <span className="ozel-rate">{t("rateTag", { n: tableById("ozel2")!.minRate ?? 50 })}</span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("ozel2")!.entry} /> – <Chips amount={tableById("ozel2b")!.entry} /></span>
-              {/* Kelime Düellosu'ndaki gibi "2 KİŞİLİK" etiketi */}
-              <span className="sosyete-tags"><small className="pro-tag duel-tag"><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</small></span>
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub usta-hub`} onClick={() => openSosyete()}>
               <WBadge />
@@ -388,7 +386,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="carli-chat sosyete-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
               <span className="sosyete-top"><span className="top-hat" aria-hidden><TopHatIcon size="1.25em" /></span> <span className="sosyete-name">{t("playUsta")}</span></span>
               <span className="tier-rate">{t("rateTag", { n: tableById("usta")!.minRate ?? 76 })}</span>
-              <span className="sosyete-tags"><small className="pro-tag">{t("proLabel")}</small></span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>
             </button>
           </div>
