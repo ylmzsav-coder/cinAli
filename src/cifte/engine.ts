@@ -203,6 +203,32 @@ export function discardChoice(s: CState, i = s.current, r: () => number = Math.r
   return (best ?? rack[rack.length - 1]).id;
 }
 
+/** Bilgisayar en erken bu kadar hamleden sonra elini açabilir (4 tur × 4 oyuncu; 5. turda). */
+export const BOT_MIN_TURNS = 16;
+
+/**
+ * Erken bitirmeyi önler: bilgisayar ilk 4 tur dolmadan elini açacak taşı atmaz, onun yerine
+ * dizisini bozan başka bir taş atar (Joker / Astronot atılmaz). İnsan oyuncuya dokunmaz.
+ */
+export function safeDiscard<F extends string>(s: CState<F>, id: number, complete: (rack: CTile<F>[]) => boolean): number {
+  const p = s.players[s.current];
+  if (!p.bot || s.turns >= BOT_MIN_TURNS) return id;
+  const without = (tid: number) => p.rack.filter((x) => x.id !== tid);
+  if (!complete(without(id))) return id;
+  const ok = (t: CTile<F>) => !complete(without(t.id));
+  const isJoker = (t: CTile<F>) => t.fig === null || t.fig === "astronaut";
+  return (p.rack.find((t) => !isJoker(t) && ok(t)) ?? p.rack.find(ok))?.id ?? id;
+}
+
+/**
+ * Bilgisayarın taş atması: ilk 4 tur dolmadan eli açmamak için önce dizisini bozan bir taş atar;
+ * hangi taşı atsa da el tamam kalıyorsa (ör. jokerlerle) elini açmadan bekler.
+ */
+export function botDiscard<F extends string>(s: CState<F>, id: number, complete: (rack: CTile<F>[]) => boolean): CState<F> {
+  const early = s.players[s.current].bot && s.turns < BOT_MIN_TURNS;
+  return discardTile(s, safeDiscard(s, id, complete), early ? () => false : complete);
+}
+
 /** Bilgisayar hamlesi: işine yarıyorsa soldakinin taşını alır, yoksa çeker; sonra bir taş atar. */
 export function botStep(s: CState, r: () => number = Math.random): CState {
   if (s.phase === "over") return s;
@@ -215,7 +241,7 @@ export function botStep(s: CState, r: () => number = Math.random): CState {
     if (top) return takeDiscard(s);
     return endDraw(clone(s));
   }
-  return discardTile(s, discardChoice(s, s.current, r));
+  return botDiscard(s, discardChoice(s, s.current, r), isComplete);
 }
 
 /** Süre/çıkış durumunda insan oyuncu için otomatik hamle. */

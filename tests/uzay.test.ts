@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { BOT_MIN_TURNS } from "../src/cifte/engine";
 import { COUNT, HAND, SETS, SYMBOLS, SYM_NAME, symName, botStep, createSet, discardUzay, distinctCount, isComplete, newUzay, type UState, type UTile } from "../src/uzay/engine";
 
 const tiles = (syms: (typeof SYMBOLS)[number][]): UTile[] => syms.map((fig, id) => ({ id, fig }));
@@ -61,6 +62,8 @@ describe("Uzay", () => {
       const total = g.deck.length + g.players.reduce((a, p) => a + p.rack.length, 0) + g.discards.reduce((a, d) => a + d.length, 0);
       expect(total).toBe(92);
       if (g.winner !== null && g.winner !== undefined) expect(isComplete(g.players[g.winner].rack)).toBe(true);
+      // Bilgisayar ilk 4 tur dolmadan bitiremez
+      if (g.winner !== null && g.winner !== undefined) expect(g.turns).toBeGreaterThanOrEqual(BOT_MIN_TURNS);
     }
   });
 });

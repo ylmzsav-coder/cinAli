@@ -11,7 +11,7 @@
  *   Attıktan sonra ıstakasındaki 11 taş 11 peri tamamlıyorsa (her taş farklı, eksikler Astronot) elini açar ve kazanır.
  * - Deste biterse kimse kazanamaz: berabere, giriş ücretleri iade edilir.
  */
-import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, prevOf, rng, takeDiscard } from "../cifte/engine";
+import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, prevOf, botDiscard, rng, takeDiscard } from "../cifte/engine";
 
 export const PLANETS = ["mercury", "venus", "world", "mars", "jupiter", "saturn", "uranus", "neptune"] as const;
 export const SKY = ["sun", "moon", "star"] as const;
@@ -110,7 +110,7 @@ export function botStep(s: UState, r: () => number = Math.random): UState {
     if (top) return takeDiscard(s);
     return endDraw(structuredClone(s));
   }
-  return discardUzay(s, discardChoice(s, s.current, r));
+  return botDiscard(s, discardChoice(s, s.current, r), isComplete);
 }
 
 /** Süre/çıkış durumunda insan oyuncu için otomatik hamle. */
