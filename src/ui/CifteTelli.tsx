@@ -2,7 +2,7 @@
  * Çifte Telli: masa seçimi (giriş ücreti), oyun ekranı ve sonuç penceresi.
  * Diğer üç oyuncu şimdilik bilgisayar. Oyun bitmeden masadan çıkılırsa yenilgi sayılır, yarım oyun silinir.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
 import { CState, CTile, FigId, PAIRS_TO_WIN, SPECIES, botStep, discardTile, drawTile, newCifte, pairCount, prevOf, speciesOf, sexOf, takeDiscard, autoStep } from "../cifte/engine";
 import type { ReactNode } from "react";
@@ -314,6 +314,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     save({ ...saved, state: s });
   }, [now, deadline]); // eslint-disable-line react-hooks/exhaustive-deps
   const secondsLeft = deadline === null ? null : Math.max(0, Math.ceil((deadline - now) / 1000));
+  const timeFrac = deadline === null ? null : Math.min(1, Math.max(0, (deadline - now) / (CIFTE_TURN_SECONDS * 1000)));
 
   // Bilgisayarların sırası
   const state = saved?.state;
@@ -518,7 +519,6 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     <div className={`ct-game ${V.id}-game`}>
       <div className="ct-top">
         <span className="ct-title"><Icon /> {t(K.title)} · {t("toWinner")} <Chips amount={saved.prize} /></span>
-        {secondsLeft !== null && <span className={`ct-timer ${secondsLeft <= 10 ? "low" : ""}`} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {secondsLeft}</span>}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
         <button type="button" className="ct-leave" onClick={() => (over ? (save(null), onBack()) : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
@@ -553,7 +553,12 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
           <p className="ct-hint">{hint}</p>
         </div>
       </div>
-      <div className="ct-rack-row">
+      {/* Hamle süresi: Word Okey'deki gibi ıstakanın çevresinde azalan renkli çerçeve + köşede saniye */}
+      <div className={`ct-rack-row ${timeFrac !== null ? "timed" : ""}`}
+        style={timeFrac !== null ? ({ "--p": `${(timeFrac * 100).toFixed(1)}%`, "--tc": timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)" } as CSSProperties) : undefined}>
+        {secondsLeft !== null && timeFrac !== null && (
+          <span className={`timer-badge ct-timer-badge ${secondsLeft <= 10 ? "urgent" : ""}`} style={{ background: timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)" }} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {secondsLeft}</span>
+        )}
         <div className={`ct-rack ${dragging?.target === "rack" ? "drop-over" : ""}`} role="list">
           {layout.map((id, i) => {
             const x = id !== null ? byId.get(id) : undefined;
