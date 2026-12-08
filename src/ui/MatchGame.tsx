@@ -16,6 +16,7 @@ import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
 import { WinKumbara } from "./WinKumbara";
 import { RocketLaunch } from "./RocketLaunch";
+import { LobbyRulesLink } from "./LobbyRules";
 import { stopJingle } from "../jingles";
 import { SitFriendChoices } from "./Lobby";
 
@@ -314,7 +315,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
               {/* Otur: çevrimiçi eşleşme açılana kadar bilgisayarlarla başlar */}
               <SitFriendChoices onSit={() => start()} onFriend={() => setFriendSoon(true)} note={t("soon")} friendSoon />
               {friendSoon && <p className="duel-soon">{t("duelFriendSoon")}</p>}
-              <button type="button" className="link ct-rules-link" onClick={() => setIntro(true)}>📖 {t("ctRules")}</button>
+              <LobbyRulesLink onOpen={() => setIntro(true)} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t(K.forfeited)}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
             </div>

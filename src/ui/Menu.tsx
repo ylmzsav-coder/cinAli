@@ -15,6 +15,7 @@ import { BrandLogo, WBadge } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
 import { type TwoMode } from "./TwoPlayer";
 import { SitFriendChoices, SosyeteLobby, TwoLobby } from "./Lobby";
+import { LobbyRulesLink } from "./LobbyRules";
 import { ChatTermsModal } from "./Terms";
 import { LangPicker } from "./LangPicker";
 import { AdButton } from "./AdButton";
@@ -498,6 +499,7 @@ export function Practice({ settings, onStart, onBack }: PracticeProps) {
               <button type="button" className="duel-bot practice-start" onClick={() => onStart({ ...settings, level: "orta", speed: "normal" })}>🤖 {t("tpBot")}</button>
             </div>
             <p className="practice-note">{t("practiceDesc")}</p>
+            <LobbyRulesLink />
           </div>
         </div>
       </div>
@@ -546,6 +548,7 @@ export function DuelSetup({ settings, onStart, onBack }: { settings: Settings; o
             {/* Otur: çevrimiçi eşleşme açılana kadar bilgisayara karşı başlar */}
             <SitFriendChoices onSit={() => onStart(settings, entry)} onFriend={() => setSoon("friend")} note={t("soon")} friendSoon />
             {soon && <p className="duel-soon">{t(soon === "friend" ? "duelFriendSoon" : "duelOnlineSoon")}</p>}
+            <LobbyRulesLink onOpen={() => setIntro(true)} />
             {st.played > 0 && <p className="duel-record">📊 {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}
           </div>
         </div>

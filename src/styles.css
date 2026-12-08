@@ -2357,7 +2357,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-tile.small .ct-name { font-size: 0.45rem; }
 .ct-msg { position: fixed; left: 50%; bottom: 46%; transform: translateX(-50%); z-index: 50; background: rgba(0, 0, 0, 0.82); padding: 8px 14px; border-radius: 12px; font-weight: 700; max-width: 90vw; text-align: center; }
 .modal.ct-over { text-align: center; width: min(560px, 94vw); }
-.ct-lobby .ct-rules-link { display: block; margin: 8px auto 0; color: #ffe082; font-weight: 700; }
+.lobby .ct-rules-link { display: block; margin: 8px auto 0; color: #ffe082; font-weight: 700; }
 
 /* Ana menü alt bilgisi tek satır: dar ekranda yazı küçülür, alt satıra düşmez */
 @media (orientation: landscape) {
@@ -2617,3 +2617,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #b9dcf5 60%, #8fb8de); opacity: 0;
   animation: rk-smoke 1.9s ease-out forwards; animation-delay: calc(var(--i) * 0.04s + 0.05s); }
 @keyframes rk-smoke { 0% { opacity: 0; transform: scale(0.3); } 20% { opacity: 0.95; transform: scale(1.1) translateX(calc((var(--i) - 3) * 6px)); } 100% { opacity: 0; transform: scale(2) translate(calc((var(--i) - 3) * 18px), -10px); } }
+
+.lobby-rules .rules { padding-left: 1.3em; margin: 6px 0; }
+.lobby-rules .rules li { margin-bottom: 6px; font-size: 0.9rem; line-height: 1.35; }

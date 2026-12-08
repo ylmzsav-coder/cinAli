@@ -8,6 +8,7 @@ import { type TwoMode } from "./TwoPlayer";
 import { formatNumber, t } from "../i18n";
 import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
+import { LobbyRulesLink } from "./LobbyRules";
 import { DiceIcon } from "./Dice";
 import { TeapotIcon } from "./Teapot";
 import { TopHatIcon } from "./TopHat";
@@ -96,6 +97,7 @@ export function TableLobby({ table, name, onStart, onLeave }: { table: TableConf
             <div className="lobby-wait">{t("lobbyWaiting")}</div>
             <div className="muted small">{t("lobbyBots", { n: formatNumber(Math.max(0, left)) })}</div>
             <button type="button" className="primary" onClick={onStart}>{t("startNow")}</button>
+            <LobbyRulesLink />
             {msg && <div className="toast">{msg}</div>}
           </div>
         </div>
@@ -164,6 +166,7 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
                 <span>{rateBlockMessage(tb, me).text}</span>
               </div>
             )}
+            <LobbyRulesLink />
           </div>
         </div>
       </div>
@@ -218,6 +221,7 @@ export function TwoLobby({ name, onClose, onPick }: {
                 <span>{rateBlockMessage(tb, me).text}</span>
               </div>
             )}
+            <LobbyRulesLink />
           </div>
         </div>
       </div>
