@@ -184,6 +184,23 @@ export function recordQuit(state: GameState) {
   write(DONE_KEY, [...done].slice(-400));
 }
 
+/**
+ * Word Okey dışındaki oyunların (Kelime Düellosu, Çifte Telli, Uzay) sonucu da aynı başarı
+ * oranına işlenir: hepsi tek çatı altında. Aynı oyun (key) bir kez sayılır.
+ */
+export function recordMatch(key: string, won: boolean, payout = 0) {
+  const done = new Set(loadDone());
+  if (done.has(key)) return;
+  done.add(key);
+  const s = loadStats();
+  s.gamesPlayed++;
+  if (won) s.gamesWon++;
+  else s.gamesLost++;
+  if (won && payout > 0) s.chipsWon += payout;
+  write(KEY, s);
+  write(DONE_KEY, [...done].slice(-400));
+}
+
 /** Ortalama hamle puanı (iki ondalık). */
 export const avgMove = (s: PlayerStats) => (s.moves ? s.movePoints / s.moves : 0);
 
@@ -263,6 +280,8 @@ export function recordDuel(state: GameState, resigned = false, level?: string) {
   s.bestScore = Math.max(s.bestScore, state.players[0].points ?? 0);
   write(DUEL_KEY, s);
   write(DUEL_DONE_KEY, [...done.slice(-200), key]);
+  // Genel başarı oranına da işlenir (berabere: birinciliği paylaşan kazanmış sayılır, masalardaki gibi)
+  recordMatch(`duel:${key}`, w !== 1 && (w === 0 || w === null));
   const rec: DuelRecord = {
     id: key,
     opp: state.players[1]?.name ?? "",

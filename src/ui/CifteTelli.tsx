@@ -8,6 +8,7 @@ import type { ReactNode } from "react";
 import { FigPhoto, JokerArt } from "../cifte/art";
 import { CIFTE_STAKES, CIFTE_TURN_SECONDS } from "../economy/config";
 import { wallet } from "../economy/wallet";
+import { recordMatch } from "../stats";
 import { botNames, t, tk, type StringKey } from "../i18n";
 import { tileSound } from "../feedback";
 import type { Settings } from "../storage";
@@ -220,7 +221,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   // Oyun bitmeden çıkılmışsa (uygulama kapatıldı, geri tuşu vb.) oyuncu yenilmiş sayılır: yarım oyun silinir
   const [forfeited] = useState(() => {
     const s = loadSaved(V);
-    if (s && s.state.phase !== "over") { write(V.saveKey, null); return true; }
+    if (s && s.state.phase !== "over") { recordMatch(`${V.id}:${s.state.seed}`, false); write(V.saveKey, null); return true; }
     return false;
   });
   const [saved, setSaved] = useState<Saved | null>(() => loadSaved(V));
@@ -272,6 +273,8 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     const w = saved.state.winner;
     const amount = w === ME ? saved.prize : w === null ? saved.entry : 0;
     if (amount > 0) wallet.add(amount, w === ME ? "masa-odul" : "iade", V.id);
+    // Başarı oranı (tek çatı): kazanan galibiyet, kaybeden yenilgi; deste biterse (berabere) sayılmaz
+    if (w !== null && w !== undefined) recordMatch(`${V.id}:${saved.state.seed}`, w === ME, w === ME ? amount : 0);
     save({ ...saved, settled: true, payout: amount });
   }, [saved]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -568,7 +571,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
             <h3>🚪 {t("ctLeaveTitle")}</h3>
             <p>{t("ctLeaveAsk", { n: saved.entry.toLocaleString() })}</p>
             <div className="modal-actions">
-              <button type="button" className="danger" onClick={() => { setLeaveAsk(false); save(null); onBack(); }}>{t("ctLeaveYes")}</button>
+              <button type="button" className="danger" onClick={() => { setLeaveAsk(false); if (saved && saved.state.phase !== "over") recordMatch(`${V.id}:${saved.state.seed}`, false); save(null); onBack(); }}>{t("ctLeaveYes")}</button>
               <button type="button" onClick={() => setLeaveAsk(false)}>{t("ctLeaveLater")}</button>
             </div>
           </div>
