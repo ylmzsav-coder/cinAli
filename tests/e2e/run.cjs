@@ -549,21 +549,22 @@ for (const tb of TABLES) {
         return { h: g.querySelector(".wordnum-len-h").textContent, equal: Math.max(...ws) - Math.min(...ws) <= 1, fits: bs.every((b) => b.scrollWidth <= b.clientWidth + 1), sorted: words.every((w, i) => i === 0 || words[i - 1].localeCompare(w, "tr") < 0) };
       }));
       check("Kelimelerin Kök Değeri: yediler harf sayısına göre gruplu; taşlar eşit genişlikte, yazı taşmıyor, alfabetik", layout.length > 3 && /harfli kelimeler \(\d/.test(layout[0].h) && layout.every((g) => g.equal && g.fits && g.sorted), JSON.stringify(layout.filter((g) => !(g.equal && g.fits && g.sorted)).slice(0, 3)) + " " + layout.slice(0, 3).map((g) => g.h).join(", "));
-      check("Kelimelerin Kök Değeri: bütün yediler (sayısıyla), ilk altı uzay altılısı ayrı renkte", /\d+\.\d{3} kelimeden \d\.\d{3} tanesinin/.test(cnt) && chips.slice(0, 6).every((c) => c.startsWith("*")) && !chips[6].startsWith("*") && (await h.locator(".wordnum-chip.light").count()) === 12 && chips[0].includes("ZAMAN") && chips[5].includes("KAİNAT"), `${cnt} | ${chips.join(" ")}`);
+      check("Kelimelerin Kök Değeri: bütün yediler (sayısıyla), ilk altı uzay altılısı ayrı renkte; ışık 12'lisi beyaz taşlarda kendi harf grubunda", /\d+\.\d{3} kelimeden \d\.\d{3} tanesinin/.test(cnt) && chips.slice(0, 6).every((c) => c.startsWith("*")) && !chips[6].startsWith("*") && (await h.locator(".wordnum-chip.light").count()) === 0 && (await h.locator(".wordnum-len-group .wordnum-chip", { hasText: /^AMPÜL$/ }).count()) === 1 && chips[0].includes("ZAMAN") && chips[5].includes("KAİNAT"), `${cnt} | ${chips.join(" ")}`);
       check("Kelimelerin Kök Değeri: yediler en uzundan en kısaya sıralı", lens.length > 100 && lens.every((n, i) => i === 0 || lens[i - 1] >= n), `ilk ${lens.slice(0, 5)} son ${lens.slice(-3)}`);
       await h.locator(".wordnum-chip:not(.space):not(.light)").first().tap(); await W(h, 200);
       check("Kelimelerin Kök Değeri: listedeki kelimeye dokununca hesabı açılır (7)", (await h.locator(".wordnum-card .wordnum-root b").innerText()).trim() === "7");
       await h.locator(".wordnum-card .primary").tap(); await W(h, 150);
       await h.locator(".wordnum-all-btn").tap(); await W(h, 200);
-      // Bütün sekizler: yediler gibi — en başta enerji üçlüsü, sonra harf sayısına göre gruplar, eşit taşlar, alfabetik
+      // Bütün sekizler: enerji üçlüsü ayrı değil, diğerleri gibi; harf sayısına göre gruplar, eşit taşlar, alfabetik
       await h.locator(".wordnum-all8-btn").tap(); await W(h, 1200);
       const cnt8 = await h.locator(".wordnum-all-8 .wordnum-count").innerText();
       const sp8 = await h.locator(".wordnum-all-8 .wordnum-chip.energy").allInnerTexts();
+      const en8 = await h.locator(".wordnum-all-8 .wordnum-len-group .wordnum-chip", { hasText: /^(ŞİMŞEK|YILDIRIM|ENERJİ)$/ }).count();
       const lay8 = await h.locator(".wordnum-all-8 .wordnum-len-group").evaluateAll((gs) => gs.map((g) => {
         const bs = [...g.querySelectorAll(".wordnum-chip")], ws = bs.map((b) => Math.round(b.getBoundingClientRect().width)), words = bs.map((b) => b.textContent);
         return { equal: Math.max(...ws) - Math.min(...ws) <= 1, fits: bs.every((b) => b.scrollWidth <= b.clientWidth + 1), sorted: words.every((w, i) => i === 0 || words[i - 1].localeCompare(w, "tr") < 0), n: [...words[0]].length };
       }));
-      check("Kök Değeri: bütün sekizler (9.444 kelime): başta enerji üçlüsü, harf sayısına göre gruplar, eşit taşlar, alfabetik, uzundan kısaya", /\d+\.\d{3} kelimeden 9\.444 tanesinin kök değeri 8/.test(cnt8) && sp8.length === 3 && /ŞİMŞEK/.test(sp8[0]) && lay8.length > 3 && lay8.every((g) => g.equal && g.fits && g.sorted) && lay8.every((g, i) => i === 0 || lay8[i - 1].n > g.n), `${cnt8} | ${sp8.join(" ")}`);
+      check("Kök Değeri: bütün sekizler (9.444 kelime): enerji üçlüsü beyaz taşlarda kendi grubunda, harf sayısına göre gruplar, eşit taşlar, alfabetik, uzundan kısaya", /\d+\.\d{3} kelimeden 9\.444 tanesinin kök değeri 8/.test(cnt8) && sp8.length === 0 && en8 === 3 && lay8.length > 3 && lay8.every((g) => g.equal && g.fits && g.sorted) && lay8.every((g, i) => i === 0 || lay8[i - 1].n > g.n), `${cnt8} | ${sp8.join(" ")}`);
       await h.locator(".wordnum-all-8 .wordnum-chip:not(.energy)").first().tap(); await W(h, 200);
       check("Kök Değeri: sekizler listesinde kelimeye dokununca hesabı açılır (8)", (await h.locator(".wordnum-card .wordnum-root b").innerText()).trim() === "8");
       await h.locator(".wordnum-card .primary").tap(); await W(h, 150);
