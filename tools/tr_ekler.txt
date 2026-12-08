@@ -4519,3 +4519,4 @@ ZÜMRÜDÜANKA
 # Kullanıcının bildirdiği eksik kelimeler
 ZIR
 NİL
+ARARAT
