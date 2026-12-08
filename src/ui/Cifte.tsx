@@ -4,7 +4,7 @@
  */
 import { MatchGame, type Home, type Variant } from "./MatchGame";
 import { SymTile } from "./Uzay";
-import { CSYMBOLS, FIGS, TARGET, type CfState, type CfTile, type CSym, autoStep, botStep, discardCifte, newCifte, pairCount, VERSION } from "../cifte/engine";
+import { CSYMBOLS, FIGS, TARGET, type CfState, type CfTile, type CSym, autoStep, botStep, discardCifte, drawCifte, takeCifte, newCifte, pairCount, VERSION } from "../cifte/engine";
 import { UzayIcon } from "../uzay/art";
 import type { Settings } from "../storage";
 
@@ -57,6 +57,8 @@ export const CIFTE: Variant = {
   botStep: (s) => botStep(s as unknown as CfState) as unknown as S,
   autoStep: (s) => autoStep(s as unknown as CfState) as unknown as S,
   discard: (s, id) => discardCifte(s as unknown as CfState, id) as unknown as S,
+  draw: (s) => drawCifte(s as unknown as CfState) as unknown as S,
+  take: (s) => takeCifte(s as unknown as CfState) as unknown as S,
   progress: (rack) => pairCount(rack as CfTile[]),
   target: TARGET,
   sortRack: (rack) => sortRack(rack as CfTile[]),

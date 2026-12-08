@@ -2,15 +2,17 @@
  * Çiftetelli: 4 kişilik çift toplama oyunu (okey gibi çek-at), Uzay taşlarıyla.
  *
  * - 11 figür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE)
- *   ve 3 gök cismi (GÜNEŞ, AY, YILDIZ). Her figürden COPIES taş ve 2 joker (AMPUL).
+ *   ve 3 gök cismi (GÜNEŞ, AY, YILDIZ). Her figürden COPIES (12) taş ve 2 joker (AMPUL): 134 taş.
  *   Joker eksik olan herhangi bir taşın yerine geçer.
- * - Herkese 22 taş dağıtılır. İlk başlayan da önce desteden taş çeker, sonra atar.
- *   Dağıtılan elde en çok DEAL_DISTINCT farklı figür olur (eller fazlalık içerir).
- * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun attığı son taşı alır, sonra bir taş atar.
- *   Attıktan sonra ıstakasındaki 22 taş 11 figürün her birinden birer çift oluyorsa (11 çift) elini açar ve kazanır.
+ * - Herkese 11 taş dağıtılır; ilk başlayana 12 taş verilir ve oyuna bir taş atarak başlar.
+ *   Dağıtılan elde bir figürden en çok iki taş olur.
+ * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun attığı son taşı alır.
+ *   Taş işine yarıyorsa (çifti eksik bir figür ya da joker) ıstakaya girer, taş atmadan sıra geçer;
+ *   işine yaramıyorsa (o figürün çifti zaten tamam) bir taş atar. Istaka böylece 11 taştan 22 taşa büyür.
+ * - 22 taşı 11 çift olan (her figürden iki; eksikleri joker tamamlar) elini açar ve kazanır.
  * - Deste biterse kimse kazanamaz: berabere, giriş ücretleri iade edilir.
  */
-import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, prevOf, botDiscard, rng, takeDiscard } from "../match/engine";
+import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, nextOf, prevOf, botDiscard, rng, takeDiscard } from "../match/engine";
 import { PLANETS, SKY, JOKER, type Sym } from "../uzay/engine";
 
 export const FIGS = [...PLANETS, ...SKY] as const;
@@ -18,19 +20,19 @@ export const CSYMBOLS = [...FIGS, JOKER] as const;
 export type CSym = (typeof CSYMBOLS)[number] & Sym;
 
 /** Her figürden kaç taş. */
-export let COPIES = 14;
+export let COPIES = 12;
 /** Joker (ampul) sayısı. */
 export const JOKERS = 2;
 export const COUNT = (s: CSym) => (s === JOKER ? JOKERS : COPIES);
-/** Elde en çok kaç farklı figür dağıtılır. */
-export let DEAL_DISTINCT = 9;
 /** Yalnızca ayar ölçümü için. */
-export function _tune(copies: number, deal: number) { COPIES = copies; DEAL_DISTINCT = deal; }
+export function _tune(copies: number) { COPIES = copies; }
 
+/** Dağıtılan taş (ilk başlayana bir fazla) ve oyunu bitiren ıstaka. */
+export const DEAL = 11;
 export const HAND = 22;
 /** Çift sayısı (hedef). */
 export const TARGET = FIGS.length; // 11
-export const VERSION = 1;
+export const VERSION = 2;
 
 export type CfTile = CTile<CSym>;
 export type CfState = CState<CSym>;
@@ -50,17 +52,18 @@ export function newCifte(names: string[], bots: boolean[], seed: number): CfStat
     [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
   }
   const starter = Math.floor(r() * PLAYERS);
-  const players = names.map((name, i) => ({ name, bot: bots[i], rack: dealHand(tiles, HAND) }));
-  return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "draw", turns: 0 };
+  const players = names.map((name, i) => ({ name, bot: bots[i], rack: dealHand(tiles, i === starter ? DEAL + 1 : DEAL) }));
+  return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "discard", turns: 0 };
 }
 
-/** El dağıtma: elde en çok DEAL_DISTINCT farklı figür olur (jokerler sayılmaz); fazlası destede kalır. */
+/** El dağıtma: bir figürden en çok iki taş verilir; fazlası destede kalır. */
 function dealHand(deck: CfTile[], n: number): CfTile[] {
   const hand: CfTile[] = [];
-  const kinds = new Set<string>();
+  const m = new Map<string, number>();
   for (let i = 0; i < deck.length && hand.length < n; ) {
     const t = deck[i];
-    if (t.fig === JOKER || kinds.has(t.fig!) || kinds.size < DEAL_DISTINCT) { if (t.fig !== JOKER) kinds.add(t.fig!); hand.push(t); deck.splice(i, 1); }
+    const k = m.get(t.fig!) ?? 0;
+    if (t.fig === JOKER || k < 2) { m.set(t.fig!, k + 1); hand.push(t); deck.splice(i, 1); }
     else i++;
   }
   return hand;
@@ -82,6 +85,25 @@ export function pairCount(rack: CfTile[]): number {
   return Math.min(TARGET, full + used + Math.floor((j - used) / 2));
 }
 
+/** Istaka geçerli mi: hiçbir figürden ikiden fazla yok ve en çok 22 taş (fazla taş yoksa atmaya gerek yok). */
+export const fits = (rack: CfTile[]) => rack.length <= HAND && [...counts(rack).values()].every((n) => n <= 2);
+
+/**
+ * Taş alındıktan sonra: işe yarıyorsa (ıstaka geçerli) taş tutulur; 11 çift tamamsa oyuncu kazanır,
+ * değilse taş atmadan sıra geçer. İşe yaramıyorsa oyuncu bir taş atar.
+ */
+function afterGain(s: CfState): CfState {
+  if (!fits(s.players[s.current].rack)) return s;
+  if (isComplete(s.players[s.current].rack)) { s.phase = "over"; s.winner = s.current; return s; }
+  s.current = nextOf(s.current);
+  s.turns++;
+  s.phase = "draw";
+  if (!s.deck.length) return endDraw(s);
+  return s;
+}
+export const drawCifte = (s: CfState) => { const n = drawTile(s); return n.phase === "discard" ? afterGain(n) : n; };
+export const takeCifte = (s: CfState) => afterGain(takeDiscard(s));
+
 /** 22 taş 11 çift mi (her figürden iki; eksikleri joker tamamlar)? */
 export const isComplete = (rack: CfTile[]) => rack.length === HAND && pairCount(rack) === TARGET;
 
@@ -90,7 +112,7 @@ export const discardCifte = (s: CfState, id: number) => discardTile(s, id, isCom
 // ---- Bilgisayar ----
 
 /** Bu taş işe yarar mı: joker ya da ıstakada ikiden az olan bir figür. */
-export const helps = (rack: CfTile[], t: CfTile) => t.fig === JOKER || (counts(rack).get(t.fig!) ?? 0) < 2;
+export const helps = (rack: CfTile[], t: CfTile) => fits([...rack, t]);
 
 /**
  * Atılacak taş: önce ikiden fazla olan figürlerin fazlası; yoksa tek kalan bir taş
@@ -122,9 +144,9 @@ export function botStep(s: CfState, r: () => number = Math.random): CfState {
   if (s.phase === "draw") {
     const pile = s.discards[prevOf(s.current)];
     const top = pile[pile.length - 1];
-    if (top && helps(s.players[s.current].rack, top) && r() < BOT_TAKE) return takeDiscard(s);
-    if (s.deck.length) return drawTile(s);
-    if (top) return takeDiscard(s);
+    if (top && helps(s.players[s.current].rack, top) && r() < BOT_TAKE) return takeCifte(s);
+    if (s.deck.length) return drawCifte(s);
+    if (top) return takeCifte(s);
     return endDraw(structuredClone(s));
   }
   return botDiscard(s, discardChoice(s, s.current, r), isComplete);

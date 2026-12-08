@@ -57,6 +57,9 @@ export interface Variant {
   botStep: (s: AnyState) => AnyState;
   autoStep: (s: AnyState) => AnyState;
   discard: (s: AnyState, id: number) => AnyState;
+  /** Desteden çekme / soldakinin taşını alma (yoksa ortak kural: çek, sonra at) */
+  draw?: (s: AnyState) => AnyState;
+  take?: (s: AnyState) => AnyState;
   /** Istakanın ilerlemesi (Uzay: farklı sembol sayısı) ve hedef */
   progress: (rack: AnyTile[]) => number;
   target: number;
@@ -261,7 +264,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     if (!saved || !state || state.phase === "over" || state.current === ME) return;
     const id = setTimeout(() => {
       const next = V.botStep(state);
-      if (sound && next.phase === "draw") tileSound("discard");
+      if (sound && next.phase === "draw" && next.discards[state.current].length > state.discards[state.current].length) tileSound("discard");
       save({ ...saved, state: next });
     }, state.phase === "draw" ? 650 : 900);
     return () => clearTimeout(id);
@@ -362,7 +365,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     if (!canDraw) return;
     const before = new Set(state.players[ME].rack.map((x) => x.id));
     try {
-      const next = (kind === "deck" ? drawTile : takeDiscard)(state);
+      const next = (kind === "deck" ? V.draw ?? drawTile : V.take ?? takeDiscard)(state);
       const got = next.players[ME].rack.find((x) => !before.has(x.id));
       if (got) {
         const free = V.home ? homeIndex(layout, got.fig, V.home) : layout.indexOf(null);
