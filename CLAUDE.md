@@ -7,6 +7,10 @@ Bu dosya her yeni oturumun başında okunur.
 - Her değişiklikten sonra `main` dalına commit ve push yap, ardından linkleri ver:
   - Web: https://ylmzsav-coder.github.io/cinAli/
   - APK: https://github.com/ylmzsav-coder/cinAli/actions/runs/<çalışma-no> (Artifacts)
+- Hız için: küçük değişikliklerde yalnızca ilgili testleri çalıştır (tüm E2E parçaları yalnızca büyük
+  değişikliklerde: oyun kuralları, yeni oyun, ortak ekranlar). Push'tan sonra GitHub derlemesini bekleme;
+  linkleri hemen ver (APK linki için çalışma numarasını `gh run list --commit <sha>` ile al), hata çıkarsa
+  sonraki mesajda bildir.
 - Bu depo **herkese açıktır**: kişisel bilgi (doğum tarihi, doğum yeri, e-posta parolası vb.) ve kullanıcının kişisel inanç notları depoya yazılmaz. Gizli bilgiler yalnızca GitHub secrets'ta durur.
 - Telifli görsel kullanılmaz; simgeler özgün SVG olarak çizilir.
 - APK'yı kullanıcının kuzeni indirir; sormadan herkese açık sürüm (release) oluşturulmaz.
