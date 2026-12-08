@@ -4,7 +4,7 @@
  * - 11 figür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE)
  *   ve 3 gök cismi (GÜNEŞ, AY, YILDIZ). Her figürden COPIES (12) taş ve 2 joker (AMPUL): 134 taş.
  *   Joker eksik olan herhangi bir taşın yerine geçer.
- * - Herkese 11 taş dağıtılır; ilk başlayana 12 taş verilir ve oyuna bir taş atarak başlar.
+ * - Herkese 11 taş dağıtılır; ilk başlayan da (Uzay'daki gibi) önce desteden taş çeker.
  *   Dağıtılan elde bir figürden en çok iki taş olur.
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun attığı son taşı alır.
  *   Taş işine yarıyorsa (çifti eksik bir figür ya da joker) ıstakaya girer, taş atmadan sıra geçer;
@@ -27,12 +27,12 @@ export const COUNT = (s: CSym) => (s === JOKER ? JOKERS : COPIES);
 /** Yalnızca ayar ölçümü için. */
 export function _tune(copies: number) { COPIES = copies; }
 
-/** Dağıtılan taş (ilk başlayana bir fazla) ve oyunu bitiren ıstaka. */
+/** Dağıtılan taş ve oyunu bitiren ıstaka. */
 export const DEAL = 11;
 export const HAND = 22;
 /** Çift sayısı (hedef). */
 export const TARGET = FIGS.length; // 11
-export const VERSION = 2;
+export const VERSION = 3;
 
 export type CfTile = CTile<CSym>;
 export type CfState = CState<CSym>;
@@ -52,8 +52,8 @@ export function newCifte(names: string[], bots: boolean[], seed: number): CfStat
     [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
   }
   const starter = Math.floor(r() * PLAYERS);
-  const players = names.map((name, i) => ({ name, bot: bots[i], rack: dealHand(tiles, i === starter ? DEAL + 1 : DEAL) }));
-  return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "discard", turns: 0 };
+  const players = names.map((name, i) => ({ name, bot: bots[i], rack: dealHand(tiles, DEAL) }));
+  return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "draw", turns: 0 };
 }
 
 /** El dağıtma: bir figürden en çok iki taş verilir; fazlası destede kalır. */
