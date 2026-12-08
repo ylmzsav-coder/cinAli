@@ -207,7 +207,7 @@ const tr = {
   wordNumAll: "Kök değeri 7 olan kelimeler",
   wordNumHide: "Listeyi kapat",
   wordNumAllTitle: "Kök değeri 7 olan bütün kelimeler",
-  wordNumAllCount: "Sözlükteki {total} kelimeden {n} tanesinin kök değeri 7. İlk 6: uzay altılısı.",
+  wordNumAllCount: "Sözlükteki {total} kelimeden {n} tanesinin kök değeri 7.",
   wordNumAll8: "Kök değeri 8 olan kelimeler",
   evCardTitle: "Biliyor muydunuz? EV harfleri ev şeklini çiziyor",
   tutTitle: "Nasıl oynanır?",

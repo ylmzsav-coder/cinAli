@@ -206,7 +206,7 @@ const de: Messages = {
   wordNumAll: "Wörter mit Wurzelwert 7",
   wordNumHide: "Liste schließen",
   wordNumAllTitle: "Alle Wörter mit Wurzelwert 7",
-  wordNumAllCount: "{n} von {total} Wörtern im Wörterbuch haben den Wurzelwert 7. Die ersten 6: die Weltraum-Sechs.",
+  wordNumAllCount: "{n} von {total} Wörtern im Wörterbuch haben den Wurzelwert 7.",
   wordNumAll8: "Wörter mit Wurzelwert 8",
   evCardTitle: "Wusstest du? Die Buchstaben EV („Haus“) zeichnen ein Haus",
   tutTitle: "So wird gespielt",

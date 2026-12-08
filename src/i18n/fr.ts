@@ -206,7 +206,7 @@ const fr: Messages = {
   wordNumAll: "Mots de valeur racine 7",
   wordNumHide: "Fermer la liste",
   wordNumAllTitle: "Tous les mots de valeur racine 7",
-  wordNumAllCount: "{n} des {total} mots du dictionnaire ont la valeur racine 7. Les 6 premiers : les six de l’espace.",
+  wordNumAllCount: "{n} des {total} mots du dictionnaire ont la valeur racine 7.",
   wordNumAll8: "Mots de valeur racine 8",
   evCardTitle: "Le saviez-vous ? Les lettres EV (« maison ») dessinent une maison",
   tutTitle: "Comment jouer",

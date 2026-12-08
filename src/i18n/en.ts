@@ -206,7 +206,7 @@ const en: Messages = {
   wordNumAll: "Words with root value 7",
   wordNumHide: "Close the list",
   wordNumAllTitle: "All words with root value 7",
-  wordNumAllCount: "{n} of the {total} dictionary words have root value 7. First 6: the space six.",
+  wordNumAllCount: "{n} of the {total} dictionary words have root value 7.",
   wordNumAll8: "Words with root value 8",
   evCardTitle: "Did you know? The letters EV (\"house\") draw a house",
   tutTitle: "How to play",

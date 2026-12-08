@@ -206,7 +206,7 @@ const es: Messages = {
   wordNumAll: "Palabras con valor raíz 7",
   wordNumHide: "Cerrar la lista",
   wordNumAllTitle: "Todas las palabras con valor raíz 7",
-  wordNumAllCount: "{n} de las {total} palabras del diccionario tienen valor raíz 7. Las 6 primeras: las seis del espacio.",
+  wordNumAllCount: "{n} de las {total} palabras del diccionario tienen valor raíz 7.",
   wordNumAll8: "Palabras con valor raíz 8",
   evCardTitle: "¿Sabías que? Las letras EV («casa») dibujan una casa",
   tutTitle: "Cómo jugar",

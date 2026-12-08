@@ -207,11 +207,11 @@ async function shareText(text: string): Promise<"shared" | "copied" | "cancel"> 
 }
 const SPACE = new Set(SPACE_WORDS);
 /** Bütün yediler / sekizler listesinin başındaki renkli taşlar. */
-// En başta yalnızca uzay altılısı (mor taşlar); ışık 12'lisi ve enerji üçlüsü diğer kelimeler gibi
+// En başta ayrı kutu yok: uzay altılısı, ışık 12'lisi ve enerji üçlüsü diğer kelimeler gibi
 // beyaz taşlarda, kendi harf sayısının grubunda yer alır (sözlükte olmasalar da listeye eklenir).
-const SPECIAL7 = [{ cls: "space", words: SPACE_WORDS }];
+const SPECIAL7: { cls: string; words: string[] }[] = [];
 const SPECIAL8: { cls: string; words: string[] }[] = [];
-const EXTRA7 = LIGHT_WORDS;
+const EXTRA7 = [...SPACE_WORDS, ...LIGHT_WORDS];
 const EXTRA8 = ENERGY_WORDS;
 
 /** Kelimelerin Kök Değeri: harflerin kalem hareketleri toplanır, rakamları tek basamağa indirilir. */

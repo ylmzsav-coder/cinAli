@@ -206,7 +206,7 @@ const it: Messages = {
   wordNumAll: "Parole con valore radice 7",
   wordNumHide: "Chiudi l’elenco",
   wordNumAllTitle: "Tutte le parole con valore radice 7",
-  wordNumAllCount: "{n} delle {total} parole del dizionario hanno valore radice 7. Le prime 6: le sei dello spazio.",
+  wordNumAllCount: "{n} delle {total} parole del dizionario hanno valore radice 7.",
   wordNumAll8: "Parole con valore radice 8",
   evCardTitle: "Lo sapevi? Le lettere EV («casa») disegnano una casa",
   tutTitle: "Come si gioca",
