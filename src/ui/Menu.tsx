@@ -391,12 +391,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>
             </button>
           </div>
-          <div className="hub-row hub-row3">
-            <button type="button" className="big practice-hub" onClick={onPractice}>{t("practice")}</button>
-            <button type="button" className="big shop-hub" onClick={onShop}><CartIcon /> {t("shop")}</button>
-            <button type="button" className="big rules-hub" onClick={onRules}>📖 {t("rules")}</button>
-          </div>
-          {/* Kelime Düellosu ve Çifte Telli: Pratik/Mağaza/Kurallar sırasının altında, Kök Değeri'nin hemen üstünde */}
+          {/* Kelime Düellosu ve Çifte Telli: masaların altında, Kök Değeri'nin hemen üstünde */}
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
                 <span>⚔️ {t("duelTitle")}</span>
@@ -411,12 +406,18 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <span className="caylak-sub">{t("entry")} <Chips amount={CIFTE_STAKES[0].entry} /> – <Chips amount={CIFTE_STAKES[CIFTE_STAKES.length - 1].entry} /></span>
               </button>
           </div>
-          {/* Kelimelerin Kök Değeri ve Uzay (yan yana, yarım yarım; hemen üstünde Kelime Düellosu ve Çifte Telli; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
+          {/* Kelimelerin Kök Değeri ve Uzay (yan yana, yarım yarım; hemen üstünde Kelime Düellosu ve Çifte Telli; Kapat sağ üst köşede): altında Pratik, Mağaza, Kurallar sırası. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
             <div className="hub-row hub-row3 hub-util">
             {onWordNum && <button type="button" className="big wordnum-hub wordnum-util" onClick={onWordNum}>{t("wordNumTitle")}</button>}
             {/* Uzay: 12 farklı gök cismi taşını toplama oyunu (4 kişilik) */}
             <button type="button" className="big space-hub wordnum-util" onClick={onUzay}><UzayIcon size="1.2em" /> {t("spaceButton")}</button>
             </div>
+          {/* Pratik, Mağaza, Kurallar: en altta, Kök Değeri ve Uzay'ın altında */}
+          <div className="hub-row hub-row3">
+            <button type="button" className="big practice-hub" onClick={onPractice}>{t("practice")}</button>
+            <button type="button" className="big shop-hub" onClick={onShop}><CartIcon /> {t("shop")}</button>
+            <button type="button" className="big rules-hub" onClick={onRules}>📖 {t("rules")}</button>
+          </div>
         </div>
       </div>
       {!LANGS[settings.uiLang].playable && (
