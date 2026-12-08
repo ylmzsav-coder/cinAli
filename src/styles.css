@@ -2536,3 +2536,10 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 }
 /* Sosyete: sesli sohbet simgesi sol üst köşede (Çarli / Fifty Cent'teki sohbet simgesi gibi) */
 .hub .usta-hub .sosyete-mic { position: absolute; top: 6px; left: 10px; font-size: 1.45em; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); pointer-events: none; }
+/* Çifte Telli: boğa ve horoz üst köşelerden alttaki boş alana (yazıların altına) */
+.hub .cifte-deco .cd0 { top: auto; bottom: 8%; left: 27%; transform: rotate(-8deg); }
+.hub .cifte-deco .cd2 { top: auto; bottom: 8%; right: 27%; transform: rotate(8deg); }
+@media (max-width: 760px) {
+  .hub .cifte-deco .cd0 { top: auto; bottom: 3px; left: 25%; }
+  .hub .cifte-deco .cd2 { top: auto; bottom: 3px; right: 25%; }
+}
