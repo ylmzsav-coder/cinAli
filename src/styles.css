@@ -2594,3 +2594,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   color: #3a2a00; -webkit-text-stroke: 0; opacity: 0.9; margin-top: 1px;
 }
 @media (max-height: 370px) { .hub-right > .hub-toggles .rules-top .rules-script { font-size: 0.42rem; } }
+/* Pratik (çipsiz): üstteki oyun düğmeleri (Çayhane, Fifty Cent…) boyunda, yazısı büyük */
+.hub .hub-row3 .practice-hub { min-height: clamp(44px, 14.5vh, 92px); font-size: clamp(1.05rem, 2.6vw, 1.5rem) !important; font-weight: 900; }
+@media (min-width: 640px) and (max-height: 350px) { .hub .hub-row3 .practice-hub { min-height: 38px; } }
