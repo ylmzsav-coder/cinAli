@@ -6,7 +6,7 @@ const tiles = (figs: (FigId | null)[]): CTile[] => figs.map((fig, id) => ({ id, 
 const count = (s: ReturnType<typeof newCifte>) => s.deck.length + s.players.reduce((n, p) => n + p.rack.length, 0) + s.discards.reduce((n, d) => n + d.length, 0);
 
 describe("Çifte Telli", () => {
-  it("114 taş: 14 figürden 8'er, 2 Tarzan; herkese 14, başlayana 15", () => {
+  it("114 taş: 14 figürden 8'er, 2 Joker; herkese 14, başlayana 15", () => {
     const set = createSet();
     expect(set.length).toBe(114);
     expect(FIGURES.length).toBe(14);
@@ -19,8 +19,8 @@ describe("Çifte Telli", () => {
     expect(count(s)).toBe(114);
   });
 
-  it("7 farklı çift: her hayvandan bir çift; Tarzan eksik eşin yerine geçer", () => {
-    const seven: FigId[] = ["aslan-e", "aslan-d", "koyun-e", "koyun-d", "sigir-e", "sigir-d", "tavuk-e", "tavuk-d", "geyik-e", "geyik-d", "goril-e", "goril-d", "fil-e", "fil-d"];
+  it("7 farklı çift: her hayvandan bir çift; Joker eksik eşin yerine geçer", () => {
+    const seven: FigId[] = ["aslan-e", "aslan-d", "koyun-e", "koyun-d", "sigir-e", "sigir-d", "tavuk-e", "tavuk-d", "geyik-e", "geyik-d", "goril-e", "goril-d", "tarzan-e", "tarzan-d"];
     expect(isComplete(tiles(seven))).toBe(true);
     // iki erkek aslan çift değildir
     expect(isComplete(tiles(["aslan-e", "aslan-e", ...seven.slice(2)]))).toBe(false);
@@ -28,11 +28,11 @@ describe("Çifte Telli", () => {
     // aynı hayvanın ikinci çifti sayılmaz
     expect(isComplete(tiles(["koyun-e", "koyun-d", ...seven.slice(2)]))).toBe(false);
     expect(pairCount(tiles(["aslan-e", "aslan-d", "aslan-e", "aslan-d"]))).toBe(1);
-    // Tarzan eşsiz taşın eşi olur
+    // Joker eşsiz taşın eşi olur
     expect(isComplete(tiles(["aslan-e", null, ...seven.slice(2)]))).toBe(true);
-    // iki Tarzan, hiç olmayan hayvanın çifti olur
+    // iki Joker, hiç olmayan hayvanın çifti olur
     expect(isComplete(tiles([null, null, ...seven.slice(2)]))).toBe(true);
-    // Tarzan aynı hayvanın ikinci çiftini tamamlamaz
+    // Joker aynı hayvanın ikinci çiftini tamamlamaz
     expect(isComplete(tiles(["koyun-e", null, ...seven.slice(2)]))).toBe(false);
     // 14 taş değilse bitmez
     expect(isComplete(tiles(seven.slice(0, 12)))).toBe(false);
@@ -64,8 +64,8 @@ describe("Çifte Telli", () => {
   it("taşı atınca 7 farklı çift tamamlanan kazanır", () => {
     const s = newCifte(["A", "B", "C", "D"], [false, true, true, true], 3);
     const g = structuredClone(s);
-    const seven: FigId[] = ["aslan-e", "aslan-d", "koyun-e", "koyun-d", "sigir-e", "sigir-d", "tavuk-e", "tavuk-d", "geyik-e", "geyik-d", "goril-e", "goril-d", "fil-e", "fil-d"];
-    g.players[g.current].rack = tiles([...seven, "fil-e"]).map((t) => ({ ...t, id: 1000 + t.id }));
+    const seven: FigId[] = ["aslan-e", "aslan-d", "koyun-e", "koyun-d", "sigir-e", "sigir-d", "tavuk-e", "tavuk-d", "geyik-e", "geyik-d", "goril-e", "goril-d", "tarzan-e", "tarzan-d"];
+    g.players[g.current].rack = tiles([...seven, "tarzan-e"]).map((t) => ({ ...t, id: 1000 + t.id }));
     const w = g.current;
     const e = discardTile(g, 1014);
     expect(e.phase).toBe("over");

@@ -2347,14 +2347,11 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 1px; padding: 3px 2px 2px; min-width: 0;
   background: linear-gradient(#fffdf5, #efe6cf); color: #3b2500; border: 1px solid #b89a6a; border-radius: 8px; box-shadow: 0 2px 0 #8a6a3a; transition: transform 0.12s; aspect-ratio: 3 / 3.6; }
 .ct-rack .ct-tile { height: clamp(52px, calc((100dvh - 210px) / 2), 92px); aspect-ratio: auto; }
-.ct-tile.joker { background: linear-gradient(#fff3c4, #ffd54f); border-color: #c79a00; }
-.ct-tile.joker .ct-art { position: relative; }
-.ct-joker-j { position: absolute; font-weight: 900; color: #3a3a3a; line-height: 1; font-size: clamp(0.75rem, 2.6vw, 1.15rem); pointer-events: none; }
-.ct-joker-j.top { left: 1px; top: 0; }
-.ct-joker-j.bottom { right: 1px; bottom: 0; transform: rotate(180deg); }
-.ct-tile.small .ct-joker-j { font-size: 0.6rem; }
+/* Joker: beyaz taş, sağ kenarda yeşil-pembe şeritler; üstte soytarı şapkası, altta mavi JOKER */
+.ct-tile.joker { background: linear-gradient(#ffffff, #f1f3f6); border-color: #c9ced6; border-right: 0; box-shadow: 0 2px 0 #9aa3ad, inset -5px 0 0 #7cb342, inset -8px 0 0 #f8bbd0, inset -11px 0 0 #d81b60; padding-right: 11px; }
+.ct-tile.joker .ct-name { color: #1e4fd6; font-weight: 900; letter-spacing: 0.04em; }
 .ct-tile.paired { border: 2px solid #2e7d32; background: linear-gradient(#f3fff0, #d7efc9); box-shadow: 0 2px 0 #1b5e20; }
-.ct-tile.joker.paired { background: linear-gradient(#fff3c4, #ffd54f); }
+.ct-tile.joker.paired { background: linear-gradient(#ffffff, #f1f3f6); border: 2px solid #2e7d32; border-right: 0; box-shadow: 0 2px 0 #1b5e20, inset -5px 0 0 #7cb342, inset -8px 0 0 #f8bbd0, inset -11px 0 0 #d81b60; }
 .ct-tile, .ct-deck { touch-action: none; -webkit-user-select: none; user-select: none; }
 .ct-tile.new { animation: ct-new 0.8s ease-in-out 3; outline: 3px solid #29b6f6; outline-offset: 1px; }
 @keyframes ct-new { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }

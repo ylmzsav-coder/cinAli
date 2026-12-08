@@ -1,5 +1,5 @@
 /**
- * Çifte Telli figür çizimleri: 14 özgün SVG portre (7 hayvanın erkeği ve dişisi) ve Tarzan (joker).
+ * Çifte Telli figür çizimleri: özgün SVG portreler (hayvanlar ve Tarzan'ın erkeği ve dişisi) ve Joker (soytarı şapkası).
  * Hepsi bu projede elle çizildi; dış kaynaklı görsel kullanılmaz.
  */
 import type { ReactNode } from "react";
@@ -216,26 +216,6 @@ const gorilla = (female: boolean) => (
   </>
 );
 
-const elephant = (female: boolean) => (
-  <>
-    <Mirror>
-      <path d="M36 34 C 14 18, 2 40, 8 58 C 12 70, 26 72, 34 62 Z" fill={female ? "#a7b3be" : "#8f9ca8"} />
-      <path d="M33 40 C 18 30, 10 44, 14 56 C 17 63, 26 64, 31 58 Z" fill="#e2b8b8" />
-    </Mirror>
-    <circle cx="50" cy="44" r="22" fill={female ? "#b1bcc6" : "#9aa7b3"} />
-    {!female && (
-      <Mirror>
-        <path d="M42 62 q-8 6 -16 2" stroke="#fffdf2" strokeWidth="5" fill="none" strokeLinecap="round" />
-      </Mirror>
-    )}
-    <path d={female ? "M50 52 C 50 70, 50 80, 44 88 q-4 4 -6 0" : "M50 52 C 50 72, 58 82, 68 76 q4 -3 2 -7"} stroke={female ? "#b1bcc6" : "#9aa7b3"} strokeWidth="11" fill="none" strokeLinecap="round" />
-    <path d={female ? "M47 62 h6 M47 70 h6 M46 78 h6" : "M46 62 h8 M47 70 h7 M52 77 l5 -2"} stroke="#7d8a96" strokeWidth="1.3" strokeLinecap="round" />
-    <Eyes y={42} dx={10} r={3.8} lash={female} />
-    <Cheeks y={50} dx={15} />
-    {female && <Flower x={50} y={21} c="#ab47bc" />}
-  </>
-);
-
 const human = (female: boolean) => (
   <>
     {/* arka saç */}
@@ -268,10 +248,10 @@ const human = (female: boolean) => (
 );
 
 const DRAW: Record<string, (female: boolean) => ReactNode> = {
-  aslan: lion, koyun: sheep, sigir: cattle, tavuk: chicken, geyik: deer, goril: gorilla, fil: elephant,
+  aslan: lion, koyun: sheep, sigir: cattle, tavuk: chicken, geyik: deer, goril: gorilla, tarzan: human,
 };
 const BG: Record<string, string> = {
-  aslan: "#fff0c2", koyun: "#dff0d8", sigir: "#d7ecd0", tavuk: "#fff3d6", geyik: "#e4efd9", goril: "#d6e8c6", fil: "#e3eef8",
+  aslan: "#fff0c2", koyun: "#dff0d8", sigir: "#d7ecd0", tavuk: "#fff3d6", geyik: "#e4efd9", goril: "#d6e8c6", tarzan: "#ffe9b8",
 };
 
 /** Figürün tam çizimi (yuvarlak zemin + portre + cinsiyet işareti). */
@@ -294,24 +274,39 @@ export function FigArt({ fig }: { fig: FigId }) {
   );
 }
 
-/** Tarzan (joker): her hayvanın eksik eşinin yerine geçer. Altın zemin; taşın köşelerinde Word Okey okey taşındaki gibi J harfi. */
+/** Joker: beyaz taşın üstünde özgün çizilmiş soytarı şapkası ve maskesi (yazısı taşın altında: JOKER). */
 export function JokerArt() {
   return (
     <svg viewBox="0 0 100 100" aria-hidden>
+      {/* şapkanın üç ucu: mavi, kırmızı, yeşil; uçlarda altın ponponlar */}
+      <path d="M50 58 C 34 50, 22 34, 10 30 C 22 26, 34 34, 42 44 Z" fill="#1e63c9" stroke="#f9a825" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M50 58 C 66 50, 78 34, 90 30 C 78 26, 66 34, 58 44 Z" fill="#1e63c9" stroke="#f9a825" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M36 58 C 38 40, 44 22, 50 10 C 56 22, 62 40, 64 58 Z" fill="#e53935" stroke="#f9a825" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M24 60 C 18 46, 14 40, 8 40 C 18 34, 30 44, 38 56 Z" fill="#26a69a" stroke="#f9a825" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M76 60 C 82 46, 86 40, 92 40 C 82 34, 70 44, 62 56 Z" fill="#26a69a" stroke="#f9a825" strokeWidth="2" strokeLinejoin="round" />
+      <circle cx="10" cy="30" r="4" fill="#fdd835" stroke="#f9a825" strokeWidth="1.2" />
+      <circle cx="90" cy="30" r="4" fill="#fdd835" stroke="#f9a825" strokeWidth="1.2" />
+      <circle cx="50" cy="9" r="4" fill="#fdd835" stroke="#f9a825" strokeWidth="1.2" />
+      <path d="M50 34 l2.2 4.6 5 0.6 -3.7 3.4 1 5 -4.5 -2.5 -4.5 2.5 1 -5 -3.7 -3.4 5 -0.6 Z" fill="#fdd835" />
+      {/* şapka bandı */}
+      <path d="M22 58 Q 50 50 78 58 L76 66 Q 50 58 24 66 Z" fill="#fdd835" stroke="#f9a825" strokeWidth="1.2" />
+      {/* maske: mavi-yeşil baklava desenli, iki göz deliği */}
       <defs>
-        <clipPath id="ct-clip-j">
-          <circle cx="50" cy="50" r="48" />
-        </clipPath>
+        <pattern id="ct-jk-dia" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="8" height="8" fill="#1e63c9" />
+          <rect width="4" height="4" fill="#26a69a" />
+          <rect x="4" y="4" width="4" height="4" fill="#26a69a" />
+        </pattern>
       </defs>
-      <circle cx="50" cy="50" r="48" fill="#ffe082" />
-      <g clipPath="url(#ct-clip-j)">{human(false)}</g>
-      <circle cx="50" cy="50" r="48" fill="none" stroke="#c79a00" strokeWidth="3" />
+      <path d="M22 68 C 30 62, 44 64, 50 70 C 56 64, 70 62, 78 68 C 80 80, 70 90, 60 88 C 55 87, 52 83, 50 82 C 48 83, 45 87, 40 88 C 30 90, 20 80, 22 68 Z" fill="url(#ct-jk-dia)" stroke="#f9a825" strokeWidth="2" strokeLinejoin="round" />
+      <path d="M30 75 q7 -5 13 1 q-7 5 -13 -1 Z M57 76 q6 -6 13 -1 q-6 6 -13 1 Z" fill="#fff" stroke="#f9a825" strokeWidth="1.2" />
     </svg>
   );
 }
 
-/** Fotoğraflı figür: public/cifte/<figür>.jpg (Wikimedia Commons, kaynaklar public/cifte/KAYNAKLAR.md). */
+/** Fotoğraflı figür (Tarzan hariç; o özgün çizimdir): public/cifte/<figür>.jpg (Wikimedia Commons, kaynaklar public/cifte/KAYNAKLAR.md). */
 export function FigPhoto({ fig }: { fig: FigId }) {
+  if (fig.startsWith("tarzan-")) return <FigArt fig={fig} />;
   const female = fig.endsWith("-d");
   return (
     <svg viewBox="0 0 100 100" aria-hidden>

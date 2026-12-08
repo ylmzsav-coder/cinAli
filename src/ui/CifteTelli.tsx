@@ -35,16 +35,16 @@ interface Saved { state: CState; entry: number; prize: number; settled?: boolean
 
 const read = <T,>(k: string): T | null => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : null; } catch { return null; } };
 const write = (k: string, v: unknown) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* yok */ } };
-export const loadCifte = (): Saved | null => { const s = read<Saved>(SAVE_KEY); return s?.state?.v === 1 ? s : null; };
+export const loadCifte = (): Saved | null => { const s = read<Saved>(SAVE_KEY); return s?.state?.v === 2 ? s : null; };
 /** Ana menü için: yarım kalan Çifte Telli oyunu var mı? */
 export const cifteWaiting = () => { const s = loadCifte(); return !!s && s.state.phase !== "over"; };
 // (Çıkınca yenilmiş sayıldığı için ana menüde "devam et" gösterilmez.)
 
 /** Taş üzerindeki ad (ör. HOROZ, TAVUK; adı aynı olanlarda GORİL (E), GORİL (D)). */
 export const figName = (f: FigId | null) => {
-  if (!f) return tk("ctFig_tarzan");
+  if (!f) return tk("ctFig_joker");
   const name = tk(`ctFig_${f}`);
-  // Erkeğiyle dişisinin adı aynı olan hayvanlarda (aslan, goril, fil) adın sonuna (E) / (D) eklenir
+  // Erkeğiyle dişisinin adı aynı olan hayvanlarda (aslan, goril, Tarzan) adın sonuna (E) / (D) eklenir
   const sp = speciesOf(f);
   if (tk(`ctFig_${sp}-e`) !== tk(`ctFig_${sp}-d`)) return name;
   return `${name} (${t(sexOf(f) === "e" ? "ctSexE" : "ctSexD")})`;
@@ -59,8 +59,6 @@ export function FigTile({ tile, selected, onClick, small, paired, extra, onPoint
     <button type="button" className={`ct-tile ${selected ? "sel" : ""} ${small ? "small" : ""} ${f ? "" : "joker"} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
       <span className="ct-art">
         {f ? <FigPhoto fig={f} /> : <JokerArt />}
-        {!f && <span className="ct-joker-j top" aria-hidden>J</span>}
-        {!f && <span className="ct-joker-j bottom" aria-hidden>J</span>}
       </span>
       <span className="ct-name">{name}</span>
     </button>
@@ -68,8 +66,8 @@ export function FigTile({ tile, selected, onClick, small, paired, extra, onPoint
 }
 
 /**
- * Sayılan çiftler (her hayvandan bir çift): önce erkek + dişi, sonra eşi eksik taş + Tarzan,
- * artan iki Tarzan da bir çift. Dönen her dizi bir çifttir (taş kimlikleri).
+ * Sayılan çiftler (her hayvandan bir çift): önce erkek + dişi, sonra eşi eksik taş + Joker,
+ * artan iki Joker da bir çift. Dönen her dizi bir çifttir (taş kimlikleri).
  */
 function pairsOf(rack: CTile[]): number[][] {
   const jokers = rack.filter((x) => !x.fig).map((x) => x.id);
