@@ -1,5 +1,5 @@
 import { BACK_EVENT } from "../backButton";
-import { CIFTE_STAKES, DUEL_STAKES } from "../economy/config";
+import { DUEL_STAKES } from "../economy/config";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -26,7 +26,6 @@ import { Chips } from "./Chips";
 import { type TableConfig, privateOf, rateTier, tableById, winnerPrize } from "../economy/tables";
 import { RateRing, tierName } from "./RateRing";
 import { TeapotIcon } from "./Teapot";
-import { TwoHeartsIcon } from "./TwoHearts";
 import { UzayIcon } from "../uzay/art";
 import { myRate } from "../stats";
 import { duelRate, loadDuelStats } from "../stats";
@@ -53,7 +52,6 @@ interface HubProps {
   onDuel: () => void;
   /** Yarım kalan düello var: düğmede "Devam et" etiketi. */
   duelWaiting?: boolean;
-  onCifte: () => void;
   onUzay: () => void;
   /** Biten düellolar listesinden aynı rakibe yeni oyun. */
   /** Aktif oyunlarım: yarım düellolar ve birini açma. */
@@ -85,7 +83,7 @@ function PlayerIcon() {
   );
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onPractice, onDuel, onCifte, onUzay, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onPractice, onDuel, onUzay, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
@@ -397,25 +395,18 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>
             </button>
           </div>
-          {/* Kelime Düellosu ve Çifte Telli: masaların altında, Kök Değeri'nin hemen üstünde */}
-          <div className="hub-row duel-row">
+          {/* Kelime Düellosu: masaların altında, tam genişlikte */}
+          <div className="hub-row duel-row duel-row-full">
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
                 <span>⚔️ {t("duelTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
               </button>
-              {/* Sağda: Çifte Telli (4 kişilik eşleştirme oyunu) */}
-              <button type="button" className="big newgame-hub cifte-hub caylak-hub" onClick={onCifte}>
-                {/* Uzay'daki yıldızlar gibi: kenarlara serpiştirilmiş minik hayvanlar */}
-                <span className="cifte-deco" aria-hidden="true">{["🦬", "🐄", "🐓", "🐔", "🐏", "🐑"].map((e, i) => <span key={i} className={`cd cd${i}`}>{e}</span>)}</span>
-                <span><TwoHeartsIcon /> {t("ctButton")}</span>
-                <span className="caylak-sub">{t("entry")} <Chips amount={CIFTE_STAKES[0].entry} /> – <Chips amount={CIFTE_STAKES[CIFTE_STAKES.length - 1].entry} /></span>
-              </button>
           </div>
-          {/* Pratik (çipsiz) ve Uzay (yan yana, yarım yarım; hemen üstünde Kelime Düellosu ve Çifte Telli): altında Mağaza ve Kurallar. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
+          {/* Pratik (çipsiz) ve Uzay yan yana; altında Mağaza ve Kurallar. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
             <div className="hub-row hub-row3 hub-util">
             <button type="button" className="big practice-hub wordnum-util" onClick={onPractice}>{t("practice")}</button>
-            {/* Uzay: 12 farklı gök cismi taşını toplama oyunu (4 kişilik) */}
+            {/* Uzay: 11 farklı gök cismi taşını toplama oyunu (4 kişilik) */}
             <button type="button" className="big space-hub wordnum-util" onClick={onUzay}><UzayIcon size="1.2em" /> {t("spaceButton")}</button>
             </div>
           {/* Mağaza, Kurallar: en altta, Pratik ve Uzay'ın altında */}

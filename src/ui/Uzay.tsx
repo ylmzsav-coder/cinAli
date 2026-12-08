@@ -1,8 +1,8 @@
 /**
  * Uzay: 8 gezegen + Güneş, Ay, Yıldız (11 per) + Astronot (joker); 11 peri ilk dizen kazanır.
- * Masa, ıstaka, sürükle-bırak, süre ve ödeme Çifte Telli ile ortaktır (MatchGame).
+ * Masa, ıstaka, sürükle-bırak, süre ve ödeme ortak çek-at ekranındadır (MatchGame).
  */
-import { MatchGame, RACK_SLOTS, type Home, type TileProps, type Variant } from "./CifteTelli";
+import { MatchGame, RACK_SLOTS, type Home, type TileProps, type Variant } from "./MatchGame";
 import { SYMBOLS, symName, TARGET, type Sym, type UState, type UTile, autoStep, botStep, discardUzay, distinctCount, newUzay, VERSION } from "../uzay/engine";
 import { SymArt, UzayIcon } from "../uzay/art";
 import type { Settings } from "../storage";

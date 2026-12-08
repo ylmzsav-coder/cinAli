@@ -15,7 +15,6 @@ import { botNames, setUiLang, t } from "./i18n";
 import { SavedGame, Settings, loadGame, loadParkedDuels, loadSettings, parkDuel, saveGame, unparkDuel, saveSettings } from "./storage";
 import { Game } from "./ui/Game";
 import { DuelSetup, Hub, Practice } from "./ui/Menu";
-import { CifteTelli } from "./ui/CifteTelli";
 import { Uzay } from "./ui/Uzay";
 import { newDuel } from "./game/duel";
 import { onDuelNotificationTap, syncDuelNotifications } from "./duelNotify";
@@ -37,7 +36,7 @@ import { startHeartbeat } from "./online/social";
 import { Shop } from "./ui/Shop";
 import { Tables } from "./ui/Tables";
 
-type Screen = "hub" | "practice" | "duel" | "cifte" | "uzay" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
+type Screen = "hub" | "practice" | "duel" | "uzay" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
 
 const paidGames = new Set<number>();
 
@@ -414,10 +413,12 @@ export function App() {
   // Android geri tuşu: oyunda Game, menüde Hub karşılar; diğer ekranlar menüye döner
   useEffect(() => {
     void setupBackButton();
+    // Kaldırılan Çifte Telli oyununun cihazda kalan kayıtları silinir
+    try { for (const k of ["wordokey.cifte", "wordokey.cifteStake", "wordokey.cifteIntroHide"]) localStorage.removeItem(k); } catch { /* yok */ }
   }, []);
   useEffect(() => {
     const onBack = () => {
-      if (screen === "game" || screen === "online" || screen === "hub" || screen === "cifte" || screen === "uzay") return;
+      if (screen === "game" || screen === "online" || screen === "hub" || screen === "uzay") return;
       if (screen === "licenses") setScreen("rules");
       else setScreen("hub");
     };
@@ -549,8 +550,6 @@ export function App() {
           onBack={() => setScreen("hub")}
         />
       );
-    case "cifte":
-      return <CifteTelli settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "uzay":
       return <Uzay settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "duel":
@@ -624,7 +623,6 @@ export function App() {
       onTwo={playTwo}
       onPractice={() => setScreen("practice")}
       onDuel={openDuel}
-      onCifte={() => setScreen("cifte")}
       onUzay={() => setScreen("uzay")}
       duelWaiting={loadParkedDuels().length > 0 || (!!saved?.state.duel && saved.state.phase !== "gameOver")}
       activeDuels={[...(saved?.state.duel && saved.state.phase !== "gameOver" ? [saved] : []), ...loadParkedDuels()]}

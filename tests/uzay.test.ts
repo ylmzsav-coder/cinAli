@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BOT_MIN_TURNS } from "../src/cifte/engine";
+import { BOT_MIN_TURNS } from "../src/match/engine";
 import { COUNT, HAND, SETS, SYMBOLS, SYM_NAME, symName, botStep, createSet, discardUzay, distinctCount, isComplete, newUzay, type UState, type UTile } from "../src/uzay/engine";
 
 const tiles = (syms: (typeof SYMBOLS)[number][]): UTile[] => syms.map((fig, id) => ({ id, fig }));

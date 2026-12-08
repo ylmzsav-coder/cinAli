@@ -12,9 +12,9 @@ import { loadStats, myRate, recordMatch } from "../src/stats";
 
 describe("tek çatı başarı oranı", () => {
   beforeEach(() => mem.clear());
-  it("Düello, Çifte Telli ve Uzay sonuçları genel orana işlenir; aynı oyun bir kez sayılır", () => {
-    recordMatch("cifte:1", true, 400);
-    recordMatch("cifte:1", true, 400);
+  it("Düello ve Uzay sonuçları genel orana işlenir; aynı oyun bir kez sayılır", () => {
+    recordMatch("uzay:1", true, 400);
+    recordMatch("uzay:1", true, 400);
     recordMatch("uzay:2", false);
     recordMatch("duel:3", true);
     const s = loadStats();

@@ -1,13 +1,12 @@
 /**
- * Çifte Telli: masa seçimi (giriş ücreti), oyun ekranı ve sonuç penceresi.
+ * Çek-at oyunu ekranı (Uzay): masa seçimi (giriş ücreti), oyun ekranı ve sonuç penceresi.
  * Diğer üç oyuncu şimdilik bilgisayar. Oyun bitmeden masadan çıkılırsa yenilgi sayılır, yarım oyun silinir.
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
-import { CState, CTile, FigId, PAIRS_TO_WIN, SPECIES, botStep, discardTile, drawTile, newCifte, pairCount, prevOf, speciesOf, sexOf, takeDiscard, autoStep } from "../cifte/engine";
+import { CState, CTile, drawTile, prevOf, takeDiscard } from "../match/engine";
 import type { ReactNode } from "react";
-import { FigPhoto, JokerArt } from "../cifte/art";
-import { CIFTE_STAKES, CIFTE_TURN_SECONDS } from "../economy/config";
+import { MATCH_STAKES, MATCH_TURN_SECONDS } from "../economy/config";
 import { wallet } from "../economy/wallet";
 import { recordMatch } from "../stats";
 import { botNames, t, tk, type StringKey } from "../i18n";
@@ -15,14 +14,10 @@ import { tileSound } from "../feedback";
 import type { Settings } from "../storage";
 import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
-import { TwoHeartsIcon } from "./TwoHearts";
 import { WinKumbara } from "./WinKumbara";
 import { SitFriendChoices } from "./Lobby";
 
 const ME = 0;
-const SAVE_KEY = "wordokey.cifte";
-const STAKE_KEY = "wordokey.cifteStake";
-const INTRO_KEY = "wordokey.cifteIntroHide";
 
 interface Drag {
   kind: "deck" | "take" | "tile";
@@ -34,23 +29,22 @@ interface Drag {
   at: number | null;
 }
 
-/** Herhangi bir çek-at oyununun durumu (Çifte Telli: hayvan figürleri, Uzay: gök cisimleri). */
+/** Çek-at oyununun durumu (Uzay: gök cisimleri). */
 type AnyState = CState<string>;
 type AnyTile = CTile<string>;
 interface Saved { state: AnyState; entry: number; prize: number; settled?: boolean; payout?: number }
 
-/** Taş bileşeninin özellikleri (Çifte Telli ve Uzay taşları aynı yerleşimi kullanır). */
+/** Taş bileşeninin özellikleri. */
 export interface TileProps {
   tile: AnyTile; selected?: boolean; onClick?: () => void; small?: boolean; paired?: boolean; extra?: string; onPointerDown?: (e: React.PointerEvent) => void;
 }
 
 /**
  * Çek-at oyunu tanımı: masa, ıstaka, sürükle-bırak, süre ve ödeme ortak; kurallar, taşlar ve metinler oyuna özgü.
- * Çifte Telli ve Uzay bu tanımla aynı ekranı kullanır.
  */
 export interface Variant {
   /** Cüzdan kayıtlarındaki oyun adı ve kök CSS sınıfı */
-  id: "cifte" | "uzay";
+  id: "uzay";
   saveKey: string;
   stakeKey: string;
   introKey: string;
@@ -61,7 +55,7 @@ export interface Variant {
   botStep: (s: AnyState) => AnyState;
   autoStep: (s: AnyState) => AnyState;
   discard: (s: AnyState, id: number) => AnyState;
-  /** Istakanın ilerlemesi (Çifte Telli: çift sayısı, Uzay: farklı sembol sayısı) ve hedef */
+  /** Istakanın ilerlemesi (Uzay: farklı sembol sayısı) ve hedef */
   progress: (rack: AnyTile[]) => number;
   target: number;
   sortRack: (rack: AnyTile[]) => AnyTile[];
@@ -87,62 +81,6 @@ const loadSaved = (V: Variant): Saved | null => { const s = read<Saved>(V.saveKe
 
 const read = <T,>(k: string): T | null => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : null; } catch { return null; } };
 const write = (k: string, v: unknown) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* yok */ } };
-export const loadCifte = (): Saved | null => loadSaved(CIFTE);
-/** Ana menü için: yarım kalan Çifte Telli oyunu var mı? */
-export const cifteWaiting = () => { const s = loadCifte(); return !!s && s.state.phase !== "over"; };
-// (Çıkınca yenilmiş sayıldığı için ana menüde "devam et" gösterilmez.)
-
-/** Taş üzerindeki ad (ör. HOROZ, TAVUK; adı aynı olanlarda GORİL (E), GORİL (D)). */
-export const figName = (f: FigId | null) => {
-  if (!f) return tk("ctFig_joker");
-  const name = tk(`ctFig_${f}`);
-  // Erkeğiyle dişisinin adı aynı olan hayvanlarda (aslan, Tarzan) adın sonuna (E) / (D) eklenir
-  const sp = speciesOf(f);
-  if (tk(`ctFig_${sp}-e`) !== tk(`ctFig_${sp}-d`)) return name;
-  return `${name} (${t(sexOf(f) === "e" ? "ctSexE" : "ctSexD")})`;
-};
-
-export function FigTile({ tile, selected, onClick, small, paired, extra, onPointerDown }: TileProps) {
-  const f = tile.fig as FigId | null;
-  const name = figName(f);
-  return (
-    <button type="button" className={`ct-tile ${selected ? "sel" : ""} ${small ? "small" : ""} ${f ? "" : "joker"} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
-      <span className="ct-art">
-        {f ? <FigPhoto fig={f} /> : <JokerArt />}
-      </span>
-      <span className="ct-name">{name}</span>
-    </button>
-  );
-}
-
-/**
- * Sayılan çiftler (her hayvandan bir çift): önce erkek + dişi, sonra eşi eksik taş + Joker,
- * artan iki Joker da bir çift. Dönen her dizi bir çifttir (taş kimlikleri).
- */
-function pairsOf(rack: CTile[]): number[][] {
-  const jokers = rack.filter((x) => !x.fig).map((x) => x.id);
-  const pairs: number[][] = [];
-  const halves: number[] = [];
-  for (const s of SPECIES) {
-    const e = rack.find((x) => x.fig === `${s}-e`);
-    const d = rack.find((x) => x.fig === `${s}-d`);
-    if (e && d) pairs.push([e.id, d.id]);
-    else if (e || d) halves.push((e ?? d)!.id);
-  }
-  for (const h of halves) { if (!jokers.length) break; pairs.push([h, jokers.shift()!]); }
-  while (jokers.length >= 2 && pairs.length < SPECIES.length) pairs.push([jokers.shift()!, jokers.shift()!]);
-  return pairs;
-}
-
-/** Istakayı dizer: önce çiftler (erkek + dişi yan yana, okeydeki per gibi), sonra kalan taşlar hayvanlara göre. */
-function sortRack(rack: CTile[]): CTile[] {
-  const byId = new Map(rack.map((x) => [x.id, x]));
-  const used = new Set<number>();
-  const out: CTile[] = [];
-  for (const p of pairsOf(rack)) for (const id of p) { used.add(id); out.push(byId.get(id)!); }
-  const key = (x: CTile) => (x.fig ? SPECIES.indexOf(speciesOf(x.fig)) * 2 + (sexOf(x.fig) === "e" ? 0 : 1) : 99);
-  return out.concat(rack.filter((x) => !used.has(x.id)).sort((a, b) => key(a) - key(b)));
-}
 
 /** Istaka yuvası sayısı: iki sıra × 8 (en çok 15 taş; boş yuvalar oyuncunun istediği gibi dizmesi için). */
 export const RACK_SLOTS = 18; // 9 sütun × 2 sıra (Diz ve At ıstakanın üstünde, destenin yanında)
@@ -183,40 +121,6 @@ export function placeAt(slots: Slots, idx: number, id: number): Slots {
   return s;
 }
 
-/** Çifte Telli tanımı */
-/**
- * Gölgeli ıstaka (9 sütun × 2 sıra): her hayvan bir sütun; erkeği üst rafta, dişisi aynı hizada alt rafta.
- * Soldan sağa aslan, koç-koyun, boğa-inek, horoz-tavuk, geyik-ceylan, Tarzan.
- * Joker'in sabit yeri yoktur; sağdaki üç sütun Joker ve fazla taşlar içindir.
- */
-const CIFTE_SLOTS: Record<string, number> = Object.fromEntries(
-  SPECIES.flatMap((sp, k) => [[`${sp}-e`, k], [`${sp}-d`, 9 + k]]),
-);
-const CIFTE_HOME: Home = {
-  ghosts: Array.from({ length: RACK_SLOTS }, (_, i) => Object.keys(CIFTE_SLOTS).find((f) => CIFTE_SLOTS[f] === i) ?? null),
-  slotsFor: (fig) => (fig in CIFTE_SLOTS ? [CIFTE_SLOTS[fig]] : []),
-};
-
-export const CIFTE: Variant = {
-  id: "cifte", saveKey: SAVE_KEY, stakeKey: STAKE_KEY, introKey: INTRO_KEY, version: 3,
-  Icon: TwoHeartsIcon,
-  keys: { title: "ctTitle", introTitle: "ctIntroTitle", introText: "ctIntroText", progress: "ctPairs", hintFirst: "ctHintFirst", forfeited: "ctForfeited", win: "ctWin", lost: "ctLost" },
-  newGame: (n, b, seed) => newCifte(n, b, seed) as AnyState,
-  botStep: (s) => botStep(s as CState) as AnyState,
-  autoStep: (s) => autoStep(s as CState) as AnyState,
-  discard: (s, id) => discardTile(s as CState, id) as AnyState,
-  progress: (rack) => pairCount(rack as CTile[]),
-  target: PAIRS_TO_WIN,
-  sortRack: (rack) => sortRack(rack as CTile[]),
-  highlighted: (rack) => new Set(pairsOf(rack as CTile[]).flat()),
-  home: CIFTE_HOME,
-  Tile: FigTile,
-};
-
-export function CifteTelli(p: { settings: Settings; onBack: () => void; onShop: () => void }) {
-  return <MatchGame variant={CIFTE} {...p} />;
-}
-
 export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: Variant; settings: Settings; onBack: () => void; onShop: () => void }) {
   const { Tile, Icon, keys: K } = V;
   // Oyun bitmeden çıkılmışsa (uygulama kapatıldı, geri tuşu vb.) oyuncu yenilmiş sayılır: yarım oyun silinir
@@ -226,7 +130,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     return false;
   });
   const [saved, setSaved] = useState<Saved | null>(() => loadSaved(V));
-  const [entry, setEntry] = useState(() => read<number>(V.stakeKey) ?? CIFTE_STAKES[0].entry);
+  const [entry, setEntry] = useState(() => read<number>(V.stakeKey) ?? MATCH_STAKES[0].entry);
   const [intro, setIntro] = useState(() => read<string>(V.introKey) !== "1");
   const [introHide, setIntroHide] = useState(false);
   const [friendSoon, setFriendSoon] = useState(false);
@@ -271,7 +175,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   }, [msg]);
 
   const start = (e = entry) => {
-    const stake = CIFTE_STAKES.find((x) => x.entry === e) ?? CIFTE_STAKES[0];
+    const stake = MATCH_STAKES.find((x) => x.entry === e) ?? MATCH_STAKES[0];
     if (!wallet.spend(stake.entry, "masa-giris", V.id)) { setMsg(t("ctNeedChips", { need: stake.entry.toLocaleString() })); return; }
     const pool = botNames().slice().sort(() => Math.random() - 0.5);
     const state = V.newGame([name, pool[0], pool[1], pool[2]], [false, true, true, true], Date.now() % 1_000_000);
@@ -296,7 +200,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const [deadline, setDeadline] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    setDeadline(myTurnKey === null ? null : Date.now() + CIFTE_TURN_SECONDS * 1000);
+    setDeadline(myTurnKey === null ? null : Date.now() + MATCH_TURN_SECONDS * 1000);
     setNow(Date.now());
   }, [myTurnKey]);
   useEffect(() => {
@@ -314,7 +218,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     save({ ...saved, state: s });
   }, [now, deadline]); // eslint-disable-line react-hooks/exhaustive-deps
   const secondsLeft = deadline === null ? null : Math.max(0, Math.ceil((deadline - now) / 1000));
-  const timeFrac = deadline === null ? null : Math.min(1, Math.max(0, (deadline - now) / (CIFTE_TURN_SECONDS * 1000)));
+  const timeFrac = deadline === null ? null : Math.min(1, Math.max(0, (deadline - now) / (MATCH_TURN_SECONDS * 1000)));
 
   // Bilgisayarların sırası
   const state = saved?.state;
@@ -351,7 +255,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
           <div className="lobby-panel">
             <div className="lobby-info">
               <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
-                {CIFTE_STAKES.map((x) => (
+                {MATCH_STAKES.map((x) => (
                   <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => { setEntry(x.entry); write(V.stakeKey, x.entry); }}>
                     <span><Chips amount={x.entry} /></span>
                     <span className="room-stake-arrow">→ <Chips amount={x.prize} /></span>
@@ -512,7 +416,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     : state.phase === "draw" ? t("ctHintDraw") : state.turns === 0 ? t(K.hintFirst) : t("ctHintDiscard");
   // Oturma düzeni: sol = bir önceki (taşını aldığım), üst = karşı, sağ = bir sonraki
   const seats: [number, string][] = [[3, "left"], [2, "top"], [1, "right"]];
-  // Karşıdaki oyuncu üst şeritte (başlıkla aynı sırada, Uzay ve Çifte Telli); masanın ortası desteye kalır
+  // Karşıdaki oyuncu üst şeritte (başlıkla aynı sırada); masanın ortası desteye kalır
   const seatView = (i: number, pos: string) => {
     const p = state.players[i];
     const top = state.discards[i][state.discards[i].length - 1];

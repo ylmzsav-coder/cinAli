@@ -3,8 +3,8 @@
 /** Kelime Düellosu: giriş ücreti, birinciye ödül ve hamle süresi (saat). */
 export const DUEL_ENTRY = 100;
 export const DUEL_PRIZE = 200;
-/** Çifte Telli masaları (4 kişilik): giriş → birinciye ödül. */
-export const CIFTE_STAKES: readonly { entry: number; prize: number }[] = [
+/** Uzay masaları (4 kişilik): giriş → birinciye ödül. */
+export const MATCH_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 100, prize: 400 },
   { entry: 250, prize: 1000 },
   { entry: 500, prize: 2000 },
@@ -17,8 +17,8 @@ export const DUEL_STAKES: readonly { entry: number; prize: number }[] = [
 ];
 /** Kelime Düellosu: masadayken her hamle için sayaç (saniye). */
 export const DUEL_TURN_SECONDS = 57;
-/** Çifte Telli hamle süresi (saniye): dolarsa taş otomatik çekilir ve atılır. */
-export const CIFTE_TURN_SECONDS = 57;
+/** Uzay hamle süresi (saniye): dolarsa taş otomatik çekilir ve atılır. */
+export const MATCH_TURN_SECONDS = 57;
 /**
  * Ana menüdeki "Çevrimiçi" düğmesi, aynı anda çevrimiçi oyuncu sayısı ilk kez bu sayıya
  * ulaşınca görünür; o andan sonra (sayı düşse de) hep görünür kalır.

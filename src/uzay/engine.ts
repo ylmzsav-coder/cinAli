@@ -1,5 +1,5 @@
 /**
- * Uzay: 4 kişilik toplama oyunu (Çifte Telli gibi çek-at).
+ * Uzay: 4 kişilik toplama oyunu (okey gibi çek-at).
  *
  * - 12 sembol: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE),
  *   3 gök cismi (SUN, MOON, STAR) ve ASTRONAUT.
@@ -11,7 +11,7 @@
  *   Attıktan sonra ıstakasındaki 11 taş 11 peri tamamlıyorsa (her taş farklı, eksikler Astronot) elini açar ve kazanır.
  * - Deste biterse kimse kazanamaz: berabere, giriş ücretleri iade edilir.
  */
-import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, prevOf, botDiscard, rng, takeDiscard } from "../cifte/engine";
+import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, prevOf, botDiscard, rng, takeDiscard } from "../match/engine";
 
 export const PLANETS = ["mercury", "venus", "world", "mars", "jupiter", "saturn", "uranus", "neptune"] as const;
 export const SKY = ["sun", "moon", "star"] as const;
