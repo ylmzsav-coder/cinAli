@@ -174,3 +174,43 @@ export function tileSound(kind: TileSound) {
       break;
   }
 }
+
+/** Roket kalkış sesi: gürleyen ateş (süzgeçli gürültü) ve alçak uğultu; ~2,2 sn. */
+export function rocketSound() {
+  const a = audio();
+  if (!a) return;
+  const t = a.currentTime + 0.01, dur = 2.3;
+  const len = Math.floor(a.sampleRate * dur);
+  const buf = a.createBuffer(1, len, a.sampleRate);
+  const d = buf.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < len; i++) { last = last * 0.6 + (Math.random() * 2 - 1) * 0.4; d[i] = last; }
+  const src = a.createBufferSource();
+  src.buffer = buf;
+  const f = a.createBiquadFilter();
+  f.type = "lowpass";
+  f.frequency.setValueAtTime(300, t);
+  f.frequency.exponentialRampToValueAtTime(2600, t + 0.5);
+  f.frequency.exponentialRampToValueAtTime(700, t + dur);
+  const g = a.createGain();
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.9, t + 0.25);
+  g.gain.setValueAtTime(0.9, t + 0.9);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  src.connect(f).connect(g).connect(a.destination);
+  src.start(t);
+  const o = a.createOscillator();
+  o.type = "sawtooth";
+  o.frequency.setValueAtTime(48, t);
+  o.frequency.exponentialRampToValueAtTime(90, t + dur);
+  const lp = a.createBiquadFilter();
+  lp.type = "lowpass";
+  lp.frequency.value = 180;
+  const og = a.createGain();
+  og.gain.setValueAtTime(0.0001, t);
+  og.gain.exponentialRampToValueAtTime(0.35, t + 0.2);
+  og.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(lp).connect(og).connect(a.destination);
+  o.start(t);
+  o.stop(t + dur + 0.05);
+}

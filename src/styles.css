@@ -2606,3 +2606,14 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .cifte-game { background: radial-gradient(circle at 12% 20%, rgba(255,255,255,0.45) 0 1px, transparent 1.5px) 0 0 / 140px 120px, radial-gradient(circle at 70% 60%, rgba(255,255,255,0.35) 0 1px, transparent 1.5px) 0 0 / 190px 160px, linear-gradient(#141a3a, #070a1d); }
 .cifte-lobby .lobby-felt { background: radial-gradient(circle at 12% 20%, #fff 0 1px, transparent 1.5px) 0 0 / 140px 120px, radial-gradient(circle at 70% 60%, #fff 0 1px, transparent 1.5px) 0 0 / 190px 160px, linear-gradient(#1a2150, #090c22); }
 .cifte-game .ct-rack .ct-tile.uz-tile .ct-name { font-size: clamp(0.45rem, 1.15vw, 0.62rem); letter-spacing: 0; }
+/* Kazanma roketi */
+.rocket-launch { position: fixed; z-index: 60; width: 0; height: 0; pointer-events: none; }
+.rocket-launch .rk-ship { position: absolute; left: calc(var(--rk-h) * -0.263); top: calc(var(--rk-h) * -0.62); width: calc(var(--rk-h) * 0.526); height: var(--rk-h);
+  filter: drop-shadow(0 0 12px rgba(255, 170, 60, 0.55)); animation: rk-fly 2.2s cubic-bezier(0.55, 0, 0.85, 0.35) forwards; }
+@keyframes rk-fly { 0% { transform: translateY(0) scale(0.85); } 12% { transform: translate(-1px, 2px) scale(0.9); } 18% { transform: translate(1px, -2px) scale(0.92); } 26% { transform: translateY(-4px) scale(0.95); } 100% { transform: translateY(var(--rk-fly)) scale(1.05); } }
+.rocket-launch .rk-flame { transform-origin: 50px 128px; animation: rk-flame 0.09s ease-in-out infinite alternate; }
+@keyframes rk-flame { from { transform: scaleY(0.85) scaleX(0.95); opacity: 0.85; } to { transform: scaleY(1.15) scaleX(1.05); opacity: 1; } }
+.rocket-launch .rk-smoke span { position: absolute; left: calc((var(--i) - 3) * var(--rk-h) * 0.1 - var(--rk-h) * 0.08); top: calc(var(--rk-h) * 0.3); width: calc(var(--rk-h) * 0.18); height: calc(var(--rk-h) * 0.18);
+  border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffffff, #b9dcf5 60%, #8fb8de); opacity: 0;
+  animation: rk-smoke 1.9s ease-out forwards; animation-delay: calc(var(--i) * 0.04s + 0.05s); }
+@keyframes rk-smoke { 0% { opacity: 0; transform: scale(0.3); } 20% { opacity: 0.95; transform: scale(1.1) translateX(calc((var(--i) - 3) * 6px)); } 100% { opacity: 0; transform: scale(2) translate(calc((var(--i) - 3) * 18px), -10px); } }

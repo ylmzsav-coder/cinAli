@@ -15,6 +15,7 @@ import type { Settings } from "../storage";
 import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
 import { WinKumbara } from "./WinKumbara";
+import { RocketLaunch } from "./RocketLaunch";
 import { SitFriendChoices } from "./Lobby";
 
 const ME = 0;
@@ -206,8 +207,15 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     const state = V.newGame([name, pool[0], pool[1], pool[2]], [false, true, true, true], Date.now() % 1_000_000);
     setSelected(null);
     setSlots([]);
+    setRocket("none");
     save({ state, entry: stake.entry, prize: stake.prize });
   };
+
+  // Kazanınca önce roket fırlar (ateş sesiyle), uçuş bitince sonuç penceresi ve Kumbara gelir.
+  // Açılışta zaten bitmiş bir oyun varsa roket yeniden uçmaz.
+  const [rocket, setRocket] = useState<"none" | "fly" | "done">(() => (loadSaved(V)?.state.phase === "over" ? "done" : "none"));
+  const wonNow = saved?.state.phase === "over" && saved.state.winner === ME;
+  useEffect(() => { if (wonNow && rocket === "none") setRocket("fly"); }, [wonNow, rocket]);
 
   // Oyun bitince ödeme: kazanana ödül, berabere biterse giriş iadesi
   useEffect(() => {
@@ -541,7 +549,8 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
           </div>
         </div>
       )}
-      {over && (
+      {over && w === ME && rocket === "fly" && <RocketLaunch sound={sound} vibration={settings.vibration !== false} onDone={() => setRocket("done")} />}
+      {over && !(w === ME && rocket !== "done") && (
         <div className="modal-bg">
           <div className="modal ct-over" role="dialog">
             {/* Kazanınca Word Okey'deki gibi: çipler rakiplerden uçup Kumbara'ya düşer */}
