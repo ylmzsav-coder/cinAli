@@ -27,6 +27,7 @@ import { type TableConfig, privateOf, rateTier, tableById, winnerPrize } from ".
 import { RateRing, tierName } from "./RateRing";
 import { TeapotIcon } from "./Teapot";
 import { TwoHeartsIcon } from "./TwoHearts";
+import { UzayIcon } from "../uzay/art";
 import { myRate } from "../stats";
 import { duelRate, loadDuelStats } from "../stats";
 import { CLOUD } from "../online/cloud";
@@ -53,6 +54,7 @@ interface HubProps {
   /** Yarım kalan düello var: düğmede "Devam et" etiketi. */
   duelWaiting?: boolean;
   onCifte: () => void;
+  onUzay: () => void;
   /** Biten düellolar listesinden aynı rakibe yeni oyun. */
   /** Aktif oyunlarım: yarım düellolar ve birini açma. */
   activeDuels?: SavedGame[];
@@ -83,7 +85,7 @@ function PlayerIcon() {
   );
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, onCifte, onUzay, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
@@ -405,8 +407,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Kelimelerin Kök Değeri ve Uzay (yan yana, yarım yarım; hemen üstünde Kelime Düellosu ve Çifte Telli; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
             <div className="hub-row hub-row3 hub-util">
             {onWordNum && <button type="button" className="big wordnum-hub wordnum-util" onClick={onWordNum}>{t("wordNumTitle")}</button>}
-            {/* Uzay: son eklenecek oyun; şimdilik "yakında" */}
-            <button type="button" className="big space-hub wordnum-util" onClick={() => setToast(t("spaceSoon"))}>🚀 {t("spaceTitle")} <small className="space-soon">{t("soon")}</small></button>
+            {/* Uzay: 12 farklı gök cismi taşını toplama oyunu (4 kişilik) */}
+            <button type="button" className="big space-hub wordnum-util" onClick={onUzay}><UzayIcon size="1.2em" /> {t("spaceTitle")} <small className="space-soon">👥 {t("ctFourPlayers")}</small></button>
             </div>
         </div>
       </div>

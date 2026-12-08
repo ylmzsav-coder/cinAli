@@ -1,0 +1,62 @@
+/**
+ * Uzay: 8 gezegen + Güneş, Ay, Yıldız + Astronot; 12 farklı taşı ilk dizen kazanır.
+ * Masa, ıstaka, sürükle-bırak, süre ve ödeme Çifte Telli ile ortaktır (MatchGame).
+ */
+import { MatchGame, type TileProps, type Variant } from "./CifteTelli";
+import { SYMBOLS, SYM_NAME, TARGET, type Sym, type UState, type UTile, autoStep, botStep, discardUzay, distinctCount, newUzay, VERSION } from "../uzay/engine";
+import { SymArt, UzayIcon } from "../uzay/art";
+import type { Settings } from "../storage";
+
+export function SymTile({ tile, selected, onClick, small, paired, extra, onPointerDown }: TileProps) {
+  const sym = tile.fig as Sym;
+  const name = SYM_NAME[sym];
+  return (
+    <button type="button" className={`ct-tile uz-tile uz-${sym} ${selected ? "sel" : ""} ${small ? "small" : ""} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
+      <span className="ct-art"><SymArt sym={sym} /></span>
+      <span className="ct-name">{name}</span>
+    </button>
+  );
+}
+
+const order = (x: UTile) => SYMBOLS.indexOf(x.fig as Sym);
+
+/** Istakayı dizer: önce her sembolden birer taş (gezegen sırasıyla), sonra fazlalar. */
+function sortRack(rack: UTile[]): UTile[] {
+  const seen = new Set<string>();
+  const first: UTile[] = [];
+  const extra: UTile[] = [];
+  for (const x of rack.slice().sort((a, b) => order(a) - order(b))) {
+    if (seen.has(x.fig!)) extra.push(x);
+    else { seen.add(x.fig!); first.push(x); }
+  }
+  return first.concat(extra);
+}
+
+/** Dizilenler: her farklı sembolün bir taşı yeşil çerçeveli. */
+function highlighted(rack: UTile[]): Set<number> {
+  const seen = new Set<string>();
+  const out = new Set<number>();
+  for (const x of rack) if (!seen.has(x.fig!)) { seen.add(x.fig!); out.add(x.id); }
+  return out;
+}
+
+type S = Variant["newGame"] extends (...a: never[]) => infer R ? R : never;
+
+export const UZAY: Variant = {
+  id: "uzay", saveKey: "wordokey.uzay", stakeKey: "wordokey.uzayStake", introKey: "wordokey.uzayIntroHide", version: VERSION,
+  Icon: UzayIcon,
+  keys: { title: "spaceTitle", introTitle: "uzIntroTitle", introText: "uzIntroText", progress: "uzProgress", hintFirst: "uzHintFirst", forfeited: "uzForfeited", win: "uzWin", lost: "uzLost" },
+  newGame: (n, b, seed) => newUzay(n, b, seed) as unknown as S,
+  botStep: (s) => botStep(s as unknown as UState) as unknown as S,
+  autoStep: (s) => autoStep(s as unknown as UState) as unknown as S,
+  discard: (s, id) => discardUzay(s as unknown as UState, id) as unknown as S,
+  progress: (rack) => distinctCount(rack as UTile[]),
+  target: TARGET,
+  sortRack: (rack) => sortRack(rack as UTile[]),
+  highlighted: (rack) => highlighted(rack as UTile[]),
+  Tile: SymTile,
+};
+
+export function Uzay(p: { settings: Settings; onBack: () => void; onShop: () => void }) {
+  return <MatchGame variant={UZAY} {...p} />;
+}

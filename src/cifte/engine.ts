@@ -22,25 +22,28 @@ export const HAND = 14;
 export const PLAYERS = 4;
 export const PAIRS_TO_WIN = HAND / 2;
 
-export interface CTile {
+/** Taş: F = figür kimliği (Çifte Telli'de hayvan figürü, Uzay'da gök cismi). */
+export interface CTile<F extends string = FigId> {
   id: number;
   /** null = Joker */
-  fig: FigId | null;
+  fig: F | null;
 }
 
-export interface CPlayer {
+export interface CPlayer<F extends string = FigId> {
   name: string;
   bot: boolean;
-  rack: CTile[];
+  rack: CTile<F>[];
 }
 
-export interface CState {
-  v: 2;
+/** Çek-at oyunlarının ortak durumu (Çifte Telli ve Uzay). */
+export interface CState<F extends string = FigId> {
+  /** Kayıt sürümü: eski kayıtlar (ör. fil içeren Çifte Telli) yüklenmez. */
+  v: number;
   seed: number;
-  players: CPlayer[];
-  deck: CTile[];
+  players: CPlayer<F>[];
+  deck: CTile<F>[];
   /** Her oyuncunun attığı taşlar (son atılan en sonda). */
-  discards: CTile[][];
+  discards: CTile<F>[][];
   current: number;
   /** "draw": taş çekecek/alacak; "discard": taş atacak; "over": oyun bitti. */
   phase: "draw" | "discard" | "over";
@@ -122,16 +125,16 @@ export function isComplete(rack: CTile[]): boolean {
 
 export class CifteError extends Error {}
 
-const clone = (s: CState): CState => structuredClone(s);
+const clone = <S,>(s: S): S => structuredClone(s);
 
-function endDraw(s: CState): CState {
+export function endDraw<F extends string>(s: CState<F>): CState<F> {
   s.phase = "over";
   s.winner = null;
   return s;
 }
 
 /** Desteden taş çeker. */
-export function drawTile(prev: CState): CState {
+export function drawTile<F extends string>(prev: CState<F>): CState<F> {
   if (prev.phase !== "draw") throw new CifteError("notNow");
   const s = clone(prev);
   if (!s.deck.length) return endDraw(s);
@@ -141,7 +144,7 @@ export function drawTile(prev: CState): CState {
 }
 
 /** Soldaki oyuncunun attığı son taşı alır. */
-export function takeDiscard(prev: CState): CState {
+export function takeDiscard<F extends string>(prev: CState<F>): CState<F> {
   if (prev.phase !== "draw") throw new CifteError("notNow");
   const pile = prev.discards[prevOf(prev.current)];
   if (!pile.length) throw new CifteError("nothingToTake");
@@ -151,8 +154,8 @@ export function takeDiscard(prev: CState): CState {
   return s;
 }
 
-/** Taş atar; kalan 14 taş 7 farklı çiftse oyuncu kazanır, değilse sıra sağdakine geçer. */
-export function discardTile(prev: CState, tileId: number): CState {
+/** Taş atar; kalan taşlar oyunu bitiriyorsa (Çifte Telli'de 14 taş 7 farklı çift) oyuncu kazanır, değilse sıra sağdakine geçer. */
+export function discardTile<F extends string>(prev: CState<F>, tileId: number, complete: (rack: CTile<F>[]) => boolean = isComplete as unknown as (rack: CTile<F>[]) => boolean): CState<F> {
   if (prev.phase !== "discard") throw new CifteError("drawFirst");
   const s = clone(prev);
   const p = s.players[s.current];
@@ -160,7 +163,7 @@ export function discardTile(prev: CState, tileId: number): CState {
   if (k < 0) throw new CifteError("noTile");
   const [t] = p.rack.splice(k, 1);
   s.discards[s.current].push(t);
-  if (isComplete(p.rack)) {
+  if (complete(p.rack)) {
     s.phase = "over";
     s.winner = s.current;
     return s;

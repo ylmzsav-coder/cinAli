@@ -4,10 +4,11 @@
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CState, CTile, FigId, PAIRS_TO_WIN, SPECIES, botStep, discardTile, drawTile, newCifte, pairCount, prevOf, speciesOf, sexOf, takeDiscard, autoStep } from "../cifte/engine";
+import type { ReactNode } from "react";
 import { FigPhoto, JokerArt } from "../cifte/art";
 import { CIFTE_STAKES, CIFTE_TURN_SECONDS } from "../economy/config";
 import { wallet } from "../economy/wallet";
-import { botNames, t, tk } from "../i18n";
+import { botNames, t, tk, type StringKey } from "../i18n";
 import { tileSound } from "../feedback";
 import type { Settings } from "../storage";
 import { Avatar } from "./Profile";
@@ -31,11 +32,47 @@ interface Drag {
   at: number | null;
 }
 
-interface Saved { state: CState; entry: number; prize: number; settled?: boolean; payout?: number }
+/** Herhangi bir çek-at oyununun durumu (Çifte Telli: hayvan figürleri, Uzay: gök cisimleri). */
+type AnyState = CState<string>;
+type AnyTile = CTile<string>;
+interface Saved { state: AnyState; entry: number; prize: number; settled?: boolean; payout?: number }
+
+/** Taş bileşeninin özellikleri (Çifte Telli ve Uzay taşları aynı yerleşimi kullanır). */
+export interface TileProps {
+  tile: AnyTile; selected?: boolean; onClick?: () => void; small?: boolean; paired?: boolean; extra?: string; onPointerDown?: (e: React.PointerEvent) => void;
+}
+
+/**
+ * Çek-at oyunu tanımı: masa, ıstaka, sürükle-bırak, süre ve ödeme ortak; kurallar, taşlar ve metinler oyuna özgü.
+ * Çifte Telli ve Uzay bu tanımla aynı ekranı kullanır.
+ */
+export interface Variant {
+  /** Cüzdan kayıtlarındaki oyun adı ve kök CSS sınıfı */
+  id: "cifte" | "uzay";
+  saveKey: string;
+  stakeKey: string;
+  introKey: string;
+  version: number;
+  Icon: (p: { size?: string }) => ReactNode;
+  keys: { title: StringKey; introTitle: StringKey; introText: StringKey; progress: StringKey; hintFirst: StringKey; forfeited: StringKey; win: StringKey; lost: StringKey };
+  newGame: (names: string[], bots: boolean[], seed: number) => AnyState;
+  botStep: (s: AnyState) => AnyState;
+  autoStep: (s: AnyState) => AnyState;
+  discard: (s: AnyState, id: number) => AnyState;
+  /** Istakanın ilerlemesi (Çifte Telli: çift sayısı, Uzay: farklı sembol sayısı) ve hedef */
+  progress: (rack: AnyTile[]) => number;
+  target: number;
+  sortRack: (rack: AnyTile[]) => AnyTile[];
+  /** Sayılan (yeşil çerçeveli) taşlar */
+  highlighted: (rack: AnyTile[]) => Set<number>;
+  Tile: (p: TileProps) => ReactNode;
+}
+
+const loadSaved = (V: Variant): Saved | null => { const s = read<Saved>(V.saveKey); return s?.state?.v === V.version ? s : null; };
 
 const read = <T,>(k: string): T | null => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : null; } catch { return null; } };
 const write = (k: string, v: unknown) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* yok */ } };
-export const loadCifte = (): Saved | null => { const s = read<Saved>(SAVE_KEY); return s?.state?.v === 2 ? s : null; };
+export const loadCifte = (): Saved | null => loadSaved(CIFTE);
 /** Ana menü için: yarım kalan Çifte Telli oyunu var mı? */
 export const cifteWaiting = () => { const s = loadCifte(); return !!s && s.state.phase !== "over"; };
 // (Çıkınca yenilmiş sayıldığı için ana menüde "devam et" gösterilmez.)
@@ -50,10 +87,8 @@ export const figName = (f: FigId | null) => {
   return `${name} (${t(sexOf(f) === "e" ? "ctSexE" : "ctSexD")})`;
 };
 
-export function FigTile({ tile, selected, onClick, small, paired, extra, onPointerDown }: {
-  tile: CTile; selected?: boolean; onClick?: () => void; small?: boolean; paired?: boolean; extra?: string; onPointerDown?: (e: React.PointerEvent) => void;
-}) {
-  const f = tile.fig;
+export function FigTile({ tile, selected, onClick, small, paired, extra, onPointerDown }: TileProps) {
+  const f = tile.fig as FigId | null;
   const name = figName(f);
   return (
     <button type="button" className={`ct-tile ${selected ? "sel" : ""} ${small ? "small" : ""} ${f ? "" : "joker"} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
@@ -102,7 +137,7 @@ type Slots = (number | null)[];
  * Kayıtlı yuvalar + eldeki taşlar → güncel yuvalar (okey ıstakası gibi): ıstakadan çıkan taşın
  * yeri boş kalır, ıstakaya yeni gelen taş (yeri belirtilmemişse) ilk boş yuvaya oturur.
  */
-export function layoutSlots(slots: Slots, rack: CTile[]): Slots {
+export function layoutSlots(slots: Slots, rack: { id: number }[]): Slots {
   const ids = new Set(rack.map((x) => x.id));
   const seen = new Set<number>();
   const out: Slots = Array.from({ length: Math.max(RACK_SLOTS, slots.length) }, (_, i) => {
@@ -133,16 +168,37 @@ export function placeAt(slots: Slots, idx: number, id: number): Slots {
   return s;
 }
 
-export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; onBack: () => void; onShop: () => void }) {
+/** Çifte Telli tanımı */
+export const CIFTE: Variant = {
+  id: "cifte", saveKey: SAVE_KEY, stakeKey: STAKE_KEY, introKey: INTRO_KEY, version: 2,
+  Icon: TwoHeartsIcon,
+  keys: { title: "ctTitle", introTitle: "ctIntroTitle", introText: "ctIntroText", progress: "ctPairs", hintFirst: "ctHintFirst", forfeited: "ctForfeited", win: "ctWin", lost: "ctLost" },
+  newGame: (n, b, seed) => newCifte(n, b, seed) as AnyState,
+  botStep: (s) => botStep(s as CState) as AnyState,
+  autoStep: (s) => autoStep(s as CState) as AnyState,
+  discard: (s, id) => discardTile(s as CState, id) as AnyState,
+  progress: (rack) => pairCount(rack as CTile[]),
+  target: PAIRS_TO_WIN,
+  sortRack: (rack) => sortRack(rack as CTile[]),
+  highlighted: (rack) => new Set(pairsOf(rack as CTile[]).flat()),
+  Tile: FigTile,
+};
+
+export function CifteTelli(p: { settings: Settings; onBack: () => void; onShop: () => void }) {
+  return <MatchGame variant={CIFTE} {...p} />;
+}
+
+export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: Variant; settings: Settings; onBack: () => void; onShop: () => void }) {
+  const { Tile, Icon, keys: K } = V;
   // Oyun bitmeden çıkılmışsa (uygulama kapatıldı, geri tuşu vb.) oyuncu yenilmiş sayılır: yarım oyun silinir
   const [forfeited] = useState(() => {
-    const s = loadCifte();
-    if (s && s.state.phase !== "over") { write(SAVE_KEY, null); return true; }
+    const s = loadSaved(V);
+    if (s && s.state.phase !== "over") { write(V.saveKey, null); return true; }
     return false;
   });
-  const [saved, setSaved] = useState<Saved | null>(() => loadCifte());
-  const [entry, setEntry] = useState(() => read<number>(STAKE_KEY) ?? CIFTE_STAKES[0].entry);
-  const [intro, setIntro] = useState(() => read<string>(INTRO_KEY) !== "1");
+  const [saved, setSaved] = useState<Saved | null>(() => loadSaved(V));
+  const [entry, setEntry] = useState(() => read<number>(V.stakeKey) ?? CIFTE_STAKES[0].entry);
+  const [intro, setIntro] = useState(() => read<string>(V.introKey) !== "1");
   const [introHide, setIntroHide] = useState(false);
   const [friendSoon, setFriendSoon] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
@@ -153,7 +209,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
   const name = settings.name || t("defaultName");
   const sound = settings.sound !== false;
 
-  const save = (s: Saved | null) => { setSaved(s); write(SAVE_KEY, s); };
+  const save = (s: Saved | null) => { setSaved(s); write(V.saveKey, s); };
 
   // Sürükle-bırak: desteden / soldakinin taşından ıstakaya, ıstaka içinde yer değiştirme, At'a bırakma
   const [drag, setDrag] = useState<Drag | null>(null);
@@ -175,9 +231,9 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
 
   const start = (e = entry) => {
     const stake = CIFTE_STAKES.find((x) => x.entry === e) ?? CIFTE_STAKES[0];
-    if (!wallet.spend(stake.entry, "masa-giris", "cifte")) { setMsg(t("ctNeedChips", { need: stake.entry.toLocaleString() })); return; }
+    if (!wallet.spend(stake.entry, "masa-giris", V.id)) { setMsg(t("ctNeedChips", { need: stake.entry.toLocaleString() })); return; }
     const pool = botNames().slice().sort(() => Math.random() - 0.5);
-    const state = newCifte([name, pool[0], pool[1], pool[2]], [false, true, true, true], Date.now() % 1_000_000);
+    const state = V.newGame([name, pool[0], pool[1], pool[2]], [false, true, true, true], Date.now() % 1_000_000);
     setSelected(null);
     setSlots([]);
     save({ state, entry: stake.entry, prize: stake.prize });
@@ -188,7 +244,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
     if (!saved || saved.settled || saved.state.phase !== "over") return;
     const w = saved.state.winner;
     const amount = w === ME ? saved.prize : w === null ? saved.entry : 0;
-    if (amount > 0) wallet.add(amount, w === ME ? "masa-odul" : "iade", "cifte");
+    if (amount > 0) wallet.add(amount, w === ME ? "masa-odul" : "iade", V.id);
     save({ ...saved, settled: true, payout: amount });
   }, [saved]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -208,7 +264,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
   useEffect(() => {
     if (deadline === null || now < deadline || !saved) return;
     let s = saved.state;
-    for (let k = 0; k < 3 && s.phase !== "over" && s.current === ME; k++) s = autoStep(s);
+    for (let k = 0; k < 3 && s.phase !== "over" && s.current === ME; k++) s = V.autoStep(s);
     setDeadline(null);
     setSelected(null);
     setMsg(t("ctTimeUp"));
@@ -221,7 +277,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
   useEffect(() => {
     if (!saved || !state || state.phase === "over" || state.current === ME) return;
     const id = setTimeout(() => {
-      const next = botStep(state);
+      const next = V.botStep(state);
       if (sound && next.phase === "draw") tileSound("discard");
       save({ ...saved, state: next });
     }, state.phase === "draw" ? 650 : 900);
@@ -230,23 +286,23 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
 
   // Istaka yuvaları: oyuncunun koyduğu yer korunur; alınan taşın yeri boş kalır
   const layout = useMemo(() => layoutSlots(slots, state?.players[ME].rack ?? []), [state, slots]);
-  const byId = useMemo(() => new Map((state?.players[ME].rack ?? []).map((x) => [x.id, x])), [state]);
+  const byId = useMemo(() => new Map<number, AnyTile>((state?.players[ME].rack ?? []).map((x) => [x.id, x])), [state]);
   const rack = useMemo(() => layout.filter((id): id is number => id !== null).map((id) => byId.get(id)!), [layout, byId]);
   // Sayılan çiftlerdeki taşlar yeşil çerçeveyle işaretlenir
-  const paired = useMemo(() => new Set(pairsOf(rack).flat()), [rack]);
+  const paired = useMemo(() => V.highlighted(rack), [rack]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!saved || !state) {
     return (
-      <div className="lobby ozel-lobby duel-lobby ct-lobby">
+      <div className={`lobby ozel-lobby duel-lobby ct-lobby ${V.id}-lobby`}>
         <div className="lobby-felt">
           <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
-          <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span><TwoHeartsIcon size="1.1em" /></span></span> {t("ctTitle")} · {t("ctFourPlayers")}</div>
+          <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span><Icon size="1.1em" /></span></span> {t(K.title)} · {t("ctFourPlayers")}</div>
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
               <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
                 {CIFTE_STAKES.map((x) => (
-                  <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => { setEntry(x.entry); write(STAKE_KEY, x.entry); }}>
+                  <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => { setEntry(x.entry); write(V.stakeKey, x.entry); }}>
                     <span><Chips amount={x.entry} /></span>
                     <span className="room-stake-arrow">→ <Chips amount={x.prize} /></span>
                   </button>
@@ -256,18 +312,18 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
               <SitFriendChoices onSit={() => start()} onFriend={() => setFriendSoon(true)} note={t("soon")} friendSoon />
               {friendSoon && <p className="duel-soon">{t("duelFriendSoon")}</p>}
               <button type="button" className="link ct-rules-link" onClick={() => setIntro(true)}>📖 {t("ctRules")}</button>
-              {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t("ctForfeited")}</p>}
+              {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t(K.forfeited)}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
             </div>
           </div>
         </div>
         {intro && (
           <div className="modal-bg duel-intro-bg" onClick={() => setIntro(false)}>
-            <div className="modal duel-intro" role="dialog" aria-label={t("ctTitle")} onClick={(e) => e.stopPropagation()}>
-              <h3><TwoHeartsIcon /> {t("ctIntroTitle")}</h3>
-              {t("ctIntroText").split("\n").map((line, i) => <p key={i}>{line}</p>)}
+            <div className="modal duel-intro" role="dialog" aria-label={t(K.title)} onClick={(e) => e.stopPropagation()}>
+              <h3><Icon /> {t(K.introTitle)}</h3>
+              {t(K.introText).split("\n").map((line, i) => <p key={i}>{line}</p>)}
               <label className="duel-intro-hide"><input type="checkbox" checked={introHide} onChange={(e) => setIntroHide(e.target.checked)} /> {t("duelIntroHide")}</label>
-              <div className="modal-actions"><button type="button" className="primary duel-intro-ok" onClick={() => { if (introHide) write(INTRO_KEY, "1"); setIntro(false); }}>{t("duelIntroOk")}</button></div>
+              <div className="modal-actions"><button type="button" className="primary duel-intro-ok" onClick={() => { if (introHide) write(V.introKey, "1"); setIntro(false); }}>{t("duelIntroOk")}</button></div>
             </div>
           </div>
         )}
@@ -278,8 +334,8 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
   const myTurn = state.current === ME && state.phase !== "over";
   const leftPile = state.discards[prevOf(ME)];
   const leftTop = leftPile[leftPile.length - 1];
-  const pairs = Math.min(PAIRS_TO_WIN, pairCount(state.players[ME].rack));
-  const act = (f: (s: CState) => CState, snd?: "pick" | "discard") => {
+  const pairs = Math.min(V.target, V.progress(state.players[ME].rack));
+  const act = (f: (s: AnyState) => AnyState, snd?: "pick" | "discard") => {
     try {
       const next = f(state);
       if (sound && snd) tileSound(snd);
@@ -354,7 +410,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
       return;
     }
     if (d.id === undefined) return;
-    if (d.target === "discard" && canDiscard) { act((s) => discardTile(s, d.id!), "discard"); return; }
+    if (d.target === "discard" && canDiscard) { act((s) => V.discard(s, d.id!), "discard"); return; }
     if (d.target === "rack" && d.at !== null) {
       // Taş kaldırıldığı yerden çıkar (yeri boş kalır), bırakıldığı yuvaya oturur
       const s = layout.slice();
@@ -403,18 +459,18 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
   const ghostTile = dragging?.kind === "take" ? leftTop : dragging?.kind === "tile" ? rack.find((x) => x.id === dragging.id) : undefined;
 
   const hint = state.phase === "over" ? "" : !myTurn ? t("ctHintOther", { name: state.players[state.current].name })
-    : state.phase === "draw" ? t("ctHintDraw") : state.turns === 0 ? t("ctHintFirst") : t("ctHintDiscard");
+    : state.phase === "draw" ? t("ctHintDraw") : state.turns === 0 ? t(K.hintFirst) : t("ctHintDiscard");
   // Oturma düzeni: sol = bir önceki (taşını aldığım), üst = karşı, sağ = bir sonraki
   const seats: [number, string][] = [[3, "left"], [2, "top"], [1, "right"]];
   const over = state.phase === "over";
   const w = state.winner ?? null;
 
   return (
-    <div className="ct-game">
+    <div className={`ct-game ${V.id}-game`}>
       <div className="ct-top">
-        <span className="ct-title"><TwoHeartsIcon /> {t("ctTitle")} · {t("toWinner")} <Chips amount={saved.prize} /></span>
+        <span className="ct-title"><Icon /> {t(K.title)} · {t("toWinner")} <Chips amount={saved.prize} /></span>
         {secondsLeft !== null && <span className={`ct-timer ${secondsLeft <= 10 ? "low" : ""}`} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {secondsLeft}</span>}
-        <span className="ct-pairs" aria-live="polite">{t("ctPairs", { n: pairs, total: PAIRS_TO_WIN })}</span>
+        <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
         <button type="button" className="ct-leave" onClick={() => (over ? (save(null), onBack()) : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
       </div>
@@ -426,7 +482,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
             <div key={i} className={`ct-seat ct-${pos} ${state.current === i && !over ? "turn" : ""}`}>
               <Avatar name={p.name} seat={i} size="sm" />
               <span className="ct-seat-name">{p.name} · {p.rack.length}</span>
-              <span className="ct-pile">{top ? <FigTile tile={top} small extra={i === prevOf(ME) && canDraw ? "ct-drag-src" : ""}
+              <span className="ct-pile">{top ? <Tile tile={top} small extra={i === prevOf(ME) && canDraw ? "ct-drag-src" : ""}
                 onPointerDown={i === prevOf(ME) && canDraw ? (e) => startDrag(e, "take") : undefined}
                 onClick={i === prevOf(ME) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>
               {i === prevOf(ME) && myTurn && state.phase === "draw" && leftTop && <span className="ct-take-tag">⬇ {t("ctTake")}</span>}
@@ -436,14 +492,14 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
         <div className="ct-center">
           {/* Diz ve At: ıstakada yer açmak için destenin iki yanında */}
           <div className="ct-center-row">
-            <button type="button" className="ct-sort" onClick={() => { const ids: Slots = sortRack(rack).map((x) => x.id); while (ids.length < RACK_SLOTS) ids.push(null); setSlots(ids); setSelected(null); }}>↕ {t("ctSort")}</button>
+            <button type="button" className="ct-sort" onClick={() => { const ids: Slots = V.sortRack(rack).map((x) => x.id); while (ids.length < RACK_SLOTS) ids.push(null); setSlots(ids); setSelected(null); }}>↕ {t("ctSort")}</button>
             <button type="button" className={`ct-deck ${myTurn && state.phase === "draw" ? "ready" : ""}`} disabled={!canDraw} onPointerDown={(e) => startDrag(e, "deck")} onClick={() => { if (!suppressClick.current) pull("deck"); }} aria-label={t("ctDeck")}>
               <span className="ct-deck-n">{state.deck.length}</span>
               <span>{t("ctDeck")}</span>
             </button>
             <button type="button" data-drop="discard" className={`ct-discard ${canDiscard && (selected !== null || dragging?.kind === "tile") ? "ready" : ""} ${dragging?.target === "discard" ? "over" : ""}`}
               disabled={!(myTurn && state.phase === "discard")}
-              onClick={() => (selected === null ? setMsg(t("ctPickTile")) : act((s) => discardTile(s, selected), "discard"))}>➜ {t("ctDiscard")}</button>
+              onClick={() => (selected === null ? setMsg(t("ctPickTile")) : act((s) => V.discard(s, selected), "discard"))}>➜ {t("ctDiscard")}</button>
           </div>
           <p className="ct-hint">{hint}</p>
         </div>
@@ -455,7 +511,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
             return (
               <div key={i} data-slot={i} className={`ct-slot ${x ? "" : "empty"} ${dropSlot === i ? "target" : ""}`}
                 onClick={x ? undefined : () => onSlot(i)}>
-                {x && <FigTile key={x.id} tile={x} paired={paired.has(x.id)} selected={selected === x.id}
+                {x && <Tile key={x.id} tile={x} paired={paired.has(x.id)} selected={selected === x.id}
                   extra={`${x.id === newId ? "new" : ""} ${dragging?.kind === "tile" && dragging.id === x.id ? "dragged" : ""}`}
                   onPointerDown={(e) => startDrag(e, "tile", x.id)}
                   onClick={() => { if (!suppressClick.current) onTile(x.id); }} />}
@@ -467,7 +523,7 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
       {msg && <div className="ct-msg" role="status" onClick={() => setMsg(null)}>{msg}</div>}
       {dragging && (
         <div className="ct-ghost" style={{ left: dragging.x, top: dragging.y, width: dragging.w, height: dragging.h }} aria-hidden>
-          {ghostTile ? <FigTile tile={ghostTile} /> : <span className="ct-tile ct-back"><span>?</span></span>}
+          {ghostTile ? <Tile tile={ghostTile} /> : <span className="ct-tile ct-back"><span>?</span></span>}
         </div>
       )}
 
@@ -488,8 +544,8 @@ export function CifteTelli({ settings, onBack, onShop }: { settings: Settings; o
           <div className="modal ct-over" role="dialog">
             {/* Kazanınca Word Okey'deki gibi: çipler rakiplerden uçup Kumbara'ya düşer */}
             {w === ME && saved.settled && (saved.payout ?? 0) > 0 ? <WinKumbara prize={saved.payout!} from=".ct-seat" sound={sound} vibration={settings.vibration !== false} />
-              : <h3>{w === ME ? `🎉 ${t("ctWin")}` : w === null ? `🤝 ${t("ctDrawn")}` : <><TwoHeartsIcon /> {t("ctLost", { name: state.players[w].name })}</>}</h3>}
-            {w !== null && <div className="ct-win-rack">{sortRack(state.players[w].rack).map((x) => <FigTile key={x.id} tile={x} small />)}</div>}
+              : <h3>{w === ME ? `🎉 ${t(K.win)}` : w === null ? `🤝 ${t("ctDrawn")}` : <><Icon /> {t(K.lost, { name: state.players[w].name })}</>}</h3>}
+            {w !== null && <div className="ct-win-rack">{V.sortRack(state.players[w].rack).map((x) => <Tile key={x.id} tile={x} small />)}</div>}
             {w !== ME && <p>{w === null ? <>{t("ctRefund")} <Chips amount={saved.entry} /></> : t("ctLostChips", { n: saved.entry.toLocaleString() })}</p>}
             <div className="modal-actions">
               <button type="button" className="primary ct-again" onClick={() => start(saved.entry)}>{t("ctAgain")}</button>

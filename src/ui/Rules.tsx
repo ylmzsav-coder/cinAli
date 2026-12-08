@@ -45,6 +45,7 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
     t("rule_idle"),
     t("rule_duel"),
     t("rule_cifte"),
+    t("rule_uzay"),
   ];
   return (
     <div className="page">
