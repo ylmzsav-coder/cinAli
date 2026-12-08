@@ -1,5 +1,5 @@
 /**
- * Uzay taş çizimleri: 8 gezegen, Güneş, Ay, Yıldız, Astronot, Uzaylı ve Uzay Mekiği.
+ * Uzay taş çizimleri: 8 gezegen, Güneş, Ay, Yıldız, Astronot, Uzaylı, Uzay Mekiği ve joker (yedi ışınlı ampul).
  * Hepsi bu projede özgün SVG olarak çizildi; dış kaynaklı görsel kullanılmaz.
  */
 import type { ReactNode } from "react";
@@ -249,6 +249,36 @@ const ART: Record<Sym, () => ReactNode> = {
       <path d="M50 44 v34" stroke="#90a4ae" strokeWidth="1" />
       {/* dikey kuyruk */}
       <path d="M50 66 L52 84 L48 84 Z" fill="#eceff1" stroke="#37474f" strokeWidth="1.2" />
+    </>
+  ),
+  bulb: () => (
+    <>
+      <defs>
+        <radialGradient id="uz-bulb" cx="42%" cy="38%" r="65%">
+          <stop offset="0%" stopColor="#fffde7" />
+          <stop offset="45%" stopColor="#ffeb3b" />
+          <stop offset="100%" stopColor="#f9a825" />
+        </radialGradient>
+        <linearGradient id="uz-bulb-base" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#616161" />
+          <stop offset="50%" stopColor="#e0e0e0" />
+          <stop offset="100%" stopColor="#616161" />
+        </linearGradient>
+      </defs>
+      {/* yedi ışın: ampulün üstünde yelpaze gibi */}
+      {[-72, -48, -24, 0, 24, 48, 72].map((a) => (
+        <path key={a} d="M50 9 L46.5 1.5 Q50 -0.5 53.5 1.5 Z" transform={`rotate(${a} 50 44)`} fill="#ffd54f" stroke="#ff8f00" strokeWidth="1.2" strokeLinejoin="round" />
+      ))}
+      {/* cam */}
+      <path d="M50 16 C 66 16, 74 28, 74 40 C 74 50, 67 56, 62 62 C 60 65, 60 68, 60 70 L40 70 C 40 68, 40 65, 38 62 C 33 56, 26 50, 26 40 C 26 28, 34 16, 50 16 Z" fill="url(#uz-bulb)" stroke="#e65100" strokeWidth="2" />
+      {/* tel */}
+      <path d="M44 70 L44 54 M56 70 L56 54" stroke="#8d6e63" strokeWidth="1.6" />
+      <path d="M44 54 Q 46 46, 48 54 Q 50 46, 52 54 Q 54 46, 56 54" stroke="#bf360c" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      <ellipse cx="40" cy="30" rx="6" ry="9" fill="#fff" opacity="0.55" transform="rotate(25 40 30)" />
+      {/* duy */}
+      <rect x="39" y="70" width="22" height="14" rx="2" fill="url(#uz-bulb-base)" stroke="#424242" strokeWidth="1.5" />
+      <path d="M39 74.5 h22 M39 79 h22" stroke="#424242" strokeWidth="1.2" />
+      <path d="M43 84 L57 84 L53 90 L47 90 Z" fill="#424242" />
     </>
   ),
 };

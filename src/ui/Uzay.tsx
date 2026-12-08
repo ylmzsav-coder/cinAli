@@ -1,5 +1,5 @@
 /**
- * Uzay: 8 gezegen + Güneş, Ay, Yıldız + Astronot, Uzaylı, Mekik (14 per); 14 peri ilk dizen kazanır.
+ * Uzay: 8 gezegen + Güneş, Ay, Yıldız + Astronot, Uzaylı, Mekik (14 per) + Ampul (joker); 14 peri ilk dizen kazanır.
  * Masa, ıstaka, sürükle-bırak, süre ve ödeme ortak çek-at ekranındadır (MatchGame).
  */
 import { MatchGame, RACK_SLOTS, type Home, type TileProps, type Variant } from "./MatchGame";
@@ -13,6 +13,7 @@ export function SymTile({ tile, selected, onClick, small, paired, extra, onPoint
   const name = symName(sym, uiLang());
   return (
     <button type="button" className={`ct-tile uz-tile uz-${sym} ${selected ? "sel" : ""} ${small ? "small" : ""} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
+      {sym === "bulb" && <span className="uz-joker-j" aria-hidden="true">J</span>}
       <span className="ct-art"><SymArt sym={sym} /></span>
       <span className="ct-name">{name}</span>
     </button>
@@ -21,29 +22,30 @@ export function SymTile({ tile, selected, onClick, small, paired, extra, onPoint
 
 const order = (x: UTile) => SYMBOLS.indexOf(x.fig as Sym);
 
-/** Istakayı dizer: önce her figürden birer taş (sırasıyla), sonra fazlalar. */
+/** Istakayı dizer: önce her figürden birer taş (sırasıyla), sonra joker (ampul), sonra fazlalar. */
 function sortRack(rack: UTile[]): UTile[] {
   const seen = new Set<string>();
   const first: UTile[] = [];
   const extra: UTile[] = [];
   for (const x of rack.slice().sort((a, b) => order(a) - order(b))) {
-    if (seen.has(x.fig!)) extra.push(x);
+    if (x.fig !== "bulb" && seen.has(x.fig!)) extra.push(x);
     else { seen.add(x.fig!); first.push(x); }
   }
   return first.concat(extra);
 }
 
-/** Dizilenler: her farklı figürün bir taşı çerçeveli. */
+/** Dizilenler: her farklı figürün bir taşı ve jokerler (ampul) çerçeveli. */
 function highlighted(rack: UTile[]): Set<number> {
   const seen = new Set<string>();
   const out = new Set<number>();
-  for (const x of rack) if (!seen.has(x.fig!)) { seen.add(x.fig!); out.add(x.id); }
+  for (const x of rack) if (x.fig === "bulb" || !seen.has(x.fig!)) { seen.add(x.fig!); out.add(x.id); }
   return out;
 }
 
 /**
  * Gölgeli ıstaka (10 sütun × 2 sıra): solda 8 gezegen 4 üstte 4 altta; sağ üstte Güneş, Ay, Yıldız;
- * sağ altta Astronot, Uzaylı, Mekik. Ortadaki 6 yuva fazla taşlar için boştur.
+ * sağ altta Astronot, Uzaylı, Mekik. Ortadaki 6 yuva fazla taşlar ve joker (ampul) içindir;
+ * jokerin gölgesi yoktur, ilk boş yuvaya oturur.
  */
 const HOME_SLOTS: Record<string, number[]> = {
   mercury: [0], venus: [1], world: [2], mars: [3],

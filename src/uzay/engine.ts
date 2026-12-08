@@ -2,8 +2,9 @@
  * Uzay: 4 kişilik toplama oyunu (okey gibi çek-at).
  *
  * - 14 figür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE),
- *   3 gök cismi (SUN, MOON, STAR) ve 3 uzay figürü (ASTRONAUT, ALIEN, SHUTTLE). Joker yok.
- * - Taşlar: 14 figürün her birinden COPIES taş.
+ *   3 gök cismi (SUN, MOON, STAR) ve 3 uzay figürü (ASTRONAUT, ALIEN, SHUTTLE).
+ * - Taşlar: 14 figürün her birinden COPIES taş ve 2 joker (BULB, yedi ışınlı ampul): 114 taş.
+ *   Joker eksik olan herhangi bir figürün yerine geçer.
  * - Per sayısı 14'tür. Herkese 14 taş dağıtılır (okeydeki gibi). İlk başlayan da önce desteden
  *   taş çeker, sonra atar. Dağıtılan elde en çok DEAL_DISTINCT farklı taş olur (eller tekrar içerir).
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun attığı son taşı alır, sonra bir taş atar.
@@ -15,32 +16,35 @@ import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, prevOf, botDisc
 export const PLANETS = ["mercury", "venus", "world", "mars", "jupiter", "saturn", "uranus", "neptune"] as const;
 export const SKY = ["sun", "moon", "star"] as const;
 export const CREW = ["astronaut", "alien", "shuttle"] as const;
-export const SYMBOLS = [...PLANETS, ...SKY, ...CREW] as const;
+export const JOKER = "bulb" as const;
+export const SYMBOLS = [...PLANETS, ...SKY, ...CREW, JOKER] as const;
 export type Sym = (typeof SYMBOLS)[number];
 
 /** Taş üzerindeki ad: İngilizce (Dünya: WORLD); Türkçede SYM_NAME_TR geçerlidir. */
 export const SYM_NAME: Record<Sym, string> = {
   mercury: "MERCURY", venus: "VENUS", world: "WORLD", mars: "MARS", jupiter: "JUPITER", saturn: "SATURN",
-  uranus: "URANUS", neptune: "NEPTUNE", sun: "SUN", moon: "MOON", star: "STAR", astronaut: "ASTRONAUT", alien: "ALIEN", shuttle: "SHUTTLE",
+  uranus: "URANUS", neptune: "NEPTUNE", sun: "SUN", moon: "MOON", star: "STAR", astronaut: "ASTRONAUT", alien: "ALIEN", shuttle: "SHUTTLE", bulb: "BULB",
 };
 
 /** Türkçe oyunda Güneş, Ay, Yıldız, Astronot, Uzaylı ve Mekik Türkçe adlarıyla yazılır; gezegenler İngilizce kalır. */
-export const SYM_NAME_TR: Partial<Record<Sym, string>> = { sun: "GÜNEŞ", moon: "AY", star: "YILDIZ", astronaut: "ASTRONOT", alien: "UZAYLI", shuttle: "MEKİK" };
+export const SYM_NAME_TR: Partial<Record<Sym, string>> = { sun: "GÜNEŞ", moon: "AY", star: "YILDIZ", astronaut: "ASTRONOT", alien: "UZAYLI", shuttle: "MEKİK", bulb: "AMPUL" };
 
 /** Taşın adı, dile göre (yalnızca Türkçede altı taş Türkçe). */
 export const symName = (s: Sym, lang: string) => (lang === "tr" && SYM_NAME_TR[s]) || SYM_NAME[s];
 
 /** Her figürden kaç taş. */
 export let COPIES = 8;
-export const COUNT: Record<Sym, number> = Object.fromEntries(SYMBOLS.map((s) => [s, COPIES])) as Record<Sym, number>;
+/** Joker (ampul) sayısı. */
+export const JOKERS = 2;
+export const COUNT: Record<Sym, number> = Object.fromEntries(SYMBOLS.map((s) => [s, s === JOKER ? JOKERS : COPIES])) as Record<Sym, number>;
 /** Yalnızca ayar ölçümü için. */
-export function _tune(copies: number, deal: number) { COPIES = copies; DEAL_DISTINCT = deal; for (const k of SYMBOLS) COUNT[k] = copies; }
+export function _tune(copies: number, deal: number) { COPIES = copies; DEAL_DISTINCT = deal; for (const k of SYMBOLS) if (k !== JOKER) COUNT[k] = copies; }
 
-/** Toplanan figürler: 14'ü de. */
-export const SETS = SYMBOLS;
+/** Toplanan figürler: 14'ü (joker hariç). */
+export const SETS = [...PLANETS, ...SKY, ...CREW] as const;
 export const HAND = 14;
 export const TARGET = SETS.length; // 14 per
-export const VERSION = 5;
+export const VERSION = 6;
 
 export type UTile = CTile<Sym>;
 export type UState = CState<Sym>;
@@ -70,13 +74,13 @@ export function newUzay(names: string[], bots: boolean[], seed: number): UState 
  * fazlası atlanır ve destede kalır. Böylece eller tekrar içerir,
  * 14 peri tamamlamak için daha çok taş çekmek gerekir ve oyun uzar. Kural herkes için aynıdır.
  */
-export let DEAL_DISTINCT = 9;
+export let DEAL_DISTINCT = 8;
 function dealHand(deck: UTile[], n: number): UTile[] {
   const hand: UTile[] = [];
   const kinds = new Set<string>();
   for (let i = 0; i < deck.length && hand.length < n; ) {
     const t = deck[i];
-    const key = t.fig!;
+    const key = t.fig === JOKER ? `j${t.id}` : t.fig!;
     if (kinds.has(key) || kinds.size < DEAL_DISTINCT) { kinds.add(key); hand.push(t); deck.splice(i, 1); }
     else i++;
   }
@@ -86,21 +90,22 @@ function dealHand(deck: UTile[], n: number): UTile[] {
 /** Bilgisayar işine yarayan atılmış taşı bu olasılıkla alır (gerisinde desteden çeker). */
 export const BOT_TAKE = 0.5;
 
-/** Dizilen per sayısı: farklı figür sayısı, en çok 14. */
-export const distinctCount = (rack: UTile[]) => Math.min(TARGET, new Set(rack.map((x) => x.fig)).size);
+/** Dizilen per sayısı: farklı figürler + joker (ampul) sayısı, en çok 14. */
+export const distinctCount = (rack: UTile[]) =>
+  Math.min(TARGET, new Set(rack.filter((x) => x.fig !== JOKER).map((x) => x.fig)).size + rack.filter((x) => x.fig === JOKER).length);
 
-/** 14 taş 14 peri tamamlıyor mu (her taş farklı figür)? */
+/** 14 taş 14 peri tamamlıyor mu (her taş farklı figür; eksikler joker)? */
 export const isComplete = (rack: UTile[]) => rack.length === HAND && distinctCount(rack) === TARGET;
 
 export const discardUzay = (s: UState, id: number) => discardTile(s, id, isComplete);
 
 // ---- Bilgisayar ----
 
-/** Bu taş işe yarar mı: ıstakada olmayan bir figür. */
-export const helps = (rack: UTile[], t: UTile) => !rack.some((x) => x.fig === t.fig);
+/** Bu taş işe yarar mı: joker ya da ıstakada olmayan bir figür. */
+export const helps = (rack: UTile[], t: UTile) => t.fig === JOKER || !rack.some((x) => x.fig === t.fig);
 
 /**
- * Atılacak taş: elde iki tane olan figürlerden biri;
+ * Atılacak taş: elde iki tane olan figürlerden biri (joker atılmaz);
  * masada çok görülen (tükenmekte olan değil, bol olan) sembol önce gider.
  */
 export function discardChoice(s: UState, i = s.current, r: () => number = Math.random): number {
@@ -110,6 +115,7 @@ export function discardChoice(s: UState, i = s.current, r: () => number = Math.r
   let best: UTile | null = null;
   let bestScore = -Infinity;
   for (const t of rack) {
+    if (t.fig === JOKER) continue;
     const dup = rack.filter((x) => x.fig === t.fig).length > 1;
     const score = (dup ? 100 : 0) + COUNT[t.fig!] + (seen.get(t.fig!) ?? 0) * 0.3 + r();
     if (score > bestScore) { bestScore = score; best = t; }
