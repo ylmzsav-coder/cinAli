@@ -403,7 +403,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           <div className="hub-row hub-row3">
             <button type="button" className="big practice-hub" onClick={onPractice}>{t("practice")}</button>
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
-            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => setToast(t("ciftetelliSoon"))}>{t("ciftetelliButton")}</button>
+            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => setToast(t("ciftetelliSoon"))}><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></button>
           </div>
           {/* Kelimelerin Kök Değeri: en altta, Pratik ve Mağaza'nın altında, tam genişlikte */}
           {onWordNum && (

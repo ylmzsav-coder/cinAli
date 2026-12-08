@@ -2601,3 +2601,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub-row.hub-row3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .hub .hub-row3 .ciftetelli-hub { min-height: clamp(44px, 14.5vh, 92px); font-size: clamp(1.05rem, 2.6vw, 1.5rem) !important; font-weight: 900; color: #fff !important; }
 @media (min-width: 640px) and (max-height: 350px) { .hub .hub-row3 .ciftetelli-hub { min-height: 38px; } }
+.hub .hub-row3 .ciftetelli-hub { display: flex; align-items: center; justify-content: center; gap: 0.35em; }
+.hub .hub-row3 .ciftetelli-hub .cift-emo { font-size: 0.7em; line-height: 1; }
