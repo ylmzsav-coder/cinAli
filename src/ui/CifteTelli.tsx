@@ -182,6 +182,19 @@ export function placeAt(slots: Slots, idx: number, id: number): Slots {
 }
 
 /** Çifte Telli tanımı */
+/**
+ * Gölgeli ıstaka (9 sütun × 2 sıra): her hayvanın erkeği ve dişisi yan yana.
+ * Üstte aslan, koç-koyun, boğa-inek, horoz-tavuk; altta geyik, goril, Tarzan.
+ * Joker'in sabit yeri yoktur; kalan yuvalar Joker ve fazla taşlar içindir.
+ */
+const CIFTE_SLOTS: Record<string, number> = Object.fromEntries(
+  SPECIES.flatMap((sp, k) => { const base = k < 4 ? k * 2 : 9 + (k - 4) * 2; return [[`${sp}-e`, base], [`${sp}-d`, base + 1]]; }),
+);
+const CIFTE_HOME: Home = {
+  ghosts: Array.from({ length: RACK_SLOTS }, (_, i) => Object.keys(CIFTE_SLOTS).find((f) => CIFTE_SLOTS[f] === i) ?? null),
+  slotsFor: (fig) => (fig in CIFTE_SLOTS ? [CIFTE_SLOTS[fig]] : []),
+};
+
 export const CIFTE: Variant = {
   id: "cifte", saveKey: SAVE_KEY, stakeKey: STAKE_KEY, introKey: INTRO_KEY, version: 2,
   Icon: TwoHeartsIcon,
@@ -194,6 +207,7 @@ export const CIFTE: Variant = {
   target: PAIRS_TO_WIN,
   sortRack: (rack) => sortRack(rack as CTile[]),
   highlighted: (rack) => new Set(pairsOf(rack as CTile[]).flat()),
+  home: CIFTE_HOME,
   Tile: FigTile,
 };
 
