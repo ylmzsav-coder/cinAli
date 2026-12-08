@@ -25,7 +25,7 @@ export function BrandLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   );
 }
 
-/** Word Okey masalarının (Çayhane, Çarli, Fifty Cent, Sosyete) köşesindeki küçük "W" taşı: hepsi aynı oyun. */
+/** Word Okey masalarının (Çayhane, Çarli, Fifty Cent, Sosyete) köşesindeki küçük yeşil "W" taşı: hepsi aynı oyun. */
 export function WBadge() {
-  return <span className="brand-tile w-badge" style={{ color: LETTERS[0][1] }} aria-hidden="true">W</span>;
+  return <span className="brand-tile w-badge" style={{ color: LETTERS[3][1] }} aria-hidden="true">W</span>;
 }
