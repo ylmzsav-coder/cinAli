@@ -2530,6 +2530,9 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .hub-right .hub-util .practice-hub.wordnum-util { background: linear-gradient(#2e7d32, #1b5e20 55%, #0d3d12) !important; color: #fff !important; border: 2px solid rgba(165, 214, 167, 0.5); font-weight: 900; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.35); }
 /* Kısa ekranlarda sol sütun (3 düğme) sağdaki masa düğmelerinden uzun olmasın */
 @media (max-height: 430px) {
-  .hub-left > .hub-leaders .leader-btn { min-height: 34px !important; padding-top: 2px; padding-bottom: 2px; }
+  .hub-left > .hub-leaders { gap: 5px !important; }
+  .hub-left > .hub-leaders .leader-btn { min-height: 32px !important; padding-top: 2px; padding-bottom: 2px; }
   .hub-left > .hub-wordnum-left .leader-btn { min-height: 30px !important; }
 }
+/* Sosyete: sesli sohbet simgesi sol üst köşede (Çarli / Fifty Cent'teki sohbet simgesi gibi) */
+.hub .usta-hub .sosyete-mic { position: absolute; top: 6px; left: 10px; font-size: 1.45em; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); pointer-events: none; }

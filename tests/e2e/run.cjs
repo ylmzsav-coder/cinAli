@@ -768,8 +768,8 @@ for (const tb of TABLES) {
       const lobbyHat = await h.locator(".sosyete-lobby .room-seat .top-hat-icon").count();
       check("Sosyete düğmesinde ve lobisinde siyah silindir şapka (kırmızı kuşaksız çizim), araba yok", btn.hat && !btn.car && lobbyHat === 1 && !lobby.includes("🎩") && !lobby.includes("🚘"), JSON.stringify({ btn, lobby, lobbyHat }));
       await h.locator(".leave-round").tap(); await W(h, 300);
-      const pos = await h.evaluate(() => { const b = document.querySelector(".usta-hub").getBoundingClientRect(); const c = (q) => { const r = document.querySelector(q).getBoundingClientRect(); return Math.round(r.left + r.width / 2 - (b.left + b.width / 2)); }; return { chatText: c(".usta-hub .chat-text"), name: c(".usta-hub .sosyete-name") }; });
-      check("Sosyete düğmesi: 'Ücretsiz sesli sohbet' yazısı tam ortada, 'Sosyete' yazısı ortaya yakın", Math.abs(pos.chatText) <= 2 && Math.abs(pos.name) <= 8, JSON.stringify(pos));
+      const pos = await h.evaluate(() => { const b = document.querySelector(".usta-hub").getBoundingClientRect(); const m = document.querySelector(".usta-hub .sosyete-mic").getBoundingClientRect(); const n = document.querySelector(".usta-hub .sosyete-name").getBoundingClientRect(); return { micLeft: Math.round(m.left - b.left), micTop: Math.round(m.top - b.top), micH: Math.round(m.height), name: Math.round(n.left + n.width / 2 - (b.left + b.width / 2)) }; });
+      check("Sosyete düğmesi: sol üst köşede beyaz mikrofon, 'Sosyete' yazısı ortaya yakın", pos.micLeft < 20 && pos.micTop < 20 && pos.micH >= 14 && Math.abs(pos.name) <= 8, JSON.stringify(pos));
       await h.context().close();
     }
   }
@@ -993,8 +993,10 @@ for (const tb of TABLES) {
   for (const lang of LANGS) {
     const p = await fresh(browser, "Pixel 7 landscape", { lang });
     // Ekranda büyük harfle gösterilir; asıl metin (textContent) karşılaştırılır (Türkçe İ/i farkı)
-    const tag = await p.locator(".usta-hub .chat-tag").textContent().catch(() => "");
-    check(`Sosyete düğmesi (${lang}): "${CHAT[lang]}" etiketi`, (tag ?? "").includes(CHAT[lang]), tag ?? "");
+    // Yazılı etiket yerine sol üst köşede beyaz mikrofon; adı ekran okuyucu için aria-label'da
+    const tag = await p.locator(".usta-hub .sosyete-mic").getAttribute("aria-label").catch(() => "");
+    const oldTag = await p.locator(".usta-hub .chat-tag").count();
+    check(`Sosyete düğmesi (${lang}): köşede "${CHAT[lang]}" mikrofonu, yazılı etiket yok`, (tag ?? "").includes(CHAT[lang]) && oldTag === 0, tag ?? "");
     await p.context().close();
   }
   {

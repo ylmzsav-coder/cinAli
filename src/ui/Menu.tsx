@@ -389,8 +389,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub usta-hub`} onClick={() => openSosyete()}>
               <WBadge />
-              {/* Sohbet etiketi: yazı tam ortada (simgenin karşısında görünmez bir eş boşluk) */}
-              <span className="sosyete-tags"><small className="pro-tag chat-tag"><span className="chat-ico" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span><span className="chat-text">{t("sosyeteVoiceTag")}</span><span className="chat-ico ghost" aria-hidden><MicIcon size="1.3em" color="#ffd54f" /></span></small></span>
+              {/* Sesli sohbet: sol üst köşede beyaz mikrofon (Çarli'deki sohbet simgesi boyunda) */}
+              <span className="carli-chat sosyete-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
               <span className="sosyete-top"><span className="top-hat" aria-hidden><TopHatIcon size="1.25em" /></span> <span className="sosyete-name">{t("playUsta")}</span></span>
               <span className="tier-rate">{t("rateTag", { n: tableById("usta")!.minRate ?? 76 })}</span>
               <span className="sosyete-tags"><small className="pro-tag">{t("proLabel")}</small></span>
