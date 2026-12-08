@@ -96,7 +96,7 @@ export const cifteWaiting = () => { const s = loadCifte(); return !!s && s.state
 export const figName = (f: FigId | null) => {
   if (!f) return tk("ctFig_joker");
   const name = tk(`ctFig_${f}`);
-  // Erkeğiyle dişisinin adı aynı olan hayvanlarda (aslan, goril, Tarzan) adın sonuna (E) / (D) eklenir
+  // Erkeğiyle dişisinin adı aynı olan hayvanlarda (aslan, Tarzan) adın sonuna (E) / (D) eklenir
   const sp = speciesOf(f);
   if (tk(`ctFig_${sp}-e`) !== tk(`ctFig_${sp}-d`)) return name;
   return `${name} (${t(sexOf(f) === "e" ? "ctSexE" : "ctSexD")})`;
@@ -186,8 +186,8 @@ export function placeAt(slots: Slots, idx: number, id: number): Slots {
 /** Çifte Telli tanımı */
 /**
  * Gölgeli ıstaka (9 sütun × 2 sıra): her hayvan bir sütun; erkeği üst rafta, dişisi aynı hizada alt rafta.
- * Soldan sağa aslan, koç-koyun, boğa-inek, horoz-tavuk, geyik, goril, Tarzan.
- * Joker'in sabit yeri yoktur; sağdaki iki sütun Joker ve fazla taşlar içindir.
+ * Soldan sağa aslan, koç-koyun, boğa-inek, horoz-tavuk, geyik-ceylan, Tarzan.
+ * Joker'in sabit yeri yoktur; sağdaki üç sütun Joker ve fazla taşlar içindir.
  */
 const CIFTE_SLOTS: Record<string, number> = Object.fromEntries(
   SPECIES.flatMap((sp, k) => [[`${sp}-e`, k], [`${sp}-d`, 9 + k]]),
@@ -198,7 +198,7 @@ const CIFTE_HOME: Home = {
 };
 
 export const CIFTE: Variant = {
-  id: "cifte", saveKey: SAVE_KEY, stakeKey: STAKE_KEY, introKey: INTRO_KEY, version: 2,
+  id: "cifte", saveKey: SAVE_KEY, stakeKey: STAKE_KEY, introKey: INTRO_KEY, version: 3,
   Icon: TwoHeartsIcon,
   keys: { title: "ctTitle", introTitle: "ctIntroTitle", introText: "ctIntroText", progress: "ctPairs", hintFirst: "ctHintFirst", forfeited: "ctForfeited", win: "ctWin", lost: "ctLost" },
   newGame: (n, b, seed) => newCifte(n, b, seed) as AnyState,

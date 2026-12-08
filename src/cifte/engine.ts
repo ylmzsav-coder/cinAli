@@ -1,15 +1,15 @@
 /**
  * Çifte Telli: 4 kişilik eşleştirme oyunu (okey gibi çek-at).
  *
- * - 14 figür (6 hayvan ve Tarzan'ın erkeği ve dişisi), her figürden 8 taş = 112 taş + 2 Joker = 114 taş.
- * - Herkese 14 taş dağıtılır, ilk başlayana 15 (ilk sırasında taş çekmez, bir taş atar).
+ * - 12 figür (5 hayvan ve Tarzan'ın erkeği ve dişisi), her figürden 8 taş = 96 taş + 2 Joker = 98 taş.
+ * - Herkese 12 taş dağıtılır, ilk başlayana 13 (ilk sırasında taş çekmez, bir taş atar).
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun (bir önceki) attığı son taşı alır,
- *   sonra bir taş atar. Attıktan sonra ıstakasındaki 14 taş 7 farklı çift (her hayvanın erkeği + dişisi,
+ *   sonra bir taş atar. Attıktan sonra ıstakasındaki 12 taş 6 farklı çift (her hayvanın erkeği + dişisi,
  *   her türden yalnız bir çift) oluyorsa kazanır. Joker eksik eşin yerine geçer; iki Joker bir çift sayılır.
  * - Deste biterse kimse kazanamaz: berabere, giriş ücretleri iade edilir.
  */
 
-export const SPECIES = ["aslan", "koyun", "sigir", "tavuk", "geyik", "goril", "tarzan"] as const;
+export const SPECIES = ["aslan", "koyun", "sigir", "tavuk", "geyik", "tarzan"] as const;
 export type Species = (typeof SPECIES)[number];
 export type Sex = "e" | "d";
 /** Figür kimliği: hayvan + cinsiyet (ör. "sigir-e" = boğa, "sigir-d" = inek). */
@@ -18,7 +18,7 @@ export const FIGURES: FigId[] = SPECIES.flatMap((s) => [`${s}-e`, `${s}-d`] as F
 
 export const PER_FIGURE = 8;
 export const JOKERS = 2;
-export const HAND = 14;
+export const HAND = 12;
 export const PLAYERS = 4;
 export const PAIRS_TO_WIN = HAND / 2;
 
@@ -85,7 +85,7 @@ export function newCifte(names: string[], bots: boolean[], seed: number): CState
   }
   const starter = Math.floor(r() * PLAYERS);
   const players = names.map((name, i) => ({ name, bot: bots[i], rack: tiles.splice(0, HAND + (i === starter ? 1 : 0)) }));
-  return { v: 2, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "discard", turns: 0 };
+  return { v: 3, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "discard", turns: 0 };
 }
 
 /** Bir önceki (soldaki) oyuncu: sıra 0 → 1 → 2 → 3 yönünde döner. */
@@ -118,7 +118,7 @@ export function pairCount(rack: CTile[]): number {
   return Math.min(SPECIES.length, pairs + used + Math.floor((jokers - used) / 2));
 }
 
-/** 14 taş 7 farklı çift mi (her hayvanın erkeği ve dişisi; Joker eksiğin yerine)? */
+/** 12 taş 6 farklı çift mi (her hayvanın erkeği ve dişisi; Joker eksiğin yerine)? */
 export function isComplete(rack: CTile[]): boolean {
   return rack.length === HAND && pairCount(rack) >= PAIRS_TO_WIN;
 }
@@ -154,7 +154,7 @@ export function takeDiscard<F extends string>(prev: CState<F>): CState<F> {
   return s;
 }
 
-/** Taş atar; kalan taşlar oyunu bitiriyorsa (Çifte Telli'de 14 taş 7 farklı çift) oyuncu kazanır, değilse sıra sağdakine geçer. */
+/** Taş atar; kalan taşlar oyunu bitiriyorsa (Çifte Telli'de 12 taş 6 farklı çift) oyuncu kazanır, değilse sıra sağdakine geçer. */
 export function discardTile<F extends string>(prev: CState<F>, tileId: number, complete: (rack: CTile<F>[]) => boolean = isComplete as unknown as (rack: CTile<F>[]) => boolean): CState<F> {
   if (prev.phase !== "discard") throw new CifteError("drawFirst");
   const s = clone(prev);

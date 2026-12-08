@@ -198,24 +198,6 @@ const deer = (female: boolean) => (
   </>
 );
 
-const gorilla = (female: boolean) => (
-  <>
-    <Mirror>
-      <circle cx="25" cy="52" r="6" fill="#2e2e2e" />
-      <circle cx="25" cy="52" r="3" fill="#6a625d" />
-    </Mirror>
-    <path d={female ? "M26 54 C 24 28, 76 28, 74 54 C 74 76, 64 86, 50 86 C 36 86, 26 76, 26 54 Z" : "M24 56 C 22 34, 34 14, 50 12 C 66 14, 78 34, 76 56 C 76 78, 64 88, 50 88 C 36 88, 24 78, 24 56 Z"} fill={female ? "#3f3d3b" : "#2b2a29"} />
-    <path d="M32 58 C 30 44, 70 44, 68 58 C 70 74, 60 84, 50 84 C 40 84, 30 74, 32 58 Z" fill={female ? "#8a7f78" : "#6c645e"} />
-    <path d="M30 46 q10 -8 20 -2 q10 -6 20 2 q-10 4 -20 2 q-10 2 -20 -2 Z" fill={female ? "#2f2d2b" : "#1c1b1a"} />
-    <Eyes y={52} dx={8} r={3.6} lash={female} dark />
-    <ellipse cx="50" cy="66" rx="10" ry="6" fill={female ? "#5e5550" : "#4a433e"} />
-    <ellipse cx="46" cy="66" rx="2.4" ry="2" fill="#1d1d1d" />
-    <ellipse cx="54" cy="66" rx="2.4" ry="2" fill="#1d1d1d" />
-    <path d={female ? "M43 76 q7 4 14 0" : "M42 77 h16"} stroke="#1d1d1d" strokeWidth="2" fill="none" strokeLinecap="round" />
-    {female && <Flower x={68} y={30} c="#ff7043" />}
-  </>
-);
-
 const human = (female: boolean) => (
   <>
     {/* arka saç */}
@@ -247,10 +229,10 @@ const human = (female: boolean) => (
 );
 
 const DRAW: Record<string, (female: boolean) => ReactNode> = {
-  aslan: lion, koyun: sheep, sigir: cattle, tavuk: chicken, geyik: deer, goril: gorilla, tarzan: human,
+  aslan: lion, koyun: sheep, sigir: cattle, tavuk: chicken, geyik: deer, tarzan: human,
 };
 const BG: Record<string, string> = {
-  aslan: "#fff0c2", koyun: "#dff0d8", sigir: "#d7ecd0", tavuk: "#fff3d6", geyik: "#e4efd9", goril: "#d6e8c6", tarzan: "#ffe9b8",
+  aslan: "#fff0c2", koyun: "#dff0d8", sigir: "#d7ecd0", tavuk: "#fff3d6", geyik: "#e4efd9", tarzan: "#ffe9b8",
 };
 
 /** Figürün tam çizimi (yuvarlak zemin + portre + cinsiyet işareti). */
