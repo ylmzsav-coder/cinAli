@@ -712,11 +712,11 @@ for (const tb of TABLES) {
       check("Çayhane 'Arkadaşla oyna': 2 kişilik özel oda, davet koltuğu var", cf.invite === 1 && cf.empty === 0, JSON.stringify(cf));
       await h.context().close();
     }
-    // Mağaza ve Kurallar: Pratik gibi sarı, yazı siyah
+    // Mağaza ve Kurallar: sarı, yazı siyah; Pratik siyah, yazı beyaz
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
       const r = await h.evaluate(() => Object.fromEntries([".practice-hub", ".shop-top", ".rules-top"].map((k) => { const c = getComputedStyle(document.querySelector(k)); return [k, [c.backgroundColor, c.backgroundImage, c.color]]; })));
-      check("Mağaza ve Kurallar (üst çubukta) Pratik ile aynı sarı, yazı siyah", r[".shop-top"][0] === r[".practice-hub"][0] && r[".rules-top"][0] === r[".practice-hub"][0] && r[".shop-top"][1] === "none" && r[".rules-top"][1] === "none" && r[".shop-top"][2] === "rgb(17, 17, 17)" && r[".rules-top"][2] === "rgb(17, 17, 17)", JSON.stringify(r));
+      check("Mağaza ve Kurallar (üst çubukta) aynı sarı, yazı siyah; Pratik (çipsiz) siyah zemin, beyaz yazı", r[".shop-top"][0] === r[".rules-top"][0] && /^rgb\(/.test(r[".shop-top"][0]) && r[".shop-top"][1] === "none" && r[".rules-top"][1] === "none" && r[".shop-top"][2] === "rgb(17, 17, 17)" && r[".rules-top"][2] === "rgb(17, 17, 17)" && /rgb\(0, 0, 0\)/.test(r[".practice-hub"][1]) && r[".practice-hub"][2] === "rgb(255, 255, 255)", JSON.stringify(r));
       await h.context().close();
     }
     // Masaya selam hazır mesajı: her masada yalnızca o masanınki, en başta, el sallayan yüzle
