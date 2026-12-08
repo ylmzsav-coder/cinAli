@@ -2551,3 +2551,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   font-weight: 900; font-size: clamp(0.75rem, 1.7vw, 0.95rem); color: #fff; border: 2px solid rgba(255, 255, 255, 0.5);
   box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
 }
+/* Eli Aç: yuvarlak yerine taş gibi dikdörtgen (dikey) */
+.okey .side-controls > .rack-actions > .primary,
+.okey .side-controls > .rack-actions > .primary:disabled {
+  border-radius: 9px !important; aspect-ratio: 5 / 7 !important; height: clamp(50px, 18vh, 92px) !important; max-height: 100% !important; width: auto !important; max-width: 100% !important;
+}
