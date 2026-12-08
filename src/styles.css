@@ -2544,7 +2544,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   .hub .cifte-deco .cd2 { top: auto; bottom: 3px; right: 25%; }
 }
 
-/* Uzay: başlık tam solda, karşıdaki oyuncu üst şeritte; "Birinciye" yazısı yok */
+/* Uzay ve Çifte Telli: başlık tam solda, karşıdaki oyuncu üst şeritte; "Birinciye" yazısı yok */
 .ct-top.seat-up .ct-title { flex: none; justify-content: flex-start; text-align: left; }
 .ct-top.seat-up .ct-seat.ct-top { flex: 1; min-width: 0; justify-content: center; background: none; border: 2px solid transparent; padding: 0 8px; }
 .ct-top.seat-up .ct-seat.ct-top.turn { background: rgba(255, 213, 79, 0.12); }

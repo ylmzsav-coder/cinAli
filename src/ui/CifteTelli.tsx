@@ -512,8 +512,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     : state.phase === "draw" ? t("ctHintDraw") : state.turns === 0 ? t(K.hintFirst) : t("ctHintDiscard");
   // Oturma düzeni: sol = bir önceki (taşını aldığım), üst = karşı, sağ = bir sonraki
   const seats: [number, string][] = [[3, "left"], [2, "top"], [1, "right"]];
-  // Uzay: karşıdaki oyuncu üst şeritte (başlıkla aynı sırada); masanın ortası desteye kalır
-  const seatUp = V.id === "uzay";
+  // Karşıdaki oyuncu üst şeritte (başlıkla aynı sırada, Uzay ve Çifte Telli); masanın ortası desteye kalır
   const seatView = (i: number, pos: string) => {
     const p = state.players[i];
     const top = state.discards[i][state.discards[i].length - 1];
@@ -533,16 +532,14 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
 
   return (
     <div className={`ct-game ${V.id}-game`}>
-      <div className={`ct-top ${seatUp ? "seat-up" : ""}`}>
-        {seatUp
-          ? <><span className="ct-title"><Icon /> {t(K.title)}</span>{seatView(2, "top")}</>
-          : <span className="ct-title"><Icon /> {t(K.title)} · {t("toWinner")} <Chips amount={saved.prize} /></span>}
+      <div className="ct-top seat-up">
+        <span className="ct-title"><Icon /> {t(K.title)}</span>{seatView(2, "top")}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
         <button type="button" className="ct-leave" onClick={() => (over ? (save(null), onBack()) : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
       </div>
-      <div className={`ct-table ${seatUp ? "seat-up" : ""}`}>
-        {seats.filter(([, pos]) => !(seatUp && pos === "top")).map(([i, pos]) => seatView(i, pos))}
+      <div className="ct-table seat-up">
+        {seats.filter(([, pos]) => pos !== "top").map(([i, pos]) => seatView(i, pos))}
         <div className="ct-center">
           {/* Diz ve At: ıstakada yer açmak için destenin iki yanında */}
           <div className="ct-center-row">
