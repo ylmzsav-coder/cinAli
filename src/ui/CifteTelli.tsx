@@ -512,32 +512,37 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     : state.phase === "draw" ? t("ctHintDraw") : state.turns === 0 ? t(K.hintFirst) : t("ctHintDiscard");
   // Oturma düzeni: sol = bir önceki (taşını aldığım), üst = karşı, sağ = bir sonraki
   const seats: [number, string][] = [[3, "left"], [2, "top"], [1, "right"]];
+  // Uzay: karşıdaki oyuncu üst şeritte (başlıkla aynı sırada); masanın ortası desteye kalır
+  const seatUp = V.id === "uzay";
+  const seatView = (i: number, pos: string) => {
+    const p = state.players[i];
+    const top = state.discards[i][state.discards[i].length - 1];
+    return (
+      <div key={i} className={`ct-seat ct-${pos} ${state.current === i && !over ? "turn" : ""}`}>
+        <Avatar name={p.name} seat={i} size="sm" />
+        <span className="ct-seat-name">{p.name} · {p.rack.length}</span>
+        <span className="ct-pile">{top ? <Tile tile={top} small extra={i === prevOf(ME) && canDraw ? "ct-drag-src" : ""}
+          onPointerDown={i === prevOf(ME) && canDraw ? (e) => startDrag(e, "take") : undefined}
+          onClick={i === prevOf(ME) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>
+        {i === prevOf(ME) && myTurn && state.phase === "draw" && leftTop && <span className="ct-take-tag">⬇ {t("ctTake")}</span>}
+      </div>
+    );
+  };
   const over = state.phase === "over";
   const w = state.winner ?? null;
 
   return (
     <div className={`ct-game ${V.id}-game`}>
-      <div className="ct-top">
-        <span className="ct-title"><Icon /> {t(K.title)} · {t("toWinner")} <Chips amount={saved.prize} /></span>
+      <div className={`ct-top ${seatUp ? "seat-up" : ""}`}>
+        {seatUp
+          ? <><span className="ct-title"><Icon /> {t(K.title)}</span>{seatView(2, "top")}</>
+          : <span className="ct-title"><Icon /> {t(K.title)} · {t("toWinner")} <Chips amount={saved.prize} /></span>}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
         <button type="button" className="ct-leave" onClick={() => (over ? (save(null), onBack()) : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
       </div>
-      <div className="ct-table">
-        {seats.map(([i, pos]) => {
-          const p = state.players[i];
-          const top = state.discards[i][state.discards[i].length - 1];
-          return (
-            <div key={i} className={`ct-seat ct-${pos} ${state.current === i && !over ? "turn" : ""}`}>
-              <Avatar name={p.name} seat={i} size="sm" />
-              <span className="ct-seat-name">{p.name} · {p.rack.length}</span>
-              <span className="ct-pile">{top ? <Tile tile={top} small extra={i === prevOf(ME) && canDraw ? "ct-drag-src" : ""}
-                onPointerDown={i === prevOf(ME) && canDraw ? (e) => startDrag(e, "take") : undefined}
-                onClick={i === prevOf(ME) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>
-              {i === prevOf(ME) && myTurn && state.phase === "draw" && leftTop && <span className="ct-take-tag">⬇ {t("ctTake")}</span>}
-            </div>
-          );
-        })}
+      <div className={`ct-table ${seatUp ? "seat-up" : ""}`}>
+        {seats.filter(([, pos]) => !(seatUp && pos === "top")).map(([i, pos]) => seatView(i, pos))}
         <div className="ct-center">
           {/* Diz ve At: ıstakada yer açmak için destenin iki yanında */}
           <div className="ct-center-row">

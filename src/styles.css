@@ -2543,3 +2543,10 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   .hub .cifte-deco .cd0 { top: auto; bottom: 3px; left: 25%; }
   .hub .cifte-deco .cd2 { top: auto; bottom: 3px; right: 25%; }
 }
+
+/* Uzay: başlık tam solda, karşıdaki oyuncu üst şeritte; "Birinciye" yazısı yok */
+.ct-top.seat-up .ct-title { flex: none; justify-content: flex-start; text-align: left; }
+.ct-top.seat-up .ct-seat.ct-top { flex: 1; min-width: 0; justify-content: center; background: none; border: 2px solid transparent; padding: 0 8px; }
+.ct-top.seat-up .ct-seat.ct-top.turn { background: rgba(255, 213, 79, 0.12); }
+.ct-top.seat-up .ct-pile { min-height: 0; }
+.ct-table.seat-up { grid-template-rows: 1fr; grid-template-areas: "left center right"; }
