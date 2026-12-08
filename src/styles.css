@@ -2497,14 +2497,12 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-tile.uz-tile.uz-astronaut.paired { border: 4px solid #e10600; box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px #6d0000, 0 0 8px rgba(225, 6, 0, 0.5), 0 2px 0 #4a0000; }
 
 /* Kök Değeri sol sütunda (liderlik düğmelerinin altında); Pratik sağda Uzay'ın yanında; altta Mağaza + Kurallar */
-.hub-left > .hub-wordnum-left .leader-btn.wordnum-hub { font-size: 1.05rem; }
 .hub-row.hub-row2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .hub .hub-right .hub-util .practice-hub.wordnum-util { background: linear-gradient(#2e7d32, #1b5e20 55%, #0d3d12) !important; color: #fff !important; border: 2px solid rgba(165, 214, 167, 0.5); font-weight: 900; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.35); }
 /* Kısa ekranlarda sol sütun (3 düğme) sağdaki masa düğmelerinden uzun olmasın */
 @media (max-height: 430px) {
   .hub-left > .hub-leaders { gap: 5px !important; }
   .hub-left > .hub-leaders .leader-btn { min-height: 32px !important; padding-top: 2px; padding-bottom: 2px; }
-  .hub-left > .hub-wordnum-left .leader-btn { min-height: 30px !important; }
 }
 /* Sosyete: sesli sohbet simgesi sol üst köşede (Çarli / Fifty Cent'teki sohbet simgesi gibi) */
 .hub .usta-hub .sosyete-mic { position: absolute; top: 6px; left: 10px; font-size: 1.45em; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); pointer-events: none; }
@@ -2517,3 +2515,11 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-table.seat-up { grid-template-rows: 1fr; grid-template-areas: "left center right"; }
 /* Kelime Düellosu tek başına: satırın tamamı */
 .hub .hub-row.duel-row-full { grid-template-columns: minmax(0, 1fr) !important; }
+/* Kök Değeri sağ sütunun en altında, tam genişlikte */
+.hub .hub-row.hub-wordnum-row { grid-template-columns: minmax(0, 1fr) !important; }
+.hub .hub-wordnum-row .wordnum-hub { width: 100%; }
+/* Pratik (çipsiz) koyu yeşil (alt sırada da) */
+.hub .hub-right .practice-hub.practice-green { background: linear-gradient(#2e7d32, #1b5e20 55%, #0d3d12) !important; color: #fff !important; border: 2px solid rgba(165, 214, 167, 0.5); font-weight: 900; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.35); }
+/* Uzay, Kelime Düellosu'nun yanında: yazı büyük */
+.hub .hub-right .space-hub.uzay-duel-row { font-size: clamp(1rem, 2.6vw, 1.5rem) !important; font-weight: 900; }
+.hub .hub-wordnum-row .wordnum-hub { min-height: clamp(36px, 10vh, 54px); font-size: clamp(0.95rem, 2.2vw, 1.25rem) !important; }
