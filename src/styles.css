@@ -2524,3 +2524,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .stroke-extras .stroke-sum, .stroke-extras .stroke-total { font-size: 0.95rem; margin: 6px 0 2px; }
 .stroke-extras .stroke-g h4 { font-size: 0.92rem; }
 .stroke-extras .stroke-g p { margin: 0 0 6px; }
+/* ET toplam satırı tek satırda kalsın (= 6 alta kaymasın) */
+.stroke-demo-top > .stroke-demo > .stroke-sum { white-space: nowrap; font-size: clamp(0.78rem, 1.9vw, 0.9rem); }
+@media (max-width: 700px) { .stroke-demo-top > .stroke-demo { column-gap: 8px; } .stroke-et-total { font-size: 0.9rem; } .stroke-demo-top > .stroke-demo > .stroke-rows { gap: 5px; } }
