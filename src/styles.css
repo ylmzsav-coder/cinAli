@@ -2336,13 +2336,13 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-tile, .ct-deck { touch-action: none; -webkit-user-select: none; user-select: none; }
 .ct-tile.new { animation: ct-new 0.8s ease-in-out 3; outline: 3px solid #29b6f6; outline-offset: 1px; }
 @keyframes ct-new { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
-.ct-tile.dragged { opacity: 0.3; }
+.ct-tile.dragged { opacity: 0; }
 /* Istaka yuvaları (okey ıstakası gibi): taş alınınca yeri boş kalır */
 .ct-slot { min-width: 0; width: 100%; justify-self: stretch; display: flex; border-radius: 8px; }
 .ct-slot > .ct-tile { flex: 1; }
 .ct-slot.empty { height: clamp(52px, calc((100dvh - 210px) / 2), 92px); background: rgba(70, 40, 10, 0.22); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.35); }
-.ct-slot.target { outline: 3px solid #ffeb3b; outline-offset: 1px; }
-.ct-rack.drop-over { outline: 2px dashed #ffeb3b; outline-offset: 3px; border-radius: 8px; }
+.ct-slot.target { outline: none; }
+.ct-rack.drop-over { outline: none; }
 .ct-drag-src { cursor: grab; outline: 2px solid #ffd54f; }
 .ct-discard.over { outline: 3px solid #ffeb3b; }
 .ct-ghost { position: fixed; z-index: 70; pointer-events: none; transform: translate(-50%, -95%) rotate(-4deg); filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.5)); }
