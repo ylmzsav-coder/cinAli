@@ -50,6 +50,7 @@ const en: Messages = {
   ctPairs: "Pairs {n}/{total}",
   ctTake: "Take",
   ctDeck: "Deck",
+  ctDeckDraw: "Deck-Draw",
   ctSort: "Sort",
   ctDiscard: "Discard",
   ctPickTile: "Select a tile to discard first.",

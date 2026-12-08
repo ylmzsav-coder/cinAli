@@ -50,6 +50,7 @@ const de: Messages = {
   ctPairs: "Paare {n}/{total}",
   ctTake: "Nehmen",
   ctDeck: "Stapel",
+  ctDeckDraw: "Stapel-Ziehen",
   ctSort: "Sortieren",
   ctDiscard: "Ablegen",
   ctPickTile: "Wähle zuerst einen Stein zum Ablegen.",

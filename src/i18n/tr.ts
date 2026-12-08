@@ -51,6 +51,7 @@ const tr = {
   ctPairs: "Çift {n}/{total}",
   ctTake: "Al",
   ctDeck: "Deste",
+  ctDeckDraw: "Deste-Çek",
   ctSort: "Diz",
   ctDiscard: "At",
   ctPickTile: "Atmak için önce bir taş seçin.",

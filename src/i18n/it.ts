@@ -50,6 +50,7 @@ const it: Messages = {
   ctPairs: "Coppie {n}/{total}",
   ctTake: "Prendi",
   ctDeck: "Mazzo",
+  ctDeckDraw: "Mazzo-Pesca",
   ctSort: "Ordina",
   ctDiscard: "Scarta",
   ctPickTile: "Prima scegli una tessera da scartare.",

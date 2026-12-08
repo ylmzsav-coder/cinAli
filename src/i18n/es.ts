@@ -50,6 +50,7 @@ const es: Messages = {
   ctPairs: "Parejas {n}/{total}",
   ctTake: "Tomar",
   ctDeck: "Mazo",
+  ctDeckDraw: "Mazo-Robar",
   ctSort: "Ordenar",
   ctDiscard: "Descartar",
   ctPickTile: "Primero elige una ficha para descartar.",

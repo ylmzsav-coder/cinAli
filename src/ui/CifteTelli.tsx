@@ -514,7 +514,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
             {!V.home && <button type="button" className="ct-sort" onClick={() => { let ids: Slots; if (V.home) ids = layoutSlots(Array(RACK_SLOTS).fill(null), V.sortRack(rack), V.home); else { ids = V.sortRack(rack).map((x) => x.id); while (ids.length < RACK_SLOTS) ids.push(null); } setSlots(ids); setSelected(null); }}>↕ {t("ctSort")}</button>}
             <button type="button" className={`ct-deck ${myTurn && state.phase === "draw" ? "ready" : ""}`} disabled={!canDraw} onPointerDown={(e) => startDrag(e, "deck")} onClick={() => { if (!suppressClick.current) pull("deck"); }} aria-label={t("ctDeck")}>
               <span className="ct-deck-n">{state.deck.length}</span>
-              <span>{t("ctDeck")}</span>
+              <span>{t("ctDeckDraw")}</span>
             </button>
             <button type="button" data-drop="discard" className={`ct-discard ${canDiscard && (selected !== null || dragging?.kind === "tile") ? "ready" : ""} ${dragging?.target === "discard" ? "over" : ""}`}
               disabled={!(myTurn && state.phase === "discard")}

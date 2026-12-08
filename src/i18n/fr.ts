@@ -50,6 +50,7 @@ const fr: Messages = {
   ctPairs: "Paires {n}/{total}",
   ctTake: "Prendre",
   ctDeck: "Pioche",
+  ctDeckDraw: "Pioche-Tirer",
   ctSort: "Trier",
   ctDiscard: "Jeter",
   ctPickTile: "Choisissez d'abord une tuile à jeter.",

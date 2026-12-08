@@ -2448,3 +2448,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-slot-ghost { flex: 1; display: flex; pointer-events: none; opacity: 0.28; filter: grayscale(0.35); }
 .ct-slot-ghost > .ct-tile { flex: 1; box-shadow: none; }
 .ct-slot.empty:has(.ct-slot-ghost) { background: rgba(20, 20, 50, 0.25); }
+
+/* Deste, At ve Diz aynı boyda (Deste-Çek yazısı sığsın) */
+.ct-center-row > .ct-deck, .ct-center-row > .ct-discard, .ct-center-row > .ct-sort { flex: 0 0 auto; width: clamp(92px, 13vw, 140px); min-width: 0; padding: 4px 6px; }
+.ct-center-row > .ct-deck span:not(.ct-deck-n) { font-size: clamp(0.7rem, 1.6vw, 0.9rem); white-space: nowrap; }

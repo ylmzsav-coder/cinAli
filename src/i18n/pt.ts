@@ -50,6 +50,7 @@ const pt: Messages = {
   ctPairs: "Pares {n}/{total}",
   ctTake: "Pegar",
   ctDeck: "Monte",
+  ctDeckDraw: "Monte-Comprar",
   ctSort: "Ordenar",
   ctDiscard: "Descartar",
   ctPickTile: "Primeiro escolha uma peça para descartar.",
