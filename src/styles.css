@@ -2556,3 +2556,10 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .okey .side-controls > .rack-actions > .primary:disabled {
   border-radius: 9px !important; aspect-ratio: 5 / 7 !important; height: clamp(50px, 18vh, 92px) !important; max-height: 100% !important; width: auto !important; max-width: 100% !important;
 }
+/* Karşıdaki oyuncu (üst çubuk) masanın tam ortasının karşısında; Satın al onun solunda */
+@media (min-width: 640px) {
+  .okey .topbar { position: relative; }
+  .okey .topbar-center { grid-column: auto; grid-row: auto; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: block; width: var(--tb-w); height: 44px; }
+  .okey .topbar-center > .topbar-opp { width: 100% !important; }
+  .okey .topbar-center > .buy-btn { position: absolute; right: calc(100% + 8px); top: 0; width: var(--tb-w) !important; }
+}
