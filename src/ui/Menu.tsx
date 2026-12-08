@@ -381,7 +381,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <WBadge />
               {/* Yazılı sohbet var: köşede yalnızca sohbet simgesi (Çarli gibi) */}
               <span className="carli-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span>
-              <span className="ozel-top"><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("ozelShort")}</span>
+              <span className="ozel-top">{t("ozelShort")}</span>
               <span className="ozel-rate">{t("rateTag", { n: tableById("ozel2")!.minRate ?? 50 })}</span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("ozel2")!.entry} /> – <Chips amount={tableById("ozel2b")!.entry} /></span>
               {/* Kelime Düellosu'ndaki gibi "2 KİŞİLİK" etiketi */}
