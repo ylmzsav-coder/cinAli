@@ -3,13 +3,14 @@
  * Masa, ıstaka, sürükle-bırak, süre ve ödeme Çifte Telli ile ortaktır (MatchGame).
  */
 import { MatchGame, type TileProps, type Variant } from "./CifteTelli";
-import { SYMBOLS, SYM_NAME, TARGET, type Sym, type UState, type UTile, autoStep, botStep, discardUzay, distinctCount, newUzay, VERSION } from "../uzay/engine";
+import { SYMBOLS, symName, TARGET, type Sym, type UState, type UTile, autoStep, botStep, discardUzay, distinctCount, newUzay, VERSION } from "../uzay/engine";
 import { SymArt, UzayIcon } from "../uzay/art";
 import type { Settings } from "../storage";
+import { uiLang } from "../i18n";
 
 export function SymTile({ tile, selected, onClick, small, paired, extra, onPointerDown }: TileProps) {
   const sym = tile.fig as Sym;
-  const name = SYM_NAME[sym];
+  const name = symName(sym, uiLang());
   return (
     <button type="button" className={`ct-tile uz-tile uz-${sym} ${selected ? "sel" : ""} ${small ? "small" : ""} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
       <span className="ct-art"><SymArt sym={sym} /></span>

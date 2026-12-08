@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COUNT, HAND, SETS, SYMBOLS, SYM_NAME, botStep, createSet, discardUzay, distinctCount, isComplete, newUzay, type UState, type UTile } from "../src/uzay/engine";
+import { COUNT, HAND, SETS, SYMBOLS, SYM_NAME, symName, botStep, createSet, discardUzay, distinctCount, isComplete, newUzay, type UState, type UTile } from "../src/uzay/engine";
 
 const tiles = (syms: (typeof SYMBOLS)[number][]): UTile[] => syms.map((fig, id) => ({ id, fig }));
 
@@ -21,6 +21,12 @@ describe("Uzay", () => {
   it("adlar 7 dilde İngilizce; Dünya WORLD", () => {
     expect(SYM_NAME.world).toBe("WORLD");
     expect(Object.values(SYM_NAME)).toContain("ASTRONAUT");
+    expect(symName("sun", "tr")).toBe("GÜNEŞ");
+    expect(symName("moon", "tr")).toBe("AY");
+    expect(symName("star", "tr")).toBe("YILDIZ");
+    expect(symName("astronaut", "tr")).toBe("ASTRONOT");
+    expect(symName("world", "tr")).toBe("WORLD");
+    expect(symName("sun", "en")).toBe("SUN");
   });
 
   it("per sayısı 11; Astronot joker olarak eksik taşın yerine geçer", () => {

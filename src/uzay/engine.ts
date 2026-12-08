@@ -18,11 +18,17 @@ export const SKY = ["sun", "moon", "star"] as const;
 export const SYMBOLS = [...PLANETS, ...SKY, "astronaut"] as const;
 export type Sym = (typeof SYMBOLS)[number];
 
-/** Taş üzerindeki ad: 7 dilde de İngilizce (Dünya: WORLD). */
+/** Taş üzerindeki ad: İngilizce (Dünya: WORLD); Türkçede SYM_NAME_TR geçerlidir. */
 export const SYM_NAME: Record<Sym, string> = {
   mercury: "MERCURY", venus: "VENUS", world: "WORLD", mars: "MARS", jupiter: "JUPITER", saturn: "SATURN",
   uranus: "URANUS", neptune: "NEPTUNE", sun: "SUN", moon: "MOON", star: "STAR", astronaut: "ASTRONAUT",
 };
+
+/** Türkçe oyunda Güneş, Ay, Yıldız ve Astronot Türkçe adlarıyla yazılır; gezegenler İngilizce kalır. */
+export const SYM_NAME_TR: Partial<Record<Sym, string>> = { sun: "GÜNEŞ", moon: "AY", star: "YILDIZ", astronaut: "ASTRONOT" };
+
+/** Taşın adı, dile göre (yalnızca Türkçede dört taş Türkçe). */
+export const symName = (s: Sym, lang: string) => (lang === "tr" && SYM_NAME_TR[s]) || SYM_NAME[s];
 
 /** Her sembolden kaç taş: gezegen 10, Güneş/Ay/Yıldız 8, Astronot 2 (toplam 106). */
 export const COUNT: Record<Sym, number> = Object.fromEntries(
