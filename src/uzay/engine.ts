@@ -7,6 +7,7 @@
  * - Astronot jokerdir: eksik olan herhangi bir taşın yerine geçer. Per sayısı 11'dir
  *   (8 gezegen + Güneş, Ay, Yıldız).
  * - Herkese 11 taş dağıtılır, ilk başlayana 12 (ilk sırasında taş çekmez, bir taş atar).
+ *   Dağıtılan elde en çok 5 farklı taş olur (eller tekrar içerir; oyun daha uzun sürer).
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun attığı son taşı alır, sonra bir taş atar.
  *   Attıktan sonra ıstakasındaki 11 taş 11 peri tamamlıyorsa (her taş farklı, eksikler Astronot) elini açar ve kazanır.
  * - Deste biterse kimse kazanamaz: berabere, giriş ücretleri iade edilir.
@@ -59,11 +60,32 @@ export function newUzay(names: string[], bots: boolean[], seed: number): UState 
     [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
   }
   const starter = Math.floor(r() * PLAYERS);
-  const players = names.map((name, i) => ({ name, bot: bots[i], rack: tiles.splice(0, HAND + (i === starter ? 1 : 0)) }));
+  const players = names.map((name, i) => ({ name, bot: bots[i], rack: dealHand(tiles, HAND + (i === starter ? 1 : 0)) }));
   return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "discard", turns: 0 };
 }
 
 const JOKER = "astronaut";
+
+/**
+ * El dağıtma: karışık desteden sırayla taş verilir, ama elde en çok DEAL_DISTINCT farklı taş olur
+ * (Astronot da ayrı sayılır); fazlası atlanır ve destede kalır. Böylece eller tekrar içerir,
+ * 11 peri tamamlamak için daha çok taş çekmek gerekir ve oyun uzar. Kural herkes için aynıdır.
+ */
+export const DEAL_DISTINCT = 5;
+function dealHand(deck: UTile[], n: number): UTile[] {
+  const hand: UTile[] = [];
+  const kinds = new Set<string>();
+  for (let i = 0; i < deck.length && hand.length < n; ) {
+    const t = deck[i];
+    const key = t.fig === JOKER ? `j${t.id}` : t.fig!;
+    if (kinds.has(key) || kinds.size < DEAL_DISTINCT) { kinds.add(key); hand.push(t); deck.splice(i, 1); }
+    else i++;
+  }
+  return hand;
+}
+
+/** Bilgisayar işine yarayan atılmış taşı bu olasılıkla alır (gerisinde desteden çeker). */
+export const BOT_TAKE = 0.5;
 
 /** Dizilen per sayısı: farklı semboller + Astronot (joker) sayısı, en çok 11. */
 export const distinctCount = (rack: UTile[]) =>
@@ -105,7 +127,7 @@ export function botStep(s: UState, r: () => number = Math.random): UState {
     const pile = s.discards[prevOf(s.current)];
     const top = pile[pile.length - 1];
     // Bazen fırsatı kaçırır (oyun hep bilgisayara gitmesin)
-    if (top && helps(s.players[s.current].rack, top) && r() < 0.85) return takeDiscard(s);
+    if (top && helps(s.players[s.current].rack, top) && r() < BOT_TAKE) return takeDiscard(s);
     if (s.deck.length) return drawTile(s);
     if (top) return takeDiscard(s);
     return endDraw(structuredClone(s));

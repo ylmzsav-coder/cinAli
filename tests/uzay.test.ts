@@ -19,6 +19,19 @@ describe("Uzay", () => {
     expect(g.deck.length).toBe(90 - 45);
   });
 
+  it("dağıtılan elde en çok 5 farklı taş (Astronot ayrı sayılır); deste ve el sayıları doğru", () => {
+    for (let seed = 1; seed <= 200; seed++) {
+      const g = newUzay(["a", "b", "c", "d"], [true, true, true, true], seed);
+      for (const p of g.players) {
+        const kinds = new Set(p.rack.map((t) => (t.fig === "astronaut" ? `j${t.id}` : t.fig)));
+        expect(kinds.size).toBeLessThanOrEqual(5);
+      }
+      expect(g.players.reduce((n, p) => n + p.rack.length, 0)).toBe(45);
+      expect(g.deck.length + 45).toBe(90);
+      expect(new Set([...g.deck, ...g.players.flatMap((p) => p.rack)].map((t) => t.id)).size).toBe(90);
+    }
+  });
+
   it("adlar 7 dilde İngilizce; Dünya WORLD", () => {
     expect(SYM_NAME.world).toBe("WORLD");
     expect(Object.values(SYM_NAME)).toContain("ASTRONAUT");
