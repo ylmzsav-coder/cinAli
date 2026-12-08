@@ -2,7 +2,7 @@
  * Uzay: 8 gezegen + Güneş, Ay, Yıldız (11 per) + Astronot (joker); 11 peri ilk dizen kazanır.
  * Masa, ıstaka, sürükle-bırak, süre ve ödeme Çifte Telli ile ortaktır (MatchGame).
  */
-import { MatchGame, type TileProps, type Variant } from "./CifteTelli";
+import { MatchGame, RACK_SLOTS, type Home, type TileProps, type Variant } from "./CifteTelli";
 import { SYMBOLS, symName, TARGET, type Sym, type UState, type UTile, autoStep, botStep, discardUzay, distinctCount, newUzay, VERSION } from "../uzay/engine";
 import { SymArt, UzayIcon } from "../uzay/art";
 import type { Settings } from "../storage";
@@ -42,6 +42,20 @@ function highlighted(rack: UTile[]): Set<number> {
   return out;
 }
 
+/**
+ * Gölgeli ıstaka (9 sütun × 2 sıra): solda 8 gezegen 4 üstte 4 altta, sağ üstte Güneş, Ay, Yıldız,
+ * sağ altta Astronot. Kalan yuvalar fazla taşlar için boştur.
+ */
+const HOME_SLOTS: Record<string, number[]> = {
+  mercury: [0], venus: [1], world: [2], mars: [3],
+  jupiter: [9], saturn: [10], uranus: [11], neptune: [12],
+  sun: [6], moon: [7], star: [8], astronaut: [17, 16],
+};
+export const UZAY_HOME: Home = {
+  ghosts: Array.from({ length: RACK_SLOTS }, (_, i) => Object.keys(HOME_SLOTS).find((k) => HOME_SLOTS[k][0] === i) ?? null),
+  slotsFor: (fig) => HOME_SLOTS[fig] ?? [],
+};
+
 type S = Variant["newGame"] extends (...a: never[]) => infer R ? R : never;
 
 export const UZAY: Variant = {
@@ -57,6 +71,7 @@ export const UZAY: Variant = {
   sortRack: (rack) => sortRack(rack as UTile[]),
   highlighted: (rack) => highlighted(rack as UTile[]),
   Tile: SymTile,
+  home: UZAY_HOME,
 };
 
 export function Uzay(p: { settings: Settings; onBack: () => void; onShop: () => void }) {

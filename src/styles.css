@@ -2443,3 +2443,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .uzay-game { background: radial-gradient(circle at 12% 20%, rgba(255,255,255,0.45) 0 1px, transparent 1.5px) 0 0 / 140px 120px, radial-gradient(circle at 70% 60%, rgba(255,255,255,0.35) 0 1px, transparent 1.5px) 0 0 / 190px 160px, linear-gradient(#141a3a, #070a1d); }
 .uzay-lobby .lobby-felt { background: radial-gradient(circle at 12% 20%, #fff 0 1px, transparent 1.5px) 0 0 / 140px 120px, radial-gradient(circle at 70% 60%, #fff 0 1px, transparent 1.5px) 0 0 / 190px 160px, linear-gradient(#1a2150, #090c22); }
 .ct-tile.uz-tile.small .ct-name { font-size: 0.5rem; letter-spacing: 0; }
+
+/* Uzay: gölgeli ıstaka — boş yuvada o yerin taşı soluk görünür */
+.ct-slot-ghost { flex: 1; display: flex; pointer-events: none; opacity: 0.28; filter: grayscale(0.35); }
+.ct-slot-ghost > .ct-tile { flex: 1; box-shadow: none; }
+.ct-slot.empty:has(.ct-slot-ghost) { background: rgba(20, 20, 50, 0.25); }

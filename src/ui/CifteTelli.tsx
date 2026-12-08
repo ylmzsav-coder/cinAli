@@ -66,6 +66,19 @@ export interface Variant {
   /** Sayılan (yeşil çerçeveli) taşlar */
   highlighted: (rack: AnyTile[]) => Set<number>;
   Tile: (p: TileProps) => ReactNode;
+  /** Istakadaki sabit yerler (Uzay): her yuvada soluk "gölge" taş durur, taş kendi gölgesine oturur. */
+  home?: Home;
+}
+
+/** Gölgeli ıstaka: yuva başına gölge sembolü ve her sembolün yerleşeceği yuvalar (sırayla). */
+export interface Home { ghosts: (string | null)[]; slotsFor: (fig: string) => number[] }
+
+/** Taşın oturacağı yuva: kendi gölgesi boşsa orası, değilse gölgesiz ilk boş yuva, o da yoksa ilk boş yuva. */
+export function homeIndex(layout: Slots, fig: string | null | undefined, home: Home): number {
+  for (const i of fig ? home.slotsFor(fig) : []) if (layout[i] === null || layout[i] === undefined) return i;
+  for (let i = 0; i < layout.length; i++) if (layout[i] === null && !home.ghosts[i]) return i;
+  const j = layout.indexOf(null);
+  return j >= 0 ? j : layout.length;
 }
 
 const loadSaved = (V: Variant): Saved | null => { const s = read<Saved>(V.saveKey); return s?.state?.v === V.version ? s : null; };
@@ -137,7 +150,7 @@ type Slots = (number | null)[];
  * Kayıtlı yuvalar + eldeki taşlar → güncel yuvalar (okey ıstakası gibi): ıstakadan çıkan taşın
  * yeri boş kalır, ıstakaya yeni gelen taş (yeri belirtilmemişse) ilk boş yuvaya oturur.
  */
-export function layoutSlots(slots: Slots, rack: { id: number }[]): Slots {
+export function layoutSlots(slots: Slots, rack: { id: number; fig?: string | null }[], home?: Home): Slots {
   const ids = new Set(rack.map((x) => x.id));
   const seen = new Set<number>();
   const out: Slots = Array.from({ length: Math.max(RACK_SLOTS, slots.length) }, (_, i) => {
@@ -148,8 +161,8 @@ export function layoutSlots(slots: Slots, rack: { id: number }[]): Slots {
   });
   for (const x of rack) {
     if (seen.has(x.id)) continue;
-    const j = out.indexOf(null);
-    if (j >= 0) out[j] = x.id; else out.push(x.id);
+    const j = home ? homeIndex(out, x.fig, home) : out.indexOf(null);
+    if (j >= 0 && j < out.length) out[j] = x.id; else out.push(x.id);
     seen.add(x.id);
   }
   return out;
@@ -285,7 +298,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Istaka yuvaları: oyuncunun koyduğu yer korunur; alınan taşın yeri boş kalır
-  const layout = useMemo(() => layoutSlots(slots, state?.players[ME].rack ?? []), [state, slots]);
+  const layout = useMemo(() => layoutSlots(slots, (V.home && !slots.length ? V.sortRack(state?.players[ME].rack ?? []) : state?.players[ME].rack) ?? [], V.home), [state, slots]);
   const byId = useMemo(() => new Map<number, AnyTile>((state?.players[ME].rack ?? []).map((x) => [x.id, x])), [state]);
   const rack = useMemo(() => layout.filter((id): id is number => id !== null).map((id) => byId.get(id)!), [layout, byId]);
   // Sayılan çiftlerdeki taşlar yeşil çerçeveyle işaretlenir
@@ -376,7 +389,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
       const next = (kind === "deck" ? drawTile : takeDiscard)(state);
       const got = next.players[ME].rack.find((x) => !before.has(x.id));
       if (got) {
-        const free = layout.indexOf(null);
+        const free = V.home ? homeIndex(layout, got.fig, V.home) : layout.indexOf(null);
         setSlots(placeAt(layout, at ?? (free >= 0 ? free : layout.length), got.id));
         setNewId(got.id);
       }
@@ -492,7 +505,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
         <div className="ct-center">
           {/* Diz ve At: ıstakada yer açmak için destenin iki yanında */}
           <div className="ct-center-row">
-            <button type="button" className="ct-sort" onClick={() => { const ids: Slots = V.sortRack(rack).map((x) => x.id); while (ids.length < RACK_SLOTS) ids.push(null); setSlots(ids); setSelected(null); }}>↕ {t("ctSort")}</button>
+            <button type="button" className="ct-sort" onClick={() => { let ids: Slots; if (V.home) ids = layoutSlots(Array(RACK_SLOTS).fill(null), V.sortRack(rack), V.home); else { ids = V.sortRack(rack).map((x) => x.id); while (ids.length < RACK_SLOTS) ids.push(null); } setSlots(ids); setSelected(null); }}>↕ {t("ctSort")}</button>
             <button type="button" className={`ct-deck ${myTurn && state.phase === "draw" ? "ready" : ""}`} disabled={!canDraw} onPointerDown={(e) => startDrag(e, "deck")} onClick={() => { if (!suppressClick.current) pull("deck"); }} aria-label={t("ctDeck")}>
               <span className="ct-deck-n">{state.deck.length}</span>
               <span>{t("ctDeck")}</span>
@@ -508,9 +521,11 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
         <div className={`ct-rack ${dragging?.target === "rack" ? "drop-over" : ""}`} role="list">
           {layout.map((id, i) => {
             const x = id !== null ? byId.get(id) : undefined;
+            const ghost = !x ? V.home?.ghosts[i] : undefined;
             return (
               <div key={i} data-slot={i} className={`ct-slot ${x ? "" : "empty"} ${dropSlot === i ? "target" : ""}`}
                 onClick={x ? undefined : () => onSlot(i)}>
+                {ghost && <span className="ct-slot-ghost" aria-hidden="true"><Tile tile={{ id: -1 - i, fig: ghost } as AnyTile} extra="ghost" /></span>}
                 {x && <Tile key={x.id} tile={x} paired={paired.has(x.id)} selected={selected === x.id}
                   extra={`${x.id === newId ? "new" : ""} ${dragging?.kind === "tile" && dragging.id === x.id ? "dragged" : ""}`}
                   onPointerDown={(e) => startDrag(e, "tile", x.id)}
