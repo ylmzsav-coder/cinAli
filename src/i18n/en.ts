@@ -34,6 +34,7 @@ const en: Messages = {
   duelTwoPlayers: "2 players",
   duelIntroTitle: "Welcome to the Word Duel!",
   ctTitle: "Çifte Telli",
+  ctButton: "Çifte Telli Game",
   spaceTitle: "Uzay",
   spaceButton: "Uzay Game",
   uzIntroTitle: "Welcome to Uzay!",

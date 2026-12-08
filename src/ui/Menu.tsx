@@ -399,9 +399,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               </button>
               {/* Sağda: Çifte Telli (4 kişilik eşleştirme oyunu) */}
               <button type="button" className="big newgame-hub cifte-hub caylak-hub" onClick={onCifte}>
-                <span><TwoHeartsIcon /> {t("ctTitle")}</span>
+                <span><TwoHeartsIcon /> {t("ctButton")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={CIFTE_STAKES[0].entry} /> – <Chips amount={CIFTE_STAKES[CIFTE_STAKES.length - 1].entry} /></span>
-                <span className="sosyete-tags"><small className="pro-tag newgame-tag">{`👥 ${t("ctFourPlayers")}`}</small></span>
               </button>
           </div>
           {/* Kelimelerin Kök Değeri ve Uzay (yan yana, yarım yarım; hemen üstünde Kelime Düellosu ve Çifte Telli; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
