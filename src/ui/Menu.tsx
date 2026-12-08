@@ -85,7 +85,7 @@ function PlayerIcon() {
   );
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onTables, onSitTable, onTwo, onPractice, onDuel, onCifte, onUzay, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onPractice, onDuel, onCifte, onUzay, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
@@ -430,8 +430,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <h3>{t("welcomeTitle")}</h3>
             <p>{t("welcomeText", { games: WELCOME_GAMES, chips: formatNumber(WELCOME_CHIPS) })}</p>
             <div className="modal-actions">
-              <button type="button" className="primary" onClick={() => { closeWelcome(); onTables(); }}>{t("welcomePlay")}</button>
-              <button type="button" onClick={closeWelcome}>{t("welcomeOk")}</button>
+              {/* Hemen oyna: pencere kapanır, oyuncu ana menüde oyununu seçer */}
+              <button type="button" className="primary" onClick={closeWelcome}>{t("welcomePlay")}</button>
             </div>
           </div>
         </div>
