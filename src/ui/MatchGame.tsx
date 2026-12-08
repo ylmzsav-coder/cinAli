@@ -16,6 +16,7 @@ import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
 import { WinKumbara } from "./WinKumbara";
 import { RocketLaunch } from "./RocketLaunch";
+import { stopJingle } from "../jingles";
 import { SitFriendChoices } from "./Lobby";
 
 const ME = 0;
@@ -208,11 +209,13 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     setSelected(null);
     setSlots([]);
     setRocket("none");
+    stopJingle();
     save({ state, entry: stake.entry, prize: stake.prize });
   };
 
   // Kazanınca önce roket fırlar (ateş sesiyle), uçuş bitince sonuç penceresi ve Kumbara gelir.
   // Açılışta zaten bitmiş bir oyun varsa roket yeniden uçmaz.
+  useEffect(() => () => stopJingle(), []);
   const [rocket, setRocket] = useState<"none" | "fly" | "done">(() => (loadSaved(V)?.state.phase === "over" ? "done" : "none"));
   const wonNow = saved?.state.phase === "over" && saved.state.winner === ME;
   useEffect(() => { if (wonNow && rocket === "none") setRocket("fly"); }, [wonNow, rocket]);

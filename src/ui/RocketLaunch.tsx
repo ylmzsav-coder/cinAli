@@ -1,9 +1,10 @@
 /**
- * Kazanma roketi (Uzay ve Çiftetelli): ıstakanın ortasından ekranın üstüne doğru ateş sesiyle roket fırlar;
+ * Kazanma roketi (Uzay ve Çiftetelli): ıstakanın ortasından ekranın üstüne doğru ateş sesi ve kazandınız müziğiyle roket fırlar;
  * uçuş bitince onDone çağrılır (ardından çipler Kumbara'ya akar). Roket özgün SVG çizimidir.
  */
 import { useEffect, useLayoutEffect, useState, type CSSProperties } from "react";
 import { rocketSound } from "../feedback";
+import { playWin } from "../jingles";
 
 export const ROCKET_MS = 2300;
 
@@ -57,7 +58,8 @@ export function RocketLaunch({ from = ".ct-rack", sound, vibration, onDone }: { 
     setPos({ x: r ? r.left + r.width / 2 : window.innerWidth / 2, y: r ? r.top + r.height / 2 : window.innerHeight * 0.75, h });
   }, [from]);
   useEffect(() => {
-    if (sound) rocketSound();
+    // Roketin ateş sesiyle birlikte kazandınız müziği (fanfar ve alkış) başlar
+    if (sound) { rocketSound(); playWin(); }
     if (vibration) navigator.vibrate?.([60, 40, 120, 40, 200]);
     const id = setTimeout(onDone, ROCKET_MS);
     return () => clearTimeout(id);
