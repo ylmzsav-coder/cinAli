@@ -205,6 +205,13 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   /** Desteden/soldan sürüklenip bırakılan taşın konacağı yuva. */
   const preferredSlotRef = useRef<number | null>(null);
   const play = (kind: TileSound) => sound && tileSound(kind);
+  // Rakip taş atınca hamle sesi (Uzay ve Çifte Telli'deki gibi); bütün masalarda, çevrimiçi dahil
+  const oppDiscards = state.discards.reduce((n, d, i) => (i === ME ? n : n + d.length), 0);
+  const oppDiscardsRef = useRef(oppDiscards);
+  useEffect(() => {
+    if (oppDiscards > oppDiscardsRef.current) play("discard");
+    oppDiscardsRef.current = oppDiscards;
+  }, [oppDiscards]); // eslint-disable-line react-hooks/exhaustive-deps
   /** İlk oyun eğitimi (yalnızca bilgisayara karşı): açıkken süre ve bilgisayar oyuncuları bekler. */
   const [tutorial, setTutorial] = useState(() => !remote && !state.duel && shouldShowTutorial());
   /** Kelime Düellosu: taş çekme/atma/işleme yok; Eli Aç, Değiştir ve Pas. */
