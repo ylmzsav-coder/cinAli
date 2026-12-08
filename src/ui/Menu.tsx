@@ -238,6 +238,12 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             </button>
           </div>
           <LeaderButtons onOpen={setLeaders} />
+          {/* Kelimelerin Kök Değeri: "Başarı oranı en yüksekler" düğmesinin altında */}
+          {onWordNum && (
+            <div className="hub-leaders hub-wordnum-left">
+              <button type="button" className="leader-btn wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>
+            </div>
+          )}
           {/* Çip bitince: yükleme süresi "Başarı oranı en yüksekler" düğmesinin altında */}
           <div className="refill-slot">
               {refillAt !== null && (refillAt <= now ? (refillFailed && (
@@ -406,15 +412,14 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <span className="caylak-sub">{t("entry")} <Chips amount={CIFTE_STAKES[0].entry} /> – <Chips amount={CIFTE_STAKES[CIFTE_STAKES.length - 1].entry} /></span>
               </button>
           </div>
-          {/* Kelimelerin Kök Değeri ve Uzay (yan yana, yarım yarım; hemen üstünde Kelime Düellosu ve Çifte Telli; Kapat sağ üst köşede): altında Pratik, Mağaza, Kurallar sırası. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
+          {/* Pratik (çipsiz) ve Uzay (yan yana, yarım yarım; hemen üstünde Kelime Düellosu ve Çifte Telli): altında Mağaza ve Kurallar. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
             <div className="hub-row hub-row3 hub-util">
-            {onWordNum && <button type="button" className="big wordnum-hub wordnum-util" onClick={onWordNum}>{t("wordNumTitle")}</button>}
+            <button type="button" className="big practice-hub wordnum-util" onClick={onPractice}>{t("practice")}</button>
             {/* Uzay: 12 farklı gök cismi taşını toplama oyunu (4 kişilik) */}
             <button type="button" className="big space-hub wordnum-util" onClick={onUzay}><UzayIcon size="1.2em" /> {t("spaceButton")}</button>
             </div>
-          {/* Pratik, Mağaza, Kurallar: en altta, Kök Değeri ve Uzay'ın altında */}
-          <div className="hub-row hub-row3">
-            <button type="button" className="big practice-hub" onClick={onPractice}>{t("practice")}</button>
+          {/* Mağaza, Kurallar: en altta, Pratik ve Uzay'ın altında */}
+          <div className="hub-row hub-row2">
             <button type="button" className="big shop-hub" onClick={onShop}><CartIcon /> {t("shop")}</button>
             <button type="button" className="big rules-hub" onClick={onRules}>📖 {t("rules")}</button>
           </div>
