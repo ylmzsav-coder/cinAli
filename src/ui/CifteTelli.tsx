@@ -1,8 +1,9 @@
 /**
  * Çifte Telli: masa seçimi (giriş ücreti), oyun ekranı ve sonuç penceresi.
- * Diğer üç oyuncu şimdilik bilgisayar. Oyun cihazda saklanır; çıkıp dönünce kaldığı yerden sürer.
+ * Diğer üç oyuncu şimdilik bilgisayar. Oyun bitmeden masadan çıkılırsa yenilgi sayılır, yarım oyun silinir.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { BACK_EVENT } from "../backButton";
 import { CState, CTile, FigId, PAIRS_TO_WIN, SPECIES, botStep, discardTile, drawTile, newCifte, pairCount, prevOf, speciesOf, sexOf, takeDiscard, autoStep } from "../cifte/engine";
 import type { ReactNode } from "react";
 import { FigPhoto, JokerArt } from "../cifte/art";
@@ -238,6 +239,18 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const sound = settings.sound !== false;
 
   const save = (s: Saved | null) => { setSaved(s); write(V.saveKey, s); };
+  // Yarım oyunu bırakma: yenilgi yazılır, kayıt silinir (masadan ayrıl, geri tuşu, ekrandan çıkış)
+  const forfeit = (s: Saved | null) => { if (s && s.state.phase !== "over") recordMatch(`${V.id}:${s.state.seed}`, false); write(V.saveKey, null); };
+  const savedRef = useRef(saved);
+  savedRef.current = saved;
+  // Ekrandan hangi yoldan çıkılırsa çıkılsın yarım oyun devam etmez
+  useEffect(() => () => { const s = savedRef.current; if (s && s.state.phase !== "over") forfeit(s); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  // Android geri tuşu: oyun sürüyorsa önce "Masadan ayrıl" onayı, değilse menüye dönüş
+  useEffect(() => {
+    const onHwBack = () => { const s = savedRef.current; if (s && s.state.phase !== "over") setLeaveAsk(true); else { save(null); onBack(); } };
+    window.addEventListener(BACK_EVENT, onHwBack);
+    return () => window.removeEventListener(BACK_EVENT, onHwBack);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Sürükle-bırak: desteden / soldakinin taşından ıstakaya, ıstaka içinde yer değiştirme, At'a bırakma
   const [drag, setDrag] = useState<Drag | null>(null);
@@ -571,7 +584,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
             <h3>🚪 {t("ctLeaveTitle")}</h3>
             <p>{t("ctLeaveAsk", { n: saved.entry.toLocaleString() })}</p>
             <div className="modal-actions">
-              <button type="button" className="danger" onClick={() => { setLeaveAsk(false); if (saved && saved.state.phase !== "over") recordMatch(`${V.id}:${saved.state.seed}`, false); save(null); onBack(); }}>{t("ctLeaveYes")}</button>
+              <button type="button" className="danger" onClick={() => { setLeaveAsk(false); forfeit(saved); save(null); onBack(); }}>{t("ctLeaveYes")}</button>
               <button type="button" onClick={() => setLeaveAsk(false)}>{t("ctLeaveLater")}</button>
             </div>
           </div>

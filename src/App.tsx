@@ -417,7 +417,7 @@ export function App() {
   }, []);
   useEffect(() => {
     const onBack = () => {
-      if (screen === "game" || screen === "online" || screen === "hub") return;
+      if (screen === "game" || screen === "online" || screen === "hub" || screen === "cifte" || screen === "uzay") return;
       if (screen === "licenses") setScreen("rules");
       else setScreen("hub");
     };
