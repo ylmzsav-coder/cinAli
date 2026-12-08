@@ -205,8 +205,21 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   }, [myTurnKey]);
   useEffect(() => {
     if (deadline === null) return;
-    const id = setInterval(() => setNow(Date.now()), 250);
-    return () => clearInterval(id);
+    // Saniyede bir kez (saniye sınırında) yenilenir; çerçeve CSS geçişiyle akar
+    let id = 0;
+    const next = () => { const rem = deadline - Date.now(); return rem > 0 ? (rem % 1000) + 15 : 250; };
+    const loop = () => { setNow(Date.now()); id = window.setTimeout(loop, next()); };
+    id = window.setTimeout(loop, next());
+    return () => window.clearTimeout(id);
+  }, [deadline]);
+  // Çerçevedeki süre çizgisi arada (saniyede 4 kez) React'e dokunmadan kayar
+  useEffect(() => {
+    if (deadline === null) return;
+    const id = window.setInterval(() => {
+      const f = Math.max(0, Math.min(1, (deadline - Date.now()) / (MATCH_TURN_SECONDS * 1000)));
+      document.querySelectorAll<HTMLElement>(".ct-rack-row.timed").forEach((el) => el.style.setProperty("--p", `${(f * 100).toFixed(1)}%`));
+    }, 250);
+    return () => window.clearInterval(id);
   }, [deadline]);
   useEffect(() => {
     if (deadline === null || now < deadline || !saved) return;

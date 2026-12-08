@@ -2507,3 +2507,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .hub-wordnum-row .wordnum-hub { min-height: clamp(36px, 10vh, 54px); font-size: clamp(0.95rem, 2.2vw, 1.25rem) !important; }
 /* Renkli (parçalı) ET çerçevesinin altında toplam */
 .stroke-et-total { font-size: 1.05rem; font-weight: 900; color: #ffc94d; white-space: nowrap; }
+/* Hamle süresi çerçevesi: ekran saniyede bir yenilenir; çerçevenin --p değeri arada doğrudan güncellenir */
+@property --p { syntax: "<percentage>"; inherits: false; initial-value: 100%; }

@@ -301,10 +301,13 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const [chatNow, setChatNow] = useState(() => Date.now());
   const liveBubbles = chatEvents.filter((e) => chatNow - e.at < BUBBLE_MS && (e.seat === ME || chatEnabled) && (chatRoom || e.kind !== "text"));
   useEffect(() => {
-    if (!chatEvents.some((e) => Date.now() - e.at < BUBBLE_MS)) return;
-    const id = setInterval(() => setChatNow(Date.now()), 300);
-    return () => clearInterval(id);
-  }, [chatEvents]);
+    // Balon süresi dolunca bir kez yenile (sürekli sayaç yerine)
+    const t = Date.now();
+    const ends = chatEvents.map((e) => e.at + BUBBLE_MS).filter((x) => x > t);
+    if (!ends.length) return;
+    const id = window.setTimeout(() => setChatNow(Date.now()), Math.min(...ends) - t + 20);
+    return () => window.clearTimeout(id);
+  }, [chatEvents, chatNow]);
   // Başkasından mesaj gelince ses
   const seenChatRef = useRef(0);
   useEffect(() => {
@@ -457,11 +460,31 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   }, [turnKey, turnSeconds]);
   const deadline = remote ? remote.deadline ?? 0 : timer.key === turnKey ? timer.at : 0;
   const ticking = timerOn || (!!remote && state.phase === "handOver");
+  // Ekran saniyede bir kez yenilenir (saniye sınırında); çerçevedeki kayma CSS geçişiyle akar.
   useEffect(() => {
     if (!ticking) return;
-    const id = setInterval(() => setNow(Date.now()), 200);
-    return () => clearInterval(id);
-  }, [ticking]);
+    let id = 0;
+    const next = () => {
+      const rem = deadline - Date.now();
+      return deadline && rem > 0 ? (rem % 1000) + 15 : 1000;
+    };
+    const loop = () => {
+      setNow(Date.now());
+      id = window.setTimeout(loop, next());
+    };
+    id = window.setTimeout(loop, next());
+    return () => window.clearTimeout(id);
+  }, [ticking, deadline]);
+  // Çerçevedeki süre çizgisi arada (saniyede 4 kez) React'e dokunmadan kayar
+  useEffect(() => {
+    if (!timerOn || !deadline) return;
+    const total = turnSeconds * 1000;
+    const id = window.setInterval(() => {
+      const f = Math.max(0, Math.min(1, (deadline - Date.now()) / total));
+      document.querySelectorAll<HTMLElement>(".okey .timed").forEach((el) => el.style.setProperty("--p", `${(f * 100).toFixed(1)}%`));
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [timerOn, deadline, turnSeconds]);
   const remainingMs = timerOn ? (deadline ? Math.max(0, deadline - now) : turnSeconds * 1000) : 0;
   const fraction = timerOn ? Math.min(1, remainingMs / (turnSeconds * 1000)) : 0;
   const timerColor = fraction > 0.5 ? "var(--timer-green)" : fraction > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)";

@@ -16,40 +16,49 @@ export interface DictWord {
 export class Dictionary {
   readonly lang: LangCode;
   readonly words: Set<string>;
-  readonly entries: DictWord[];
   private readonly alphabetSet: Set<string>;
+  private readonly index: Int16Array;
+  private readonly size: number;
+  private entryCache: DictWord[] | null = null;
 
   constructor(list: Iterable<string>, pack: LangPack = gameLang()) {
     this.lang = pack.code;
     this.alphabetSet = new Set(pack.alphabet);
-    const size = pack.alphabet.length;
-    const index = new Map(pack.alphabet.map((l, i) => [l, i]));
+    this.size = pack.alphabet.length;
+    // Harf → sıra tablosu (UTF-16 koduyla doğrudan erişim; Map'ten çok daha hızlı)
+    const index = (this.index = new Int16Array(65536).fill(-1));
+    pack.alphabet.forEach((l, i) => { if (l.length === 1) index[l.charCodeAt(0)] = i; });
     this.words = new Set();
-    this.entries = [];
     // Dilin ek kelimeleri (Türkçe: en sık 3 harfli Kürtçe kelimeler) sözlüğün sonuna eklenir
     const extra = EXTRA_WORDS[pack.code] ?? [];
     const all = extra.length ? [...list, ...extra] : list;
-    for (const raw of all) {
+    outer: for (const raw of all) {
       const w = raw.trim();
       if (w.length < MIN_WORD_LENGTH || this.words.has(w)) continue;
+      for (let k = 0; k < w.length; k++) if (index[w.charCodeAt(k)] < 0) continue outer;
+      this.words.add(w);
+    }
+  }
+
+  /**
+   * Bilgisayar oyuncularının kullandığı kelime listesi (harf sayılarıyla). Açılışı
+   * yavaşlatmasın diye ilk gerektiğinde bir kez hesaplanır.
+   */
+  get entries(): DictWord[] {
+    if (this.entryCache) return this.entryCache;
+    const { index, size } = this;
+    const out: DictWord[] = [];
+    for (const w of this.words) {
       const counts = new Uint8Array(size);
       let value = 0;
-      let len = 0;
-      let ok = true;
-      for (const ch of w) {
-        const idx = index.get(ch);
-        if (idx === undefined) {
-          ok = false;
-          break;
-        }
+      for (let k = 0; k < w.length; k++) {
+        const idx = index[w.charCodeAt(k)];
         counts[idx]++;
         value += idx + 1;
-        len++;
       }
-      if (!ok) continue;
-      this.words.add(w);
-      this.entries.push({ word: w, value, counts, len });
+      out.push({ word: w, value, counts, len: w.length });
     }
+    return (this.entryCache = out);
   }
 
   /** Geçerli kelime mi: sözlükte olan (3+ harf) ya da iki harfli kural. */
