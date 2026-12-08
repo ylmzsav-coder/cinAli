@@ -2530,3 +2530,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* ET: siyah ET renkli ET ile aynı hizada (üstte), aradaki ok yok */
 .stroke-demo-top > .stroke-demo > .stroke-rows { align-items: flex-start; }
 .stroke-demo-top > .stroke-demo > .stroke-rows > .stroke-arrow { display: none; }
+/* Uzay: sağdaki oyuncunun (Ayşe) attığı taş, koyu alanın sol üstünde yatay; yazı sola (Zeynep'e) bakar */
+.ct-seat.ct-right { position: relative; }
+.ct-seat.ct-right > .ct-pile { position: absolute; top: 10px; left: 12px; transform: rotate(90deg); }
