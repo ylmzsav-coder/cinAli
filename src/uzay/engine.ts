@@ -2,10 +2,9 @@
  * Uzay: 4 kişilik toplama oyunu (okey gibi çek-at).
  *
  * - 12 sembol: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE),
- *   3 gök cismi (SUN, MOON, STAR) ve ASTRONAUT.
- * - Taşlar: 11 sembolün her birinden 8 (88 taş) ve 2 Astronot (joker): 90 taş.
- * - Astronot jokerdir: eksik olan herhangi bir taşın yerine geçer. Per sayısı 11'dir
- *   (8 gezegen + Güneş, Ay, Yıldız).
+ *   3 gök cismi (SUN, MOON, STAR). (ASTRONAUT jokeri artık destede yok; eski kayıtlı oyunlar için tanımı duruyor.)
+ * - Taşlar: 11 sembolün her birinden 8: 88 taş. Joker yok (oyun daha zor).
+ * - Per sayısı 11'dir (8 gezegen + Güneş, Ay, Yıldız).
  * - Herkese 11 taş dağıtılır, ilk başlayana 12 (ilk sırasında taş çekmez, bir taş atar).
  *   Dağıtılan elde en çok 5 farklı taş olur (eller tekrar içerir; oyun daha uzun sürer).
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun attığı son taşı alır, sonra bir taş atar.
@@ -31,9 +30,9 @@ export const SYM_NAME_TR: Partial<Record<Sym, string>> = { sun: "GÜNEŞ", moon:
 /** Taşın adı, dile göre (yalnızca Türkçede dört taş Türkçe). */
 export const symName = (s: Sym, lang: string) => (lang === "tr" && SYM_NAME_TR[s]) || SYM_NAME[s];
 
-/** Her sembolden kaç taş: 11 sembolün her biri 8, Astronot 2 (toplam 90). */
+/** Her sembolden kaç taş: 11 sembolün her biri 8, Astronot (joker) yok: toplam 88. */
 export const COUNT: Record<Sym, number> = Object.fromEntries(
-  SYMBOLS.map((s) => [s, s === "astronaut" ? 2 : 8]),
+  SYMBOLS.map((s) => [s, s === "astronaut" ? 0 : 8]),
 ) as Record<Sym, number>;
 
 /** Toplanan semboller: 8 gezegen + Güneş, Ay, Yıldız (Astronot joker). */
