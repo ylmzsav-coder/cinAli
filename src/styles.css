@@ -2533,3 +2533,13 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Uzay: sağdaki oyuncunun (Ayşe) attığı taş, koyu alanın sol üstünde yatay; yazı sola (Zeynep'e) bakar */
 .ct-seat.ct-right { position: relative; }
 .ct-seat.ct-right > .ct-pile { position: absolute; top: 10px; left: 12px; transform: rotate(90deg); }
+/* Uzay: Deste-Çek ve At, ıstakadaki taş boyunda, dikey (taş gibi) */
+.ct-center-row { align-items: center; }
+.ct-center-row > .ct-deck, .ct-center-row > .ct-discard {
+  height: clamp(72px, 22vh, 96px); width: auto; aspect-ratio: 4 / 5; padding: 4px; border-radius: 10px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; line-height: 1.1;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}
+.ct-center-row > .ct-deck span:not(.ct-deck-n) { white-space: normal; font-size: clamp(0.68rem, 1.5vw, 0.85rem); }
+.ct-center-row > .ct-deck .ct-deck-n { font-size: clamp(1.1rem, 2.6vw, 1.5rem); }
+.ct-center-row > .ct-discard { font-size: clamp(0.8rem, 1.8vw, 1rem); }
