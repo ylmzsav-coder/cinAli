@@ -428,7 +428,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const ghostTile = dragging?.kind === "take" ? leftTop : dragging?.kind === "tile" ? rack.find((x) => x.id === dragging.id) : undefined;
 
   const hint = state.phase === "over" ? "" : !myTurn ? t("ctHintOther", { name: state.players[state.current].name })
-    : state.phase === "draw" ? t("ctHintDraw") : state.turns === 0 ? t(K.hintFirst) : t("ctHintDiscard");
+    : state.phase === "draw" ? t(state.turns === 0 ? K.hintFirst : "ctHintDraw") : t("ctHintDiscard");
   // Oturma düzeni: sol = bir önceki (taşını aldığım), üst = karşı, sağ = bir sonraki
   const seats: [number, string][] = [[3, "left"], [2, "top"], [1, "right"]];
   // Karşıdaki oyuncu üst şeritte (başlıkla aynı sırada); masanın ortası desteye kalır

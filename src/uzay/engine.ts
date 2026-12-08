@@ -5,7 +5,7 @@
  *   3 gök cismi (SUN, MOON, STAR). (ASTRONAUT jokeri artık destede yok; eski kayıtlı oyunlar için tanımı duruyor.)
  * - Taşlar: 11 sembolün her birinden 8: 88 taş. Joker yok (oyun daha zor).
  * - Per sayısı 11'dir (8 gezegen + Güneş, Ay, Yıldız).
- * - Herkese 11 taş dağıtılır, ilk başlayana 12 (ilk sırasında taş çekmez, bir taş atar).
+ * - Herkese 11 taş dağıtılır. İlk başlayan da önce desteden taş çeker, sonra atar (okeydeki alışkanlık gibi).
  *   Dağıtılan elde en çok 5 farklı taş olur (eller tekrar içerir; oyun daha uzun sürer).
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun attığı son taşı alır, sonra bir taş atar.
  *   Attıktan sonra ıstakasındaki 11 taş 11 peri tamamlıyorsa (her taş farklı, eksikler Astronot) elini açar ve kazanır.
@@ -59,8 +59,8 @@ export function newUzay(names: string[], bots: boolean[], seed: number): UState 
     [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
   }
   const starter = Math.floor(r() * PLAYERS);
-  const players = names.map((name, i) => ({ name, bot: bots[i], rack: dealHand(tiles, HAND + (i === starter ? 1 : 0)) }));
-  return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "discard", turns: 0 };
+  const players = names.map((name, i) => ({ name, bot: bots[i], rack: dealHand(tiles, HAND) }));
+  return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "draw", turns: 0 };
 }
 
 const JOKER = "astronaut";

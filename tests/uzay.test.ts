@@ -5,7 +5,7 @@ import { COUNT, HAND, SETS, SYMBOLS, SYM_NAME, symName, botStep, createSet, disc
 const tiles = (syms: (typeof SYMBOLS)[number][]): UTile[] => syms.map((fig, id) => ({ id, fig }));
 
 describe("Uzay", () => {
-  it("88 taş: 11 sembolden 8'er, joker (Astronot) yok; herkese 11, başlayana 12", () => {
+  it("88 taş: 11 sembolden 8'er, joker (Astronot) yok; herkese 11; ilk başlayan önce taş çeker", () => {
     const set = createSet();
     expect(set.length).toBe(88);
     expect(SYMBOLS.length).toBe(12);
@@ -15,8 +15,9 @@ describe("Uzay", () => {
     expect(Object.values(COUNT).reduce((a, b) => a + b, 0)).toBe(88);
     const g = newUzay(["a", "b", "c", "d"], [false, true, true, true], 42);
     const sizes = g.players.map((p) => p.rack.length).sort();
-    expect(sizes).toEqual([11, 11, 11, 12]);
-    expect(g.deck.length).toBe(88 - 45);
+    expect(sizes).toEqual([11, 11, 11, 11]);
+    expect(g.phase).toBe("draw");
+    expect(g.deck.length).toBe(88 - 44);
   });
 
   it("dağıtılan elde en çok 5 farklı taş (Astronot ayrı sayılır); deste ve el sayıları doğru", () => {
@@ -26,8 +27,8 @@ describe("Uzay", () => {
         const kinds = new Set(p.rack.map((t) => (t.fig === "astronaut" ? `j${t.id}` : t.fig)));
         expect(kinds.size).toBeLessThanOrEqual(5);
       }
-      expect(g.players.reduce((n, p) => n + p.rack.length, 0)).toBe(45);
-      expect(g.deck.length + 45).toBe(88);
+      expect(g.players.reduce((n, p) => n + p.rack.length, 0)).toBe(44);
+      expect(g.deck.length + 44).toBe(88);
       expect(new Set([...g.deck, ...g.players.flatMap((p) => p.rack)].map((t) => t.id)).size).toBe(88);
     }
   });
@@ -58,7 +59,8 @@ describe("Uzay", () => {
   it("taş atınca 11 per tamamsa oyun biter, atan kazanır; bilgisayar Astronot atmaz", () => {
     const g = newUzay(["a", "b", "c", "d"], [false, true, true, true], 7);
     g.players[g.current].rack = tiles([...SETS.slice(0, 10), "astronaut", "mars"]).map((t) => ({ ...t, id: 1000 + t.id }));
-    // Başlayan bilgisayar olabilir: ilk 4 tur dolmuş gibi (bilgisayar ancak o zaman bitirebilir)
+    g.turns = BOT_MIN_TURNS;
+    g.phase = "discard"; // taş çekmiş, 12 taşla atma sırasında
     g.turns = BOT_MIN_TURNS;
     const s = botStep(g, () => 0.5);
     expect(s.phase).toBe("over");
