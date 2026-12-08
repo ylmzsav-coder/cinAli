@@ -2452,3 +2452,13 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Deste, At ve Diz aynı boyda (Deste-Çek yazısı sığsın) */
 .ct-center-row > .ct-deck, .ct-center-row > .ct-discard, .ct-center-row > .ct-sort { flex: 0 0 auto; width: clamp(92px, 13vw, 140px); min-width: 0; padding: 4px 6px; }
 .ct-center-row > .ct-deck span:not(.ct-deck-n) { font-size: clamp(0.7rem, 1.6vw, 0.9rem); white-space: nowrap; }
+
+/* Istaka: akçaağaç (açık, krem-bal renkli ahşap, ince damarlı) */
+.ct-rack-row {
+  background:
+    repeating-linear-gradient(92deg, rgba(160, 110, 50, 0) 0 18px, rgba(160, 110, 50, 0.07) 18px 20px, rgba(160, 110, 50, 0) 20px 41px, rgba(140, 95, 40, 0.05) 41px 42px),
+    linear-gradient(#f1d9ac, #e2bd82 55%, #d2a768);
+  border-color: #a9793f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 0 #7d5528;
+}
+.ct-rack-row .ct-slot.empty { background: rgba(120, 75, 25, 0.16); }
