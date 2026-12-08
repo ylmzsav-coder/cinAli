@@ -399,9 +399,11 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               {/* Uzay: 11 farklı gök cismi taşını toplama oyunu (4 kişilik) */}
               <button type="button" className="big space-hub uzay-duel-row" onClick={onUzay}><UzayIcon size="1.2em" /> {t("spaceButton")}</button>
           </div>
-          {/* Pratik (çipsiz); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
+          {/* Pratik (çipsiz) ve Çiftetelli; Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
           <div className="hub-row hub-row3">
             <button type="button" className="big practice-hub" onClick={onPractice}>{t("practice")}</button>
+            {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
+            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => setToast(t("ciftetelliSoon"))}>{t("ciftetelliButton")}</button>
           </div>
           {/* Kelimelerin Kök Değeri: en altta, Pratik ve Mağaza'nın altında, tam genişlikte */}
           {onWordNum && (

@@ -36,6 +36,8 @@ const tr = {
   duelIntroTitle: "Kelime Düellosuna hoş geldiniz!",
   spaceTitle: "Uzay",
   spaceButton: "Uzay Oyunu",
+  ciftetelliButton: "Çiftetelli",
+  ciftetelliSoon: "Çiftetelli yakında: Uzay taşlarıyla oynanacak.",
   uzIntroTitle: "Uzay'a hoş geldiniz!",
   uzIntroText: "Uzay'da 14 farklı uzay taşını dizerek 14 peri tamamlarsınız.\nPerler 14 figürdür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE), GÜNEŞ, AY, YILDIZ ve ASTRONOT, UZAYLI, MEKİK (uzay mekiği).\n14 figürün her birinden 8'er taş vardır: toplam 112 taş. Ayrıca 2 joker vardır: AMPUL (kırmızı zemin, köşesinde J). Joker eksik olan herhangi bir figürün yerine geçer; toplam 114 taş.\nOyun 4 kişiliktir. Herkese 14 taş dağıtılır; ilk başlayan da önce desteden bir taş çeker, sonra bir taş atar. Dağıtılan elde en çok 8 farklı taş olur; eller tekrar içerir.\nSıranız gelince desteden bir taş çekin ya da soldaki oyuncunun attığı son taşı alın, sonra bir taş atın; sıra sağdaki oyuncuya geçer.\nHer hamle için 57 saniyeniz var; süre dolarsa taş otomatik çekilir ve atılır. Oyun bitmeden masadan ayrılan (uygulamayı kapatan dahil) yenilmiş sayılır.\nIstakada her taşın yeri soluk gölgesiyle bellidir; taşlar kendi gölgelerine oturur. İsterseniz iki taşa art arda dokunarak yerlerini değiştirebilirsiniz.\nTaş attıktan sonra ıstakanızdaki 14 taşın hepsi birbirinden farklıysa, yani 14 per tamamsa elinizi açar ve oyunu kazanırsınız.\nDeste biter ve kimse 14 peri dizemezse oyun berabere biter; giriş ücretleri iade edilir.\nÜç masa vardır: giriş 100 çip (birinciye 400), 250 çip (birinciye 1.000) ve 500 çip (birinciye 2.000).\nİyi yolculuklar, astronot!",
   uzProgress: "Dizilen {n}/{total}",
