@@ -283,6 +283,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           <div className="toggles hub-toggles">
             {/* Çevrimiçi oyuncu: İzle kazan'ın sağında, ses düğmelerinin solunda */}
             <OnlineCount />
+            {/* Mağaza ve Kurallar: ses düğmelerinin solunda (aşağıdaki sıra Pratik'e kaldı) */}
+            <button type="button" className="top-pill shop-top" onClick={onShop} aria-label={t("shop")}><CartIcon /><span className="top-pill-label">{t("shop")}</span></button>
+            <button type="button" className="top-pill rules-top" onClick={onRules} aria-label={t("rules")}>📖<span className="top-pill-label">{t("rules")}</span></button>
             {([
               ["music", "🎵", "🎵"],
               ["sound", "🔊", "🔇"],
@@ -399,11 +402,12 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               {/* Uzay: 11 farklı gök cismi taşını toplama oyunu (4 kişilik) */}
               <button type="button" className="big space-hub uzay-duel-row" onClick={onUzay}><UzayIcon size="1.2em" /> {t("spaceButton")}</button>
           </div>
-          {/* Pratik (çipsiz), Mağaza, Kurallar. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
+          {/* Pratik (çipsiz); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
           <div className="hub-row hub-row3">
             <button type="button" className="big practice-hub" onClick={onPractice}>{t("practice")}</button>
-            <button type="button" className="big shop-hub" onClick={onShop}><CartIcon /> {t("shop")}</button>
-            <button type="button" className="big rules-hub" onClick={onRules}>📖 {t("rules")}</button>
+            {/* Çok dar ekranlarda (üst çubuğa sığmayınca) Mağaza ve Kurallar burada görünür */}
+            <button type="button" className="big shop-hub narrow-only" onClick={onShop}><CartIcon /> {t("shop")}</button>
+            <button type="button" className="big rules-hub narrow-only" onClick={onRules}>📖 {t("rules")}</button>
           </div>
           {/* Kelimelerin Kök Değeri: en altta, Pratik ve Mağaza'nın altında, tam genişlikte */}
           {onWordNum && (

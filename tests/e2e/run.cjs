@@ -289,7 +289,7 @@ for (const tb of TABLES) {
       const p = await fresh(browser, device, { lang });
       const k = `${device.split(" ")[0]}/${lang}`;
       try {
-        for (const [sel, name] of [[".profile-chip", "profil"], [".shop-hub", "mağaza"]]) {
+        for (const [sel, name] of [[".profile-chip", "profil"], [".shop-top:visible, .shop-hub:visible", "mağaza"]]) {
           await p.locator(sel).tap(); await W(p, 300);
           if (name === "profil") { await p.locator(".profile-actions button").nth(1).tap(); await W(p, 200); await p.locator(".profile-close").tap(); }
           else await p.locator(".page .link").first().tap();
@@ -715,8 +715,8 @@ for (const tb of TABLES) {
     // Mağaza ve Kurallar: Pratik gibi sarı, yazı siyah
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
-      const r = await h.evaluate(() => Object.fromEntries([".practice-hub", ".shop-hub", ".rules-hub"].map((k) => { const c = getComputedStyle(document.querySelector(k)); return [k, [c.backgroundColor, c.backgroundImage, c.color]]; })));
-      check("Mağaza ve Kurallar Pratik ile aynı sarı, yazı siyah", r[".shop-hub"][0] === r[".practice-hub"][0] && r[".rules-hub"][0] === r[".practice-hub"][0] && r[".shop-hub"][1] === "none" && r[".rules-hub"][1] === "none" && r[".shop-hub"][2] === "rgb(17, 17, 17)" && r[".rules-hub"][2] === "rgb(17, 17, 17)", JSON.stringify(r));
+      const r = await h.evaluate(() => Object.fromEntries([".practice-hub", ".shop-top", ".rules-top"].map((k) => { const c = getComputedStyle(document.querySelector(k)); return [k, [c.backgroundColor, c.backgroundImage, c.color]]; })));
+      check("Mağaza ve Kurallar (üst çubukta) Pratik ile aynı sarı, yazı siyah", r[".shop-top"][0] === r[".practice-hub"][0] && r[".rules-top"][0] === r[".practice-hub"][0] && r[".shop-top"][1] === "none" && r[".rules-top"][1] === "none" && r[".shop-top"][2] === "rgb(17, 17, 17)" && r[".rules-top"][2] === "rgb(17, 17, 17)", JSON.stringify(r));
       await h.context().close();
     }
     // Masaya selam hazır mesajı: her masada yalnızca o masanınki, en başta, el sallayan yüzle
@@ -800,7 +800,7 @@ for (const tb of TABLES) {
       await h.evaluate(() => localStorage.removeItem("wordokey.news.words3")); await h.reload(); await W(h, 500);
       if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 500);
       check("Kürtçe/İngilizce kelime duyurusu çıkmaz", (await h.locator("[role=dialog]").filter({ hasText: "Kürtçe" }).count()) === 0);
-      await h.locator(".rules-hub, button:has-text('Kurallar')").first().tap(); await W(h, 400);
+      await h.locator(".rules-top, button:has-text('Kurallar')").first().tap(); await W(h, 400);
       const rules = await h.locator(".page").innerText().catch(() => "");
       check("Kurallar'da Kürtçe/İngilizce kelime maddesi yok", !/Kürtçe kelimeler/.test(rules) && !/İngilizce kelimeler/.test(rules));
       await h.context().close();
@@ -868,7 +868,7 @@ for (const tb of TABLES) {
         const c = await h.locator(".leaders-modal").innerText();
         check("çip listesi açılır (çevrimiçi kapalıyken kendi durumunu gösterir)", /En çok çip kazananlar/.test(c) && /sen/.test(c) && !/100 oyun/.test(c), c.replace(/\n/g, " · ").slice(0, 160));
         await h.locator(".leaders-modal .primary").tap(); await W(h, 200);
-        await h.locator(".rules-hub, button:has-text('Kurallar')").first().tap(); await W(h, 400);
+        await h.locator(".rules-top, button:has-text('Kurallar')").first().tap(); await W(h, 400);
         const rules = await h.locator(".page").innerText();
         check("Kurallar: oran listesine girmek için en az 100 oyun tamamlanması gerekir", /Başarı oranı en yüksekler listesine girebilmek için en az 100 oyun tamamlanması gerekir/.test(rules));
       }
