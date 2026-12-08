@@ -4,18 +4,18 @@ import { COUNT, HAND, SETS, SYMBOLS, SYM_NAME, symName, botStep, createSet, disc
 const tiles = (syms: (typeof SYMBOLS)[number][]): UTile[] => syms.map((fig, id) => ({ id, fig }));
 
 describe("Uzay", () => {
-  it("106 taş: 8 gezegenden 10'ar, Güneş/Ay/Yıldız 8'er, 2 Astronot; herkese 11, başlayana 12", () => {
+  it("92 taş: 11 sembolden 8'er, 4 Astronot; herkese 11, başlayana 12", () => {
     const set = createSet();
-    expect(set.length).toBe(106);
+    expect(set.length).toBe(92);
     expect(SYMBOLS.length).toBe(12);
-    expect(set.filter((t) => t.fig === "world").length).toBe(10);
+    expect(set.filter((t) => t.fig === "world").length).toBe(8);
     expect(set.filter((t) => t.fig === "sun").length).toBe(8);
-    expect(set.filter((t) => t.fig === "astronaut").length).toBe(2);
-    expect(Object.values(COUNT).reduce((a, b) => a + b, 0)).toBe(106);
+    expect(set.filter((t) => t.fig === "astronaut").length).toBe(4);
+    expect(Object.values(COUNT).reduce((a, b) => a + b, 0)).toBe(92);
     const g = newUzay(["a", "b", "c", "d"], [false, true, true, true], 42);
     const sizes = g.players.map((p) => p.rack.length).sort();
     expect(sizes).toEqual([11, 11, 11, 12]);
-    expect(g.deck.length).toBe(106 - 45);
+    expect(g.deck.length).toBe(92 - 45);
   });
 
   it("adlar 7 dilde İngilizce; Dünya WORLD", () => {
@@ -59,7 +59,7 @@ describe("Uzay", () => {
       for (let k = 0; k < 3000 && g.phase !== "over"; k++) g = botStep(g, () => 0.5);
       expect(g.phase).toBe("over");
       const total = g.deck.length + g.players.reduce((a, p) => a + p.rack.length, 0) + g.discards.reduce((a, d) => a + d.length, 0);
-      expect(total).toBe(106);
+      expect(total).toBe(92);
       if (g.winner !== null && g.winner !== undefined) expect(isComplete(g.players[g.winner].rack)).toBe(true);
     }
   });
