@@ -2471,3 +2471,11 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 
 /* Ana sayfa: Kelime Düellosu başlığı Uzay düğmesindeki gibi parlak beyaz ve kalın */
 .hub .hub-right .duel-hub > span:first-child { color: #fff !important; font-weight: 900; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
+
+/* Word Okey masaları: sağ üst köşede logodaki gibi küçük "W" taşı */
+.hub .cayhane-hub, .hub .carli-hub, .hub .ozel-hub, .hub .usta-hub { position: relative; }
+.hub .brand-tile.w-badge { --s: clamp(16px, 3.2vh, 24px); position: absolute; top: 5px; right: 6px; border-radius: 4px; box-shadow: 0 2px 0 var(--tile-shadow), 0 2px 4px rgba(0, 0, 0, 0.35); pointer-events: none; z-index: 1; }
+@media (max-width: 760px) {
+  .hub .brand-tile.w-badge { --s: 12px; top: 2px; right: 3px; border-radius: 3px; box-shadow: 0 1px 0 var(--tile-shadow); }
+  .hub .cayhane-hub, .hub .carli-hub, .hub .ozel-hub, .hub .usta-hub { padding-right: 14px; padding-left: 14px; }
+}
