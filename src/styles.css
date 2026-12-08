@@ -2466,3 +2466,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Ana sayfa: Çifte Telli düğmesi fıstık yeşili */
 .hub .hub-right .newgame-hub.cifte-hub { background: linear-gradient(180deg, #c3e29b, #93c572 60%, #7fb35c) !important; color: #1f3d12 !important; border: 2px solid #5f8f3e !important; }
 .hub .hub-right .cifte-hub, .hub .hub-right .cifte-hub *, .hub .hub-right .caylak-hub.cifte-hub .caylak-sub, .hub .hub-right .caylak-hub.cifte-hub .caylak-sub * { color: #1f3d12 !important; text-shadow: none; }
+
+/* Ana sayfa: Kelime Düellosu başlığı Uzay düğmesindeki gibi parlak beyaz ve kalın */
+.hub .hub-right .duel-hub > span:first-child { color: #fff !important; font-weight: 900; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
