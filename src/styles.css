@@ -2498,3 +2498,11 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   .hub .cifte-deco .cd3 { bottom: 3px; right: 3px; }
   .hub .cifte-deco .cd4, .hub .cifte-deco .cd5 { display: none; }
 }
+
+/* Fifty Cent: Kelime Düellosu'ndaki gibi 2 KİŞİLİK etiketi */
+.hub .ozel-hub .duel-tag { display: inline-flex; align-items: center; gap: 6px; }
+.hub .ozel-hub .duel-tag .player-ico { width: 1.6em; height: 1.6em; }
+.hub .ozel-hub .duel-tag .duo-icons { gap: 2px; }
+@media (max-width: 760px) {
+  .hub-right .ozel-hub .duel-tag .duo-icons { display: inline-flex; }
+}
