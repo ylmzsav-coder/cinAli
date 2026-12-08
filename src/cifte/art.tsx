@@ -233,7 +233,6 @@ const human = (female: boolean) => (
     <ellipse cx="50" cy="50" rx="18" ry="21" fill={female ? "#e2aa7c" : "#d69666"} />
     {/* ön saç */}
     <path d={female ? "M31 46 C 30 26, 70 26, 69 46 C 62 36, 52 32, 44 34 C 40 38, 35 42, 31 46 Z" : "M31 44 C 30 26, 70 26, 69 44 L64 36 L58 40 L52 33 L45 40 L39 34 Z"} fill={female ? "#2d1b12" : "#4a2c17"} />
-    {!female && <path d="M32 40 q18 -6 36 0" stroke="#43a047" strokeWidth="3" fill="none" />}
     <path d={female ? "M38 44 q5 -2 9 0 M53 44 q5 -2 9 0" : "M37 43 l10 1 M63 43 l-10 1"} stroke={female ? "#2d1b12" : "#3a210f"} strokeWidth={female ? 1.6 : 2.4} strokeLinecap="round" fill="none" />
     <Eyes y={50} dx={7.5} r={3.6} lash={female} />
     <path d="M50 53 q-2 5 1 7" stroke="#a0623a" strokeWidth="1.6" fill="none" strokeLinecap="round" />
