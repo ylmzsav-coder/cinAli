@@ -302,7 +302,13 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const byId = useMemo(() => new Map<number, AnyTile>((state?.players[ME].rack ?? []).map((x) => [x.id, x])), [state]);
   const rack = useMemo(() => layout.filter((id): id is number => id !== null).map((id) => byId.get(id)!), [layout, byId]);
   // Sayılan çiftlerdeki taşlar yeşil çerçeveyle işaretlenir
-  const paired = useMemo(() => V.highlighted(rack), [rack]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Gölgeli ıstakada kendi gölgesindeki taş öncelikli sayılır (yeşil çerçeve onda görünür)
+  const paired = useMemo(() => {
+    const home = V.home;
+    if (!home) return V.highlighted(rack);
+    const atHome = (x: AnyTile) => home.slotsFor(x.fig ?? "").includes(layout.indexOf(x.id));
+    return V.highlighted([...rack.filter(atHome), ...rack.filter((x) => !atHome(x))]);
+  }, [rack, layout]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!saved || !state) {
     return (
@@ -505,7 +511,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
         <div className="ct-center">
           {/* Diz ve At: ıstakada yer açmak için destenin iki yanında */}
           <div className="ct-center-row">
-            <button type="button" className="ct-sort" onClick={() => { let ids: Slots; if (V.home) ids = layoutSlots(Array(RACK_SLOTS).fill(null), V.sortRack(rack), V.home); else { ids = V.sortRack(rack).map((x) => x.id); while (ids.length < RACK_SLOTS) ids.push(null); } setSlots(ids); setSelected(null); }}>↕ {t("ctSort")}</button>
+            {!V.home && <button type="button" className="ct-sort" onClick={() => { let ids: Slots; if (V.home) ids = layoutSlots(Array(RACK_SLOTS).fill(null), V.sortRack(rack), V.home); else { ids = V.sortRack(rack).map((x) => x.id); while (ids.length < RACK_SLOTS) ids.push(null); } setSlots(ids); setSelected(null); }}>↕ {t("ctSort")}</button>}
             <button type="button" className={`ct-deck ${myTurn && state.phase === "draw" ? "ready" : ""}`} disabled={!canDraw} onPointerDown={(e) => startDrag(e, "deck")} onClick={() => { if (!suppressClick.current) pull("deck"); }} aria-label={t("ctDeck")}>
               <span className="ct-deck-n">{state.deck.length}</span>
               <span>{t("ctDeck")}</span>
