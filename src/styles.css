@@ -2527,3 +2527,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* ET toplam satırı tek satırda kalsın (= 6 alta kaymasın) */
 .stroke-demo-top > .stroke-demo > .stroke-sum { white-space: nowrap; font-size: clamp(0.78rem, 1.9vw, 0.9rem); }
 @media (max-width: 700px) { .stroke-demo-top > .stroke-demo { column-gap: 8px; } .stroke-et-total { font-size: 0.9rem; } .stroke-demo-top > .stroke-demo > .stroke-rows { gap: 5px; } }
+/* ET: siyah ET renkli ET ile aynı hizada (üstte), aradaki ok yok */
+.stroke-demo-top > .stroke-demo > .stroke-rows { align-items: flex-start; }
+.stroke-demo-top > .stroke-demo > .stroke-rows > .stroke-arrow { display: none; }
