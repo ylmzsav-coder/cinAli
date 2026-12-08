@@ -391,19 +391,19 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>
             </button>
           </div>
-          {/* Kelime Düellosu ve Uzay: masaların altında yan yana */}
+          {/* Kelime Düellosu ve Pratik (çipsiz): masaların altında yan yana */}
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
                 <span>⚔️ {t("duelTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
               </button>
-              {/* Uzay: 11 farklı gök cismi taşını toplama oyunu (4 kişilik) */}
-              <button type="button" className="big space-hub uzay-duel-row" onClick={onUzay}><UzayIcon size="1.2em" /> {t("spaceButton")}</button>
+              {/* Pratik (çipsiz): siyah düğme */}
+              <button type="button" className="big practice-hub" onClick={onPractice}>{t("practice")}</button>
           </div>
-          {/* Pratik (çipsiz) ve Çiftetelli; Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
+          {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
           <div className="hub-row hub-row3">
-            <button type="button" className="big practice-hub" onClick={onPractice}>{t("practice")}</button>
+            <button type="button" className="big space-hub uzay-duel-row" onClick={onUzay}><UzayIcon size="1.2em" /> {t("spaceButton")}</button>
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
             <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></button>
           </div>
