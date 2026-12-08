@@ -2585,3 +2585,12 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   .hub-right > .hub-toggles .top-pill, .hub-right > .hub-toggles .toggle { padding: 0 3px !important; font-size: 0.9rem !important; }
   .hub-right > .hub-toggles .close-corner { padding: 0 6px !important; margin-left: 2px; }
 }
+/* Kurallar düğmesi: defterin altında kıl gibi ince el yazısıyla "Kurallar" */
+.hub-right > .hub-toggles .top-pill.rules-top { flex-direction: column; justify-content: center; gap: 0; line-height: 1; }
+.hub-right > .hub-toggles .rules-top .rules-ico { font-size: 0.95em; line-height: 1; }
+.hub-right > .hub-toggles .rules-top .rules-script {
+  font-family: "Segoe Script", "Brush Script MT", "Dancing Script", "Snell Roundhand", cursive;
+  font-weight: 300; font-style: italic; font-size: 0.5rem; line-height: 1; letter-spacing: 0.02em;
+  color: #3a2a00; -webkit-text-stroke: 0; opacity: 0.9; margin-top: 1px;
+}
+@media (max-height: 370px) { .hub-right > .hub-toggles .rules-top .rules-script { font-size: 0.42rem; } }
