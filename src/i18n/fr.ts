@@ -197,7 +197,7 @@ const fr: Messages = {
   strokeApart: "Trait par trait",
   strokeJoined: "Assemblé",
   strokeAlphabet: "Traits de chaque lettre",
-  strokeMore: "Exemples pour G, P, B et le nombre de traits de chaque lettre",
+  strokeExtrasTitle: "Exercice de traits : G, P, B",
   strokeGTitle: "Erreur fréquente : G compte 2 traits, pas 1",
   strokeGText: "1) La courbe part du haut, descend et remonte : un trait. 2) On lève le stylo ; la barre droite de droite à gauche : deuxième trait.",
   strokePBTitle: "P et B côte à côte : l'un fait 2, l'autre 3",

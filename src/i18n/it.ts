@@ -197,7 +197,7 @@ const it: Messages = {
   strokeApart: "Pezzo per pezzo",
   strokeJoined: "Unite",
   strokeAlphabet: "Tratti di ogni lettera",
-  strokeMore: "Esempi per G, P, B e i tratti di tutte le lettere",
+  strokeExtrasTitle: "Esercizio sui tratti: G, P, B",
   strokeGTitle: "Errore comune: la G ha 2 tratti, non 1",
   strokeGText: "1) La curva parte dall'alto, scende e risale: un tratto. 2) Si solleva la penna; la barra dritta da destra a sinistra: secondo tratto.",
   strokePBTitle: "P e B a confronto: una fa 2, l'altra 3",

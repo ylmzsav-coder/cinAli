@@ -198,7 +198,7 @@ const tr = {
   strokeApart: "Parça parça",
   strokeJoined: "Birleşince",
   strokeAlphabet: "Bütün harflerin hareket sayısı",
-  strokeMore: "G, P, B örnekleri ve bütün harflerin hareket sayıları",
+  strokeExtrasTitle: "Çizgi çalışması: G, P, B",
   strokeGTitle: "Sık yanılgı: G tek hareket değil, 2 harekettir",
   strokeGText: "1) Kavis üstten başlar, aşağı iner ve yukarı çıkar: tek hareket. 2) Kalem kalkar; sağdan sola içeri giren düz çizgi: ikinci hareket.",
   strokePBTitle: "P ile B yan yana: biri 2, biri 3",

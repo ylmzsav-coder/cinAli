@@ -584,9 +584,11 @@ for (const tb of TABLES) {
       }));
       check("Ünlü 7'liler: kartlar uzundan kısaya, tek kalan son kart ortada", f7l.every((g) => g.sorted && g.centered), JSON.stringify(f7l));
       check("Ünlü 7'liler: 6 konu, kıta / harika / İstanbul tepesi / yüzdeki delik / gökkuşağı / yedi göbek kartları", (await h.locator(".famous7-group").count()) === 6 && ["7 kıta", "Dünyanın 7 harikası", "İstanbul'un 7 tepesi", "Yüzdeki 7 delik", "Gökkuşağının 7 rengi", "Yedi göbek"].every((k) => f7.some((x) => x.startsWith(k))), f7.slice(0, 8).join(" | "));
-      // Nasıl sayılır: sayfanın en üstünde (ilk tablodan önce), kısa; G, P, B ve harf tablosu "devamı"nda
+      // Nasıl sayılır: sayfanın en üstünde (ilk tablodan önce), kısa; altında G, P, B çizgi çalışması; harf tablosu "devamı"nda
       const demoFirst = await h.evaluate(() => { const d = document.querySelector(".stroke-demo"), tb = document.querySelector(".wordnum-table"); return !!d && !!tb && !!(d.compareDocumentPosition(tb) & Node.DOCUMENT_POSITION_FOLLOWING); });
       check("Nasıl sayılır kartı sayfanın üstünde, ilk tablodan önce", demoFirst);
+      const ex = await h.evaluate(() => { const d = document.querySelector(".stroke-demo-top"), x = document.querySelector(".stroke-extras"); if (!d || !x) return null; const a = d.getBoundingClientRect(), r = x.getBoundingClientRect(); return { after: d.nextElementSibling === x, gap: Math.round(r.top - a.bottom), h: Math.round(r.height), g: x.querySelectorAll(".stroke-g").length }; });
+      check("Çizgi çalışması (G, P, B): ET kutusunun hemen altında, açık duran ayrı alan", !!ex && ex.after && ex.gap >= 0 && ex.gap < 40 && ex.h > 80 && ex.g === 2, JSON.stringify(ex));
       await h.locator(".stroke-more > summary").click(); await W(h, 200);
       check("Nasıl sayılır kartı: ET çizgi çizgi (E 4 + T 2 = 6 numaralı çizgi), G 2, P 2 / B 3", (await h.locator(".stroke-demo > .stroke-rows .stroke-num").count()) === 6 && (await h.locator(".stroke-demo > .stroke-sum").innerText()).includes("= 6") && (await h.locator(".stroke-g").count()) === 2 && (await h.locator(".stroke-total").allInnerTexts()).join(" ") === "P = 2 B = 3");
       check("Kelimelerin Kök Değeri: tarayıcı hatası yok", !h.errors.length, h.errors.slice(0, 2).join(" | "));

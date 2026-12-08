@@ -125,30 +125,11 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
         </div>
       </div>
       <p className="stroke-sum"><b>E</b> = 1 + 1 + 1 + 1 = <b>4</b> · <b>T</b> = 1 + 1 = <b>2</b> · <b>ET</b> = 4 + 2 = <b>6</b></p>
-      {/* Kısa görünümde G, P/B örnekleri ve harf tablosu "devamı"nda */}
+      {/* Kısa görünümde harf tablosu "devamı"nda; G, P, B çalışması altta ayrı alanda (StrokeExtras) */}
       {compact ? (
         <details className="stroke-more">
-          <summary>{t("strokeMore")}</summary>
-          <div className="stroke-g">
-            <h4>⚠️ {t("strokeGTitle")}</h4>
-            <p>{t("strokeGText")}</p>
-            <div className="stroke-rows">
-              <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><GLetter apart /></div></div>
-              <span className="stroke-arrow" aria-hidden>→</span>
-              <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><GLetter apart={false} /></div></div>
-            </div>
-            <p className="stroke-sum"><b>G</b> = 1 + 1 = <b>2</b> · <b>Ğ</b> = 2 + 1 = <b>3</b></p>
-          </div>
-          <div className="stroke-g">
-            <h4>🔍 {t("strokePBTitle")}</h4>
-            <p>{t("strokePBText")}</p>
-            <div className="stroke-rows">
-              <div className="stroke-row"><small>P</small><div className="stroke-pair"><PathLetter strokes={P_STROKES} apart label="P" /><PathLetter strokes={P_STROKES} apart={false} label="P" /></div><b className="stroke-total">P = 2</b></div>
-              <div className="stroke-row"><small>B</small><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /><PathLetter strokes={B_STROKES} apart={false} label="B" /></div><b className="stroke-total">B = 3</b></div>
-            </div>
-          </div>
-          <details className="stroke-table">
-            <summary>{t("strokeAlphabet")}</summary>
+          <summary>{t("strokeAlphabet")}</summary>
+          <div className="stroke-table">
             <div className="stroke-groups">
               {[...groups.keys()].sort((a, b) => a - b).map((n) => (
                 <div key={n} className="stroke-group">
@@ -157,7 +138,7 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
                 </div>
               ))}
             </div>
-          </details>
+          </div>
         </details>
       ) : (
         <>
@@ -192,6 +173,35 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
           </details>
         </>
       )}
+    </section>
+  );
+}
+
+/** Çizgi çalışması: G (2 hareket) ile P ve B (2 ve 3) — ET örneğinin altında ayrı alan. */
+export function StrokeExtras() {
+  return (
+    <section className="stroke-demo stroke-extras" aria-label={t("strokeExtrasTitle")}>
+      <h3 className="wordnum-h">✏️ {t("strokeExtrasTitle")}</h3>
+      <div className="stroke-extras-grid">
+        <div className="stroke-g">
+          <h4>⚠️ {t("strokeGTitle")}</h4>
+          <p>{t("strokeGText")}</p>
+          <div className="stroke-rows">
+            <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><GLetter apart /></div></div>
+            <span className="stroke-arrow" aria-hidden>→</span>
+            <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><GLetter apart={false} /></div></div>
+          </div>
+          <p className="stroke-sum"><b>G</b> = 1 + 1 = <b>2</b> · <b>Ğ</b> = 2 + 1 = <b>3</b></p>
+        </div>
+        <div className="stroke-g">
+          <h4>🔍 {t("strokePBTitle")}</h4>
+          <p>{t("strokePBText")}</p>
+          <div className="stroke-rows">
+            <div className="stroke-row"><small>P</small><div className="stroke-pair"><PathLetter strokes={P_STROKES} apart label="P" /><PathLetter strokes={P_STROKES} apart={false} label="P" /></div><b className="stroke-total">P = 2</b></div>
+            <div className="stroke-row"><small>B</small><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /><PathLetter strokes={B_STROKES} apart={false} label="B" /></div><b className="stroke-total">B = 3</b></div>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

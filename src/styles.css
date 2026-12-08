@@ -2509,3 +2509,18 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .stroke-et-total { font-size: 1.05rem; font-weight: 900; color: #ffc94d; white-space: nowrap; }
 /* Hamle süresi çerçevesi: ekran saniyede bir yenilenir; çerçevenin --p değeri arada doğrudan güncellenir */
 @property --p { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+/* Çizgi çalışması (G, P, B): ET kutusunun altında ayrı alan; genişte yan yana */
+.stroke-extras { margin: 0 0 12px; padding: 8px 12px; font-size: 0.85rem; }
+.stroke-extras .wordnum-h { font-size: 0.98rem; margin: 0 0 4px; }
+.stroke-extras-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.stroke-extras .stroke-g { margin-top: 4px; padding-top: 6px; }
+.stroke-extras .stroke-g p { line-height: 1.35; }
+.stroke-extras .stroke-rows { justify-content: center; }
+@media (max-width: 560px) { .stroke-extras-grid { grid-template-columns: 1fr; } }
+.stroke-extras .stroke-letter { width: 50px; height: 62px; }
+.stroke-extras .stroke-pair { gap: 4px; padding: 4px; border-radius: 8px; }
+.stroke-extras .stroke-rows { gap: 10px; flex-wrap: nowrap; align-items: center; }
+.stroke-extras .stroke-arrow { font-size: 1.3rem; }
+.stroke-extras .stroke-sum, .stroke-extras .stroke-total { font-size: 0.95rem; margin: 6px 0 2px; }
+.stroke-extras .stroke-g h4 { font-size: 0.92rem; }
+.stroke-extras .stroke-g p { margin: 0 0 6px; }

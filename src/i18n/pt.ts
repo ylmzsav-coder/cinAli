@@ -197,7 +197,7 @@ const pt: Messages = {
   strokeApart: "Peça por peça",
   strokeJoined: "Unidas",
   strokeAlphabet: "Traços de cada letra",
-  strokeMore: "Exemplos de G, P, B e os traços de todas as letras",
+  strokeExtrasTitle: "Prática de traços: G, P, B",
   strokeGTitle: "Erro comum: o G tem 2 traços, não 1",
   strokeGText: "1) A curva começa em cima, desce e volta a subir: um traço. 2) Levanta-se a caneta; a barra reta da direita para a esquerda: segundo traço.",
   strokePBTitle: "P e B lado a lado: uma é 2, a outra 3",
