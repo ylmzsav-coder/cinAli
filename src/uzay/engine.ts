@@ -3,7 +3,7 @@
  *
  * - 12 sembol: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE),
  *   3 gök cismi (SUN, MOON, STAR) ve ASTRONAUT.
- * - Taşlar: 11 sembolün her birinden 8 (88 taş) ve 4 Astronot (joker): 92 taş.
+ * - Taşlar: 11 sembolün her birinden 8 (88 taş) ve 2 Astronot (joker): 90 taş.
  * - Astronot jokerdir: eksik olan herhangi bir taşın yerine geçer. Per sayısı 11'dir
  *   (8 gezegen + Güneş, Ay, Yıldız).
  * - Herkese 11 taş dağıtılır, ilk başlayana 12 (ilk sırasında taş çekmez, bir taş atar).
@@ -30,16 +30,16 @@ export const SYM_NAME_TR: Partial<Record<Sym, string>> = { sun: "GÜNEŞ", moon:
 /** Taşın adı, dile göre (yalnızca Türkçede dört taş Türkçe). */
 export const symName = (s: Sym, lang: string) => (lang === "tr" && SYM_NAME_TR[s]) || SYM_NAME[s];
 
-/** Her sembolden kaç taş: 11 sembolün her biri 8, Astronot 4 (toplam 92). */
+/** Her sembolden kaç taş: 11 sembolün her biri 8, Astronot 2 (toplam 90). */
 export const COUNT: Record<Sym, number> = Object.fromEntries(
-  SYMBOLS.map((s) => [s, s === "astronaut" ? 4 : 8]),
+  SYMBOLS.map((s) => [s, s === "astronaut" ? 2 : 8]),
 ) as Record<Sym, number>;
 
 /** Toplanan semboller: 8 gezegen + Güneş, Ay, Yıldız (Astronot joker). */
 export const SETS = [...PLANETS, ...SKY] as const;
 export const HAND = 11;
 export const TARGET = SETS.length; // 11 per
-export const VERSION = 3;
+export const VERSION = 4;
 
 export type UTile = CTile<Sym>;
 export type UState = CState<Sym>;
