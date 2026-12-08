@@ -74,6 +74,7 @@ function AllRootList({ root, specials, extra = [], onCard }: { root: 7 | 8; spec
       {data && (
         <>
           <p className="muted small wordnum-count">{t(root === 7 ? "wordNumAllCount" : "wordNumAll8Count", { n: formatNumber(data.words.length), total: formatNumber(data.total) })}</p>
+          <p className="muted small wordnum-dict-note">{t("wordNumDictNote")}</p>
           {specials.length > 0 && <div className="wordnum-chips">
             {specials.flatMap((g) => g.words.map((w) => (
               <button key={`${g.cls}-${w}`} type="button" className={`wordnum-chip ${g.cls}`} onClick={() => onCard(w)}><i>{++k}</i>{w}</button>

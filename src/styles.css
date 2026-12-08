@@ -1874,7 +1874,8 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .wordnum-copied { margin: 4px 0 0; text-align: center; }
 button.wordnum-all-btn { display: block; width: 100%; max-width: none !important; margin: 12px 0 4px; background: linear-gradient(180deg, #ffd54f, #f9a825); color: #111; border: 1px solid rgba(0, 0, 0, 0.2); font-weight: 700; }
 .wordnum-all { margin: 6px 0 10px; }
-.wordnum-count { margin: 0 0 8px; }
+.wordnum-count { margin: 0 0 2px; }
+.wordnum-dict-note { margin: 0 0 8px; font-size: 0.78rem; opacity: 0.85; }
 .wordnum-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 /* Bütün yediler: harf sayısına göre gruplar; her grupta eşit genişlikte taşlar, düzgün sütunlar */
 .wordnum-len-h { margin: 14px 0 6px; font-size: 0.95rem; color: #ffd54f; border-bottom: 1px solid rgba(255, 213, 79, 0.35); padding-bottom: 3px; }
