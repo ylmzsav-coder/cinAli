@@ -403,6 +403,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               </button>
               {/* Sağda: Çifte Telli (4 kişilik eşleştirme oyunu) */}
               <button type="button" className="big newgame-hub cifte-hub caylak-hub" onClick={onCifte}>
+                {/* Uzay'daki yıldızlar gibi: kenarlara serpiştirilmiş minik hayvanlar */}
+                <span className="cifte-deco" aria-hidden="true">{["🦬", "🐄", "🐓", "🐔", "🐏", "🐑"].map((e, i) => <span key={i} className={`cd cd${i}`}>{e}</span>)}</span>
                 <span><TwoHeartsIcon /> {t("ctButton")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={CIFTE_STAKES[0].entry} /> – <Chips amount={CIFTE_STAKES[CIFTE_STAKES.length - 1].entry} /></span>
               </button>
