@@ -31,7 +31,7 @@ function loadRoot(root: 7 | 8) {
  * Kök değeri 7 ya da 8 olan bütün kelimeler: en başta özel gruplar (renkli taşlar),
  * ardından harf sayısına göre başlıklı gruplar; her grupta eşit genişlikte taşlar, Türk alfabesine göre sıralı.
  */
-function AllRootList({ root, specials, onCard }: { root: 7 | 8; specials: { cls: string; words: string[] }[]; onCard: (w: string) => void }) {
+function AllRootList({ root, specials, extra = [], onCard }: { root: 7 | 8; specials: { cls: string; words: string[] }[]; extra?: string[]; onCard: (w: string) => void }) {
   const [data, setData] = useState<{ total: number; words: string[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState(STEP);
@@ -47,10 +47,10 @@ function AllRootList({ root, specials, onCard }: { root: 7 | 8; specials: { cls:
   }, [data, shown]);
   const special = useMemo(() => new Set(specials.flatMap((g) => g.words)), [specials]);
   // Özel gruplar en başta; ardından diğerleri en uzundan en kısaya (aynı uzunluktakiler Türk alfabesine göre)
-  const rest = useMemo(() => (data ? data.words.filter((w) => !special.has(w)) : [])
+  const rest = useMemo(() => (data ? [...new Set([...data.words, ...extra])].filter((w) => !special.has(w)) : [])
     .map((w) => ({ w, n: [...w].length }))
     .sort((a, b) => b.n - a.n || a.w.localeCompare(b.w, "tr"))
-    .map((x) => x.w), [data, special]);
+    .map((x) => x.w), [data, special, extra]);
   const lenCount = useMemo(() => {
     const m = new Map<number, number>();
     for (const w of rest) { const n = [...w].length; m.set(n, (m.get(n) ?? 0) + 1); }
@@ -74,11 +74,11 @@ function AllRootList({ root, specials, onCard }: { root: 7 | 8; specials: { cls:
       {data && (
         <>
           <p className="muted small wordnum-count">{t(root === 7 ? "wordNumAllCount" : "wordNumAll8Count", { n: formatNumber(data.words.length), total: formatNumber(data.total) })}</p>
-          <div className="wordnum-chips">
+          {specials.length > 0 && <div className="wordnum-chips">
             {specials.flatMap((g) => g.words.map((w) => (
               <button key={`${g.cls}-${w}`} type="button" className={`wordnum-chip ${g.cls}`} onClick={() => onCard(w)}><i>{++k}</i>{w}</button>
             )))}
-          </div>
+          </div>}
           {groups.map((g) => (
             <div key={g.n} className="wordnum-len-group">
               <h4 className="wordnum-len-h">{t("wordNumLenGroup", { n: g.n, count: formatNumber(lenCount.get(g.n) ?? 0) })}</h4>
@@ -207,8 +207,12 @@ async function shareText(text: string): Promise<"shared" | "copied" | "cancel"> 
 }
 const SPACE = new Set(SPACE_WORDS);
 /** Bütün yediler / sekizler listesinin başındaki renkli taşlar. */
-const SPECIAL7 = [{ cls: "space", words: SPACE_WORDS }, { cls: "light", words: LIGHT_WORDS }];
-const SPECIAL8 = [{ cls: "energy", words: ENERGY_WORDS }];
+// En başta yalnızca uzay altılısı (mor taşlar); ışık 12'lisi ve enerji üçlüsü diğer kelimeler gibi
+// beyaz taşlarda, kendi harf sayısının grubunda yer alır (sözlükte olmasalar da listeye eklenir).
+const SPECIAL7 = [{ cls: "space", words: SPACE_WORDS }];
+const SPECIAL8: { cls: string; words: string[] }[] = [];
+const EXTRA7 = LIGHT_WORDS;
+const EXTRA8 = ENERGY_WORDS;
 
 /** Kelimelerin Kök Değeri: harflerin kalem hareketleri toplanır, rakamları tek basamağa indirilir. */
 export function WordNumber({ onBack }: { onBack: () => void }) {
@@ -340,8 +344,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
         {famousOpen ? `✖ ${t("wordNumHide")}` : `⭐ ${t("famousSevens")}`}
       </button>
       {famousOpen && <FamousSevens />}
-      {allOpen && <AllRootList root={7} specials={SPECIAL7} onCard={setCard} />}
-      {all8Open && <AllRootList root={8} specials={SPECIAL8} onCard={setCard} />}
+      {allOpen && <AllRootList root={7} specials={SPECIAL7} extra={EXTRA7} onCard={setCard} />}
+      {all8Open && <AllRootList root={8} specials={SPECIAL8} extra={EXTRA8} onCard={setCard} />}
       {card && (
         <div className="modal-bg" onClick={() => setCard(null)}>
           <div className={`modal wordnum-card${SPACE.has(card) ? " space" : ""}`} role="dialog" aria-label={card} onClick={(e) => e.stopPropagation()}>
