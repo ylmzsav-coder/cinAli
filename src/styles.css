@@ -2321,7 +2321,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-deck-n { font-size: 1.25rem; }
 .ct-hint { margin: 0; text-align: center; font-weight: 700; font-size: 0.85rem; background: rgba(0, 0, 0, 0.28); border-radius: 10px; padding: 4px 10px; max-width: 100%; }
 .ct-rack-row { flex: none; display: flex; gap: 6px; align-items: stretch; background: linear-gradient(#c8955a, #9c6a35); border: 3px solid #6d4520; border-radius: 14px; padding: 5px; }
-.ct-rack { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+.ct-rack { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4px; }
 .ct-center-row { display: flex; align-items: stretch; justify-content: center; gap: 10px; }
 .ct-center-row .ct-sort, .ct-center-row .ct-discard { min-width: clamp(64px, 10vw, 100px); border-radius: 12px; font-weight: 900; font-size: 0.9rem; border: 2px solid rgba(255, 255, 255, 0.5); color: #fff; padding: 4px 10px; }
 .ct-sort { background: linear-gradient(#6b8e3f, #3d5c22); }
@@ -2415,10 +2415,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-tile.uz-tile { background: radial-gradient(circle at 20% 15%, rgba(255,255,255,0.18) 0 1px, transparent 2px), radial-gradient(circle at 80% 30%, rgba(255,255,255,0.15) 0 1px, transparent 2px), linear-gradient(#1b2350, #0b0f2a); color: #fff; border-color: #3d4a8c; box-shadow: 0 2px 0 #050716; }
 .ct-tile.uz-tile .ct-name { color: #fff; letter-spacing: 0.02em; }
 .ct-tile.uz-tile.paired { border: 2px solid #66bb6a; background: linear-gradient(#1f3a4a, #0b1a2a); box-shadow: 0 2px 0 #1b5e20; }
-.ct-tile.uz-tile.uz-astronaut, .ct-tile.uz-tile.uz-astronaut.paired { position: relative; border-color: #ffd54f; background: radial-gradient(circle at 50% 40%, #e53935, #b71c1c 60%, #7f0000); box-shadow: 0 2px 0 #4a0000; }
-.ct-tile.uz-tile.uz-astronaut .ct-name { color: #ffd54f; }
-.ct-tile.uz-tile .uz-joker-j { position: absolute; top: 3px; right: 6px; font-weight: 900; font-size: 1.05rem; line-height: 1; color: #ffd54f; text-shadow: 0 1px 0 #4a0000; }
-.ct-tile.uz-tile.small .uz-joker-j { font-size: 0.6rem; top: 1px; right: 3px; }
 .ct-tile.uz-tile.sel { outline: 3px solid #29b6f6; }
 .uzay-game { background: radial-gradient(circle at 12% 20%, rgba(255,255,255,0.45) 0 1px, transparent 1.5px) 0 0 / 140px 120px, radial-gradient(circle at 70% 60%, rgba(255,255,255,0.35) 0 1px, transparent 1.5px) 0 0 / 190px 160px, linear-gradient(#141a3a, #070a1d); }
 .uzay-lobby .lobby-felt { background: radial-gradient(circle at 12% 20%, #fff 0 1px, transparent 1.5px) 0 0 / 140px 120px, radial-gradient(circle at 70% 60%, #fff 0 1px, transparent 1.5px) 0 0 / 190px 160px, linear-gradient(#1a2150, #090c22); }
@@ -2477,7 +2473,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Dizilen taş (kendi gölgesine oturan, sayılan): kalın kırmızı çerçeve (Uzay) */
 .ct-tile.paired, .ct-tile.uz-tile.paired { border: 4px solid #e10600; box-shadow: 0 0 0 1px #6d0000, 0 0 8px rgba(225, 6, 0, 0.5), 0 2px 0 #6d0000; }
 /* Kırmızı Astronot taşında çerçeve beyaz iç çizgiyle ayrılır */
-.ct-tile.uz-tile.uz-astronaut.paired { border: 4px solid #e10600; box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px #6d0000, 0 0 8px rgba(225, 6, 0, 0.5), 0 2px 0 #4a0000; }
 
 /* Kök Değeri sol sütunda (liderlik düğmelerinin altında); Pratik sağda Uzay'ın yanında; altta Mağaza + Kurallar */
 .hub-row.hub-row2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }

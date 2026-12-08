@@ -1,5 +1,5 @@
 /**
- * Uzay taş çizimleri: 8 gezegen, Güneş, Ay, Yıldız ve Astronot.
+ * Uzay taş çizimleri: 8 gezegen, Güneş, Ay, Yıldız, Astronot, Uzaylı ve Uzay Mekiği.
  * Hepsi bu projede özgün SVG olarak çizildi; dış kaynaklı görsel kullanılmaz.
  */
 import type { ReactNode } from "react";
@@ -169,6 +169,86 @@ const ART: Record<Sym, () => ReactNode> = {
       <rect x="31" y="24" width="38" height="25" rx="12" fill="url(#uz-visor)" stroke="#37474f" strokeWidth="1.8" />
       <ellipse cx="60" cy="31" rx="5" ry="2.6" fill="#fff" opacity="0.85" transform="rotate(-20 60 31)" />
       <circle cx="64" cy="38" r="1.6" fill="#fff" opacity="0.7" />
+    </>
+  ),
+  alien: () => (
+    <>
+      <defs>
+        <radialGradient id="uz-alien-head" cx="40%" cy="30%" r="75%">
+          <stop offset="0%" stopColor="#c5f58a" />
+          <stop offset="60%" stopColor="#7ccf3a" />
+          <stop offset="100%" stopColor="#3f8a17" />
+        </radialGradient>
+        <linearGradient id="uz-alien-suit" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#d36cf0" />
+          <stop offset="100%" stopColor="#8e24aa" />
+        </linearGradient>
+      </defs>
+      {/* ayaklar ve gövde (mor kapüşonlu) */}
+      <ellipse cx="41" cy="92" rx="8" ry="4" fill="#263238" />
+      <ellipse cx="59" cy="92" rx="8" ry="4" fill="#263238" />
+      <path d="M36 64 C 36 58, 64 58, 64 64 L66 88 L34 88 Z" fill="url(#uz-alien-suit)" stroke="#4a148c" strokeWidth="2" />
+      <path d="M44 74 h12 v7 h-12 Z" fill="#b74fd6" stroke="#4a148c" strokeWidth="1.4" />
+      <path d="M36 66 C 28 70, 27 78, 29 83" stroke="#4a148c" strokeWidth="9" fill="none" strokeLinecap="round" />
+      <path d="M36 66 C 28 70, 27 78, 29 83" stroke="#c45ae6" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+      <path d="M64 66 C 72 70, 73 78, 71 83" stroke="#4a148c" strokeWidth="9" fill="none" strokeLinecap="round" />
+      <path d="M64 66 C 72 70, 73 78, 71 83" stroke="#c45ae6" strokeWidth="5.5" fill="none" strokeLinecap="round" />
+      <circle cx="29" cy="85" r="3.6" fill="#7ccf3a" stroke="#2e6b10" strokeWidth="1.4" />
+      <circle cx="71" cy="85" r="3.6" fill="#7ccf3a" stroke="#2e6b10" strokeWidth="1.4" />
+      {/* antenler */}
+      <path d="M40 18 L35 7 M60 18 L65 7" stroke="#2e6b10" strokeWidth="2.4" strokeLinecap="round" />
+      <circle cx="35" cy="6" r="3.6" fill="#9be05a" stroke="#2e6b10" strokeWidth="1.4" />
+      <circle cx="65" cy="6" r="3.6" fill="#9be05a" stroke="#2e6b10" strokeWidth="1.4" />
+      {/* büyük yumurta baş */}
+      <path d="M50 14 C 72 14, 80 30, 76 44 C 72 56, 60 62, 50 62 C 40 62, 28 56, 24 44 C 20 30, 28 14, 50 14 Z" fill="url(#uz-alien-head)" stroke="#2e6b10" strokeWidth="2" />
+      {/* iri siyah gözler */}
+      <ellipse cx="39" cy="40" rx="9" ry="12" fill="#111" transform="rotate(-20 39 40)" />
+      <ellipse cx="61" cy="40" rx="9" ry="12" fill="#111" transform="rotate(20 61 40)" />
+      <ellipse cx="36" cy="35" rx="2.6" ry="3.6" fill="#fff" opacity="0.85" transform="rotate(-20 36 35)" />
+      <ellipse cx="58" cy="35" rx="2.6" ry="3.6" fill="#fff" opacity="0.85" transform="rotate(20 58 35)" />
+      {/* gülümseme */}
+      <path d="M45 54 Q 50 58, 55 54" stroke="#2e6b10" strokeWidth="2" fill="none" strokeLinecap="round" />
+      <ellipse cx="42" cy="22" rx="8" ry="4" fill="#fff" opacity="0.25" transform="rotate(-20 42 22)" />
+    </>
+  ),
+  shuttle: () => (
+    <>
+      <defs>
+        <linearGradient id="uz-tank" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#8a3208" />
+          <stop offset="45%" stopColor="#f07a2c" />
+          <stop offset="100%" stopColor="#8a3208" />
+        </linearGradient>
+        <linearGradient id="uz-white" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#b0bec5" />
+          <stop offset="45%" stopColor="#ffffff" />
+          <stop offset="100%" stopColor="#b0bec5" />
+        </linearGradient>
+      </defs>
+      {/* alev */}
+      <path d="M34 82 Q 36 96, 38 82 Z M62 82 Q 64 96, 66 82 Z M46 86 Q 50 99, 54 86 Z" fill="#ffb300" />
+      <path d="M35.5 82 Q 36 90, 36.5 82 Z M63.5 82 Q 64 90, 64.5 82 Z M48.5 86 Q 50 93, 51.5 86 Z" fill="#fff59d" />
+      {/* turuncu yakıt tankı */}
+      <path d="M50 4 C 60 10, 61 22, 61 30 L61 80 L39 80 L39 30 C 39 22, 40 10, 50 4 Z" fill="url(#uz-tank)" stroke="#5d1f02" strokeWidth="1.6" />
+      <path d="M39 30 h22 M39 46 h22" stroke="#5d1f02" strokeWidth="1" opacity="0.6" />
+      {/* yan roketler */}
+      {[30, 70].map((x) => (
+        <g key={x}>
+          <path d={`M${x} 18 C ${x + 4} 22, ${x + 4.5} 26, ${x + 4.5} 30 L${x + 4.5} 78 L${x - 4.5} 78 L${x - 4.5} 30 C ${x - 4.5} 26, ${x - 4} 22, ${x} 18 Z`} fill="url(#uz-white)" stroke="#455a64" strokeWidth="1.4" />
+          <path d={`M${x - 4.5} 34 h9 M${x - 4.5} 50 h9 M${x - 4.5} 66 h9`} stroke="#e53935" strokeWidth="1.4" />
+          <path d={`M${x - 4} 78 L${x - 6} 84 L${x + 6} 84 L${x + 4} 78 Z`} fill="#78909c" stroke="#455a64" strokeWidth="1.2" />
+        </g>
+      ))}
+      {/* mekik: gövde ve kanatlar */}
+      <path d="M50 24 C 56 28, 57 36, 57 44 L57 58 L72 74 L72 80 L57 80 L57 84 L43 84 L43 80 L28 80 L28 74 L43 58 L43 44 C 43 36, 44 28, 50 24 Z" fill="url(#uz-white)" stroke="#37474f" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M28 74 L43 58 M72 74 L57 58" stroke="#263238" strokeWidth="3" strokeLinecap="round" />
+      <path d="M28 80 L43 80 M57 80 L72 80" stroke="#263238" strokeWidth="2.2" />
+      {/* burun ve camlar */}
+      <path d="M50 24 C 54 26, 55.5 30, 56 33 L44 33 C 44.5 30, 46 26, 50 24 Z" fill="#37474f" />
+      <path d="M46 36 h3 v3 h-3 Z M51 36 h3 v3 h-3 Z" fill="#263238" />
+      <path d="M50 44 v34" stroke="#90a4ae" strokeWidth="1" />
+      {/* dikey kuyruk */}
+      <path d="M50 66 L52 84 L48 84 Z" fill="#eceff1" stroke="#37474f" strokeWidth="1.2" />
     </>
   ),
 };

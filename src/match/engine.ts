@@ -114,7 +114,7 @@ export const BOT_MIN_TURNS = 16;
 
 /**
  * Erken bitirmeyi önler: bilgisayar ilk 4 tur dolmadan elini açacak taşı atmaz, onun yerine
- * dizisini bozan başka bir taş atar (Joker / Astronot atılmaz). İnsan oyuncuya dokunmaz.
+ * dizisini bozan başka bir taş atar (Joker atılmaz). İnsan oyuncuya dokunmaz.
  */
 export function safeDiscard<F extends string>(s: CState<F>, id: number, complete: (rack: CTile<F>[]) => boolean): number {
   const p = s.players[s.current];
@@ -122,7 +122,7 @@ export function safeDiscard<F extends string>(s: CState<F>, id: number, complete
   const without = (tid: number) => p.rack.filter((x) => x.id !== tid);
   if (!complete(without(id))) return id;
   const ok = (t: CTile<F>) => !complete(without(t.id));
-  const isJoker = (t: CTile<F>) => t.fig === null || t.fig === "astronaut";
+  const isJoker = (t: CTile<F>) => t.fig === null;
   return (p.rack.find((t) => !isJoker(t) && ok(t)) ?? p.rack.find(ok))?.id ?? id;
 }
 

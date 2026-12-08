@@ -83,7 +83,7 @@ const read = <T,>(k: string): T | null => { try { const v = localStorage.getItem
 const write = (k: string, v: unknown) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* yok */ } };
 
 /** Istaka yuvası sayısı: iki sıra × 8 (en çok 15 taş; boş yuvalar oyuncunun istediği gibi dizmesi için). */
-export const RACK_SLOTS = 18; // 9 sütun × 2 sıra (Diz ve At ıstakanın üstünde, destenin yanında)
+export const RACK_SLOTS = 20; // 10 sütun × 2 sıra (en çok 15 taş; Diz ve At ıstakanın üstünde, destenin yanında)
 type Slots = (number | null)[];
 
 /**
