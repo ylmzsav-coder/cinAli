@@ -1,0 +1,70 @@
+/**
+ * Çiftetelli: Uzay taşlarıyla çift toplama oyunu. 8 gezegen + Güneş, Ay, Yıldız (11 figür) + Ampul (joker);
+ * 22 taşla 11 çifti ilk dizen kazanır. Masa, ıstaka, sürükle-bırak, süre ve ödeme ortak çek-at ekranındadır (MatchGame).
+ */
+import { MatchGame, type Home, type Variant } from "./MatchGame";
+import { SymTile } from "./Uzay";
+import { CSYMBOLS, FIGS, TARGET, type CfState, type CfTile, type CSym, autoStep, botStep, discardCifte, newCifte, pairCount, VERSION } from "../cifte/engine";
+import { UzayIcon } from "../uzay/art";
+import type { Settings } from "../storage";
+
+const JOKER = "bulb";
+const order = (x: CfTile) => CSYMBOLS.indexOf(x.fig as CSym);
+
+/** Istakayı dizer: önce her figürün ilk iki taşı (sırasıyla), sonra joker (ampul), sonra fazlalar. */
+function sortRack(rack: CfTile[]): CfTile[] {
+  const n = new Map<string, number>();
+  const first: CfTile[] = [];
+  const extra: CfTile[] = [];
+  for (const x of rack.slice().sort((a, b) => order(a) - order(b))) {
+    const k = n.get(x.fig!) ?? 0;
+    if (x.fig === JOKER || k < 2) { n.set(x.fig!, k + 1); first.push(x); } else extra.push(x);
+  }
+  return first.concat(extra);
+}
+
+/** Çerçeveli taşlar: tamamlanmış çiftlerin iki taşı ve jokerler (ampul). */
+function highlighted(rack: CfTile[]): Set<number> {
+  const by = new Map<string, CfTile[]>();
+  for (const x of rack) by.set(x.fig!, [...(by.get(x.fig!) ?? []), x]);
+  const out = new Set<number>();
+  for (const [f, xs] of by) {
+    if (f === JOKER) xs.forEach((x) => out.add(x.id));
+    else if (xs.length >= 2) { out.add(xs[0].id); out.add(xs[1].id); }
+  }
+  return out;
+}
+
+/**
+ * Gölgeli ıstaka (12 sütun × 2 sıra): her figürün bir sütunu var, çiftin bir taşı üstte, diğeri hemen altında.
+ * En sağdaki sütun fazla taşlar ve joker içindir (gölgesiz).
+ */
+export const COLS = 12;
+const HOME_SLOTS: Record<string, number[]> = Object.fromEntries(FIGS.map((f, c) => [f, [c, COLS + c]]));
+export const CIFTE_HOME: Home = {
+  ghosts: Array.from({ length: COLS * 2 }, (_, i) => FIGS[i % COLS] ?? null),
+  slotsFor: (fig) => HOME_SLOTS[fig] ?? [],
+};
+
+type S = Variant["newGame"] extends (...a: never[]) => infer R ? R : never;
+
+export const CIFTE: Variant = {
+  id: "cifte", saveKey: "wordokey.cifte", stakeKey: "wordokey.cifteStake", introKey: "wordokey.cifteIntroHide", version: VERSION,
+  Icon: UzayIcon,
+  cols: COLS,
+  keys: { title: "ciftetelliButton", introTitle: "cfIntroTitle", introText: "cfIntroText", progress: "cfProgress", hintFirst: "uzHintFirst", forfeited: "cfForfeited", win: "cfWin", lost: "cfLost" },
+  newGame: (n, b, seed) => newCifte(n, b, seed) as unknown as S,
+  botStep: (s) => botStep(s as unknown as CfState) as unknown as S,
+  autoStep: (s) => autoStep(s as unknown as CfState) as unknown as S,
+  discard: (s, id) => discardCifte(s as unknown as CfState, id) as unknown as S,
+  progress: (rack) => pairCount(rack as CfTile[]),
+  target: TARGET,
+  sortRack: (rack) => sortRack(rack as CfTile[]),
+  highlighted: (rack) => highlighted(rack as CfTile[]),
+  Tile: SymTile,
+  home: CIFTE_HOME,
+};
+
+export function Cifte(p: { settings: Settings; onBack: () => void; onShop: () => void }) {
+  return <MatchGame variant={CIFTE} {...p} />;
+}

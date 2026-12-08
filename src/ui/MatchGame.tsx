@@ -44,7 +44,9 @@ export interface TileProps {
  */
 export interface Variant {
   /** Cüzdan kayıtlarındaki oyun adı ve kök CSS sınıfı */
-  id: "uzay";
+  id: "uzay" | "cifte";
+  /** Istaka sütun sayısı (iki sıra); yoksa 10 */
+  cols?: number;
   saveKey: string;
   stakeKey: string;
   introKey: string;
@@ -93,17 +95,37 @@ type Slots = (number | null)[];
 export function layoutSlots(slots: Slots, rack: { id: number; fig?: string | null }[], home?: Home): Slots {
   const ids = new Set(rack.map((x) => x.id));
   const seen = new Set<number>();
-  const out: Slots = Array.from({ length: Math.max(RACK_SLOTS, slots.length) }, (_, i) => {
+  const out: Slots = Array.from({ length: Math.max(home?.ghosts.length ?? RACK_SLOTS, slots.length) }, (_, i) => {
     const v = slots[i] ?? null;
     if (v === null || !ids.has(v) || seen.has(v)) return null;
     seen.add(v);
     return v;
   });
+  const figOf = new Map(rack.map((x) => [x.id, x.fig]));
   for (const x of rack) {
     if (seen.has(x.id)) continue;
-    const j = home ? homeIndex(out, x.fig, home) : out.indexOf(null);
+    let j = home ? homeIndex(out, x.fig, home) : out.indexOf(null);
+    // Kendi gölgesinde başka figür duruyorsa: yeni taş kendi yerine oturur, oradaki taş boş bir yuvaya kayar
+    if (home && x.fig && !home.slotsFor(x.fig).includes(j)) {
+      const k = home.slotsFor(x.fig).find((i) => out[i] !== null && figOf.get(out[i]!) !== x.fig);
+      if (k !== undefined) {
+        const o = out[k]!;
+        out[k] = null;
+        if (j >= 0 && j < out.length) out[j] = o; else out.push(o);
+        j = k;
+      }
+    }
     if (j >= 0 && j < out.length) out[j] = x.id; else out.push(x.id);
     seen.add(x.id);
+  }
+  // Yerinde olmayan taş kendi gölgesine geçer: gölge boşsa oraya, başka figür duruyorsa yer değiştirirler
+  if (home) for (let pass = 0; pass < 2; pass++) for (let i = 0; i < out.length; i++) {
+    const id = out[i];
+    const f = id !== null ? figOf.get(id) : null;
+    if (!f || home.slotsFor(f).includes(i)) continue;
+    const free = home.slotsFor(f).find((h) => out[h] === null || out[h] === undefined);
+    const k = free ?? home.slotsFor(f).find((h) => figOf.get(out[h]!) !== f);
+    if (k !== undefined) { out[i] = out[k] ?? null; out[k] = id; }
   }
   return out;
 }
@@ -480,7 +502,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
         {secondsLeft !== null && timeFrac !== null && (
           <span className={`timer-badge ct-timer-badge ${secondsLeft <= 10 ? "urgent" : ""}`} style={{ background: timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)" }} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {secondsLeft}</span>
         )}
-        <div className={`ct-rack ${dragging?.target === "rack" ? "drop-over" : ""}`} role="list">
+        <div className={`ct-rack ${dragging?.target === "rack" ? "drop-over" : ""}`} role="list" style={V.cols ? { gridTemplateColumns: `repeat(${V.cols}, minmax(0, 1fr))` } : undefined}>
           {layout.map((id, i) => {
             const x = id !== null ? byId.get(id) : undefined;
             const ghost = !x ? V.home?.ghosts[i] : undefined;

@@ -53,6 +53,7 @@ interface HubProps {
   /** Yarım kalan düello var: düğmede "Devam et" etiketi. */
   duelWaiting?: boolean;
   onUzay: () => void;
+  onCifte: () => void;
   /** Biten düellolar listesinden aynı rakibe yeni oyun. */
   /** Aktif oyunlarım: yarım düellolar ve birini açma. */
   activeDuels?: SavedGame[];
@@ -83,7 +84,7 @@ function PlayerIcon() {
   );
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onPractice, onDuel, onUzay, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onPractice, onDuel, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
@@ -403,7 +404,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           <div className="hub-row hub-row3">
             <button type="button" className="big practice-hub" onClick={onPractice}>{t("practice")}</button>
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
-            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => setToast(t("ciftetelliSoon"))}><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></button>
+            <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></button>
           </div>
           {/* Kelimelerin Kök Değeri: en altta, Pratik ve Mağaza'nın altında, tam genişlikte */}
           {onWordNum && (

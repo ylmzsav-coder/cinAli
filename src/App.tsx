@@ -16,6 +16,7 @@ import { SavedGame, Settings, loadGame, loadParkedDuels, loadSettings, parkDuel,
 import { Game } from "./ui/Game";
 import { DuelSetup, Hub, Practice } from "./ui/Menu";
 import { Uzay } from "./ui/Uzay";
+import { Cifte } from "./ui/Cifte";
 import { newDuel } from "./game/duel";
 import { onDuelNotificationTap, syncDuelNotifications } from "./duelNotify";
 import { DUEL_STAKES, DUEL_PRIZE } from "./economy/config";
@@ -36,7 +37,7 @@ import { startHeartbeat } from "./online/social";
 import { Shop } from "./ui/Shop";
 import { Tables } from "./ui/Tables";
 
-type Screen = "hub" | "practice" | "duel" | "uzay" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
+type Screen = "hub" | "practice" | "duel" | "uzay" | "cifte" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
 
 const paidGames = new Set<number>();
 
@@ -418,7 +419,7 @@ export function App() {
   }, []);
   useEffect(() => {
     const onBack = () => {
-      if (screen === "game" || screen === "online" || screen === "hub" || screen === "uzay") return;
+      if (screen === "game" || screen === "online" || screen === "hub" || screen === "uzay" || screen === "cifte") return;
       if (screen === "licenses") setScreen("rules");
       else setScreen("hub");
     };
@@ -550,6 +551,8 @@ export function App() {
           onBack={() => setScreen("hub")}
         />
       );
+    case "cifte":
+      return <Cifte settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "uzay":
       return <Uzay settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "duel":
@@ -624,6 +627,7 @@ export function App() {
       onPractice={() => setScreen("practice")}
       onDuel={openDuel}
       onUzay={() => setScreen("uzay")}
+      onCifte={() => setScreen("cifte")}
       duelWaiting={loadParkedDuels().length > 0 || (!!saved?.state.duel && saved.state.phase !== "gameOver")}
       activeDuels={[...(saved?.state.duel && saved.state.phase !== "gameOver" ? [saved] : []), ...loadParkedDuels()]}
       onShop={() => { setShopBack("hub"); setScreen("shop"); }}
