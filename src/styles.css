@@ -2543,3 +2543,11 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-center-row > .ct-deck span:not(.ct-deck-n) { white-space: normal; font-size: clamp(0.68rem, 1.5vw, 0.85rem); }
 .ct-center-row > .ct-deck .ct-deck-n { font-size: clamp(1.1rem, 2.6vw, 1.5rem); }
 .ct-center-row > .ct-discard { font-size: clamp(0.8rem, 1.8vw, 1rem); }
+/* Uzay: At düğmesi sağdaki oyuncunun alanında, sol alt köşede (taş gibi dikey) */
+.ct-seat.ct-right > .ct-discard {
+  position: absolute; left: 10px; bottom: 8px; z-index: 2;
+  height: clamp(56px, 16vh, 76px); aspect-ratio: 4 / 5; padding: 2px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.1;
+  font-weight: 900; font-size: clamp(0.75rem, 1.7vw, 0.95rem); color: #fff; border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.45);
+}

@@ -357,8 +357,10 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   /** Bırakma yeri: taşın ortası (parmağın biraz üstü) ıstakadaysa en yakın yuva, At düğmesiyse atış. */
   const resolve = (x: number, y: number, h: number, dragId?: number): Pick<Drag, "target" | "at"> => {
     const py = y - h * 0.45;
+    // At düğmesi küçük: taşın ortası ya da parmak üstündeyse atış sayılır
     const el = document.elementFromPoint(x, py)?.closest("[data-drop]") as HTMLElement | null;
-    if (el?.dataset.drop === "discard") return { target: "discard", at: null };
+    const el2 = document.elementFromPoint(x, y)?.closest("[data-drop]") as HTMLElement | null;
+    if (el?.dataset.drop === "discard" || el2?.dataset.drop === "discard") return { target: "discard", at: null };
     const rr = document.querySelector(".ct-rack")?.getBoundingClientRect();
     if (!rr || x < rr.left - 30 || x > rr.right + 30 || py < rr.top - 50 || py > rr.bottom + 30) return { target: null, at: null };
     void dragId;
@@ -441,6 +443,12 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
           onPointerDown={i === prevOf(ME) && canDraw ? (e) => startDrag(e, "take") : undefined}
           onClick={i === prevOf(ME) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>
         {i === prevOf(ME) && myTurn && state.phase === "draw" && leftTop && <span className="ct-take-tag">⬇ {t("ctTake")}</span>}
+        {/* At: atılan taş sağdaki oyuncuya gider; düğme onun alanının sol alt köşesinde */}
+        {pos === "right" && (
+          <button type="button" data-drop="discard" className={`ct-discard ${canDiscard && (selected !== null || dragging?.kind === "tile") ? "ready" : ""} ${dragging?.target === "discard" ? "over" : ""}`}
+            disabled={!(myTurn && state.phase === "discard")}
+            onClick={() => (selected === null ? setMsg(t("ctPickTile")) : act((s) => V.discard(s, selected), "discard"))}>➜ {t("ctDiscard")}</button>
+        )}
       </div>
     );
   };
@@ -465,9 +473,6 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
               <span className="ct-deck-n">{state.deck.length}</span>
               <span>{t("ctDeckDraw")}</span>
             </button>
-            <button type="button" data-drop="discard" className={`ct-discard ${canDiscard && (selected !== null || dragging?.kind === "tile") ? "ready" : ""} ${dragging?.target === "discard" ? "over" : ""}`}
-              disabled={!(myTurn && state.phase === "discard")}
-              onClick={() => (selected === null ? setMsg(t("ctPickTile")) : act((s) => V.discard(s, selected), "discard"))}>➜ {t("ctDiscard")}</button>
           </div>
           <p className="ct-hint">{hint}</p>
         </div>
