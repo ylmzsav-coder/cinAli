@@ -2423,3 +2423,11 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Ana sayfa: logo, profil/kumbara ve sıralama düğmeleri biraz aşağıda (üstteki dil/izle-kazan satırından ayrık) */
 .hub-left > .brand-lg { margin-top: clamp(8px, 5vh, 34px); }
 .hub-left > .hub-me { margin-top: clamp(2px, 1.5vh, 12px); }
+/* Kök Değeri satırı ikiye bölündü: solda Kök Değeri, sağda Uzay */
+.hub .hub-right .hub-util { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+.hub .hub-right .hub-util .wordnum-util { grid-column: auto !important; line-height: 1.15; }
+.hub button.space-hub { color: #fff; font-weight: 900; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); border: 2px solid rgba(179, 157, 219, 0.6);
+  background: radial-gradient(circle at 18% 30%, #fff 0 1px, transparent 2px), radial-gradient(circle at 72% 22%, #fff 0 1px, transparent 2px), radial-gradient(circle at 86% 70%, #fff 0 1.2px, transparent 2px), radial-gradient(circle at 40% 78%, #fff 0 1px, transparent 2px), linear-gradient(#311b92, #0d0a2e);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.35); display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+.hub button.space-hub .space-soon { font-size: 0.6em; background: #ffd54f; color: #3b2500; border-radius: 999px; padding: 1px 8px; text-shadow: none; letter-spacing: 0.03em; }
+.hub .hub-right .hub-util .wordnum-util { font-size: clamp(0.82rem, 2.1vw, 1.2rem) !important; min-height: clamp(44px, 13vh, 66px) !important; padding: 4px 8px !important; }

@@ -402,9 +402,11 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <span className="sosyete-tags"><small className="pro-tag newgame-tag">{`👥 ${t("ctFourPlayers")}`}</small></span>
               </button>
           </div>
-          {/* Kelimelerin Kök Değeri (tam sıra, ince; hemen üstünde Kelime Düellosu ve Çifte Telli; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
+          {/* Kelimelerin Kök Değeri ve Uzay (yan yana, yarım yarım; hemen üstünde Kelime Düellosu ve Çifte Telli; Kapat sağ üst köşede): Pratik, Mağaza, Kurallar sırasının altında. Şikayet / Öneri profil penceresinde; günlük ödül kaldırıldı. */}
             <div className="hub-row hub-row3 hub-util">
             {onWordNum && <button type="button" className="big wordnum-hub wordnum-util" onClick={onWordNum}>{t("wordNumTitle")}</button>}
+            {/* Uzay: son eklenecek oyun; şimdilik "yakında" */}
+            <button type="button" className="big space-hub wordnum-util" onClick={() => setToast(t("spaceSoon"))}>🚀 {t("spaceTitle")} <small className="space-soon">{t("soon")}</small></button>
             </div>
         </div>
       </div>

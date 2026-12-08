@@ -35,6 +35,8 @@ const tr = {
   duelTwoPlayers: "2 kişilik",
   duelIntroTitle: "Kelime Düellosuna hoş geldiniz!",
   ctTitle: "Çifte Telli",
+  spaceTitle: "Uzay",
+  spaceSoon: "Uzay çok yakında geliyor! 🚀",
   ctFourPlayers: "4 kişilik",
   ctRules: "Oyun kuralları",
   ctIntroTitle: "Çifte Telli'ye hoş geldiniz!",
