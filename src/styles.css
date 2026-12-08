@@ -2423,3 +2423,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   .hub-right > .hub-toggles .online-text b { font-size: 0.5rem; }
 }
 @media (max-width: 700px) { .lang-bar .admin-top .admin-label { display: none; } .lang-bar .admin-top { padding: 6px 10px; } }
+/* Ana sayfa: logo, profil/kumbara ve sıralama düğmeleri biraz aşağıda (üstteki dil/izle-kazan satırından ayrık) */
+.hub-left > .brand-lg { margin-top: clamp(8px, 5vh, 34px); }
+.hub-left > .hub-me { margin-top: clamp(2px, 1.5vh, 12px); }
