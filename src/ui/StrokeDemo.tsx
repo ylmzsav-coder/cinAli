@@ -113,6 +113,7 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
             <Letter segs={E_APART} numbered label="E" />
             <Letter segs={T_APART} numbered start={4} label="T" />
           </div>
+          <b className="stroke-et-total">( {t("wordNumTotal")}: 6 )</b>
         </div>
         <span className="stroke-arrow" aria-hidden>→</span>
         <div className="stroke-row">

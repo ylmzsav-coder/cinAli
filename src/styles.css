@@ -2505,3 +2505,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Uzay, Kelime Düellosu'nun yanında: yazı büyük */
 .hub .hub-right .space-hub.uzay-duel-row { font-size: clamp(1rem, 2.6vw, 1.5rem) !important; font-weight: 900; }
 .hub .hub-wordnum-row .wordnum-hub { min-height: clamp(36px, 10vh, 54px); font-size: clamp(0.95rem, 2.2vw, 1.25rem) !important; }
+/* Renkli (parçalı) ET çerçevesinin altında toplam */
+.stroke-et-total { font-size: 1.05rem; font-weight: 900; color: #ffc94d; white-space: nowrap; }
