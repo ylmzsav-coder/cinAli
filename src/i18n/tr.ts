@@ -36,6 +36,7 @@ const tr = {
   duelIntroTitle: "Kelime Düellosuna hoş geldiniz!",
   ctTitle: "Çifte Telli",
   spaceTitle: "Uzay",
+  spaceButton: "Uzay Oyunu",
   uzIntroTitle: "Uzay'a hoş geldiniz!",
   uzIntroText: "Uzay'da güneş sisteminin 11 farklı taşını dizerek 11 peri tamamlarsınız.\nPerler 11 semboldür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE) ve GÜNEŞ, AY, YILDIZ.\nASTRONOT jokerdir: eksik olan herhangi bir taşın yerine geçer.\n11 sembolün her birinden 8'er taş (88 taş) ve 4 Astronot vardır: toplam 92 taş.\nOyun 4 kişiliktir. Herkese 11 taş dağıtılır; ilk başlayan 12 taşla başlar ve ilk sırasında taş çekmeden bir taş atar.\nSıranız gelince desteden bir taş çekin ya da soldaki oyuncunun attığı son taşı alın, sonra bir taş atın; sıra sağdaki oyuncuya geçer.\nHer hamle için 57 saniyeniz var; süre dolarsa taş otomatik çekilir ve atılır. Oyun bitmeden masadan ayrılan (uygulamayı kapatan dahil) yenilmiş sayılır.\nIstakada her taşın yeri soluk gölgesiyle bellidir; taşlar kendi gölgelerine oturur. İsterseniz iki taşa art arda dokunarak yerlerini değiştirebilirsiniz.\nTaş attıktan sonra ıstakanızdaki 11 taşın hepsi birbirinden farklıysa (eksikler Astronot ile tamamlanabilir), yani 11 per tamamsa elinizi açar ve oyunu kazanırsınız.\nDeste biter ve kimse 11 peri dizemezse oyun berabere biter; giriş ücretleri iade edilir.\nÜç masa vardır: giriş 100 çip (birinciye 400), 250 çip (birinciye 1.000) ve 500 çip (birinciye 2.000).\nİyi yolculuklar, astronot!",
   uzProgress: "Dizilen {n}/{total}",

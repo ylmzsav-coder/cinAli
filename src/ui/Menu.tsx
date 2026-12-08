@@ -408,7 +408,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <div className="hub-row hub-row3 hub-util">
             {onWordNum && <button type="button" className="big wordnum-hub wordnum-util" onClick={onWordNum}>{t("wordNumTitle")}</button>}
             {/* Uzay: 12 farklı gök cismi taşını toplama oyunu (4 kişilik) */}
-            <button type="button" className="big space-hub wordnum-util" onClick={onUzay}><UzayIcon size="1.2em" /> {t("spaceTitle")} <small className="space-soon">👥 {t("ctFourPlayers")}</small></button>
+            <button type="button" className="big space-hub wordnum-util" onClick={onUzay}><UzayIcon size="1.2em" /> {t("spaceButton")}</button>
             </div>
         </div>
       </div>
