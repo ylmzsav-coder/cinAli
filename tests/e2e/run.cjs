@@ -289,7 +289,7 @@ for (const tb of TABLES) {
       const p = await fresh(browser, device, { lang });
       const k = `${device.split(" ")[0]}/${lang}`;
       try {
-        for (const [sel, name] of [[".profile-chip", "profil"], [".shop-top:visible, .shop-hub:visible", "mağaza"]]) {
+        for (const [sel, name] of [[".profile-chip", "profil"], [".shop-top", "mağaza"]]) {
           await p.locator(sel).tap(); await W(p, 300);
           if (name === "profil") { await p.locator(".profile-actions button").nth(1).tap(); await W(p, 200); await p.locator(".profile-close").tap(); }
           else await p.locator(".page .link").first().tap();
