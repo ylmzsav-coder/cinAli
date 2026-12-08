@@ -4,9 +4,11 @@
  * - 12 sembol: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE),
  *   3 gök cismi (SUN, MOON, STAR) ve ASTRONAUT.
  * - Taşlar: her gezegenden 10 (80 taş), Güneş, Ay ve Yıldız'dan 8'er (24 taş), 2 Astronot: 106 taş.
- * - Herkese 12 taş dağıtılır, ilk başlayana 13 (ilk sırasında taş çekmez, bir taş atar).
+ * - Astronot jokerdir: eksik olan herhangi bir taşın yerine geçer. Per sayısı 11'dir
+ *   (8 gezegen + Güneş, Ay, Yıldız).
+ * - Herkese 11 taş dağıtılır, ilk başlayana 12 (ilk sırasında taş çekmez, bir taş atar).
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun attığı son taşı alır, sonra bir taş atar.
- *   Attıktan sonra ıstakasındaki 12 taşın tamamı farklıysa (12 sembolün hepsi) elini açar ve kazanır.
+ *   Attıktan sonra ıstakasındaki 11 taş 11 peri tamamlıyorsa (her taş farklı, eksikler Astronot) elini açar ve kazanır.
  * - Deste biterse kimse kazanamaz: berabere, giriş ücretleri iade edilir.
  */
 import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, prevOf, rng, takeDiscard } from "../cifte/engine";
@@ -27,9 +29,11 @@ export const COUNT: Record<Sym, number> = Object.fromEntries(
   SYMBOLS.map((s) => [s, (PLANETS as readonly string[]).includes(s) ? 10 : s === "astronaut" ? 2 : 8]),
 ) as Record<Sym, number>;
 
-export const HAND = 12;
-export const TARGET = SYMBOLS.length; // 12 farklı sembol
-export const VERSION = 1;
+/** Toplanan semboller: 8 gezegen + Güneş, Ay, Yıldız (Astronot joker). */
+export const SETS = [...PLANETS, ...SKY] as const;
+export const HAND = 11;
+export const TARGET = SETS.length; // 11 per
+export const VERSION = 2;
 
 export type UTile = CTile<Sym>;
 export type UState = CState<Sym>;
@@ -53,21 +57,24 @@ export function newUzay(names: string[], bots: boolean[], seed: number): UState 
   return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "discard", turns: 0 };
 }
 
-/** Istakadaki farklı sembol sayısı (dizilen). */
-export const distinctCount = (rack: UTile[]) => new Set(rack.map((x) => x.fig)).size;
+const JOKER = "astronaut";
 
-/** 12 taşın tamamı farklı mı (12 sembolün hepsi)? */
+/** Dizilen per sayısı: farklı semboller + Astronot (joker) sayısı, en çok 11. */
+export const distinctCount = (rack: UTile[]) =>
+  Math.min(TARGET, new Set(rack.filter((x) => x.fig !== JOKER).map((x) => x.fig)).size + rack.filter((x) => x.fig === JOKER).length);
+
+/** 11 taş 11 peri tamamlıyor mu (her taş farklı sembol ya da Astronot)? */
 export const isComplete = (rack: UTile[]) => rack.length === HAND && distinctCount(rack) === TARGET;
 
 export const discardUzay = (s: UState, id: number) => discardTile(s, id, isComplete);
 
 // ---- Bilgisayar ----
 
-/** Bu taş ıstakada olmayan bir sembol mü? */
-export const helps = (rack: UTile[], t: UTile) => !rack.some((x) => x.fig === t.fig);
+/** Bu taş işe yarar mı: Astronot (joker) ya da ıstakada olmayan bir sembol. */
+export const helps = (rack: UTile[], t: UTile) => t.fig === JOKER || !rack.some((x) => x.fig === t.fig);
 
 /**
- * Atılacak taş: elde iki tane olan sembollerden biri (Astronot ancak ikincisiyse atılır);
+ * Atılacak taş: elde iki tane olan sembollerden biri (Astronot joker olduğu için atılmaz);
  * masada çok görülen (tükenmekte olan değil, bol olan) sembol önce gider.
  */
 export function discardChoice(s: UState, i = s.current, r: () => number = Math.random): number {
@@ -77,8 +84,8 @@ export function discardChoice(s: UState, i = s.current, r: () => number = Math.r
   let best: UTile | null = null;
   let bestScore = -Infinity;
   for (const t of rack) {
+    if (t.fig === JOKER) continue;
     const dup = rack.filter((x) => x.fig === t.fig).length > 1;
-    if (!dup && t.fig === "astronaut") continue;
     const score = (dup ? 100 : 0) + COUNT[t.fig!] + (seen.get(t.fig!) ?? 0) * 0.3 + r();
     if (score > bestScore) { bestScore = score; best = t; }
   }

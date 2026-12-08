@@ -1,10 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { COUNT, HAND, SYMBOLS, SYM_NAME, botStep, createSet, discardUzay, distinctCount, isComplete, newUzay, type UState, type UTile } from "../src/uzay/engine";
+import { COUNT, HAND, SETS, SYMBOLS, SYM_NAME, botStep, createSet, discardUzay, distinctCount, isComplete, newUzay, type UState, type UTile } from "../src/uzay/engine";
 
 const tiles = (syms: (typeof SYMBOLS)[number][]): UTile[] => syms.map((fig, id) => ({ id, fig }));
 
 describe("Uzay", () => {
-  it("106 taş: 8 gezegenden 10'ar, Güneş/Ay/Yıldız 8'er, 2 Astronot; herkese 12, başlayana 13", () => {
+  it("106 taş: 8 gezegenden 10'ar, Güneş/Ay/Yıldız 8'er, 2 Astronot; herkese 11, başlayana 12", () => {
     const set = createSet();
     expect(set.length).toBe(106);
     expect(SYMBOLS.length).toBe(12);
@@ -14,8 +14,8 @@ describe("Uzay", () => {
     expect(Object.values(COUNT).reduce((a, b) => a + b, 0)).toBe(106);
     const g = newUzay(["a", "b", "c", "d"], [false, true, true, true], 42);
     const sizes = g.players.map((p) => p.rack.length).sort();
-    expect(sizes).toEqual([12, 12, 12, 13]);
-    expect(g.deck.length).toBe(106 - 49);
+    expect(sizes).toEqual([11, 11, 11, 12]);
+    expect(g.deck.length).toBe(106 - 45);
   });
 
   it("adlar 7 dilde İngilizce; Dünya WORLD", () => {
@@ -23,20 +23,28 @@ describe("Uzay", () => {
     expect(Object.values(SYM_NAME)).toContain("ASTRONAUT");
   });
 
-  it("12 farklı taş kazanır; tekrar eden taş varsa kazanmaz", () => {
-    expect(isComplete(tiles([...SYMBOLS]))).toBe(true);
-    const dup = [...SYMBOLS.slice(0, 11), "mars"] as (typeof SYMBOLS)[number][];
+  it("per sayısı 11; Astronot joker olarak eksik taşın yerine geçer", () => {
+    expect(SETS.length).toBe(11);
+    expect(HAND).toBe(11);
+    expect(isComplete(tiles([...SETS]))).toBe(true);
+    expect(isComplete(tiles([...SETS.slice(0, 10), "astronaut"]))).toBe(true);
+    expect(isComplete(tiles([...SETS.slice(0, 9), "astronaut", "astronaut"]))).toBe(true);
+    const dup = [...SETS.slice(0, 10), "mars"] as (typeof SYMBOLS)[number][];
     expect(isComplete(tiles(dup))).toBe(false);
-    expect(distinctCount(tiles(dup))).toBe(11);
+    expect(distinctCount(tiles(dup))).toBe(10);
+    expect(distinctCount(tiles([...SETS.slice(0, 9), "astronaut", "mars"]))).toBe(10);
   });
 
-  it("taş atınca 12 farklı taş kalırsa oyun biter, atan kazanır", () => {
+  it("taş atınca 11 per tamamsa oyun biter, atan kazanır; bilgisayar Astronot atmaz", () => {
     const g = newUzay(["a", "b", "c", "d"], [false, true, true, true], 7);
-    g.players[g.current].rack = tiles([...SYMBOLS, "mars"]).map((t) => ({ ...t, id: 1000 + t.id }));
-    const extra = g.players[g.current].rack[HAND].id;
-    const s = discardUzay(g, extra);
+    g.players[g.current].rack = tiles([...SETS.slice(0, 10), "astronaut", "mars"]).map((t) => ({ ...t, id: 1000 + t.id }));
+    const s = botStep(g, () => 0.5);
     expect(s.phase).toBe("over");
     expect(s.winner).toBe(g.current);
+    expect(s.players[g.current].rack.some((t) => t.fig === "astronaut")).toBe(true);
+    const extra = g.players[g.current].rack[HAND].id;
+    const s2 = discardUzay(g, extra);
+    expect(s2.phase).toBe("over");
   });
 
   it("bilgisayarlar kendi kendine oyunu bitirir (kazanan ya da berabere); taş sayısı korunur", () => {

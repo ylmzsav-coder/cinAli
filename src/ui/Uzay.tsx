@@ -1,5 +1,5 @@
 /**
- * Uzay: 8 gezegen + Güneş, Ay, Yıldız + Astronot; 12 farklı taşı ilk dizen kazanır.
+ * Uzay: 8 gezegen + Güneş, Ay, Yıldız (11 per) + Astronot (joker); 11 peri ilk dizen kazanır.
  * Masa, ıstaka, sürükle-bırak, süre ve ödeme Çifte Telli ile ortaktır (MatchGame).
  */
 import { MatchGame, type TileProps, type Variant } from "./CifteTelli";
@@ -20,23 +20,23 @@ export function SymTile({ tile, selected, onClick, small, paired, extra, onPoint
 
 const order = (x: UTile) => SYMBOLS.indexOf(x.fig as Sym);
 
-/** Istakayı dizer: önce her sembolden birer taş (gezegen sırasıyla), sonra fazlalar. */
+/** Istakayı dizer: önce her sembolden birer taş (gezegen sırasıyla), sonra Astronot (joker), sonra fazlalar. */
 function sortRack(rack: UTile[]): UTile[] {
   const seen = new Set<string>();
   const first: UTile[] = [];
   const extra: UTile[] = [];
   for (const x of rack.slice().sort((a, b) => order(a) - order(b))) {
-    if (seen.has(x.fig!)) extra.push(x);
+    if (x.fig !== "astronaut" && seen.has(x.fig!)) extra.push(x);
     else { seen.add(x.fig!); first.push(x); }
   }
   return first.concat(extra);
 }
 
-/** Dizilenler: her farklı sembolün bir taşı yeşil çerçeveli. */
+/** Dizilenler: her farklı sembolün bir taşı ve Astronotlar (joker) yeşil çerçeveli. */
 function highlighted(rack: UTile[]): Set<number> {
   const seen = new Set<string>();
   const out = new Set<number>();
-  for (const x of rack) if (!seen.has(x.fig!)) { seen.add(x.fig!); out.add(x.id); }
+  for (const x of rack) if (x.fig === "astronaut" || !seen.has(x.fig!)) { seen.add(x.fig!); out.add(x.id); }
   return out;
 }
 
