@@ -185,12 +185,12 @@ export function placeAt(slots: Slots, idx: number, id: number): Slots {
 
 /** Çifte Telli tanımı */
 /**
- * Gölgeli ıstaka (9 sütun × 2 sıra): her hayvanın erkeği ve dişisi yan yana.
- * Üstte aslan, koç-koyun, boğa-inek, horoz-tavuk; altta geyik, goril, Tarzan.
- * Joker'in sabit yeri yoktur; kalan yuvalar Joker ve fazla taşlar içindir.
+ * Gölgeli ıstaka (9 sütun × 2 sıra): her hayvan bir sütun; erkeği üst rafta, dişisi aynı hizada alt rafta.
+ * Soldan sağa aslan, koç-koyun, boğa-inek, horoz-tavuk, geyik, goril, Tarzan.
+ * Joker'in sabit yeri yoktur; sağdaki iki sütun Joker ve fazla taşlar içindir.
  */
 const CIFTE_SLOTS: Record<string, number> = Object.fromEntries(
-  SPECIES.flatMap((sp, k) => { const base = k < 4 ? k * 2 : 9 + (k - 4) * 2; return [[`${sp}-e`, base], [`${sp}-d`, base + 1]]; }),
+  SPECIES.flatMap((sp, k) => [[`${sp}-e`, k], [`${sp}-d`, 9 + k]]),
 );
 const CIFTE_HOME: Home = {
   ghosts: Array.from({ length: RACK_SLOTS }, (_, i) => Object.keys(CIFTE_SLOTS).find((f) => CIFTE_SLOTS[f] === i) ?? null),
