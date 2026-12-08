@@ -1080,14 +1080,14 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           {tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}
         </div>
         <div className="topbar-center">
-          {/* Karşıdaki oyuncu: üst çubukta, Satın al'ın solunda */}
-          <div className="topbar-opp">{renderOpp(duo ? 1 : 2, true)}</div>
           {onShop && (
             <button type="button" className="buy-btn" onClick={onShop}>
               <CartIcon />
               {t("buyChips")}
             </button>
           )}
+          {/* Karşıdaki oyuncu: üst çubukta, Satın al'ın sağında */}
+          <div className="topbar-opp">{renderOpp(duo ? 1 : 2, true)}</div>
         </div>
         <div className="topbar-actions">
           {/* Oyuncu profili (S): Satın al ile mesaj düğmesinin arasında */}
