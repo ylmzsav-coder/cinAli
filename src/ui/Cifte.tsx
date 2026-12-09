@@ -23,14 +23,14 @@ function sortRack(rack: CfTile[]): CfTile[] {
   return first.concat(extra);
 }
 
-/** Çerçeveli taşlar: tamamlanmış çiftlerin iki taşı ve jokerler (ampul). */
+/** Çerçeveli taşlar: her figürün yuvasındaki taşlar (tek ya da çift, en çok 2) ve jokerler (ampul). */
 function highlighted(rack: CfTile[]): Set<number> {
   const by = new Map<string, CfTile[]>();
   for (const x of rack) by.set(x.fig!, [...(by.get(x.fig!) ?? []), x]);
   const out = new Set<number>();
   for (const [f, xs] of by) {
     if (f === JOKER) xs.forEach((x) => out.add(x.id));
-    else if (xs.length >= 2) { out.add(xs[0].id); out.add(xs[1].id); }
+    else xs.slice(0, 2).forEach((x) => out.add(x.id)); // tek taş da kendi yuvasında çerçeveli; fazlası (3.) çerçevesiz
   }
   return out;
 }
