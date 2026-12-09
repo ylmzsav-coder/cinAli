@@ -2648,3 +2648,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Çiftetelli: en sağ sütunda dikey "TAŞ / KOY" yazısı (siyah) */
 .ct-slot:has(> .ct-slot-mark) { position: relative; }
 .ct-slot-mark { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.05em; color: #111; font-weight: 900; font-size: clamp(14px, 3.6vh, 26px); line-height: 1; pointer-events: none; }
+/* Çiftetelli düğmesi: üst sırada beyaz "Uzay", altında ⭐ Çiftetelli 🌙 */
+.hub .hub-row3 .ciftetelli-hub { flex-direction: column; gap: 0.05em; }
+.hub .hub-row3 .ciftetelli-hub .cift-over { color: #fff; font-size: 0.62em; line-height: 1; letter-spacing: 0.04em; }
+.hub .hub-row3 .ciftetelli-hub .cift-line { display: flex; align-items: center; justify-content: center; gap: 0.35em; line-height: 1.1; }
