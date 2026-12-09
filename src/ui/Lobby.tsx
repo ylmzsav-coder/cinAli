@@ -194,7 +194,7 @@ export function TwoLobby({ name, onClose, onPick }: {
     <div className="lobby ozel-lobby">
       <div className="lobby-felt">
         <button type="button" className="leave-round" onClick={onClose}>{t("leaveTableShort")}</button>
-        <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>🎲</span></span> {t("ozelTitle")}</div>
+        <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>🚘</span></span> {t("ozelTitle")}</div>
         <div className="lobby-me">
           <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
           <span>{name}</span>

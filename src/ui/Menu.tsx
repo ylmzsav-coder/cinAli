@@ -314,11 +314,11 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {invite && onJoinInvite && (
             <div className="modal-bg">
               <div className="modal invite-modal" role="alertdialog" aria-label={t("inviteTitle")}>
-                <div className="invite-icon" aria-hidden>🎲</div>
+                <div className="invite-icon" aria-hidden>{invite.type.startsWith("ozel") ? "🚘" : "🎲"}</div>
                 <h3>{t("inviteTitle")}</h3>
                 {/* Hangi odaya davet edildiği: Teke Tek Oda (giriş ve ödülüyle) */}
                 <div className="invite-room ozel">
-                  {invite.type.startsWith("ozel") ? `🎲 ${t("inviteToOzel")}` : t("inviteToTable", { table: t(`table_${invite.type}` as "table_caylak") })}
+                  {invite.type.startsWith("ozel") ? `🚘 ${t("inviteToOzel")}` : t("inviteToTable", { table: t(`table_${invite.type}` as "table_caylak") })}
                   {tableById(invite.type) && (
                     <small>{t("entry")} <Chips amount={tableById(invite.type)!.entry} /> → {t("toWinner")} <Chips amount={winnerPrize(tableById(invite.type)!)} /></small>
                   )}
@@ -375,7 +375,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <WBadge />
               {/* Yazılı sohbet var: köşede yalnızca sohbet simgesi (Çarli gibi) */}
               <span className="carli-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span>
-              <span className="ozel-top">{t("ozelShort")}</span>
+              <span className="ozel-top"><span className="ozel-car" aria-hidden>🚘</span> {t("ozelShort")}</span>
               <span className="ozel-rate">{t("rateTag", { n: tableById("ozel2")!.minRate ?? 50 })}</span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("ozel2")!.entry} /> – <Chips amount={tableById("ozel2b")!.entry} /></span>
             </button>

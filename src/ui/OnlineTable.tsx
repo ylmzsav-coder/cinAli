@@ -291,7 +291,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
     const left = Math.max(0, Math.ceil((doc_.startAt - now) / 1000));
     return (
       <div className="page menu opp-searching">
-        <div className="room-radar" aria-hidden><span>🎲</span></div>
+        <div className="room-radar" aria-hidden><span>🚘</span></div>
         <h1>{t("oppSearching")}</h1>
         <p className="muted">{t("oppSearchingDesc", { n: left })}</p>
         <div className="waiting-seats">
