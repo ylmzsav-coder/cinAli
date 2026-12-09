@@ -76,7 +76,7 @@ export interface Variant {
 
 /** Gölgeli ıstaka: yuva başına gölge sembolü ve her sembolün yerleşeceği yuvalar (sırayla). */
 /** Bilgisayar oyuncunun sırası gelince taş çekmeden önce düşünme süresi (ms). */
-export const BOT_THINK_MS = 3000;
+export const botThinkMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Number(v); } catch { /* yok */ } return 3000; };
 
 export interface Home { ghosts: (string | null)[]; slotsFor: (fig: string) => number[]; /** Boş yuvada dikey yazı (i18n anahtarı), ör. Çiftetelli'nin "TAŞ / KOY" sütunu */ marks?: Record<number, string> }
 
@@ -281,7 +281,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
       const next = V.botStep(state);
       if (sound && next.phase === "draw" && next.discards[state.current].length > state.discards[state.current].length) tileSound("discard");
       save({ ...saved, state: next });
-    }, state.phase === "draw" ? BOT_THINK_MS : 900);
+    }, state.phase === "draw" ? botThinkMs() : 900);
     return () => clearTimeout(id);
   }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
 

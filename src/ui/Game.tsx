@@ -56,6 +56,8 @@ import { TopHatIcon } from "./TopHat";
 
 const ME = 0;
 const SPEED_MS = { yavas: 1100, normal: 650, hizli: 250 } as const;
+/** Bilgisayarın sırası gelince düşünme süresi: bütün masalarda 3 sn (yalnızca otomatik testler kısaltabilir). */
+const botThinkMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Number(v); } catch { /* yok */ } return 3000; };
 /** Son kaç saniyede ses/titreşim uyarısı verilir. */
 const WARN_SECONDS = 5;
 
@@ -241,7 +243,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     if (remote || tutorial) return;
     if (state.phase !== "draw" && state.phase !== "play") return;
     if (!state.players[state.current].isBot) return;
-    const timer = setTimeout(() => onChange(safeBotStep()), SPEED_MS[speed] ?? SPEED_MS.normal);
+    // Sıra gelince 3 sn düşünür (taş çekmeden önce), sonra oyun hızına göre açar / atar
+    const timer = setTimeout(() => onChange(safeBotStep()), state.phase === "draw" ? botThinkMs() : SPEED_MS[speed] ?? SPEED_MS.normal);
     return () => clearTimeout(timer);
   }, [remote, tutorial, state, dict, level, speed, onChange]); // eslint-disable-line react-hooks/exhaustive-deps
 

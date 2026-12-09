@@ -34,6 +34,7 @@ async function fresh(browser, device, opts = {}) {
     localStorage.setItem("wordokey.birthYear", "1980");
     localStorage.setItem("wordokey.chatTerms", "2026-12-01");
     localStorage.setItem("wordokey.welcomeSeen", "1");
+    localStorage.setItem("wordokey.botThinkMs", "0"); // testler hızlı aksın (oyunda 3 sn)
     localStorage.setItem("wordokey.news.words3", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-12-09" }));
     localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: o.lang || "tr", gameLang: o.lang || "tr", music: false, sound: false, speed: "hizli" }));
