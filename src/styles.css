@@ -2680,3 +2680,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* WORD taşları "Masa 1/2" ile aynı ortada; 101 taşların sağında dışarıda */
 .hub .duel-hub .w101-name .w101-tiles { margin-right: 0; }
 .hub .duel-hub .w101-name .w101-num { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); white-space: pre; }
+/* Uzay Oyunu ve Çiftetelli: daha ince yazı */
+.hub .hub-row3 .uzay-duel-row, .hub .hub-row3 .uzay-duel-row *, .hub .hub-row3 .ciftetelli-hub, .hub .hub-row3 .ciftetelli-hub * { font-weight: 500 !important; }
