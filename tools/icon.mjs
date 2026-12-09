@@ -2,7 +2,7 @@
  * Uygulama simgesi (özgün çizim): "Uzay Word Okey" — açılış ekranının aynısı. Yeşil çuha zemin; üstte
  * renkli harf taşlarında UZAY (U kırmızı, Z mavi, A turuncu, Y yeşil), altında ince kırmızı yatay çizgi,
  * onun altında daha büyük taşlarda WORD
- * (W kırmızı, O mavi, R turuncu, D yeşil), en altta olabildiğince büyük, sarı OKEY.
+ * (W kırmızı, O mavi, R turuncu, D yeşil), en altta olabildiğince büyük, kehribar sarısı (#fca001) OKEY.
  * Web simgeleri, public/icon.svg ve Android mipmap'leri üretir. Yazı tipi (Roboto) yalnızca üretim
  * sırasında Google Fonts'tan yüklenir; çıktılar resimdir.
  * Kullanım: node tools/icon.mjs
@@ -31,7 +31,7 @@ html,body{margin:0;background:transparent}
 .uz{margin-bottom:0}
 .line{width:250px;height:5px;margin:8px 0 6px;border-radius:3px;background:#d32f2f;box-shadow:0 1px 2px rgba(0,0,0,.35)}
 .okey{margin-top:6px;font:900 84px Roboto,sans-serif;letter-spacing:.04em;padding-left:.04em;line-height:1;
-  background:linear-gradient(#ffff8a,#ffff00 55%,#ffe600);-webkit-background-clip:text;background-clip:text;color:transparent;
+  background:#fca001;-webkit-background-clip:text;background-clip:text;color:transparent;
   filter:drop-shadow(0 3px 0 #7a5a00) drop-shadow(0 4px 6px rgba(0,0,0,.45))}
 </style></head><body><div class="icon">${fg ? `<div class="c"><div class="row uz">${tiles("UZAY", "u")}</div><div class="line"></div><div class="row">${tiles("WORD", "w")}</div><div class="okey">OKEY</div></div>` : ""}</div></body></html>`;
 }
