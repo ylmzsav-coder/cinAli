@@ -2643,4 +2643,4 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Sekiz taş sol sütuna sığsın diye ana menüde taş boyu genişliğe göre de sınırlanır */
 .hub-left .brand-lg .brand-tile { --s: min(clamp(28px, 9vh, 44px), 4.1vw) !important; }
 /* UZAY satırı eklendiği için ana menüde logonun üst boşluğu azaltıldı (alt bilgi ekrana sığsın) */
-.hub-left > .brand-lg { margin-top: clamp(2px, 1.5vh, 14px); }
+.hub-left > .brand-lg { margin-top: clamp(6px, 6vh, 40px); }
