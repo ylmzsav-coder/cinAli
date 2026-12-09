@@ -2667,3 +2667,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .hub-right .duel-row .duel-hub .duel-tag { padding-top: 0; padding-bottom: 0; }
 /* Masa numarası taşı (Çayhane 1, Çarli 2, Fifty Cent 3, Sosyete 4): okey taşı gibi beyaz zemin, yeşil sayı */
 .hub .brand-tile.num-badge { background: linear-gradient(180deg, #ffffff, #f1ede2); font-family: "Roboto", system-ui, sans-serif; font-weight: 900; }
+/* Word 101: simge yazının solunda dışarıda; "Word 101" yazısı "Masa 1/2" ile aynı ortada */
+.hub .duel-hub .w101-name { position: relative; display: inline-block; }
+.hub .duel-hub .w101-name .w101-ico { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); margin-right: 0.25em; }
