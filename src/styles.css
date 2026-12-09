@@ -2670,3 +2670,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Word 101: simge yazının solunda dışarıda; "Word 101" yazısı "Masa 1/2" ile aynı ortada */
 .hub .duel-hub .w101-name { position: relative; display: inline-block; }
 .hub .duel-hub .w101-name .w101-ico { position: absolute; right: 100%; top: 50%; transform: translateY(-50%); margin-right: 0.25em; }
+/* Uzay Oyunu: Çiftetelli ile aynı düzen (üstte gezegen, altta yazı, aynı hizada) */
+.hub .hub-row3 .uzay-duel-row { flex-direction: column; flex-wrap: nowrap; gap: 0.05em; font-size: clamp(1.05rem, 2.6vw, 1.5rem) !important; }
+.hub .hub-row3 .uzay-duel-row .cift-over { font-size: 0.62em; line-height: 1; display: flex; }
+.hub .hub-row3 .uzay-duel-row .cift-line { line-height: 1.1; }
