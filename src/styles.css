@@ -2677,3 +2677,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Word 101: "WORD" logodaki gibi renkli taşlarda */
 .hub .duel-hub .w101-tiles { display: inline-flex; gap: 0.1em; vertical-align: middle; margin-right: 0.15em; }
 .hub .duel-hub .brand-tile.w101-tile { --s: 1.1em; border-radius: 0.18em; text-shadow: none; box-shadow: 0 0.1em 0 var(--tile-shadow), 0 0.12em 0.25em rgba(0, 0, 0, 0.35); }
+/* WORD taşları "Masa 1/2" ile aynı ortada; 101 taşların sağında dışarıda */
+.hub .duel-hub .w101-name .w101-tiles { margin-right: 0; }
+.hub .duel-hub .w101-name .w101-num { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); white-space: pre; }
