@@ -43,7 +43,7 @@ export function BrandLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   );
 }
 
-/** Word Okey masalarının (Çayhane, Çarli, Fifty Cent, Sosyete) köşesindeki küçük yeşil "W" taşı: hepsi aynı oyun. */
-export function WBadge() {
-  return <span className="brand-tile w-badge" style={{ color: LETTERS[3][1] }} aria-hidden="true">W</span>;
+/** Word Okey masalarının köşesindeki küçük okey taşı: beyaz zemin üzerine yeşil sayı (Çayhane 1, Çarli 2, Fifty Cent 3, Sosyete 4). */
+export function WBadge({ n }: { n: number }) {
+  return <span className="brand-tile w-badge num-badge" style={{ color: "#1e8e3e" }} aria-hidden="true">{n}</span>;
 }

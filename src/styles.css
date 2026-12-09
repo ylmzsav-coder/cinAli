@@ -2665,3 +2665,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .hub-right .duel-row .duel-hub { padding-top: 3px !important; padding-bottom: 3px !important; row-gap: 0 !important; gap: 0 !important; }
 .hub .hub-right .duel-row .duel-hub .sosyete-tags { margin-top: 1px; }
 .hub .hub-right .duel-row .duel-hub .duel-tag { padding-top: 0; padding-bottom: 0; }
+/* Masa numarası taşı (Çayhane 1, Çarli 2, Fifty Cent 3, Sosyete 4): okey taşı gibi beyaz zemin, yeşil sayı */
+.hub .brand-tile.num-badge { background: linear-gradient(180deg, #ffffff, #f1ede2); font-family: "Roboto", system-ui, sans-serif; font-weight: 900; }

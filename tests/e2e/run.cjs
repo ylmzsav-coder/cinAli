@@ -973,7 +973,7 @@ for (const tb of TABLES) {
     await p.locator(".leave-round").tap(); await W(p, 300);
     check(`Çarli (${lang}) %30: oyun açılmadı, çip alınmadı`, !(await game(p)) && (await bal(p)) === b0);
     const dice = await p.evaluate(() => { const d = document.querySelector(".carli-hub .dice-icon"); return d ? d.querySelectorAll("circle").length : 0; });
-    check(`Çarli düğmesi (${lang}): iki zar, ikisi de 4 (8 nokta)`, dice === 8, String(dice));
+    check(`Çarli düğmesi (${lang}): tek zar, 4 gösterir (4 nokta)`, dice === 4, String(dice));
     await p.context().close();
     // %31 (100 oyunda 31): oturur, 4 kişilik, en az 3 harf
     const q = await fresh(browser, "Pixel 7 landscape", { lang, played: 100, won: 31 });
