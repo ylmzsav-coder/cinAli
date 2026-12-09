@@ -1,6 +1,7 @@
 /**
- * Uzay Word Okey logosu: en üstte küçük renkli taşlarda "UZAY", altında renkli taşlarda "WORD",
- * en altta altın sarısı "OKEY" (uygulama simgesiyle aynı).
+ * Uzay Word Okey logosu: tek sırada aynı büyüklükte renkli taşlarda "UZAY WORD", OKEY ise
+ * WORD'ün altında ortalı, altın sarısı:  UZAY WORD
+ *                                            OKEY
  */
 const LETTERS: [string, string][] = [
   ["W", "#c62828"],
@@ -21,21 +22,26 @@ export const BRAND = "Uzay Word Okey";
 export function BrandLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   return (
     <div className={`brand brand-${size}`} role="img" aria-label={BRAND}>
-      <div className="brand-word brand-uzay">
-        {UZAY.map(([l, c], i) => (
-          <span key={i} className="brand-tile" style={{ color: c }}>
-            {l}
-          </span>
-        ))}
+      <div className="brand-row">
+        <div className="brand-word">
+          {UZAY.map(([l, c], i) => (
+            <span key={i} className="brand-tile" style={{ color: c }}>
+              {l}
+            </span>
+          ))}
+        </div>
+        <span className="brand-gap" aria-hidden="true" />
+        <div className="brand-col">
+          <div className="brand-word">
+            {LETTERS.map(([l, c], i) => (
+              <span key={i} className="brand-tile" style={{ color: c }}>
+                {l}
+              </span>
+            ))}
+          </div>
+          <div className="brand-sub">OKEY</div>
+        </div>
       </div>
-      <div className="brand-word">
-        {LETTERS.map(([l, c], i) => (
-          <span key={i} className="brand-tile" style={{ color: c }}>
-            {l}
-          </span>
-        ))}
-      </div>
-      <div className="brand-sub">OKEY</div>
     </div>
   );
 }
