@@ -75,6 +75,9 @@ export interface Variant {
 }
 
 /** Gölgeli ıstaka: yuva başına gölge sembolü ve her sembolün yerleşeceği yuvalar (sırayla). */
+/** Bilgisayar oyuncunun sırası gelince taş çekmeden önce düşünme süresi (ms). */
+export const BOT_THINK_MS = 3000;
+
 export interface Home { ghosts: (string | null)[]; slotsFor: (fig: string) => number[]; /** Boş yuvada dikey yazı (i18n anahtarı), ör. Çiftetelli'nin "TAŞ / KOY" sütunu */ marks?: Record<number, string> }
 
 /** Taşın oturacağı yuva: kendi gölgesi boşsa orası, değilse gölgesiz ilk boş yuva, o da yoksa ilk boş yuva. */
@@ -270,7 +273,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const secondsLeft = deadline === null ? null : Math.max(0, Math.ceil((deadline - now) / 1000));
   const timeFrac = deadline === null ? null : Math.min(1, Math.max(0, (deadline - now) / (MATCH_TURN_SECONDS * 1000)));
 
-  // Bilgisayarların sırası
+  // Bilgisayarların sırası: sıra gelince 3 sn düşünür, sonra taş çeker; ardından taş atar
   const state = saved?.state;
   useEffect(() => {
     if (!saved || !state || state.phase === "over" || state.current === ME) return;
@@ -278,7 +281,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
       const next = V.botStep(state);
       if (sound && next.phase === "draw" && next.discards[state.current].length > state.discards[state.current].length) tileSound("discard");
       save({ ...saved, state: next });
-    }, state.phase === "draw" ? 650 : 900);
+    }, state.phase === "draw" ? BOT_THINK_MS : 900);
     return () => clearTimeout(id);
   }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
 
