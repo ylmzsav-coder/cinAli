@@ -44,6 +44,8 @@ const HOME_SLOTS: Record<string, number[]> = Object.fromEntries(FIGS.map((f, c) 
 export const CIFTE_HOME: Home = {
   ghosts: Array.from({ length: COLS * 2 }, (_, i) => FIGS[i % COLS] ?? null),
   slotsFor: (fig) => HOME_SLOTS[fig] ?? [],
+  // En sağ sütun: yeni başlayanlar için "TAŞ / KOY" alanı (buraya bırakılan taş kendi yuvasına dizilir)
+  marks: { [COLS - 1]: "cfDropTop", [COLS * 2 - 1]: "cfDropBottom" },
 };
 
 type S = Variant["newGame"] extends (...a: never[]) => infer R ? R : never;
