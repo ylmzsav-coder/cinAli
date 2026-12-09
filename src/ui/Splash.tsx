@@ -10,8 +10,14 @@ import { errorText, t } from "../i18n";
 import { CLOUD, connectEmail, connectFacebook } from "../online/cloud";
 import { BrandLogo } from "./BrandLogo";
 
-/** Açılış ekranında WORD yazısının üstündeki ABC taşı (uygulama simgesinden, yalnızca taş) */
-const APP_ICON = `${import.meta.env.BASE_URL}abc-logo.svg`;
+/** Açılış ekranında WORD yazısının üstünde, uygulama simgesindeki gibi renkli harf taşlarında UZAY */
+function UzayTiles() {
+  return (
+    <div className="splash-icon splash-uzay" aria-hidden>
+      {"UZAY".split("").map((c, i) => <span key={i} className={`su su${i}`}>{c}</span>)}
+    </div>
+  );
+}
 
 /**
  * Açılış ve giriş ekranı. İlk açılışta giriş yolu seçilir (Facebook, e-posta,
@@ -91,7 +97,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
     return (
       <div className="splash">
         <button type="button" className="splash-hit" onClick={() => gated(onStart)} aria-label={t("tapToStart")}>
-          <img className="splash-icon" src={APP_ICON} alt="" aria-hidden />
+          <UzayTiles />
           <BrandLogo size="lg" />
           <span className="splash-tap">{t("tapToStart")}</span>
         </button>
@@ -107,7 +113,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
 
   return (
     <div className={`splash ${panel !== null ? "with-panel" : ""}`}>
-      <img className="splash-icon" src={APP_ICON} alt="" aria-hidden />
+      <UzayTiles />
       <BrandLogo size="lg" />
       {panel === null && (
         <div className="login-buttons">
