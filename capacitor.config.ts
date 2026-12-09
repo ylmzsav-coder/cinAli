@@ -3,7 +3,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 const config: CapacitorConfig = {
   // Mağazada yayınlandıktan sonra değiştirilemez.
   appId: "com.wordokey.oyun",
-  appName: "Uzay Okey",
+  appName: "Uzay Word Okey",
   webDir: "dist",
   backgroundColor: "#0f5132",
   plugins: {
