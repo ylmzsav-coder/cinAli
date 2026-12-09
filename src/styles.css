@@ -695,7 +695,7 @@ button.big { width: 100%; max-width: 320px; padding: 14px; font-size: 1.1rem; }
 }
 /* Istakaya kabartma "WORD OKEY" yazısı (taşların arkasında) */
 .okey-rack::before {
-  content: "WORD OKEY"; white-space: nowrap; position: absolute; left: 50%; top: 75%; transform: translate(-50%, -50%);
+  content: "UZAY WORD OKEY"; white-space: nowrap; position: absolute; left: 50%; top: 75%; transform: translate(-50%, -50%);
   z-index: 0; pointer-events: none;
   font-family: "Arial Black", "Trebuchet MS", system-ui, sans-serif; font-weight: 900;
   font-size: calc(var(--slot-w) * 0.95); line-height: 1; letter-spacing: 0.12em;
@@ -2636,9 +2636,9 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .legal { text-align: left !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   justify-self: stretch; align-self: start; width: 100%; max-width: 100%; font-size: clamp(0.5rem, 1.32vw, 0.8rem) !important; }
 
-/* Açılış: ABC taşı yerine simgedeki gibi renkli harf taşlarında UZAY */
-.splash-icon.splash-uzay { width: auto; display: flex; justify-content: center; gap: calc(var(--s) * 0.14); }
-.splash-uzay .su { width: calc(var(--s) * 0.82); height: calc(var(--s) * 1.02); border-radius: calc(var(--s) * 0.16);
-  background: linear-gradient(#fffaf0, #efe3c4); box-shadow: 0 calc(var(--s) * 0.07) 0 #b59a5e, 0 3px 8px rgba(0, 0, 0, 0.3);
-  display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: calc(var(--s) * 0.66); line-height: 1; }
-.splash-uzay .su0 { color: #c62828; } .splash-uzay .su1 { color: #1565c0; } .splash-uzay .su2 { color: #ef8f00; } .splash-uzay .su3 { color: #2e7d32; }
+/* Logo: WORD'ün üstünde daha küçük taşlarda UZAY (açılış ekranı ve ana menü) */
+.brand .brand-uzay { margin-bottom: 6px; gap: 4px; }
+.brand .brand-uzay .brand-tile { width: calc(var(--s) * 0.78); height: calc(var(--s) * 0.96); font-size: calc(var(--s) * 0.56); border-radius: 6px; }
+/* UZAY satırı eklendiği için ana menüde logonun üst boşluğu azaltıldı (alt bilgi ekrana sığsın) */
+.hub-left > .brand-lg { margin-top: clamp(2px, 1.5vh, 14px); }
+.hub-left .brand .brand-uzay { margin-bottom: 4px; }

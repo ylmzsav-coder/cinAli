@@ -10,14 +10,6 @@ import { errorText, t } from "../i18n";
 import { CLOUD, connectEmail, connectFacebook } from "../online/cloud";
 import { BrandLogo } from "./BrandLogo";
 
-/** Açılış ekranında WORD yazısının üstünde, uygulama simgesindeki gibi renkli harf taşlarında UZAY */
-function UzayTiles() {
-  return (
-    <div className="splash-icon splash-uzay" aria-hidden>
-      {"UZAY".split("").map((c, i) => <span key={i} className={`su su${i}`}>{c}</span>)}
-    </div>
-  );
-}
 
 /**
  * Açılış ve giriş ekranı. İlk açılışta giriş yolu seçilir (Facebook, e-posta,
@@ -97,8 +89,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
     return (
       <div className="splash">
         <button type="button" className="splash-hit" onClick={() => gated(onStart)} aria-label={t("tapToStart")}>
-          <UzayTiles />
-          <BrandLogo size="lg" />
+                    <BrandLogo size="lg" />
           <span className="splash-tap">{t("tapToStart")}</span>
         </button>
         <div className="splash-account">
@@ -113,8 +104,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
 
   return (
     <div className={`splash ${panel !== null ? "with-panel" : ""}`}>
-      <UzayTiles />
-      <BrandLogo size="lg" />
+            <BrandLogo size="lg" />
       {panel === null && (
         <div className="login-buttons">
           <button type="button" className="login-btn login-fb" disabled={busy} onClick={() => void facebook()}>

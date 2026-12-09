@@ -12,9 +12,9 @@ export const FEEDBACK_EMAIL = "ylmzsav@gmail.com";
 
 const TYPE_TITLES: Record<FeedbackType, string> = { sikayet: "Şikayet", oneri: "Öneri", hata: "Hata bildirimi", kelime: "Kelime önerisi" };
 
-/** E-posta bağlantısı: konu "Word Okey – <tür>", gövde mesaj + dil/sürüm bilgisi. */
+/** E-posta bağlantısı: konu "Uzay Word Okey – <tür>", gövde mesaj + dil/sürüm bilgisi. */
 export function feedbackMailto(item: FeedbackItem): string {
-  const subject = `Word Okey – ${TYPE_TITLES[item.type]}`;
+  const subject = `Uzay Word Okey – ${TYPE_TITLES[item.type]}`;
   const body = `${item.text}\n\n—\nDil: ${item.lang} · Sürüm: ${item.version}`;
   return `mailto:${FEEDBACK_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }

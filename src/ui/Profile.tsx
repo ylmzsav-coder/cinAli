@@ -141,7 +141,7 @@ export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, on
   const share = async () => {
     const text = t("shareStats", { name: shown, rate, wins: s.gamesWon, games: s.gamesPlayed });
     try {
-      if (navigator.share) await navigator.share({ title: "Word Okey", text });
+      if (navigator.share) await navigator.share({ title: "Uzay Word Okey", text });
       else {
         await navigator.clipboard.writeText(text);
         setMsg(t("copied"));
@@ -237,7 +237,7 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
   };
   return (
     <div className="settings-panel">
-      {/* Üst sıra: solda "Hesabını sil" düğmesi, sağda "Word Okey'i Değerlendir" */}
+      {/* Üst sıra: solda "Hesabını sil" düğmesi, sağda "Uzay Word Okey'i Değerlendir" */}
       <div className="settings-top">
         <button type="button" className="delete-account" onClick={() => setAsk(true)}>🗑️ {t("deleteAccount")}</button>
         <RateRow />
@@ -269,12 +269,12 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
         ))}
       </ul>
       <BlockedList />
-      <p className="muted small app-version">Word Okey · v {typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : ""}</p>
+      <p className="muted small app-version">Uzay Word Okey · v {typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : ""}</p>
     </div>
   );
 }
 
-/** "Word Okey'i Değerlendir": Google Play / App Store sayfası. */
+/** "Uzay Word Okey'i Değerlendir": Google Play / App Store sayfası. */
 function RateRow() {
   const [choose, setChoose] = useState(false);
   return (

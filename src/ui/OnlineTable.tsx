@@ -410,7 +410,7 @@ function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, 
     const text = t("inviteText", { code });
     try {
       if (navigator.share) {
-        await navigator.share({ title: "Word Okey", text, url: link });
+        await navigator.share({ title: "Uzay Word Okey", text, url: link });
         return;
       }
       await navigator.clipboard.writeText(`${text}\n${link}`);

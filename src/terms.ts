@@ -24,7 +24,7 @@ const TR: TermsDoc = {
   updated: "Son güncelleme: 30.11.2026",
   sections: [
     { h: "1. Hizmet", items: [
-      "Word Okey, harf taşlarıyla oynanan bir kelime oyunudur.",
+      "Uzay Word Okey, harf taşlarıyla oynanan bir kelime oyunudur.",
       "Çipler sanal oyun parasıdır; gerçek paraya çevrilemez, devredilemez, satılamaz. Oyun kumar değildir ve gerçek para kazandırmaz.",
       "Uygulamayı kullanarak bu koşulları kabul etmiş olursun.",
     ] },
@@ -59,7 +59,7 @@ const EN: TermsDoc = {
   updated: "Last updated: 30 Nov 2026",
   sections: [
     { h: "1. The service", items: [
-      "Word Okey is a word game played with letter tiles.",
+      "Uzay Word Okey is a word game played with letter tiles.",
       "Chips are virtual game currency; they cannot be exchanged for real money, transferred or sold. The game is not gambling and pays no real money.",
       "By using the app you accept these terms.",
     ] },
@@ -92,7 +92,7 @@ const DE: TermsDoc = {
   updated: "Stand: 23.11.2026",
   sections: [
     { h: "1. Der Dienst", items: [
-      "Word Okey ist ein Wortspiel mit Buchstabensteinen.",
+      "Uzay Word Okey ist ein Wortspiel mit Buchstabensteinen.",
       "Chips sind virtuelles Spielgeld; sie können nicht in echtes Geld umgetauscht, übertragen oder verkauft werden. Das Spiel ist kein Glücksspiel und zahlt kein echtes Geld aus.",
       "Mit der Nutzung der App akzeptierst du diese Bedingungen.",
     ] },
@@ -124,7 +124,7 @@ const FR: TermsDoc = {
   updated: "Mise à jour : 23/11/2026",
   sections: [
     { h: "1. Le service", items: [
-      "Word Okey est un jeu de mots joué avec des tuiles de lettres.",
+      "Uzay Word Okey est un jeu de mots joué avec des tuiles de lettres.",
       "Les jetons sont une monnaie virtuelle ; ils ne peuvent être ni convertis en argent réel, ni transférés, ni vendus. Le jeu n’est pas un jeu d’argent.",
       "En utilisant l’application, tu acceptes ces conditions.",
     ] },
@@ -156,7 +156,7 @@ const ES: TermsDoc = {
   updated: "Actualizado: 23/11/2026",
   sections: [
     { h: "1. El servicio", items: [
-      "Word Okey es un juego de palabras con fichas de letras.",
+      "Uzay Word Okey es un juego de palabras con fichas de letras.",
       "Las fichas de juego son moneda virtual; no se pueden cambiar por dinero real, transferir ni vender. El juego no es de apuestas.",
       "Al usar la aplicación aceptas estas condiciones.",
     ] },
@@ -188,7 +188,7 @@ const IT: TermsDoc = {
   updated: "Aggiornato: 23/11/2026",
   sections: [
     { h: "1. Il servizio", items: [
-      "Word Okey è un gioco di parole con tessere di lettere.",
+      "Uzay Word Okey è un gioco di parole con tessere di lettere.",
       "I gettoni sono moneta virtuale; non si possono convertire in denaro reale, trasferire né vendere. Il gioco non è gioco d’azzardo.",
       "Usando l’app accetti queste condizioni.",
     ] },
@@ -220,7 +220,7 @@ const PT: TermsDoc = {
   updated: "Atualizado: 23/11/2026",
   sections: [
     { h: "1. O serviço", items: [
-      "Word Okey é um jogo de palavras com peças de letras.",
+      "Uzay Word Okey é um jogo de palavras com peças de letras.",
       "As fichas são moeda virtual; não podem ser trocadas por dinheiro real, transferidas nem vendidas. O jogo não é jogo de azar.",
       "Ao usar a aplicação aceitas estes termos.",
     ] },
@@ -309,7 +309,7 @@ export function licensesFor(lang: string): PrivacyDoc {
 export function fillSeller(text: string, lang: string): string {
   const seller = SELLER as Record<string, string>;
   const missing = lang === "tr" ? "[eklenecek]" : "[to be added]";
-  return text.replace(/\{\{(\w+)\}\}/g, (_, k: string) => seller[k] || (k === "unvan" ? `${lang === "tr" ? "Word Okey uygulama sahibi" : "Owner of the Word Okey app"} ${missing}` : missing));
+  return text.replace(/\{\{(\w+)\}\}/g, (_, k: string) => seller[k] || (k === "unvan" ? `${lang === "tr" ? "Uzay Word Okey uygulama sahibi" : "Owner of the Uzay Word Okey app"} ${missing}` : missing));
 }
 /** Şirket bilgileri (MERSİS, vergi, KEP) boşsa o satır hiç gösterilmez (şahıs satıcı). */
 const OPTIONAL = ["mersis", "vergiDairesi", "vergiNo", "kep"];

@@ -2,7 +2,7 @@
   "tr": {
     "title": "Ön Bilgilendirme Formu ve Mesafeli Satış Sözleşmesi",
     "updated": "Yürürlük tarihi: 3 Aralık 2026",
-    "intro": "Bu metin, Word Okey uygulaması içinden yapılan çip paketi ve Otomatik Per satın alımlarına uygulanır. 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, satın alma onayından önce okunması ve kabul edilmesi gerekir.",
+    "intro": "Bu metin, Uzay Word Okey uygulaması içinden yapılan çip paketi ve Otomatik Per satın alımlarına uygulanır. 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, satın alma onayından önce okunması ve kabul edilmesi gerekir.",
     "sections": [
       {
         "h": "A. ÖN BİLGİLENDİRME FORMU",
@@ -20,8 +20,8 @@
       {
         "h": "2. Ürün ve hizmetlerin temel nitelikleri",
         "items": [
-          "Çip paketleri: Word Okey içinde masalara girmek ve hediye göndermek için kullanılan sanal oyun parası. Çipler gerçek paraya çevrilemez, başka hesaba devredilemez, satılamaz ve faiz/getiri sağlamaz.",
-          "Satın alınan içerik yalnızca Word Okey içinde, oyun kurallarına ve Kullanım Koşulları'na uygun olarak kullanılabilir."
+          "Çip paketleri: Uzay Word Okey içinde masalara girmek ve hediye göndermek için kullanılan sanal oyun parası. Çipler gerçek paraya çevrilemez, başka hesaba devredilemez, satılamaz ve faiz/getiri sağlamaz.",
+          "Satın alınan içerik yalnızca Uzay Word Okey içinde, oyun kurallarına ve Kullanım Koşulları'na uygun olarak kullanılabilir."
         ]
       },
       {
@@ -62,13 +62,13 @@
         "h": "Madde 1 – Taraflar",
         "items": [
           "SATICI: {{unvan}} — Adres: {{adres}} — E-posta: {{eposta}}.",
-          "ALICI: Word Okey uygulamasında satın alma işlemini gerçekleştiren ve hesabı üzerinden tanımlanan kullanıcı."
+          "ALICI: Uzay Word Okey uygulamasında satın alma işlemini gerçekleştiren ve hesabı üzerinden tanımlanan kullanıcı."
         ]
       },
       {
         "h": "Madde 2 – Konu",
         "items": [
-          "Bu sözleşmenin konusu, ALICI'nın Word Okey uygulaması içinden elektronik ortamda satın aldığı çip paketi veya Otomatik Per ürününün satışı ve teslimine ilişkin olarak tarafların hak ve yükümlülüklerinin belirlenmesidir."
+          "Bu sözleşmenin konusu, ALICI'nın Uzay Word Okey uygulaması içinden elektronik ortamda satın aldığı çip paketi veya Otomatik Per ürününün satışı ve teslimine ilişkin olarak tarafların hak ve yükümlülüklerinin belirlenmesidir."
         ]
       },
       {
@@ -115,7 +115,7 @@
   "en": {
     "title": "Pre-contract Information and Distance Sales Agreement",
     "updated": "Effective date: 3 December 2026",
-    "intro": "This text applies to chip pack and Auto Arrange purchases made in the Word Okey app. Under Turkish consumer law (Law No. 6502 and the Distance Contracts Regulation) it must be read and accepted before confirming a purchase.",
+    "intro": "This text applies to chip pack and Auto Arrange purchases made in the Uzay Word Okey app. Under Turkish consumer law (Law No. 6502 and the Distance Contracts Regulation) it must be read and accepted before confirming a purchase.",
     "sections": [
       {
         "h": "1. Seller",
@@ -126,7 +126,7 @@
       {
         "h": "2. Products",
         "items": [
-          "Chip packs: virtual game currency used in Word Okey to join tables and send gifts. Chips cannot be exchanged for real money, transferred to another account, sold, or earn interest."
+          "Chip packs: virtual game currency used in Uzay Word Okey to join tables and send gifts. Chips cannot be exchanged for real money, transferred to another account, sold, or earn interest."
         ]
       },
       {

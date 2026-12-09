@@ -1,13 +1,13 @@
 {
   "tr": {
-    "title": "Word Okey Gizlilik Politikası",
+    "title": "Uzay Word Okey Gizlilik Politikası",
     "updated": "Yürürlük tarihi: 9 Aralık 2026",
-    "intro": "Bu politika, Word Okey oyununu (web sürümü, Android ve iOS uygulamaları) kullanırken hangi kişisel verilerinin işlendiğini, ne amaçla kullanıldığını, kimlerle paylaşıldığını ve haklarını açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma metni yerine de geçer.",
+    "intro": "Bu politika, Uzay Word Okey oyununu (web sürümü, Android ve iOS uygulamaları) kullanırken hangi kişisel verilerinin işlendiğini, ne amaçla kullanıldığını, kimlerle paylaşıldığını ve haklarını açıklar. 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında aydınlatma metni yerine de geçer.",
     "sections": [
       {
         "h": "1. Veri sorumlusu",
         "items": [
-          "Kişisel verilerinin veri sorumlusu {{unvan}} (Word Okey uygulama sahibi). Adres: {{adres}}.",
+          "Kişisel verilerinin veri sorumlusu {{unvan}} (Uzay Word Okey uygulama sahibi). Adres: {{adres}}.",
           "Gizlilikle ilgili her türlü soru ve başvurun için {{eposta}} adresine yazabilir ya da uygulamadaki \"Şikayet / Öneri\" bölümünü kullanabilirsin."
         ]
       },
@@ -91,7 +91,7 @@
       {
         "h": "10. Çocuklar",
         "items": [
-          "Word Okey 15 yaşından küçükler için tasarlanmamıştır ve 15 yaşından küçüklerden bilerek kişisel veri toplamayız. Böyle bir durumu fark edersek ilgili verileri sileriz.",
+          "Uzay Word Okey 15 yaşından küçükler için tasarlanmamıştır ve 15 yaşından küçüklerden bilerek kişisel veri toplamayız. Böyle bir durumu fark edersek ilgili verileri sileriz.",
           "Sosyete, Fifty Cent ve Çarli sohbeti 18 yaşından büyükler içindir. 18 yaşından küçükler uygulamayı ebeveyn veya vasilerinin izniyle kullanmalıdır."
         ]
       },
@@ -113,14 +113,14 @@
     ]
   },
   "en": {
-    "title": "Word Okey Privacy Policy",
+    "title": "Uzay Word Okey Privacy Policy",
     "updated": "Effective date: 9 December 2026",
-    "intro": "This policy explains which personal data is processed when you use Word Okey (web version, Android and iOS apps), why it is used, who it is shared with and what your rights are. It also serves as the privacy notice under the Turkish Personal Data Protection Law No. 6698 (KVKK).",
+    "intro": "This policy explains which personal data is processed when you use Uzay Word Okey (web version, Android and iOS apps), why it is used, who it is shared with and what your rights are. It also serves as the privacy notice under the Turkish Personal Data Protection Law No. 6698 (KVKK).",
     "sections": [
       {
         "h": "1. Data controller",
         "items": [
-          "The data controller is {{unvan}} (owner of the Word Okey app). Address: {{adres}}.",
+          "The data controller is {{unvan}} (owner of the Uzay Word Okey app). Address: {{adres}}.",
           "For any privacy question or request, write to {{eposta}} or use the \"Feedback\" section in the app."
         ]
       },
@@ -204,7 +204,7 @@
       {
         "h": "10. Children",
         "items": [
-          "Word Okey is not designed for children under 15 and we do not knowingly collect personal data from them. If we learn that we have, we delete it.",
+          "Uzay Word Okey is not designed for children under 15 and we do not knowingly collect personal data from them. If we learn that we have, we delete it.",
           "High Society, Fifty Cent and Çarli chat is for people aged 18 and over. Under-18s should use the app with the permission of a parent or guardian."
         ]
       },

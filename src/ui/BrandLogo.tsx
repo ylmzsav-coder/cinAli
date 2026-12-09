@@ -1,5 +1,6 @@
 /**
- * Word Okey logosu: üstte renkli taşlar üzerinde "WORD", altında altın sarısı "OKEY".
+ * Uzay Word Okey logosu: en üstte küçük renkli taşlarda "UZAY", altında renkli taşlarda "WORD",
+ * en altta altın sarısı "OKEY" (uygulama simgesiyle aynı).
  */
 const LETTERS: [string, string][] = [
   ["W", "#c62828"],
@@ -8,11 +9,25 @@ const LETTERS: [string, string][] = [
   ["D", "#2e7d32"],
 ];
 
-export const BRAND = "Word Okey";
+const UZAY: [string, string][] = [
+  ["U", "#c62828"],
+  ["Z", "#1565c0"],
+  ["A", "#e09100"],
+  ["Y", "#2e7d32"],
+];
+
+export const BRAND = "Uzay Word Okey";
 
 export function BrandLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   return (
     <div className={`brand brand-${size}`} role="img" aria-label={BRAND}>
+      <div className="brand-word brand-uzay">
+        {UZAY.map(([l, c], i) => (
+          <span key={i} className="brand-tile" style={{ color: c }}>
+            {l}
+          </span>
+        ))}
+      </div>
       <div className="brand-word">
         {LETTERS.map(([l, c], i) => (
           <span key={i} className="brand-tile" style={{ color: c }}>

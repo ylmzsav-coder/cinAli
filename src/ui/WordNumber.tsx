@@ -187,7 +187,7 @@ export function wordNumShareText(): string {
     ...EXTRA_GROUPS.map((g) => [`${g.icon} ${t(g.title)}`, g.parts ? g.parts.flatMap((pt) => [`${pt.icon} ${t(pt.label, { n: pt.words.length })}`, ...pt.words]) : g.words, g.note ? t(g.note) : undefined] as [string, string[], string?]),
   ];
   return [
-    `🔢 ${t("wordNumTitle")} — Word Okey`,
+    `🔢 ${t("wordNumTitle")} — Uzay Word Okey`,
     t("wordNumShareIntro"),
     ...groups.map(([h, ws, note]) => ["", h, ...ws.map((w) => (/^[A-ZÇĞİÖŞÜ]+$/.test(w) ? line(w) : w)), ...(note ? [note] : [])].join("\n")),
     "",
@@ -198,8 +198,8 @@ export function wordNumShareText(): string {
 /** Telefonda paylaşım menüsü (WhatsApp, Instagram …); olmazsa panoya kopyalar. */
 async function shareText(text: string): Promise<"shared" | "copied" | "cancel"> {
   try {
-    if (Capacitor.isNativePlatform()) { await Share.share({ title: "Word Okey", text, dialogTitle: t("wordNumShare") }); return "shared"; }
-    if (navigator.share) { await navigator.share({ title: "Word Okey", text }); return "shared"; }
+    if (Capacitor.isNativePlatform()) { await Share.share({ title: "Uzay Word Okey", text, dialogTitle: t("wordNumShare") }); return "shared"; }
+    if (navigator.share) { await navigator.share({ title: "Uzay Word Okey", text }); return "shared"; }
     await navigator.clipboard.writeText(text);
     return "copied";
   } catch {

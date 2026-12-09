@@ -9,7 +9,7 @@ const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, 
 const seller = load("seller");
 const MISSING = { tr: "[eklenecek]", en: "[to be added]" };
 /** {{alan}} yer tutucularını satıcı bilgileriyle doldurur (boşsa "[eklenecek]"). */
-export const fill = (text, lang = "tr") => text.replace(/\{\{(\w+)\}\}/g, (_, k) => seller[k] || `${k === "unvan" ? "Word Okey uygulama sahibi" : ""} ${MISSING[lang] ?? MISSING.en}`.trim());
+export const fill = (text, lang = "tr") => text.replace(/\{\{(\w+)\}\}/g, (_, k) => seller[k] || `${k === "unvan" ? "Uzay Word Okey uygulama sahibi" : ""} ${MISSING[lang] ?? MISSING.en}`.trim());
 const page = (raw, lang, other) => {
   const OPTIONAL = ["mersis", "vergiDairesi", "vergiNo", "kep"];
   const hidden = (x) => typeof x === "string" && OPTIONAL.some((k) => x.includes(`{{${k}}}`)) && OPTIONAL.every((k) => !seller[k]);
@@ -40,12 +40,12 @@ const page = (raw, lang, other) => {
 </head>
 <body>
 <main>
-  <header><a class="brand" href="./">WORD OKEY</a><a href="${other.href}" hreflang="${other.lang}">${other.label}</a></header>
+  <header><a class="brand" href="./">UZAY WORD OKEY</a><a href="${other.href}" hreflang="${other.lang}">${other.label}</a></header>
   <h1>${esc(d.title)}</h1>
   <p class="muted">${esc(d.updated)}</p>
   <p>${esc(d.intro)}</p>
 ${d.sections.map((s) => `  <section>\n    <h2>${esc(s.h)}</h2>\n    <ul>\n${s.items.map((i) => `      <li>${esc(i)}</li>`).join("\n")}\n    </ul>\n  </section>`).join("\n")}
-  <p class="muted">© ${new Date().getFullYear()} Word Okey</p>
+  <p class="muted">© ${new Date().getFullYear()} Uzay Word Okey</p>
 </main>
 </body>
 </html>
