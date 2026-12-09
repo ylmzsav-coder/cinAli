@@ -491,7 +491,7 @@ export function DuelSetup({ settings, onStart, onBack, second }: { settings: Set
     <div className="lobby ozel-lobby duel-lobby">
       <div className="lobby-felt">
         <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
-        <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>⚔️</span></span> {t(second ? "duel2Title" : "duelTitle")} · {t("duelTwoPlayers")}</div>
+        <div className="seat-top room-seat">{second && <><span className="room-radar small" aria-hidden><span>⚔️</span></span> </>}{t(second ? "duel2Title" : "duelTitle")} · {t("duelTwoPlayers")}</div>
         <div className="lobby-me">
           <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
           <span>{name}</span>
