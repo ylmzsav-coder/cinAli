@@ -695,7 +695,7 @@ button.big { width: 100%; max-width: 320px; padding: 14px; font-size: 1.1rem; }
 }
 /* Istakaya kabartma "WORD OKEY" yazısı (taşların arkasında) */
 .okey-rack::before {
-  content: "UZAY WORD OKEY"; white-space: nowrap; position: absolute; left: 50%; top: 75%; transform: translate(-50%, -50%);
+  content: "WORD OKEY"; white-space: nowrap; position: absolute; left: 50%; top: 75%; transform: translate(-50%, -50%);
   z-index: 0; pointer-events: none;
   font-family: "Arial Black", "Trebuchet MS", system-ui, sans-serif; font-weight: 900;
   font-size: calc(var(--slot-w) * 0.95); line-height: 1; letter-spacing: 0.12em;
