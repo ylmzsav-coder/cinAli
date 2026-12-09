@@ -16,7 +16,7 @@
         "items": [
           "Senin verdiğin bilgiler: oyuncu adın; e-postayla giriş yaparsan e-posta adresin (şifren yalnızca giriş hizmetinde şifrelenmiş olarak tutulur, biz göremeyiz); Facebook ile giriş yaparsan Facebook'un paylaştığı ad ve hesap kimliği; Şikayet / Öneri bölümünden gönderdiğin mesajlar.",
           "Oyun sırasında oluşan bilgiler: hesap kimliğin, oyun istatistiklerin (galibiyet, yenilgi, en iyi kelimeler), çip bakiyen ve çip hareketlerin, gönderdiğin ve aldığın hediyeler, arkadaş listen, arkadaşlık istekleri ve masa davetlerin, oturduğun masalar.",
-          "Sosyete, Fifty Cent, Çarli ve Kelime Düellosu 2 sohbeti: yazdığın mesajlar; gönderen hesap, oyuncu adı, masa ve zaman bilgisiyle birlikte. Filtreye takılan mesajlar ihlal kaydı olarak ayrıca tutulur.",
+          "Sosyete, Fifty Cent ve Kelime Düellosu 2 sohbeti: yazdığın mesajlar; gönderen hesap, oyuncu adı, masa ve zaman bilgisiyle birlikte. Filtreye takılan mesajlar ihlal kaydı olarak ayrıca tutulur.",
           "Kelimelerin Kök Değeri sayfasındaki yorumlar: yazdığın yorum oyuncu adınla ve tarihle birlikte herkese açık olarak gösterilir; denetim için hesap kimliğin ve bağlantı (IP) bilgisi de saklanır. Beğenin yalnızca toplam sayıya eklenir.",
           "Sosyete sesli sohbeti: konuşmalar kaydedilmez ve sunucumuzdan geçmez; ses, mikrofonunu açan oyuncuların cihazları arasında doğrudan şifreli iletilir. Bağlantıyı kurmak için gereken kısa teknik bilgiler (ağ adresi adayları) masanın kaydında oyun süresince tutulur. Mikrofon iznini yalnızca 🎤 düğmesine bastığında isteriz; telefon ayarlarından istediğin an geri alabilirsin.",
           "Şikâyetler: bir oyuncuyu şikâyet ettiğinde ya da şikâyet edildiğinde, şikâyet kaydı ve o masadaki son mesajlar.",
@@ -30,7 +30,7 @@
         "h": "3. Bilgileri ne için kullanıyoruz",
         "items": [
           "Oyunu sunmak: hesabını açmak, seni masalara ve rakiplere eşleştirmek, çiplerini ve hediyelerini yönetmek.",
-          "Sosyal özellikler: arkadaş listesi, çevrimiçi durumu, masa davetleri, Sosyete, Fifty Cent, Çarli ve Kelime Düellosu 2 sohbeti ve Sosyete sesli sohbeti.",
+          "Sosyal özellikler: arkadaş listesi, çevrimiçi durumu, masa davetleri, Sosyete, Fifty Cent ve Kelime Düellosu 2 sohbeti ve Sosyete sesli sohbeti.",
           "Güvenlik ve adil oyun: hile, dolandırıcılık ve kötüye kullanımı önlemek; küfür, hakaret ve yasa dışı içeriği filtrelemek; şikâyetleri incelemek; kuralları ihlal eden hesapları kısıtlamak.",
           "Yasal yükümlülükler: 5651 sayılı Kanun başta olmak üzere mevzuatın gerektirdiği kayıtları tutmak ve yetkili makamların taleplerini karşılamak.",
           "Destek ve geliştirme: Şikayet / Öneri mesajlarını yanıtlamak, hataları düzeltmek ve oyunu iyileştirmek.",
@@ -49,7 +49,7 @@
       {
         "h": "5. Kimlerle paylaşıyoruz",
         "items": [
-          "Diğer oyuncular: oyuncu adın, profil harfin, masadaki puanların ve istatistiklerin masadaki oyunculara; çevrimiçi ve masada olma durumun arkadaşlarına görünür. Sosyete, Fifty Cent, Çarli ve Kelime Düellosu 2 mesajlarını yalnızca o masadaki oyuncular görür; Sosyete sesli sohbetini yalnızca o masada mikrofonunu açan oyuncular duyar.",
+          "Diğer oyuncular: oyuncu adın, profil harfin, masadaki puanların ve istatistiklerin masadaki oyunculara; çevrimiçi ve masada olma durumun arkadaşlarına görünür. Sosyete, Fifty Cent ve Kelime Düellosu 2 mesajlarını yalnızca o masadaki oyuncular görür; Sosyete sesli sohbetini yalnızca o masada mikrofonunu açan oyuncular duyar.",
           "Hizmet sağlayıcılar: oyunun altyapısı Google Firebase (kimlik doğrulama, veritabanı ve sunucu işlevleri) üzerinde çalışır; satın almalar Google Play / App Store tarafından işlenir; Facebook ile giriş yaparsan giriş Facebook üzerinden yapılır. Bu şirketler verileri yalnızca hizmetlerini sunmak için ve kendi gizlilik politikalarına uygun olarak işler.",
           "Yetkili makamlar: mahkeme, savcılık veya yetkili kurumlardan usulüne uygun bir talep gelirse ilgili kayıtlar bu makamlarla paylaşılır.",
           "Bunlar dışında verilerini kimseyle paylaşmayız, satmayız veya kiralamayız."
@@ -66,7 +66,7 @@
         "h": "7. Saklama süreleri",
         "items": [
           "Hesap bilgileri, istatistikler, çip ve hediye kayıtları: hesabın silinene kadar.",
-          "Sosyete, Fifty Cent, Çarli ve Kelime Düellosu 2 sohbet kayıtları: 2 yıl; süre dolunca otomatik silinir.",
+          "Sosyete, Fifty Cent ve Kelime Düellosu 2 sohbet kayıtları: 2 yıl; süre dolunca otomatik silinir.",
           "İhlal ve şikâyet kayıtları: inceleme süresince ve olası hukuki süreçlerin zamanaşımı süresi boyunca.",
           "Satın alma kayıtları: vergi ve ticari mevzuatın öngördüğü süre boyunca.",
           "Süresi dolan veriler silinir, yok edilir veya anonim hâle getirilir."
@@ -92,7 +92,7 @@
         "h": "10. Çocuklar",
         "items": [
           "Uzay Word Okey 15 yaşından küçükler için tasarlanmamıştır ve 15 yaşından küçüklerden bilerek kişisel veri toplamayız. Böyle bir durumu fark edersek ilgili verileri sileriz.",
-          "Sosyete, Fifty Cent, Çarli ve Kelime Düellosu 2 sohbeti 18 yaşından büyükler içindir. 18 yaşından küçükler uygulamayı ebeveyn veya vasilerinin izniyle kullanmalıdır."
+          "Sosyete, Fifty Cent ve Kelime Düellosu 2 sohbeti 18 yaşından büyükler içindir. 18 yaşından küçükler uygulamayı ebeveyn veya vasilerinin izniyle kullanmalıdır."
         ]
       },
       {
@@ -129,7 +129,7 @@
         "items": [
           "Information you give us: your player name; your e-mail address if you sign in with e-mail (your password is kept encrypted by the sign-in service and we cannot see it); the name and account ID shared by Facebook if you sign in with Facebook; messages you send through the Feedback section.",
           "Information created while playing: your account ID, game statistics (wins, losses, best words), chip balance and chip transactions, gifts sent and received, friends list, friend requests and table invitations, tables you sat at.",
-          "High Society, Fifty Cent, Çarli and Word Duel 2 chat: the messages you write, together with the sending account, player name, table and time. Messages caught by the filter are also kept as violation records.",
+          "High Society, Fifty Cent and Word Duel 2 chat: the messages you write, together with the sending account, player name, table and time. Messages caught by the filter are also kept as violation records.",
           "Comments on the Root Value of Words page: your comment is shown publicly with your player name and date; your account ID and connection (IP) information are also kept for moderation. Your like is only added to the total count.",
           "High Society voice chat: conversations are not recorded and do not pass through our servers; audio goes directly and encrypted between the devices of the players who turn on their microphones. The short technical details needed to set up the connection (network address candidates) are kept with the table record during the game. We only ask for microphone permission when you tap 🎤, and you can withdraw it at any time in your phone settings.",
           "Reports: when you report a player or are reported, the report and the latest messages at that table.",
@@ -143,7 +143,7 @@
         "h": "3. How we use it",
         "items": [
           "Providing the game: creating your account, matching you with tables and opponents, managing your chips and gifts.",
-          "Social features: friends list, online status, table invitations, High Society, Fifty Cent, Çarli and Word Duel 2 chat, and High Society voice chat.",
+          "Social features: friends list, online status, table invitations, High Society, Fifty Cent and Word Duel 2 chat, and High Society voice chat.",
           "Safety and fair play: preventing cheating, fraud and abuse; filtering profanity, insults and illegal content; reviewing reports; restricting accounts that break the rules.",
           "Legal obligations: keeping the records required by law (including Turkish Law No. 5651) and responding to requests from competent authorities.",
           "Support and improvement: answering feedback, fixing bugs and improving the game.",
@@ -162,7 +162,7 @@
       {
         "h": "5. Who we share it with",
         "items": [
-          "Other players: your player name, profile letter, scores and statistics are visible to players at your table; your online and at-table status is visible to your friends. High Society, Fifty Cent, Çarli and Word Duel 2 messages are seen only by the players at that table; High Society voice chat is heard only by the players at that table who turn on their microphone.",
+          "Other players: your player name, profile letter, scores and statistics are visible to players at your table; your online and at-table status is visible to your friends. High Society, Fifty Cent and Word Duel 2 messages are seen only by the players at that table; High Society voice chat is heard only by the players at that table who turn on their microphone.",
           "Service providers: the game runs on Google Firebase (authentication, database and server functions); purchases are processed by Google Play / the App Store; if you sign in with Facebook, sign-in happens through Facebook. These companies process data only to provide their services and under their own privacy policies.",
           "Authorities: if a court, prosecutor or competent authority makes a lawful request, the relevant records are shared with them.",
           "Apart from this we do not share, sell or rent your data to anyone."
@@ -179,7 +179,7 @@
         "h": "7. Retention",
         "items": [
           "Account data, statistics, chip and gift records: until your account is deleted.",
-          "High Society, Fifty Cent, Çarli and Word Duel 2 chat logs: 2 years, then deleted automatically.",
+          "High Society, Fifty Cent and Word Duel 2 chat logs: 2 years, then deleted automatically.",
           "Violation and report records: during the review and for the limitation period of any legal proceedings.",
           "Purchase records: for the period required by tax and commercial law.",
           "Expired data is deleted, destroyed or anonymised."
@@ -205,7 +205,7 @@
         "h": "10. Children",
         "items": [
           "Uzay Word Okey is not designed for children under 15 and we do not knowingly collect personal data from them. If we learn that we have, we delete it.",
-          "High Society, Fifty Cent, Çarli and Word Duel 2 chat is for people aged 18 and over. Under-18s should use the app with the permission of a parent or guardian."
+          "High Society, Fifty Cent and Word Duel 2 chat is for people aged 18 and over. Under-18s should use the app with the permission of a parent or guardian."
         ]
       },
       {

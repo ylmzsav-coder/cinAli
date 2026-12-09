@@ -793,13 +793,13 @@ for (const tb of TABLES) {
     {
       const h = await fresh(browser, "Pixel 7 landscape");
       await h.evaluate(() => localStorage.setItem("wordokey.duelIntroHide", "1"));
-      await h.locator(".duel-hub").tap(); await W(h, 400); await h.locator(".duel-lobby .sosyete-sit").tap(); await W(h, 800);
+      await h.locator(".duel-hub:not(.duel2-hub)").tap(); await W(h, 400); await h.locator(".duel-lobby .sosyete-sit").tap(); await W(h, 800);
       while (await h.locator(".tutorial button").count()) { await h.locator(".tutorial button").first().tap(); await W(h, 150); }
       await h.locator(".quit-btn").tap(); await W(h, 300);
       check("Düello: Oyundan çık → onay penceresi", (await h.locator(".quit-modal").count()) === 1);
       await h.locator(".quit-modal button.danger").tap(); await W(h, 600);
       const r = await h.evaluate(() => ({ game: localStorage.getItem("cinali.game"), st: JSON.parse(localStorage.getItem("wordokey.duelStats") || "{}") }));
-      await h.locator(".duel-hub").tap(); await W(h, 500);
+      await h.locator(".duel-hub:not(.duel2-hub)").tap(); await W(h, 500);
       check("Düello: çıkınca oyun silinir, yenilgi sayılır, yeniden girince yeni oda açılır", r.game === null && r.st.lost === 1 && (await h.locator(".duel-lobby").count()) === 1, JSON.stringify(r));
       await h.context().close();
     }

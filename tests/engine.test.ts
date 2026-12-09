@@ -762,16 +762,17 @@ describe("Sosyete giriş şartı (başarı oranı)", () => {
     expect(allowedTierTables(60)).toEqual(["ozel2", "carli"]);
     expect(allowedTierTables(40)).toEqual(["carli", "caylak"]);
     expect(allowedTierTables(10)).toEqual(["caylak"]);
-    // Çarli: 4 kişi, en az 3 harf, yazılı sohbet var, 47 sn
+    // Çarli: 4 kişi, en az 3 harf, yazılı sohbet yok, 47 sn
     for (const id of ["carli", "carli2", "carli3"]) {
       const tb = TABLES.find((x) => x.id === id)!;
-      expect([tb.players ?? 4, tb.minWord, isChatType(id), turnFor(tb)], id).toEqual([4, 3, true, 47]);
+      expect([tb.players ?? 4, tb.minWord, isTextChatType(id), turnFor(tb)], id).toEqual([4, 3, false, 47]);
+      expect(isChatType(id), id).toBe(true); // boşta kalanın girişi yanma kuralı sürüyor
     }
   });
-  it("serbest sohbet Çarli, Sosyete ve Fifty Cent'te (ücretsiz); Çayhane'de yok", () => {
-    expect(TABLES.filter((x) => isChatType(x.id)).map((x) => x.id)).toEqual(["carli", "carli2", "carli3", "usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
-    // Çarli'nin arkadaş odalarında da yazılı sohbet var, Çayhane'ninkilerde yok
-    expect(["carliozel", "carliozel2", "carliozel3"].every((id) => isTextChatType(id))).toBe(true);
+  it("serbest sohbet Sosyete ve Fifty Cent'te (ücretsiz); Çayhane'de ve Çarli'de yok", () => {
+    expect(TABLES.filter((x) => isTextChatType(x.id)).map((x) => x.id)).toEqual(["usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
+    // Çarli'nin ve Çayhane'nin arkadaş odalarında yazılı sohbet yok
+    expect(["carliozel", "carliozel2", "carliozel3"].some((id) => isTextChatType(id))).toBe(false);
     expect(["caylakozel25", "caylakozel50", "caylakozel"].some((id) => isTextChatType(id))).toBe(false);
   });
 });
