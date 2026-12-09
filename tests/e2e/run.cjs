@@ -35,7 +35,7 @@ async function fresh(browser, device, opts = {}) {
     localStorage.setItem("wordokey.chatTerms", "2026-12-01");
     localStorage.setItem("wordokey.welcomeSeen", "1");
     localStorage.setItem("wordokey.news.words3", "1");
-    localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
+    localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-12-09" }));
     localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: o.lang || "tr", gameLang: o.lang || "tr", music: false, sound: false, speed: "hizli" }));
     // Başarı oranı (Sosyete şartı %76): varsayılan 10 oyunda 9 galibiyet (%90)
     localStorage.setItem("wordokey.stats", JSON.stringify({ gamesPlayed: o.played ?? 10, gamesWon: o.won ?? 9, gamesLost: (o.played ?? 10) - (o.won ?? 9) }));
@@ -1052,7 +1052,7 @@ for (const tb of TABLES) {
     await p.evaluate(() => {
       localStorage.clear();
       localStorage.setItem("wordokey.news.words3", "1"); localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980"); localStorage.setItem("wordokey.chatTerms", "2026-12-01"); localStorage.setItem("wordokey.welcomeSeen", "1");
-    localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-11-30" }));
+    localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-12-09" }));
       localStorage.setItem("wordokey.stats", JSON.stringify({ gamesPlayed: 10, gamesWon: 9, gamesLost: 1 }));
       localStorage.setItem("cinali.settings", JSON.stringify({ name: "Yılmaz", uiLang: "tr", gameLang: "tr", music: false, sound: false }));
       localStorage.setItem("cinali.wallet", JSON.stringify({ balance: 50000, lastDaily: new Date().toISOString().slice(0, 10) }));

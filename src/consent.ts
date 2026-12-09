@@ -4,7 +4,7 @@
  * herkese yeniden sorulur.
  */
 const KEY = "wordokey.legalConsent";
-export const CONSENT_VERSION = "2026-11-30";
+export const CONSENT_VERSION = "2026-12-09";
 
 export function hasConsent(): boolean {
   try {

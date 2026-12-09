@@ -14,7 +14,6 @@
           "Ünvan / Ad Soyad: {{unvan}}",
           "Adres: {{adres}}",
           "E-posta: {{eposta}}",
-          "Telefon: {{telefon}}",
           "MERSİS No: {{mersis}} · Vergi Dairesi / No: {{vergiDairesi}} / {{vergiNo}} · KEP: {{kep}}"
         ]
       },
@@ -62,7 +61,7 @@
       {
         "h": "Madde 1 – Taraflar",
         "items": [
-          "SATICI: {{unvan}} — Adres: {{adres}} — E-posta: {{eposta}} — Telefon: {{telefon}}.",
+          "SATICI: {{unvan}} — Adres: {{adres}} — E-posta: {{eposta}}.",
           "ALICI: Word Okey uygulamasında satın alma işlemini gerçekleştiren ve hesabı üzerinden tanımlanan kullanıcı."
         ]
       },
@@ -121,7 +120,7 @@
       {
         "h": "1. Seller",
         "items": [
-          "Name / company: {{unvan}} · Address: {{adres}} · E-mail: {{eposta}} · Phone: {{telefon}}"
+          "Name / company: {{unvan}} · Address: {{adres}} · E-mail: {{eposta}}"
         ]
       },
       {
