@@ -236,7 +236,7 @@ for (const tb of TABLES) {
   {
     // Sohbet kuralları onaylanmamış yetişkin: önce "Kelime Düellosu 2 sohbet kuralları" penceresi açılır
     const q = await fresh(browser, "Pixel 7 landscape", { balance: 20000 });
-    check("Kelime Düellosu 2 düğmesinde 💬 sohbet simgesi var", (await q.locator(".duel2-hub .carli-chat").count()) === 1);
+    check("Kelime Düellosu 2 düğmesinde ⚔️ yerine başlığın başında 💬 sohbet simgesi var", (await q.locator(".duel2-hub .duel2-chat").count()) === 1 && !(await q.locator(".duel2-hub").innerText()).includes("⚔"));
     await q.evaluate(() => localStorage.removeItem("wordokey.chatTerms")); await q.reload(); await W(q, 500);
     if (await q.locator(".splash-hit").count()) { await q.locator(".splash-hit").tap(); await W(q, 400); }
     await q.locator(".duel2-hub").tap(); await W(q, 400);

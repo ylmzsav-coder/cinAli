@@ -396,8 +396,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
               </button>
               <button type="button" className="big duel-hub caylak-hub duel2-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setDuel2Terms(true) : onDuel2())}>
-                <span className="carli-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span>
-                <span>⚔️ {t("duel2Title")}</span>
+                <span><span className="duel2-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span> {t("duel2Title")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL2_STAKES[0].entry} /> – <Chips amount={DUEL2_STAKES[DUEL2_STAKES.length - 1].entry} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag"><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</small></span>
               </button>
