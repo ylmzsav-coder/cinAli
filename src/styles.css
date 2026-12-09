@@ -2682,3 +2682,4 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .duel-hub .w101-name .w101-num { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); white-space: pre; }
 /* Uzay Oyunu ve Çiftetelli: daha ince yazı */
 .hub .hub-row3 .uzay-duel-row, .hub .hub-row3 .uzay-duel-row *, .hub .hub-row3 .ciftetelli-hub, .hub .hub-row3 .ciftetelli-hub * { font-weight: 500 !important; }
+.hub .duel-hub .w101-name .w101-num { display: inline-flex; margin-left: 0.3em; line-height: 1; }

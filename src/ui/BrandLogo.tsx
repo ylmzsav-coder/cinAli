@@ -58,3 +58,15 @@ export function WordTiles() {
     </span>
   );
 }
+
+/** Word 101 düğmeleri: "101" de aynı renkli küçük okey taşlarında. */
+export function NumTiles() {
+  const cols = ["#c62828", "#1565c0", "#2e7d32"];
+  return (
+    <span className="w101-tiles" aria-label="101">
+      {"101".split("").map((l, i) => (
+        <span key={i} className="brand-tile w101-tile" style={{ color: cols[i] }} aria-hidden="true">{l}</span>
+      ))}
+    </span>
+  );
+}
