@@ -217,7 +217,7 @@ for (const tb of TABLES) {
     const p = await fresh(browser, "Pixel 7 landscape", { balance: 20000 });
     check("Pratik (çipsiz) düğmesi kaldırıldı; yerinde Word 101 Masa 2", (await p.locator(".practice-hub").count()) === 0 && (await p.locator(".duel2-hub").count()) === 1);
     const sub = (await p.locator(".duel2-hub").innerText()).replace(/\s+/g, " ");
-    check("Word 101 Masa 2 düğmesi: üstte Word 101, altında Masa 2; başarı oranı yazısı yok, 2 kişilik etiketi ve giriş 1.000 – 5.000", /Word 101 Masa 2/.test(sub) && !/Düello/.test(sub) && !/%50/.test(sub) && /2 (kişilik|KİŞİLİK)/.test(sub) && /1\.000/.test(sub) && /5\.000/.test(sub), sub);
+    check("Word 101 Masa 2 düğmesi: üstte Word 101, altında Masa 2; başarı oranı yazısı yok, 2 kişilik etiketi ve giriş 1.000 – 5.000", /W ?O ?R ?D 101 Masa 2/.test(sub.replace(/\s+/g, " ")) && !/Düello/.test(sub) && !/%50/.test(sub) && /2 (kişilik|KİŞİLİK)/.test(sub) && /1\.000/.test(sub) && /5\.000/.test(sub), sub);
     await p.locator(".duel2-hub").tap(); await W(p, 400);
     if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
     const stakes = (await p.locator(".duel-lobby .room-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));

@@ -47,3 +47,14 @@ export function BrandLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
 export function WBadge({ n }: { n: number }) {
   return <span className="brand-tile w-badge num-badge" style={{ color: "#1e8e3e" }} aria-hidden="true">{n}</span>;
 }
+
+/** Word 101 düğmeleri: logodaki gibi renkli küçük taşlarda "WORD", yanında "101". */
+export function WordTiles() {
+  return (
+    <span className="w101-tiles" aria-label="Word">
+      {LETTERS.map(([l, c], i) => (
+        <span key={i} className="brand-tile w101-tile" style={{ color: c }} aria-hidden="true">{l}</span>
+      ))}
+    </span>
+  );
+}

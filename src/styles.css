@@ -2674,3 +2674,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .hub-row3 .uzay-duel-row { flex-direction: column; flex-wrap: nowrap; gap: 0.05em; font-size: clamp(1.05rem, 2.6vw, 1.5rem) !important; }
 .hub .hub-row3 .uzay-duel-row .cift-over { font-size: 0.62em; line-height: 1; display: flex; }
 .hub .hub-row3 .uzay-duel-row .cift-line { line-height: 1.1; }
+/* Word 101: "WORD" logodaki gibi renkli taşlarda */
+.hub .duel-hub .w101-tiles { display: inline-flex; gap: 0.1em; vertical-align: middle; margin-right: 0.15em; }
+.hub .duel-hub .brand-tile.w101-tile { --s: 1.1em; border-radius: 0.18em; text-shadow: none; box-shadow: 0 0.1em 0 var(--tile-shadow), 0 0.12em 0.25em rgba(0, 0, 0, 0.35); }
