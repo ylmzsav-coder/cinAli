@@ -211,7 +211,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             </div>
           </div>
           <Logo />
-          <p className="muted tagline">{t("tagline")}</p>
           <div className="hub-me">
             {(() => {
               // Profil düğmesi: başarı oranı halkası ve seviye adı (seviyenin renginde)
