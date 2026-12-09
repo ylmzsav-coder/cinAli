@@ -1441,7 +1441,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 
       {(showScores || handOver) && (
         <div className="modal-bg">
-          <div className="modal">
+          <div className={`modal ${winKumbara ? "win-modal" : ""}`}>
             {winKumbara && (
               // Kazandın: kart yerine Kumbara; çipler içine akar, bakiye sayarak artar
               <div className="win-kumbara">
