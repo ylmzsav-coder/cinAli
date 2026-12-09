@@ -211,37 +211,37 @@ for (const tb of TABLES) {
   }
 
   if (want("2p")) {
-  console.log("\n== 2p. Kelime Düellosu 2: başarı oranı %50 şartı, giriş 1.000 / 2.500 / 5.000");
+  console.log("\n== 2p. Word 101 Masa 2: başarı oranı %50 şartı, giriş 1.000 / 2.500 / 5.000");
   {
     // Oran %90 (10 oyunda 9): masaya oturur, 1.000 çip giriş alınır
     const p = await fresh(browser, "Pixel 7 landscape", { balance: 20000 });
-    check("Pratik (çipsiz) düğmesi kaldırıldı; yerinde Kelime Düellosu 2", (await p.locator(".practice-hub").count()) === 0 && (await p.locator(".duel2-hub").count()) === 1);
+    check("Pratik (çipsiz) düğmesi kaldırıldı; yerinde Word 101 Masa 2", (await p.locator(".practice-hub").count()) === 0 && (await p.locator(".duel2-hub").count()) === 1);
     const sub = (await p.locator(".duel2-hub").innerText()).replace(/\s+/g, " ");
-    check("Kelime Düellosu 2 düğmesi: başarı oranı yazısı yok, 2 kişilik etiketi ve giriş 1.000 – 5.000", !/%50/.test(sub) && /2 (kişilik|KİŞİLİK)/.test(sub) && /1\.000/.test(sub) && /5\.000/.test(sub), sub);
+    check("Word 101 Masa 2 düğmesi: üstte Word 101, altında Masa 2; başarı oranı yazısı yok, 2 kişilik etiketi ve giriş 1.000 – 5.000", /Word 101 Masa 2/.test(sub) && !/Düello/.test(sub) && !/%50/.test(sub) && /2 (kişilik|KİŞİLİK)/.test(sub) && /1\.000/.test(sub) && /5\.000/.test(sub), sub);
     await p.locator(".duel2-hub").tap(); await W(p, 400);
     if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
     const stakes = (await p.locator(".duel-lobby .room-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
-    check("Kelime Düellosu 2 odası: üç masa 1.000 → 2.000, 2.500 → 5.000, 5.000 → 10.000", stakes.length === 3 && /1\.000.*2\.000/.test(stakes[0]) && /2\.500.*5\.000/.test(stakes[1]) && /5\.000.*10\.000/.test(stakes[2]), stakes.join(" | "));
+    check("Word 101 Masa 2 odası: üç masa 1.000 → 2.000, 2.500 → 5.000, 5.000 → 10.000", stakes.length === 3 && /1\.000.*2\.000/.test(stakes[0]) && /2\.500.*5\.000/.test(stakes[1]) && /5\.000.*10\.000/.test(stakes[2]), stakes.join(" | "));
     const b0 = await bal(p);
     await p.locator(".duel-lobby .room-stake button").first().tap();
     await p.locator(".duel-lobby .sosyete-sit").tap(); await W(p, 300);
     await W(p, 1200);
     const g = await game(p);
-    check("Kelime Düellosu 2 başladı: 1.000 çip giriş, kazanana 2.000", g?.state?.duel && g.entry === 1000 && g.prize === 2000 && (await bal(p)) === b0 - 1000, `giriş ${g?.entry} ödül ${g?.prize} kumbara ${b0} → ${await bal(p)}`);
+    check("Word 101 Masa 2 başladı: 1.000 çip giriş, kazanana 2.000", g?.state?.duel && g.entry === 1000 && g.prize === 2000 && (await bal(p)) === b0 - 1000, `giriş ${g?.entry} ödül ${g?.prize} kumbara ${b0} → ${await bal(p)}`);
     await p.locator(".chat-room-btn").first().tap().catch(() => {}); await W(p, 400);
-    check("Kelime Düellosu 2: odaya özel serbest yazı kutusu var (yetişkin)", (await p.locator(".chat-input input").count()) === 1);
-    check("Kelime Düellosu 2 testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
+    check("Word 101 Masa 2: odaya özel serbest yazı kutusu var (yetişkin)", (await p.locator(".chat-input input").count()) === 1);
+    check("Word 101 Masa 2 testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
     await p.context().close();
   }
   {
-    // Sohbet kuralları onaylanmamış yetişkin: önce "Kelime Düellosu 2 sohbet kuralları" penceresi açılır
+    // Sohbet kuralları onaylanmamış yetişkin: önce "Word 101 Masa 2 sohbet kuralları" penceresi açılır
     const q = await fresh(browser, "Pixel 7 landscape", { balance: 20000 });
-    check("Kelime Düellosu 2 düğmesinde ⚔️ yerine başlığın başında 💬 sohbet simgesi var", (await q.locator(".duel2-hub .duel2-chat").count()) === 1 && !(await q.locator(".duel2-hub").innerText()).includes("⚔"));
+    check("Word 101 Masa 2 düğmesinde ⚔️ yerine başlığın başında 💬 sohbet simgesi var", (await q.locator(".duel2-hub .duel2-chat").count()) === 1 && !(await q.locator(".duel2-hub").innerText()).includes("⚔"));
     await q.evaluate(() => localStorage.removeItem("wordokey.chatTerms")); await q.reload(); await W(q, 500);
     if (await q.locator(".splash-hit").count()) { await q.locator(".splash-hit").tap(); await W(q, 400); }
     await q.locator(".duel2-hub").tap(); await W(q, 400);
     const tt = (await q.locator(".modal").first().innerText().catch(() => "")).replace(/\s+/g, " ");
-    check("Kelime Düellosu 2 sohbet kuralları penceresi açılır (18+ satırı)", /Kelime Düellosu 2 sohbet kuralları/.test(tt) && /18/.test(tt), tt.slice(0, 160));
+    check("Word 101 Masa 2 sohbet kuralları penceresi açılır (18+ satırı)", /Word 101 Masa 2 sohbet kuralları/.test(tt) && /18/.test(tt), tt.slice(0, 160));
     await q.context().close();
   }
   {
@@ -253,7 +253,7 @@ for (const tb of TABLES) {
     await p.locator(".duel-lobby .sosyete-sit").tap(); await W(p, 300);
     await W(p, 500);
     const msg = (await p.locator(".rate-modal").count()) ? await p.locator(".rate-modal").innerText() : "";
-    check("başarı oranı %50'nin altındaysa Kelime Düellosu 2'ye oturulamaz (uyarı, çip alınmaz)", /%50/.test(msg) && /%20/.test(msg) && !(await game(p))?.state?.duel && (await bal(p)) === b0, msg.replace(/\n/g, " · ").slice(0, 160));
+    check("başarı oranı %50'nin altındaysa Word 101 Masa 2'ye oturulamaz (uyarı, çip alınmaz)", /%50/.test(msg) && /%20/.test(msg) && !(await game(p))?.state?.duel && (await bal(p)) === b0, msg.replace(/\n/g, " · ").slice(0, 160));
     await p.context().close();
   }
   }
@@ -426,7 +426,7 @@ for (const tb of TABLES) {
     const kb = await p.evaluate(() => { const el = document.querySelector(".kumbara-balance"); return { icon: !!el?.querySelector(".kumbara-icon"), label: el?.querySelector(".kumbara-label")?.textContent ?? "" }; });
     const KB = { tr: "Kumbara", en: "Money box", de: "Spardose", fr: "Tirelire", es: "Hucha", it: "Salvadanaio", pt: "Cofrinho" };
     check(`Menü (${lang}): çipler kumbarada — resim ve "${KB[lang]}" yazısı`, kb.icon && kb.label === KB[lang], JSON.stringify(kb));
-    check(`Kurallar (${lang}): 27 madde (Kelime Düellosu, Kelime Düellosu 2, Uzay ve Çiftetelli maddeleri dahil; Kürtçe/İngilizce kelime maddesi yok), 12 satırlık masa tablosu, taşma yok`, r.rows === 12 && r.items === 27 && !r.hscroll && !r.raw, JSON.stringify(r));
+    check(`Kurallar (${lang}): 27 madde (Word 101 Masa 1, Word 101 Masa 2, Uzay ve Çiftetelli maddeleri dahil; Kürtçe/İngilizce kelime maddesi yok), 12 satırlık masa tablosu, taşma yok`, r.rows === 12 && r.items === 27 && !r.hscroll && !r.raw, JSON.stringify(r));
     await p.context().close();
   }
   }
@@ -722,11 +722,11 @@ for (const tb of TABLES) {
       check("Çayhane 'Arkadaşla oyna': 2 kişilik özel oda, davet koltuğu var", cf.invite === 1 && cf.empty === 0, JSON.stringify(cf));
       await h.context().close();
     }
-    // Mağaza ve Kurallar: sarı, yazı siyah; Kelime Düellosu 2 düello düğmesiyle aynı renk
+    // Mağaza ve Kurallar: sarı, yazı siyah; Word 101 Masa 2 düello düğmesiyle aynı renk
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
       const r = await h.evaluate(() => Object.fromEntries([".duel-hub:not(.duel2-hub)", ".duel2-hub", ".shop-top", ".rules-top"].map((k) => { const c = getComputedStyle(document.querySelector(k)); return [k, [c.backgroundColor, c.backgroundImage, c.color]]; })));
-      check("Mağaza ve Kurallar (üst çubukta) aynı sarı, yazı siyah; Kelime Düellosu 2 düello düğmesiyle aynı renk", r[".shop-top"][0] === r[".rules-top"][0] && /^rgb\(/.test(r[".shop-top"][0]) && r[".shop-top"][1] === "none" && r[".rules-top"][1] === "none" && r[".shop-top"][2] === "rgb(17, 17, 17)" && r[".rules-top"][2] === "rgb(17, 17, 17)" && r[".duel2-hub"][1] === r[".duel-hub:not(.duel2-hub)"][1] && r[".duel2-hub"][2] === r[".duel-hub:not(.duel2-hub)"][2], JSON.stringify(r));
+      check("Mağaza ve Kurallar (üst çubukta) aynı sarı, yazı siyah; Word 101 Masa 2 düello düğmesiyle aynı renk", r[".shop-top"][0] === r[".rules-top"][0] && /^rgb\(/.test(r[".shop-top"][0]) && r[".shop-top"][1] === "none" && r[".rules-top"][1] === "none" && r[".shop-top"][2] === "rgb(17, 17, 17)" && r[".rules-top"][2] === "rgb(17, 17, 17)" && r[".duel2-hub"][1] === r[".duel-hub:not(.duel2-hub)"][1] && r[".duel2-hub"][2] === r[".duel-hub:not(.duel2-hub)"][2], JSON.stringify(r));
       await h.context().close();
     }
     // Masaya selam hazır mesajı: her masada yalnızca o masanınki, en başta, el sallayan yüzle
@@ -790,7 +790,7 @@ for (const tb of TABLES) {
   if (want("7n")) {
   console.log("\n== 7n. Duyuru, Fifty Cent sohbeti, sayaç, seviye sınırı, liderlik, Sosyete şartı");
   {
-    // Kelime Düellosu: "Oyundan çık" diğer odalar gibi onay sorar; çıkınca oyun silinir, yenilgi sayılır
+    // Word 101 Masa 1: "Oyundan çık" diğer odalar gibi onay sorar; çıkınca oyun silinir, yenilgi sayılır
     {
       const h = await fresh(browser, "Pixel 7 landscape");
       await h.evaluate(() => localStorage.setItem("wordokey.duelIntroHide", "1"));

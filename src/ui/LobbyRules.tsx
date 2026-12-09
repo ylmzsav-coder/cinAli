@@ -50,7 +50,7 @@ export function wordOkeyRules(): string[] {
   ];
 }
 
-/** Bütün kurallar (Kurallar sayfası): Word Okey + Kelime Düellosu, Uzay ve Çiftetelli. */
+/** Bütün kurallar (Kurallar sayfası): Word Okey + Word 101, Uzay ve Çiftetelli. */
 export const allRules = () => [...wordOkeyRules(), t("rule_duel"), t("rule_duel2"), t("rule_uzay"), t("rule_cifte")];
 
 /** Numaralı kural listesi; "Başlık: metin" maddelerinde başlık kalın. */

@@ -182,7 +182,7 @@ export function recordQuit(state: GameState) {
 }
 
 /**
- * Word Okey dışındaki oyunların (Kelime Düellosu, Çifte Telli, Uzay) sonucu da aynı başarı
+ * Word Okey dışındaki oyunların (Word 101, Çifte Telli, Uzay) sonucu da aynı başarı
  * oranına işlenir: hepsi tek çatı altında. Aynı oyun (key) bir kez sayılır.
  */
 export function recordMatch(key: string, won: boolean, payout = 0) {
@@ -225,7 +225,7 @@ export function myRate(): { rate: number; won: number; played: number } {
   return { rate: winRate(s.gamesWon, s.gamesPlayed), won: s.gamesWon, played: s.gamesPlayed };
 }
 
-// ---- Kelime Düellosu çetelesi (masalardaki başarı oranına karışmaz) ----
+// ---- Word 101 çetelesi (masalardaki başarı oranına karışmaz) ----
 export interface DuelStats {
   played: number;
   won: number;

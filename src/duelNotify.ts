@@ -1,5 +1,5 @@
 /**
- * Kelime Düellosu bildirimleri.
+ * Word 101 bildirimleri.
  * Oyuncu düellodan rakibin sırasında çıkarsa rakip birkaç dakika "düşünür"; süre dolunca
  * sıra oyuncuya geçmiş sayılır (rakibin hamlesi oyun açılınca görünür). Sırası gelen oyunlar
  * ana menüde profil düğmesinin üstünde sayıyla gösterilir; Bildirimler açıksa telefona da

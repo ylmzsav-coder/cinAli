@@ -2190,7 +2190,7 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
   .page.menu.practice-page h1 { font-size: 1.6rem; }
   .page.menu.practice-page > p.muted { font-size: .88rem; }
 }
-/* Kelime Düellosu: menü düğmesi, kurulum sayfası, Değiştir/Pas kutusu */
+/* Word 101: menü düğmesi, kurulum sayfası, Değiştir/Pas kutusu */
 .hub .hub-right .duel-hub { background: linear-gradient(180deg, #5c6bc0, #303f9f) !important; color: #fff !important; border: 2px solid #9fa8da !important; }
 .duel-tag { background: #ffd54f !important; color: #1e3315 !important; }
 .duel-choices { display: flex; gap: 10px; justify-content: center; flex-wrap: nowrap; grid-column: 1 / -1; width: 100%; max-width: 680px; margin: 0 auto; }
@@ -2223,7 +2223,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .refill-slot:empty { display: none; }
 .hub .refill-slot .refill-left { margin: 6px 0 0; font-size: 0.85rem; text-align: center; color: #ffe9a8; }
 .hub .refill-slot .refill-btn { margin-top: 6px; padding: 6px 14px !important; font-size: 0.9rem !important; background: linear-gradient(180deg, #42a5f5, #1565c0) !important; color: #fff !important; }
-/* Kelime Düellosu odası (masa görünümü) */
+/* Word 101 odası (masa görünümü) */
 .duel-lobby .two-choices .duel-random[aria-disabled="true"] { opacity: 0.55; filter: grayscale(0.4); }
 
 .duel-lobby .duel-soon, .duel-lobby .duel-record { text-align: center; margin: 6px 0 0; font-size: 0.85rem; color: #ffe9a8; }
@@ -2279,7 +2279,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .practice-lobby .lobby-info .two-choices { grid-template-columns: minmax(0, 420px); justify-content: center; }
 .practice-lobby .practice-note { margin: 4px 0 0; font-size: 0.82rem; color: #e8f5e9; text-align: center; line-height: 1.3; }
 
-/* Kelime Düellosu: masa (giriş ücreti) seçimi */
+/* Word 101: masa (giriş ücreti) seçimi */
 .duel-lobby .duel-stakes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
 .duel-lobby .duel-stake {
   display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px;
@@ -2439,7 +2439,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 }
 .ct-rack-row .ct-slot.empty { background: rgba(120, 75, 25, 0.16); }
 
-/* Ana sayfa: Kelime Düellosu başlığı Uzay düğmesindeki gibi parlak beyaz ve kalın */
+/* Ana sayfa: Word 101 başlığı Uzay düğmesindeki gibi parlak beyaz ve kalın */
 .hub .hub-right .duel-hub > span:first-child { color: #fff !important; font-weight: 900; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
 
 /* Word Okey masaları: sağ üst köşede logodaki gibi küçük "W" taşı */
@@ -2451,7 +2451,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 }
 
 
-/* Fifty Cent: Kelime Düellosu'ndaki gibi 2 KİŞİLİK etiketi */
+/* Fifty Cent: Word 101'deki gibi 2 KİŞİLİK etiketi */
 .hub .ozel-hub .duel-tag { display: inline-flex; align-items: center; gap: 6px; }
 .hub .ozel-hub .duel-tag .player-ico { width: 1.6em; height: 1.6em; }
 .hub .ozel-hub .duel-tag .duo-icons { gap: 2px; }
@@ -2491,13 +2491,13 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-top.seat-up .ct-seat.ct-top.turn { background: rgba(255, 213, 79, 0.12); }
 .ct-top.seat-up .ct-pile { min-height: 0; }
 .ct-table.seat-up { grid-template-rows: 1fr; grid-template-areas: "left center right"; }
-/* Kelime Düellosu tek başına: satırın tamamı */
+/* Word 101 tek başına: satırın tamamı */
 .hub .hub-row.duel-row-full { grid-template-columns: minmax(0, 1fr) !important; }
 /* Kök Değeri sağ sütunun en altında, tam genişlikte */
 .hub .hub-row.hub-wordnum-row { grid-template-columns: minmax(0, 1fr) !important; }
 .hub .hub-wordnum-row .wordnum-hub { width: 100%; }
 /* Pratik (çipsiz) koyu yeşil (alt sırada da) */
-/* Uzay, Kelime Düellosu'nun yanında: yazı büyük */
+/* Uzay, Word 101'in yanında: yazı büyük */
 .hub .hub-right .space-hub.uzay-duel-row { font-size: clamp(1rem, 2.6vw, 1.5rem) !important; font-weight: 900; }
 .hub .hub-wordnum-row .wordnum-hub { min-height: clamp(36px, 10vh, 54px); font-size: clamp(0.95rem, 2.2vw, 1.25rem) !important; }
 /* Renkli (parçalı) ET çerçevesinin altında toplam */
@@ -2659,3 +2659,9 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   .modal.win-modal > :not(.win-kumbara) { grid-column: 2; }
   .modal.win-modal .scores th, .modal.win-modal .scores td { padding: 3px 4px; }
 }
+/* Word 101 düğmeleri: üstte "Word 101", altında "Masa 1 / Masa 2" */
+.hub .duel-hub .w101-name { line-height: 1.05; }
+.hub .duel-hub .w101-table { font-size: 0.8em; font-weight: 900; line-height: 1.05; color: #fff; }
+.hub .hub-right .duel-row .duel-hub { padding-top: 3px !important; padding-bottom: 3px !important; row-gap: 0 !important; gap: 0 !important; }
+.hub .hub-right .duel-row .duel-hub .sosyete-tags { margin-top: 1px; }
+.hub .hub-right .duel-row .duel-hub .duel-tag { padding-top: 0; padding-bottom: 0; }

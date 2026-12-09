@@ -119,8 +119,8 @@ export const loadGame = (): SavedGame | null => {
 export const saveGame = (g: SavedGame | null) => write(KEY_GAME, g);
 
 /**
- * Kelime Düellosu: aynı anda tek düello oynanır. Oyundan çıkınca yarım kalan düello burada bekler;
- * Kelime Düellosu düğmesine dokununca kaldığı yerden açılır. (Eski sürümden kalan birden çok
+ * Word 101: aynı anda tek düello oynanır. Oyundan çıkınca yarım kalan düello burada bekler;
+ * Word 101 düğmesine dokununca kaldığı yerden açılır. (Eski sürümden kalan birden çok
  * bekleyen düello olabilir: sırayla açılır.)
  */
 const KEY_DUELS = "wordokey.duelsActive";

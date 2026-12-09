@@ -56,7 +56,7 @@ function tableOf(saved: SavedGame | null): TableConfig | undefined {
 /** Fiyatlar değişmeden önce başlamış (kaydında fiyat olmayan) oyunlar eski fiyatla biter. */
 const OLD_PRICES: Record<string, [number, number]> = { usta: [500, 2_000], usta5: [5_000, 20_000], ozel2u: [250, 500], ozel2b: [500, 1_000] };
 
-/** Kelime Düellosu ödemesi: kazanana ödül, berabere biterse giriş ücreti iade (ücretli düellolarda). */
+/** Word 101 ödemesi: kazanana ödül, berabere biterse giriş ücreti iade (ücretli düellolarda). */
 function settleDuel(saved: SavedGame): SavedGame {
   if (saved.settled || saved.state.phase !== "gameOver" || !saved.entry) return saved;
   const stored = loadGame();
@@ -215,7 +215,7 @@ export function App() {
       const next = settle({ ...prev, state: s });
       // Pratik (çipsiz) masa eğitim amaçlıdır: istatistik kartına işlenmez
       if (next.tableId) recordProgress(next.state, next.payout);
-      // Kelime Düellosu: ayrı çetele (masalardaki başarı oranına karışmaz)
+      // Word 101: ayrı çetele (masalardaki başarı oranına karışmaz)
       if (next.state.duel) recordDuel(next.state, false, next.settings.level);
       saveGame(next);
       return next;
@@ -244,7 +244,7 @@ export function App() {
     setScreen("game");
   };
 
-  /** Kelime Düellosu: bilgisayara karşı, süresiz, çipsiz. */
+  /** Word 101: bilgisayara karşı, süresiz, çipsiz. */
   const startDuel = (s: Settings, opp?: string, entry: number = DUEL_STAKES[0].entry) => {
     const stake = [...DUEL_STAKES, ...DUEL2_STAKES].find((x) => x.entry === entry) ?? DUEL_STAKES[0];
     // Aynı anda tek düello: yarım kalan varsa yeni oyun açılmaz, o oyun açılır
@@ -571,7 +571,7 @@ export function App() {
           settings={settings}
           onBack={() => setScreen("hub")}
           onStart={(s, entry) => {
-            // Kelime Düellosu 2: yalnızca başarı oranı %50 ve üzeri olanlar (sahip modunda şart yok)
+            // Word 101 Masa 2: yalnızca başarı oranı %50 ve üzeri olanlar (sahip modunda şart yok)
             const me = myRate();
             if (!isOwner() && me.rate < DUEL2_MIN_RATE) {
               setRateBlock({ title: t("rateBlockTitleDuel2"), text: t("rateBlockTextDuel2", { need: DUEL2_MIN_RATE, rate: me.rate, played: me.played, won: me.won }) });

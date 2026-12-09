@@ -101,19 +101,19 @@ export interface GameState {
   minWord?: number;
   /** El açma puanı (Sosyete: 128). Yoksa RULES.openThreshold (101). */
   openNeed?: number;
-  /** Kelime Düellosu (iki kişilik puan oyunu, src/game/duel.ts): taş çekme, atma, işleme yok. */
+  /** Word 101 (iki kişilik puan oyunu, src/game/duel.ts): taş çekme, atma, işleme yok. */
   duel?: boolean;
   /** Düello: sıranın başladığı an (ms); hamle süresi bundan sayılır. */
   turnAt?: number;
-  /** Kelime Düellosu: arka arkaya pas/değiştir sayısı (oyun sonu için). */
+  /** Word 101: arka arkaya pas/değiştir sayısı (oyun sonu için). */
   passes?: number;
-  /** Kelime Düellosu: sıradaki oyuncu bu turda desteden taş çekti (sıra bir taş atınca geçer). */
+  /** Word 101: sıradaki oyuncu bu turda desteden taş çekti (sıra bir taş atınca geçer). */
   drew?: boolean;
-  /** Kelime Düellosu kural sürümü: 2 = kendi destesi (76 taş), 19/20 taş, önce çek, açılana taş gelmez. */
+  /** Word 101 kural sürümü: 2 = kendi destesi (76 taş), 19/20 taş, önce çek, açılana taş gelmez. */
   duelV?: number;
-  /** Kelime Düellosu: bu sırada yapılan kelime açma sayısı (bilgisayar sırada bir kez açar). */
+  /** Word 101: bu sırada yapılan kelime açma sayısı (bilgisayar sırada bir kez açar). */
   turnOpens?: number;
-  /** Kelime Düellosu: her oyuncunun bitirdiği sıra sayısı (bilgisayarın açma zamanı için). */
+  /** Word 101: her oyuncunun bitirdiği sıra sayısı (bilgisayarın açma zamanı için). */
   turnsDone?: number[];
 }
 

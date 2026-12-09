@@ -34,7 +34,7 @@ function withRack(s: GameState, letters: string[], size = DUEL_DEAL): GameState 
   return g;
 }
 
-describe("Kelime Düellosu", () => {
+describe("Word 101", () => {
   it("düello destesi: 74 harf + 2 joker = 76, C yok; herkese 19, başlayana 20", () => {
     const set = createDuelTileSet();
     expect(set.length).toBe(TOTAL);

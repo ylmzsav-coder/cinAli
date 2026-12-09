@@ -1,6 +1,6 @@
 /** Çip ekonomisi sabitleri: istemci ve sunucu (functions/) aynı değerleri kullanır. */
 /** Masa giriş ücreti ve birinciye ödenen çip. */
-/** Kelime Düellosu: giriş ücreti, birinciye ödül ve hamle süresi (saat). */
+/** Word 101: giriş ücreti, birinciye ödül ve hamle süresi (saat). */
 export const DUEL_ENTRY = 100;
 export const DUEL_PRIZE = 200;
 /** Uzay masaları (4 kişilik): giriş → birinciye ödül. */
@@ -9,20 +9,20 @@ export const MATCH_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 250, prize: 1000 },
   { entry: 500, prize: 2000 },
 ];
-/** Kelime Düellosu masaları: giriş → birinciye ödül. */
+/** Word 101 masaları: giriş → birinciye ödül. */
 export const DUEL_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 100, prize: 200 },
   { entry: 250, prize: 500 },
   { entry: 500, prize: 1000 },
 ];
-/** Kelime Düellosu 2: yalnızca başarı oranı %50 ve üzeri olanlar oturur; giriş → kazanana ödül. */
+/** Word 101 Masa 2: yalnızca başarı oranı %50 ve üzeri olanlar oturur; giriş → kazanana ödül. */
 export const DUEL2_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 1000, prize: 2000 },
   { entry: 2500, prize: 5000 },
   { entry: 5000, prize: 10000 },
 ];
 export const DUEL2_MIN_RATE = 50;
-/** Kelime Düellosu: masadayken her hamle için sayaç (saniye). */
+/** Word 101: masadayken her hamle için sayaç (saniye). */
 export const DUEL_TURN_SECONDS = 57;
 /** Uzay hamle süresi (saniye): dolarsa taş otomatik çekilir ve atılır. */
 export const MATCH_TURN_SECONDS = 57;

@@ -388,15 +388,17 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>
             </button>
           </div>
-          {/* Kelime Düellosu ve Kelime Düellosu 2 (başarı oranı %50 ve üzeri): masaların altında yan yana, aynı renk */}
+          {/* Word 101 Masa 1 ve Masa 2 (Masa 2: başarı oranı %50 ve üzeri): masaların altında yan yana, aynı renk */}
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
-                <span>⚔️ {t("duelTitle")}</span>
+                <span className="w101-name">⚔️ Word 101</span>
+                <span className="w101-table">{t("duelTable1")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
               </button>
               <button type="button" className="big duel-hub caylak-hub duel2-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setDuel2Terms(true) : onDuel2())}>
-                <span><span className="duel2-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span> {t("duel2Title")}</span>
+                <span className="w101-name"><span className="duel2-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span> Word 101</span>
+                <span className="w101-table">{t("duelTable2")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL2_STAKES[0].entry} /> – <Chips amount={DUEL2_STAKES[DUEL2_STAKES.length - 1].entry} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag"><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</small></span>
               </button>
@@ -474,7 +476,7 @@ const DUEL_INTRO_KEY = "wordokey.duelIntroHide";
 
 /** Düello odasında son seçilen masa (giriş ücreti). */
 const DUEL_STAKE_KEY = "wordokey.duelStake";
-export function DuelSetup({ settings, onStart, onBack, second }: { settings: Settings; onStart: (s: Settings, entry: number) => void; onBack: () => void; /** Kelime Düellosu 2 (yüksek girişli, %50 şartlı) */ second?: boolean }) {
+export function DuelSetup({ settings, onStart, onBack, second }: { settings: Settings; onStart: (s: Settings, entry: number) => void; onBack: () => void; /** Word 101 Masa 2 (yüksek girişli, %50 şartlı) */ second?: boolean }) {
   const STAKES = second ? DUEL2_STAKES : DUEL_STAKES;
   const stakeKey = second ? `${DUEL_STAKE_KEY}2` : DUEL_STAKE_KEY;
   const [entry, setEntry] = useState(() => { try { const v = Number(localStorage.getItem(stakeKey)); return STAKES.some((x) => x.entry === v) ? v : STAKES[0].entry; } catch { return STAKES[0].entry; } });

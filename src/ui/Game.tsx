@@ -161,9 +161,9 @@ interface Props {
   onContinue?: () => void;
   /** Çevrimiçi masada "Masadan kalk". */
   onLeave?: () => void;
-  /** Kelime Düellosu: "Oyundan çık" oyunu silmez, kenara alır (odaya girince kaldığı yerden açılır). */
+  /** Word 101: "Oyundan çık" oyunu silmez, kenara alır (odaya girince kaldığı yerden açılır). */
   onSuspend?: () => void;
-  /** Kelime Düellosu: "Biten oyunlarım" listesinden aynı rakiple yeni oyun. */
+  /** Word 101: "Biten oyunlarım" listesinden aynı rakiple yeni oyun. */
   /** Oyundan mağazayı aç (yerel oyunda). */
   onShop?: () => void;
   /** Çipli masa adı (pratikte boş). */
@@ -211,7 +211,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   }, [oppDiscards]); // eslint-disable-line react-hooks/exhaustive-deps
   /** İlk oyun eğitimi (yalnızca bilgisayara karşı): açıkken süre ve bilgisayar oyuncuları bekler. */
   const [tutorial, setTutorial] = useState(() => !remote && !state.duel && shouldShowTutorial());
-  /** Kelime Düellosu: taş çekme/atma/işleme yok; Eli Aç, Değiştir ve Pas. */
+  /** Word 101: taş çekme/atma/işleme yok; Eli Aç, Değiştir ve Pas. */
   const duel = !!state.duel;
 
   // Yeni elde ıstakayı baştan diz, seçimleri sıfırla
@@ -1485,7 +1485,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             {!winKumbara && !duel && !(handOver && state.totalHands === 1 && result?.laidPoints) && <ScoreTable state={state} />}
             {duel && !handOver && <DuelResult state={state} />}
             {state.phase === "gameOver" && duel ? (
-              // Kelime Düellosu: rövanş (aynı rakiple yeni oyun) ya da menü; otomatik yeni oyun yok
+              // Word 101: rövanş (aynı rakiple yeni oyun) ya da menü; otomatik yeni oyun yok
               <div className="modal-actions">
                 {onContinue && <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("duelRematch")}</button>}
                 <button type="button" className="next-leave" onClick={onNewGame}>{t("menu")}</button>
@@ -1546,7 +1546,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   );
 }
 
-/** Kelime Düellosu sonucu / ara skor: oyuncuların kelime sayısı, en değerli kelimesi ve toplam puanı. */
+/** Word 101 sonucu / ara skor: oyuncuların kelime sayısı, en değerli kelimesi ve toplam puanı. */
 function DuelResult({ state, payout, hideTitle }: { state: GameState; payout?: number; hideTitle?: boolean }) {
   const over = state.phase === "gameOver";
   const r = state.lastResult;

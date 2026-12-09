@@ -1,5 +1,5 @@
 /**
- * Kelime Düellosu: iki kişilik, süresiz puan oyunu. Kendi destesi vardır (Word Okey'in taşları değişmez).
+ * Word 101: iki kişilik, süresiz puan oyunu. Kendi destesi vardır (Word Okey'in taşları değişmez).
  *
  * Kurallar (sürüm 2):
  * - Deste: Türkçede 74 harf + 2 joker = 76 taş (DUEL_TILE_COUNTS_TR); diğer dillerde oyunun destesi.
