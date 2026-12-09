@@ -51,8 +51,8 @@ export default defineConfig({
         ],
       },
       manifest: {
-        name: "Word Okey",
-        short_name: "Word Okey",
+        name: "Uzay Okey",
+        short_name: "Uzay Okey",
         description: "Harflerle oynanan okey tarzı kelime oyunu / The rummy tile game played with letters",
         theme_color: "#0f5132",
         background_color: "#0f5132",
