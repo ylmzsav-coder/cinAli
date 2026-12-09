@@ -136,7 +136,7 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
       <div className="lobby-felt">
         <button type="button" className="leave-round" onClick={onClose}>{t("leaveTableShort")}</button>
         <div className="seat-top room-seat">
-          {cayhane ? <><TeapotIcon size="1.5em" /> {t("playCaylak")}</> : carli ? <><DiceIcon size="1.5em" /> {t("carliTitle")}</> : <><span className="room-radar small" aria-hidden><span><TopHatIcon size="1.2em" /></span></span> {t("playUsta")}</>}
+          {cayhane ? <><span className="room-radar small" aria-hidden><span><TeapotIcon size="1.2em" /></span></span> {t("playCaylak")}</> : carli ? <><span className="room-radar small" aria-hidden><span><DiceIcon size="1.2em" /></span></span> {t("carliTitle")}</> : <><span className="room-radar small" aria-hidden><span><TopHatIcon size="1.2em" /></span></span> {t("playUsta")}</>}
         </div>
         <div className="lobby-me">
           <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
@@ -144,7 +144,7 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
         </div>
         <div className="lobby-panel">
           <div className="lobby-info">
-            {!cayhane && <div className="room-tag">💬 {t("sosyeteChat")}</div>}
+            {!cayhane && !carli && <div className="room-tag">💬 {t("sosyeteChat")}</div>}
             <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("stakeLabel")}>
               {ids.map((k) => {
                 const x = tableById(k)!;
