@@ -1,7 +1,7 @@
 /**
  * Uygulama simgesi (özgün çizim): "Uzay Word Okey" — açılış ekranının aynısı. Yeşil çuha zemin; üstte
  * renkli harf taşlarında UZAY (U kırmızı, Z mavi, A turuncu, Y yeşil), altında daha büyük taşlarda WORD
- * (W kırmızı, O mavi, R turuncu, D yeşil), en altta altın renkli OKEY.
+ * (W kırmızı, O mavi, R turuncu, D yeşil), en altta olabildiğince büyük, turuncu OKEY.
  * Web simgeleri, public/icon.svg ve Android mipmap'leri üretir. Yazı tipi (Roboto) yalnızca üretim
  * sırasında Google Fonts'tan yüklenir; çıktılar resimdir.
  * Kullanım: node tools/icon.mjs
@@ -27,10 +27,10 @@ html,body{margin:0;background:transparent}
 .u{width:48px;height:58px;margin:0 4px;border-radius:9px;font:900 38px Roboto,sans-serif}
 .w{width:58px;height:72px;margin:0 4px;border-radius:10px;font:900 48px Roboto,sans-serif}
 .u,.w{display:flex;align-items:center;justify-content:center;background:linear-gradient(#fffaf0,#fbf3df);border:1px solid #c9b98f;box-shadow:0 4px 0 #8c7b52,0 6px 10px rgba(0,0,0,.35);box-sizing:border-box}
-.uz{margin-bottom:22px}
-.okey{margin-top:10px;font:900 50px Roboto,sans-serif;letter-spacing:.1em;padding-left:.1em;line-height:1;
-  background:linear-gradient(#ffe08a,#f0a500);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 3px 0 #7a4b00) drop-shadow(0 4px 6px rgba(0,0,0,.45))}
+.uz{margin-bottom:12px}
+.okey{margin-top:6px;font:900 84px Roboto,sans-serif;letter-spacing:.04em;padding-left:.04em;line-height:1;
+  background:linear-gradient(#ffb74d,#f57c00 60%,#e65100);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 3px 0 #7a3000) drop-shadow(0 4px 6px rgba(0,0,0,.45))}
 </style></head><body><div class="icon">${fg ? `<div class="c"><div class="row uz">${tiles("UZAY", "u")}</div><div class="row">${tiles("WORD", "w")}</div><div class="okey">OKEY</div></div>` : ""}</div></body></html>`;
 }
 
