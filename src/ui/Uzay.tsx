@@ -43,15 +43,15 @@ function highlighted(rack: UTile[]): Set<number> {
 }
 
 /**
- * Gölgeli ıstaka (10 sütun × 2 sıra): solda 8 gezegen 4 üstte 4 altta; sağ üstte Güneş, Ay, Yıldız;
- * sağ altta Astronot, Uzaylı, Mekik. Ortadaki 6 yuva fazla taşlar ve joker (ampul) içindir;
+ * Gölgeli ıstaka (10 sütun × 2 sıra): solda 8 gezegen 4 üstte 4 altta; hemen yanlarında üstte Güneş, Ay, Yıldız;
+ * altta Astronot, Uzaylı, Mekik. Sağdaki 6 boş yuva fazla taşlar ve joker (ampul) içindir;
  * jokerin gölgesi yoktur, ilk boş yuvaya oturur.
  */
 const HOME_SLOTS: Record<string, number[]> = {
   mercury: [0], venus: [1], world: [2], mars: [3],
   jupiter: [10], saturn: [11], uranus: [12], neptune: [13],
-  sun: [7], moon: [8], star: [9],
-  astronaut: [17], alien: [18], shuttle: [19],
+  sun: [4], moon: [5], star: [6],
+  astronaut: [14], alien: [15], shuttle: [16],
 };
 export const UZAY_HOME: Home = {
   ghosts: Array.from({ length: RACK_SLOTS }, (_, i) => Object.keys(HOME_SLOTS).find((k) => HOME_SLOTS[k][0] === i) ?? null),
