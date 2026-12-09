@@ -517,7 +517,7 @@ export function DuelSetup({ settings, onStart, onBack, second }: { settings: Set
       {intro && (
         <div className="modal-bg duel-intro-bg" onClick={closeIntro}>
           <div className="modal duel-intro" role="dialog" aria-label={t("duelIntroTitle")} onClick={(e) => e.stopPropagation()}>
-            <h3>⚔️ {t("duelIntroTitle")}</h3>
+            <h3>{t("duelIntroTitle")}</h3>
             {t("duelIntroText").split("\n").map((line, i) => <p key={i}>{line}</p>)}
             <label className="duel-intro-hide"><input type="checkbox" checked={introHide} onChange={(e) => setIntroHide(e.target.checked)} /> {t("duelIntroHide")}</label>
             <div className="modal-actions"><button type="button" className="primary duel-intro-ok" onClick={closeIntro}>{t("duelIntroOk")}</button></div>
