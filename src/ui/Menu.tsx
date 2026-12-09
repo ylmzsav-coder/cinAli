@@ -1,5 +1,5 @@
 import { BACK_EVENT } from "../backButton";
-import { DUEL_STAKES, DUEL2_MIN_RATE, DUEL2_STAKES } from "../economy/config";
+import { DUEL_STAKES, DUEL2_STAKES } from "../economy/config";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -398,8 +398,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <button type="button" className="big duel-hub caylak-hub duel2-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setDuel2Terms(true) : onDuel2())}>
                 <span className="carli-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span>
                 <span>⚔️ {t("duel2Title")}</span>
-                <span className="tier-rate">{t("rateTag", { n: DUEL2_MIN_RATE })}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL2_STAKES[0].entry} /> – <Chips amount={DUEL2_STAKES[DUEL2_STAKES.length - 1].entry} /></span>
+                <span className="sosyete-tags"><small className="pro-tag duel-tag"><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</small></span>
               </button>
           </div>
           {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}

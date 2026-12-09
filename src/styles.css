@@ -2644,3 +2644,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub-left .brand-lg .brand-tile { --s: min(clamp(28px, 9vh, 44px), 4.1vw) !important; }
 /* UZAY satırı eklendiği için ana menüde logonun üst boşluğu azaltıldı (alt bilgi ekrana sığsın) */
 .hub-left > .brand-lg { margin-top: clamp(6px, 6vh, 40px); }
+.hub .hub-right .duel2-hub { position: relative; }
+.hub .hub-right .duel2-hub .carli-chat { left: auto; right: 10px; top: auto; bottom: 6px; }
