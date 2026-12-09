@@ -2626,3 +2626,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .duel-row .practice-hub { font-size: clamp(1.05rem, 2.6vw, 1.5rem) !important; font-weight: 900; }
 .hub .hub-row3 .uzay-duel-row { min-height: clamp(44px, 14.5vh, 92px); }
 @media (min-width: 640px) and (max-height: 350px) { .hub .hub-row3 .uzay-duel-row { min-height: 38px; } }
+/* Ana menü alt satırları: yasal bağlantılar bir tık yukarıda ve ince, telif/sürüm (Sahip modu) satırı ekrana sığar */
+.hub .legal-links.terms-link { margin-top: 0 !important; }
+.hub .legal-links.terms-link button.link { padding: 0 4px; min-height: 0; line-height: 1.25; }
+.hub .legal { margin: 0 !important; line-height: 1.2; }
+.hub:has(.legal-links.terms-link) { row-gap: 4px; }
