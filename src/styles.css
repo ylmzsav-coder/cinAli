@@ -2631,3 +2631,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .legal-links.terms-link button.link { padding: 0 4px; min-height: 0; line-height: 1.25; }
 .hub .legal { margin: 0 !important; line-height: 1.2; }
 .hub:has(.legal-links.terms-link) { row-gap: 4px; }
+
+/* Telif/sürüm satırı: en soldan başlar, her ekranda tek satır */
+.hub .legal { text-align: left !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  justify-self: stretch; align-self: start; width: 100%; max-width: 100%; font-size: clamp(0.5rem, 1.32vw, 0.8rem) !important; }
