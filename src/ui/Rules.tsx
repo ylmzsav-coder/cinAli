@@ -2,7 +2,6 @@ import { RULES } from "../game/engine";
 import { TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
 import { gameLang } from "../game/lang";
 import { t } from "../i18n";
-import { TABLE_TURN_SECONDS } from "../economy/config";
 import { COPYRIGHT_YEAR } from "./Menu";
 import { Chips } from "./Chips";
 import { RuleList, allRules } from "./LobbyRules";
@@ -35,7 +34,6 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
                 </tr>
               );
             })}
-            <tr><td>{t("practiceShort")}</td><td>2</td><td colSpan={2}>{t("feeFree")}</td><td>{t("feeSec", { n: TABLE_TURN_SECONDS })}</td><td>{t("feeLetters", { n: 2 })}</td></tr>
           </tbody>
         </table>
       </div>

@@ -15,6 +15,13 @@ export const DUEL_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 250, prize: 500 },
   { entry: 500, prize: 1000 },
 ];
+/** Kelime Düellosu 2: yalnızca başarı oranı %50 ve üzeri olanlar oturur; giriş → kazanana ödül. */
+export const DUEL2_STAKES: readonly { entry: number; prize: number }[] = [
+  { entry: 1000, prize: 2000 },
+  { entry: 2500, prize: 5000 },
+  { entry: 5000, prize: 10000 },
+];
+export const DUEL2_MIN_RATE = 50;
 /** Kelime Düellosu: masadayken her hamle için sayaç (saniye). */
 export const DUEL_TURN_SECONDS = 57;
 /** Uzay hamle süresi (saniye): dolarsa taş otomatik çekilir ve atılır. */

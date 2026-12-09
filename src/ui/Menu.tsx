@@ -1,5 +1,5 @@
 import { BACK_EVENT } from "../backButton";
-import { DUEL_STAKES } from "../economy/config";
+import { DUEL_STAKES, DUEL2_MIN_RATE, DUEL2_STAKES } from "../economy/config";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -49,8 +49,8 @@ interface HubProps {
   onSitTable: (tb: TableConfig) => void;
   /** İki kişilik oda: rastgele oyuncu, arkadaşla ya da bilgisayara karşı. */
   onTwo: (tb: TableConfig, mode: TwoMode) => void;
-  onPractice: () => void;
   onDuel: () => void;
+  onDuel2: () => void;
   /** Yarım kalan düello var: düğmede "Devam et" etiketi. */
   duelWaiting?: boolean;
   onUzay: () => void;
@@ -85,7 +85,7 @@ function PlayerIcon() {
   );
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onPractice, onDuel, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   useEffect(() => {
@@ -390,15 +390,18 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>
             </button>
           </div>
-          {/* Kelime Düellosu ve Pratik (çipsiz): masaların altında yan yana */}
+          {/* Kelime Düellosu ve Kelime Düellosu 2 (başarı oranı %50 ve üzeri): masaların altında yan yana, aynı renk */}
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
                 <span>⚔️ {t("duelTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
               </button>
-              {/* Pratik (çipsiz): siyah düğme */}
-              <button type="button" className="big practice-hub" onClick={onPractice}>{t("practice")}</button>
+              <button type="button" className="big duel-hub caylak-hub duel2-hub" onClick={onDuel2}>
+                <span>⚔️ {t("duel2Title")}</span>
+                <span className="tier-rate">{t("rateTag", { n: DUEL2_MIN_RATE })}</span>
+                <span className="caylak-sub">{t("entry")} <Chips amount={DUEL2_STAKES[0].entry} /> – <Chips amount={DUEL2_STAKES[DUEL2_STAKES.length - 1].entry} /></span>
+              </button>
           </div>
           {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
           <div className="hub-row hub-row3">
@@ -469,56 +472,15 @@ export function Logo() {
   return <BrandLogo size="lg" />;
 }
 
-interface PracticeProps {
-  settings: Settings;
-  onStart: (s: Settings) => void;
-  onBack: () => void;
-}
-
-/**
- * Pratik odası: düello odası gibi masa görünümü (yeşil çuha, Masadan ayrıl, oyuncu).
- * Ad, rakip seviyesi ve oyun hızı sorulmaz: profildeki ad kullanılır, rakip seviyesi
- * ve oyun hızı kendiliğinden "Orta" / "Normal".
- */
-export function Practice({ settings, onStart, onBack }: PracticeProps) {
-  const name = settings.name || t("defaultName");
-  return (
-    <div className="lobby ozel-lobby duel-lobby practice-lobby">
-      <div className="lobby-felt">
-        <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
-        <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>🎓</span></span> {t("practiceTitle")} · {t("duelTwoPlayers")}</div>
-        <div className="lobby-me">
-          <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
-          <span>{name}</span>
-        </div>
-        <div className="lobby-panel">
-          <div className="lobby-info">
-            <div className="room-single duel-single">{t("practiceFree")} · {t("opponentLevel")}: {t("level_orta")}</div>
-            <div className="two-choices">
-              <button type="button" className="duel-bot practice-start" onClick={() => onStart({ ...settings, level: "orta", speed: "normal" })}>🤖 {t("tpBot")}</button>
-            </div>
-            <p className="practice-note">{t("practiceDesc")}</p>
-            <LobbyRulesLink />
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Kelime Düellosu kurulumu: bilgisayara karşı (rastgele oyuncu çevrimiçi oyun açılınca). */
-/**
- * Kelime Düellosu odası: Fifty Cent gibi masa görünümü (yeşil çuha, Masadan ayrıl, oyuncu).
- * Ad, rakip seviyesi ve oyun hızı sorulmaz: profildeki ad ve ayarlar kullanılır.
- */
-/** "Bir daha gösterme" işaretlenince düello karşılama yazısı açılmaz. */
 const DUEL_INTRO_KEY = "wordokey.duelIntroHide";
 
 /** Düello odasında son seçilen masa (giriş ücreti). */
 const DUEL_STAKE_KEY = "wordokey.duelStake";
-export function DuelSetup({ settings, onStart, onBack }: { settings: Settings; onStart: (s: Settings, entry: number) => void; onBack: () => void }) {
-  const [entry, setEntry] = useState(() => { try { return Number(localStorage.getItem(DUEL_STAKE_KEY)) || DUEL_STAKES[0].entry; } catch { return DUEL_STAKES[0].entry; } });
-  const pickStake = (e: number) => { setEntry(e); try { localStorage.setItem(DUEL_STAKE_KEY, String(e)); } catch { /* yok */ } };
+export function DuelSetup({ settings, onStart, onBack, second }: { settings: Settings; onStart: (s: Settings, entry: number) => void; onBack: () => void; /** Kelime Düellosu 2 (yüksek girişli, %50 şartlı) */ second?: boolean }) {
+  const STAKES = second ? DUEL2_STAKES : DUEL_STAKES;
+  const stakeKey = second ? `${DUEL_STAKE_KEY}2` : DUEL_STAKE_KEY;
+  const [entry, setEntry] = useState(() => { try { const v = Number(localStorage.getItem(stakeKey)); return STAKES.some((x) => x.entry === v) ? v : STAKES[0].entry; } catch { return STAKES[0].entry; } });
+  const pickStake = (e: number) => { setEntry(e); try { localStorage.setItem(stakeKey, String(e)); } catch { /* yok */ } };
   const st = loadDuelStats();
   const [soon, setSoon] = useState<"random" | "friend" | null>(null);
   const [intro, setIntro] = useState(() => { try { return localStorage.getItem(DUEL_INTRO_KEY) !== "1"; } catch { return true; } });
@@ -529,7 +491,7 @@ export function DuelSetup({ settings, onStart, onBack }: { settings: Settings; o
     <div className="lobby ozel-lobby duel-lobby">
       <div className="lobby-felt">
         <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
-        <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>⚔️</span></span> {t("duelTitle")} · {t("duelTwoPlayers")}</div>
+        <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>⚔️</span></span> {t(second ? "duel2Title" : "duelTitle")} · {t("duelTwoPlayers")}</div>
         <div className="lobby-me">
           <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
           <span>{name}</span>
@@ -537,7 +499,7 @@ export function DuelSetup({ settings, onStart, onBack }: { settings: Settings; o
         <div className="lobby-panel">
           <div className="lobby-info">
             <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
-              {DUEL_STAKES.map((x) => (
+              {STAKES.map((x) => (
                 <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => pickStake(x.entry)}>
                   <span><Chips amount={x.entry} /></span>
                   <span className="room-stake-arrow">→ <Chips amount={x.prize} /></span>
