@@ -156,6 +156,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   const [closeAsk, setCloseAsk] = useState(false);
   // Fifty Cent sohbet kuralları (ilk girişte, Sosyete gibi)
   const [ozelTerms, setOzelTerms] = useState(false);
+  const [duel2Terms, setDuel2Terms] = useState(false);
   const [carliTerms, setCarliTerms] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   // Liderlik tabloları (Profilim ve Kumbara'nın altındaki iki düğme)
@@ -275,6 +276,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           )}
           {carliTerms && <ChatTermsModal room="carli" onAccept={() => { setCarliTerms(false); setCarliOpen(true); }} onClose={() => setCarliTerms(false)} onRead={() => { setCarliTerms(false); onTerms(); }} onPrivacy={() => { setCarliTerms(false); onPrivacy(); }} onCommunity={() => { setCarliTerms(false); onCommunity(); }} />}
           {ozelTerms && <ChatTermsModal room="fifty" onAccept={() => { setOzelTerms(false); setOzelOpen(true); }} onClose={() => setOzelTerms(false)} onRead={() => { setOzelTerms(false); onTerms(); }} onPrivacy={() => { setOzelTerms(false); onPrivacy(); }} onCommunity={() => { setOzelTerms(false); onCommunity(); }} />}
+          {duel2Terms && <ChatTermsModal room="duel2" onAccept={() => { setDuel2Terms(false); onDuel2(); }} onClose={() => setDuel2Terms(false)} onRead={() => { setDuel2Terms(false); onTerms(); }} onPrivacy={() => { setDuel2Terms(false); onPrivacy(); }} onCommunity={() => { setDuel2Terms(false); onCommunity(); }} />}
           {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onJoin={onJoinInvite}
             settings={settings} onSettings={onSettings} />}
@@ -397,7 +399,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
                 <span className="sosyete-tags"><small className="pro-tag duel-tag">{duelWaiting ? `▶ ${t("duelContinue")}` : <><span className="duo-icons" aria-hidden><PlayerIcon /><PlayerIcon /></span> {t("duelTwoPlayers")}</>}</small></span>
               </button>
-              <button type="button" className="big duel-hub caylak-hub duel2-hub" onClick={onDuel2}>
+              <button type="button" className="big duel-hub caylak-hub duel2-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setDuel2Terms(true) : onDuel2())}>
+                <span className="carli-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span>
                 <span>⚔️ {t("duel2Title")}</span>
                 <span className="tier-rate">{t("rateTag", { n: DUEL2_MIN_RATE })}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL2_STAKES[0].entry} /> – <Chips amount={DUEL2_STAKES[DUEL2_STAKES.length - 1].entry} /></span>

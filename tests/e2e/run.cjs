@@ -227,8 +227,21 @@ for (const tb of TABLES) {
     await W(p, 1200);
     const g = await game(p);
     check("Kelime Düellosu 2 başladı: 1.000 çip giriş, kazanana 2.000", g?.state?.duel && g.entry === 1000 && g.prize === 2000 && (await bal(p)) === b0 - 1000, `giriş ${g?.entry} ödül ${g?.prize} kumbara ${b0} → ${await bal(p)}`);
+    await p.locator(".chat-room-btn").first().tap().catch(() => {}); await W(p, 400);
+    check("Kelime Düellosu 2: odaya özel serbest yazı kutusu var (yetişkin)", (await p.locator(".chat-input input").count()) === 1);
     check("Kelime Düellosu 2 testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
     await p.context().close();
+  }
+  {
+    // Sohbet kuralları onaylanmamış yetişkin: önce "Kelime Düellosu 2 sohbet kuralları" penceresi açılır
+    const q = await fresh(browser, "Pixel 7 landscape", { balance: 20000 });
+    check("Kelime Düellosu 2 düğmesinde 💬 sohbet simgesi var", (await q.locator(".duel2-hub .carli-chat").count()) === 1);
+    await q.evaluate(() => localStorage.removeItem("wordokey.chatTerms")); await q.reload(); await W(q, 500);
+    if (await q.locator(".splash-hit").count()) { await q.locator(".splash-hit").tap(); await W(q, 400); }
+    await q.locator(".duel2-hub").tap(); await W(q, 400);
+    const tt = (await q.locator(".modal").first().innerText().catch(() => "")).replace(/\s+/g, " ");
+    check("Kelime Düellosu 2 sohbet kuralları penceresi açılır (18+ satırı)", /Kelime Düellosu 2 sohbet kuralları/.test(tt) && /18/.test(tt), tt.slice(0, 160));
+    await q.context().close();
   }
   {
     // Oran %20 (10 oyunda 2): oturamaz, uyarı çıkar, çip alınmaz
