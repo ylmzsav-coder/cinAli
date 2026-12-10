@@ -37,6 +37,7 @@ import { playChipRain } from "../coinSound";
 import { ChipShower } from "./ChipShower";
 import { KumbaraIcon } from "./Kumbara";
 import { Chips } from "./Chips";
+import { formatChips } from "../economy/tables";
 import { useWallet } from "../economy/useWallet";
 import { lookupMeaning, type Meaning } from "../meaning";
 import { BOT_REPLIES, BUBBLE_MS, CHAT_COOLDOWN_MS, CHAT_MESSAGES, EMOJIS, HELLO_MESSAGES, MAX_TEXT, helloFor, type ChatEvent, type ChatMessageId, type SendTextResult } from "../online/chat";
@@ -397,6 +398,21 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 
   // ---- Kumbara (kazanınca oyun sonunda gösterilir): oyun sırasındaki bakiye, ödül eklenmeden önceki hâl ----
   const w = useWallet();
+  // Masa adı kutusu (kumbara içinde): ortadaki ilk düğmeye değmesin; yer yoksa ad "…" ile kısalır
+  const titleRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const fit = () => {
+      const el = titleRef.current; if (!el || !el.querySelector(".table-kumbara")) return;
+      const bar = el.parentElement; if (!bar) return;
+      const left = el.getBoundingClientRect().left;
+      const next = [...bar.querySelectorAll<HTMLElement>(".topbar-center > *, .topbar-actions > *")].map((x) => x.getBoundingClientRect()).filter((r) => r.width > 0 && r.left > left);
+      if (!next.length) return;
+      el.style.setProperty("max-width", `${Math.max(60, Math.min(...next.map((r) => r.left)) - left - 8)}px`, "important");
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [tableName, w.balance]);
   const playBalanceRef = useRef<number | null>(null);
   if (state.phase === "draw" || state.phase === "play") playBalanceRef.current = w.balance;
   // Kazanan: düelloda oyunun sonucu, Word Okey'de en çok el kazanan(lar)
@@ -1079,8 +1095,10 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       <header className="topbar">
         {/* Menü bağlantısı yalnızca "Oyundan çık" yokken (el bittiğinde, izlerken) */}
         {!(onLeave && !handOver) && <button type="button" className="link" onClick={onExit}>{t("menu")}</button>}
-        <div className="title">
-          {tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}
+        <div className="title" ref={titleRef}>
+          <span className="title-name">{tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}</span>
+          {/* Oyuncunun kumbarası: masa adının sağında (çipli masalarda) */}
+          {tableName && <span className="table-kumbara" aria-label={`${t("kumbara")} ${formatChips(w.balance)}`}><KumbaraIcon size="1.45em" /><b>{formatChips(w.balance)}</b></span>}
         </div>
         <div className="topbar-center">
           {onShop && (
