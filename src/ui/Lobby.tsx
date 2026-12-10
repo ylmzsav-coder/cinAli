@@ -58,7 +58,9 @@ export function InviteSeat({ onInvite, className = "" }: { onInvite: () => void;
  * arkadaş davet edilebilir; süre dolunca ya da "Şimdi başlat" ile boş koltuklara
  * bilgisayar oyuncuları oturur ve oyun başlar. Giriş ücreti oyun başlarken alınır.
  */
-export function TableLobby({ table, name, onStart, onLeave }: { table: TableConfig; name: string; onStart: () => void; onLeave: () => void }) {
+export function TableLobby({ table, name, onStart, onLeave, entry, prize, players, friends: friendsProp, className = "" }: { table?: TableConfig; className?: string; name: string; onStart: () => void; onLeave: () => void;
+  /** Masa tanımı olmayan odalar (Word 101, Uzay, Çiftetelli) için giriş, ödül, kişi sayısı ve davet */
+  entry?: number; prize?: number; players?: number; friends?: boolean }) {
   const [left, setLeft] = useState(WAIT_SECONDS);
   const [msg, setMsg] = useState<string | null>(null);
   useEffect(() => {
@@ -72,10 +74,11 @@ export function TableLobby({ table, name, onStart, onLeave }: { table: TableConf
 
   const invite = async () => setMsg(await shareInvite());
   // Arkadaş daveti yalnızca Fifty Cent ve Sosyete Özel'de (Çayhane ve Çarli'de yok)
-  const friends = friendsAllowed(table);
+  const friends = friendsProp ?? (table ? friendsAllowed(table) : true);
+  const seats = players ?? table?.players ?? 4;
 
   return (
-    <div className="lobby">
+    <div className={`lobby ${className}`}>
       <div className="lobby-felt">
         <button type="button" className="leave-round" onClick={onLeave}>{t("leaveTableShort")}</button>
         {friends ? (
@@ -83,8 +86,8 @@ export function TableLobby({ table, name, onStart, onLeave }: { table: TableConf
         ) : (
           <EmptySeat className="seat-top" />
         )}
-        {(table.players ?? 4) > 2 && (friends ? <InviteSeat className="seat-left" onInvite={() => void invite()} /> : <EmptySeat className="seat-left" />)}
-        {(table.players ?? 4) > 2 && (friends ? <InviteSeat className="seat-right" onInvite={() => void invite()} /> : <EmptySeat className="seat-right" />)}
+        {seats > 2 && (friends ? <InviteSeat className="seat-left" onInvite={() => void invite()} /> : <EmptySeat className="seat-left" />)}
+        {seats > 2 && (friends ? <InviteSeat className="seat-right" onInvite={() => void invite()} /> : <EmptySeat className="seat-right" />)}
         <div className="lobby-me">
           <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
           <span>{name}</span>
@@ -92,8 +95,8 @@ export function TableLobby({ table, name, onStart, onLeave }: { table: TableConf
 
         <div className="lobby-panel">
           <div className="lobby-info">
-            <div className="lobby-row"><span className="muted small">{t("entry")}</span><Chips amount={table.entry} /></div>
-            <div className="lobby-row"><span className="muted small">{t("toWinner")}</span><Chips amount={winnerPrize(table)} /></div>
+            <div className="lobby-row"><span className="muted small">{t("entry")}</span><Chips amount={entry ?? table?.entry ?? 0} /></div>
+            <div className="lobby-row"><span className="muted small">{t("toWinner")}</span><Chips amount={prize ?? (table ? winnerPrize(table) : 0)} /></div>
             <div className="lobby-wait">{t("lobbyWaiting")}</div>
             <div className="muted small">{t("lobbyBots", { n: formatNumber(Math.max(0, left)) })}</div>
             <button type="button" className="primary" onClick={onStart}>{t("startNow")}</button>

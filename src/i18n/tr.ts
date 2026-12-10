@@ -348,6 +348,7 @@ const tr = {
   table_carliozel3: "Çarli 1000 Özel",
   friendRoomNote: "2 kişilik özel oda",
   sosyeteFriendNote: "2 kişilik özel oda · sohbetli",
+  privateRoomNote: "Özel oda · davet et",
   table_sampiyon: "Şampiyon",
   tableTitle: "{name} Masası",
 

@@ -14,7 +14,7 @@ import { type SavedGame, Settings } from "../storage";
 import { BrandLogo, WBadge, WordTiles, NumTiles } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
 import { type TwoMode } from "./TwoPlayer";
-import { SitFriendChoices, SosyeteLobby, TwoLobby } from "./Lobby";
+import { SitFriendChoices, SosyeteLobby, TableLobby, TwoLobby } from "./Lobby";
 import { LobbyRulesLink } from "./LobbyRules";
 import { ChatTermsModal } from "./Terms";
 import { LangPicker } from "./LangPicker";
@@ -466,11 +466,13 @@ export function DuelSetup({ settings, onStart, onBack, second }: { settings: Set
   const [entry, setEntry] = useState(() => { try { const v = Number(localStorage.getItem(stakeKey)); return STAKES.some((x) => x.entry === v) ? v : STAKES[0].entry; } catch { return STAKES[0].entry; } });
   const pickStake = (e: number) => { setEntry(e); try { localStorage.setItem(stakeKey, String(e)); } catch { /* yok */ } };
   const st = loadDuelStats();
-  const [soon, setSoon] = useState<"random" | "friend" | null>(null);
+  // Arkadaşla oyna: davet koltuklu bekleme masası; süre dolunca bilgisayar oturur
+  const [friendWait, setFriendWait] = useState(false);
   const [intro, setIntro] = useState(() => { try { return localStorage.getItem(DUEL_INTRO_KEY) !== "1"; } catch { return true; } });
   const [introHide, setIntroHide] = useState(false);
   const closeIntro = () => { if (introHide) { try { localStorage.setItem(DUEL_INTRO_KEY, "1"); } catch { /* yok */ } } setIntro(false); };
   const name = settings.name || t("defaultName");
+  if (friendWait) return <TableLobby name={name} entry={entry} prize={STAKES.find((x) => x.entry === entry)?.prize ?? entry * 2} players={2} friends onStart={() => { setFriendWait(false); onStart(settings, entry); }} onLeave={() => setFriendWait(false)} />;
   return (
     <div className="lobby ozel-lobby duel-lobby">
       <div className="lobby-felt">
@@ -491,8 +493,7 @@ export function DuelSetup({ settings, onStart, onBack, second }: { settings: Set
               ))}
             </div>
             {/* Otur: çevrimiçi eşleşme açılana kadar bilgisayara karşı başlar */}
-            <SitFriendChoices onSit={() => onStart(settings, entry)} onFriend={() => setSoon("friend")} note={t("soon")} friendSoon />
-            {soon && <p className="duel-soon">{t(soon === "friend" ? "duelFriendSoon" : "duelOnlineSoon")}</p>}
+            <SitFriendChoices onSit={() => onStart(settings, entry)} onFriend={() => setFriendWait(true)} note={t(second ? "sosyeteFriendNote" : "friendRoomNote")} />
             <LobbyRulesLink onOpen={() => setIntro(true)} />
             {st.played > 0 && <p className="duel-record">📊 {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}
           </div>

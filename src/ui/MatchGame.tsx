@@ -21,7 +21,7 @@ import { WinKumbara } from "./WinKumbara";
 import { RocketLaunch } from "./RocketLaunch";
 import { LobbyRulesLink } from "./LobbyRules";
 import { stopJingle } from "../jingles";
-import { SitFriendChoices } from "./Lobby";
+import { SitFriendChoices, TableLobby } from "./Lobby";
 
 const ME = 0;
 
@@ -168,7 +168,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const [entry, setEntry] = useState(() => read<number>(V.stakeKey) ?? MATCH_STAKES[0].entry);
   const [intro, setIntro] = useState(() => read<string>(V.introKey) !== "1");
   const [introHide, setIntroHide] = useState(false);
-  const [friendSoon, setFriendSoon] = useState(false);
+  const [friendWait, setFriendWait] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
   // Istaka yuvaları (taş kimlikleri; null = boş yuva)
   const [slots, setSlots] = useState<Slots>([]);
@@ -302,6 +302,9 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     return V.highlighted([...rack.filter(atHome), ...rack.filter((x) => !atHome(x))]);
   }, [rack, layout]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  if ((!saved || !state) && friendWait) {
+    return <TableLobby name={name} entry={entry} prize={MATCH_STAKES.find((x) => x.entry === entry)?.prize ?? entry * 4} className={`${V.id}-lobby`} players={4} friends onStart={() => { setFriendWait(false); start(); }} onLeave={() => setFriendWait(false)} />;
+  }
   if (!saved || !state) {
     return (
       <div className={`lobby ozel-lobby duel-lobby ct-lobby ${V.id}-lobby`}>
@@ -320,8 +323,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
                 ))}
               </div>
               {/* Otur: çevrimiçi eşleşme açılana kadar bilgisayarlarla başlar */}
-              <SitFriendChoices onSit={() => start()} onFriend={() => setFriendSoon(true)} note={t("soon")} friendSoon />
-              {friendSoon && <p className="duel-soon">{t("duelFriendSoon")}</p>}
+              <SitFriendChoices onSit={() => start()} onFriend={() => setFriendWait(true)} note={t("privateRoomNote")} />
               <LobbyRulesLink onOpen={() => setIntro(true)} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t(K.forfeited)}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}

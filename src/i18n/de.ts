@@ -346,6 +346,7 @@ const de: Messages = {
   table_carliozel3: "Çarli 1000 privat",
   friendRoomNote: "Privatraum für 2",
   sosyeteFriendNote: "Privatraum für 2 · mit Chat",
+  privateRoomNote: "Privater Tisch · einladen",
   table_sampiyon: "Champion",
   tableTitle: "Tisch {name}",
 
