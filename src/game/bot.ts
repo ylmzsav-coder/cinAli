@@ -12,7 +12,7 @@ import { openNeedOf,
   takeableDiscard,
   wordString,
 } from "./engine";
-import { Letter, Tile, alphabet, letterIndex, letterValue, tilePenalty } from "./tiles";
+import { Letter, Tile, alphabet, isVowel, letterIndex, letterValue, tilePenalty } from "./tiles";
 
 export type BotLevel = "kolay" | "orta" | "zor";
 
@@ -216,12 +216,19 @@ function chooseDiscard(state: GameState, vocab: DictWord[]): Tile {
   const taken = takenThisTurn(state);
   const fresh = taken ? nonJokers.filter((t) => t.letter !== taken) : nonJokers;
   const options = fresh.length ? fresh : nonJokers.length ? nonJokers : p.rack;
+  // Sesli harfler (A, E, İ …) atılmaz; ıstakada sesli harf yarıdan fazlaysa fazlası atılabilir.
+  // Aynı harften birden çok olan taş biraz daha kolay gider.
+  const vowels = nonJokers.filter((t) => isVowel(t.letter!)).length;
+  const tooManyVowels = vowels * 2 > nonJokers.length;
+  const same = (l: string) => nonJokers.filter((t) => t.letter === l).length;
   let best = options[0];
   let bestScore = -Infinity;
   for (const t of options) {
     const rest = p.rack.filter((x) => x.id !== t.id);
     let s = handStrength(rest, cands);
     if (p.opened) s += tilePenalty(t) * 0.5;
+    if (t.letter && isVowel(t.letter) && !tooManyVowels) s -= 10_000;
+    if (t.letter && same(t.letter) > 1) s += 5;
     if (s > bestScore) {
       bestScore = s;
       best = t;

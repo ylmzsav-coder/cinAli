@@ -18,7 +18,7 @@ import { GameError, GameState, PlacedTile, WordSpec, buildWord, newGame, nextInd
 import { BOT_PROFILES, BotLevel, candidateWords, findExtension, jokersNeeded, planOpening, poolOf, specFor, vocabularyFor } from "./bot";
 import { DictWord } from "./dictionary";
 import { gameLang, letterValue } from "./lang";
-import { Letter, Tile, makeRng, shuffle, tilePenalty, COLORS, createTileSet } from "./tiles";
+import { Letter, Tile, makeRng, shuffle, tilePenalty, COLORS, createTileSet, isVowel } from "./tiles";
 
 export const DUEL_HAND = 14;
 /** Düelloda kelimeler en az 3 harfli olur (2 harfli kelime açılamaz). */
@@ -419,9 +419,7 @@ function canOpenNow(dict: Dictionary, state: GameState, level: BotLevel): boolea
   try { duelOpen(dict, state, specs); return true; } catch { return false; }
 }
 
-/** Sesli harfler (bütün oyun dilleri): kelime kurmanın temeli, bilgisayar bunları kolay kolay atmaz. */
-const VOWELS = new Set("AEIİOÖUÜÂÎÛÁÀÄÉÈÊËÍÌÏÓÒÔÕÚÙÆŒ");
-export const isVowel = (l: string) => VOWELS.has(l);
+export { isVowel };
 
 /**
  * Atılacak taş: önce bulunan kelimelerin taşları korunur, joker hiç atılmaz.

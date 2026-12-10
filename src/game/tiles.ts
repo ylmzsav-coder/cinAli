@@ -70,3 +70,7 @@ export function shuffle<T>(arr: T[], rng: () => number): T[] {
   }
   return a;
 }
+
+/** Sesli harfler (bütün oyun dilleri): kelime kurmanın temeli; bilgisayar oyuncular bunları kolay kolay atmaz. */
+const VOWELS = new Set("AEIİOÖUÜÂÎÛÁÀÄÉÈÊËÍÌÏÓÒÔÕÚÙÆŒ");
+export const isVowel = (l: string) => VOWELS.has(l);
