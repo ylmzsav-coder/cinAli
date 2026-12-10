@@ -204,7 +204,7 @@ const it: Messages = {
   wordNumStrokes: "Tratti",
   wordNumTotal: "Totale",
   wordNumNote: "Si contano le maiuscole. U conta 3 tratti (sinistra, sotto, destra); Ü = U + due punti = 5.",
-  wordNumAlphaTitle: "Ordine delle lettere",
+  wordNumAlphaTitle: "Valore numerico delle lettere",
   wordNumAlphaPh: "Scrivi una parola…",
   wordNumAlphaNote: "Ogni lettera è scritta con la sua posizione nell'alfabeto turco (A 1, B 2 … I 11, İ 12 … Z 29). Le cifre si sommano una per una e si riducono a una sola cifra.",
   wordNumAlphaDigits: "Somma delle cifre",
