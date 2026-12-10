@@ -62,7 +62,7 @@ export async function syncDuelNotifications(parked: SavedGame[], enabled: boolea
       if (!s.duel || s.phase !== "play" || !s.turnAt) return;
       const opp = s.players[1]?.name ?? "";
       const ready = duelOppReadyAt(s);
-      const title = `⚔️ ${t("duelTitle")}`;
+      const title = t("duelTitle");
       if (ready !== null && ready > now) {
         list.push({ id: ID_BASE + k * 2, title, body: t("notifyDuelTurn", { name: opp }), schedule: { at: new Date(ready), allowWhileIdle: true }, extra: { seed: s.seed } });
       }

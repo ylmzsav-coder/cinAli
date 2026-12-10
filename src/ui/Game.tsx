@@ -1,3 +1,4 @@
+import { W101Icon } from "./BrandLogo";
 import { BACK_EVENT } from "../backButton";
 import type { VoiceControl } from "../online/voice";
 import { VoiceButton } from "./Voice";
@@ -1096,7 +1097,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         {/* Menü bağlantısı yalnızca "Oyundan çık" yokken (el bittiğinde, izlerken) */}
         {!(onLeave && !handOver) && <button type="button" className="link" onClick={onExit}>{t("menu")}</button>}
         <div className="title" ref={titleRef}>
-          <span className="title-name">{tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}</span>
+          <span className="title-name">{tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{state.duel && <span className="title-ico"><W101Icon /></span>}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}</span>
           {/* Oyuncunun kumbarası: masa adının sağında (çipli masalarda) */}
           {tableName && <span className="table-kumbara" aria-label={`${t("kumbara")} ${formatChips(w.balance)}`}><KumbaraIcon size="1.45em" /><b>{formatChips(w.balance)}</b></span>}
         </div>

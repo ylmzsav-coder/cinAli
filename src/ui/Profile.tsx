@@ -1,3 +1,4 @@
+import { W101Icon } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
 import { appStoreUrl, openStoreReview, playUrl } from "../rate";
 import { loadSettings, saveSettings, type Settings } from "../storage";
@@ -116,7 +117,7 @@ function StatsDetail({ s }: { s: PlayerStats }) {
         <div className="stat"><div className="stat-label">{t("stLosses")}</div><Pie part={s.gamesLost} total={finished} color="#E53935" /><div className="stat-value">{formatNumber(s.gamesLost)}</div></div>
       </div>
       <Box cls="stat-line" label={t("stFinished")} value={finished} />
-      {(() => { const d = loadDuelStats(); return d.played > 0 ? <div className="stat-line duel-line">⚔️ <b>{t("duelStats")}</b>: {t("duelStatLine", { played: d.played, won: d.won, lost: d.lost, drawn: d.drawn, rate: duelRate(d) })}</div> : null; })()}
+      {(() => { const d = loadDuelStats(); return d.played > 0 ? <div className="stat-line duel-line"><W101Icon /> <b>{t("duelStats")}</b>: {t("duelStatLine", { played: d.played, won: d.won, lost: d.lost, drawn: d.drawn, rate: duelRate(d) })}</div> : null; })()}
       {/* Rekor kelime: en uzun kelime kalıcıdır (puan gösterilmez) */}
       <div className="stat stat-hl">
         <div className="stat-label">{t("stLongestWord")}</div>

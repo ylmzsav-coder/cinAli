@@ -604,7 +604,7 @@ export function App() {
             carry={saved.carry ? { entry: activeTable?.entry ?? 0, onReplay: replayCarry, onLeave: leaveCarry } : undefined}
             onLeave={finishGame}
             onShop={saved.state.duel ? undefined : () => { setShopBack("game"); setScreen("shop"); }}
-            tableName={saved.state.duel ? `⚔️ ${t(DUEL2_STAKES.some((x) => x.entry === saved.entry) ? "duel2Title" : "duelTitle")}` : activeTable ? t(`table_${activeTable.id}` as "table_caylak") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
+            tableName={saved.state.duel ? t(DUEL2_STAKES.some((x) => x.entry === saved.entry) ? "duel2Title" : "duelTitle") : activeTable ? t(`table_${activeTable.id}` as "table_caylak") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
             payout={saved.payout}
           />
         );

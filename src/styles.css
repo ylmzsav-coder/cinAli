@@ -2749,3 +2749,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ref-invite-modal { max-width: 440px; text-align: center; }
 .ref-invite-modal .invite-rewards { text-align: left; margin: 6px 0 10px; padding-left: 1.2em; line-height: 1.4; }
 .ref-invite-modal .invite-link { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 10px; border: 2px solid #ffd54f; font-size: 0.85rem; background: #fff; color: #222; }
+/* Word 101 simgesi: küçük okey taşında kırmızı W (düello kılıçlarının yerine) */
+.brand-tile.w101-ico { font-size: 0.9em; width: 1.25em; height: 1.5em; border-radius: 0.22em; box-shadow: 0 0.1em 0 var(--tile-shadow); line-height: 1; }
