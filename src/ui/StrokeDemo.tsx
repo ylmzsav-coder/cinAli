@@ -213,7 +213,6 @@ export function StrokeExtras() {
             <span className="stroke-arrow" aria-hidden>→</span>
             <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><GLetter apart={false} /></div></div>
           </div>
-          <p className="stroke-sum"><b>G</b> = 1 + 1 = <b>2</b> · <b>Ğ</b> = 2 + 1 = <b>3</b></p>
         </div>
         <div className="stroke-g">
           <h4>🔍 {t("strokePBTitle")}</h4>
