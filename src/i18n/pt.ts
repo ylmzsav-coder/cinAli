@@ -213,6 +213,7 @@ const pt: Messages = {
   strokeExtrasTitle: "Prática de traços: G, P, B, Ü",
   strokeGTitle: "Erro comum: o G tem 2 traços, não 1",
   strokeGText: "1) A curva começa em cima, desce e volta a subir: um traço. 2) Levanta-se a caneta; a barra reta da direita para a esquerda: segundo traço.",
+  strokeGShort: "O G tem dois traços",
   strokePBTitle: "P e B lado a lado: uma é 2, a outra 3",
   strokePBText: "As duas começam com uma linha vertical. O P tem uma curva: 1 + 1 = 2. O B tem duas, traçadas separadamente: 1 + 1 + 1 = 3.",
   strokeUTitle: "O Ü conta: 5 traços",

@@ -2711,3 +2711,12 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .stroke-extras .stroke-u h4 { color: #ffd54f; }
 @media (max-width: 760px) { .stroke-extras-grid { grid-template-columns: 1fr 1fr; } .stroke-extras .stroke-u { grid-column: 1 / -1; } }
 @media (max-width: 560px) { .stroke-extras-grid { grid-template-columns: 1fr; } }
+/* Çizgi çalışması: üç sütunda başlık, metin, görsel ve toplam aynı satırlarda (görseller aynı hizada) */
+@media (min-width: 761px) {
+  .stroke-extras-grid { grid-template-rows: auto auto auto auto; }
+  .stroke-extras-grid > .stroke-g { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-items: start; }
+  .stroke-extras-grid > .stroke-g > h4 { grid-row: 1; }
+  .stroke-extras-grid > .stroke-g > p:not(.stroke-sum) { grid-row: 2; }
+  .stroke-extras-grid > .stroke-g > .stroke-rows { grid-row: 3; align-self: start; }
+  .stroke-extras-grid > .stroke-g > .stroke-sum { grid-row: 4; }
+}

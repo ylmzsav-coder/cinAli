@@ -214,6 +214,7 @@ const tr = {
   strokeExtrasTitle: "Çizgi çalışması: G, P, B, Ü",
   strokeGTitle: "Sık yanılgı: G tek hareket değil, 2 harekettir",
   strokeGText: "1) Kavis üstten başlar, aşağı iner ve yukarı çıkar: tek hareket. 2) Kalem kalkar; sağdan sola içeri giren düz çizgi: ikinci hareket.",
+  strokeGShort: "G iki hareketli harf",
   strokePBTitle: "P ile B yan yana: biri 2, biri 3",
   strokePBText: "İkisi de dikey çizgiyle başlar. P'de tek kavis vardır: 1 + 1 = 2. B'de iki kavis vardır, üst ve alt ayrı çizilir: 1 + 1 + 1 = 3.",
   strokeUTitle: "Ü önemlidir: 5 hareket",
