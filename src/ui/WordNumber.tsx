@@ -134,6 +134,28 @@ function EvCard() {
 }
 
 /** Bir kelimenin hesabı: harf taşları, toplam ve kök değeri. */
+/** Ara adımlar yazı olarak: " → 3 + 7 = 10 → 1 + 0 = 1". */
+function stepsText(n: number): string {
+  let out = "";
+  while (n > 9) { const next = [...String(n)].reduce((a, d) => a + Number(d), 0); out += ` → ${[...String(n)].join(" + ")} = ${next}`; n = next; }
+  return out;
+}
+
+/** Sonucu paylaş: kelimenin hesabı, toplam ve kök değeri; telefonda paylaşım menüsü, olmazsa panoya kopyalanır. */
+function ResultShare({ text }: { text: string }) {
+  const [copied, setCopied] = useState(false);
+  return (
+    <div className="wordnum-result-share">
+      <button type="button" className="wordnum-share-btn" onClick={async () => { if ((await shareText(text)) === "copied") setCopied(true); }}>📤 {t("wordNumShare")}</button>
+      {copied && <span className="muted small" role="status">✅ {t("copied")}</span>}
+    </div>
+  );
+}
+
+function resultShareText(title: string, word: string, line: string, total: number, root: number): string {
+  return [`🔢 ${title} — Word Uzay Okey`, `${word}: ${line} = ${total}${stepsText(total)}`, `${t("wordNumTotal")}: ${total} · ${t("wordNumRoot")}: ${root}`, "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
+}
+
 /** Tek basamağa inene dek her adım: 37 → 3 + 7 = 10 → 1 + 0 = 1. */
 function RootSteps({ n }: { n: number }) {
   const steps: [number, number][] = [];
@@ -151,7 +173,7 @@ function RootCounter({ total, root }: { total: number; root: number }) {
   );
 }
 
-function Breakdown({ word }: { word: string }) {
+function Breakdown({ word, share = false }: { word: string; share?: boolean }) {
   const r = wordNumber(word);
   if (!r.letters.length) return null;
   return (
@@ -165,6 +187,7 @@ function Breakdown({ word }: { word: string }) {
         {r.parts.join(" + ")} = <b>{r.total}</b><RootSteps n={r.total} />
       </p>
       <RootCounter total={r.total} root={r.root} />
+      {share && <ResultShare text={resultShareText(t("wordNumTitle"), r.letters.join(""), r.parts.join(" + "), r.total, r.root)} />}
     </>
   );
 }
@@ -273,17 +296,19 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             {t("wordNumTitle")}
           </h1>
           <p className="wordnum-founded">{t("wordNumFounded")}</p>
-          {/* Adının kader sayısı: sayfanın en üstünde, başlığın altında */}
+          {/* Adının kader sayısı: sayfanın en üstünde, başlığın altında; çizgi hesabı kutu içinde */}
+          <section className="wordnum-stroke-box">
           <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
             enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
             onChange={(e) => setWord(e.target.value)} onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
             onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />
           {hasResult && (
             <div className="wordnum-result" aria-live="polite" ref={resultRef}>
-              <Breakdown word={word} />
+              <Breakdown word={word} share />
             </div>
           )}
           <p className="muted small wordnum-note">{t("wordNumNote")}</p>
+          </section>
         </div>
         <figure className="wordnum-author">
           <img src={AUTHOR_IMG} alt={t("wordNumAuthor")} width={172} height={117} />
@@ -434,6 +459,7 @@ function AlphaCalc() {
             {r.digits.join(" + ")} = <b>{r.total}</b><RootSteps n={r.total} />
           </p>
           <RootCounter total={r.total} root={r.root} />
+          <ResultShare text={resultShareText(t("wordNumAlphaTitle"), r.letters.join(""), r.letters.map((l, i) => `${l} ${r.nums[i]}`).join(" · ") + " → " + r.digits.join(" + "), r.total, r.root)} />
         </div>
       )}
       <p className="muted small wordnum-note">{t("wordNumAlphaNote")}</p>

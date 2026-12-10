@@ -2722,7 +2722,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 }
 
 /* Kök sayfası: harf sayısal hesabı (EV kartının altında) */
-.wordnum-alpha { margin: 18px 0 22px; padding: 14px 16px; border: 2px solid rgba(255, 193, 7, 0.45); border-radius: 18px; background: rgba(0, 0, 0, 0.18); }
+.wordnum-alpha, .wordnum-stroke-box { margin: 18px 0 22px; padding: 14px 16px; border: 2px solid rgba(255, 193, 7, 0.45); border-radius: 18px; background: rgba(0, 0, 0, 0.18); }
 .wordnum-alpha .wordnum-h { margin-top: 0; }
 
 /* Sayaç: toplam ve kök değeri yan yana, sayılar kırmızı */
@@ -2731,3 +2731,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .wordnum-counter > div { min-width: 92px; }
 .wordnum-step { white-space: nowrap; }
 .wordnum-counter { margin-top: 4px; }
+/* Sonucu paylaş düğmesi (çizgi ve harf hesabı) */
+.wordnum-result-share { display: flex; justify-content: center; align-items: center; gap: 10px; margin-top: 10px; }
+.wordnum-result-share .wordnum-share-btn { min-height: 44px; padding: 8px 26px; font-size: 1.05rem; font-weight: 800; color: #fff; border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 12px; background: linear-gradient(180deg, #42a5f5, #1565c0); }
+.wordnum-stroke-box { margin: 6px 0 0; }
+.wordnum-stroke-box .wordnum-note { margin-bottom: 0; }
