@@ -347,6 +347,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       {famousOpen && <FamousSevens />}
       {allOpen && <AllRootList root={7} specials={SPECIAL7} extra={EXTRA7} onCard={setCard} />}
       {all8Open && <AllRootList root={8} specials={SPECIAL8} extra={EXTRA8} onCard={setCard} />}
+      <AlphaCalc />
       {card && (
         <div className="modal-bg" onClick={() => setCard(null)}>
           <div className={`modal wordnum-card${SPACE.has(card) ? " space" : ""}`} role="dialog" aria-label={card} onClick={(e) => e.stopPropagation()}>
@@ -383,6 +384,44 @@ function FamousSevens() {
           </div>
         </div>
       ))}
+    </section>
+  );
+}
+
+/** Türk alfabesi (29 harf): harfin sırası 1'den 29'a. */
+const TR_ALPHABET = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ";
+/** Harf sırası hesabı: her harfin alfabedeki sırası yazılır, sayıların rakamları tek tek toplanır, tek basamağa indirilir. */
+export function alphaNumber(word: string) {
+  const letters = [...word.toLocaleUpperCase("tr")].filter((c) => TR_ALPHABET.includes(c));
+  const nums = letters.map((c) => TR_ALPHABET.indexOf(c) + 1);
+  const digits = nums.flatMap((n) => [...String(n)].map(Number));
+  const total = digits.reduce((a, b) => a + b, 0);
+  return { letters, nums, digits, total, root: digitalRoot(total) };
+}
+
+/** Kök sayfasının en altı: harf sırası (sayısal) hesap motoru. */
+function AlphaCalc() {
+  const [word, setWord] = useState("");
+  const r = alphaNumber(word);
+  return (
+    <section className="wordnum-alpha">
+      <h3 className="wordnum-h">🔢 {t("wordNumAlphaTitle")}</h3>
+      <input className="wordnum-alpha-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
+        enterKeyHint="done" placeholder={t("wordNumAlphaPh")} aria-label={t("wordNumAlphaTitle")}
+        onChange={(e) => setWord(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />
+      {r.letters.length > 0 && (
+        <div className="wordnum-result" aria-live="polite">
+          <div className="wordnum-letters">
+            {r.letters.map((l, i) => <span key={i} className="wordnum-tile"><b>{l}</b><small>{r.nums[i]}</small></span>)}
+          </div>
+          <p className="wordnum-sum">
+            {r.digits.join(" + ")} = <b>{r.total}</b>
+            {r.total > 9 && <> → {[...String(r.total)].join(" + ")} = <b>{digitalRoot(r.total)}</b></>}
+          </p>
+          <div className="wordnum-root"><small>{t("wordNumRoot")}</small><b>{r.root}</b></div>
+        </div>
+      )}
+      <p className="muted small wordnum-note">{t("wordNumAlphaNote")}</p>
     </section>
   );
 }
