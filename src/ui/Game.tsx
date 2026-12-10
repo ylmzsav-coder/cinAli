@@ -401,6 +401,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const w = useWallet();
   // Masa adı kutusu (kumbara içinde): ortadaki ilk düğmeye değmesin; yer yoksa ad "…" ile kısalır
   const titleRef = useRef<HTMLDivElement>(null);
+  // Başlıkta masa giriş ücreti yazılmaz ("Çayhane 25" → "Çayhane"); Word 101 "Masa 1/2" olduğu gibi kalır
+  const shownName = tableName && !state.duel ? tableName.replace(/\s+\d[\d.,]*/g, "").trim() : tableName;
   useEffect(() => {
     const fit = () => {
       const el = titleRef.current; if (!el || !el.querySelector(".table-kumbara")) return;
@@ -1097,8 +1099,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         {/* Menü bağlantısı yalnızca "Oyundan çık" yokken (el bittiğinde, izlerken) */}
         {!(onLeave && !handOver) && <button type="button" className="link" onClick={onExit}>{t("menu")}</button>}
         <div className="title" ref={titleRef}>
-          <span className="title-name">{tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{state.duel && <span className="title-ico"><W101Icon /></span>}{tableName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}</span>
-          {/* Oyuncunun kumbarası: masa adının sağında (çipli masalarda) */}
+          <span className="title-name">{tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{state.duel && <span className="title-ico"><W101Icon /></span>}{shownName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}</span>
+          {/* Oyuncunun kumbarası: masa adının sağında, ayrı kutuda (Uzay gibi) */}
           {tableName && <span className="table-kumbara" aria-label={`${t("kumbara")} ${formatChips(w.balance)}`}><KumbaraIcon size="1.45em" /><b>{formatChips(w.balance)}</b></span>}
         </div>
         <div className="topbar-center">
