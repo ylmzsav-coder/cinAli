@@ -2,7 +2,7 @@
  * Word 101: iki kişilik, süresiz puan oyunu. Kendi destesi vardır (Word Okey'in taşları değişmez).
  *
  * Kurallar (sürüm 2):
- * - Deste: Türkçede 78 harf + 2 joker = 80 taş (DUEL_TILE_COUNTS_TR); diğer dillerde oyunun destesi.
+ * - Deste: Türkçede 74 harf + 2 joker = 76 taş (DUEL_TILE_COUNTS_TR); diğer dillerde oyunun destesi.
  * - Her oyuncuya 19 taş dağıtılır; ilk başlayan 20 taşla başlar (ilk sırasında taş çekmez).
  * - Sırası gelen önce desteden bir taş çeker ya da rakibin en son attığı taşı alır; sonra kelime
  *   açabilir, yerdeki kelimelere harf işleyebilir; bir taş atınca sıra rakibe geçer.
@@ -39,10 +39,10 @@ const botMayOpen = (state: GameState, level: BotLevel) =>
 
 const clone = (s: GameState): GameState => structuredClone(s);
 
-/** Düello destesi (Türkçe): 78 harf + 2 joker = 80 taş. */
+/** Düello destesi (Türkçe): 74 harf (C yok) + 2 joker = 76 taş. */
 export const DUEL_TILE_COUNTS_TR: Partial<Record<Letter, number>> = {
-  A: 5, B: 2, C: 2, Ç: 2, D: 4, E: 5, F: 1, G: 2, Ğ: 1, H: 2, I: 3, İ: 3, J: 1, K: 4, L: 4,
-  M: 4, N: 4, O: 3, Ö: 1, P: 1, R: 3, S: 3, Ş: 2, T: 4, U: 3, Ü: 2, V: 2, Y: 3, Z: 2,
+  A: 5, B: 2, Ç: 2, D: 4, E: 5, F: 1, G: 2, Ğ: 1, H: 2, I: 2, İ: 3, J: 1, K: 4, L: 4,
+  M: 4, N: 4, O: 3, Ö: 1, P: 1, R: 3, S: 3, Ş: 2, T: 4, U: 3, Ü: 1, V: 2, Y: 3, Z: 2,
 } as Partial<Record<Letter, number>>;
 export const DUEL_JOKERS = 2;
 /** Düelloda dağıtılan taş: herkese 19, ilk başlayana 20. */

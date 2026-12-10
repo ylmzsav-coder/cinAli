@@ -109,7 +109,7 @@ export interface GameState {
   passes?: number;
   /** Word 101: sıradaki oyuncu bu turda desteden taş çekti (sıra bir taş atınca geçer). */
   drew?: boolean;
-  /** Word 101 kural sürümü: 2 = kendi destesi (80 taş), 19/20 taş, önce çek, açılana taş gelmez. */
+  /** Word 101 kural sürümü: 2 = kendi destesi (76 taş), 19/20 taş, önce çek, açılana taş gelmez. */
   duelV?: number;
   /** Word 101: bu sırada yapılan kelime açma sayısı (bilgisayar sırada bir kez açar). */
   turnOpens?: number;
