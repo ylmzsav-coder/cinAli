@@ -1,5 +1,5 @@
 /**
- * Uzay taş çizimleri: 8 gezegen, Güneş, Ay, Yıldız, Astronot, Uzaylı, Uzay Mekiği ve joker (yedi ışınlı ampul).
+ * Uzay taş çizimleri: 8 gezegen, Güneş, Ay, Yıldız, Astronot, Uzaylı, Uzay Mekiği ve joker (ampul).
  * Hepsi bu projede özgün SVG olarak çizildi; dış kaynaklı görsel kullanılmaz.
  */
 import type { ReactNode } from "react";
@@ -265,10 +265,6 @@ const ART: Record<Sym, () => ReactNode> = {
           <stop offset="100%" stopColor="#616161" />
         </linearGradient>
       </defs>
-      {/* yedi ışın: ampulün üstünde yelpaze gibi */}
-      {[-72, -48, -24, 0, 24, 48, 72].map((a) => (
-        <path key={a} d="M50 9 L46.5 1.5 Q50 -0.5 53.5 1.5 Z" transform={`rotate(${a} 50 44)`} fill="#ffd54f" stroke="#ff8f00" strokeWidth="1.2" strokeLinejoin="round" />
-      ))}
       {/* cam */}
       <path d="M50 16 C 66 16, 74 28, 74 40 C 74 50, 67 56, 62 62 C 60 65, 60 68, 60 70 L40 70 C 40 68, 40 65, 38 62 C 33 56, 26 50, 26 40 C 26 28, 34 16, 50 16 Z" fill="url(#uz-bulb)" stroke="#e65100" strokeWidth="2" />
       {/* tel */}
