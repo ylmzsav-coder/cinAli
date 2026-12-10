@@ -208,6 +208,7 @@ export function StrokeExtras() {
       <div className="stroke-extras-grid">
         <div className="stroke-g">
           <h4>✏️ {t("strokeGShort")}</h4>
+          <p>{t("strokeGText")}</p>
           <div className="stroke-rows">
             <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><GLetter apart /></div></div>
             <span className="stroke-arrow" aria-hidden>→</span>
