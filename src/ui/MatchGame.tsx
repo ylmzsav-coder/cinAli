@@ -14,6 +14,9 @@ import { tileSound } from "../feedback";
 import type { Settings } from "../storage";
 import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
+import { KumbaraIcon } from "./Kumbara";
+import { useWallet } from "../economy/useWallet";
+import { formatChips } from "../economy/tables";
 import { WinKumbara } from "./WinKumbara";
 import { RocketLaunch } from "./RocketLaunch";
 import { LobbyRulesLink } from "./LobbyRules";
@@ -154,6 +157,7 @@ export function placeAt(slots: Slots, idx: number, id: number): Slots {
 
 export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: Variant; settings: Settings; onBack: () => void; onShop: () => void }) {
   const { Tile, Icon, keys: K } = V;
+  const bank = useWallet();
   // Oyun bitmeden çıkılmışsa (uygulama kapatıldı, geri tuşu vb.) oyuncu yenilmiş sayılır: yarım oyun silinir
   const [forfeited] = useState(() => {
     const s = loadSaved(V);
@@ -492,7 +496,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   return (
     <div className={`ct-game ${V.id}-game`}>
       <div className="ct-top seat-up">
-        <span className="ct-title"><Icon /> {t(K.title)}</span>{seatView(2, "top")}
+        <span className="ct-title"><Icon /> {t(K.title)}<span className="table-kumbara" aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(2, "top")}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
         <button type="button" className="ct-leave" onClick={() => (over ? (save(null), onBack()) : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
