@@ -387,8 +387,7 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
       }
     }
   }
-  // Taş çektiyse bir taş atar: bulduğu kelimelerin taşlarını tutar; eli açarken düşük değerli,
-  // açtıysa değerli (zor kullanılan) harfi atar; joker atılmaz
+  // Taş çektiyse bir taş atar: bulduğu kelimelerin taşlarını ve sesli harfleri tutar; joker atılmaz (discardChoice)
   if (state.drew) return duelDiscard(state, discardChoice(p, keep));
   // İşlek yaptıysa sırayı bitirir
   if (state.turnPlays) return duelEndTurn(state);
@@ -420,12 +419,26 @@ function canOpenNow(dict: Dictionary, state: GameState, level: BotLevel): boolea
   try { duelOpen(dict, state, specs); return true; } catch { return false; }
 }
 
-function discardChoice(p: GameState["players"][number], keep: Set<number>): number {
+/** Sesli harfler (bütün oyun dilleri): kelime kurmanın temeli, bilgisayar bunları kolay kolay atmaz. */
+const VOWELS = new Set("AEIİOÖUÜÂÎÛÁÀÄÉÈÊËÍÌÏÓÒÔÕÚÙÆŒ");
+export const isVowel = (l: string) => VOWELS.has(l);
+
+/**
+ * Atılacak taş: önce bulunan kelimelerin taşları korunur, joker hiç atılmaz.
+ * Sesli harfler (A, E, İ …) korunur; ıstakada sesli harf yarıdan fazlaysa fazlası atılabilir.
+ * Aynı harften birden çok olan taş önce gider. Bunlar eşitse eli açarken düşük değerli,
+ * açtıktan sonra değerli (oyun sonunda puandan düşülecek) harf atılır.
+ */
+export function discardChoice(p: GameState["players"][number], keep: Set<number>): number {
   const opening = !p.opened && keep.size > 0;
-  const pick = (list: typeof p.rack) => list.slice().sort((a, b) => (opening ? 1 : -1) * (letterValue(a.letter!) - letterValue(b.letter!)))[0];
-  const free = p.rack.filter((t) => t.letter !== null && !keep.has(t.id));
-  const any = p.rack.filter((t) => t.letter !== null);
-  return (pick(free) ?? pick(any) ?? p.rack[p.rack.length - 1]).id;
+  const letters = p.rack.filter((t) => t.letter !== null);
+  const vowels = letters.filter((t) => isVowel(t.letter!)).length;
+  const tooManyVowels = vowels * 2 > letters.length;
+  const same = (l: string) => letters.filter((t) => t.letter === l).length;
+  const worth = (x: Tile) => (isVowel(x.letter!) && !tooManyVowels ? 100 : 0) - (same(x.letter!) > 1 ? 10 : 0);
+  const pick = (list: Tile[]) => list.slice().sort((a, b) => worth(a) - worth(b) || (opening ? 1 : -1) * (letterValue(a.letter!) - letterValue(b.letter!)))[0];
+  const free = letters.filter((t) => !keep.has(t.id));
+  return (pick(free) ?? pick(letters) ?? p.rack[p.rack.length - 1]).id;
 }
 
 /** Süre/hata durumunda otomatik düello hamlesi: işlek yaptıysa bitirir, yoksa çekip son taşı atar ya da pas geçer. */

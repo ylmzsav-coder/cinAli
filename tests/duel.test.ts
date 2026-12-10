@@ -278,3 +278,22 @@ describe("deste bitince", () => {
     expect(duelHasMove(dict, s, s.current)).toBe(true);
   });
 });
+
+describe("Word 101: bilgisayarın attığı taş", () => {
+  const mk = (s: string, opened = false) => ({ name: "b", rack: [...s].map((l, i) => ({ id: i, letter: l, color: "red" as const })), opened } as unknown as GameState["players"][number]);
+  it("sesli harf (A, E) atmaz; sessiz harf atar", async () => {
+    const { discardChoice, isVowel } = await import("../src/game/duel");
+    for (const opened of [false, true]) for (const keep of [new Set<number>(), new Set([5])]) {
+      const p = mk("AEBKTRZ", opened);
+      const out = p.rack.find((t) => t.id === discardChoice(p, keep))!;
+      expect(isVowel(out.letter!)).toBe(false);
+    }
+  });
+  it("ıstakada sesli harf çoksa fazla sesliyi atabilir; aynı harften iki tane varsa birini atar", async () => {
+    const { discardChoice } = await import("../src/game/duel");
+    const p = mk("AAEEIOK", true);
+    expect(["A", "E"]).toContain(p.rack.find((t) => t.id === discardChoice(p, new Set()))!.letter);
+    const q = mk("AEKKTZ", true);
+    expect(q.rack.find((t) => t.id === discardChoice(q, new Set()))!.letter).toBe("K");
+  });
+});
