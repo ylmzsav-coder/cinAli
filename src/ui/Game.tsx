@@ -1267,7 +1267,11 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   onPointerDown={(e) => canDraw && startDrag(e, "deck", [])}
                   aria-label={t("drawDeck")}>
                   <span className="deck-stack" aria-hidden><span className="deck-count">{state.deck.length}</span></span>
-                  <span className={`deck-word ${(duel ? t("duelDeck") : t("drawShort")).length > 5 ? "long" : ""}`}>{duel ? t("duelDeck") : t("drawShort")}</span>
+                  {/* Her masada: DESTE, altında ÇEK */}
+                  <span className="deck-words">
+                    <span className={`deck-word ${t("duelDeck").length > 5 ? "long" : ""}`}>{t("duelDeck")}</span>
+                    <span className={`deck-word deck-sub ${t("drawShort").length > 5 ? "long" : ""}`}>{t("drawShort")}</span>
+                  </span>
                 </button>
             {/* Düello: taş çektiyse (ya da çekebilecekken) At; çekmeden işlek/açma yaptıysa Bitir; deste bittiyse Pas */}
             {duel && (state.turnPlays && !state.drew || !state.drew && !state.deck.length) ? (
