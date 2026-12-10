@@ -1,4 +1,4 @@
-// Kelime Düellosu (sürüm 2): 76 taşlık deste, 19/20 dağıtım, önce çek, açılana taş gelmez, kalan taşlar düşülür.
+// Kelime Düellosu (sürüm 2): 76 taşlık deste, 19 dağıtım (destede 38), önce çek, açılana taş gelmez, kalan taşlar düşülür.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Dictionary } from "../src/game/dictionary";
@@ -35,7 +35,7 @@ function withRack(s: GameState, letters: string[], size = DUEL_DEAL): GameState 
 }
 
 describe("Word 101", () => {
-  it("düello destesi: 74 harf + 2 joker = 76, C yok; herkese 19, başlayana 20", () => {
+  it("düello destesi: 74 harf + 2 joker = 76, C yok; herkese 19, destede 38; ilk başlayan da taş çekerek başlar", () => {
     const set = createDuelTileSet();
     expect(set.length).toBe(TOTAL);
     expect(set.filter((t) => t.letter === null).length).toBe(2);
@@ -43,15 +43,18 @@ describe("Word 101", () => {
     for (const [L, n] of Object.entries(DUEL_TILE_COUNTS_TR)) expect(set.filter((t) => t.letter === L).length, L).toBe(n);
     expect(new Set(set.map((t) => t.id)).size).toBe(TOTAL);
     const s = newDuel(["A", "B"], [false, true], 5);
-    expect(s.players[s.current].rack.length).toBe(20);
-    expect(s.players[1 - s.current].rack.length).toBe(19);
+    expect(s.players.map((p) => p.rack.length)).toEqual([19, 19]);
+    expect(s.deck.length).toBe(38);
     expect(count(s)).toBe(TOTAL);
     expect(s.duel).toBe(true);
     expect(s.duelV).toBe(2);
-    // Başlayan 20 taşla taş çekmiş sayılır: çekemez, bir taş atar
-    expect(s.drew).toBe(true);
-    expect(() => duelDraw(s)).toThrow();
-    const t = duelDiscard(s, s.players[s.current].rack[0].id);
+    // İlk başlayan da önce taş çeker: çekmeden taş atamaz
+    expect(s.drew).toBe(false);
+    expect(() => duelDiscard(s, s.players[s.current].rack[0].id)).toThrow("duelDrawFirst");
+    const d = duelDraw(s);
+    expect(d.players[d.current].rack.length).toBe(20);
+    expect(d.deck.length).toBe(37);
+    const t = duelDiscard(d, d.players[d.current].rack[0].id);
     expect(t.players.map((p) => p.rack.length)).toEqual([19, 19]);
     expect(t.drew).toBe(false);
   });
@@ -74,7 +77,7 @@ describe("Word 101", () => {
   });
 
   it("önce çek: taş çekmeden kelime açılmaz, işlenmez, taş atılmaz; destede taş varken pas yok", () => {
-    let s = newDuel(["A", "B"], [false, true], 11);
+    let s = duelDraw(newDuel(["A", "B"], [false, true], 11));
     s = duelDiscard(s, s.players[s.current].rack[0].id);
     const me = s.current;
     const g = withRack(s, ["K", "A", "L"]);
@@ -99,6 +102,7 @@ describe("Word 101", () => {
     let s = newDuel(["A", "B"], [false, true], 21);
     const a = s.current;
     expect(() => duelTake(s)).toThrow();
+    s = duelDraw(s);
     const out = s.players[a].rack[0];
     s = duelDiscard(s, out.id);
     const b = s.current;

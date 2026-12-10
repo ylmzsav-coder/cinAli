@@ -3,7 +3,7 @@
  *
  * Kurallar (sürüm 2):
  * - Deste: Türkçede 74 harf + 2 joker = 76 taş (DUEL_TILE_COUNTS_TR); diğer dillerde oyunun destesi.
- * - Her oyuncuya 19 taş dağıtılır; ilk başlayan 20 taşla başlar (ilk sırasında taş çekmez).
+ * - Her oyuncuya 19 taş dağıtılır, destede 38 taş kalır; ilk başlayan da taş çekerek başlar.
  * - Sırası gelen önce desteden bir taş çeker ya da rakibin en son attığı taşı alır; sonra kelime
  *   açabilir, yerdeki kelimelere harf işleyebilir; bir taş atınca sıra rakibe geçer.
  * - El açma: ilk açışta kelimelerin toplamı en az DUEL_OPEN_NEED (101); eli açmayan işlek yapamaz.
@@ -45,7 +45,7 @@ export const DUEL_TILE_COUNTS_TR: Partial<Record<Letter, number>> = {
   M: 4, N: 4, O: 3, Ö: 1, P: 1, R: 3, S: 3, Ş: 2, T: 4, U: 3, Ü: 1, V: 2, Y: 3, Z: 2,
 } as Partial<Record<Letter, number>>;
 export const DUEL_JOKERS = 2;
-/** Düelloda dağıtılan taş: herkese 19, ilk başlayana 20. */
+/** Düelloda dağıtılan taş: herkese 19 (ilk başlayan da önce taş çeker). */
 export const DUEL_DEAL = 19;
 
 /** Düello taş seti: Türkçede düelloya özel deste, diğer dillerde oyunun destesi. */
@@ -62,17 +62,16 @@ export function createDuelTileSet(): Tile[] {
   return tiles;
 }
 
-/** Yeni düello: düello destesi karılır, herkese 19 taş, ilk başlayana 20 (ilk sırasında çekmez). */
+/** Yeni düello: düello destesi karılır, herkese 19 taş; ilk başlayan da önce taş çeker. */
 export function newDuel(names: [string, string], bots: [boolean, boolean], seed: number): GameState {
   const s = newGame(names, bots, 1, seed, DUEL_MIN_WORD, DUEL_OPEN_NEED);
   const tiles = shuffle(createDuelTileSet(), makeRng(seed * 1000 + 77));
-  const starter = s.current;
-  s.players.forEach((p, i) => (p.rack = tiles.splice(0, DUEL_DEAL + (i === starter ? 1 : 0))));
+  s.players.forEach((p) => (p.rack = tiles.splice(0, DUEL_DEAL)));
   s.deck = tiles;
   s.duel = true;
   s.duelV = 2;
-  // İlk başlayan 20 taşla başlar: taş çekmiş sayılır (açabilir, sonra bir taş atar)
-  s.drew = true;
+  // İlk başlayan da oyuna desteden taş çekerek başlar (Türkçe destede 76 = 19 + 19 + 38)
+  s.drew = false;
   // Eşik oyunda açıkça saklanır (101 motorun varsayılanıdır, saklanmazsa eski düello sayılıp eşiksiz kalırdı)
   s.openNeed = DUEL_OPEN_NEED;
   s.passes = 0;

@@ -15,7 +15,7 @@ Bu dosya her yeni oturumun başında okunur.
 - Telifli görsel kullanılmaz; simgeler özgün SVG olarak çizilir.
 - APK'yı kullanıcının kuzeni indirir; sormadan herkese açık sürüm (release) oluşturulmaz.
 - **Word 101 sayı düzeni (19'un katları) korunur:** deste 76 taş (74 harf + 2 joker = 19 × 4), herkese 19 taş
-  dağıtılır (19 × 1), dağıtımdan sonra destede 38 taş (19 × 2; ilk başlayanın 20. taşı onun ilk çekişi sayılır),
+  dağıtılır (19 × 1), dağıtımdan sonra destede 38 taş (19 × 2; ilk başlayan da oyuna taş çekerek başlar),
   hamle süresi 57 saniye (19 × 3). Bu sayılar ve destedeki harf adetleri kullanıcının onayı olmadan değiştirilmez;
   deste önerilerinde taş eklemek yerine harf değiştirme (toplam 76 kalacak şekilde) önerilir.
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
