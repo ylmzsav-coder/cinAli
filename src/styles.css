@@ -1796,7 +1796,7 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .wordnum-logo .d3 { color: #c62828; }
 .wordnum-logo .d4 { color: #ef6c00; }
 .wordnum-top-text .wordnum-note { margin: 4px 0 0; font-size: 0.78rem; }
-.wordnum-author { flex: 0 0 172px; margin: 8px 0 6px; text-align: center; }
+.wordnum-author { flex: 0 0 172px; align-self: flex-end; margin: 8px 0 -4px; text-align: center; }
 .wordnum-author img { display: block; width: 100%; height: auto; border-radius: 10px; border: 2px solid rgba(255, 213, 79, 0.7); box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4); }
 .wordnum-author .author-label { color: #fff; }
 .wordnum-author .author-name { color: #ffa726; } /* başlıkla aynı turuncu */
@@ -1805,7 +1805,7 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .wordnum-fb-btn { margin-top: 8px; min-width: 0; width: 100%; height: 36px; box-sizing: border-box; padding: 0 8px; font-size: 0.95rem; letter-spacing: 0; line-height: 1.1; text-decoration: none; }
 .wordnum-fb-btn .login-ico { font-size: 1.3em; width: 1.4em; margin-right: 0.35em; }
 .wordnum-author figcaption { margin-top: 4px; font-size: 0.85rem; font-weight: 700; color: #ffd54f; }
-@media (max-width: 560px) { .wordnum-top { flex-direction: column-reverse; align-items: center; } .wordnum-top-text { width: 100%; } .wordnum-author { flex-basis: auto; width: 150px; } }
+@media (max-width: 560px) { .wordnum-top { flex-direction: column-reverse; align-items: center; } .wordnum-top-text { width: 100%; } .wordnum-author { flex-basis: auto; width: 150px; align-self: center; margin-bottom: 6px; } }
 .wordnum-input, .wordnum-alpha-input { scroll-margin-top: 8px; width: 100%; box-sizing: border-box; font-size: 1.3rem; padding: 12px 14px 12px 48px; border-radius: 12px; text-transform: uppercase; letter-spacing: 0.06em;
   /* Yazılabilir olduğu belli olsun: solda kalem simgesi, içe gölge, kenar çizgisi */
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25z' fill='%23ef6c00'/%3E%3Cpath d='M20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z' fill='%23455a64'/%3E%3C/svg%3E") no-repeat 14px center / 24px 24px;
