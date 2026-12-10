@@ -159,7 +159,7 @@ interface Props {
   onChange: (s: GameState) => void;
   onExit: () => void;
   onNewGame: () => void;
-  /** Oyun bitince aynı masada yeni oyun (5 sn içinde masadan ayrılmazsa kendiliğinden). */
+  /** Oyun bitince aynı masada yeni oyun (15 sn içinde masadan ayrılmazsa kendiliğinden). */
   onContinue?: () => void;
   /** Çevrimiçi masada "Masadan kalk". */
   onLeave?: () => void;
@@ -187,7 +187,7 @@ interface Props {
 }
 
 /** Oyun bitince yeni oyuna kadar bekleme (sn). */
-export const AUTO_NEXT_SECONDS = 5;
+export const AUTO_NEXT_SECONDS = 15;
 
 export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onSuspend, onShop, tableName, carry, tableId, seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
   // Başarı oranı rozetleri: sizinki her zaman (güncel), çevrimiçi rakiplerinki sunucudan
@@ -421,7 +421,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   // Kazanan: düelloda oyunun sonucu, Word Okey'de en çok el kazanan(lar)
   const iWon = state.duel ? state.lastResult?.winner === ME : gameWinners(state).includes(ME);
   const winKumbara = state.phase === "gameOver" && !carry && !!tableName && !!payout && payout > 0 && iWon;
-  // Oyun bitince 5 sn sayaç: masadan ayrılmazsa aynı masada yeni oyun başlar
+  // Oyun bitince 15 sn sayaç: masadan ayrılmazsa aynı masada yeni oyun başlar
   const autoNext = state.phase === "gameOver" && !state.duel ? (carry ? carry.onReplay : onContinue) : undefined;
   const [autoLeft, setAutoLeft] = useState<number | null>(null);
   const autoRef = useRef(autoNext);
