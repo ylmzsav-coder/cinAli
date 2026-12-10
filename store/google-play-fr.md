@@ -18,7 +18,7 @@ Vous aimez le rami à tuiles ? Vivez maintenant le même frisson avec des lettre
 
 🎲 LES TABLES
 • Salon de thé : la table des débutants ; les mots de deux lettres comptent aussi.
-• Çarli, Sosyete et Fifty Cent : des tables supérieures, pour les mots de trois lettres et plus, ouvertes selon votre taux de victoire.
+• Çarli, Haute Société et Fifty Cent : des tables supérieures, pour les mots de trois lettres et plus, ouvertes selon votre taux de victoire.
 • Word 101 Table 1 et Table 2 : un duel de mots à deux.
 • Entraînement : apprenez les règles sans dépenser de jetons.
 

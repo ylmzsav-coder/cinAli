@@ -18,7 +18,7 @@ Ti piace il ramino con le tessere? Ora vivi la stessa emozione con le lettere! I
 
 🎲 TAVOLI
 • Sala da tè: il tavolo per iniziare; valgono anche le parole di due lettere.
-• Çarli, Sosyete e Fifty Cent: tavoli superiori, per parole di tre lettere o più, aperti in base alla tua percentuale di vittorie.
+• Çarli, Alta Società e Fifty Cent: tavoli superiori, per parole di tre lettere o più, aperti in base alla tua percentuale di vittorie.
 • Word 101 Tavolo 1 e Tavolo 2: un duello di parole a due.
 • Allenamento: impara le regole senza spendere gettoni.
 

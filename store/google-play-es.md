@@ -18,7 +18,7 @@ Rummy con letras: forma palabras, bájalas y sé el primero en terminar.
 
 🎲 MESAS
 • Casa de té: la mesa de inicio; también valen las palabras de dos letras.
-• Çarli, Sosyete y Fifty Cent: mesas superiores, para palabras de tres letras o más, que se abren según tu porcentaje de victorias.
+• Çarli, Alta Sociedad y Fifty Cent: mesas superiores, para palabras de tres letras o más, que se abren según tu porcentaje de victorias.
 • Word 101 Mesa 1 y Mesa 2: un duelo de palabras para dos.
 • Práctica: aprende las reglas sin gastar fichas.
 

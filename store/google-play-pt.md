@@ -18,7 +18,7 @@ Gosta de rummy com peças? Agora viva a mesma emoção com letras! No Word Uzay 
 
 🎲 MESAS
 • Casa de chá: a mesa inicial; palavras de duas letras também valem.
-• Çarli, Sosyete e Fifty Cent: mesas superiores, para palavras de três letras ou mais, liberadas pela sua taxa de vitórias.
+• Çarli, Alta Sociedade e Fifty Cent: mesas superiores, para palavras de três letras ou mais, liberadas pela sua taxa de vitórias.
 • Word 101 Mesa 1 e Mesa 2: um duelo de palavras para dois.
 • Treino: aprenda as regras sem gastar fichas.
 

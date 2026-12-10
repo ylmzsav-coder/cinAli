@@ -18,7 +18,7 @@ Love rummy tile games? Now enjoy the same thrill with letters! In Word Uzay Okey
 
 🎲 TABLES
 • Tea House: the starter table; two-letter words count too.
-• Çarli, Sosyete and Fifty Cent: higher tables for three-letter words and up, opened by your win rate.
+• Çarli, High Society and Fifty Cent: higher tables for three-letter words and up, opened by your win rate.
 • Word 101 Table 1 and Table 2: a two-player word duel.
 • Practice table: learn the rules without spending chips.
 
