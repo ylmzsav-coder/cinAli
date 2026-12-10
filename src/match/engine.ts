@@ -114,7 +114,7 @@ export const BOT_MIN_TURNS = 16;
 
 /**
  * Erken bitirmeyi önler: bilgisayar ilk 4 tur dolmadan elini açacak taşı atmaz, onun yerine
- * dizisini bozan başka bir taş atar (Joker / ampul atılmaz). İnsan oyuncuya dokunmaz.
+ * dizisini bozan başka bir taş atar (Joker / yıldırım atılmaz). İnsan oyuncuya dokunmaz.
  */
 export function safeDiscard<F extends string>(s: CState<F>, id: number, complete: (rack: CTile<F>[]) => boolean): number {
   const p = s.players[s.current];

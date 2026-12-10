@@ -3,7 +3,7 @@
  *
  * - 14 figür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE),
  *   3 gök cismi (SUN, MOON, STAR) ve 3 uzay figürü (ASTRONAUT, ALIEN, SHUTTLE).
- * - Taşlar: 14 figürün her birinden COPIES taş ve 2 joker (BULB, yedi ışınlı ampul): 114 taş.
+ * - Taşlar: 14 figürün her birinden COPIES taş ve 2 joker (yıldırım ⚡; iç adı "bulb"): 114 taş.
  *   Joker eksik olan herhangi bir figürün yerine geçer.
  * - Per sayısı 14'tür. Herkese 14 taş dağıtılır (okeydeki gibi). İlk başlayan da önce desteden
  *   taş çeker, sonra atar. Dağıtılan elde en çok DEAL_DISTINCT farklı taş olur (eller tekrar içerir).
@@ -23,18 +23,18 @@ export type Sym = (typeof SYMBOLS)[number];
 /** Taş üzerindeki ad: İngilizce (Dünya: WORLD); Türkçede SYM_NAME_TR geçerlidir. */
 export const SYM_NAME: Record<Sym, string> = {
   mercury: "MERCURY", venus: "VENUS", world: "WORLD", mars: "MARS", jupiter: "JUPITER", saturn: "SATURN",
-  uranus: "URANUS", neptune: "NEPTUNE", sun: "SUN", moon: "MOON", star: "STAR", astronaut: "ASTRONAUT", alien: "ALIEN", shuttle: "SHUTTLE", bulb: "BULB",
+  uranus: "URANUS", neptune: "NEPTUNE", sun: "SUN", moon: "MOON", star: "STAR", astronaut: "ASTRONAUT", alien: "ALIEN", shuttle: "SHUTTLE", bulb: "LIGHTNING",
 };
 
 /** Türkçe oyunda Güneş, Ay, Yıldız, Astronot, Uzaylı ve Mekik Türkçe adlarıyla yazılır; gezegenler İngilizce kalır. */
-export const SYM_NAME_TR: Partial<Record<Sym, string>> = { sun: "GÜNEŞ", moon: "AY", star: "YILDIZ", astronaut: "ASTRONOT", alien: "UZAYLI", shuttle: "MEKİK", bulb: "AMPUL" };
+export const SYM_NAME_TR: Partial<Record<Sym, string>> = { sun: "GÜNEŞ", moon: "AY", star: "YILDIZ", astronaut: "ASTRONOT", alien: "UZAYLI", shuttle: "MEKİK", bulb: "YILDIRIM" };
 
 /** Taşın adı, dile göre (yalnızca Türkçede altı taş Türkçe). */
 export const symName = (s: Sym, lang: string) => (lang === "tr" && SYM_NAME_TR[s]) || SYM_NAME[s];
 
 /** Her figürden kaç taş. */
 export let COPIES = 8;
-/** Joker (ampul) sayısı. */
+/** Joker (yıldırım) sayısı. */
 export const JOKERS = 2;
 export const COUNT: Record<Sym, number> = Object.fromEntries(SYMBOLS.map((s) => [s, s === JOKER ? JOKERS : COPIES])) as Record<Sym, number>;
 /** Yalnızca ayar ölçümü için. */
@@ -90,7 +90,7 @@ function dealHand(deck: UTile[], n: number): UTile[] {
 /** Bilgisayar işine yarayan atılmış taşı bu olasılıkla alır (gerisinde desteden çeker). */
 export const BOT_TAKE = 0.5;
 
-/** Dizilen per sayısı: farklı figürler + joker (ampul) sayısı, en çok 14. */
+/** Dizilen per sayısı: farklı figürler + joker (yıldırım) sayısı, en çok 14. */
 export const distinctCount = (rack: UTile[]) =>
   Math.min(TARGET, new Set(rack.filter((x) => x.fig !== JOKER).map((x) => x.fig)).size + rack.filter((x) => x.fig === JOKER).length);
 

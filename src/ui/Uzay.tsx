@@ -1,5 +1,5 @@
 /**
- * Uzay: 8 gezegen + Güneş, Ay, Yıldız + Astronot, Uzaylı, Mekik (14 per) + Ampul (joker); 14 peri ilk dizen kazanır.
+ * Uzay: 8 gezegen + Güneş, Ay, Yıldız + Astronot, Uzaylı, Mekik (14 per) + Yıldırım (joker); 14 peri ilk dizen kazanır.
  * Masa, ıstaka, sürükle-bırak, süre ve ödeme ortak çek-at ekranındadır (MatchGame).
  */
 import { MatchGame, RACK_SLOTS, type Home, type TileProps, type Variant } from "./MatchGame";
@@ -22,7 +22,7 @@ export function SymTile({ tile, selected, onClick, small, paired, extra, onPoint
 
 const order = (x: UTile) => SYMBOLS.indexOf(x.fig as Sym);
 
-/** Istakayı dizer: önce her figürden birer taş (sırasıyla), sonra joker (ampul), sonra fazlalar. */
+/** Istakayı dizer: önce her figürden birer taş (sırasıyla), sonra joker (yıldırım), sonra fazlalar. */
 function sortRack(rack: UTile[]): UTile[] {
   const seen = new Set<string>();
   const first: UTile[] = [];
@@ -34,7 +34,7 @@ function sortRack(rack: UTile[]): UTile[] {
   return first.concat(extra);
 }
 
-/** Dizilenler: her farklı figürün bir taşı ve jokerler (ampul) çerçeveli. */
+/** Dizilenler: her farklı figürün bir taşı ve jokerler (yıldırım) çerçeveli. */
 function highlighted(rack: UTile[]): Set<number> {
   const seen = new Set<string>();
   const out = new Set<number>();
@@ -44,7 +44,7 @@ function highlighted(rack: UTile[]): Set<number> {
 
 /**
  * Gölgeli ıstaka (10 sütun × 2 sıra): solda 8 gezegen 4 üstte 4 altta; hemen yanlarında üstte Güneş, Ay, Yıldız;
- * altta Astronot, Uzaylı, Mekik. Sağdaki 6 boş yuva fazla taşlar ve joker (ampul) içindir;
+ * altta Astronot, Uzaylı, Mekik. Sağdaki 6 boş yuva fazla taşlar ve joker (yıldırım) içindir;
  * jokerin gölgesi yoktur, ilk boş yuvaya oturur.
  */
 const HOME_SLOTS: Record<string, number[]> = {

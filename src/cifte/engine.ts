@@ -2,7 +2,7 @@
  * Çiftetelli: 4 kişilik çift toplama oyunu (okey gibi çek-at), Uzay taşlarıyla.
  *
  * - 11 figür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE)
- *   ve 3 gök cismi (GÜNEŞ, AY, YILDIZ). Her figürden COPIES (12) taş ve 2 joker (AMPUL): 134 taş.
+ *   ve 3 gök cismi (GÜNEŞ, AY, YILDIZ). Her figürden COPIES (12) taş ve 2 joker (YILDIRIM): 134 taş.
  *   Joker eksik olan herhangi bir taşın yerine geçer.
  * - Herkese 11 taş dağıtılır; ilk başlayan da (Uzay'daki gibi) önce desteden taş çeker.
  *   Dağıtılan elde bir figürden en çok iki taş olur.
@@ -21,7 +21,7 @@ export type CSym = (typeof CSYMBOLS)[number] & Sym;
 
 /** Her figürden kaç taş. */
 export let COPIES = 12;
-/** Joker (ampul) sayısı. */
+/** Joker (yıldırım) sayısı. */
 export const JOKERS = 2;
 export const COUNT = (s: CSym) => (s === JOKER ? JOKERS : COPIES);
 /** Yalnızca ayar ölçümü için. */

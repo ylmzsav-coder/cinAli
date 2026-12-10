@@ -1,5 +1,5 @@
 /**
- * Çiftetelli: Uzay taşlarıyla çift toplama oyunu. 8 gezegen + Güneş, Ay, Yıldız (11 figür) + Ampul (joker);
+ * Çiftetelli: Uzay taşlarıyla çift toplama oyunu. 8 gezegen + Güneş, Ay, Yıldız (11 figür) + Yıldırım (joker);
  * 22 taşla 11 çifti ilk dizen kazanır. Masa, ıstaka, sürükle-bırak, süre ve ödeme ortak çek-at ekranındadır (MatchGame).
  */
 import { MatchGame, type Home, type Variant } from "./MatchGame";
@@ -11,7 +11,7 @@ import type { Settings } from "../storage";
 const JOKER = "bulb";
 const order = (x: CfTile) => CSYMBOLS.indexOf(x.fig as CSym);
 
-/** Istakayı dizer: önce her figürün ilk iki taşı (sırasıyla), sonra joker (ampul), sonra fazlalar. */
+/** Istakayı dizer: önce her figürün ilk iki taşı (sırasıyla), sonra joker (yıldırım), sonra fazlalar. */
 function sortRack(rack: CfTile[]): CfTile[] {
   const n = new Map<string, number>();
   const first: CfTile[] = [];
@@ -23,7 +23,7 @@ function sortRack(rack: CfTile[]): CfTile[] {
   return first.concat(extra);
 }
 
-/** Çerçeveli taşlar: her figürün yuvasındaki taşlar (tek ya da çift, en çok 2) ve jokerler (ampul). */
+/** Çerçeveli taşlar: her figürün yuvasındaki taşlar (tek ya da çift, en çok 2) ve jokerler (yıldırım). */
 function highlighted(rack: CfTile[]): Set<number> {
   const by = new Map<string, CfTile[]>();
   for (const x of rack) by.set(x.fig!, [...(by.get(x.fig!) ?? []), x]);

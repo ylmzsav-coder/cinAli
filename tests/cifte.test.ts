@@ -5,7 +5,7 @@ const T = (id: number, fig: string) => ({ id, fig }) as CfTile;
 const full = () => FIGS.flatMap((f, i) => [T(i * 2, f), T(i * 2 + 1, f)]);
 
 describe("Çiftetelli", () => {
-  it("11 figür × 12 taş + 2 ampul = 134 taş", () => {
+  it("11 figür × 12 taş + 2 yıldırım = 134 taş", () => {
     const s = createSet();
     expect(FIGS.length).toBe(11);
     expect(COPIES).toBe(12);
@@ -49,7 +49,7 @@ describe("Çiftetelli", () => {
     expect(isComplete(r2)).toBe(false);
     expect(pairCount(r2)).toBe(10);
   });
-  it("bilgisayar fazlalığı atar, ampulü tutar; işine yarayan taşı tanır", () => {
+  it("bilgisayar fazlalığı atar, yıldırımı tutar; işine yarayan taşı tanır", () => {
     const g = newCifte(["a", "b", "c", "d"], [true, true, true, true], 7);
     const rack = [...full().slice(2), T(90, "sun"), T(91, "bulb"), T(92, "mercury")];
     g.players[g.current].rack = rack;

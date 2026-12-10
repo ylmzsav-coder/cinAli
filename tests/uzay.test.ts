@@ -5,7 +5,7 @@ import { COUNT, HAND, SETS, SYMBOLS, SYM_NAME, symName, botStep, createSet, disc
 const tiles = (syms: (typeof SYMBOLS)[number][]): UTile[] => syms.map((fig, id) => ({ id, fig }));
 
 describe("Uzay", () => {
-  it("114 taş: 14 figürden 8'er ve 2 joker (ampul); herkese 14; ilk başlayan önce taş çeker", () => {
+  it("114 taş: 14 figürden 8'er ve 2 joker (yıldırım); herkese 14; ilk başlayan önce taş çeker", () => {
     const set = createSet();
     expect(set.length).toBe(114);
     expect(SYMBOLS.length).toBe(15);
@@ -39,11 +39,11 @@ describe("Uzay", () => {
     expect(symName("shuttle", "tr")).toBe("MEKİK");
     expect(symName("world", "tr")).toBe("WORLD");
     expect(symName("alien", "en")).toBe("ALIEN");
-    expect(symName("bulb", "tr")).toBe("AMPUL");
-    expect(SYM_NAME.bulb).toBe("BULB");
+    expect(symName("bulb", "tr")).toBe("YILDIRIM");
+    expect(SYM_NAME.bulb).toBe("LIGHTNING");
   });
 
-  it("per sayısı 14; ampul joker olarak eksik figürün yerine geçer; Astronot joker değil", () => {
+  it("per sayısı 14; yıldırım joker olarak eksik figürün yerine geçer; Astronot joker değil", () => {
     expect(SETS.length).toBe(14);
     expect(HAND).toBe(14);
     expect(isComplete(tiles([...SETS]))).toBe(true);
