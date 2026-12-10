@@ -1085,7 +1085,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   };
 
   return (
-    <div className={`game okey ${draggingTile ? "dragging" : ""}`}>
+    <div className={`game okey ${duo ? "duo" : "quad"} ${draggingTile ? "dragging" : ""}`}>
       {tutorial && <Tutorial onDone={() => { setTutorial(false); setTimer({ key: turnKey, at: Date.now() + turnSeconds * 1000 }); }} />}
       {shower && <ChipShower target={winKumbara ? ".win-target .kumbara-icon" : ".win-target"} onDone={() => setShower(false)} />}
       {idleWarn && (
