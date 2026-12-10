@@ -208,6 +208,8 @@ const en: Messages = {
   wordNumAlphaPh: "Type a word…",
   wordNumAlphaNote: "Each letter is written as its position in the Turkish alphabet (A 1, B 2 … I 11, İ 12 … Z 29). The digits of the numbers are added one by one and reduced to a single digit.",
   wordNumAlphaDigits: "Digit sum",
+  wordNumTextCopied: "The text was copied too: on Facebook, long-press the post box and tap Paste.",
+  wordNumCardSaved: "The card image was downloaded; the text was copied too.",
   strokeHowTitle: "How to count? Example: ET",
   strokeHowText: "Every line or curve you draw without lifting the pen counts as 1 stroke. Lines are counted separately even where they touch.",
   strokeApart: "Piece by piece",

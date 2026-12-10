@@ -209,6 +209,8 @@ const tr = {
   wordNumAlphaPh: "Bir kelime yaz…",
   wordNumAlphaNote: "Her harf Türk alfabesindeki sırasıyla yazılır (A 1, B 2 … I 11, İ 12 … Z 29). Sayıların rakamları tek tek toplanır, sonuç tek basamağa indirilir.",
   wordNumAlphaDigits: "Rakamlar toplamı",
+  wordNumTextCopied: "Yazı da kopyalandı: Facebook'ta gönderi kutusuna basılı tutup Yapıştır diyebilirsiniz.",
+  wordNumCardSaved: "Kart resmi indirildi; yazı da kopyalandı.",
   strokeHowTitle: "Nasıl sayılır? Örnek: ET",
   strokeHowText: "Kalemi kâğıttan kaldırmadan çizdiğin her düz çizgi ya da kavis 1 hareket sayılır. Çizgiler birbirine değse de ayrı ayrı sayılır.",
   strokeApart: "Parça parça",

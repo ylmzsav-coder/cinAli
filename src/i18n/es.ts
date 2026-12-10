@@ -208,6 +208,8 @@ const es: Messages = {
   wordNumAlphaPh: "Escribe una palabra…",
   wordNumAlphaNote: "Cada letra se escribe con su posición en el alfabeto turco (A 1, B 2 … I 11, İ 12 … Z 29). Las cifras se suman una a una y se reducen a un solo dígito.",
   wordNumAlphaDigits: "Suma de cifras",
+  wordNumTextCopied: "El texto también se copió: en Facebook, mantén pulsado el cuadro de publicación y elige Pegar.",
+  wordNumCardSaved: "La imagen de la tarjeta se descargó; el texto también se copió.",
   strokeHowTitle: "¿Cómo se cuenta? Ejemplo: ET",
   strokeHowText: "Cada línea o curva que trazas sin levantar el lápiz cuenta como 1 trazo. Las líneas se cuentan por separado aunque se toquen.",
   strokeApart: "Pieza a pieza",

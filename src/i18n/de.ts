@@ -208,6 +208,8 @@ const de: Messages = {
   wordNumAlphaPh: "Wort eingeben…",
   wordNumAlphaNote: "Jeder Buchstabe wird als seine Stelle im türkischen Alphabet geschrieben (A 1, B 2 … I 11, İ 12 … Z 29). Die Ziffern werden einzeln addiert und auf eine Stelle reduziert.",
   wordNumAlphaDigits: "Ziffernsumme",
+  wordNumTextCopied: "Der Text wurde auch kopiert: In Facebook das Beitragsfeld lange drücken und Einfügen wählen.",
+  wordNumCardSaved: "Das Kartenbild wurde heruntergeladen; der Text wurde auch kopiert.",
   strokeHowTitle: "Wie wird gezählt? Beispiel: ET",
   strokeHowText: "Jede Linie oder Kurve, die du ohne Absetzen ziehst, zählt als 1 Strich. Linien zählen einzeln, auch wo sie sich berühren.",
   strokeApart: "Stück für Stück",

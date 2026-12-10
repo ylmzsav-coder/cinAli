@@ -6,6 +6,7 @@ import { Share } from "@capacitor/share";
 import { BIRD16_WORDS, BIRD17_WORDS, ENERGY_WORDS, FISH_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, LIGHT_WORDS, SEA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo, StrokeExtras } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
+import { shareCard, type CardData } from "./shareCard";
 
 /** Kayıtlı listeler: kök değeri 7 ve 8 olan bütün sözlük kelimeleri (tools/kok7.ts üretir). */
 const rootCache = new Map<number, Promise<{ total: number; words: string[] }>>();
@@ -141,13 +142,17 @@ function stepsText(n: number): string {
   return out;
 }
 
-/** Sonucu paylaş: kelimenin hesabı, toplam ve kök değeri; telefonda paylaşım menüsü, olmazsa panoya kopyalanır. */
-function ResultShare({ text }: { text: string }) {
-  const [copied, setCopied] = useState(false);
+/** Sonucu paylaş: ekrandaki kart resim olarak paylaşılır; yazı da panoya kopyalanır (Facebook hazır yazıyı almaz). */
+function ResultShare({ text, card }: { text: string; card: Omit<CardData, "totalLabel" | "rootLabel" | "footer"> }) {
+  const [note, setNote] = useState<"" | "shared" | "saved">("");
+  const go = async () => {
+    const r = await shareCard({ ...card, totalLabel: t("wordNumTotal"), rootLabel: t("wordNumRoot"), footer: "Word Uzay Okey · ylmzsav-coder.github.io/cinAli" }, text, t("wordNumShare"));
+    if (r !== "cancel") setNote(r);
+  };
   return (
     <div className="wordnum-result-share">
-      <button type="button" className="wordnum-share-btn" onClick={async () => { if ((await shareText(text)) === "copied") setCopied(true); }}>📤 {t("wordNumShare")}</button>
-      {copied && <span className="muted small" role="status">✅ {t("copied")}</span>}
+      <button type="button" className="wordnum-share-btn" onClick={() => void go()}>📤 {t("wordNumShare")}</button>
+      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
     </div>
   );
 }
@@ -187,7 +192,8 @@ function Breakdown({ word, share = false }: { word: string; share?: boolean }) {
         {r.parts.join(" + ")} = <b>{r.total}</b><RootSteps n={r.total} />
       </p>
       <RootCounter total={r.total} root={r.root} />
-      {share && <ResultShare text={resultShareText(t("wordNumTitle"), r.letters.join(""), r.parts.join(" + "), r.total, r.root)} />}
+      {share && <ResultShare text={resultShareText(t("wordNumTitle"), r.letters.join(""), r.parts.join(" + "), r.total, r.root)}
+        card={{ title: `🔢 ${t("wordNumTitle")}`, letters: r.letters, subs: r.parts, line: `${r.parts.join(" + ")} = ${r.total}${stepsText(r.total)}`, total: r.total, root: r.root }} />}
     </>
   );
 }
@@ -459,7 +465,8 @@ function AlphaCalc() {
             {r.digits.join(" + ")} = <b>{r.total}</b><RootSteps n={r.total} />
           </p>
           <RootCounter total={r.total} root={r.root} />
-          <ResultShare text={resultShareText(t("wordNumAlphaTitle"), r.letters.join(""), r.letters.map((l, i) => `${l} ${r.nums[i]}`).join(" · ") + " → " + r.digits.join(" + "), r.total, r.root)} />
+          <ResultShare text={resultShareText(t("wordNumAlphaTitle"), r.letters.join(""), r.letters.map((l, i) => `${l} ${r.nums[i]}`).join(" · ") + " → " + r.digits.join(" + "), r.total, r.root)}
+            card={{ title: `🔢 ${t("wordNumAlphaTitle")}`, letters: r.letters, subs: r.nums, line: `${r.digits.join(" + ")} = ${r.total}${stepsText(r.total)}`, total: r.total, root: r.root }} />
         </div>
       )}
       <p className="muted small wordnum-note">{t("wordNumAlphaNote")}</p>

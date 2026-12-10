@@ -208,6 +208,8 @@ const fr: Messages = {
   wordNumAlphaPh: "Écris un mot…",
   wordNumAlphaNote: "Chaque lettre est remplacée par son rang dans l'alphabet turc (A 1, B 2 … I 11, İ 12 … Z 29). Les chiffres sont additionnés un à un, puis réduits à un seul chiffre.",
   wordNumAlphaDigits: "Somme des chiffres",
+  wordNumTextCopied: "Le texte a aussi été copié : sur Facebook, appuie longuement sur la zone de publication et choisis Coller.",
+  wordNumCardSaved: "L'image de la carte a été téléchargée ; le texte a aussi été copié.",
   strokeHowTitle: "Comment compter ? Exemple : ET",
   strokeHowText: "Chaque trait ou courbe tracé sans lever le stylo compte pour 1. Les traits comptent séparément, même là où ils se touchent.",
   strokeApart: "Trait par trait",
