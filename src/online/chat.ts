@@ -23,6 +23,8 @@ export interface ChatEvent {
   id: string;
   /** Serbest yazışma (yalnızca arkadaş masaları; sunucuda süzülmüş). */
   text?: string;
+  /** Kişiye özel mesaj: alıcının görünümdeki sırası (yalnızca gönderen ve alıcı görür). */
+  to?: number;
   at: number;
 }
 

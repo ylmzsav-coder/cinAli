@@ -110,8 +110,10 @@ export interface RemoteControl {
 export interface ChatChannel {
   events: ChatEvent[];
   send(kind: "msg" | "emoji", id: string): Promise<unknown>;
-  /** Serbest yazışma (yalnızca arkadaş masalarında verilir). */
-  sendText?: (text: string) => Promise<SendTextResult>;
+  /** Serbest yazışma (yalnızca arkadaş masalarında verilir); to verilirse yalnızca o koltuktaki oyuncuya (özel). */
+  sendText?: (text: string, to?: number) => Promise<SendTextResult>;
+  /** Özel mesaj gönderilebilecek koltuklar (gerçek oyuncular). */
+  canWhisper?: (seat: number) => boolean;
 }
 
 /** Oyuncu kartına dokununca: sustur / şikâyet et (yalnızca gerçek oyuncular). */
@@ -326,28 +328,35 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     const e = liveBubbles.filter((x) => x.seat === seat).sort((a, b) => b.at - a.at)[0];
     if (!e) return null;
     return (
-      <span key={e.at} className={`bubble ${e.kind === "emoji" ? "bubble-emoji" : ""} ${e.kind === "text" ? "bubble-text" : ""}`} role="status">
+      <span key={e.at} className={`bubble ${e.kind === "emoji" ? "bubble-emoji" : ""} ${e.kind === "text" ? "bubble-text" : ""} ${e.to !== undefined ? "bubble-priv" : ""}`} role="status">
+        {e.to !== undefined && <span className="bubble-lock">🔒{e.seat === ME ? ` → ${state.players[e.to]?.name ?? ""}:` : ""} </span>}
         {e.kind === "emoji" ? e.id : e.kind === "text" ? e.text : e.kind === "gift" ? <>🎁 <GiftIcon id={e.id} size="1.4em" /> → {e.text ?? ""}</> : <>{t(`chat_${e.id}` as "chat_hello")}{HELLO_MESSAGES.includes(e.id as ChatMessageId) && <> <HelloFace /></>}</>}
       </span>
     );
   };
   const [draft, setDraft] = useState("");
+  /** Yazılı sohbette alıcı: null = ortaya (herkes), sayı = yalnızca o koltuktaki oyuncu (özel) */
+  const [chatTo, setChatTo] = useState<number | null>(null);
+  const whisperSeats = state.players.map((_, i) => i).filter((i) => i !== ME && (chat ? !!chat.canWhisper?.(i) : true));
+  const chatTarget = chatTo !== null && whisperSeats.includes(chatTo) ? chatTo : null;
   const [chatNote, setChatNote] = useState<string | null>(null);
   const sendText = async () => {
     const text = draft.trim();
     if (!text || !chatRoom) return;
     if (!chat?.sendText) {
       // Cihazda (bilgisayara karşı) sohbetli oda: mesaj yerel, bilgisayar bazen emojiyle cevap verir
-      setLocalChat((prev) => [...prev.slice(-20), { seat: ME, kind: "text", id: "", text, at: Date.now() }]);
+      const to = chatTarget ?? undefined;
+      setLocalChat((prev) => [...prev.slice(-20), { seat: ME, kind: "text", id: "", text, to, at: Date.now() }]);
       setDraft("");
       if (Math.random() < 0.5) {
         const reply = ["👍", "😂", "😮", "🔥"][Math.floor(Math.random() * 4)];
-        setTimeout(() => setLocalChat((prev) => [...prev.slice(-20), { seat: 1, kind: "emoji", id: reply, at: Date.now() }]), 1200);
+        // Özel mesaja yalnızca alıcı, yine özel olarak cevap verir
+        setTimeout(() => setLocalChat((prev) => [...prev.slice(-20), { seat: to ?? 1, kind: "emoji", id: reply, ...(to !== undefined ? { to: ME } : {}), at: Date.now() }]), 1200);
       }
       return;
     }
     try {
-      const res = await chat.sendText(text);
+      const res = await chat.sendText(text, chatTarget ?? undefined);
       if (res.ok) {
         setDraft("");
         setChatNote(null);
@@ -1240,13 +1249,27 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   {textHistory.length > 0 && (
                     <ul className="chat-history">
                       {textHistory.map((e) => (
-                        <li key={`${e.at}-${e.seat}`}><b>{state.players[e.seat]?.name}:</b> {e.text}</li>
+                        <li key={`${e.at}-${e.seat}`} className={e.to !== undefined ? "priv" : undefined}
+                          onClick={e.to !== undefined && e.seat !== ME ? () => setChatTo(e.seat) : undefined}>
+                          {e.to !== undefined ? <b>🔒 {state.players[e.seat]?.name} → {state.players[e.to]?.name}:</b> : <b>{state.players[e.seat]?.name}:</b>} {e.text}
+                        </li>
                       ))}
                     </ul>
                   )}
-                  <form className="chat-input" onSubmit={(e) => { e.preventDefault(); void sendText(); }}>
+                  {/* Kime: ortaya (herkes görür) ya da tek oyuncuya özel (yalnızca o görür) */}
+                  {whisperSeats.length > 0 && (
+                    <div className="chat-to" role="radiogroup" aria-label={t("chatTo")}>
+                      <span className="chat-to-label">{t("chatTo")}</span>
+                      <button type="button" role="radio" aria-checked={chatTarget === null} className={chatTarget === null ? "on" : ""} onClick={() => setChatTo(null)}>🌐 {t("chatToAll")}</button>
+                      {whisperSeats.map((i) => (
+                        <button type="button" role="radio" key={i} aria-checked={chatTarget === i} className={`priv ${chatTarget === i ? "on" : ""}`} onClick={() => setChatTo(i)}>🔒 {state.players[i]?.name}</button>
+                      ))}
+                    </div>
+                  )}
+                  <form className={`chat-input ${chatTarget !== null ? "priv" : ""}`} onSubmit={(e) => { e.preventDefault(); void sendText(); }}>
                     <input value={draft} maxLength={MAX_TEXT} onChange={(e) => setDraft(e.target.value)}
-                      placeholder={t("textPlaceholder")} aria-label={t("textPlaceholder")} enterKeyHint="send" />
+                      placeholder={chatTarget !== null ? t("textPlaceholderTo", { name: state.players[chatTarget]?.name ?? "" }) : t("textPlaceholder")}
+                      aria-label={t("textPlaceholder")} enterKeyHint="send" />
                     <button type="submit" className="primary" disabled={!draft.trim()}>{t("send")}</button>
                   </form>
                   {chatNote && <div className="chat-note" role="alert">{chatNote}</div>}

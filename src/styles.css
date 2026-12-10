@@ -2801,3 +2801,15 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .okey.quad .side-controls > .rack-discard { grid-column: 2 !important; grid-row: 1 !important; flex-direction: column; gap: 4px; }
 .okey.quad .side-controls > .deck .deck-word { font-size: clamp(0.6rem, 1.4vw, 0.95rem); }
 .okey.quad .side-controls > .deck .deck-word.deck-sub { font-size: clamp(0.55rem, 1.25vw, 0.85rem); }
+/* Yazılı sohbet: ortaya ya da kişiye özel (🔒) */
+.okey .chat-panel .chat-to { order: -1; }
+.okey .chat-panel > * { flex-shrink: 0; }
+.chat-to { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 6px 0 4px; }
+.chat-to-label { font-size: 0.8rem; font-weight: 800; color: var(--muted); }
+.chat-to button { padding: 3px 9px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, 0.3); background: rgba(0, 0, 0, 0.25); color: #fff; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+.chat-to button.on { background: #ffd54f; border-color: #ffd54f; color: #3e2723; }
+.chat-to button.priv.on { background: #ce93d8; border-color: #ce93d8; color: #2a0a33; }
+.chat-input.priv input { border-color: #ce93d8; box-shadow: 0 0 0 2px rgba(206, 147, 216, 0.45); }
+.chat-history li.priv { color: #e1bee7; cursor: pointer; }
+.bubble.bubble-priv { background: #f3e5f5; border: 2px solid #ab47bc; color: #2a0a33; }
+.bubble .bubble-lock { font-weight: 800; }

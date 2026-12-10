@@ -62,6 +62,12 @@ service cloud.firestore {
                  "👋", "👌", "✌️", "🙏"]));
         allow update, delete: if false;
       }
+      // Kişiye özel yazışma: yalnızca sunucu yazar (küfür/yasa dışı içerik süzgecinden geçer);
+      // yalnızca gönderen ve alıcı okur (pair = [gönderen, alıcı]). Masadaki diğer oyuncular göremez.
+      match /dm/{msgId} {
+        allow read: if request.auth != null && request.auth.uid in resource.data.pair;
+        allow write: if false;
+      }
       // Sesli sohbet (Sosyete): bağlantı kurmak için teklif/cevap (SDP) ve ağ adayları (ICE).
       // Ses Firestore'dan geçmez (oyuncular arasında doğrudan). Yalnızca bu masalarda, masadaki
       // oyuncular okur; herkes yalnızca kendi belgelerini yazar.

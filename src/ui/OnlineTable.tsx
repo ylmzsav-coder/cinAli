@@ -1,4 +1,4 @@
-import { addDoc, collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp } from "firebase/firestore";
+import { addDoc, collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, where } from "firebase/firestore";
 import { EmptySeat, InviteSeat, shareInvite } from "./Lobby";
 import { type FriendStatus, friendsStatus, inviteFriend, sendFriendRequest, blockPlayer, blockedList, unblockPlayer } from "../online/social";
 import { Avatar } from "./Profile";
@@ -81,6 +81,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
   const [error, setError] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
   const [chatRaw, setChatRaw] = useState<RawChat[]>([]);
+  const [dmRaw, setDmRaw] = useState<(RawChat & { to: string })[]>([]);
   const [muted, setMuted] = useState<Set<string>>(loadMuted);
   // Engellenen oyuncular (sunucuda): mesajları susturulanlar gibi gizlenir
   const [blocked, setBlocked] = useState<Set<string>>(new Set());
@@ -138,10 +139,23 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
         ),
       (e) => console.warn("chat listener", e.code, e.message),
     );
+    // Kişiye özel mesajlar: yalnızca bizim gönderdiğimiz ya da bize gelenler (kural: pair içinde olmak)
+    const off4 = onSnapshot(
+      query(collection(db, "tables", tableId, "dm"), where("pair", "array-contains", uid), orderBy("at", "desc"), limit(30)),
+      (s) =>
+        setDmRaw(
+          s.docs.map((d) => {
+            const x = d.data({ serverTimestamps: "estimate" });
+            return { uid: x.uid, to: x.to, kind: "text" as const, id: "", text: x.text, at: x.at?.toMillis?.() ?? Date.now() };
+          }),
+        ),
+      (e) => console.warn("dm listener", e.code, e.message),
+    );
     return () => {
       off1();
       off2();
       off3();
+      off4();
     };
   }, [tableId, uid]);
 
@@ -197,15 +211,25 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
       }
       events.push({ seat: (abs - rack.seat + n) % n, kind: m.kind, id: m.id, text: m.text, at: m.at });
     }
+    for (const m of dmRaw) {
+      if (muted.has(m.uid) || blocked.has(m.uid)) continue;
+      const n = doc_.seats.length;
+      const abs = doc_.seats.findIndex((s) => s.uid === m.uid);
+      const absTo = doc_.seats.findIndex((s) => s.uid === m.to);
+      if (abs < 0 || absTo < 0) continue;
+      events.push({ seat: (abs - rack.seat + n) % n, kind: "text", id: "", text: m.text, to: (absTo - rack.seat + n) % n, at: m.at });
+    }
+    const uidAtSeat = (seat: number) => doc_.seats[(seat + rack.seat) % doc_.seats.length]?.uid ?? null;
     return {
       events,
       send: (kind, id) => addDoc(collection(firestore(), "tables", tableId, "chat"), { uid, kind, id, at: serverTimestamp() }),
       // Oyuncular arası serbest yazışma: Sosyete ve Fifty Cent (küfür filtresi sunucuda); 18 yaş altına kapalı
       sendText: isTextChatType(doc_.type) && isAdult()
-        ? (text: string) => call<SendTextResult>("sendText", { tableId, text, uiLang: uiLang() })
+        ? (text: string, to?: number) => call<SendTextResult>("sendText", { tableId, text, uiLang: uiLang(), ...(to ? { to: uidAtSeat(to) } : {}) })
         : undefined,
+      canWhisper: (seat: number) => seat !== 0 && !!uidAtSeat(seat) && !blocked.has(uidAtSeat(seat) ?? ""),
     };
-  }, [chatRaw, tableId, uid, doc_, rack, muted, blocked]);
+  }, [chatRaw, dmRaw, tableId, uid, doc_, rack, muted, blocked]);
 
   // Oyuncu menüsü: görünümdeki koltuğu gerçek koltuğa çevirip uid bul
   const playerMenu: PlayerMenu | undefined = useMemo(() => {

@@ -17,6 +17,7 @@
  * moderation koleksiyonuna kaydedilir; 2. ihlalde 24 saat, 4. ihlalde 30 gün
  * sohbet yasağı gelir ve hesap yönetici incelemesine düşer.
  */
+import { blockedEither } from "./blocks";
 import { FieldValue, Timestamp } from "firebase-admin/firestore";
 import { onCall } from "firebase-functions/v2/https";
 import { LANGS } from "../../src/game/lang";
@@ -74,6 +75,8 @@ export const sendText = onCall(async (req) => {
   const tableId = String(req.data?.tableId ?? "");
   const text = String(req.data?.text ?? "").replace(/\s+/g, " ").trim();
   const uiLang = String(req.data?.uiLang ?? "");
+  // Kişiye özel mesaj: yalnızca gönderen ve alıcı görür (tables/{id}/dm); boşsa herkese (ortaya)
+  const to = String(req.data?.to ?? "");
   if (!text) fail("badRequest", {}, "invalid-argument");
   if ([...text].length > MAX_TEXT) fail("textTooLong", { n: MAX_TEXT }, "invalid-argument");
 
@@ -91,12 +94,15 @@ export const sendText = onCall(async (req) => {
     if (table && (table.uids as string[]).includes(uid)) await flagIllegal(uid, tableId, text, category, ip);
     fail("notAtTable", {}, "permission-denied");
   }
+  // Engelleyen ya da engellenen oyuncuya özel mesaj gönderilemez
+  if (to && (await blockedEither(uid, to))) fail("blocked", {}, "permission-denied");
   return db.runTransaction(async (t) => {
     const [tSnap, mSnap] = await Promise.all([t.get(tableRef), t.get(metaRef)]);
     const table = tSnap.data();
     if (!table || !(table.uids as string[]).includes(uid)) fail("notAtTable", {}, "permission-denied");
     // Oyuncular arası serbest yazışma: Sosyete ve Fifty Cent (küfür ve yasa dışı içerik filtreli).
     if (!isTextChatType(table.type as string)) fail("chatRoomOnly");
+    if (to && (to === uid || !(table!.uids as string[]).includes(to))) fail("notAtTable", {}, "permission-denied");
     const now = Date.now();
     const meta: ChatMeta = (mSnap.data() as ChatMeta) ?? { last: 0, windowStart: now, windowCount: 0, strikes: 0, mutedUntil: 0 };
     if (meta.mutedUntil > now) fail("chatMuted", { n: Math.ceil((meta.mutedUntil - now) / 60_000) }, "resource-exhausted");
@@ -121,11 +127,12 @@ export const sendText = onCall(async (req) => {
     meta.last = now;
     meta.windowCount += 1;
     t.set(metaRef, meta);
-    t.create(tableRef.collection("chat").doc(), { uid, kind: "text", id: "", text, at: FieldValue.serverTimestamp() });
+    if (to) t.create(tableRef.collection("dm").doc(), { uid, to, pair: [uid, to], kind: "text", id: "", text, at: FieldValue.serverTimestamp() });
+    else t.create(tableRef.collection("chat").doc(), { uid, kind: "text", id: "", text, at: FieldValue.serverTimestamp() });
     // Kalıcı sohbet kaydı: yalnızca sunucu ve yönetici okuyabilir (istemciye kapalı)
     const seat = ((table!.seats as { uid: string | null; name: string }[]) ?? []).find((x) => x.uid === uid);
     t.create(db.collection("chatLogs").doc(), {
-      uid, name: seat?.name ?? (user.name as string) ?? "?", tableId, tableType: table!.type, uids: table!.uids, text, ip,
+      uid, name: seat?.name ?? (user.name as string) ?? "?", tableId, tableType: table!.type, uids: table!.uids, text, ip, to: to || null,
       at: FieldValue.serverTimestamp(), expireAt: Timestamp.fromMillis(now + CHAT_LOG_DAYS * DAY),
     });
     return { ok: true };
@@ -143,6 +150,8 @@ export const reportPlayer = onCall(async (req) => {
   if (!table || !(table.uids as string[]).includes(uid)) fail("notAtTable", {}, "permission-denied");
   if (!target || target === uid) fail("badRequest", {}, "invalid-argument");
   const recent = await tableRef.collection("chat").orderBy("at", "desc").limit(30).get();
+  const dms = await tableRef.collection("dm").where("pair", "array-contains", uid).orderBy("at", "desc").limit(60).get();
+  const privateChat = dms.docs.map((d) => d.data()).filter((x) => x.uid === target || x.to === target).slice(0, 30);
   await db.collection("reports").add({
     reporter: uid,
     target,
@@ -154,6 +163,7 @@ export const reportPlayer = onCall(async (req) => {
       const x = d.data();
       return { uid: x.uid, kind: x.kind, id: x.id ?? "", text: x.text ?? "", at: x.at ?? null };
     }),
+    privateChat: privateChat.map((x) => ({ uid: x.uid, to: x.to, text: x.text ?? "", at: x.at ?? null })),
   });
   return { ok: true };
 });

@@ -49,7 +49,7 @@
       {
         "h": "5. Kimlerle paylaşıyoruz",
         "items": [
-          "Diğer oyuncular: oyuncu adın, profil harfin, masadaki puanların ve istatistiklerin masadaki oyunculara; çevrimiçi ve masada olma durumun arkadaşlarına görünür. Sosyete, Fifty Cent ve Word 101 Masa 2 mesajlarını yalnızca o masadaki oyuncular görür; Sosyete sesli sohbetini yalnızca o masada mikrofonunu açan oyuncular duyar.",
+          "Diğer oyuncular: oyuncu adın, profil harfin, masadaki puanların ve istatistiklerin masadaki oyunculara; çevrimiçi ve masada olma durumun arkadaşlarına görünür. Sosyete, Fifty Cent ve Word 101 Masa 2 mesajlarını yalnızca o masadaki oyuncular görür; kişiye özel (🔒) gönderdiğin mesajı yalnızca sen ve seçtiğin oyuncu görürsün (özel mesajlar da diğer mesajlar gibi filtrelenir ve kayıt altına alınır); Sosyete sesli sohbetini yalnızca o masada mikrofonunu açan oyuncular duyar.",
           "Hizmet sağlayıcılar: oyunun altyapısı Google Firebase (kimlik doğrulama, veritabanı ve sunucu işlevleri) üzerinde çalışır; satın almalar Google Play / App Store tarafından işlenir; Facebook ile giriş yaparsan giriş Facebook üzerinden yapılır. Bu şirketler verileri yalnızca hizmetlerini sunmak için ve kendi gizlilik politikalarına uygun olarak işler.",
           "Yetkili makamlar: mahkeme, savcılık veya yetkili kurumlardan usulüne uygun bir talep gelirse ilgili kayıtlar bu makamlarla paylaşılır.",
           "Bunlar dışında verilerini kimseyle paylaşmayız, satmayız veya kiralamayız."
@@ -162,7 +162,7 @@
       {
         "h": "5. Who we share it with",
         "items": [
-          "Other players: your player name, profile letter, scores and statistics are visible to players at your table; your online and at-table status is visible to your friends. High Society, Fifty Cent and Word 101 Table 2 messages are seen only by the players at that table; High Society voice chat is heard only by the players at that table who turn on their microphone.",
+          "Other players: your player name, profile letter, scores and statistics are visible to players at your table; your online and at-table status is visible to your friends. High Society, Fifty Cent and Word 101 Table 2 messages are seen only by the players at that table; a private (🔒) message is seen only by you and the player you choose (private messages are filtered and logged like all other messages); High Society voice chat is heard only by the players at that table who turn on their microphone.",
           "Service providers: the game runs on Google Firebase (authentication, database and server functions); purchases are processed by Google Play / the App Store; if you sign in with Facebook, sign-in happens through Facebook. These companies process data only to provide their services and under their own privacy policies.",
           "Authorities: if a court, prosecutor or competent authority makes a lawful request, the relevant records are shared with them.",
           "Apart from this we do not share, sell or rent your data to anyone."
