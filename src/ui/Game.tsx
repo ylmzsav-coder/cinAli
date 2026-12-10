@@ -1260,7 +1260,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         {/* Sağdaki oyuncu (attığınız taş ıstakanın yanındaki kutuda görünür) */}
         <aside className="side side-right">
           {!duo && renderOpp(1, true)}
-          {/* Ayşe'nin altında: deste (Çek) ve Eli Aç */}
+          {/* Ayşe'nin altında: deste (Çek) ve At (Eli Aç ıstakanın yanında) */}
           <div className="side-controls">
                 <button type="button" className={`deck ${nudgeDraw ? "nudge" : ""}`} disabled={!canDraw}
                   onClick={() => !suppressClickRef.current && drawDeck()}
@@ -1269,37 +1269,23 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   <span className="deck-stack" aria-hidden><span className="deck-count">{state.deck.length}</span></span>
                   <span className={`deck-word ${(duel ? t("duelDeck") : t("drawShort")).length > 5 ? "long" : ""}`}>{duel ? t("duelDeck") : t("drawShort")}</span>
                 </button>
-            <div className="rack-actions">
-              {duel ? (
-                <button type="button" className="primary duel-open" disabled={!canPlay || !validGroups.length} onClick={() => void layGroups()}>
-                  <span className="open-title">{t("duelOpen")}{groupTotal > 0 ? ` · ${groupTotal}` : ""}</span>
-                  {validGroups.length > 0 && (
-                    <span className="open-words">
-                      {validGroups.map((g) => <span key={g.ids.join("-")} className="open-word">{g.word}<small>{g.value}</small></span>)}
-                    </span>
-                  )}
-                </button>
-              ) : <>
-              {!me.opened && !handOver && (
-                <span className="group-total actions-total">
-                  {groupTotal > 0 && `${groupTotal} / ${openNeedOf(state)}`}
-                </span>
-              )}
-              {me.opened && selected.length >= 2 ? (
-                <button type="button" className="primary" onClick={laySelected}>{t("layWord")}</button>
+            {/* Düello: taş çektiyse (ya da çekebilecekken) At; çekmeden işlek/açma yaptıysa Bitir; deste bittiyse Pas */}
+            {duel && (state.turnPlays && !state.drew || !state.drew && !state.deck.length) ? (
+              <button type="button" className={`rack-discard duel-swap ${canPlay ? "ready" : ""}${canPlay && duelNoMove ? " pass-now" : ""}`} disabled={!canPlay} onClick={duelEndOrPass}>
+                <span className="rack-discard-arrow" aria-hidden>{state.turnPlays ? "✅" : "⏭"}</span>
+                <span className="rack-discard-word">{state.turnPlays ? t("duelEndTurn") : t("duelPass")}</span>
+              </button>
+            ) : (
+            <div className={`rack-discard ${(duel ? state.drew : draggingTile) && canPlay ? "ready" : ""} ${drag?.target === "discard" ? "over" : ""}`} data-drop="discard"
+              aria-label={t("yourDiscard")} onClick={() => (duel ? discardTapDuel() : canPlay && selected.length === 1 && discard())}>
+              {state.discards[ME].length ? (
+                <TileView tile={state.discards[ME][state.discards[ME].length - 1]} />
               ) : (
-                <button type="button" className="primary" disabled={me.opened ? !validGroups.length : groupTotal < openNeedOf(state)}
-                  onClick={() => void layGroups()}>
-                  <span className="open-title">{me.opened ? t("layWord") : t(groupTotal > 0 ? "openHand" : "openHandNeed", { total: groupTotal, need: openNeedOf(state) })}</span>
-                  {validGroups.length > 0 && (
-                    <span className="open-words">
-                      {validGroups.map((g) => <span key={g.ids.join("-")} className="open-word">{g.word}<small>{g.value}</small></span>)}
-                    </span>
-                  )}
-                </button>
+                <span className="rack-discard-arrow" aria-hidden>➜</span>
               )}
-              </>}
+              <span className="rack-discard-word">{t("discardShort")}</span>
             </div>
+            )}
           </div>
         </aside>
       </div>
@@ -1367,23 +1353,37 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               );
             })}
           </section>
-          {/* Düello: taş çektiyse (ya da çekebilecekken) At; çekmeden işlek/açma yaptıysa Bitir; deste bittiyse Pas */}
-          {duel && (state.turnPlays && !state.drew || !state.drew && !state.deck.length) ? (
-            <button type="button" className={`rack-discard duel-swap ${canPlay ? "ready" : ""}${canPlay && duelNoMove ? " pass-now" : ""}`} disabled={!canPlay} onClick={duelEndOrPass}>
-              <span className="rack-discard-arrow" aria-hidden>{state.turnPlays ? "✅" : "⏭"}</span>
-              <span className="rack-discard-word">{state.turnPlays ? t("duelEndTurn") : t("duelPass")}</span>
-            </button>
-          ) : (
-          <div className={`rack-discard ${(duel ? state.drew : draggingTile) && canPlay ? "ready" : ""} ${drag?.target === "discard" ? "over" : ""}`} data-drop="discard"
-            aria-label={t("yourDiscard")} onClick={() => (duel ? discardTapDuel() : canPlay && selected.length === 1 && discard())}>
-            {state.discards[ME].length ? (
-              <TileView tile={state.discards[ME][state.discards[ME].length - 1]} />
-            ) : (
-              <span className="rack-discard-arrow" aria-hidden>➜</span>
+          <div className="rack-actions">
+            {duel ? (
+              <button type="button" className="primary duel-open" disabled={!canPlay || !validGroups.length} onClick={() => void layGroups()}>
+                <span className="open-title">{t("duelOpen")}{groupTotal > 0 ? ` · ${groupTotal}` : ""}</span>
+                {validGroups.length > 0 && (
+                  <span className="open-words">
+                    {validGroups.map((g) => <span key={g.ids.join("-")} className="open-word">{g.word}<small>{g.value}</small></span>)}
+                  </span>
+                )}
+              </button>
+            ) : <>
+            {!me.opened && !handOver && (
+              <span className="group-total actions-total">
+                {groupTotal > 0 && `${groupTotal} / ${openNeedOf(state)}`}
+              </span>
             )}
-            <span className="rack-discard-word">{t("discardShort")}</span>
+            {me.opened && selected.length >= 2 ? (
+              <button type="button" className="primary" onClick={laySelected}>{t("layWord")}</button>
+            ) : (
+              <button type="button" className="primary" disabled={me.opened ? !validGroups.length : groupTotal < openNeedOf(state)}
+                onClick={() => void layGroups()}>
+                <span className="open-title">{me.opened ? t("layWord") : t(groupTotal > 0 ? "openHand" : "openHandNeed", { total: groupTotal, need: openNeedOf(state) })}</span>
+                {validGroups.length > 0 && (
+                  <span className="open-words">
+                    {validGroups.map((g) => <span key={g.ids.join("-")} className="open-word">{g.word}<small>{g.value}</small></span>)}
+                  </span>
+                )}
+              </button>
+            )}
+            </>}
           </div>
-          )}
         </div>
       </div>
 

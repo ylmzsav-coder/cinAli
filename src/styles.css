@@ -2765,3 +2765,22 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ref-invite-modal .invite-link { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 10px; border: 2px solid #ffd54f; font-size: 0.85rem; background: #fff; color: #222; }
 /* Word 101 simgesi: küçük okey taşında kırmızı W (düello kılıçlarının yerine) */
 .brand-tile.w101-ico { font-size: 0.9em; width: 1.25em; height: 1.5em; border-radius: 0.22em; box-shadow: 0 0.1em 0 var(--tile-shadow); line-height: 1; }
+/* Eli Aç ıstakanın yanında (ıstaka boyunda), At destenin yanında (Çek/Deste kutusu boyunda) */
+.okey .side-controls { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) !important; gap: 5px; }
+.okey .side-controls > .deck { grid-column: 1; grid-row: 1 / -1 !important; width: auto; min-height: 0; }
+.okey .side-controls > .rack-discard { grid-column: 2; grid-row: 1 / -1; width: auto; min-width: 0; min-height: 0; height: auto; padding: 2px; overflow: hidden; }
+.okey .side-controls > .rack-discard .tile { --tile-w: min(calc(var(--slot-w) * 0.85), 80%); }
+.okey .side-controls > .rack-discard .rack-discard-arrow { font-size: clamp(1.4rem, 4vw, 2.4rem); }
+.okey .rack-row > .rack-actions { width: var(--discard-w) !important; flex: none; height: 0; min-height: 100%; display: flex !important; flex-direction: column; gap: 4px; overflow: hidden; }
+.okey .rack-row > .rack-actions .actions-total { flex: none; margin: 0; text-align: center; font-size: 0.72rem; font-weight: 800; color: #fff; }
+.okey .rack-row > .rack-actions .actions-total:empty { display: none; }
+.okey .rack-row > .rack-actions > .primary,
+.okey .rack-row > .rack-actions > .primary:disabled {
+  flex: 1 1 auto; min-height: 0; width: 100%; height: auto; aspect-ratio: auto; margin: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; overflow: hidden;
+  border-radius: 12px; padding: 4px; font-size: clamp(0.8rem, 1.9vw, 1.05rem); font-weight: 900; line-height: 1.1; text-align: center;
+  background: radial-gradient(circle at 35% 28%, #ff8f87 0%, #ff3b30 38%, #e0201a 75%, #c4120c 100%);
+  color: #fff; text-shadow: 0 1px 1px rgba(0, 0, 0, 0.5); border: 3px solid #111; opacity: 1 !important; filter: saturate(1.25) !important;
+  box-shadow: inset 0 0 0 2px #000, inset 0 -3px 6px rgba(120, 0, 0, 0.35), 0 0 10px rgba(255, 59, 48, 0.55), 0 3px 6px rgba(0, 0, 0, 0.45);
+}
+.okey .rack-row > .rack-actions .open-words { display: none; }
