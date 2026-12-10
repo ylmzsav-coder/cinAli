@@ -262,7 +262,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {duel2Terms && <ChatTermsModal room="duel2" onAccept={() => { setDuel2Terms(false); onDuel2(); }} onClose={() => setDuel2Terms(false)} onRead={() => { setDuel2Terms(false); onTerms(); }} onPrivacy={() => { setDuel2Terms(false); onPrivacy(); }} onCommunity={() => { setDuel2Terms(false); onCommunity(); }} />}
           {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onJoin={onJoinInvite}
-            settings={settings} onSettings={onSettings} />}
+            settings={settings} onSettings={onSettings} onShop={onShop} />}
         </div>
         <div className="hub-right">
           {/* Ses / müzik / titreşim: sağ sütunun en üstünde, sağ köşede (menü düğmeleri bunun altında) */}

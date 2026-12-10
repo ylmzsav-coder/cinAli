@@ -2737,3 +2737,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .wordnum-result-share .wordnum-share-btn { min-height: 44px; padding: 8px 26px; font-size: 1.05rem; font-weight: 800; color: #fff; border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 12px; background: linear-gradient(180deg, #42a5f5, #1565c0); }
 .wordnum-stroke-box { margin: 6px 0 0; }
 .wordnum-stroke-box .wordnum-note { margin-bottom: 0; }
+/* Profil penceresi: sol altta Mağaza düğmesi */
+.profile-actions .profile-shop-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
+.profile-actions .profile-shop-btn .cart-ico { width: 1.35em; height: 1.35em; flex: none; }
+.modal.profile-modal.profile-detail > .profile-actions .profile-shop-btn { flex-direction: column; }

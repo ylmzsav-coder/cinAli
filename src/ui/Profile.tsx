@@ -1,3 +1,4 @@
+import { CartIcon } from "./CartIcon";
 import { appStoreUrl, openStoreReview, playUrl } from "../rate";
 import { loadSettings, saveSettings, type Settings } from "../storage";
 
@@ -10,7 +11,7 @@ import type { GameState } from "../game/engine";
 import { handWinsOf, totals } from "../game/engine";
 import { COLORS, type Tile } from "../game/tiles";
 import { errorText, formatNumber, t } from "../i18n";
-import { duelRate, loadDuelStats, loadStats, myChipsWon, myRate, winRate, type PlayerStats } from "../stats";
+import { duelRate, loadDuelStats, loadStats, myChipsWon, myRate, type PlayerStats } from "../stats";
 import { RateCard } from "./RateRing";
 import { Chips } from "./Chips";
 import { loadAccount } from "../account";
@@ -126,7 +127,7 @@ function StatsDetail({ s }: { s: PlayerStats }) {
 }
 
 /** Sizin profil kartınız: fotoğraf, başarı yüzdesi, özet ve ayrıntılı istatistikler. */
-export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, onSettings: onSettingsProp, standalone = false }: { name: string; onClose: () => void; onJoin?: (code: string) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean }) {
+export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onShop }: { name: string; onClose: () => void; onJoin?: (code: string) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void }) {
   // Oyun masasından açılınca ayarlar doğrudan kaydedilir ve uygulamaya olayla bildirilir
   const [localSettings, setLocalSettings] = useState<Settings>(() => settingsProp ?? loadSettings());
   const settings = settingsProp ?? (standalone ? localSettings : undefined);
@@ -136,20 +137,6 @@ export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, on
   const shown = (settings?.name ?? name) || t("defaultName");
   const photo = settings?.showPhoto === false ? null : loadPhoto();
   const [tab, setTab] = useState<"summary" | "detail" | "friends" | "gifts" | "settings">("summary");
-  const [msg, setMsg] = useState<string | null>(null);
-  const rate = winRate(s.gamesWon, s.gamesPlayed);
-  const share = async () => {
-    const text = t("shareStats", { name: shown, rate, wins: s.gamesWon, games: s.gamesPlayed });
-    try {
-      if (navigator.share) await navigator.share({ title: "Word Uzay Okey", text });
-      else {
-        await navigator.clipboard.writeText(text);
-        setMsg(t("copied"));
-      }
-    } catch {
-      /* paylaşım iptal edildi */
-    }
-  };
   return (
     <div className="modal-bg" onClick={onClose}>
       <div className={`modal profile-modal${tab === "detail" || tab === "settings" ? " profile-detail" : ""}`} onClick={(e) => e.stopPropagation()}>
@@ -188,9 +175,9 @@ export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, on
             <GamesBar s={s} />
           </div>
         )}
-        {msg && <div className="toast">{msg}</div>}
-        <div className={`profile-actions ${settings && onSettings ? "five" : "four"}`}>
-          <button type="button" onClick={share}>🔗 {t("share")}</button>
+        {/* Sol altta Mağaza (önceden Paylaş vardı); oyun içinde mağaza açılmaz, düğme gösterilmez */}
+        <div className={`profile-actions ${["three", "four", "five"][(onShop ? 1 : 0) + (settings && onSettings ? 1 : 0)]}`}>
+          {onShop && <button type="button" className="profile-shop-btn" onClick={() => { onClose(); onShop(); }}><CartIcon /> {t("shop")}</button>}
           {settings && onSettings && (
             <button type="button" className={tab === "settings" ? "primary" : ""} onClick={() => setTab(tab === "settings" ? "summary" : "settings")}>
               ⚙️ {tab === "settings" ? t("summary") : t("settingsTitle")}
