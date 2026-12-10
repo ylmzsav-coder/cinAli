@@ -810,7 +810,7 @@ button.big { width: 100%; max-width: 320px; padding: 14px; font-size: 1.1rem; }
 .tile-joker-j { position: absolute; font-weight: 900; color: #3a3a3a; line-height: 1; font-size: calc(var(--tile-w) * 0.3); pointer-events: none; }
 .tile-sm .tile-joker-j { font-size: calc(var(--tile-sm) * 0.3); }
 .tile-joker-j.top { left: 3px; top: 2px; }
-.tile-joker-j.bottom { right: 3px; bottom: 2px; transform: rotate(180deg); }
+.tile-joker-j.bottom { right: 3px; bottom: 2px; }
 
 /* Tek dokunuşla seçilen per: çerçeve */
 .rack-slot.grp-sel::before {
