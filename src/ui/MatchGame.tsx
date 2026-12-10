@@ -78,7 +78,7 @@ export interface Variant {
 /** Bilgisayar oyuncunun sırası gelince taş çekmeden önce düşünme süresi (ms). */
 export const botThinkMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Number(v); } catch { /* yok */ } return 3000; };
 
-export interface Home { ghosts: (string | null)[]; slotsFor: (fig: string) => number[]; /** Boş yuvada dikey yazı (i18n anahtarı), ör. Çiftetelli'nin "TAŞ / KOY" sütunu */ marks?: Record<number, string> }
+export interface Home { ghosts: (string | null)[]; slotsFor: (fig: string) => number[]; /** Boş yuvada dikey yazı (i18n anahtarı), ör. Çiftetelli'nin "TAŞ / KOY" sütunu */ marks?: Record<number, string>; /** Boş yuvada iki satır yatay yazı (i18n anahtarları), ör. Uzay'ın "TAŞ / KOY" yuvaları */ markLines?: Record<number, [string, string]> }
 
 /** Taşın oturacağı yuva: kendi gölgesi boşsa orası, değilse gölgesiz ilk boş yuva, o da yoksa ilk boş yuva. */
 export function homeIndex(layout: Slots, fig: string | null | undefined, home: Home): number {
@@ -528,6 +528,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
               <div key={i} data-slot={i} className={`ct-slot ${x ? "" : "empty"} ${dropSlot === i ? "target" : ""}`}
                 onClick={x ? undefined : () => onSlot(i)}>
                 {!x && !ghost && V.home?.marks?.[i] && <span className="ct-slot-mark" aria-hidden="true">{[...t(V.home.marks[i] as never)].map((c, k) => <span key={k}>{c}</span>)}</span>}
+                {!x && !ghost && V.home?.markLines?.[i] && <span className="ct-slot-mark ct-slot-lines" aria-hidden="true">{V.home.markLines[i].map((k) => <span key={k}>{t(k as never)}</span>)}</span>}
                 {ghost && <span className="ct-slot-ghost" aria-hidden="true"><Tile tile={{ id: -1 - i, fig: ghost } as AnyTile} extra="ghost" /></span>}
                 {x && <Tile key={x.id} tile={x} paired={paired.has(x.id)} selected={selected === x.id}
                   extra={`${x.id === newId ? "new" : ""} ${dragging?.kind === "tile" && dragging.id === x.id ? "dragged" : ""}`}

@@ -56,6 +56,7 @@ const HOME_SLOTS: Record<string, number[]> = {
 export const UZAY_HOME: Home = {
   ghosts: Array.from({ length: RACK_SLOTS }, (_, i) => Object.keys(HOME_SLOTS).find((k) => HOME_SLOTS[k][0] === i) ?? null),
   slotsFor: (fig) => HOME_SLOTS[fig] ?? [],
+  markLines: Object.fromEntries([7, 8, 9, 17, 18, 19].map((i) => [i, ["cfDropTop", "cfDropBottom"]])),
 };
 
 type S = Variant["newGame"] extends (...a: never[]) => infer R ? R : never;

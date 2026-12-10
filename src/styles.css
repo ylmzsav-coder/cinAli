@@ -2685,3 +2685,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .duel-hub .w101-name .w101-num { display: inline-flex; margin-left: 0.3em; line-height: 1; }
 /* WORD 101 taşları bütün olarak düğmenin ortasında */
 .hub .duel-hub .w101-name .w101-num { position: static; transform: none; vertical-align: middle; }
+/* Uzay: boş yuvalarda iki satır "TAŞ / KOY" */
+.ct-slot-mark.ct-slot-lines { gap: 0.15em; letter-spacing: 0.04em; }
