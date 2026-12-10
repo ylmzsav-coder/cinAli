@@ -1,4 +1,4 @@
-// Kelime Düellosu (sürüm 2): 76 taşlık deste, 19/20 dağıtım, önce çek, açılana taş gelmez, kalan taşlar düşülür.
+// Kelime Düellosu (sürüm 2): 80 taşlık deste, 19/20 dağıtım, önce çek, açılana taş gelmez, kalan taşlar düşülür.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { Dictionary } from "../src/game/dictionary";
@@ -9,7 +9,7 @@ import * as duelMod from "../src/game/duel";
 
 setGameLang("tr");
 const dict = Dictionary.fromText(readFileSync("public/dict/tr.txt", "utf-8"));
-const TOTAL = 76;
+const TOTAL = 80;
 const count = (s: GameState) => s.deck.length + s.players.reduce((n, p) => n + p.rack.length, 0) + s.table.reduce((n, w) => n + w.tiles.length, 0) + s.discards.reduce((n, d) => n + d.length, 0);
 
 /** Sıradaki oyuncunun ıstakasına verilen harfleri desteden koyar (taş çekmiş sayılır). */
@@ -35,11 +35,11 @@ function withRack(s: GameState, letters: string[], size = DUEL_DEAL): GameState 
 }
 
 describe("Word 101", () => {
-  it("düello destesi: 74 harf + 2 joker = 76, C yok; herkese 19, başlayana 20", () => {
+  it("düello destesi: 78 harf + 2 joker = 80, 2 C; herkese 19, başlayana 20", () => {
     const set = createDuelTileSet();
     expect(set.length).toBe(TOTAL);
     expect(set.filter((t) => t.letter === null).length).toBe(2);
-    expect(set.some((t) => t.letter === "C")).toBe(false);
+    expect(set.filter((t) => t.letter === "C").length).toBe(2);
     for (const [L, n] of Object.entries(DUEL_TILE_COUNTS_TR)) expect(set.filter((t) => t.letter === L).length, L).toBe(n);
     expect(new Set(set.map((t) => t.id)).size).toBe(TOTAL);
     const s = newDuel(["A", "B"], [false, true], 5);
