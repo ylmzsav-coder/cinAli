@@ -66,7 +66,7 @@ function GLetter({ apart }: { apart: boolean }) {
 }
 
 /** Kavisli harfler: her hareket bir SVG yolu; parça parça halde yollar sağa kaydırılır. Rozet konumları yol başına. */
-interface PathStroke { d: string; apartDx: number; badge: [number, number] }
+interface PathStroke { d: string; apartDx: number; apartDy?: number; badge: [number, number] }
 const P_STROKES: PathStroke[] = [
   { d: "M 12 8 L 12 72", apartDx: -6, badge: [6, 56] },
   { d: "M 12 8 L 32 8 A 16 16 0 0 1 32 40 L 12 40", apartDx: 8, badge: [48, 24] },
@@ -76,11 +76,19 @@ const B_STROKES: PathStroke[] = [
   { d: "M 12 8 L 30 8 A 15 16 0 0 1 30 40 L 12 40", apartDx: 8, badge: [45, 24] },
   { d: "M 12 40 L 34 40 A 16 16 0 0 1 34 72 L 12 72", apartDx: 8, badge: [52, 56] },
 ];
+/** Ü: U üç hareket (sol dikey, alt yatay, sağ dikey) + iki nokta = 5. */
+const U_STROKES: PathStroke[] = [
+  { d: "M 12 24 L 12 70", apartDx: -6, badge: [-1, 46] },
+  { d: "M 12 70 L 48 70", apartDx: 0, apartDy: 8, badge: [30, 78] },
+  { d: "M 48 24 L 48 70", apartDx: 6, badge: [61, 46] },
+  { d: "M 20 8 L 20 8.5", apartDx: 0, badge: [6, 6] },
+  { d: "M 40 8 L 40 8.5", apartDx: 0, badge: [54, 6] },
+];
 function PathLetter({ strokes, apart, label }: { strokes: PathStroke[]; apart: boolean; label: string }) {
   return (
     <svg className="stroke-letter" viewBox="-6 -6 72 92" role="img" aria-label={label}>
       {strokes.map((st, i) => (
-        <path key={i} d={st.d} transform={apart ? `translate(${st.apartDx} 0)` : undefined} fill="none"
+        <path key={i} d={st.d} transform={apart ? `translate(${st.apartDx} ${st.apartDy ?? 0})` : undefined} fill="none"
           stroke={apart ? COLORS[i % COLORS.length] : "#222"} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round"
           pathLength={1} className={apart ? "stroke-draw" : undefined} style={apart ? { animationDelay: `${i * 0.6}s`, animationDuration: "0.5s" } : undefined} />
       ))}
@@ -177,7 +185,22 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
   );
 }
 
-/** Çizgi çalışması: G (2 hareket) ile P ve B (2 ve 3) — ET örneğinin altında ayrı alan. */
+/** Çizgi çalışması: G (2 hareket), P ve B (2 ve 3) ve Ü (5) — ET örneğinin altında ayrı alan. */
+function UStudy() {
+  return (
+    <div className="stroke-g stroke-u">
+      <h4>⭐ {t("strokeUTitle")}</h4>
+      <p>{t("strokeUText")}</p>
+      <div className="stroke-rows">
+        <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><PathLetter strokes={U_STROKES} apart label="Ü" /></div></div>
+        <span className="stroke-arrow" aria-hidden>→</span>
+        <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><PathLetter strokes={U_STROKES} apart={false} label="Ü" /></div></div>
+      </div>
+      <p className="stroke-sum"><b>U</b> = <b>3</b> · <b>Ü</b> = 3 + 1 + 1 = <b>5</b></p>
+    </div>
+  );
+}
+
 export function StrokeExtras() {
   return (
     <section className="stroke-demo stroke-extras" aria-label={t("strokeExtrasTitle")}>
@@ -201,6 +224,7 @@ export function StrokeExtras() {
             <div className="stroke-row"><small>B</small><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /><PathLetter strokes={B_STROKES} apart={false} label="B" /></div><b className="stroke-total">B = 3</b></div>
           </div>
         </div>
+        <UStudy />
       </div>
     </section>
   );

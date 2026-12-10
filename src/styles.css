@@ -2704,3 +2704,10 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Uzay ve Çiftetelli: oyuncunun kumbarası oyun adının sağında */
 .ct-title .table-kumbara { display: inline-flex; align-items: center; gap: 3px; margin-left: 6px; padding: 2px 10px 2px 6px; border-radius: 10px; background: rgba(0, 0, 0, 0.35); border: 1px solid rgba(255, 213, 79, 0.45); color: #ffe082; font-size: 0.9em; white-space: nowrap; }
 .ct-title .table-kumbara b { font-weight: 900; }
+/* Çizgi çalışması: G | P-B | Ü üç sütun, görseller küçük */
+.stroke-extras-grid { grid-template-columns: 1fr 1.2fr 1fr; gap: 12px; }
+.stroke-extras .stroke-letter { width: 40px; height: 50px; }
+.stroke-extras .stroke-g p { font-size: 0.8rem; }
+.stroke-extras .stroke-u h4 { color: #ffd54f; }
+@media (max-width: 760px) { .stroke-extras-grid { grid-template-columns: 1fr 1fr; } .stroke-extras .stroke-u { grid-column: 1 / -1; } }
+@media (max-width: 560px) { .stroke-extras-grid { grid-template-columns: 1fr; } }
