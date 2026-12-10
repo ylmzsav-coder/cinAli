@@ -2689,3 +2689,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-slot-mark.ct-slot-lines { gap: 0.15em; letter-spacing: 0.04em; }
 /* Word 101 odası başlığı: dönen halkada yeşil W taşı */
 .room-seat .brand-tile.room-w { --s: 1.25em; border-radius: 0.18em; text-shadow: none; box-shadow: 0 0.08em 0 var(--tile-shadow); vertical-align: middle; }
+/* Oda başlığı: yazı sağdaki kesik çizgili çerçeveye değmesin */
+.duel-lobby .room-seat { padding: 0 16px 0 8px; white-space: nowrap; }
