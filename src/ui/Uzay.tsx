@@ -14,6 +14,7 @@ export function SymTile({ tile, selected, onClick, small, paired, extra, onPoint
   return (
     <button type="button" className={`ct-tile uz-tile uz-${sym} ${selected ? "sel" : ""} ${small ? "small" : ""} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
       {sym === "bulb" && <span className="uz-joker-j" aria-hidden="true">J</span>}
+      {sym === "bulb" && <span className="uz-joker-j bl" aria-hidden="true">J</span>}
       <span className="ct-art"><SymArt sym={sym} /></span>
       <span className="ct-name">{name}</span>
     </button>

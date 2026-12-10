@@ -2567,12 +2567,14 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   .okey .topbar:has(.voice-btn) .topbar-center > .topbar-opp { width: var(--tb-w) !important; }
 }
 
-/* Uzay jokeri (yıldırım): kırmızı zemin, sağ üst köşede sarı J */
+/* Uzay jokeri (yıldırım): kırmızı zemin, sağ üst ve sol alt köşede sarı J */
 .ct-tile.uz-tile.uz-bulb, .ct-tile.uz-tile.uz-bulb.paired { position: relative; border-color: #ffd54f; background: radial-gradient(circle at 50% 40%, #e53935, #b71c1c 60%, #7f0000); box-shadow: 0 2px 0 #4a0000; }
 .ct-tile.uz-tile.uz-bulb .ct-name { color: #ffd54f; }
 .ct-tile.uz-tile.uz-bulb.paired { border: 4px solid #e10600; box-shadow: inset 0 0 0 2px #fff, 0 0 0 1px #6d0000, 0 0 8px rgba(225, 6, 0, 0.5), 0 2px 0 #4a0000; }
 .ct-tile.uz-tile .uz-joker-j { position: absolute; top: 3px; right: 6px; font-weight: 900; font-size: 1.05rem; line-height: 1; color: #ffd54f; text-shadow: 0 1px 0 #4a0000; }
 .ct-tile.uz-tile.small .uz-joker-j { font-size: 0.6rem; top: 1px; right: 3px; }
+.ct-tile.uz-tile .uz-joker-j.bl { top: auto; right: auto; left: 5px; bottom: calc(clamp(0.5rem, 1.35vw, 0.7rem) + 5px); }
+.ct-tile.uz-tile.small .uz-joker-j.bl { top: auto; right: auto; left: 3px; bottom: 9px; }
 /* Ana menü: Mağaza ve Kurallar üst çubukta, ses düğmelerinin solunda */
 .hub-right > .hub-toggles .top-pill { display: inline-flex; align-items: center; gap: 5px; height: 32px; min-height: 0 !important; padding: 0 12px !important; border-radius: 10px; flex: none; width: auto;
   background: var(--accent) !important; color: #111 !important; border: 1px solid rgba(0, 0, 0, 0.15) !important; font-weight: 800; font-size: 0.95rem !important; white-space: nowrap; }
