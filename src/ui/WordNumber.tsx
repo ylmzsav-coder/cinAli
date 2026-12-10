@@ -134,6 +134,23 @@ function EvCard() {
 }
 
 /** Bir kelimenin hesabı: harf taşları, toplam ve kök değeri. */
+/** Tek basamağa inene dek her adım: 37 → 3 + 7 = 10 → 1 + 0 = 1. */
+function RootSteps({ n }: { n: number }) {
+  const steps: [number, number][] = [];
+  while (n > 9) { const next = [...String(n)].reduce((a, d) => a + Number(d), 0); steps.push([n, next]); n = next; }
+  return <>{steps.map(([from, to], i) => <span key={i} className="wordnum-step"> → {[...String(from)].join(" + ")} = <b>{to}</b></span>)}</>;
+}
+
+/** Sayaç: toplam ve kök değeri yan yana, sayılar kırmızı. */
+function RootCounter({ total, root }: { total: number; root: number }) {
+  return (
+    <div className="wordnum-counter">
+      <div className="wordnum-total"><small>{t("wordNumTotal")}</small><b>{total}</b></div>
+      <div className="wordnum-root"><small>{t("wordNumRoot")}</small><b>{root}</b></div>
+    </div>
+  );
+}
+
 function Breakdown({ word }: { word: string }) {
   const r = wordNumber(word);
   if (!r.letters.length) return null;
@@ -145,10 +162,9 @@ function Breakdown({ word }: { word: string }) {
         ))}
       </div>
       <p className="wordnum-sum">
-        {r.parts.join(" + ")} = <b>{r.total}</b>
-        {r.total > 9 && <> → {[...String(r.total)].join(" + ")} = <b>{digitalRoot(r.total)}</b></>}
+        {r.parts.join(" + ")} = <b>{r.total}</b><RootSteps n={r.total} />
       </p>
-      <div className="wordnum-root"><small>{t("wordNumRoot")}</small><b>{r.root}</b></div>
+      <RootCounter total={r.total} root={r.root} />
     </>
   );
 }
@@ -415,10 +431,9 @@ function AlphaCalc() {
             {r.letters.map((l, i) => <span key={i} className="wordnum-tile"><b>{l}</b><small>{r.nums[i]}</small></span>)}
           </div>
           <p className="wordnum-sum">
-            {r.digits.join(" + ")} = <b>{r.total}</b>
-            {r.total > 9 && <> → {[...String(r.total)].join(" + ")} = <b>{digitalRoot(r.total)}</b></>}
+            {r.digits.join(" + ")} = <b>{r.total}</b><RootSteps n={r.total} />
           </p>
-          <div className="wordnum-root"><small>{t("wordNumRoot")}</small><b>{r.root}</b></div>
+          <RootCounter total={r.total} root={r.root} />
         </div>
       )}
       <p className="muted small wordnum-note">{t("wordNumAlphaNote")}</p>
