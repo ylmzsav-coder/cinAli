@@ -199,13 +199,13 @@ for (const tb of TABLES) {
     await W(p, 600);
     check("oyun bitti ve doğru ödendi", g.state.phase === "gameOver" && (await bal(p)) === 900 + expected, `bitiren ${g.state.lastResult?.winner ?? "yok"}, puanlar ${tot.join("/")}, bakiye ${await bal(p)}${carry ? " (kimse bitiremedi: ücret devreder)" : ""}`);
     check("sonuç ekranı göründü", (await p.locator(".modal").count()) > 0);
-    // Oyun sonu: "Oyuna devam et" ve "Masadan ayrıl"; 15 sn içinde ayrılmazsa aynı masada yeni oyun
+    // Oyun sonu: "Oyuna devam et" ve "Masadan ayrıl"; 9 sn içinde ayrılmazsa aynı masada yeni oyun
     const endBtns = await p.locator(".modal .next-continue, .modal .next-leave").allInnerTexts();
-    check("oyun sonunda iki seçenek: Oyuna devam et · Masadan ayrıl (15 sn sayaç)", endBtns.length === 2 && /devam|Yeni oyun/.test(endBtns[0]) && /ayrıl|çık/.test(endBtns[1]) && (await p.locator(".next-auto").count()) === 1, endBtns.join(" | ") + " · " + (await p.locator(".next-auto").innerText().catch(() => "")));
+    check("oyun sonunda iki seçenek: Oyuna devam et · Masadan ayrıl (9 sn sayaç)", endBtns.length === 2 && /devam|Yeni oyun/.test(endBtns[0]) && /ayrıl|çık/.test(endBtns[1]) && (await p.locator(".next-auto").count()) === 1, endBtns.join(" | ") + " · " + (await p.locator(".next-auto").innerText().catch(() => "")));
     const bEnd = await bal(p);
-    await W(p, 16000);
+    await W(p, 10000);
     const bNew = await bal(p);
-    check("15 sn sonra aynı masada yeni oyun kendiliğinden başladı (giriş yeniden alındı)", (await p.locator(".next-continue").count()) === 0 && (await p.locator(".okey-rack").count()) > 0 && bNew === bEnd - (carry ? 0 : 100), `${bEnd} → ${bNew}`);
+    check("9 sn sonra aynı masada yeni oyun kendiliğinden başladı (giriş yeniden alındı)", (await p.locator(".next-continue").count()) === 0 && (await p.locator(".okey-rack").count()) > 0 && bNew === bEnd - (carry ? 0 : 100), `${bEnd} → ${bNew}`);
     check("oyun sırasında tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
   }
   }
