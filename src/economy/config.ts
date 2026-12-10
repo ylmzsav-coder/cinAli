@@ -83,7 +83,14 @@ export const nextBrokeSince = (balance: number, prev: number | null | undefined,
 export const AD_REWARD = 50;
 export const AD_DAILY_LIMIT = 5;
 
-export type TxReason = "hosgeldin" | "gunluk" | "reklam" | "satin-alma" | "masa-giris" | "masa-odul" | "iade" | "destek" | "el-bonus" | "hediye-gonder" | "hediye-cip";
+export type TxReason = "hosgeldin" | "gunluk" | "reklam" | "satin-alma" | "masa-giris" | "masa-odul" | "iade" | "destek" | "el-bonus" | "hediye-gonder" | "hediye-cip" | "davet";
+
+/**
+ * Arkadaşını davet et (19 düzeni): davet linkini paylaşan oyuncuya günde bir kez 190 çip (19 × 10),
+ * davet linkiyle gelen yeni oyuncuya hoş geldin hediyesine ek 380 çip (19 × 20).
+ */
+export const INVITE_SHARE_REWARD = 190;
+export const INVITE_FRIEND_BONUS = 380;
 
 /** UTC gününe göre anahtar (günlük ödül ve reklam sınırı için). */
 export const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);

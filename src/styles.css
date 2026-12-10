@@ -2744,3 +2744,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .profile-actions .profile-shop-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
 .profile-actions .profile-shop-btn .cart-ico { width: 1.35em; height: 1.35em; flex: none; }
 .modal.profile-modal.profile-detail > .profile-actions .profile-shop-btn { flex-direction: column; }
+/* Arkadaşını davet et: liderlik düğmelerinin altında yeşil düğme ve davet penceresi */
+.hub-leaders .leader-invite { background: linear-gradient(#66bb6a, #2e7d32); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,0.35); }
+.ref-invite-modal { max-width: 440px; text-align: center; }
+.ref-invite-modal .invite-rewards { text-align: left; margin: 6px 0 10px; padding-left: 1.2em; line-height: 1.4; }
+.ref-invite-modal .invite-link { width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 10px; border: 2px solid #ffd54f; font-size: 0.85rem; background: #fff; color: #222; }

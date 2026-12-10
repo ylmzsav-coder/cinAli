@@ -37,6 +37,8 @@ import { Avatar, MyStatsModal } from "./Profile";
 import { TopHatIcon } from "./TopHat";
 import { MicIcon } from "./MicIcon";
 import { LeaderButtons, type LeaderKind, LeadersModal } from "./Leaders";
+import { InviteModal, InviteBonusModal } from "./Invite";
+import { dismissInviteBonus, pendingInviteBonus } from "../invite";
 
 interface HubProps {
   settings: Settings;
@@ -73,6 +75,11 @@ interface HubProps {
 export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
+  const [inviteOpen, setInviteOpen] = useState(false);
+  /** Davet linkiyle gelen oyuncunun hediyesi (bir kez, açılışta). */
+  const [inviteBonus, setInviteBonus] = useState(0);
+  // Kumbara dinlenmeye başladıktan sonra (useWallet'ın etkisinden sonra) eklenir ki bakiye hemen görünsün
+  useEffect(() => { const n = pendingInviteBonus(); if (n > 0) setInviteBonus(n); }, []);
   useEffect(() => {
     if (!toast) return;
     const id = setTimeout(() => setToast(null), 2500);
@@ -221,7 +228,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="plus-chip">+</span>
             </button>
           </div>
-          <LeaderButtons onOpen={setLeaders} />
+          <LeaderButtons onOpen={setLeaders} onInvite={() => setInviteOpen(true)} />
           {/* Çip bitince: yükleme süresi "Başarı oranı en yüksekler" düğmesinin altında */}
           <div className="refill-slot">
               {refillAt !== null && (refillAt <= now ? (refillFailed && (
@@ -241,6 +248,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <p className="muted refill-wait refill-left">{t("refillWait", { n: REFILL_CHIPS, t: refillLeft(refillAt - now) })}</p>
               ))}
           </div>
+          {inviteOpen && <InviteModal onClose={() => setInviteOpen(false)} onToast={setToast} />}
           {leaders && <LeadersModal kind={leaders} name={settings.name || t("defaultName")} onClose={() => setLeaders(null)} />}
           {sosyeteOpen && (
             <SosyeteLobby name={settings.name || t("defaultName")} onClose={() => setSosyeteOpen(false)}
@@ -417,6 +425,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           </div>
         </div>
       )}
+      {inviteBonus > 0 && (welcomeSeen || !w.welcome) && <InviteBonusModal chips={inviteBonus} onClose={() => { dismissInviteBonus(); setInviteBonus(0); }} />}
       {feedbackOpen && <FeedbackDialog lang={settings.uiLang} onClose={() => setFeedbackOpen(false)} />}
       {closeAsk && (
         <div className="modal-bg" onClick={() => setCloseAsk(false)}>
