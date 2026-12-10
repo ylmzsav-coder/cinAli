@@ -1,15 +1,15 @@
 {
   "tr": {
-    "title": "Uzay Word Okey Hesap ve Veri Silme",
+    "title": "Word Uzay Okey Hesap ve Veri Silme",
     "updated": "Yürürlük tarihi: 3 Aralık 2026",
-    "intro": "Uzay Word Okey hesabını ve hesabına bağlı verileri istediğin zaman silebilirsin. Bu sayfa, uygulama yüklü olmasa bile silme talebini nasıl iletebileceğini anlatır.",
+    "intro": "Word Uzay Okey hesabını ve hesabına bağlı verileri istediğin zaman silebilirsin. Bu sayfa, uygulama yüklü olmasa bile silme talebini nasıl iletebileceğini anlatır.",
     "sections": [
       {
         "h": "1. Uygulamadan silme (en hızlı yol)",
         "items": [
-          "Uzay Word Okey'i aç (Android, iOS veya web sürümü: ylmzsav-coder.github.io/cinAli).",
+          "Word Uzay Okey'i aç (Android, iOS veya web sürümü: ylmzsav-coder.github.io/cinAli).",
           "Ana menüde \"Profilim\"e dokun, ardından \"⚙️ Ayarlar\"ı seç.",
-          "En üstteki \"Uzay Word Okey hesabını sil\" bağlantısına dokun ve \"Evet, hesabımı sil\" ile onayla.",
+          "En üstteki \"Word Uzay Okey hesabını sil\" bağlantısına dokun ve \"Evet, hesabımı sil\" ile onayla.",
           "Bir masada oturuyorsan önce masadan çıkman gerekir. Silme işlemi hemen gerçekleşir."
         ]
       },
@@ -50,16 +50,16 @@
     ]
   },
   "en": {
-    "title": "Uzay Word Okey Account and Data Deletion",
+    "title": "Word Uzay Okey Account and Data Deletion",
     "updated": "Effective date: 3 December 2026",
-    "intro": "You can delete your Uzay Word Okey account and the data linked to it at any time. This page explains how to request deletion, even if the app is not installed.",
+    "intro": "You can delete your Word Uzay Okey account and the data linked to it at any time. This page explains how to request deletion, even if the app is not installed.",
     "sections": [
       {
         "h": "1. Delete in the app (fastest)",
         "items": [
-          "Open Uzay Word Okey (Android, iOS or the web version: ylmzsav-coder.github.io/cinAli).",
+          "Open Word Uzay Okey (Android, iOS or the web version: ylmzsav-coder.github.io/cinAli).",
           "Tap \"My profile\" in the main menu, then choose \"⚙️ Settings\".",
-          "Tap \"Delete Uzay Word Okey account\" at the top and confirm with \"Yes, delete my account\".",
+          "Tap \"Delete Word Uzay Okey account\" at the top and confirm with \"Yes, delete my account\".",
           "If you are sitting at a table, leave it first. Deletion happens immediately."
         ]
       },

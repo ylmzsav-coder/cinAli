@@ -23,7 +23,7 @@ export async function shareInvite(code?: string): Promise<string | null> {
   const text = code ? t("inviteText", { code }) : t("inviteAppText");
   try {
     if (navigator.share) {
-      await navigator.share({ title: "Uzay Word Okey", text, url: link });
+      await navigator.share({ title: "Word Uzay Okey", text, url: link });
       return null;
     }
     await navigator.clipboard.writeText(`${text}\n${link}`);

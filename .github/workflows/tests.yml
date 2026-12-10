@@ -140,10 +140,10 @@ jobs:
           username: ${{ secrets.MAIL_USERNAME }}
           password: ${{ secrets.MAIL_PASSWORD }}
           to: ${{ secrets.ALERT_EMAIL }}
-          from: Uzay Word Okey Testleri <${{ secrets.MAIL_USERNAME }}>
-          subject: "⚠️ Uzay Word Okey: otomatik testlerde hata (${{ github.event_name }})"
+          from: Word Uzay Okey Testleri <${{ secrets.MAIL_USERNAME }}>
+          subject: "⚠️ Word Uzay Okey: otomatik testlerde hata (${{ github.event_name }})"
           body: |
-            Uzay Word Okey otomatik testlerinde hata bulundu.
+            Word Uzay Okey otomatik testlerinde hata bulundu.
 
             Kurallar ve birim testleri: ${{ needs.birim.result }}
             Sunucu testleri: ${{ needs.sunucu.result }}

@@ -2636,7 +2636,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .legal { text-align: left !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   justify-self: stretch; align-self: start; width: 100%; max-width: 100%; font-size: clamp(0.5rem, 1.32vw, 0.8rem) !important; }
 
-/* Logo: tek sırada UZAY WORD (aynı büyüklükte taşlar), aralarında boşluk; altında OKEY */
+/* Logo: tek sırada WORD UZAY (aynı büyüklükte taşlar), aralarında boşluk; altında OKEY */
 .brand-row { display: flex; align-items: flex-start; }
 .brand-col { display: flex; flex-direction: column; align-items: center; }
 .brand .brand-gap { width: clamp(8px, 1.6vw, 18px); flex: none; }
