@@ -287,6 +287,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       {/* Çizgi çalışması: G, P, B — ET örneğinin hemen altında, açık */}
       <StrokeExtras />
       <EvCard />
+      <AlphaCalc />
       <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
       <table className="wordnum-table">
         <thead>
@@ -347,7 +348,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       {famousOpen && <FamousSevens />}
       {allOpen && <AllRootList root={7} specials={SPECIAL7} extra={EXTRA7} onCard={setCard} />}
       {all8Open && <AllRootList root={8} specials={SPECIAL8} extra={EXTRA8} onCard={setCard} />}
-      <AlphaCalc />
       {card && (
         <div className="modal-bg" onClick={() => setCard(null)}>
           <div className={`modal wordnum-card${SPACE.has(card) ? " space" : ""}`} role="dialog" aria-label={card} onClick={(e) => e.stopPropagation()}>
@@ -399,7 +399,7 @@ export function alphaNumber(word: string) {
   return { letters, nums, digits, total, root: digitalRoot(total) };
 }
 
-/** Kök sayfasının en altı: harf sırası (sayısal) hesap motoru. */
+/** Harf sayısal hesabı: EV kartının altında, harf sırasıyla hesap motoru. */
 function AlphaCalc() {
   const [word, setWord] = useState("");
   const r = alphaNumber(word);

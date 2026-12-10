@@ -2721,7 +2721,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   .stroke-extras-grid > .stroke-g > .stroke-sum { grid-row: 4; }
 }
 
-/* Kök sayfası en altı: harf sırası hesabı */
-.wordnum-alpha { margin-top: 22px; padding: 14px 16px; border: 2px solid rgba(255, 193, 7, 0.45); border-radius: 18px; background: rgba(0, 0, 0, 0.18); }
+/* Kök sayfası: harf sayısal hesabı (EV kartının altında) */
+.wordnum-alpha { margin: 18px 0 22px; padding: 14px 16px; border: 2px solid rgba(255, 193, 7, 0.45); border-radius: 18px; background: rgba(0, 0, 0, 0.18); }
 .wordnum-alpha .wordnum-h { margin-top: 0; }
 
