@@ -122,6 +122,14 @@ export function Tutorial({ onDone }: { onDone: () => void }) {
         <b>🎓 {t("tutTitle")}</b>
         <p className={step === 0 ? "on" : ""}>1. {t("tutDraw")}</p>
         <p className={step === 1 ? "on" : ""}>2. {t("tutDiscard")}</p>
+        {/* Kelime yapıp yere açma: örnek kelimeler küçük taşlarla */}
+        <p className="tut-word">3. {t("tutWord")}
+          <span className="tut-examples" aria-hidden>
+            {t("tutWordEx").split(" · ").map((w) => (
+              <span key={w} className="tut-ex-word">{[...w].map((ch, i) => <i key={i}>{ch}</i>)}</span>
+            ))}
+          </span>
+        </p>
         <button type="button" className="primary" onClick={done}>{t("tutOk")}</button>
       </div>
     </div>

@@ -246,6 +246,8 @@ const fr: Messages = {
   tutTitle: "Comment jouer",
   tutDraw: "À ton tour, pioche une tuile dans la pioche au centre (ou prends la tuile jetée par le joueur à ta gauche) ; elle va sur ton chevalet.",
   tutDiscard: "Puis maintiens une tuile de ton chevalet et fais-la glisser sur « Jeter » à droite.",
+  tutWord: "Forme un mot avec tes lettres, comme AMI, AMIE, MAIN : aligne les tuiles côte à côte sur le chevalet et appuie sur Ouvrir pour le poser. Le premier à vider son chevalet gagne.",
+  tutWordEx: "AMI · AMIE · MAIN",
   tutOk: "Compris, on joue",
   evCardText: "EV veut dire « maison » en turc. Couchez le E : il devient le sol et les murs ; retournez le V : il devient le toit. Aucun trait ajouté ni retiré : une maison en 4 + 2 = 6 traits.",
   wordNumCountWords: "{n} mots",

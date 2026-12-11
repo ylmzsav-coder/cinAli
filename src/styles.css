@@ -2815,3 +2815,10 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .invite-go-bg { z-index: 80; }
 .invite-go { max-width: 400px; text-align: center; }
 .invite-go .invite-go-btn { width: 100%; margin: 8px 0 4px; font-weight: 800; }
+/* Nasıl oynanır: 3. adım (kelime yapıp yere açma) her zaman belirgin; örnek kelimeler küçük taşlarla */
+.tutorial-card p.tut-word { opacity: 1; background: rgba(102, 187, 106, 0.18); }
+.tut-examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.tut-ex-word { display: inline-flex; gap: 2px; }
+.tut-ex-word i { font-style: normal; font-weight: 800; width: 1.35em; height: 1.6em; display: inline-grid; place-items: center; border-radius: 4px; background: linear-gradient(#fffdf4, #efe6cf); color: #c62828; box-shadow: 0 2px 0 #b9a77e; font-size: 0.9rem; }
+.tut-ex-word i:nth-child(3n+2) { color: #1565c0; }
+.tut-ex-word i:nth-child(3n) { color: #111; }

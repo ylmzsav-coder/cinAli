@@ -246,6 +246,8 @@ const es: Messages = {
   tutTitle: "Cómo jugar",
   tutDraw: "En tu turno, roba una ficha del mazo del centro (o toma la ficha que descartó el jugador de tu izquierda); va a tu atril.",
   tutDiscard: "Luego mantén una ficha de tu atril y arrástrala a «Descartar», a la derecha.",
+  tutWord: "Forma una palabra con tus letras, como CASA, MASA, PASA: pon las fichas juntas en el atril y pulsa Abrir para bajarla. Gana quien primero vacía su atril.",
+  tutWordEx: "CASA · MASA · PASA",
   tutOk: "Entendido, a jugar",
   evCardText: "EV significa “casa” en turco. Si la E se tumba, forma el suelo y las paredes; si la V da la vuelta, forma el tejado. No se añade ni se quita ninguna línea: una casa con 4 + 2 = 6 líneas.",
   wordNumCountWords: "{n} palabras",

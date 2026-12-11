@@ -246,6 +246,8 @@ const en: Messages = {
   tutTitle: "How to play",
   tutDraw: "On your turn, draw a tile from the deck in the middle (or take the tile the player on your left discarded); it goes to your rack.",
   tutDiscard: "Then hold a tile on your rack and drag it to the “Discard” spot on the right.",
+  tutWord: "Make a word with your letters, like CAR, CARE, CARD: line the tiles up side by side on your rack and press Open to lay it down. The first to empty the rack wins.",
+  tutWordEx: "CAR · CARE · CARD",
   tutOk: "Got it, start playing",
   evCardText: "EV is Turkish for “house”. Tip the E onto its back and it becomes the floor and walls; flip the V and it becomes the roof. No line is added or removed: a house from 4 + 2 = 6 lines.",
   wordNumCountWords: "{n} words",

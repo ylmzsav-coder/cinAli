@@ -246,6 +246,8 @@ const pt: Messages = {
   tutTitle: "Como jogar",
   tutDraw: "Na sua vez, compre uma peça do monte no centro (ou pegue a peça que o jogador à sua esquerda descartou); ela vai para o seu suporte.",
   tutDiscard: "Depois segure uma peça do suporte e arraste-a até “Descartar”, à direita.",
+  tutWord: "Forme uma palavra com as suas letras, como CASA, MESA, PATO: junte as peças lado a lado no suporte e toque em Abrir para baixá-la. Vence quem esvaziar o suporte primeiro.",
+  tutWordEx: "CASA · MESA · PATO",
   tutOk: "Entendi, vamos jogar",
   evCardText: "EV significa “casa” em turco. Deitando o E, ele vira o chão e as paredes; virando o V, ele vira o telhado. Nenhum traço é acrescentado ou retirado: uma casa com 4 + 2 = 6 traços.",
   wordNumCountWords: "{n} palavras",

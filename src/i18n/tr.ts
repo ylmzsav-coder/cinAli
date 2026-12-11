@@ -247,6 +247,8 @@ const tr = {
   tutTitle: "Nasıl oynanır?",
   tutDraw: "Sıra sana gelince ortadaki desteden bir taş çek (ya da soldaki oyuncunun attığı taşı al); taş ıstakana gelir.",
   tutDiscard: "Sonra ıstakandan bir taşı tutup sağdaki “At” yerine sürükle ve bırak.",
+  tutWord: "Istakandaki harflerle ARA, KARA, YARA gibi bir kelime oluştur; taşları ıstakada yan yana diz ve Eli Aç'a bas: kelime yere açılır. Taşlarını ilk bitiren kazanır.",
+  tutWordEx: "ARA · KARA · YARA",
   tutOk: "Anladım, oyuna başla",
   evCardText: "E sola yatınca zemin ve duvarlar, V takla atınca çatı olur. Hiçbir çizgi eklenmez ya da silinmez: 4 + 2 = 6 çizgiyle bir ev.",
   wordNumCountWords: "{n} kelime",
