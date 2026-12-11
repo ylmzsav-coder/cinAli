@@ -230,7 +230,36 @@ for (const tb of TABLES) {
     check("Word 101 Masa 2 başladı: 1.000 çip giriş, kazanana 2.000", g?.state?.duel && g.entry === 1000 && g.prize === 2000 && (await bal(p)) === b0 - 1000, `giriş ${g?.entry} ödül ${g?.prize} kumbara ${b0} → ${await bal(p)}`);
     await p.locator(".chat-room-btn").first().tap().catch(() => {}); await W(p, 400);
     check("Word 101 Masa 2: odaya özel serbest yazı kutusu var (yetişkin)", (await p.locator(".chat-input input").count()) === 1);
+    // Oyun bitince 9 sn sayaç: menüye dönülmezse rövanş kendiliğinden başlar (yeniden giriş alınır)
+    await p.evaluate(() => { const g = JSON.parse(localStorage.getItem("cinali.game")); g.state.lastResult = { winner: 1, colorWin: null, scores: [0, 50], reason: "finished" }; g.state.phase = "gameOver"; localStorage.setItem("cinali.game", JSON.stringify(g)); const _set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k !== "cinali.game") _set.call(this, k, v); }; });
+    await p.reload(); await W(p, 600); if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap(); await W(p, 600);
+    await p.getByRole("button", { name: "Sonucu gör" }).tap(); await W(p, 600);
+    const dEnd = await bal(p);
+    check("Word 101 oyun sonu: Rövanş · Menü ve 9 sn sayaç", (await p.locator(".modal .next-continue").count()) === 1 && (await p.locator(".modal .next-auto").count()) === 1, await p.locator(".modal .next-auto").innerText().catch(() => "sayaç yok"));
+    await W(p, 10000);
+    const g2 = await game(p);
+    check("Word 101: 9 sn sonra rövanş kendiliğinden başladı (giriş yeniden alındı)", g2?.state?.duel && g2.state.phase !== "gameOver" && (await p.locator(".next-auto").count()) === 0 && (await bal(p)) === dEnd - 1000, `${dEnd} → ${await bal(p)}`);
     check("Word 101 Masa 2 testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
+    // Uzay ve Çiftetelli: oyun bitince 9 sn sayaç, masadan ayrılmazsa aynı girişle yeni oyun
+    for (const [btn, key, nm] of [[".uzay-duel-row", "wordokey.uzay", "Uzay"], [".ciftetelli-hub", "wordokey.cifte", "Çiftetelli"]]) {
+      await toHub(p);
+      await p.locator(btn).tap(); await W(p, 400);
+      await p.locator(".duel-intro-ok").waitFor({ timeout: 2000 }).catch(() => {});
+      if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
+      await p.locator(".room-stake button").first().tap();
+      await p.locator(".sosyete-sit").tap(); await W(p, 800);
+      const realKey = await p.evaluate((k) => Object.keys(localStorage).find((x) => x === k) || Object.keys(localStorage).find((x) => /uzay|cift/i.test(x) && !/Stake|Intro/i.test(x) && localStorage.getItem(x)?.includes('"state"')), key);
+      const s0 = JSON.parse(await p.evaluate((k) => localStorage.getItem(k), realKey));
+      await p.evaluate((k) => { const s = JSON.parse(localStorage.getItem(k)); s.state.phase = "over"; s.state.winner = 1; localStorage.setItem(k, JSON.stringify(s)); const _set = Storage.prototype.setItem, _rm = Storage.prototype.removeItem; Storage.prototype.setItem = function (x, v) { if (x !== k) _set.call(this, x, v); }; Storage.prototype.removeItem = function (x) { if (x !== k) _rm.call(this, x); }; }, realKey);
+      await toHub(p);
+      await p.locator(btn).tap(); await W(p, 800);
+      const bEnd = await bal(p);
+      check(`${nm} oyun sonu: Tekrar oyna · Menü ve 9 sn sayaç`, (await p.locator(".ct-over .ct-again").count()) === 1 && (await p.locator(".ct-over .next-auto").count()) === 1, await p.locator(".ct-over .next-auto").innerText().catch(() => "sayaç yok"));
+      await W(p, 10000);
+      const s1 = JSON.parse(await p.evaluate((k) => localStorage.getItem(k), realKey));
+      check(`${nm}: 9 sn sonra aynı girişle yeni oyun kendiliğinden başladı`, !!s1 && s1.state.phase !== "over" && s1.entry === s0.entry && (await p.locator(".ct-over").count()) === 0 && (await bal(p)) === bEnd - s0.entry, `${realKey} · ${bEnd} → ${await bal(p)}`);
+    }
+    check("Uzay/Çiftetelli sayaç testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
     await p.context().close();
   }
   {

@@ -22,6 +22,7 @@ import { RocketLaunch } from "./RocketLaunch";
 import { LobbyRulesLink } from "./LobbyRules";
 import { stopJingle } from "../jingles";
 import { SitFriendChoices, TableLobby } from "./Lobby";
+import { AUTO_NEXT_SECONDS } from "./Game";
 
 const ME = 0;
 
@@ -227,6 +228,23 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const [rocket, setRocket] = useState<"none" | "fly" | "done">(() => (loadSaved(V)?.state.phase === "over" ? "done" : "none"));
   const wonNow = saved?.state.phase === "over" && saved.state.winner === ME;
   useEffect(() => { if (wonNow && rocket === "none") setRocket("fly"); }, [wonNow, rocket]);
+
+  // Oyun bitince 9 sn sayaç: sonuç penceresi açıkken masadan ayrılmazsa aynı girişle yeni oyun başlar
+  const endShown = saved?.state.phase === "over" && !(saved.state.winner === ME && rocket !== "done");
+  const [autoLeft, setAutoLeft] = useState<number | null>(null);
+  const againRef = useRef<() => void>(() => {});
+  againRef.current = () => { if (saved) start(saved.entry); };
+  useEffect(() => {
+    if (!endShown) { setAutoLeft(null); return; }
+    let n = AUTO_NEXT_SECONDS;
+    setAutoLeft(n);
+    const id = window.setInterval(() => {
+      n -= 1;
+      setAutoLeft(n);
+      if (n <= 0) { window.clearInterval(id); againRef.current(); }
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [endShown, saved?.state.seed]);
 
   // Oyun bitince ödeme: kazanana ödül, berabere biterse giriş iadesi
   useEffect(() => {
@@ -573,9 +591,10 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
               : <h3>{w === ME ? `🎉 ${t(K.win)}` : w === null ? `🤝 ${t("ctDrawn")}` : <><Icon /> {t(K.lost, { name: state.players[w].name })}</>}</h3>}
             {w !== ME && <p>{w === null ? <>{t("ctRefund")} <Chips amount={saved.entry} /></> : t("ctLostChips", { n: saved.entry.toLocaleString() })}</p>}
             <div className="modal-actions">
-              <button type="button" className="primary ct-again" onClick={() => start(saved.entry)}>{t("ctAgain")}</button>
-              <button type="button" onClick={() => { save(null); onBack(); }}>{t("ctMenu")}</button>
+              <button type="button" className="primary ct-again" onClick={() => start(saved.entry)}>{t("ctAgain")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>
+              <button type="button" className="ct-menu" onClick={() => { save(null); onBack(); }}>{t("ctMenu")}</button>
             </div>
+            {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}
             {msg && <p className="duel-soon">{msg}</p>}
           </div>
         </div>

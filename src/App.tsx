@@ -415,8 +415,6 @@ export function App() {
   // Android geri tuşu: oyunda Game, menüde Hub karşılar; diğer ekranlar menüye döner
   useEffect(() => {
     void setupBackButton();
-    // Kaldırılan Çifte Telli oyununun cihazda kalan kayıtları silinir
-    try { for (const k of ["wordokey.cifte", "wordokey.cifteStake", "wordokey.cifteIntroHide"]) localStorage.removeItem(k); } catch { /* yok */ }
   }, []);
   useEffect(() => {
     const onBack = () => {

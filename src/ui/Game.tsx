@@ -430,8 +430,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   // Kazanan: düelloda oyunun sonucu, Word Okey'de en çok el kazanan(lar)
   const iWon = state.duel ? state.lastResult?.winner === ME : gameWinners(state).includes(ME);
   const winKumbara = state.phase === "gameOver" && !carry && !!tableName && !!payout && payout > 0 && iWon;
-  // Oyun bitince 9 sn sayaç: masadan ayrılmazsa aynı masada yeni oyun başlar
-  const autoNext = state.phase === "gameOver" && !state.duel ? (carry ? carry.onReplay : onContinue) : undefined;
+  // Oyun bitince 9 sn sayaç: masadan ayrılmazsa aynı masada yeni oyun başlar (Word 101'de rövanş)
+  const autoNext = state.phase !== "gameOver" ? undefined : state.duel ? (remote ? undefined : onContinue) : (carry ? carry.onReplay : onContinue);
   const [autoLeft, setAutoLeft] = useState<number | null>(null);
   const autoRef = useRef(autoNext);
   autoRef.current = autoNext;
@@ -1533,11 +1533,14 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             {!winKumbara && !duel && !(handOver && state.totalHands === 1 && result?.laidPoints) && <ScoreTable state={state} />}
             {duel && !handOver && <DuelResult state={state} />}
             {state.phase === "gameOver" && duel ? (
-              // Word 101: rövanş (aynı rakiple yeni oyun) ya da menü; otomatik yeni oyun yok
-              <div className="modal-actions">
-                {onContinue && <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("duelRematch")}</button>}
-                <button type="button" className="next-leave" onClick={onNewGame}>{t("menu")}</button>
-              </div>
+              // Word 101: rövanş (aynı rakiple yeni oyun) ya da menü; 9 sn içinde menüye dönülmezse rövanş başlar
+              <>
+                <div className="modal-actions">
+                  {onContinue && <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("duelRematch")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>}
+                  <button type="button" className="next-leave" onClick={onNewGame}>{t("menu")}</button>
+                </div>
+                {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}
+              </>
             ) : state.phase === "gameOver" ? (
               <>
                 {carry ? (
