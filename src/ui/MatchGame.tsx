@@ -229,11 +229,11 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const wonNow = saved?.state.phase === "over" && saved.state.winner === ME;
   useEffect(() => { if (wonNow && rocket === "none") setRocket("fly"); }, [wonNow, rocket]);
 
-  // Çiftetelli: deste bitip atılan taşlar yeniden deste olunca kısa bir uyarı
+  // Deste bitip atılan taşlar yeniden deste olunca kısa bir uyarı
   const reshuffles = saved?.state.reshuffles ?? 0;
   const reshufflesRef = useRef(reshuffles);
   useEffect(() => {
-    if (reshuffles > reshufflesRef.current) setMsg(t("cfReshuffled"));
+    if (reshuffles > reshufflesRef.current) setMsg(t("deckReshuffled"));
     reshufflesRef.current = reshuffles;
   }, [reshuffles]);
 

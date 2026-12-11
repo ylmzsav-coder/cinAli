@@ -9,7 +9,8 @@
  *   taş çeker, sonra atar. Dağıtılan elde en çok DEAL_DISTINCT farklı taş olur (eller tekrar içerir).
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun attığı son taşı alır, sonra bir taş atar.
  *   Attıktan sonra ıstakasındaki 14 taşın hepsi farklıysa (14 per) elini açar ve kazanır.
- * - Deste biterse kimse kazanamaz: berabere, giriş ücretleri iade edilir.
+ * - Deste biterse atılan taşlar (her yığının en üstteki taşı kalır) karıştırılıp yeni deste olur;
+ *   karıştırılacak taş kalmazsa berabere, giriş ücretleri iade edilir.
  */
 import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, prevOf, botDiscard, rng, takeDiscard } from "../match/engine";
 

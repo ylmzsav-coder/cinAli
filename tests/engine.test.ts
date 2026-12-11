@@ -868,3 +868,22 @@ describe("Arkadaşla oyna: bütün odalarda iki kişilik özel oda", async () =>
     expect(privateOf(tableById("ozel2")!).id).toBe("ozel2");
   });
 });
+
+import { refillDeck as refillOkey, MAX_RESHUFFLES as MAX_OKEY } from "../src/game/engine";
+import { newGame as newOkeyGame } from "../src/game/engine";
+describe("deste bitince yerdeki taşlar karıştırılır", () => {
+  it("her yığının üst taşı kalır, gerisi yeni deste olur; en çok MAX_RESHUFFLES kez", () => {
+    const s = newOkeyGame(["a", "b", "c", "d"], [false, true, true, true], 1, 7);
+    const all = s.deck.splice(0);
+    s.discards = [all.slice(0, 3), all.slice(3, 4), [], all.slice(4, 6)];
+    expect(refillOkey(s)).toBe(true);
+    expect(s.deck.map((t) => t.id).sort((a, b) => a - b)).toEqual([all[0], all[1], all[4]].map((t) => t.id).sort((a, b) => a - b));
+    expect(s.discards.map((d) => d.map((t) => t.id))).toEqual([[all[2].id], [all[3].id], [], [all[5].id]]);
+    expect(s.reshuffles).toBe(1);
+    s.reshuffles = MAX_OKEY;
+    s.deck = [];
+    s.discards[0].push(all[7], all[8]);
+    expect(refillOkey(s)).toBe(false);
+    expect(s.deck.length).toBe(0);
+  });
+});

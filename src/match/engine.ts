@@ -34,7 +34,7 @@ export interface CState<F extends string = string> {
   /** Kazanan oyuncu; null = berabere (deste bitti). */
   winner?: number | null;
   turns: number;
-  /** Çiftetelli: deste bitip atılan taşlar kaç kez yeniden deste oldu. */
+  /** Deste bitip atılan taşlar kaç kez yeniden deste oldu. */
   reshuffles?: number;
 }
 
@@ -64,13 +64,35 @@ export function endDraw<F extends string>(s: CState<F>): CState<F> {
   return s;
 }
 
-/** Desteden taş çeker. */
+/**
+ * Deste bittiyse atılan taşlar yeniden deste olur: her oyuncunun yığınında en üstteki taş kalır
+ * (soldakinin son taşı alınabilsin), altındakiler karıştırılır. Karıştırılacak taş yoksa ya da deste
+ * MAX_RESHUFFLES kez karıştırıldıysa (oyun sonsuza dek sürmesin) değişmez.
+ */
+export const MAX_RESHUFFLES = 3;
+export function refillDeck<F extends string>(s: CState<F>): CState<F> {
+  if (s.deck.length || (s.reshuffles ?? 0) >= MAX_RESHUFFLES) return s;
+  const pool: CTile<F>[] = [];
+  for (const pile of s.discards) pool.push(...pile.splice(0, Math.max(0, pile.length - 1)));
+  if (!pool.length) return s;
+  const r = rng(s.seed * 7919 + s.turns + 1);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  s.deck = pool;
+  s.reshuffles = (s.reshuffles ?? 0) + 1;
+  return s;
+}
+
+/** Desteden taş çeker; deste biterse atılan taşlar karıştırılıp yeni deste olur. */
 export function drawTile<F extends string>(prev: CState<F>): CState<F> {
   if (prev.phase !== "draw") throw new MatchError("notNow");
   const s = clone(prev);
   if (!s.deck.length) return endDraw(s);
   s.players[s.current].rack.push(s.deck.pop()!);
   s.phase = "discard";
+  refillDeck(s);
   return s;
 }
 

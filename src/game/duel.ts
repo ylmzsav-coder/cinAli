@@ -14,7 +14,7 @@
  * Sürüm 1 (eski, yarım kalan düellolar): 14 taş, açılan taş kadar taş gelir, kalan taşlar düşülmez.
  */
 import { Dictionary, MIN_PLAY_LENGTH } from "./dictionary";
-import { GameError, GameState, PlacedTile, WordSpec, buildWord, newGame, nextIndex, placedValue, wordString } from "./engine";
+import { GameError, GameState, PlacedTile, WordSpec, buildWord, newGame, nextIndex, placedValue, refillDeck, wordString } from "./engine";
 import { BOT_PROFILES, BotLevel, candidateWords, findExtension, jokersNeeded, planOpening, poolOf, specFor, vocabularyFor } from "./bot";
 import { DictWord } from "./dictionary";
 import { gameLang, letterValue } from "./lang";
@@ -89,6 +89,8 @@ function nextTurn(state: GameState): GameState {
   state.turnOpens = 0;
   state.drew = false;
   state.turnAt = Date.now();
+  // Deste bittiyse yerdeki taşlar karıştırılıp yeni deste olur; oyun sürer
+  refillDeck(state);
   return state;
 }
 
@@ -98,7 +100,7 @@ function nextTurn(state: GameState): GameState {
  */
 function give(state: GameState, i: number, n: number) {
   const p = state.players[i];
-  for (let k = 0; k < n && state.deck.length; k++) p.rack.push(state.deck.pop()!);
+  for (let k = 0; k < n && (state.deck.length || refillDeck(state)); k++) p.rack.push(state.deck.pop()!);
 }
 
 /** Oyun sonu: en çok puanı toplayan kazanır (eşitlikte kazanan yok, berabere). */

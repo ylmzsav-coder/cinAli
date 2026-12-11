@@ -200,6 +200,13 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const [selected, setSelected] = useState<number[]>([]);
   const [jokerPick, setJokerPick] = useState<Record<number, Letter[]>>({});
   const [message, setMessage] = useState<{ text: string; error?: boolean } | null>(null);
+  // Deste bitip yerdeki taşlar yeniden deste olunca kısa bir uyarı
+  const reshuffles = state.reshuffles ?? 0;
+  const reshufflesRef = useRef(reshuffles);
+  useEffect(() => {
+    if (reshuffles > reshufflesRef.current) setMessage({ text: t("deckReshuffled") });
+    reshufflesRef.current = reshuffles;
+  }, [reshuffles]);
   const [jokerPrompt, setJokerPrompt] = useState<JokerPrompt | null>(null);
   const [showScores, setShowScores] = useState(false);
   const handRef = useRef(state.handNo);

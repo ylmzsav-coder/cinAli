@@ -115,6 +115,8 @@ export interface GameState {
   turnOpens?: number;
   /** Word 101: her oyuncunun bitirdiği sıra sayısı (bilgisayarın açma zamanı için). */
   turnsDone?: number[];
+  /** Deste bitip atılan taşlar kaç kez yeniden deste oldu. */
+  reshuffles?: number;
 }
 
 /** Bu oyunda eli açmak için gereken puan (masaya göre: Sosyete 128, diğerleri 101). */
@@ -384,6 +386,23 @@ function finishedByLaying(state: GameState): GameState {
   return state.players[state.current].rack.length === 0 ? endHand(state, state.current) : state;
 }
 
+/**
+ * Deste bittiyse yerdeki (atılan) taşlar karıştırılıp yeni deste olur: her oyuncunun yığınında
+ * en üstteki taş kalır (sıradaki oyuncu alabilsin), altındakiler karıştırılır.
+ * Karıştırılacak taş yoksa ya da deste MAX_RESHUFFLES kez karıştırıldıysa (oyun sonsuza dek sürmesin)
+ * deste boş kalır ve eski kural geçerlidir. Yeni deste yapıldıysa true döner.
+ */
+export const MAX_RESHUFFLES = 3;
+export function refillDeck(state: GameState): boolean {
+  if (state.deck.length || (state.reshuffles ?? 0) >= MAX_RESHUFFLES) return false;
+  const pool: Tile[] = [];
+  for (const pile of state.discards) pool.push(...pile.splice(0, Math.max(0, pile.length - 1)));
+  if (!pool.length) return false;
+  state.reshuffles = (state.reshuffles ?? 0) + 1;
+  state.deck = shuffle(pool, makeRng(state.seed * 7919 + state.handNo * 131 + state.reshuffles));
+  return true;
+}
+
 /** Taş atar; son taşı atan eli bitirir. */
 export function discardTile(prev: GameState, tileId: number): GameState {
   assertTurn(prev, "play");
@@ -395,6 +414,8 @@ export function discardTile(prev: GameState, tileId: number): GameState {
   state.discards[state.current].push(tile);
   state.log.push({ k: "discarded", p: { name: p.name, letter: tileLabel(tile) } });
   if (p.rack.length === 0) return endHand(state, state.current);
+  // Deste bitti ve kimse bitiremedi: yerdeki taşlar karıştırılıp oyun sürer (karıştırılacak taş yoksa el biter)
+  refillDeck(state);
   if (state.deck.length === 0) return endHand(state, null);
   state.current = nextIndex(state, state.current);
   state.phase = "draw";
