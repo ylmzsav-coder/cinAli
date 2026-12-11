@@ -314,6 +314,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           )}
           <p className="muted small wordnum-note">{t("wordNumNote")}</p>
           </section>
+          {/* Harf sayısal hesabı: kader sayısı kutusunun hemen altında (alt alta) */}
+          <AlphaCalc />
         </div>
         <figure className="wordnum-author">
           <img src={AUTHOR_IMG} alt={t("wordNumAuthor")} width={172} height={117} />
@@ -333,7 +335,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       {/* Çizgi çalışması: G, P, B — ET örneğinin hemen altında, açık */}
       <StrokeExtras />
       <EvCard />
-      <AlphaCalc />
       <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
       <table className="wordnum-table">
         <thead>
@@ -447,7 +448,7 @@ export function alphaNumber(word: string) {
   return { letters, nums, digits, total, root: digitalRoot(total) };
 }
 
-/** Harf sayısal hesabı: EV kartının altında, harf sırasıyla hesap motoru. */
+/** Harf sayısal hesabı: kader sayısı kutusunun altında, harf sırasıyla hesap motoru. */
 function AlphaCalc() {
   const [word, setWord] = useState("");
   const r = alphaNumber(word);
