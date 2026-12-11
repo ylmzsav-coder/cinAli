@@ -1406,11 +1406,11 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               </span>
             )}
             {me.opened && selected.length >= 2 ? (
-              <button type="button" className="primary" onClick={laySelected}>{t("layWord")}</button>
+              <button type="button" className="primary" onClick={laySelected}>{t("openHandNeed")}</button>
             ) : (
               <button type="button" className="primary" disabled={me.opened || !openNeedOf(state) ? !validGroups.length : groupTotal < openNeedOf(state)}
                 onClick={() => void layGroups()}>
-                <span className="open-title">{me.opened ? t("layWord") : t(groupTotal > 0 && openNeedOf(state) ? "openHand" : "openHandNeed", { total: groupTotal, need: openNeedOf(state) })}</span>
+                <span className="open-title">{me.opened ? t("openHandNeed") : t(groupTotal > 0 && openNeedOf(state) ? "openHand" : "openHandNeed", { total: groupTotal, need: openNeedOf(state) })}</span>
                 {validGroups.length > 0 && (
                   <span className="open-words">
                     {validGroups.map((g) => <span key={g.ids.join("-")} className="open-word">{g.word}<small>{g.value}</small></span>)}
