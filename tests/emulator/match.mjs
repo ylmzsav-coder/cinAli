@@ -78,8 +78,7 @@ for (const game of ["uzay", "cifte"]) {
   const c = await A.call("createPrivateTable", { type: `${game}ozel100`, lang: "tr", name: A.name });
   const j = await B.call("joinPrivateTable", { code: c.code, name: B.name });
   check(`${game}: özel oda kodla açıldı`, !!c.code && j.tableId === c.tableId);
-  check(`${game}: yalnızca kurucu başlatır`, (await errCode(B.call("startTable", { tableId: c.tableId }))) === "hostOnly");
-  await A.call("startTable", { tableId: c.tableId });
+  check(`${game}: 2 kişilik oda dolunca kendiliğinden başlar`, (await getDoc(doc(A.db, "tables", c.tableId))).data().status === "playing");
   const pt = (await getDoc(doc(A.db, "tables", c.tableId))).data();
   check(`${game}: özel oda 2 kişilik, bot yok`, pt.status === "playing" && pt.seats.length === 2 && pt.seats.every((s) => !s.bot));
   const bb = await B.balance();

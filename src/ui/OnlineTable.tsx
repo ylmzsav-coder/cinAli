@@ -1,6 +1,6 @@
 import { addDoc, collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, where } from "firebase/firestore";
 import { EmptySeat, InviteSeat, shareInvite } from "./Lobby";
-import { type FriendStatus, friendsStatus, inviteFriend, sendFriendRequest, blockPlayer, blockedList, unblockPlayer } from "../online/social";
+import { type FriendStatus, type TableInvite, acceptInvite, declineInvite, friendsStatus, inviteFriend, sendFriendRequest, blockPlayer, blockedList, unblockPlayer } from "../online/social";
 import { Avatar } from "./Profile";
 import { sendGiftTo, tableGifts } from "../online/gifts";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -49,6 +49,8 @@ interface TableDoc {
   /** Arkadaşla oyna: davet edilenler ve reddedenler (uid → ad). */
   invited?: Record<string, string>;
   declined?: Record<string, string>;
+  /** Oyundaki arkadaş "oyunum bitince gelirim" dedi. */
+  accepted?: Record<string, string>;
   code?: string | null;
   lang: LangCode;
   status: "waiting" | "playing" | "finished" | "abandoned";
@@ -78,9 +80,11 @@ interface Props {
   onDone: () => void;
   /** Oyun bitince aynı masa türünde yeni oyun (yalnızca herkese açık masalarda). */
   onAgain?: (table: TableConfig) => void;
+  /** Oyun bitince kabul edilen arkadaş davetinin özel odasına geç. */
+  onJoinCode?: (code: string) => void;
 }
 
-export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }: Props) {
+export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, onJoinCode }: Props) {
   const [uid, setUid] = useState<string | null>(null);
   const [tableId, setTableId] = useState<string | null>(null);
   const [doc_, setDoc] = useState<TableDoc | null>(null);
@@ -96,6 +100,28 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
   useEffect(() => {
     void blockedList().then((r) => setBlocked(new Set(r.blocked.map((b) => b.uid))), () => {});
   }, []);
+
+  // Oyun sırasında gelen arkadaş davetleri (10 sn'de bir). Kabul edilen davet oyun bitince açılır.
+  const [invites, setInvites] = useState<TableInvite[]>([]);
+  const status = doc_?.status;
+  const inGame = status === "playing" || status === "finished";
+  useEffect(() => {
+    if (!inGame) return;
+    let alive = true;
+    const load = () => void friendsStatus().then((r) => { if (alive) setInvites(r.invites ?? []); }, () => {});
+    load();
+    const iv = setInterval(load, 10_000);
+    return () => { alive = false; clearInterval(iv); };
+  }, [inGame]);
+  const acceptOne = (inv: TableInvite) => {
+    setInvites((l) => l.map((x) => (x.tableId === inv.tableId ? { ...x, accepted: true } : x)));
+    void acceptInvite(inv.tableId).catch(() => setInvites((l) => l.filter((x) => x.tableId !== inv.tableId)));
+  };
+  const declineOne = (inv: TableInvite) => {
+    setInvites((l) => l.filter((x) => x.tableId !== inv.tableId));
+    void declineInvite(inv.tableId).catch(() => {});
+  };
+  const goInvite = invites.find((x) => x.accepted && x.tableId !== tableId);
 
   // Masaya otur (oturduğu masa varsa ona döner)
   useEffect(() => {
@@ -357,7 +383,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
         </div>
         {doc_.private ? (
           <PrivateLobby code={doc_.code ?? ""} isHost={doc_.seats[0]?.uid === uid} onStart={() => call("startTable", { tableId })}
-            tableId={tableId!} seatedUids={doc_.uids} invitedMap={doc_.invited ?? {}} declinedMap={doc_.declined ?? {}}
+            tableId={tableId!} seatedUids={doc_.uids} invitedMap={doc_.invited ?? {}} declinedMap={doc_.declined ?? {}} acceptedMap={doc_.accepted ?? {}}
             autoInvite={entry.kind === "create" ? entry.inviteUid : undefined} />
         ) : (
           <>
@@ -375,6 +401,13 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
     return null;
   }
 
+  // Oyun sırasında gelen arkadaş daveti ("oyunun bitince benimle oynar mısın?")
+  const finished = doc_.status === "finished";
+  const strip = doc_.status === "playing" || finished
+    ? <InviteStrip invites={invites} finished={finished} onAccept={acceptOne} onDecline={declineOne}
+        onGo={(code) => (onJoinCode ? onJoinCode(code) : onDone())} />
+    : null;
+
   // Uzay ve Çiftetelli: çek-at masası
   const game = gameOf(cfg);
   if (game === "uzay" || game === "cifte") {
@@ -382,6 +415,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
     const mv = JSON.parse(doc_.view) as MatchView;
     const seed = [...tableId].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 1_000_000, 7);
     return (
+      <>
       <MatchGame variant={game === "uzay" ? UZAY : CIFTE} settings={settings} onBack={onExit} onShop={onExit}
         online={{
           state: rotatedMatch(mv, rack.seat, rack.rack as never, seed),
@@ -393,8 +427,10 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
           timeout: () => call("claimTimeout", { tableId }),
           leave: () => void leave(),
           done: onDone,
-          again: onAgain && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined,
+          again: onAgain && !goInvite && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined,
         }} />
+      {strip}
+      </>
     );
   }
 
@@ -404,6 +440,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
   const state = rotatedState(view, rack.seat, rack.rack as never);
 
   return (
+    <>
     <Game
       remote={remote}
       chat={chat}
@@ -430,17 +467,19 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
       onChange={() => {}}
       onExit={onExit}
       onNewGame={onDone}
-      onContinue={onAgain && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined}
+      onContinue={onAgain && !goInvite && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined}
       onLeave={doc_.status === "playing" ? leave : undefined}
       tableName={tableLabel(cfg)} tableId={cfg.id} prize={winnerPrize(cfg)}
       payout={doc_.payouts?.[uid]}
       idleStreak={isChatType(doc_.type) ? doc_.seats.find((x) => x.uid === uid)?.autoStreak ?? 0 : 0}
     />
+    {strip}
+    </>
   );
 }
 
 /** Özel masa bekleme alanı: davet kodu, paylaş, (kurucu için) başlat. */
-function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, declinedMap, autoInvite }: { code: string; isHost: boolean; onStart: () => Promise<unknown>; tableId: string; seatedUids: string[]; invitedMap: Record<string, string>; declinedMap: Record<string, string>; autoInvite?: string }) {
+function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, declinedMap, acceptedMap, autoInvite }: { code: string; isHost: boolean; onStart: () => Promise<unknown>; tableId: string; seatedUids: string[]; invitedMap: Record<string, string>; declinedMap: Record<string, string>; acceptedMap: Record<string, string>; autoInvite?: string }) {
   // Arkadaş listesinden doğrudan davet.
   // Liste 10 sn'de bir yenilenir: çevrimiçi / oyunda / çevrimdışı durumu canlı görünür.
   const [friends, setFriends] = useState<FriendStatus[] | null>(null);
@@ -503,7 +542,7 @@ function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, 
               return (
                 <div key={f.uid} className={`friend-row ${f.online ? "" : "is-offline"}`}>
                   <span className="friend-ava"><Avatar name={f.name} seat={1} size="sm" /><i className={`presence ${f.online ? "on" : ""}`} aria-hidden /></span>
-                  <span className="friend-name">{f.name}<small className="muted">{declined ? `✖ ${t("inviteDeclined")}` : done ? `✓ ${f.tableStatus === "playing" ? t("inviteWaitsGame") : t("inviteSent")}` : status}</small></span>
+                  <span className="friend-name">{f.name}<small className="muted">{declined ? `✖ ${t("inviteDeclined")}` : acceptedMap[f.uid] ? `✓ ${t("inviteAcceptedBy")}` : done ? `✓ ${f.tableStatus === "playing" ? t("inviteWaitsGame") : t("inviteSent")}` : status}</small></span>
                   <button type="button" className="primary small-btn" disabled={!f.online || done} title={!f.online ? t("offline") : undefined} onClick={() => void inviteOne(f)}>
                     {done ? "✓" : declined ? t("inviteAgain") : t("inviteSeat")}
                   </button>
@@ -528,6 +567,57 @@ function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, 
       ) : (
         <p className="muted">{t("hostWillStart")}</p>
       )}
+    </div>
+  );
+}
+
+/**
+ * Oyun sırasında gelen davet şeridi: oyunu durdurmaz.
+ * "Ali: Oyunun bitince benimle Uzay oynar mısın?" → Kabul et / Reddet.
+ * Kabul edilince oyun bitince "Ali'nin masasına geç" penceresi çıkar; 9 sn sonra kendiliğinden geçer.
+ */
+function InviteStrip({ invites, finished, onAccept, onDecline, onGo }: {
+  invites: TableInvite[]; finished: boolean;
+  onAccept: (inv: TableInvite) => void; onDecline: (inv: TableInvite) => void; onGo: (code: string) => void;
+}) {
+  const accepted = invites.find((x) => x.accepted);
+  const pending = accepted ? undefined : invites.find((x) => !x.accepted);
+  const [left, setLeft] = useState(9);
+  const [stay, setStay] = useState(false);
+  const go = finished && accepted && !stay ? accepted : undefined;
+  useEffect(() => {
+    if (!go) return;
+    setLeft(9);
+    const iv = setInterval(() => setLeft((n) => n - 1), 1000);
+    return () => clearInterval(iv);
+  }, [go?.tableId]);
+  useEffect(() => {
+    if (go && left <= 0) onGo(go.code);
+  }, [left, go]);
+
+  if (go) {
+    return (
+      <div className="modal-bg invite-go-bg">
+        <div className="modal invite-go" role="dialog" aria-label={t("goToInvite", { name: go.name })}>
+          <h3>🎮 {t("inviteWaitingYou", { name: go.name })}</h3>
+          <p>{labelOf(go.type)}</p>
+          <button type="button" className="primary big invite-go-btn" onClick={() => onGo(go.code)}>
+            {t("goToInvite", { name: go.name })} ({Math.max(0, left)})
+          </button>
+          <button type="button" className="link small-btn invite-go-stay" onClick={() => { setStay(true); onDecline(go); }}>{t("inviteNotNow")}</button>
+        </div>
+      </div>
+    );
+  }
+  if (accepted && !finished) {
+    return <div className="invite-strip accepted" role="status">✓ {t("inviteStripWaiting", { name: accepted.name })}</div>;
+  }
+  if (!pending) return null;
+  return (
+    <div className="invite-strip" role="alert">
+      <span>🎮 {t("inviteStripText", { name: pending.name, game: labelOf(pending.type) })}</span>
+      <button type="button" className="primary small-btn invite-strip-yes" onClick={() => onAccept(pending)}>{t("accept")}</button>
+      <button type="button" className="small-btn invite-strip-no" onClick={() => onDecline(pending)}>{t("decline")}</button>
     </div>
   );
 }

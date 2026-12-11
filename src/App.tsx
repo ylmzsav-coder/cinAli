@@ -499,7 +499,7 @@ export function App() {
       if (online)
         return (
           <OnlineTable
-            key={online.kind === "public" ? `${online.table.id}-${online.again ?? 0}` : "x"}
+            key={online.kind === "public" ? `${online.table.id}-${online.again ?? 0}` : online.kind === "join" ? `join-${online.code}` : "x"}
             entry={online}
             settings={settings}
             onChat={(on, priv) => changeSettings(priv ? { ...settings, chatInvite: on } : { ...settings, chat: on })}
@@ -508,6 +508,7 @@ export function App() {
               setOnline(null);
               setScreen("hub");
             }}
+            onJoinCode={(code) => setOnline({ kind: "join", code })}
             onAgain={(tb) => {
               // Aynı masa türünde yeni oyun: sunucu giriş ücretini yeniden alır
               if (blockedByRate(tb)) { setOnline(null); setScreen("hub"); return; }

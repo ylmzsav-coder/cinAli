@@ -47,11 +47,18 @@ check("davet kutusundan çıktı", !(await B.call("friendsStatus")).invites.some
 await A.call("inviteFriend", { tableId: pt.tableId, friendUid: B.uid });
 check("tekrar davet: reddetme silindi", !(await read()).declined?.[B.uid]);
 
-// Bea oyundan çıkar ve daveti kabul eder → masaya oturur
+// Bea oyundayken kabul eder: "oyunum bitince gelirim" → davet eden görür
+const acc = await B.call("acceptInvite", { tableId: pt.tableId });
+check("oyundaki Bea daveti kabul etti (kod döner)", acc.ok === true && !!acc.code);
+check("kabul bilgisi masada (davet eden görür)", (await read()).accepted?.[B.uid] === "Bea");
+check("davet kutusunda kabul edildi olarak durur", (await B.call("friendsStatus")).invites.some((i) => i.tableId === pt.tableId && i.accepted === true));
+
+// Bea oyundan çıkar ve davetin masasına geçer → 2 kişilik oda kendiliğinden başlar
 await B.call("leaveTable", { tableId: jb.tableId });
 const inv = (await B.call("friendsStatus")).invites.find((i) => i.tableId === pt.tableId);
 const jp = await B.call("joinPrivateTable", { code: inv.code, name: "Bea" });
 check("Bea davetle masaya oturdu", jp.tableId === pt.tableId && (await read()).seats.length === 2);
+check("2 kişilik özel oda dolunca kendiliğinden başladı", (await read()).status === "playing");
 
 // Masa kapanınca davet düşer
 const C = await client("Can");

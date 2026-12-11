@@ -252,16 +252,14 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   const gotCode = await until(async () => /^[A-Z0-9]{6}$/.test((await E.locator(".invite-code").innerText()).trim()));
   const code = gotCode ? (await E.locator(".invite-code").innerText()).trim() : "";
   check("Ece Sosyete'de özel masa kurdu, davet kodu göründü", gotCode, code);
+  check("masa adı Sosyete Özel", /Sosyete Özel/.test(await E.locator(".page.menu .muted").first().innerText().catch(() => "")));
   await F.goto(BASE + "#join=" + code);
   await F.reload();
   await W(F, 800);
   if (await F.locator(".splash-hit").count()) await F.locator(".splash-hit").tap();
-  const met2 = await until(async () => { const t = await E.locator(".waiting-seats").innerText(); return t.includes("Ece") && t.includes("Fikret"); }, 20000);
-  check("Fikret davet koduyla Ece'nin Sosyete masasına oturdu", met2, (await E.locator(".waiting-seats").innerText().catch(() => "")).replace(/\n/g, " · "));
-  check("masa adı Sosyete Özel, iki kişilik (boş koltuk yok)", /Sosyete Özel/.test(await E.locator(".page.menu .muted").first().innerText().catch(() => "")) && (await E.locator(".waiting-seats .invite-seat").count()) === 0);
-  await E.getByRole("button", { name: "Şimdi başlat" }).tap();
+  // İki kişilik özel masa dolunca oyun kendiliğinden başlar
   const started2 = await until(async () => (await E.locator(".okey-rack").count()) > 0 && (await F.locator(".okey-rack").count()) > 0, 20000);
-  check("Ece oyunu başlattı, ikisi aynı masada oynuyor", started2);
+  check("Fikret davet koduyla oturdu; iki kişilik masa kendiliğinden başladı, ikisi aynı masada", started2);
   check("rakip Fikret (bilgisayar oyuncusu yok)", /Fikret/.test(await opp(E)) && /Ece/.test(await opp(F)), `${await opp(E)} / ${await opp(F)}`);
   const oppRate = async (p) => p.evaluate(() => [...document.querySelectorAll(".opp .avatar-rate, .topbar-center .avatar-rate")].map((x) => x.textContent));
   check("rakibin avatarının altında başarı oranı (90) görünüyor", (await oppRate(E)).includes("90") && (await oppRate(F)).includes("90"), `${await oppRate(E)} / ${await oppRate(F)}`);
@@ -469,11 +467,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     await V.reload();
     await W(V, 800);
     if (await V.locator(".splash-hit").count()) await V.locator(".splash-hit").tap();
-    const met = await until(async () => { const t = await U.locator(".waiting-seats").innerText(); return t.includes("Umut") && t.includes("Vildan"); }, 20000);
-    check(`${nm}: Vildan davet koduyla odaya oturdu`, met);
-    await U.getByRole("button", { name: "Şimdi başlat" }).tap();
     const started = await until(async () => (await U.locator(`.${code0}-game`).count()) > 0 && (await V.locator(`.${code0}-game`).count()) > 0, 20000);
-    check(`${nm}: iki oyuncu aynı masada oyuna başladı`, started);
+    check(`${nm}: Vildan davet koduyla oturdu, oda dolunca oyun kendiliğinden başladı`, started);
     const oppName = async (p) => (await p.locator(".ct-top .ct-seat-name").innerText().catch(() => ""));
     check(`${nm}: rakip karşıda (bilgisayar yok)`, /Vildan/.test(await oppName(U)) && /Umut/.test(await oppName(V)), `${await oppName(U)} / ${await oppName(V)}`);
     // Sırası gelen desteden çeker ve bir taş atar; karşı taraf aynı anda görür
@@ -542,8 +537,6 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     await Y.reload();
     await W(Y, 800);
     if (await Y.locator(".splash-hit").count()) await Y.locator(".splash-hit").tap();
-    await until(async () => /Zeynep/.test(await X.locator(".waiting-seats").innerText()), 20000);
-    await X.getByRole("button", { name: "Şimdi başlat" }).tap();
     const started = await until(async () => (await X.locator(".okey-rack").count()) > 0 && (await Y.locator(".okey-rack").count()) > 0, 25000);
     check("Word 101: iki oyuncu aynı masada oyuna başladı", started);
     check("Word 101: rakip karşıda, herkeste 19 taş, destede 38", /Zeynep/.test(await opp(X)) && /Yusuf/.test(await opp(Y)) && (await tilesOnRack(X).count()) === 19 && (await deckCount(X)) === 38, `${await opp(X)} · ${await tilesOnRack(X).count()} · ${await deckCount(X)}`);
@@ -556,6 +549,44 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     check("Word 101: oyun bitti, iki oyuncu da sonucu gördü", await until(async () => (await first.locator(".next-leave").count()) > 0 && (await second.locator(".next-leave").count()) > 0 && (await second.locator(".duel-scores").count()) > 0, 20000));
     check("Word 101 çevrimiçi testinde tarayıcı hatası yok", !X.errors.length && !Y.errors.length, [...X.errors, ...Y.errors].slice(0, 2).join(" | "));
     for (const p of [X, Y]) await p.context().close();
+  }
+
+  // ---- Oyundaki arkadaşa oyun isteği: "Oyunun bitince benimle oynar mısın?" → bitince masaya geçer ----
+  {
+    console.log("\n== Çevrimiçi: oyundaki arkadaşa oyun isteği (oyun bitince masasına geçer)");
+    const P = await player(browser, "Pelin"), R = await player(browser, "Rıza");
+    const rUid = await R.evaluate(() => window.__woTest.uid());
+    await R.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 5 }));
+    // Rıza Uzay'da 4 kişilik masada oynuyor
+    await R.locator(".uzay-duel-row").tap(); await W(R, 400);
+    await R.locator(".duel-intro-ok").waitFor({ timeout: 3000 }).catch(() => {});
+    if (await R.locator(".duel-intro-ok").count()) await R.locator(".duel-intro-ok").tap();
+    await R.locator(".room-stake button").first().tap();
+    await R.locator(".sosyete-sit").tap();
+    await until(async () => (await R.locator(".waiting-seats").count()) > 0, 15000);
+    await R.getByRole("button", { name: "Şimdi başlat" }).tap().catch(() => {});
+    check("Rıza Uzay masasında oynuyor", await until(async () => (await R.locator(".uzay-game").count()) > 0, 20000));
+    // Pelin (aynı seviye) Çiftetelli özel odası açar ve oyundaki Rıza'ya istek gönderir
+    const sent = await P.evaluate(async (u) => {
+      await window.__woTest.call("testSetStats", { played: 10, won: 5 });
+      await window.__woTest.call("sendFriendRequest", { targetUid: u });
+      const t = await window.__woTest.call("createPrivateTable", { type: "cifteozel100", lang: "tr", name: "Pelin" });
+      return window.__woTest.call("inviteFriend", { tableId: t.tableId, friendUid: u }).then(() => "ok", (e) => e.details?.code ?? e.code);
+    }, rUid);
+    check("oyundaki arkadaşa istek gider", sent === "ok", sent);
+    const strip = await until(async () => (await R.locator(".invite-strip").count()) > 0, 20000);
+    const stripText = await R.locator(".invite-strip").innerText().catch(() => "");
+    check("oyun sürerken şerit çıkar: 'Pelin: Oyunun bitince benimle Çiftetelli … oynar mısın?'", strip && /Pelin/.test(stripText) && /bitince/.test(stripText) && /Çiftetelli/.test(stripText), stripText);
+    check("şerit oyunu durdurmaz (oyun ekranı açık)", (await R.locator(".uzay-game").count()) > 0);
+    await R.locator(".invite-strip-yes").tap();
+    check("kabul edince 'Pelin seni bekliyor' yazar", await until(async () => /seni bekliyor/.test(await R.locator(".invite-strip.accepted").innerText().catch(() => "")), 5000));
+    // Rıza'nın oyunu biter → "Pelin masasına geç" penceresi, 9 sn sonra kendiliğinden geçer
+    const tid = await R.evaluate(() => window.__woTest.activeTable());
+    await R.evaluate(async (id) => window.__woTest.call("testRunTimeouts", { tableId: id, winnerUid: await window.__woTest.uid() }), tid);
+    check("oyun bitince 'Pelin seni bekliyor · Masaya geç' penceresi çıkar (sayaçlı)", await until(async () => /Pelin[^]*Masaya geç \(\d\)/.test(await R.locator(".invite-go").innerText().catch(() => "")), 20000));
+    check("sayaç bitince Rıza kendiliğinden Pelin'in Çiftetelli masasına geçer ve oyun başlar", await until(async () => (await R.locator(".cifte-game").count()) > 0 && /Pelin/.test(await R.locator(".ct-top .ct-seat-name").innerText().catch(() => "")), 25000));
+    check("oyuna istek testinde tarayıcı hatası yok", !P.errors.length && !R.errors.length, [...P.errors, ...R.errors].slice(0, 2).join(" | "));
+    for (const p of [P, R]) await p.context().close();
   }
   }
 

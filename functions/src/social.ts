@@ -169,7 +169,7 @@ export const friendsStatus = onCall(async (req) => {
     // Oyundaki arkadaşın daveti bekler; oyunu bitip menüye dönünce görür.
     invites: invites.docs
       .filter((d) => now - (d.data().at as number) < INVITE_MS && inviteTables.get(d.id) === "waiting")
-      .map((d) => ({ tableId: d.id, name: d.data().name as string, code: d.data().code as string, type: d.data().type as string, fromUid: d.data().fromUid as string })),
+      .map((d) => ({ tableId: d.id, name: d.data().name as string, code: d.data().code as string, type: d.data().type as string, fromUid: d.data().fromUid as string, accepted: d.data().accepted === true })),
   };
 });
 
@@ -205,9 +205,24 @@ export const inviteFriend = onCall(async (req) => {
       at: Date.now(),
     });
     // Davet eden, bekleme ekranında davetin durumunu görür (gönderildi / reddetti)
-    t.update(tableRef(id), { [`invited.${fid}`]: (target.data()?.name as string) || "?", [`declined.${fid}`]: FieldValue.delete() });
+    t.update(tableRef(id), { [`invited.${fid}`]: (target.data()?.name as string) || "?", [`declined.${fid}`]: FieldValue.delete(), [`accepted.${fid}`]: FieldValue.delete() });
     return { ok: true };
   });
+});
+
+/**
+ * Oyundaki oyuncu daveti kabul eder: "oyunum bitince gelirim". Davet eden bekleme odasında
+ * "kabul etti" görür; oyuncu oyunu bitince masaya geçer (masa hâlâ bekliyorsa).
+ */
+export const acceptInvite = onCall(async (req) => {
+  const uid = uidOf(req);
+  const id = str(req.data?.tableId);
+  if (!id) fail("badRequest", {}, "invalid-argument");
+  const [inv, tb, me] = await Promise.all([inviteRef(uid, id).get(), tableRef(id).get(), userRef(uid).get()]);
+  if (!inv.exists || tb.data()?.status !== "waiting") return fail("inviteGone", {}, "not-found");
+  await inviteRef(uid, id).update({ accepted: true });
+  await tableRef(id).update({ [`accepted.${uid}`]: (me.data()?.name as string) || "?" }).catch(() => {});
+  return { ok: true, code: inv.data()!.code as string };
 });
 
 /** Gelen masa davetini reddet. */
@@ -219,7 +234,7 @@ export const declineInvite = onCall(async (req) => {
   // Davet edene "reddetti" bilgisi (masa hâlâ bekliyorsa)
   const [tb, me] = await Promise.all([tableRef(id).get(), userRef(uid).get()]);
   if (tb.exists && tb.data()?.status === "waiting") {
-    await tableRef(id).update({ [`declined.${uid}`]: (me.data()?.name as string) || "?" }).catch(() => {});
+    await tableRef(id).update({ [`declined.${uid}`]: (me.data()?.name as string) || "?", [`accepted.${uid}`]: FieldValue.delete() }).catch(() => {});
   }
   return { ok: true };
 });

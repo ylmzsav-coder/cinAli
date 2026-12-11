@@ -23,9 +23,12 @@ export interface TableInvite {
   type: string;
   /** Davet eden oyuncu (engellemek için). */
   fromUid?: string;
+  /** Oyundaki oyuncu "oyunum bitince gelirim" dedi. */
+  accepted?: boolean;
 }
 export const friendsStatus = () => call<{ myRate?: number; friends: FriendStatus[]; requests: FriendRequest[]; invites: TableInvite[] }>("friendsStatus");
 export const inviteFriend = (tableId: string, friendUid: string) => call("inviteFriend", { tableId, friendUid });
+export const acceptInvite = (tableId: string) => call<{ ok: boolean; code: string }>("acceptInvite", { tableId });
 export const declineInvite = (tableId: string) => call("declineInvite", { tableId });
 export const sendFriendRequest = (targetUid: string) => call<{ status: "sent" | "friends" }>("sendFriendRequest", { targetUid });
 export const respondFriendRequest = (fromUid: string, accept: boolean) => call("respondFriendRequest", { fromUid, accept });

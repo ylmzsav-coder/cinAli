@@ -294,12 +294,19 @@ export const joinPrivateTable = onCall(async (req) => {
     applyTx(t, uid, w, -cfg.entry, "masa-giris", cfg.id);
     const name = cleanName(rawName, uid, table.lang);
     t.delete(userRef(uid).collection("invites").doc(snap.id));
-    t.set(tableRef(snap.id), {
+    const next: TableDoc = {
       ...table,
       seats: [...table.seats, { uid, name, bot: false, rate: rateOfUser(me), chipsWon: Number(me.chipsWon ?? 0) }],
       uids: [...table.uids, uid],
       version: table.version + 1,
-    });
+    };
+    // İki kişilik özel oda dolunca oyun kendiliğinden başlar (kurucunun "Şimdi başlat"a basması gerekmez)
+    if (next.seats.length >= (cfg.players ?? 4) && (cfg.players ?? 4) === 2) {
+      const started = startGame(next, Date.now() % 1_000_000);
+      await persist(t, snap.id, started.table, started.state, new Map());
+    } else {
+      t.set(tableRef(snap.id), next);
+    }
     t.set(userRef(uid), { activeTable: snap.id }, { merge: true });
     return { tableId: snap.id, resumed: false };
   });

@@ -111,15 +111,16 @@ export function FriendsPanel({ onJoin, onGame }: { onJoin?: (code: string) => vo
                   {f.rate != null && <span className="friend-tier" style={{ background: rateTier(f.rate).tier.color, color: rateTier(f.rate).tier.table === "usta" ? "#fff" : "#111" }}>{tierName(f.rate)} · %{f.rate}</span>}
                 </span>
                 <small className="muted">
-                  {f.tableStatus === "playing" ? t("friendPlaying") : f.tableStatus === "waiting" ? t("friendWaiting") : f.online ? t("online") : t("offline")}
+                  {f.tableStatus === "playing" ? (onGame ? `${t("friendPlaying")} · ${t("friendInGameReq")}` : t("friendPlaying")) : f.tableStatus === "waiting" ? t("friendWaiting") : f.online ? t("online") : t("offline")}
                 </small>
               </span>
               {onGame && myRate != null && f.rate != null && (() => {
                 const same = sameTier(myRate, f.rate);
-                const ok = same && f.online && !f.tableStatus;
+                // Oyundaki arkadaşa da gider: "oyunun bitince benimle oynar mısın?" diye sorulur
+                const ok = same && f.online;
                 return (
                   <button type="button" className={`small-btn game-req-btn ${ok ? "primary" : ""}`} disabled={!ok}
-                    title={!same ? t("gameRequestOtherTier") : !f.online ? t("offline") : f.tableStatus ? t("friendPlaying") : undefined}
+                    title={!same ? t("gameRequestOtherTier") : !f.online ? t("offline") : f.tableStatus ? t("friendInGameReq") : undefined}
                     onClick={() => setPick(f)}>🎮 {same ? t("gameRequest") : t("gameRequestOtherTierShort")}</button>
                 );
               })()}
