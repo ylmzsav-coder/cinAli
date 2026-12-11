@@ -876,8 +876,8 @@ for (const tb of TABLES) {
       check("Fifty Cent: menüde yalnızca 💬 simgesi (yazı yok, Çarli gibi), ilk girişte sohbet kuralları, lobide 'Sohbetli oyun'", tag.includes("💬") && oldTag === 0 && /Fifty Cent sohbet kuralları/.test(rules) && /Sohbetli oyun/.test(lobbyTag), JSON.stringify({ tag, rules: rules.slice(0, 40), lobbyTag }));
       await h.context().close();
     }
-    // El açma sınırı: yalnızca Sosyete'de 119 (ıstakanın solunda yazar); diğer masalarda sınır yok, tek kelime yeter
-    for (const [name, need] of [["Sosyete 100", "119"], ["Çayhane 25", ""], ["Fifty Cent 100", ""]]) {
+    // El açma sınırı: yalnızca Sosyete'de 101 (ıstakanın solunda yazar); diğer masalarda sınır yok, tek kelime yeter
+    for (const [name, need] of [["Sosyete 100", "101"], ["Çayhane 25", ""], ["Fifty Cent 100", ""]]) {
       const h = await fresh(browser, "Pixel 7 landscape");
       await TABLES.find((x) => x.name === name).open(h); await W(h, 1500);
       const shown = (await h.locator(".rack-need b").innerText({ timeout: 1500 }).catch(() => "")).trim();
@@ -1101,8 +1101,8 @@ for (const tb of TABLES) {
   }
 
   if (want("9")) {
-  console.log("\n== 9. Hamle süresi: bütün masalarda 47 sn");
-  for (const [name, secs] of [["Çayhane 25", 47], ["Çayhane 50", 47], ["Çayhane", 47], ["Çarli 100", 47], ["Çarli 500", 47], ["Çarli 1000", 47], ["Fifty Cent 100", 47], ["Fifty Cent 1000", 47], ["Fifty Cent 5000", 47], ["Sosyete 100", 47], ["Sosyete 1000", 47], ["Sosyete 10000", 47]]) {
+  console.log("\n== 9. Hamle süresi: Word Okey masalarında 47 sn, Sosyete'de 38 sn");
+  for (const [name, secs] of [["Çayhane 25", 47], ["Çayhane 50", 47], ["Çayhane", 47], ["Çarli 100", 47], ["Çarli 500", 47], ["Çarli 1000", 47], ["Fifty Cent 100", 47], ["Fifty Cent 1000", 47], ["Fifty Cent 5000", 47], ["Sosyete 100", 38], ["Sosyete 1000", 38], ["Sosyete 10000", 38]]) {
     const ctx = await browser.newContext({ ...devices["Pixel 7 landscape"] });
     const p = await ctx.newPage(); p.errors = []; p.on("pageerror", (e) => p.errors.push(e.message));
     await p.clock.install();

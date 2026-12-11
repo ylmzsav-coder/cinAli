@@ -148,7 +148,7 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
   const fj = await F.call("joinTable", { type: "ozel2", lang: "es", name: "Fatih" });
   check("%50 oyuncu Teke Tek'e oturur, 100 giriş alınır", !!fj.tableId && (await F.balance()) === fb - 100);
 }
-// 9) Hamle süresi sunucuda: Çayhane, Teke Tek, Sosyete 47 sn
+// 9) Hamle süresi sunucuda: Çayhane ve Fifty Cent 47 sn, Sosyete 38 sn
 {
   for (const type of ["caylak", "ozel2", "usta"]) {
     const U = await client("Süre" + type);
@@ -158,7 +158,8 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
     await U.call("startTable", { tableId: j.tableId });
     const tb = (await getDoc(doc(U.db, "tables", j.tableId))).data();
     const left = Math.round((tb.deadline - Date.now()) / 1000);
-    check(`${type}: hamle süresi 47 sn (sunucu)`, left > 39 && left <= 47, `${left} sn`);
+    const want = type === "usta" ? 38 : 47;
+    check(`${type}: hamle süresi ${want} sn (sunucu)`, left > want - 8 && left <= want, `${left} sn`);
     await U.call("leaveTable", { tableId: j.tableId });
   }
 }

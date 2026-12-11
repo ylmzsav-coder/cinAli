@@ -564,7 +564,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   }, [slots, tileById, dict, jokerPick, state.minWord]);
   const validGroups = groups.filter((g) => g.valid);
   const groupTotal = validGroups.reduce((s, g) => s + g.value, 0);
-  /** Istakadaki puan sayacı: açmadan önce ıstakadaki geçerli perlerin toplamı (Sosyete'de 119'a doğru), açtıktan sonra yere açılan ve işlenen puan. */
+  /** Istakadaki puan sayacı: açmadan önce ıstakadaki geçerli perlerin toplamı (Sosyete'de 101'e doğru), açtıktan sonra yere açılan ve işlenen puan. */
   const liveScore = (me.points ?? 0) + (me.opened ? 0 : groupTotal);
   /** Süre dolunca otomatik atılmaması gereken taşlar: geçerli kelime grupları. */
   const groupKeepIds = new Set(validGroups.flatMap((g) => g.ids));

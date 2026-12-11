@@ -926,7 +926,7 @@ const pt: Messages = {
   rule_after: "Depois de abrir: você pode baixar novas palavras e adicionar letras no início ou no fim de qualquer palavra da mesa (sua ou dos adversários) formando uma nova palavra válida.",
   rule_joker: "Curinga: substitui qualquer letra e vale o mesmo que ela.",
   rule_finish: "Fim do jogo: uma partida é uma única rodada. Termina assim que um jogador fica sem peças (coloca as últimas peças como palavra ou descarta a última; para terminar não é preciso descartar). Se o monte acabar, as peças descartadas são embaralhadas uma vez num novo monte; se o monte acabar de novo, o jogo termina.",
-  rule_timer: "Tempo de jogada: em todas as mesas (Casa de chá, Çarli, Fifty Cent, Alta Sociedade) cada jogada tem {n} segundos. O tempo aparece na moldura: verde, amarelo, vermelho. Quando acaba, se não comprou, uma peça é comprada do monte e uma é descartada automaticamente.",
+  rule_timer: "Tempo de jogada: nas mesas Casa de chá, Çarli e Fifty Cent cada jogada tem {n} segundos; nas mesas Alta Sociedade, {sosyete} segundos. O tempo aparece na moldura: verde, amarelo, vermelho. Quando acaba, se não comprou, uma peça é comprada do monte e uma é descartada automaticamente.",
   rule_winner: "Vencedor: vence o primeiro jogador que terminar todas as peças do seu suporte (como no okey normal). Os pontos não decidem o vencedor; só mostram o placar do jogo. Cada jogador paga a entrada da mesa e o vencedor leva o prêmio da mesa (veja a tabela abaixo).",
   howTitle: "Controles",
   how_1: "Arraste as peças com o dedo para qualquer espaço do suporte. Peças lado a lado formam uma palavra; deixe espaços entre as palavras.",

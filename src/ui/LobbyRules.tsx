@@ -8,7 +8,7 @@ import { SOSYETE_OPEN_NEED } from "../economy/tables";
 import { gameLang, type LangCode } from "../game/lang";
 import { JOKER_COUNT, letterTileTotal, letterValue } from "../game/tiles";
 import { t } from "../i18n";
-import { TABLE_TURN_SECONDS } from "../economy/config";
+import { SOSYETE_TURN_SECONDS, TABLE_TURN_SECONDS } from "../economy/config";
 
 /** Kural sayfasındaki örnek kelime (oyun dilinde). */
 const EXAMPLE: Record<LangCode, string> = {
@@ -33,7 +33,7 @@ export function wordOkeyRules(): string[] {
     t("rule_after"),
     t("rule_joker"),
     t("rule_finish"),
-    t("rule_timer", { n: TABLE_TURN_SECONDS }),
+    t("rule_timer", { n: TABLE_TURN_SECONDS, sosyete: SOSYETE_TURN_SECONDS }),
     t("rule_winner"),
     t("rule_nowinner"),
     t("rule_pro"),

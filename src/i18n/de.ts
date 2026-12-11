@@ -926,7 +926,7 @@ const de: Messages = {
   rule_after: "Nach dem Auslegen: Du darfst neue Wörter legen und Buchstaben vorne oder hinten an jedes Wort auf dem Tisch (deine oder fremde) anlegen, sodass ein neues gültiges Wort entsteht.",
   rule_joker: "Joker: steht für jeden Buchstaben und zählt dessen Wert.",
   rule_finish: "Spielende: Ein Spiel ist eine einzige Runde. Es endet, sobald ein Spieler alle Steine los ist (die letzten Steine als Wort auslegt oder den letzten Stein abwirft; zum Beenden muss man nicht abwerfen). Ist der Stapel leer, werden die abgeworfenen Steine einmal zu einem neuen Stapel gemischt; ist er wieder leer, endet das Spiel.",
-  rule_timer: "Zugzeit: An allen Tischen (Teehaus, Çarli, Fifty Cent, Schickeria) hat jeder Zug {n} Sekunden. Die Zeit wird am Rahmen angezeigt: grün, gelb, rot. Läuft sie ab, wird – falls noch nicht gezogen – ein Stein vom Stapel gezogen und automatisch ein Stein abgelegt.",
+  rule_timer: "Zugzeit: An den Tischen Teehaus, Çarli und Fifty Cent hat jeder Zug {n} Sekunden, an den Schickeria-Tischen {sosyete} Sekunden. Die Zeit wird am Rahmen angezeigt: grün, gelb, rot. Läuft sie ab, wird – falls noch nicht gezogen – ein Stein vom Stapel gezogen und automatisch ein Stein abgelegt.",
   rule_winner: "Gewinner: Wer als Erster alle Steine seines Bretts ausspielt, gewinnt (wie beim normalen Okey). Die Punkte entscheiden nicht über den Sieg; sie zeigen nur den Spielstand. Jeder zahlt den Einsatz des Tisches, der Gewinner erhält den Preis des Tisches (siehe Tabelle unten).",
   howTitle: "Bedienung",
   how_1: "Ziehe Steine mit dem Finger auf einen beliebigen Platz der Ablage. Nebeneinander liegende Steine bilden ein Wort; lass Lücken zwischen Wörtern.",

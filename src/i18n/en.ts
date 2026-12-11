@@ -926,7 +926,7 @@ const en: Messages = {
   rule_after: "After opening: you may lay new words and add letters to the start or end of any word on the table (yours or your opponents') to make a new valid word.",
   rule_joker: "Joker: stands for any letter and is worth that letter's value.",
   rule_finish: "End of the game: a game is a single hand. It ends as soon as one player gets rid of all their tiles (lays their last tiles as words or discards their last tile; you don't need to discard to finish). If the deck runs out, the discarded tiles are shuffled once into a new deck; if the deck runs out again, the game ends.",
-  rule_timer: "Move timer: at every table (Tea House, Çarli, Fifty Cent, High Society) each move has {n} seconds. The time is shown on the frame: green, yellow, red. When time runs out, a tile is drawn from the deck if you haven't drawn, and a tile is discarded from your rack automatically.",
+  rule_timer: "Move timer: at Tea House, Çarli and Fifty Cent tables each move has {n} seconds; at High Society tables {sosyete} seconds. The time is shown on the frame: green, yellow, red. When time runs out, a tile is drawn from the deck if you haven't drawn, and a tile is discarded from your rack automatically.",
   rule_winner: "Winner: The first player to finish all the tiles on their rack wins (just like regular okey). Points don't decide the winner; they only show the game's score. Each player pays the table's entry fee and the winner takes the table's prize (see the table below).",
   howTitle: "Controls",
   how_1: "Drag tiles with your finger to any slot on the rack. Tiles side by side form a word; leave gaps between words.",

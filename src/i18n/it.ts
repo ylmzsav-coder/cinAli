@@ -926,7 +926,7 @@ const it: Messages = {
   rule_after: "Dopo l'apertura: puoi calare nuove parole e aggiungere lettere all'inizio o alla fine di qualsiasi parola sul tavolo (tua o degli avversari) formando una nuova parola valida.",
   rule_joker: "Jolly: sostituisce qualsiasi lettera e ne prende il valore.",
   rule_finish: "Fine della partita: una partita è una sola mano. Finisce appena un giocatore resta senza tessere (posa le ultime tessere come parola o scarta l'ultima; per finire non serve scartare). Se il mazzo si esaurisce, le tessere scartate vengono mescolate una volta in un nuovo mazzo; se si esaurisce di nuovo, la partita finisce.",
-  rule_timer: "Tempo di mossa: a tutti i tavoli (Sala da tè, Çarli, Fifty Cent, Alta Società) ogni mossa ha {n} secondi. Il tempo è mostrato sulla cornice: verde, giallo, rosso. Allo scadere, se non hai pescato si pesca una tessera dal mazzo e una viene scartata automaticamente.",
+  rule_timer: "Tempo di mossa: ai tavoli Sala da tè, Çarli e Fifty Cent ogni mossa ha {n} secondi; ai tavoli Alta Società {sosyete} secondi. Il tempo è mostrato sulla cornice: verde, giallo, rosso. Allo scadere, se non hai pescato si pesca una tessera dal mazzo e una viene scartata automaticamente.",
   rule_winner: "Vincitore: vince il primo giocatore che finisce tutte le tessere del suo leggio (come nell’okey normale). I punti non decidono il vincitore; mostrano solo il punteggio della partita. Ognuno paga l’ingresso del tavolo e il vincitore prende il premio del tavolo (vedi la tabella sotto).",
   howTitle: "Comandi",
   how_1: "Trascina le tessere col dito in qualsiasi posto del leggio. Le tessere vicine formano una parola; lascia spazi tra le parole.",

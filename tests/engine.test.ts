@@ -91,19 +91,20 @@ describe("kurallar", () => {
     expectErr(() => openHand(dict, rig(base, [...zkt, t("B")]), [{ tileIds: zkt.map((x) => x.id) }]), "notInDict", { word: "ZKT" });
   });
 
-  it("Sosyete'de el açma 119: 111 puan yetmez, 130 açar; diğer masalarda 111 açar", () => {
+  it("Sosyete'de el açma 101: 85 puan yetmez, 111 açar; diğer masalarda tek kelime açar", () => {
     const cay = tiles("ÇAY"), tuz = tiles("TUZ"), kalem = tiles("KALEM");
-    const sos = { ...base, openNeed: 119 };
-    // ÇAY + TUZ = 111: normal masada açar, Sosyete'de yetmez
-    const n = rig(base, [...cay, ...tuz, t("B")]);
-    expect(openHand(dict, n, [cay, tuz].map((w) => ({ tileIds: w.map((x) => x.id) }))).players[n.current].opened).toBe(true);
-    expectErr(() => openHand(dict, rig(sos, [...cay, ...tuz, t("B")]), [cay, tuz].map((w) => ({ tileIds: w.map((x) => x.id) }))), "openNeeds", { need: 119, total: 111 });
-    // KALEM + TUZ = 130: Sosyete'de açar
-    const s2 = rig(sos, [...kalem, ...tuz, t("B")]);
-    expect(openHand(dict, s2, [kalem, tuz].map((w) => ({ tileIds: w.map((x) => x.id) }))).players[s2.current].opened).toBe(true);
-    // Masa ayarı: bütün Sosyete masaları 119, diğerleri 101
-    for (const tb of [...TABLES, ...SOSYETE_PRIVATE_TABLES]) expect(tb.openNeed ?? 101, tb.id).toBe(tb.id.startsWith("usta") ? 119 : 101);
-    expect(newGame(["A", "B"], [false, true], 1, 7, 3, 119).openNeed).toBe(119);
+    const sos = { ...base, openNeed: 101 };
+    // ÇAY (33): normal masada tek kelimeyle açar, Sosyete'de yetmez
+    const n = rig(base, [...cay, t("B")]);
+    expect(openHand(dict, n, [{ tileIds: cay.map((x) => x.id) }]).players[n.current].opened).toBe(true);
+    // KALEM + ÇAY = 85: Sosyete'de yetmez
+    expectErr(() => openHand(dict, rig(sos, [...kalem, ...cay, t("B")]), [kalem, cay].map((w) => ({ tileIds: w.map((x) => x.id) }))), "openNeeds", { need: 101, total: 85 });
+    // ÇAY + TUZ = 111: Sosyete'de açar
+    const s2 = rig(sos, [...cay, ...tuz, t("B")]);
+    expect(openHand(dict, s2, [cay, tuz].map((w) => ({ tileIds: w.map((x) => x.id) }))).players[s2.current].opened).toBe(true);
+    // Masa ayarı: bütün Sosyete masaları 101, diğerlerinde sınır yok
+    for (const tb of [...TABLES, ...SOSYETE_PRIVATE_TABLES]) expect(tb.openNeed ?? 0, tb.id).toBe(tb.id.startsWith("usta") ? 101 : 0);
+    expect(newGame(["A", "B"], [false, true], 1, 7, 3, 101).openNeed).toBe(101);
     expect(newGame(["A", "B"], [false, true], 1, 7, 3).openNeed).toBeUndefined();
   });
 
@@ -418,8 +419,8 @@ describe("iki harfli kelimeler", () => {
     // Yalnızca 4 harfli kelimelerle açılış (KUZU 93 + ARZU 76 = 169)
     let o = openHand(dict, s, [kuzu, arzu].map((w) => ({ tileIds: w.map((x) => x.id) })));
     expect(o.table.map((w) => w.tiles.map((x) => x.letter).join(""))).toEqual(["KUZU", "ARZU"]);
-    // Sosyete sınırı (119) varken tek 4 harfli kelime yetmez (ELMA 38)
-    expectErr(() => openHand(dict, { ...s, openNeed: 119 }, [{ tileIds: elma.map((x) => x.id) }]), "openNeeds", { need: 119, total: 38 });
+    // Sosyete sınırı (101) varken tek 4 harfli kelime yetmez (ELMA 38)
+    expectErr(() => openHand(dict, { ...s, openNeed: 101 }, [{ tileIds: elma.map((x) => x.id) }]), "openNeeds", { need: 101, total: 38 });
     // Açtıktan sonra 4 harfli kelime koyma
     o = layWord(dict, o, { tileIds: elma.map((x) => x.id) });
     o = layWord(dict, o, { tileIds: kale.map((x) => x.id) });
@@ -654,8 +655,8 @@ describe("işleme (yerdeki kelimeye harf ekleme) denetimi", () => {
     const li = tiles("Lİ");
     other.players[other.current].rack = [...li, t("B")];
     expectErr(() => extendWord(dict, other, o.table[0].id, "end", { tileIds: li.map((x) => x.id) }), "mustOpenFirstAny");
-    // Sosyete masasında (119) hata sınırı da söyler
-    expectErr(() => extendWord(dict, { ...other, openNeed: 119 }, o.table[0].id, "end", { tileIds: li.map((x) => x.id) }), "mustOpenFirst", { need: 119 });
+    // Sosyete masasında (101) hata sınırı da söyler
+    expectErr(() => extendWord(dict, { ...other, openNeed: 101 }, o.table[0].id, "end", { tileIds: li.map((x) => x.id) }), "mustOpenFirst", { need: 101 });
   });
 
   it("başkasının kelimesine eklenen puan ekleyene yazılır, kelimenin sahibine değil", () => {
@@ -793,8 +794,8 @@ describe("başarı oranı (sunucu ve cihaz aynı kural)", () => {
 
 import { turnSecondsFor } from "../src/economy/tables";
 describe("hamle süresi", () => {
-  it("bütün masalarda hamle süresi 47 sn", () => {
-    for (const tb of TABLES) expect(turnSecondsFor(tb), tb.id).toBe(47);
+  it("Word Okey masalarında hamle süresi 47 sn, Sosyete'de 38 sn", () => {
+    for (const tb of TABLES) expect(turnSecondsFor(tb), tb.id).toBe(tb.id.startsWith("usta") ? 38 : 47);
   });
 });
 
@@ -809,7 +810,7 @@ describe("Sosyete arkadaşla oyna: iki kişilik özel oda", () => {
       expect(p.minRate).toBe(76);
       expect(p.minWord).toBe(3);
       expect(isChatType(p.id)).toBe(true);
-      expect(turnSecondsFor(p)).toBe(47);
+      expect(turnSecondsFor(p)).toBe(38);
     }
   });
   it("özel odalar genel listede yok (rastgele eşleşme ve Masalar sayfası), davetle kurulabilir", () => {

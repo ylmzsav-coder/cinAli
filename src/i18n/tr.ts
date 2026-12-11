@@ -933,7 +933,7 @@ const tr = {
   rule_after: "Açtıktan sonra: Yere yeni kelimeler koyabilir, yerdeki (kendinizin veya rakiplerin) kelimelerin başına ya da sonuna harf ekleyerek yeni geçerli bir kelime yapabilirsiniz.",
   rule_joker: "Joker: Her harfin yerine geçer ve temsil ettiği harfin değerini alır.",
   rule_finish: "Oyunun sonu: Bir oyun tek eldir. Elindeki bütün taşları ilk bitiren oyuncu olunca (son taşlarını kelime olarak yere koyunca ya da son taşını atınca; bitirmek için taş atmak gerekmez) oyun biter. Deste biterse yerdeki taşlar bir kez karıştırılıp yeni deste olur; deste yine biterse oyun biter.",
-  rule_timer: "Oyun süresi: Bütün masalarda (Çayhane, Çarli, Fifty Cent, Sosyete) her hamle için {n} saniye vardır. Süre çerçevede gösterilir: yeşil, sarı, kırmızı. Süre bitince taş çekilmediyse desteden çekilir ve ıstakadan bir taş otomatik atılır.",
+  rule_timer: "Oyun süresi: Çayhane, Çarli ve Fifty Cent masalarında her hamle için {n} saniye, Sosyete masalarında {sosyete} saniye vardır. Süre çerçevede gösterilir: yeşil, sarı, kırmızı. Süre bitince taş çekilmediyse desteden çekilir ve ıstakadan bir taş otomatik atılır.",
   rule_winner: "Kazanan: Istakasındaki taşları ilk bitiren oyuncu kazanır (normal okeydeki gibi). Puanlar kazananı belirlemez; yalnızca oyunun skorunu gösterir. Her oyuncu masanın giriş ücretini öder, kazanan masanın ödülünü alır (aşağıdaki tabloya bakın).",
   howTitle: "Nasıl oynanır?",
   how_1: "Taşları parmağınızla sürükleyip ıstakada istediğiniz yuvaya koyun. Yan yana duran taşlar bir kelimedir; kelimeler arasında boşluk bırakın.",

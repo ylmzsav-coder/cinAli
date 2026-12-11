@@ -1,11 +1,11 @@
 import type { BotLevel } from "../game/bot";
-import { CAYHANE_KUCUK_ENTRY, CAYHANE_KUCUK_PRIZE, CAYHANE_ORTA_ENTRY, CAYHANE_ORTA_PRIZE, CARLI_ENTRY, CARLI_PRIZE, CARLI_ORTA_ENTRY, CARLI_ORTA_PRIZE, CARLI_BUYUK_ENTRY, CARLI_BUYUK_PRIZE, TABLE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, USTA_ENTRY, USTA_PRIZE, SOSYETE_ORTA_ENTRY, SOSYETE_ORTA_PRIZE, SOSYETE_BUYUK_ENTRY, SOSYETE_BUYUK_PRIZE, OZEL_ENTRY, OZEL_PRIZE, OZEL_USTA_ENTRY, OZEL_USTA_PRIZE, OZEL_BUYUK_ENTRY, OZEL_BUYUK_PRIZE, MATCH_STAKES, MATCH_TURN_SECONDS, DUEL_STAKES, DUEL2_STAKES, DUEL2_MIN_RATE, DUEL_TURN_SECONDS } from "./config";
+import { CAYHANE_KUCUK_ENTRY, CAYHANE_KUCUK_PRIZE, CAYHANE_ORTA_ENTRY, CAYHANE_ORTA_PRIZE, CARLI_ENTRY, CARLI_PRIZE, CARLI_ORTA_ENTRY, CARLI_ORTA_PRIZE, CARLI_BUYUK_ENTRY, CARLI_BUYUK_PRIZE, TABLE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, USTA_ENTRY, USTA_PRIZE, SOSYETE_ORTA_ENTRY, SOSYETE_ORTA_PRIZE, SOSYETE_BUYUK_ENTRY, SOSYETE_BUYUK_PRIZE, OZEL_ENTRY, OZEL_PRIZE, OZEL_USTA_ENTRY, OZEL_USTA_PRIZE, OZEL_BUYUK_ENTRY, OZEL_BUYUK_PRIZE, MATCH_STAKES, MATCH_TURN_SECONDS, DUEL_STAKES, DUEL2_STAKES, DUEL2_MIN_RATE, DUEL_TURN_SECONDS, SOSYETE_TURN_SECONDS } from "./config";
 
 /** Sosyete masalarında eli açmak için gereken puan (diğer Word Okey masalarında sınır yok: bir kelime yeter). */
-export const SOSYETE_OPEN_NEED = 119;
+export const SOSYETE_OPEN_NEED = 101;
 
 export interface TableConfig {
-  /** El açma puanı (Sosyete: SOSYETE_OPEN_NEED = 119); yoksa sınır yok (bir kelime yeter). */
+  /** El açma puanı (Sosyete: SOSYETE_OPEN_NEED = 101); yoksa sınır yok (bir kelime yeter). */
   openNeed?: number;
   id: string;
   name: string;
@@ -20,7 +20,7 @@ export interface TableConfig {
   minWord?: number;
   /** Masaya oturmak için gereken en düşük başarı oranı (yüzde). Sosyete: 76. */
   minRate?: number;
-  /** Hamle süresi (saniye); verilmezse TABLE_TURN_SECONDS (60). */
+  /** Hamle süresi (saniye); verilmezse TABLE_TURN_SECONDS (47). Sosyete: 38. */
   turnSeconds?: number;
   /** Oyuncular arası serbest sohbet (küfür filtreli). Sosyete ve Fifty Cent'te ücretsiz. */
   chat?: boolean;
@@ -138,9 +138,9 @@ export const TABLES: TableConfig[] = [
   { id: "carli2", name: "Çarli 500", entry: CARLI_ORTA_ENTRY, hands: 1, level: "orta", prize: CARLI_ORTA_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE, idleBurn: true },
   { id: "carli3", name: "Çarli 1000", entry: CARLI_BUYUK_ENTRY, hands: 1, level: "orta", prize: CARLI_BUYUK_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE, idleBurn: true },
   // Sosyete: dört kişilik profesyonel masalar (100 → 400, 1.000 → 4.000, 10.000 → 40.000)
-  { id: "usta", name: "Sosyete", entry: USTA_ENTRY, hands: 1, level: "zor", prize: USTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
-  { id: "usta2", name: "Sosyete 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "zor", prize: SOSYETE_ORTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
-  { id: "usta5", name: "Sosyete 10000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "zor", prize: SOSYETE_BUYUK_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
+  { id: "usta", name: "Sosyete", entry: USTA_ENTRY, hands: 1, level: "zor", prize: USTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
+  { id: "usta2", name: "Sosyete 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "zor", prize: SOSYETE_ORTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
+  { id: "usta5", name: "Sosyete 10000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "zor", prize: SOSYETE_BUYUK_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
   // Özel oda: herkese açık iki kişilik masa (rastgele oyuncu / arkadaş / bilgisayar).
   // İki harfli kelime yalnızca Çayhane masasında geçerli; diğer masalarda en az 3 harf.
   { id: "ozel2", name: "Fifty Cent", entry: OZEL_ENTRY, hands: 1, level: "orta", prize: OZEL_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
@@ -155,9 +155,9 @@ export const TABLES: TableConfig[] = [
  * Giriş Sosyete masasındaki seçimle aynı; birinciye iki girişin toplamı ödenir.
  */
 export const SOSYETE_PRIVATE_TABLES: TableConfig[] = [
-  { id: "ustaozel", name: "Sosyete Özel", entry: USTA_ENTRY, hands: 1, level: "zor", prize: USTA_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
-  { id: "ustaozel2", name: "Sosyete Özel 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "zor", prize: SOSYETE_ORTA_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
-  { id: "ustaozel5", name: "Sosyete Özel 10000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "zor", prize: SOSYETE_BUYUK_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED },
+  { id: "ustaozel", name: "Sosyete Özel", entry: USTA_ENTRY, hands: 1, level: "zor", prize: USTA_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
+  { id: "ustaozel2", name: "Sosyete Özel 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "zor", prize: SOSYETE_ORTA_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
+  { id: "ustaozel5", name: "Sosyete Özel 10000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "zor", prize: SOSYETE_BUYUK_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
 ];
 
 /**

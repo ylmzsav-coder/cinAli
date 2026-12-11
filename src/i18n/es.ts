@@ -926,7 +926,7 @@ const es: Messages = {
   rule_after: "Después de abrir: puedes colocar nuevas palabras y añadir letras al principio o al final de cualquier palabra de la mesa (tuya o de un rival) para formar una nueva palabra válida.",
   rule_joker: "Comodín: sustituye a cualquier letra y vale lo mismo que ella.",
   rule_finish: "Fin de la partida: una partida es una sola mano. Termina en cuanto un jugador se queda sin fichas (pone sus últimas fichas como palabra o descarta la última; para terminar no hace falta descartar). Si se acaba el mazo, las fichas descartadas se barajan una vez en un mazo nuevo; si el mazo se acaba otra vez, la partida termina.",
-  rule_timer: "Tiempo de jugada: en todas las mesas (Casa de té, Çarli, Fifty Cent, Alta Sociedad) cada jugada tiene {n} segundos. El tiempo se muestra en el marco: verde, amarillo, rojo. Al acabarse, si no robaste se roba una ficha del mazo y se descarta una automáticamente.",
+  rule_timer: "Tiempo de jugada: en las mesas Casa de té, Çarli y Fifty Cent cada jugada tiene {n} segundos; en Alta Sociedad, {sosyete} segundos. El tiempo se muestra en el marco: verde, amarillo, rojo. Al acabarse, si no robaste se roba una ficha del mazo y se descarta una automáticamente.",
   rule_winner: "Ganador: gana el primer jugador que termina todas las fichas de su atril (como en el okey normal). Los puntos no deciden el ganador; solo muestran el marcador de la partida. Cada jugador paga la entrada de la mesa y el ganador se lleva el premio de la mesa (ver la tabla de abajo).",
   howTitle: "Controles",
   how_1: "Arrastra las fichas con el dedo a cualquier hueco del atril. Las fichas juntas forman una palabra; deja huecos entre palabras.",

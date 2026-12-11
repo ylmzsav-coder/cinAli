@@ -35,8 +35,10 @@ export const MATCH_TURN_SECONDS = 57;
  */
 export const ONLINE_SHOW_AT = 999;
 
-/** Hamle süresi (saniye): bütün masalarda 47 sn. */
+/** Hamle süresi (saniye): Word Okey masalarında 47 sn (Sosyete 38 sn). */
 export const TABLE_TURN_SECONDS = 47;
+/** Sosyete (profesyonel masa ve özel odaları): hamle süresi 38 sn (19 × 2). */
+export const SOSYETE_TURN_SECONDS = 38;
 /** Çayhane (4 kişi, şart yok): 25 → 100, 50 → 200, 100 → 400. */
 export const CAYHANE_KUCUK_ENTRY = 25;
 export const CAYHANE_KUCUK_PRIZE = 100;
