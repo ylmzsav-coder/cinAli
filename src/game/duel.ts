@@ -89,8 +89,8 @@ function nextTurn(state: GameState): GameState {
   state.turnOpens = 0;
   state.drew = false;
   state.turnAt = Date.now();
-  // Deste bittiyse yerdeki taşlar karıştırılıp yeni deste olur; oyun sürer
-  refillDeck(state);
+  // Deste bittiyse yerdeki taşlar (bir kez) karıştırılıp yeni deste olur; yine biterse oyun berabere biter (giriş iade)
+  if (!state.deck.length && !refillDeck(state)) return endDuel(state, true);
   return state;
 }
 
@@ -103,20 +103,23 @@ function give(state: GameState, i: number, n: number) {
   for (let k = 0; k < n && (state.deck.length || refillDeck(state)); k++) p.rack.push(state.deck.pop()!);
 }
 
-/** Oyun sonu: en çok puanı toplayan kazanır (eşitlikte kazanan yok, berabere). */
-function endDuel(state: GameState): GameState {
+/**
+ * Oyun sonu: en çok puanı toplayan kazanır (eşitlikte kazanan yok, berabere).
+ * deckOut: deste karıştırıldıktan sonra yine bitti ve kimse bitiremedi: kazanan yok, girişler iade.
+ */
+function endDuel(state: GameState, deckOut = false): GameState {
   // Sürüm 2: ıstakada kalan taşların toplamı yere açılan puandan düşülür
   const laid = state.players.map((p) => p.points ?? 0);
   const rackPts = state.players.map((p) => (state.duelV === 2 ? p.rack.reduce((n, t) => n + tilePenalty(t), 0) : 0));
   const scores = laid.map((v, i) => v - rackPts[i]);
   const max = Math.max(...scores);
   const top = scores.flatMap((v, i) => (v === max ? [i] : []));
-  const winner = top.length === 1 ? top[0] : null;
+  const winner = !deckOut && top.length === 1 ? top[0] : null;
   state.history.push(scores);
   (state.results ??= []).push({ winner, colorWin: null });
-  state.lastResult = { winner, colorWin: null, scores, laidPoints: laid, rackPoints: rackPts, bonus: 0, reason: "finished" };
+  state.lastResult = { winner, colorWin: null, scores, laidPoints: laid, rackPoints: rackPts, bonus: 0, reason: deckOut ? "deckEmpty" : "finished" };
   state.phase = "gameOver";
-  state.log.push(winner === null ? { k: "duelTie" } : { k: "duelWon", p: { name: state.players[winner].name, n: scores[winner] } });
+  state.log.push(deckOut ? { k: "deckEmpty" } : winner === null ? { k: "duelTie" } : { k: "duelWon", p: { name: state.players[winner].name, n: scores[winner] } });
   return state;
 }
 
@@ -261,7 +264,7 @@ export function duelDiscard(prev: GameState, tileId: number): GameState {
 
 function afterPass(state: GameState): GameState {
   state.passes = (state.passes ?? 0) + 1;
-  if ((state.deck.length === 0 && state.passes >= state.players.length) || state.passes >= DUEL_STALL_PASSES) return endDuel(state);
+  if (state.passes >= DUEL_STALL_PASSES) return endDuel(state);
   return nextTurn(state);
 }
 

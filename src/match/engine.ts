@@ -67,9 +67,10 @@ export function endDraw<F extends string>(s: CState<F>): CState<F> {
 /**
  * Deste bittiyse atılan taşlar yeniden deste olur: her oyuncunun yığınında en üstteki taş kalır
  * (soldakinin son taşı alınabilsin), altındakiler karıştırılır. Karıştırılacak taş yoksa ya da deste
- * MAX_RESHUFFLES kez karıştırıldıysa (oyun sonsuza dek sürmesin) değişmez.
+ * zaten karıştırıldıysa (MAX_RESHUFFLES) değişmez.
  */
-export const MAX_RESHUFFLES = 3;
+/** Deste bir oyunda yalnızca bir kez karıştırılır; yine biterse oyun kazanansız biter, girişler iade edilir. */
+export const MAX_RESHUFFLES = 1;
 export function refillDeck<F extends string>(s: CState<F>): CState<F> {
   if (s.deck.length || (s.reshuffles ?? 0) >= MAX_RESHUFFLES) return s;
   const pool: CTile<F>[] = [];

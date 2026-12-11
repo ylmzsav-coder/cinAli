@@ -389,10 +389,11 @@ function finishedByLaying(state: GameState): GameState {
 /**
  * Deste bittiyse yerdeki (atılan) taşlar karıştırılıp yeni deste olur: her oyuncunun yığınında
  * en üstteki taş kalır (sıradaki oyuncu alabilsin), altındakiler karıştırılır.
- * Karıştırılacak taş yoksa ya da deste MAX_RESHUFFLES kez karıştırıldıysa (oyun sonsuza dek sürmesin)
+ * Karıştırılacak taş yoksa ya da deste zaten karıştırıldıysa (MAX_RESHUFFLES)
  * deste boş kalır ve eski kural geçerlidir. Yeni deste yapıldıysa true döner.
  */
-export const MAX_RESHUFFLES = 3;
+/** Deste bir oyunda yalnızca bir kez karıştırılır; yine biterse oyun kazanansız biter, girişler iade edilir. */
+export const MAX_RESHUFFLES = 1;
 export function refillDeck(state: GameState): boolean {
   if (state.deck.length || (state.reshuffles ?? 0) >= MAX_RESHUFFLES) return false;
   const pool: Tile[] = [];

@@ -77,7 +77,7 @@ describe("Çiftetelli", () => {
     expect(g.discards.map((d) => d.map((x) => x.id))).toEqual([[901], [902], [], [905]]);
     expect(g.reshuffles).toBe(1);
   });
-  it("101 taşla oyunlar biri kazanarak biter (deste bitince yeniden karıştırılır)", () => {
+  it("101 taşla oyunların çoğu biri kazanarak biter (deste bir kez karıştırılır)", () => {
     let won = 0;
     for (let seed = 1; seed <= 200; seed++) {
       let s = newCifte(["a", "b", "c", "d"], [true, true, true, true], seed);
@@ -85,6 +85,6 @@ describe("Çiftetelli", () => {
       expect(s.phase).toBe("over");
       if (s.winner !== null && s.winner !== undefined) won++;
     }
-    expect(won).toBeGreaterThanOrEqual(198);
+    expect(won).toBeGreaterThanOrEqual(185);
   });
 });

@@ -11,7 +11,7 @@
  *   işine yaramıyorsa (o figürün çifti zaten tamam) bir taş atar. Istaka böylece 11 taştan 22 taşa büyür.
  * - 22 taşı 11 çift olan (her figürden iki; eksikleri joker tamamlar) elini açar ve kazanır.
  * - Deste biterse atılan taşlar (her yığının en üstteki taşı yerinde kalır) karıştırılıp yeni deste olur;
- *   oyun biri kazanana kadar sürer. Karıştırılacak taş kalmazsa berabere, giriş ücretleri iade edilir.
+ *   bu yalnızca bir kez olur. Deste yine biterse berabere, giriş ücretleri iade edilir.
  */
 import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, nextOf, prevOf, botDiscard, rng, takeDiscard } from "../match/engine";
 import { PLANETS, SKY, JOKER, type Sym } from "../uzay/engine";

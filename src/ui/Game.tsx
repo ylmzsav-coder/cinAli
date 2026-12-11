@@ -1616,7 +1616,7 @@ function DuelResult({ state, payout, hideTitle }: { state: GameState; payout?: n
   return (
     <>
       {over && r && !hideTitle && (
-        <h3 className="duel-title">{r.winner === null ? `🤝 ${t("duelTieTitle")}` : `🏆 ${t("duelWinTitle", { name: state.players[r.winner].name })}`}</h3>
+        <h3 className="duel-title">{r.winner === null ? `🤝 ${t(r.reason === "deckEmpty" ? "ctDrawn" : "duelTieTitle")}` : `🏆 ${t("duelWinTitle", { name: state.players[r.winner].name })}`}</h3>
       )}
       {over && !!payout && <p className="duel-payout">🪙 {r?.winner === 0 ? t("duelPrizeWon", { n: payout.toLocaleString() }) : t("duelRefund", { n: payout.toLocaleString() })}</p>}
       <table className="scores breakdown duel-scores">

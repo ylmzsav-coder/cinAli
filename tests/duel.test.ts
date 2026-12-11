@@ -117,14 +117,23 @@ describe("Word 101", () => {
     expect(count(s)).toBe(TOTAL);
   });
 
-  it("deste bitince iki oyuncu arka arkaya pas geçerse oyun biter; kalan taşlar puandan düşülür", () => {
+  it("deste bitince yerdeki taşlar bir kez karıştırılır; yine biterse oyun kazanansız biter (giriş iade)", () => {
     let s = newDuel(["A", "B"], [false, true], 13);
+    // Deste bitti, yerde karıştırılacak taş var: sıra geçince yeni deste olur, oyun sürer
+    const pile = s.deck.splice(0, 5);
+    s = { ...s, deck: [], drew: false, discards: [pile, []] };
+    s = duelPass(s);
+    expect(s.phase).toBe("play");
+    expect(s.reshuffles).toBe(1);
+    expect(s.deck.length).toBe(4);
+    expect(s.discards[0].length).toBe(1);
+    // Deste yine bitti: ikinci kez karıştırılmaz, oyun biter
     s = { ...s, deck: [], drew: false };
-    for (let k = 0; k < 2; k++) s = duelPass(s);
+    s = duelPass(s);
     expect(s.phase).toBe("gameOver");
     const r = s.lastResult!;
-    expect(r.laidPoints).toEqual([0, 0]);
-    expect(r.rackPoints!.every((v) => v > 0)).toBe(true);
+    expect(r.winner).toBeNull();
+    expect(r.reason).toBe("deckEmpty");
     expect(r.scores).toEqual(r.rackPoints!.map((v) => -v));
   });
 
@@ -141,7 +150,7 @@ describe("Word 101", () => {
       const fin = s.players.map((p, i) => (p.points ?? 0) - r.rackPoints![i]);
       expect(r.scores).toEqual(fin);
       if (r.winner !== null) expect(fin[r.winner]).toBe(Math.max(...fin));
-      else expect(fin[0]).toBe(fin[1]);
+      else if (r.reason !== "deckEmpty") expect(fin[0]).toBe(fin[1]);
     }
   });
 
@@ -252,7 +261,7 @@ describe("düello bildirimleri", () => {
 });
 
 describe("deste bitince", () => {
-  it("hamlesi olmayan oyuncu Pas'a basar; rakibin de hamlesi yoksa oyun hemen biter", () => {
+  it("hamlesi olmayan oyuncu Pas'a basar; deste karıştırılmış ve bitmişse oyun kazanansız biter", () => {
     let s = newDuel(["Sen", "Rakip"], [false, true], 77);
     const g = structuredClone(s);
     for (const q of g.players) q.opened = true;
@@ -264,13 +273,13 @@ describe("deste bitince", () => {
     g.deck = [];
     g.current = 0;
     g.drew = false;
+    g.reshuffles = 1;
     s = g;
     expect(duelHasMove(dict, s, 0)).toBe(false);
     s = duelPass(s);
-    expect(s.current).toBe(1);
-    expect(s.phase).toBe("play");
-    s = duelBotStep(dict, s, "orta");
     expect(s.phase).toBe("gameOver");
+    expect(s.lastResult?.reason).toBe("deckEmpty");
+    expect(s.lastResult?.winner).toBeNull();
   });
 
   it("kelime kurabilen oyuncunun hamlesi var sayılır", () => {
