@@ -1123,8 +1123,6 @@ button.avatar { cursor: pointer; min-height: 0; }
 .room-stake button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; background: rgba(255,255,255,0.06); border: 2px solid rgba(240,165,0,0.35); color: #fff3c4; font-weight: 700; }
 .room-stake button .room-stake-arrow { font-size: 0.8em; opacity: 0.85; white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; }
 .room-stake button.on { background: linear-gradient(180deg, #ffd54f, #f0a500); border-color: #ffe082; color: #2b1d00; box-shadow: 0 0 10px rgba(255,213,79,0.5); }
-/* Pratik düğmesi: sarı */
-button.practice-hub { background: var(--accent); color: #2a1f00; }
 /* Mağaza düğmesi: mor, sepetli */
 button.shop-hub { background: linear-gradient(180deg, #9c4dcc, #6a1b9a); color: #fff; border: 1px solid #4a148c; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 /* Kurallar düğmesi: mavi */
@@ -1676,7 +1674,7 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
   .ozel-lobby:not(.sosyete-lobby) .lobby-panel { width: min(72%, 600px); }
 }
 
-/* Ana menü: Çarli düğmesi (iki zar) ve üçlü satır (Pratik, Mağaza, Kurallar) */
+/* Ana menü: Çarli düğmesi (iki zar) ve üçlü satır (Mağaza, Kurallar) */
 .hub-row.hub-row3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 .hub-row3 .big { font-size: 0.95em; padding-left: 4px; padding-right: 4px; }
 .carli-top { display: inline-flex; align-items: center; gap: 6px; }
@@ -1731,7 +1729,7 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 /* Çayhane: demlik ve yazı bir arada, alt satıra göre ortalı görünsün diye biraz sola */
 .hub .cayhane-hub .cayhane-top { display: inline-flex; align-items: center; gap: 6px; transform: translateX(-0.35em); }
 .teapot-icon { flex: none; display: block; filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.25)); }
-/* Mağaza ve Kurallar: Pratik gibi sarı, yazı siyah */
+/* Mağaza ve Kurallar: sarı, yazı siyah */
 .hub button.shop-hub, .hub button.rules-hub { background: var(--accent) !important; color: #111 !important; border: 1px solid rgba(0, 0, 0, 0.15) !important; }
 /* Profildeki en uzun kelime: taşların altında puan yazmaz */
 .word-tiles.no-values .tile-value { display: none; }
@@ -1996,7 +1994,7 @@ button.next-continue { min-width: 12em; }
 @media (max-width: 800px) { .hub-top button.admin-top { padding: 4px 7px; font-size: 0.76rem; } }
 /* Üst satır: dil seçicileri, (sahip modunda) Yönetici paneli ve ses düğmeleri tek satırda */
 .hub-top .toggles { flex-basis: auto !important; margin-left: auto; }
-/* Alt sıra: Şikayet / Öneri · Günlük ödül · Kapat (Pratik, Mağaza, Kurallar'ın altında) */
+/* Alt sıra: Şikayet / Öneri · Günlük ödül · Kapat (Mağaza, Kurallar'ın altında) */
 .hub .hub-right .hub-util .util-btn { padding: 6px 6px !important; font-size: 0.9rem !important; min-height: 0; display: inline-flex; align-items: center; justify-content: center; gap: 6px; white-space: nowrap; }
 .hub .hub-right .hub-util .refill-wait { margin: 0; font-size: 0.75rem; align-self: center; text-align: center; }
 /* Alçak yatay ekranlar (telefonda tarayıcı çubukları açıkken): düğmeler sıkışır, menü tek ekrana sığar */
@@ -2182,15 +2180,6 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .hub .hub-right .hub-util .util-btn.daily-top .lbl { text-align: left; }
 /* Kök sayfası: kuruluş tarihi, kader sayısı kutusunun hemen üstünde küçük yazı */
 .wordnum-founded { margin: 0 0 4px 6px; font-size: 0.78rem; color: rgba(255,255,255,.72); font-style: italic; }
-/* Pratik sayfası: alçak yatay ekranda Başla düğmesi de ekrana sığsın */
-.page.menu.practice-page { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 8px; gap: 6px; }
-.page.menu.practice-page h1 { margin: 0; }
-.page.menu.practice-page > p.muted { margin: 2px auto 4px; max-width: 640px; width: auto; grid-column: 1 / -1; justify-self: center; align-self: center; text-align: center; line-height: 1.3; }
-.page.menu.practice-page .form { margin: 0; }
-@media (orientation: landscape) and (max-height: 430px) {
-  .page.menu.practice-page h1 { font-size: 1.6rem; }
-  .page.menu.practice-page > p.muted { font-size: .88rem; }
-}
 /* Word 101: menü düğmesi, kurulum sayfası, Değiştir/Pas kutusu */
 .hub .hub-right .duel-hub { background: linear-gradient(180deg, #5c6bc0, #303f9f) !important; color: #fff !important; border: 2px solid #9fa8da !important; }
 .duel-tag { background: #ffd54f !important; color: #1e3315 !important; }
@@ -2276,9 +2265,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 @media (prefers-reduced-motion: reduce) { .rack-discard.duel-swap.pass-now { animation: none; } }
 .okey .felt .hint.wrap { white-space: normal; text-overflow: clip; overflow: visible; color: #ffe082; font-weight: 700; }
 
-/* Pratik odası: düello odasıyla aynı masa; tek düğme ortada */
-.practice-lobby .lobby-info .two-choices { grid-template-columns: minmax(0, 420px); justify-content: center; }
-.practice-lobby .practice-note { margin: 4px 0 0; font-size: 0.82rem; color: #e8f5e9; text-align: center; line-height: 1.3; }
 
 /* Word 101: masa (giriş ücreti) seçimi */
 .duel-lobby .duel-stakes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
@@ -2475,9 +2461,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-tile.paired, .ct-tile.uz-tile.paired { border: 4px solid #e10600; box-shadow: 0 0 0 1px #6d0000, 0 0 8px rgba(225, 6, 0, 0.5), 0 2px 0 #6d0000; }
 /* Kırmızı Astronot taşında çerçeve beyaz iç çizgiyle ayrılır */
 
-/* Kök Değeri sol sütunda (liderlik düğmelerinin altında); Pratik sağda Uzay'ın yanında; altta Mağaza + Kurallar */
+/* Kök Değeri sol sütunda (liderlik düğmelerinin altında); altta Mağaza + Kurallar */
 .hub-row.hub-row2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-.hub .hub-right .hub-util .practice-hub.wordnum-util { background: linear-gradient(#2e7d32, #1b5e20 55%, #0d3d12) !important; color: #fff !important; border: 2px solid rgba(165, 214, 167, 0.5); font-weight: 900; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.4); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), 0 2px 6px rgba(0, 0, 0, 0.35); }
 /* Kısa ekranlarda sol sütun (3 düğme) sağdaki masa düğmelerinden uzun olmasın */
 @media (max-height: 430px) {
   .hub-left > .hub-leaders { gap: 5px !important; }
@@ -2497,7 +2482,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Kök Değeri sağ sütunun en altında, tam genişlikte */
 .hub .hub-row.hub-wordnum-row { grid-template-columns: minmax(0, 1fr) !important; }
 .hub .hub-wordnum-row .wordnum-hub { width: 100%; }
-/* Pratik (çipsiz) koyu yeşil (alt sırada da) */
 /* Uzay, Word 101'in yanında: yazı büyük */
 .hub .hub-right .space-hub.uzay-duel-row { font-size: clamp(1rem, 2.6vw, 1.5rem) !important; font-weight: 900; }
 .hub .hub-wordnum-row .wordnum-hub { min-height: clamp(36px, 10vh, 54px); font-size: clamp(0.95rem, 2.2vw, 1.25rem) !important; }
@@ -2598,10 +2582,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   color: #3a2a00; -webkit-text-stroke: 0; opacity: 0.9; margin-top: 1px;
 }
 @media (max-height: 370px) { .hub-right > .hub-toggles .rules-top .rules-script { font-size: 0.42rem; } }
-/* Pratik (çipsiz): üstteki oyun düğmeleri (Çayhane, Fifty Cent…) boyunda, yazısı büyük */
-.hub .hub-row3 .practice-hub { min-height: clamp(44px, 14.5vh, 92px); font-size: clamp(1.05rem, 2.6vw, 1.5rem) !important; font-weight: 900; }
-@media (min-width: 640px) and (max-height: 350px) { .hub .hub-row3 .practice-hub { min-height: 38px; } }
-/* Pratik ve Çiftetelli yan yana; Çiftetelli Uzay düğmesinin rengi ve deseninde, beyaz yazı */
+/* Çiftetelli Uzay düğmesinin rengi ve deseninde, beyaz yazı */
 .hub-row.hub-row3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 .hub .hub-row3 .ciftetelli-hub { min-height: clamp(44px, 14.5vh, 92px); font-size: clamp(1.05rem, 2.6vw, 1.5rem) !important; font-weight: 900; color: #fff !important; }
 @media (min-width: 640px) and (max-height: 350px) { .hub .hub-row3 .ciftetelli-hub { min-height: 38px; } }
@@ -2624,10 +2605,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 
 .lobby-rules .rules { padding-left: 1.3em; margin: 6px 0; }
 .lobby-rules .rules li { margin-bottom: 6px; font-size: 0.9rem; line-height: 1.35; }
-/* Ana menü: Pratik (çipsiz) siyah zemin, beyaz yazı */
-.hub .practice-hub { background: linear-gradient(#2b2b2b, #111 55%, #000) !important; color: #fff !important; border: 2px solid rgba(255, 255, 255, 0.25); text-shadow: 0 1px 0 rgba(0, 0, 0, 0.6); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.15), 0 2px 6px rgba(0, 0, 0, 0.4); }
-/* Pratik Düello'nun yanında, Uzay Çiftetelli'nin yanında */
-.hub .duel-row .practice-hub { font-size: clamp(0.92rem, 2.05vw, 1.18rem) !important; font-weight: 600 !important; letter-spacing: 0.02em; text-shadow: none !important; }
+/* Uzay Çiftetelli'nin yanında */
 .hub .hub-row3 .uzay-duel-row { min-height: clamp(44px, 14.5vh, 92px); }
 @media (min-width: 640px) and (max-height: 350px) { .hub .hub-row3 .uzay-duel-row { min-height: 38px; } }
 /* Ana menü alt satırları: yasal bağlantılar bir tık yukarıda ve ince, telif/sürüm (Sahip modu) satırı ekrana sığar */

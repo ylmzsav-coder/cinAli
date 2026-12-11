@@ -20,7 +20,6 @@ Ti piace il ramino con le tessere? Ora vivi la stessa emozione con le lettere! I
 • Sala da tè: il tavolo per iniziare; valgono anche le parole di due lettere.
 • Çarli, Alta Società e Fifty Cent: tavoli superiori, per parole di tre lettere o più, aperti in base alla tua percentuale di vittorie.
 • Word 101 Tavolo 1 e Tavolo 2: un duello di parole a due.
-• Allenamento: impara le regole senza spendere gettoni.
 
 🚀 GIOCO DELLO SPAZIO E ÇİFTETELLİ
 • Uzay: raccogli 14 figure diverse – i pianeti, il Sole, la Luna, la Stella, l'Astronauta, l'Alieno e lo Shuttle.

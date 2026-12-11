@@ -20,7 +20,6 @@ Gosta de rummy com peças? Agora viva a mesma emoção com letras! No Word Uzay 
 • Casa de chá: a mesa inicial; palavras de duas letras também valem.
 • Çarli, Alta Sociedade e Fifty Cent: mesas superiores, para palavras de três letras ou mais, liberadas pela sua taxa de vitórias.
 • Word 101 Mesa 1 e Mesa 2: um duelo de palavras para dois.
-• Treino: aprenda as regras sem gastar fichas.
 
 🚀 JOGO DO ESPAÇO E ÇİFTETELLİ
 • Uzay: reúna 14 figuras diferentes – os planetas, o Sol, a Lua, a Estrela, o Astronauta, o Alienígena e o Ônibus espacial.

@@ -383,7 +383,7 @@ describe("iki harfli kelimeler", () => {
     expectErr(() => layWord(dict, o, { tileIds: [b.id] }), "minLength", { n: 2 });
   });
   it("Sosyete (en az 3 harf): iki harfli kelime ne açılışta ne sonra geçerli", () => {
-    // İki harfli kelime yalnızca Çayhane (ve masasız Pratik) oyununda geçerli
+    // İki harfli kelime yalnızca Çayhane masalarında geçerli
     expect(TABLES.filter((x) => x.minWord === 3).map((x) => x.id)).toEqual(["carli", "carli2", "carli3", "usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
     expect(TABLES.filter((x) => !x.minWord).map((x) => x.id)).toEqual(["caylak25", "caylak50", "caylak"]);
     const pro = { ...base, minWord: 3 };
@@ -435,8 +435,8 @@ describe("iki harfli kelimeler", () => {
     // Sözlükte olmayan 4 harfli dizi reddedilir
     expectErr(() => layWord(dict, o, { tileIds: kzal.map((x) => x.id) }), "notInDict", { word: "KZAL" });
   });
-  it("Çayhane ve Pratik: 2, 3 ve 4 harfli kelimelerle açılır, koyulur ve işlenir", () => {
-    for (const id of ["caylak", "pratik"]) {
+  it("Çayhane: 2, 3 ve 4 harfli kelimelerle açılır, koyulur ve işlenir", () => {
+    for (const id of ["caylak"]) {
       const cfg = TABLES.find((x) => x.id === id);
       expect(cfg?.minWord, id).toBeUndefined();
       const g = newGame(["A", "B"], [false, true], 1, 5, cfg?.minWord);

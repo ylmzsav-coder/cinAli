@@ -170,7 +170,7 @@ interface Props {
   /** Word 101: "Biten oyunlarım" listesinden aynı rakiple yeni oyun. */
   /** Oyundan mağazayı aç (yerel oyunda). */
   onShop?: () => void;
-  /** Çipli masa adı (pratikte boş). */
+  /** Çipli masa adı. */
   tableName?: string;
   /** Kimse bitiremedi: ücretsiz yeni oyun ya da iadeyle çıkış. */
   carry?: { entry: number; onReplay: () => void; onLeave: () => void };
@@ -1115,7 +1115,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         {/* Menü bağlantısı yalnızca "Oyundan çık" yokken (el bittiğinde, izlerken) */}
         {!(onLeave && !handOver) && <button type="button" className="link" onClick={onExit}>{t("menu")}</button>}
         <div className="title" ref={titleRef}>
-          <span className="title-name">{tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{state.duel && <span className="title-ico"><W101Icon /></span>}{shownName ?? t("practiceShort")} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}</span>
+          <span className="title-name">{tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{state.duel && <span className="title-ico"><W101Icon /></span>}{shownName ?? ""} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}</span>
           {/* Oyuncunun kumbarası: masa adının sağında, ayrı kutuda (Uzay gibi) */}
           {tableName && <span className="table-kumbara" aria-label={`${t("kumbara")} ${formatChips(w.balance)}`}><KumbaraIcon size="1.45em" /><b>{formatChips(w.balance)}</b></span>}
         </div>
@@ -1432,7 +1432,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         <div className="modal-bg" onClick={() => setSurrenderAsk(false)}>
           <div className="modal quit-modal" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={t("surrenderTitle")}>
             <h3>🏳️ {t("surrenderTitle")}</h3>
-            <p>{remote ? t("surrenderOnline") : duel ? t("surrenderDuel") : tableName ? t("surrenderChip") : t("surrenderPractice")}</p>
+            <p>{remote ? t("surrenderOnline") : duel ? t("surrenderDuel") : t("surrenderChip")}</p>
             <div className="modal-actions">
               <button type="button" className="danger" onClick={() => { setSurrenderAsk(false); onLeave(); }}>🏳️ {t("surrenderYes")}</button>
               <button type="button" onClick={() => setSurrenderAsk(false)}>{t("cancel")}</button>
@@ -1445,7 +1445,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         <div className="modal-bg" onClick={() => setQuitAsk(false)}>
           <div className="modal quit-modal" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={t("quitTitle")}>
             <h3>🚪 {t("quitTitle")}</h3>
-            <p>{remote ? t("leaveConfirm") : tableName ? t("quitChip") : t("quitPractice")}</p>
+            <p>{remote ? t("leaveConfirm") : t("quitChip")}</p>
             <div className="modal-actions">
               <button type="button" className="danger" onClick={() => { setQuitAsk(false); onLeave(); }}>{t("quitYes")}</button>
               <button type="button" onClick={() => setQuitAsk(false)}>{t("cancel")}</button>

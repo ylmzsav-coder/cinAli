@@ -135,6 +135,11 @@ export function App() {
       saveGame(null);
       return null;
     }
+    // Kaldırılan Pratik (çipsiz) masada kalmış oyun silinir
+    if (g && !g.tableId && !g.state.duel) {
+      saveGame(null);
+      return null;
+    }
     const tb = tableById(g?.tableId);
     if (g && tb && g.state.phase !== "gameOver" && g.state.players.length !== (tb.players ?? PLAYERS_PER_TABLE)) {
       wallet.add(g.entry ?? tb.entry, "iade", tb.id);
@@ -213,7 +218,6 @@ export function App() {
     setSaved((prev) => {
       if (!prev) return prev;
       const next = settle({ ...prev, state: s });
-      // Pratik (çipsiz) masa eğitim amaçlıdır: istatistik kartına işlenmez
       if (next.tableId) recordProgress(next.state, next.payout);
       // Word 101: ayrı çetele (masalardaki başarı oranına karışmaz)
       if (next.state.duel) recordDuel(next.state, false, next.settings.level);
@@ -222,29 +226,30 @@ export function App() {
     });
   }, []);
 
-  const startGame = (s: Settings, table?: TableConfig) => {
+  const startGame = (s: Settings, table: TableConfig) => {
     if (saved?.state.duel && saved.state.phase !== "gameOver") parkDuel(saved);
     setGameLang(s.gameLang);
-    // Pratik (çipsiz) iki kişilik; çipli masalarda masanın oyuncu sayısı (belirtilmemişse 4: Çayhane, Sosyete)
-    const size = table ? table.players ?? PLAYERS_PER_TABLE : 2;
+    // Masanın oyuncu sayısı (belirtilmemişse 4: Çayhane, Sosyete)
+    const size = table.players ?? PLAYERS_PER_TABLE;
     const bots = botNames();
     const names = [s.name || t("defaultName"), ...bots].slice(0, size);
     // Oyun tek el: taşlarını ilk bitiren olunca oyun biter
-    const hands = table?.hands ?? GAME_HANDS;
-    const g = newGame(names, names.map((_, i) => i > 0), hands, Date.now() % 1_000_000, table?.minWord, table?.openNeed);
+    const hands = table.hands ?? GAME_HANDS;
+    const g = newGame(names, names.map((_, i) => i > 0), hands, Date.now() % 1_000_000, table.minWord, table.openNeed);
     const next: SavedGame = {
       version: 2,
       state: g,
-      settings: { ...s, level: table?.level ?? s.level, turnSeconds: table ? turnSecondsFor(table) : TABLE_TURN_SECONDS },
-      tableId: table?.id,
-      ...(table ? { entry: table.entry, prize: winnerPrize(table) } : {}),
+      settings: { ...s, level: table.level, turnSeconds: turnSecondsFor(table) },
+      tableId: table.id,
+      entry: table.entry,
+      prize: winnerPrize(table),
     };
     setSaved(next);
     saveGame(next);
     setScreen("game");
   };
 
-  /** Word 101: bilgisayara karşı, süresiz, çipsiz. */
+  /** Word 101: bilgisayara karşı, iki kişilik, giriş ücretli. */
   const startDuel = (s: Settings, opp?: string, entry: number = DUEL_STAKES[0].entry) => {
     const stake = [...DUEL_STAKES, ...DUEL2_STAKES].find((x) => x.entry === entry) ?? DUEL_STAKES[0];
     // Aynı anda tek düello: yarım kalan varsa yeni oyun açılmaz, o oyun açılır
@@ -351,7 +356,6 @@ export function App() {
   /**
    * Oyun bitti, oyuncu masadan ayrılmadı: aynı masada yeni oyun. Giriş ücreti yeniden alınır;
    * çip yetmezse mağazaya, başarı oranı masanın şartının altına düştüyse uyarıyla menüye.
-   * Pratik (çipsiz) masada ücretsiz yeni Pratik oyunu.
    */
   const continueGame = () => {
     const prev = saved;
@@ -360,7 +364,7 @@ export function App() {
     setSaved(null);
     saveGame(null);
     if (prev.state.duel) return startDuel(prev.settings, prev.state.players[1]?.name, prev.entry);
-    if (!tb) return startGame(prev.settings);
+    if (!tb) return setScreen("hub");
     if (blockedByRate(tb)) return setScreen("hub");
     if (!wallet.spend(tb.entry, "masa-giris", tb.id)) {
       setShopNotice(t("needChipsTable", { table: t(`table_${tb.id}` as "table_caylak"), need: tb.entry.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
@@ -400,7 +404,7 @@ export function App() {
     if (saved?.carry) return leaveCarry();
     // Düellodan teslim olunca yenilgi düello çetelesine işlenir
     if (saved?.state.duel && saved.state.phase !== "gameOver") recordDuel(saved.state, true, saved.settings.level);
-    // Çipli masada oyun bitmeden çıkılırsa yenilgi sayılır (Pratik masa işlenmez)
+    // Çipli masada oyun bitmeden çıkılırsa yenilgi sayılır
     if (saved?.tableId) recordQuit(saved.state);
     setSaved(null);
     saveGame(null);

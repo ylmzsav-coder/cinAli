@@ -20,7 +20,6 @@ Okeyi severek oynuyorsanız, şimdi aynı heyecanı harflerle yaşayın! Word Uz
 • Çayhane: başlangıç masası; iki harfli kelimeler de geçerlidir.
 • Çarli, Sosyete ve Fifty Cent: en az üç harfli kelimelerle oynanan, başarı oranı şartlı üst masalar.
 • Word 101 Masa 1 ve Masa 2: iki kişilik kelime yarışı; 76 taş, herkese 19 taş.
-• Pratik masa: çip harcamadan kuralları öğrenin.
 
 🚀 UZAY OYUNU VE ÇİFTETELLİ
 • Uzay: Gezegenler, Güneş, Ay, Yıldız, Astronot, Uzaylı ve Mekik taşlarıyla 14 farklı figürü toplayın.

@@ -20,7 +20,6 @@ Vous aimez le rami à tuiles ? Vivez maintenant le même frisson avec des lettre
 • Salon de thé : la table des débutants ; les mots de deux lettres comptent aussi.
 • Çarli, Haute Société et Fifty Cent : des tables supérieures, pour les mots de trois lettres et plus, ouvertes selon votre taux de victoire.
 • Word 101 Table 1 et Table 2 : un duel de mots à deux.
-• Entraînement : apprenez les règles sans dépenser de jetons.
 
 🚀 LE JEU DE L'ESPACE ET ÇİFTETELLİ
 • Uzay : collectionnez 14 figures différentes – les planètes, le Soleil, la Lune, l'Étoile, l'Astronaute, l'Extraterrestre et la Navette.

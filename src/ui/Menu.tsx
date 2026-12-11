@@ -348,7 +348,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           )}
           {toast && <div className="toast">{toast}</div>}
           {canResume && <button type="button" className="primary big" onClick={onResume}>{resumeLabel}</button>}
-          {/* Masalar: [Çayhane, Çarli] [Fifty Cent, Sosyete]; ardından [Pratik, Mağaza, Kurallar] */}
+          {/* Masalar: [Çayhane, Çarli] [Fifty Cent, Sosyete]; ardından [Mağaza, Kurallar] */}
           <div className="hub-row">
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub cayhane-hub`} onClick={() => setCayhaneOpen(true)}>
               <WBadge n={1} />
@@ -401,7 +401,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
             <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-over">Uzay</span><span className="cift-line"><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></span></button>
           </div>
-          {/* Kelimelerin Kök Değeri: en altta, Pratik ve Mağaza'nın altında, tam genişlikte */}
+          {/* Kelimelerin Kök Değeri: en altta, Mağaza'nın altında, tam genişlikte */}
           {onWordNum && (
             <div className="hub-row hub-wordnum-row">
               <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>

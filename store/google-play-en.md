@@ -20,7 +20,6 @@ Love rummy tile games? Now enjoy the same thrill with letters! In Word Uzay Okey
 • Tea House: the starter table; two-letter words count too.
 • Çarli, High Society and Fifty Cent: higher tables for three-letter words and up, opened by your win rate.
 • Word 101 Table 1 and Table 2: a two-player word duel.
-• Practice table: learn the rules without spending chips.
 
 🚀 SPACE GAME AND ÇİFTETELLİ
 • Space: collect 14 different figures — the planets, Sun, Moon, Star, Astronaut, Alien and Shuttle.

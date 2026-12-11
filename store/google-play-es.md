@@ -20,7 +20,6 @@ Rummy con letras: forma palabras, bájalas y sé el primero en terminar.
 • Casa de té: la mesa de inicio; también valen las palabras de dos letras.
 • Çarli, Alta Sociedad y Fifty Cent: mesas superiores, para palabras de tres letras o más, que se abren según tu porcentaje de victorias.
 • Word 101 Mesa 1 y Mesa 2: un duelo de palabras para dos.
-• Práctica: aprende las reglas sin gastar fichas.
 
 🚀 JUEGO DEL ESPACIO Y ÇİFTETELLİ
 • Uzay: reúne 14 figuras diferentes: los planetas, el Sol, la Luna, la Estrella, el Astronauta, el Alienígena y el Transbordador.

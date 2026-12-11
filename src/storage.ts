@@ -34,7 +34,7 @@ export interface Settings {
   chatInvite?: boolean;
 }
 
-/** Hamle süresi: bütün masalarda ve Pratik'te 60 sn (turnSecondsFor). */
+/** Hamle süresi: bütün masalarda 60 sn (turnSecondsFor). */
 export { TABLE_TURN_SECONDS } from "./economy/config";
 
 function deviceLang(): LangCode {
@@ -77,7 +77,7 @@ export const loadSettings = (): Settings => {
   if (!LANGS[s.gameLang]?.playable) s.gameLang = "en";
   // Eski sürümlerin varsayılan adı
   if (s.name === "Sen") s.name = "";
-  // Hamle süresi bütün masalarda ve Pratik'te 60 sn (ayardan değiştirilemez)
+  // Hamle süresi bütün masalarda 60 sn (ayardan değiştirilemez)
   if (s.timerV !== 3 || s.turnSeconds !== 60) {
     s.turnSeconds = 60;
     s.timerV = 3;

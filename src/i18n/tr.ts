@@ -28,7 +28,7 @@ const tr = {
   balanceAria: "Kumbara: çip bakiyen, mağazaya git",
   legal: "Çipler sanal oyun parasıdır; gerçek paraya çevrilemez.",
 
-  // Pratik
+  // Word 101
   duelRematch: "Rövanş",
   duelTitle: "Word 101 Masa 1",
   duel2Title: "Word 101 Masa 2",
@@ -130,7 +130,6 @@ const tr = {
   "log.duelWon": "{name} {n} puanla kazandı.",
   "log.duelTie": "Oyun berabere bitti.",
   rule_duel: "Word 101 Masa 1: İki kişilik puan oyunu. Üç masa vardır: giriş 100 çip (birinciye 200), 250 çip (birinciye 500) ve 500 çip (birinciye 1.000); berabere biterse giriş iade edilir. Masadayken her hamle için 57 saniyelik sayaç işler; süre dolarsa sistem sizin yerinize desteden taş çekip bir taş atar ve sıra rakibe geçer. 76 taşla oynanır (74 harf, 2 joker); herkese 19 taş dağıtılır, destede 38 taş kalır; ilk başlayan da oyuna taş çekerek başlar. Sırası gelen önce desteden bir taş çeker ya da rakibin en son attığı taşı alır; sonra kelimelerini Eli Aç ile yere açabilir, yerdeki (kendi ya da rakibin) kelimelerin başına veya sonuna harf işleyebilir; bir taş atınca sıra rakibe geçer. Kelimeler en az 3 harfli olmalı. İlk açışta kelimelerin toplamı en az 101 puan olmalı; eli açmayan işlek yapamaz; sonra tek kelime de açılır. Açılan taşların yerine taş verilmez: taş yalnızca desteden çekilerek gelir. Her taş kendi değeriyle hanene yazılır. Oyun, bir oyuncu taşlarını bitirince biter. Deste biterse yerdeki (atılan) taşlar bir kez karıştırılıp yeni deste olur; deste yine biterse oyun kazanansız biter ve giriş ücretleri iade edilir. Istakada kalan taşların toplamı yere açılan puandan düşülür; en çok puanı toplayan kazanır. Sonuç profildeki Word 101 çetelesine işlenir.",
-  practiceTitle: "Pratik",
   yourName: "Adınız",
   handCount: "El sayısı",
   opponentLevel: "Rakip seviyesi",
@@ -155,7 +154,6 @@ const tr = {
   leaveConfirm: "Masadan kalkarsanız yerinize bilgisayar oynar ve giriş ücreti iade edilmez. Emin misiniz?",
   quitGame: "Oyundan çık",
   quitTitle: "Oyundan çıkılsın mı?",
-  quitPractice: "Oyun bitmeden çıkarsanız bu oyun silinir ve ana menüye dönersiniz. Pratik masa eğitim amaçlıdır; sonuç istatistiklere işlenmez.",
   quitChip: "Oyun bitmeden masadan kalkarsanız giriş ücreti iade edilmez ve oyun silinir. Oyundan çıkmak yenilgi sayılır.",
   quitYes: "Evet, çık",
   feedback: "Şikayet / Öneri",
@@ -404,7 +402,6 @@ const tr = {
   // Oyun ekranı
   menu: "‹ Menü",
   scores: "Puanlar",
-  practiceShort: "Pratik",
   handOf: "El {n}/{total}",
   tilesN: "{n} taş",
   openedBadge: "Açtı",
@@ -642,7 +639,6 @@ const tr = {
   surrenderTitle: "Teslim olmak istiyor musun?",
   surrenderOnline: "Teslim olursan bu oyunu kaybetmiş sayılırsın. Yerine bilgisayar oyuncu geçer, diğer oyuncular oyuna devam eder. Giriş ücreti iade edilmez.",
   surrenderChip: "Teslim olursan bu oyunu kaybetmiş sayılırsın ve giriş ücreti iade edilmez. Diğer oyuncular kendi oyunlarına devam eder.",
-  surrenderPractice: "Pratik masa eğitim amaçlıdır; teslim olursan oyun biter, istatistiklerine işlenmez.",
   surrenderYes: "Evet, teslim ol",
   inviteTitle: "Oyun daveti",
   inviteWaiting: "{name} seni {table} oyun masasında bekliyor.",
@@ -761,7 +757,6 @@ const tr = {
   feeTurnSetting: "Ayarlardan",
   feeMinWord: "En kısa kelime",
   feeLetters: "{n} harf",
-  feeFree: "Çipsiz",
   rateBlockTitle: "Sosyete masasına oturamazsın",
   rateBlockText: "Sosyete profesyonel masadır: yalnızca başarı oranı %{need} ve üzeri olan oyuncular oturabilir. Senin başarı oranın %{rate} ({played} oyunda {won} galibiyet). Çayhane ve Fifty Cent'te kazanarak oranını yükseltebilirsin.",
   rateHighTitle: "{table} masasına oturamazsın",

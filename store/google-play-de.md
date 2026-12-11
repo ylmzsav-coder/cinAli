@@ -20,7 +20,6 @@ Du magst Rommé mit Steinen? Dann erlebe die gleiche Spannung jetzt mit Buchstab
 • Teehaus: der Einsteigertisch; auch Wörter mit zwei Buchstaben zählen.
 • Çarli, Schickeria und Fifty Cent: höhere Tische für Wörter ab drei Buchstaben, freigeschaltet durch deine Gewinnquote.
 • Word 101 Tisch 1 und Tisch 2: ein Wortduell für zwei.
-• Training: lerne die Regeln, ohne Chips auszugeben.
 
 🚀 WELTRAUMSPIEL UND ÇİFTETELLİ
 • Uzay: sammle 14 verschiedene Figuren – die Planeten, Sonne, Mond, Stern, Astronaut, Alien und Raumfähre.

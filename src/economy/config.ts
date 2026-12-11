@@ -32,7 +32,7 @@ export const MATCH_TURN_SECONDS = 57;
  */
 export const ONLINE_SHOW_AT = 999;
 
-/** Hamle süresi (saniye): bütün masalarda ve Pratik'te 47 sn. */
+/** Hamle süresi (saniye): bütün masalarda 47 sn. */
 export const TABLE_TURN_SECONDS = 47;
 /** Çayhane (4 kişi, şart yok): 25 → 100, 50 → 200, 100 → 400. */
 export const CAYHANE_KUCUK_ENTRY = 25;

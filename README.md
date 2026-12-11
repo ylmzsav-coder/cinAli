@@ -48,7 +48,7 @@ anahtarların ve yer tutucuların bulunduğunu doğrular.
 - **Joker:** Her harfin yerine geçer, o harfin değerini alır.
 - **Bitirme:** Son taşı atan biter. Çift bitirme yoktur.
 - **Puan:** Bitiren **-100**; diğerleri elde kalan harflerin toplamı (joker 30); açamayan **200**.
-- **Hamle süresi:** Çipli ve çevrimiçi masalarda 60 sn (pratikte 30/45/60/90 sn veya kapalı). Süre çerçevede
+- **Hamle süresi:** Çipli ve çevrimiçi masalarda 60 sn. Süre çerçevede
   yeşil → sarı → kırmızı gösterilir; son 5 saniyede tık sesi ve titreşim (menüden kapatılabilir);
   bitince gerekirse desteden çekilir ve bir taş otomatik atılır.
 - **Renk Bitirme:** Bitirenin yere koyduğu taşların hepsi aynı renkse **-200**.
@@ -80,7 +80,7 @@ Firebase yapılandırılmışsa çipler ve çipli masalar sunucuda yönetilir; y
   boş koltuklara bot oturur.
 - **Sohbet:** 10 hazır mesaj ve 8 emoji (`src/online/chat.ts`). Masaya yalnızca kimlik gider,
   her oyuncu mesajı kendi dilinde görür; serbest metin yoktur. Kurallar yalnızca masadaki
-  oyuncuların, yalnızca izinli kimliklerle yazmasına izin verir. Pratikte botlar cevap verir.
+  oyuncuların, yalnızca izinli kimliklerle yazmasına izin verir. Çevrimdışı masalarda botlar cevap verir.
 - **Yazılı sohbet (yalnızca arkadaş masaları):** `functions/src/chat.ts`. Her mesaj sunucuda
   7 dilde küfür filtresinden geçer (`functions/src/profanity.ts`; "s1k", "a.m.k", "siiik" gibi
   kandırmalar dahil, "sıkıldım/şikayet" gibi masum kelimeler hariç). Küfürlü mesaj masaya hiç
