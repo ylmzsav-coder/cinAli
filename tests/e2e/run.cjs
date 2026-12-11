@@ -3,6 +3,16 @@
  *   npm run build && npx vite preview --port 4173 &  node tests/e2e/run.cjs
  * Herhangi bir denetim başarısız olursa çıkış kodu 1 olur (CI kırmızı yanar, e-posta uyarısı gider).
  */
+/** En çok puan bonusu (oyuncu 0): elini açanlar arasında en çok puanı yaptıysa masa ödülünün %50'si (eşitlikte paylaşılır). */
+function topBonus(g, prize) {
+  const r = g.state.lastResult;
+  if (!r || r.reason !== "finished" || !r.laidPoints) return 0;
+  const pts = r.laidPoints.map((v, i) => (g.state.players[i].opened && v > 0 ? v : 0));
+  const m = Math.max(0, ...pts);
+  if (m <= 0 || pts[0] !== m) return 0;
+  return Math.floor(Math.floor(prize * 0.5) / pts.filter((v) => v === m).length);
+}
+
 const { chromium, devices } = require("playwright");
 const BASE = process.env.E2E_URL || "http://127.0.0.1:4173/";
 const LANGS = ["tr", "en", "de", "fr", "es", "it", "pt"];
@@ -195,7 +205,7 @@ for (const tb of TABLES) {
     // Kimse bitiremediyse (deste bitti) kaybeden yok: ödeme yapılmaz, giriş ücreti yeni oyuna devreder
     const carry = !!g.carry;
     // Kazanan: ıstakasını ilk bitiren (puan sırası değil)
-    const expected = carry ? 0 : g.state.lastResult?.winner === 0 ? 400 : 0;
+    const expected = carry ? 0 : (g.state.lastResult?.winner === 0 ? 400 : 0) + topBonus(g, 400);
     await W(p, 600);
     check("oyun bitti ve doğru ödendi", g.state.phase === "gameOver" && (await bal(p)) === 900 + expected, `bitiren ${g.state.lastResult?.winner ?? "yok"}, puanlar ${tot.join("/")}, bakiye ${await bal(p)}${carry ? " (kimse bitiremedi: ücret devreder)" : ""}`);
     check("sonuç ekranı göründü", (await p.locator(".modal").count()) > 0);
@@ -320,7 +330,7 @@ for (const tb of TABLES) {
     for (let k = 0; k < 600; k++) { await W(p, 250); g = await game(p); if (g?.state.phase === "gameOver" && g.settled) break; }
     const tot = g.state.history.reduce((a, h) => a.map((x, j) => x + h[j]), g.state.players.map(() => 0));
     const carry = !!g.carry;
-    const expected = carry ? 0 : g.state.lastResult?.winner === 0 ? prize : 0;
+    const expected = carry ? 0 : (g.state.lastResult?.winner === 0 ? prize : 0) + topBonus(g, prize);
     await W(p, 600);
     check(`Fifty Cent ${entry}: oyun bitti ve doğru ödendi`, g.state.phase === "gameOver" && (await bal(p)) === b1 + expected, `bitiren ${g.state.lastResult?.winner ?? "yok"}, puanlar ${tot.join("/")}, ödeme ${(await bal(p)) - b1}${carry ? " (kimse bitiremedi: ücret devreder)" : ""}`);
     check(`Fifty Cent ${entry}: oyunda en az 3 harf kuralı`, g.state.minWord === 3);
@@ -474,7 +484,7 @@ for (const tb of TABLES) {
     const kb = await p.evaluate(() => { const el = document.querySelector(".kumbara-balance"); return { icon: !!el?.querySelector(".kumbara-icon"), label: el?.querySelector(".kumbara-label")?.textContent ?? "" }; });
     const KB = { tr: "Kumbara", en: "Money box", de: "Spardose", fr: "Tirelire", es: "Hucha", it: "Salvadanaio", pt: "Cofrinho" };
     check(`Menü (${lang}): çipler kumbarada — resim ve "${KB[lang]}" yazısı`, kb.icon && kb.label === KB[lang], JSON.stringify(kb));
-    check(`Kurallar (${lang}): 27 madde (Word 101 Masa 1, Word 101 Masa 2, Uzay ve Çiftetelli maddeleri dahil; Kürtçe/İngilizce kelime maddesi yok), 12 satırlık masa tablosu, taşma yok`, r.rows === 12 && r.items === 27 && !r.hscroll && !r.raw, JSON.stringify(r));
+    check(`Kurallar (${lang}): 28 madde (en çok puan bonusu, Word 101 Masa 1, Word 101 Masa 2, Uzay ve Çiftetelli maddeleri dahil; Kürtçe/İngilizce kelime maddesi yok), 12 satırlık masa tablosu, taşma yok`, r.rows === 12 && r.items === 28 && !r.hscroll && !r.raw, JSON.stringify(r));
     await p.context().close();
   }
   }
