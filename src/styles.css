@@ -2872,3 +2872,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Kök Değeri: TikTok düğmesi (Twitter'ın altında, siyah; yazıda camgöbeği/kırmızı gölge) */
 .wordnum-tt-btn { background: linear-gradient(#2b2b2b, #050505); }
 .wordnum-tt-btn .login-ico, .wordnum-tt-btn .login-text { text-shadow: -1px -1px 0 #25f4ee, 1px 1px 0 #fe2c55; }
+/* Ana menü: "Kelimelerin Kök Değeri" düğmesi daha büyük ve kalın */
+.hub .hub-wordnum-row .wordnum-hub { min-height: clamp(42px, 12.5vh, 68px); font-size: clamp(1.1rem, 2.8vw, 1.6rem) !important; font-weight: 900; border-width: 3px; letter-spacing: 0.01em; }
