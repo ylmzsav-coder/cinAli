@@ -198,6 +198,7 @@ const fr: Messages = {
   wordNumOcean16: "Exactement 16 → valeur racine 7 ({n} noms)",
   wordNumOcean17: "Exactement 17 → valeur racine 8 ({n} noms)",
   wordNumFacebook: "FACEBOOK",
+  wordNumTwitter: "TWITTER",
   wordNumSpaceNote: "Remarque : la probabilité que les six mots de l’espace aient la même valeur racine est de 1 sur 59 049 (environ 0,0017 %) ; que les six totalisent exactement 16, d’environ 1 sur 400 000.",
   wordNumWord: "Mot",
   wordNumStrokes: "Traits",
