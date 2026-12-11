@@ -876,13 +876,13 @@ for (const tb of TABLES) {
       check("Fifty Cent: menüde yalnızca 💬 simgesi (yazı yok, Çarli gibi), ilk girişte sohbet kuralları, lobide 'Sohbetli oyun'", tag.includes("💬") && oldTag === 0 && /Fifty Cent sohbet kuralları/.test(rules) && /Sohbetli oyun/.test(lobbyTag), JSON.stringify({ tag, rules: rules.slice(0, 40), lobbyTag }));
       await h.context().close();
     }
-    // El açma sayacı: ıstakanın solunda Sosyete'de 119, diğer masalarda 101
-    for (const [name, need] of [["Sosyete 100", "119"], ["Çayhane 25", "101"], ["Fifty Cent 100", "101"]]) {
+    // El açma sınırı: yalnızca Sosyete'de 119 (ıstakanın solunda yazar); diğer masalarda sınır yok, tek kelime yeter
+    for (const [name, need] of [["Sosyete 100", "119"], ["Çayhane 25", ""], ["Fifty Cent 100", ""]]) {
       const h = await fresh(browser, "Pixel 7 landscape");
       await TABLES.find((x) => x.name === name).open(h); await W(h, 1500);
-      const shown = (await h.locator(".rack-need b").innerText().catch(() => "")).trim();
+      const shown = (await h.locator(".rack-need b").innerText({ timeout: 1500 }).catch(() => "")).trim();
       const saved = await game(h);
-      check(`El açma sayacı (${name}): ıstakada ${need} yazıyor`, shown === need && String(saved?.state.openNeed ?? 101) === need, `ekranda ${shown}, oyunda ${saved?.state.openNeed ?? 101}`);
+      check(need ? `El açma sınırı (${name}): ıstakada ${need} yazıyor` : `El açma (${name}): puan sınırı yok, ıstakada sayaç yok`, shown === need && String(saved?.state.openNeed ?? "") === need, `ekranda '${shown}', oyunda ${saved?.state.openNeed ?? "yok"}`);
       if (name === "Sosyete 100" && process.env.SHOT128) await h.screenshot({ path: process.env.SHOT128 });
       await h.context().close();
     }

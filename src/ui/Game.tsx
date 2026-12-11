@@ -564,7 +564,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   }, [slots, tileById, dict, jokerPick, state.minWord]);
   const validGroups = groups.filter((g) => g.valid);
   const groupTotal = validGroups.reduce((s, g) => s + g.value, 0);
-  /** Istakadaki puan sayacı: açmadan önce ıstakadaki geçerli perlerin toplamı (101'e doğru), açtıktan sonra yere açılan ve işlenen puan. */
+  /** Istakadaki puan sayacı: açmadan önce ıstakadaki geçerli perlerin toplamı (Sosyete'de 119'a doğru), açtıktan sonra yere açılan ve işlenen puan. */
   const liveScore = (me.points ?? 0) + (me.opened ? 0 : groupTotal);
   /** Süre dolunca otomatik atılmaması gereken taşlar: geçerli kelime grupları. */
   const groupKeepIds = new Set(validGroups.flatMap((g) => g.ids));
@@ -1057,7 +1057,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   );
   if (duel) hint = canPlay ? (duelDeckOut ? (duelNoMove ? t("duelHintNoMove") : t("duelHintDeckOut")) : state.duelV === 2 && !state.drew && !state.turnPlays ? t("duelHintDraw") : state.duelV === 2 && state.drew && !state.turnPlays ? (!me.opened && duelNeedOf(state) ? t("duelHintOpen", { need: duelNeedOf(state) }) : t("duelHintMine")) : state.drew ? t("duelHintDrew") : state.turnPlays ? t("duelHintAfter") : !me.opened && duelNeedOf(state) ? t("duelHintOpen", { need: duelNeedOf(state) }) : t("duelHintMine")) : active ? t("hintOther", { name: state.players[state.current].name }) : "";
   else if (state.phase === "draw" && state.current === ME) hint = t("hintDraw");
-  else if (canPlay) hint = me.opened ? t("hintPlayOpened") : t("hintPlayClosed", { n: openNeedOf(state) });
+  else if (canPlay) hint = me.opened ? t("hintPlayOpened") : openNeedOf(state) ? t("hintPlayClosed", { n: openNeedOf(state) }) : t("hintPlayClosedAny");
   else if (state.phase === "draw" || state.phase === "play") hint = t("hintOther", { name: state.players[state.current].name });
 
   const myTotal = totals(state);
@@ -1337,7 +1337,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           <section className={`rack okey-rack ${myTurn ? "my-turn" : ""} ${timerStyle(ME) ? "timed" : ""}`} aria-label={t("rackAria")}
             style={timerStyle(ME)} data-drop="rack">
             {bubbleFor(ME)}
-            {(duel ? !!duelNeedOf(state) : true) && !me.opened && !handOver && (
+            {(duel ? !!duelNeedOf(state) : openNeedOf(state) > 0) && !me.opened && !handOver && (
               <span className="rack-need" aria-label={t("openNeedShort", { need: openNeedOf(state) })}>
                 <b>{openNeedOf(state)}</b>
                 <small>{t("pointsWord")}</small>
@@ -1400,15 +1400,15 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             ) : <>
             {!me.opened && !handOver && (
               <span className="group-total actions-total">
-                {groupTotal > 0 && `${groupTotal} / ${openNeedOf(state)}`}
+                {groupTotal > 0 && (openNeedOf(state) ? `${groupTotal} / ${openNeedOf(state)}` : `${groupTotal}`)}
               </span>
             )}
             {me.opened && selected.length >= 2 ? (
               <button type="button" className="primary" onClick={laySelected}>{t("layWord")}</button>
             ) : (
-              <button type="button" className="primary" disabled={me.opened ? !validGroups.length : groupTotal < openNeedOf(state)}
+              <button type="button" className="primary" disabled={me.opened || !openNeedOf(state) ? !validGroups.length : groupTotal < openNeedOf(state)}
                 onClick={() => void layGroups()}>
-                <span className="open-title">{me.opened ? t("layWord") : t(groupTotal > 0 ? "openHand" : "openHandNeed", { total: groupTotal, need: openNeedOf(state) })}</span>
+                <span className="open-title">{me.opened ? t("layWord") : t(groupTotal > 0 && openNeedOf(state) ? "openHand" : "openHandNeed", { total: groupTotal, need: openNeedOf(state) })}</span>
                 {validGroups.length > 0 && (
                   <span className="open-words">
                     {validGroups.map((g) => <span key={g.ids.join("-")} className="open-word">{g.word}<small>{g.value}</small></span>)}

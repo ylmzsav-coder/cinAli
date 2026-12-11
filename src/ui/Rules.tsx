@@ -1,5 +1,4 @@
-import { RULES } from "../game/engine";
-import { TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
+import { SOSYETE_OPEN_NEED, TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
 import { gameLang } from "../game/lang";
 import { t } from "../i18n";
 import { COPYRIGHT_YEAR } from "./Menu";
@@ -40,7 +39,7 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
       <h2>{t("howTitle")}</h2>
       <ul className="rules">
         <li>{t("how_1")}</li>
-        <li>{t("how_2", { need: RULES.openThreshold })}</li>
+        <li>{t("how_2", { sosyete: SOSYETE_OPEN_NEED })}</li>
         <li>{t("how_3")}</li>
         <li>{t("how_4")}</li>
       </ul>

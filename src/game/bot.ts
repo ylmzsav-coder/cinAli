@@ -159,7 +159,7 @@ export function planOpening(
 
   const rec = (start: number, counts: Uint8Array, jokers: number, used: number, value: number) => {
     if (--budget < 0) return;
-    if (value >= threshold) {
+    if (chosen.length && value >= threshold) {
       // "az": insan gibi kısa kelimelerle açar (en uzun kelimesi en kısa olan plan), sonra en az taş
       const longest = Math.max(...chosen.map((c) => c.len));
       const better =

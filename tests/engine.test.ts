@@ -79,21 +79,16 @@ describe("kurallar", () => {
     expect(base.deck.length).toBe(106 - 57);
   });
 
-  it("101 altında açılmaz, 101 ve üstü açılır", () => {
-    const kalem = tiles("KALEM");
+  it("Word Okey'de puan sınırı yok: tek geçerli kelime (per) ile açılır; kelimesiz açılmaz", () => {
     const cay = tiles("ÇAY");
-    // KALEM + ÇAY = 85: yetmez
-    const s = rig(base, [...kalem, ...cay, t("B")]);
-    expectErr(
-      () => openHand(dict, s, [{ tileIds: kalem.map((x) => x.id) }, { tileIds: cay.map((x) => x.id) }]),
-      "openNeeds",
-      { need: 101, total: 85 },
-    );
-    // KALEM + ÇAY + TUZ = 155: açar
-    const tuz = tiles("TUZ");
-    const s2 = rig(base, [...kalem, ...cay, ...tuz, t("B")]);
-    const o = openHand(dict, s2, [kalem, cay, tuz].map((w) => ({ tileIds: w.map((x) => x.id) })));
-    expect(o.players[s2.current].opened).toBe(true);
+    const s = rig(base, [...cay, t("B")]);
+    expectErr(() => openHand(dict, s, []), "chooseWords");
+    // ÇAY tek başına (33 puan) yeter
+    const o = openHand(dict, s, [{ tileIds: cay.map((x) => x.id) }]);
+    expect(o.players[s.current].opened).toBe(true);
+    // Sözlükte olmayan dizi ile açılmaz
+    const zkt = tiles("ZKT");
+    expectErr(() => openHand(dict, rig(base, [...zkt, t("B")]), [{ tileIds: zkt.map((x) => x.id) }]), "notInDict", { word: "ZKT" });
   });
 
   it("Sosyete'de el açma 119: 111 puan yetmez, 130 açar; diğer masalarda 111 açar", () => {
@@ -420,11 +415,11 @@ describe("iki harfli kelimeler", () => {
     const pro = { ...base, minWord: 3 };
     const kuzu = tiles("KUZU"), arzu = tiles("ARZU"), elma = tiles("ELMA"), kale = tiles("KALE"), m = t("M"), kzal = tiles("KZAL"), z = t("Z");
     const s = rig(pro, [...kuzu, ...arzu, ...elma, ...kale, m, ...kzal, z]);
-    // Yalnızca 4 harfli kelimelerle açılış (KUZU 93 + ARZU 76 = 169 ≥ 101)
+    // Yalnızca 4 harfli kelimelerle açılış (KUZU 93 + ARZU 76 = 169)
     let o = openHand(dict, s, [kuzu, arzu].map((w) => ({ tileIds: w.map((x) => x.id) })));
     expect(o.table.map((w) => w.tiles.map((x) => x.letter).join(""))).toEqual(["KUZU", "ARZU"]);
-    // Tek 4 harfli kelime eşiğe yetmezse açılmaz (ELMA 38)
-    expectErr(() => openHand(dict, s, [{ tileIds: elma.map((x) => x.id) }]), "openNeeds", { need: 101, total: 38 });
+    // Sosyete sınırı (119) varken tek 4 harfli kelime yetmez (ELMA 38)
+    expectErr(() => openHand(dict, { ...s, openNeed: 119 }, [{ tileIds: elma.map((x) => x.id) }]), "openNeeds", { need: 119, total: 38 });
     // Açtıktan sonra 4 harfli kelime koyma
     o = layWord(dict, o, { tileIds: elma.map((x) => x.id) });
     o = layWord(dict, o, { tileIds: kale.map((x) => x.id) });
@@ -658,7 +653,9 @@ describe("işleme (yerdeki kelimeye harf ekleme) denetimi", () => {
     other.players[other.current].opened = false;
     const li = tiles("Lİ");
     other.players[other.current].rack = [...li, t("B")];
-    expectErr(() => extendWord(dict, other, o.table[0].id, "end", { tileIds: li.map((x) => x.id) }), "mustOpenFirst");
+    expectErr(() => extendWord(dict, other, o.table[0].id, "end", { tileIds: li.map((x) => x.id) }), "mustOpenFirstAny");
+    // Sosyete masasında (119) hata sınırı da söyler
+    expectErr(() => extendWord(dict, { ...other, openNeed: 119 }, o.table[0].id, "end", { tileIds: li.map((x) => x.id) }), "mustOpenFirst", { need: 119 });
   });
 
   it("başkasının kelimesine eklenen puan ekleyene yazılır, kelimenin sahibine değil", () => {

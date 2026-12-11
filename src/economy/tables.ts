@@ -1,11 +1,11 @@
 import type { BotLevel } from "../game/bot";
 import { CAYHANE_KUCUK_ENTRY, CAYHANE_KUCUK_PRIZE, CAYHANE_ORTA_ENTRY, CAYHANE_ORTA_PRIZE, CARLI_ENTRY, CARLI_PRIZE, CARLI_ORTA_ENTRY, CARLI_ORTA_PRIZE, CARLI_BUYUK_ENTRY, CARLI_BUYUK_PRIZE, TABLE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, USTA_ENTRY, USTA_PRIZE, SOSYETE_ORTA_ENTRY, SOSYETE_ORTA_PRIZE, SOSYETE_BUYUK_ENTRY, SOSYETE_BUYUK_PRIZE, OZEL_ENTRY, OZEL_PRIZE, OZEL_USTA_ENTRY, OZEL_USTA_PRIZE, OZEL_BUYUK_ENTRY, OZEL_BUYUK_PRIZE, MATCH_STAKES, MATCH_TURN_SECONDS, DUEL_STAKES, DUEL2_STAKES, DUEL2_MIN_RATE, DUEL_TURN_SECONDS } from "./config";
 
-/** Sosyete masalarında eli açmak için gereken puan (diğer masalarda 101). */
+/** Sosyete masalarında eli açmak için gereken puan (diğer Word Okey masalarında sınır yok: bir kelime yeter). */
 export const SOSYETE_OPEN_NEED = 119;
 
 export interface TableConfig {
-  /** El açma puanı (Sosyete: SOSYETE_OPEN_NEED = 119); yoksa 101. */
+  /** El açma puanı (Sosyete: SOSYETE_OPEN_NEED = 119); yoksa sınır yok (bir kelime yeter). */
   openNeed?: number;
   id: string;
   name: string;

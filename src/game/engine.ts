@@ -8,8 +8,12 @@ export const GAME_HANDS = 1;
 
 export const RULES = {
   handSize: 14,
-  /** Eli yere açmak için gereken en düşük toplam harf değeri. */
-  openThreshold: 101,
+  /**
+   * Eli yere açmak için gereken en düşük toplam harf değeri: 0 = puan sınırı yok,
+   * geçerli bir kelime (per) yapan açabilir. Yalnızca Sosyete masalarında 119 (TableConfig.openNeed);
+   * Word 101 düellosu kendi sınırını (101) duel.ts'de koyar.
+   */
+  openThreshold: 0,
   /*
    * Puanlama (en çok puan kazanır): oyuncunun yere koyduğu harflerin değeri
    * (açtığı kelimeler, çiftler ve başkasının kelimesine eklediği harfler) kendi
@@ -99,7 +103,7 @@ export interface GameState {
   log: LogEntry[];
   /** En kısa kelime uzunluğu (Sosyete: 3, iki harfli kelime yok). Yoksa 2. */
   minWord?: number;
-  /** El açma puanı (Sosyete: 128). Yoksa RULES.openThreshold (101). */
+  /** El açma puanı (Sosyete: 119). Yoksa RULES.openThreshold (0: puan sınırı yok). */
   openNeed?: number;
   /** Word 101 (iki kişilik puan oyunu, src/game/duel.ts): taş çekme, atma, işleme yok. */
   duel?: boolean;
@@ -119,7 +123,7 @@ export interface GameState {
   reshuffles?: number;
 }
 
-/** Bu oyunda eli açmak için gereken puan (masaya göre: Sosyete 128, diğerleri 101). */
+/** Bu oyunda eli açmak için gereken puan (masaya göre: Sosyete 119, diğerleri 0 = bir kelime yeter). */
 export const openNeedOf = (state: { openNeed?: number }) => state.openNeed ?? RULES.openThreshold;
 
 /** Bir kelime için oyuncunun ıstakasından seçtiği taşlar, sırasıyla. */
@@ -306,7 +310,7 @@ export function buildWord(dict: Dictionary, rack: Tile[], spec: WordSpec, minWor
   return placed;
 }
 
-/** İlk açılış: kelimelerin toplam değeri en az RULES.openThreshold olmalı. */
+/** İlk açılış: en az bir geçerli kelime; masada sınır varsa (Sosyete) toplam değer en az o kadar olmalı. */
 export function openHand(dict: Dictionary, prev: GameState, specs: WordSpec[]): GameState {
   assertTurn(prev, "play");
   const state = clone(prev);
@@ -337,7 +341,7 @@ export function layWord(dict: Dictionary, prev: GameState, spec: WordSpec): Game
   assertTurn(prev, "play");
   const state = clone(prev);
   const p = state.players[state.current];
-  if (!p.opened) throw new GameError("mustOpenFirst", { need: openNeedOf(state) });
+  if (!p.opened) throw new GameError(openNeedOf(state) ? "mustOpenFirst" : "mustOpenFirstAny", { need: openNeedOf(state) });
   const word = buildWord(dict, p.rack, spec, state.minWord);
   removeFromRack(p, new Set(spec.tileIds));
   state.table.push({ id: state.nextWordId++, owner: state.current, tiles: word });
@@ -359,7 +363,7 @@ export function extendWord(
   assertTurn(prev, "play");
   const state = clone(prev);
   const p = state.players[state.current];
-  if (!p.opened) throw new GameError("mustOpenFirst", { need: openNeedOf(state) });
+  if (!p.opened) throw new GameError(openNeedOf(state) ? "mustOpenFirst" : "mustOpenFirstAny", { need: openNeedOf(state) });
   const target = state.table.find((w) => w.id === wordId);
   if (!target) throw new GameError("wordNotFound");
   if (!spec.tileIds.length) throw new GameError("chooseTileToAdd");
