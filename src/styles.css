@@ -2862,10 +2862,13 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .banner.top-bonus { background: linear-gradient(180deg, #ffe082, #ffb300); color: #3e2700; font-weight: 800; border-radius: 10px; padding: 6px 10px; margin: 6px 0; text-align: center; }
 .banner.top-bonus.mine { animation: pulse 1.6s infinite; box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.45); }
 /* Harf sayısal hesabı kader sayısı kutusunun altında: fotoğraf üstte kalır, iki kutu alt alta */
-@media (min-width: 561px) { .wordnum-author { align-self: flex-start; margin-top: 52px; } }
+@media (min-width: 561px) { .wordnum-author { align-self: flex-start; margin-top: 0; } }
 .wordnum-top + .wordnum-alpha { margin-top: 10px; }
 /* Kök Değeri: "Evrenin ve dünyanın özel sayısı 7 ve 8'dir." kutusu (başlıklarla aynı turuncu) */
 .wordnum-special { margin: 18px 0 14px; padding: 12px 16px; border: 2px solid rgba(255, 193, 7, 0.45); border-radius: 18px; background: rgba(0, 0, 0, 0.18); text-align: center; }
 .wordnum-special .wordnum-h { margin: 0; font-size: 1.35rem; font-weight: 800; line-height: 1.3; }
 /* Kök Değeri: Twitter düğmesi (Facebook düğmesinin altında, açık mavi) */
 .wordnum-tw-btn { background: linear-gradient(#5cc6ff, #1d9bf0); }
+/* Kök Değeri: TikTok düğmesi (Twitter'ın altında, siyah; yazıda camgöbeği/kırmızı gölge) */
+.wordnum-tt-btn { background: linear-gradient(#2b2b2b, #050505); }
+.wordnum-tt-btn .login-ico, .wordnum-tt-btn .login-text { text-shadow: -1px -1px 0 #25f4ee, 1px 1px 0 #fe2c55; }

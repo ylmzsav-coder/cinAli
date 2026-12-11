@@ -221,6 +221,7 @@ const EXTRA_GROUPS = [
 const WORD_EMOJI: Record<string, string> = { MELEK: "🕊️" };
 const AUTHOR_FACEBOOK = "https://www.facebook.com/share/19z95v9kvM/";
 const AUTHOR_TWITTER = "https://x.com/_yilmazsavas";
+const AUTHOR_TIKTOK = "https://www.tiktok.com/@_ylmzsav";
 const AUTHOR_IMG = `${import.meta.env.BASE_URL}yilmaz-savas.jpg`;
 const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
 
@@ -331,6 +332,10 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           {/* Hazırlayanın Twitter (X) hesabı: Facebook düğmesinin altında, açık mavi */}
           <a className="login-btn wordnum-fb-btn wordnum-tw-btn" href={AUTHOR_TWITTER} target="_blank" rel="noopener noreferrer">
             <span className="login-ico" aria-hidden>t</span><span className="login-text">{t("wordNumTwitter")}</span>
+          </a>
+          {/* Hazırlayanın TikTok hesabı: Twitter düğmesinin altında, siyah */}
+          <a className="login-btn wordnum-fb-btn wordnum-tt-btn" href={AUTHOR_TIKTOK} target="_blank" rel="noopener noreferrer">
+            <span className="login-ico" aria-hidden>♪</span><span className="login-text">{t("wordNumTiktok")}</span>
           </a>
         </figure>
       </header>

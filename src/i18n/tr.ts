@@ -200,6 +200,7 @@ const tr = {
   wordNumOcean17: "Tam 17 → kök değeri 8 ({n} ad)",
   wordNumFacebook: "FACEBOOK",
   wordNumTwitter: "TWITTER",
+  wordNumTiktok: "TIKTOK",
   wordNumSpaceNote: "Not: Uzay altılısında altı kelimenin kök değerinin aynı çıkma ihtimali 59.049'da 1'dir (yaklaşık %0,0017); toplamlarının da tam 16 olması yaklaşık 400.000'de 1'dir.",
   wordNumWord: "Kelime",
   wordNumStrokes: "Hareketler",

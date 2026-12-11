@@ -199,6 +199,7 @@ const de: Messages = {
   wordNumOcean17: "Genau 17 → Wurzelwert 8 ({n} Namen)",
   wordNumFacebook: "FACEBOOK",
   wordNumTwitter: "TWITTER",
+  wordNumTiktok: "TIKTOK",
   wordNumSpaceNote: "Hinweis: Die Wahrscheinlichkeit, dass die sechs Weltraum-Wörter denselben Wurzelwert haben, liegt bei 1 zu 59.049 (etwa 0,0017 %); dass alle sechs genau 16 ergeben, bei etwa 1 zu 400.000.",
   wordNumWord: "Wort",
   wordNumStrokes: "Striche",
