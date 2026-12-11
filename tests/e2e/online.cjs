@@ -583,7 +583,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     // Rıza'nın oyunu biter → "Pelin masasına geç" penceresi, 9 sn sonra kendiliğinden geçer
     const tid = await R.evaluate(() => window.__woTest.activeTable());
     await R.evaluate(async (id) => window.__woTest.call("testRunTimeouts", { tableId: id, winnerUid: await window.__woTest.uid() }), tid);
-    check("oyun bitince 'Pelin seni bekliyor · Masaya geç' penceresi çıkar (sayaçlı)", await until(async () => /Pelin[^]*Masaya geç \(\d\)/.test(await R.locator(".invite-go").innerText().catch(() => "")), 20000));
+    check("oyun bitince 'Pelin seni bekliyor · Pelin ile oyna' penceresi çıkar (sayaçlı)", await until(async () => /Pelin[^]*ile oyna \(\d\)/.test(await R.locator(".invite-go").innerText().catch(() => "")), 20000));
     check("sayaç bitince Rıza kendiliğinden Pelin'in Çiftetelli masasına geçer ve oyun başlar", await until(async () => (await R.locator(".cifte-game").count()) > 0 && /Pelin/.test(await R.locator(".ct-top .ct-seat-name").innerText().catch(() => "")), 25000));
     check("oyuna istek testinde tarayıcı hatası yok", !P.errors.length && !R.errors.length, [...P.errors, ...R.errors].slice(0, 2).join(" | "));
     for (const p of [P, R]) await p.context().close();

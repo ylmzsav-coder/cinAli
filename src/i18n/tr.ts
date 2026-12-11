@@ -742,7 +742,7 @@ const tr = {
   inviteStripText: "{name}: Oyunun bitince benimle {game} oynar mısın?",
   inviteStripWaiting: "{name} seni bekliyor · oyun bitince masasına geçeceksin",
   inviteWaitingYou: "{name} seni bekliyor",
-  goToInvite: "Masaya geç",
+  goToInvite: "{name} ile oyna",
   inviteNotNow: "Şimdi değil",
   inviteAcceptedBy: "Kabul etti · oyunu bitince gelecek",
   noFriendsYet: "Arkadaş listen boş. Masada bir oyuncunun adına dokunup 'Arkadaş ekle' de; burada görünür.",
