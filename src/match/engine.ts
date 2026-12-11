@@ -34,6 +34,8 @@ export interface CState<F extends string = string> {
   /** Kazanan oyuncu; null = berabere (deste bitti). */
   winner?: number | null;
   turns: number;
+  /** Çiftetelli: deste bitip atılan taşlar kaç kez yeniden deste oldu. */
+  reshuffles?: number;
 }
 
 /** Basit, tekrarlanabilir rastgele sayı üreteci. */

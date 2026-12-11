@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createSet, newCifte, isComplete, pairCount, botStep, discardChoice, helps, drawCifte, HAND, TARGET, FIGS, COPIES, type CfTile } from "../src/cifte/engine";
+import { createSet, newCifte, refillDeck, isComplete, pairCount, botStep, discardChoice, helps, drawCifte, HAND, TARGET, FIGS, COPIES, type CfTile } from "../src/cifte/engine";
 
 const T = (id: number, fig: string) => ({ id, fig }) as CfTile;
 const full = () => FIGS.flatMap((f, i) => [T(i * 2, f), T(i * 2 + 1, f)]);
@@ -66,5 +66,25 @@ describe("Çiftetelli", () => {
       const n = s.deck.length + s.players.reduce((a, p) => a + p.rack.length, 0) + s.discards.reduce((a, d) => a + d.length, 0);
       expect(n).toBe(101);
     }
+  });
+  it("deste bitince atılan taşlar karıştırılıp yeni deste olur, yığınların üst taşı kalır", () => {
+    const g = newCifte(["a", "b", "c", "d"], [true, true, true, true], 5);
+    const tops = [[T(900, "mars"), T(901, "sun")], [T(902, "moon")], [], [T(903, "venus"), T(904, "star"), T(905, "mars")]];
+    g.discards = tops;
+    g.deck = [];
+    refillDeck(g);
+    expect(g.deck.map((x) => x.id).sort()).toEqual([900, 903, 904]);
+    expect(g.discards.map((d) => d.map((x) => x.id))).toEqual([[901], [902], [], [905]]);
+    expect(g.reshuffles).toBe(1);
+  });
+  it("101 taşla oyunlar biri kazanarak biter (deste bitince yeniden karıştırılır)", () => {
+    let won = 0;
+    for (let seed = 1; seed <= 200; seed++) {
+      let s = newCifte(["a", "b", "c", "d"], [true, true, true, true], seed);
+      for (let k = 0; k < 20000 && s.phase !== "over"; k++) s = botStep(s);
+      expect(s.phase).toBe("over");
+      if (s.winner !== null && s.winner !== undefined) won++;
+    }
+    expect(won).toBeGreaterThanOrEqual(198);
   });
 });

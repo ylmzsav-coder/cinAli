@@ -229,6 +229,14 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const wonNow = saved?.state.phase === "over" && saved.state.winner === ME;
   useEffect(() => { if (wonNow && rocket === "none") setRocket("fly"); }, [wonNow, rocket]);
 
+  // Çiftetelli: deste bitip atılan taşlar yeniden deste olunca kısa bir uyarı
+  const reshuffles = saved?.state.reshuffles ?? 0;
+  const reshufflesRef = useRef(reshuffles);
+  useEffect(() => {
+    if (reshuffles > reshufflesRef.current) setMsg(t("cfReshuffled"));
+    reshufflesRef.current = reshuffles;
+  }, [reshuffles]);
+
   // Oyun bitince 9 sn sayaç: sonuç penceresi açıkken masadan ayrılmazsa aynı girişle yeni oyun başlar
   const endShown = saved?.state.phase === "over" && !(saved.state.winner === ME && rocket !== "done");
   const [autoLeft, setAutoLeft] = useState<number | null>(null);

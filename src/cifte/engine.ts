@@ -10,7 +10,8 @@
  *   Taş işine yarıyorsa (çifti eksik bir figür ya da joker) ıstakaya girer, taş atmadan sıra geçer;
  *   işine yaramıyorsa (o figürün çifti zaten tamam) bir taş atar. Istaka böylece 11 taştan 22 taşa büyür.
  * - 22 taşı 11 çift olan (her figürden iki; eksikleri joker tamamlar) elini açar ve kazanır.
- * - Deste biterse kimse kazanamaz: berabere, giriş ücretleri iade edilir.
+ * - Deste biterse atılan taşlar (her yığının en üstteki taşı yerinde kalır) karıştırılıp yeni deste olur;
+ *   oyun biri kazanana kadar sürer. Karıştırılacak taş kalmazsa berabere, giriş ücretleri iade edilir.
  */
 import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, nextOf, prevOf, botDiscard, rng, takeDiscard } from "../match/engine";
 import { PLANETS, SKY, JOKER, type Sym } from "../uzay/engine";
@@ -101,7 +102,29 @@ function afterGain(s: CfState): CfState {
   if (!s.deck.length) return endDraw(s);
   return s;
 }
-export const drawCifte = (s: CfState) => { const n = drawTile(s); return n.phase === "discard" ? afterGain(n) : n; };
+/**
+ * Deste bittiyse atılan taşlar yeniden deste olur: her oyuncunun yığınında en üstteki taş kalır
+ * (soldakinin son taşı alınabilsin), altındakiler karıştırılır. Karıştırılacak taş yoksa değişmez.
+ */
+export function refillDeck(s: CfState): CfState {
+  if (s.deck.length) return s;
+  const pool: CfTile[] = [];
+  for (const pile of s.discards) pool.push(...pile.splice(0, Math.max(0, pile.length - 1)));
+  const r = rng(s.seed * 7919 + s.turns + 1);
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(r() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  s.deck = pool;
+  s.reshuffles = (s.reshuffles ?? 0) + 1;
+  return s;
+}
+export const drawCifte = (s: CfState) => {
+  const n = drawTile(s);
+  if (n.phase !== "discard") return n;
+  refillDeck(n);
+  return afterGain(n);
+};
 export const takeCifte = (s: CfState) => afterGain(takeDiscard(s));
 
 /** 22 taş 11 çift mi (her figürden iki; eksikleri joker tamamlar)? */
