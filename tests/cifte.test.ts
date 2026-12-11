@@ -5,19 +5,19 @@ const T = (id: number, fig: string) => ({ id, fig }) as CfTile;
 const full = () => FIGS.flatMap((f, i) => [T(i * 2, f), T(i * 2 + 1, f)]);
 
 describe("Çiftetelli", () => {
-  it("11 figür × 12 taş + 2 yıldırım = 134 taş", () => {
+  it("11 figür × 9 taş + 2 yıldırım = 101 taş", () => {
     const s = createSet();
     expect(FIGS.length).toBe(11);
-    expect(COPIES).toBe(12);
-    expect(s.length).toBe(134);
+    expect(COPIES).toBe(9);
+    expect(s.length).toBe(101);
     expect(s.filter((x) => x.fig === "bulb").length).toBe(2);
-    for (const f of FIGS) expect(s.filter((x) => x.fig === f).length).toBe(12);
+    for (const f of FIGS) expect(s.filter((x) => x.fig === f).length).toBe(9);
   });
   it("herkese 11 taş, ilk başlayan önce çeker, bir figürden en çok iki", () => {
     for (let seed = 1; seed < 40; seed++) {
       const g = newCifte(["a", "b", "c", "d"], [false, true, true, true], seed);
       expect(g.phase).toBe("draw");
-      expect(g.deck.length).toBe(134 - 44);
+      expect(g.deck.length).toBe(101 - 44);
       g.players.forEach((p, i) => {
         expect(p.rack.length).toBe(11);
         for (const f of FIGS) expect(p.rack.filter((x) => x.fig === f).length).toBeLessThanOrEqual(2);
@@ -64,7 +64,7 @@ describe("Çiftetelli", () => {
       for (let k = 0; k < 3000 && s.phase !== "over"; k++) s = botStep(s);
       expect(s.phase).toBe("over");
       const n = s.deck.length + s.players.reduce((a, p) => a + p.rack.length, 0) + s.discards.reduce((a, d) => a + d.length, 0);
-      expect(n).toBe(134);
+      expect(n).toBe(101);
     }
   });
 });
