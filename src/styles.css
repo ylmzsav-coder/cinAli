@@ -2850,3 +2850,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .okey .side-controls > .rack-discard .tile { --tile-w: min(60cqw, 42cqh); }
 .okey .side-controls > .rack-discard .rack-discard-word { font-size: min(18cqh, 1.6rem); line-height: 1; }
 .okey .side-controls > .rack-discard .rack-discard-arrow { font-size: min(30cqh, 3.4rem); }
+/* Yer (yeşil masa) ıstakanın üstüne kadar uzar: açılan kelimeler 3 sıra görünür; grup çipleri sol sütunda kalır */
+.okey .felt { position: relative; z-index: 4; margin-bottom: -26px; }
+.okey .rack-groups { max-width: max(96px, 15vw); }
