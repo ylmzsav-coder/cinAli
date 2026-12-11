@@ -493,6 +493,8 @@ export function DuelSetup({ settings, onStart, onBack, second }: { settings: Set
         </div>
         <div className="lobby-panel">
           <div className="lobby-info">
+            {/* Word 101 Masa 2 sohbetli (Sosyete gibi) */}
+            {second && <div className="room-tag">💬 {t("sosyeteChat")}</div>}
             <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
               {STAKES.map((x) => (
                 <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => pickStake(x.entry)}>
