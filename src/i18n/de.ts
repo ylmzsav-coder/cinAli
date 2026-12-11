@@ -204,7 +204,7 @@ const de: Messages = {
   wordNumTotal: "Summe",
   wordNumNote: "Gezählt werden Großbuchstaben. U zählt 3 Striche (links, unten, rechts); Ü = U + zwei Punkte = 5.",
   wordNumAlphaTitle: "Buchstaben-Zahlenwert",
-  wordNumAlphaPh: "Wort eingeben…",
+  wordNumAlphaPh: "Schreib deinen Namen…",
   wordNumAlphaNote: "Jeder Buchstabe wird als seine Stelle im türkischen Alphabet geschrieben (A 1, B 2 … I 11, İ 12 … Z 29). Die Ziffern werden einzeln addiert und auf eine Stelle reduziert.",
   wordNumAlphaDigits: "Ziffernsumme",
   wordNumTextCopied: "Der Text wurde auch kopiert: In Facebook das Beitragsfeld lange drücken und Einfügen wählen.",

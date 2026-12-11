@@ -204,7 +204,7 @@ const es: Messages = {
   wordNumTotal: "Total",
   wordNumNote: "Se cuentan las mayúsculas. U cuenta 3 trazos (izquierda, abajo, derecha); Ü = U + dos puntos = 5.",
   wordNumAlphaTitle: "Valor numérico de las letras",
-  wordNumAlphaPh: "Escribe una palabra…",
+  wordNumAlphaPh: "Escribe tu nombre…",
   wordNumAlphaNote: "Cada letra se escribe con su posición en el alfabeto turco (A 1, B 2 … I 11, İ 12 … Z 29). Las cifras se suman una a una y se reducen a un solo dígito.",
   wordNumAlphaDigits: "Suma de cifras",
   wordNumTextCopied: "El texto también se copió: en Facebook, mantén pulsado el cuadro de publicación y elige Pegar.",

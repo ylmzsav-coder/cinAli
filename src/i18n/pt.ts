@@ -204,7 +204,7 @@ const pt: Messages = {
   wordNumTotal: "Total",
   wordNumNote: "Contam-se as maiúsculas. U conta 3 traços (esquerda, baixo, direita); Ü = U + dois pontos = 5.",
   wordNumAlphaTitle: "Valor numérico das letras",
-  wordNumAlphaPh: "Escreve uma palavra…",
+  wordNumAlphaPh: "Escreva seu nome…",
   wordNumAlphaNote: "Cada letra é escrita com a sua posição no alfabeto turco (A 1, B 2 … I 11, İ 12 … Z 29). Os algarismos somam-se um a um e reduzem-se a um só dígito.",
   wordNumAlphaDigits: "Soma dos algarismos",
   wordNumTextCopied: "O texto também foi copiado: no Facebook, mantém premida a caixa da publicação e escolhe Colar.",
