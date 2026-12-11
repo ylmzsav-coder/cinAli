@@ -13,13 +13,13 @@ describe("Çiftetelli", () => {
     expect(s.filter((x) => x.fig === "bulb").length).toBe(2);
     for (const f of FIGS) expect(s.filter((x) => x.fig === f).length).toBe(9);
   });
-  it("herkese 11 taş, ilk başlayan önce çeker, bir figürden en çok iki", () => {
+  it("herkese 14 taş, ilk başlayan önce çeker, bir figürden en çok iki", () => {
     for (let seed = 1; seed < 40; seed++) {
       const g = newCifte(["a", "b", "c", "d"], [false, true, true, true], seed);
       expect(g.phase).toBe("draw");
-      expect(g.deck.length).toBe(101 - 44);
+      expect(g.deck.length).toBe(101 - 56);
       g.players.forEach((p, i) => {
-        expect(p.rack.length).toBe(11);
+        expect(p.rack.length).toBe(14);
         for (const f of FIGS) expect(p.rack.filter((x) => x.fig === f).length).toBeLessThanOrEqual(2);
       });
     }

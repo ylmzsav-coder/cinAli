@@ -4,11 +4,11 @@
  * - 11 figür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE)
  *   ve 3 gök cismi (GÜNEŞ, AY, YILDIZ). Her figürden COPIES (9) taş ve 2 joker (YILDIRIM): 101 taş.
  *   Joker eksik olan herhangi bir taşın yerine geçer.
- * - Herkese 11 taş dağıtılır; ilk başlayan da (Uzay'daki gibi) önce desteden taş çeker.
+ * - Herkese 14 taş dağıtılır; ilk başlayan da (Uzay'daki gibi) önce desteden taş çeker.
  *   Dağıtılan elde bir figürden en çok iki taş olur.
  * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun attığı son taşı alır.
  *   Taş işine yarıyorsa (çifti eksik bir figür ya da joker) ıstakaya girer, taş atmadan sıra geçer;
- *   işine yaramıyorsa (o figürün çifti zaten tamam) bir taş atar. Istaka böylece 11 taştan 22 taşa büyür.
+ *   işine yaramıyorsa (o figürün çifti zaten tamam) bir taş atar. Istaka böylece 14 taştan 22 taşa büyür.
  * - 22 taşı 11 çift olan (her figürden iki; eksikleri joker tamamlar) elini açar ve kazanır.
  * - Deste biterse atılan taşlar (her yığının en üstteki taşı yerinde kalır) karıştırılıp yeni deste olur;
  *   bu yalnızca bir kez olur. Deste yine biterse berabere, giriş ücretleri iade edilir.
@@ -29,7 +29,7 @@ export const COUNT = (s: CSym) => (s === JOKER ? JOKERS : COPIES);
 export function _tune(copies: number) { COPIES = copies; }
 
 /** Dağıtılan taş ve oyunu bitiren ıstaka. */
-export const DEAL = 11;
+export const DEAL = 14;
 export const HAND = 22;
 /** Çift sayısı (hedef). */
 export const TARGET = FIGS.length; // 11
