@@ -203,7 +203,7 @@ const tr = {
   wordNumWord: "Kelime",
   wordNumStrokes: "Hareketler",
   wordNumTotal: "Toplam",
-  wordNumNote: "Büyük harfle yazılış sayılır. U 3 hareket sayılır (sol dikey, alt çizgi, sağ dikey); Ü = U + iki nokta = 5.",
+  wordNumNote: "Büyük harfle yazılış sayılır. A 3 hareket sayılır (iki eğik çizgi, ortadaki yatay çizgi); M 4 hareket sayılır (sol dikey, iki eğik çizgi, sağ dikey).",
   wordNumStrokeTitle: "Çizgi sayısal hesabı",
   wordNumAlphaTitle: "Harf sayısal hesabı",
   wordNumAlphaPh: "Adını yaz…",

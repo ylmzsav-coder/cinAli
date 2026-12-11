@@ -202,7 +202,7 @@ const es: Messages = {
   wordNumWord: "Palabra",
   wordNumStrokes: "Trazos",
   wordNumTotal: "Total",
-  wordNumNote: "Se cuentan las mayúsculas. U cuenta 3 trazos (izquierda, abajo, derecha); Ü = U + dos puntos = 5.",
+  wordNumNote: "Se cuentan las mayúsculas. A cuenta 3 trazos (dos trazos inclinados, la barra del medio); M cuenta 4 trazos (izquierda, dos trazos inclinados, derecha).",
   wordNumStrokeTitle: "Valor numérico de los trazos",
   wordNumAlphaTitle: "Valor numérico de las letras",
   wordNumAlphaPh: "Escribe tu nombre…",

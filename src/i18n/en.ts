@@ -202,7 +202,7 @@ const en: Messages = {
   wordNumWord: "Word",
   wordNumStrokes: "Strokes",
   wordNumTotal: "Total",
-  wordNumNote: "Capital letters are counted. U counts as 3 strokes (left line, bottom, right line); Ü = U + two dots = 5.",
+  wordNumNote: "Capital letters are counted. A counts as 3 strokes (two slanted lines, the middle bar); M counts as 4 strokes (left line, two slanted lines, right line).",
   wordNumStrokeTitle: "Stroke number sum",
   wordNumAlphaTitle: "Letter number sum",
   wordNumAlphaPh: "Type your name…",

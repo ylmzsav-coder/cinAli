@@ -202,7 +202,7 @@ const de: Messages = {
   wordNumWord: "Wort",
   wordNumStrokes: "Striche",
   wordNumTotal: "Summe",
-  wordNumNote: "Gezählt werden Großbuchstaben. U zählt 3 Striche (links, unten, rechts); Ü = U + zwei Punkte = 5.",
+  wordNumNote: "Gezählt werden Großbuchstaben. A zählt 3 Striche (zwei Schrägstriche, der Querstrich); M zählt 4 Striche (links, zwei Schrägstriche, rechts).",
   wordNumStrokeTitle: "Strich-Zahlenwert",
   wordNumAlphaTitle: "Buchstaben-Zahlenwert",
   wordNumAlphaPh: "Schreib deinen Namen…",

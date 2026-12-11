@@ -202,7 +202,7 @@ const fr: Messages = {
   wordNumWord: "Mot",
   wordNumStrokes: "Traits",
   wordNumTotal: "Total",
-  wordNumNote: "On compte les majuscules. U compte 3 traits (gauche, bas, droite) ; Ü = U + deux points = 5.",
+  wordNumNote: "On compte les majuscules. A compte 3 traits (deux traits obliques, la barre du milieu) ; M compte 4 traits (gauche, deux traits obliques, droite).",
   wordNumStrokeTitle: "Valeur numérique des traits",
   wordNumAlphaTitle: "Valeur numérique des lettres",
   wordNumAlphaPh: "Écris ton prénom…",
