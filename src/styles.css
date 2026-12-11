@@ -2844,3 +2844,9 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .okey .side-controls > .rack-discard .rack-discard-arrow { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1; }
 .okey .side-controls > .rack-discard .rack-discard-word { font-size: clamp(1rem, 2.4vw, 1.6rem); }
 .okey .side-controls > .rack-discard .tile { --tile-w: min(calc(var(--slot-w) * 1.2), 70%); }
+/* At kutusu: tahtanın altındaki boşluğa (ıstakanın üstüne kadar) iner; atılan taş ve AT yazısı kutuya sığar */
+.okey .board, .okey .side-right, .okey .side-controls { overflow: visible; }
+.okey .side-controls > .rack-discard { position: relative; z-index: 5; margin-bottom: -26px; container-type: size; overflow: hidden; gap: 2cqh !important; }
+.okey .side-controls > .rack-discard .tile { --tile-w: min(60cqw, 42cqh); }
+.okey .side-controls > .rack-discard .rack-discard-word { font-size: min(18cqh, 1.6rem); line-height: 1; }
+.okey .side-controls > .rack-discard .rack-discard-arrow { font-size: min(30cqh, 3.4rem); }
