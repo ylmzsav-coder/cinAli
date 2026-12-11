@@ -210,16 +210,20 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     return () => clearTimeout(id);
   }, [msg]);
 
-  const start = (e = entry) => {
+  /** players: 4 kişilik masa ya da 2 kişilik özel oda (arkadaşla). */
+  const start = (e = entry, players = 4) => {
     const stake = MATCH_STAKES.find((x) => x.entry === e) ?? MATCH_STAKES[0];
     if (!wallet.spend(stake.entry, "masa-giris", V.id)) { setMsg(t("ctNeedChips", { need: stake.entry.toLocaleString() })); return; }
     const pool = botNames().slice().sort(() => Math.random() - 0.5);
-    const state = V.newGame([name, pool[0], pool[1], pool[2]], [false, true, true, true], Date.now() % 1_000_000);
+    const two = players === 2;
+    const state = two
+      ? V.newGame([name, pool[0]], [false, true], Date.now() % 1_000_000)
+      : V.newGame([name, pool[0], pool[1], pool[2]], [false, true, true, true], Date.now() % 1_000_000);
     setSelected(null);
     setSlots([]);
     setRocket("none");
     stopJingle();
-    save({ state, entry: stake.entry, prize: stake.prize });
+    save({ state, entry: stake.entry, prize: two ? stake.entry * 2 : stake.prize });
   };
 
   // Kazanınca önce roket fırlar (ateş sesiyle), uçuş bitince sonuç penceresi ve Kumbara gelir.
@@ -241,7 +245,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const endShown = saved?.state.phase === "over" && !(saved.state.winner === ME && rocket !== "done");
   const [autoLeft, setAutoLeft] = useState<number | null>(null);
   const againRef = useRef<() => void>(() => {});
-  againRef.current = () => { if (saved) start(saved.entry); };
+  againRef.current = () => { if (saved) start(saved.entry, saved.state.players.length); };
   useEffect(() => {
     if (!endShown) { setAutoLeft(null); return; }
     let n = AUTO_NEXT_SECONDS;
@@ -329,7 +333,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   }, [rack, layout]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if ((!saved || !state) && friendWait) {
-    return <TableLobby name={name} entry={entry} prize={MATCH_STAKES.find((x) => x.entry === entry)?.prize ?? entry * 4} className={`${V.id}-lobby`} players={4} friends onStart={() => { setFriendWait(false); start(); }} onLeave={() => setFriendWait(false)} />;
+    return <TableLobby name={name} entry={entry} prize={entry * 2} className={`${V.id}-lobby`} players={2} friends onStart={() => { setFriendWait(false); start(entry, 2); }} onLeave={() => setFriendWait(false)} />;
   }
   if (!saved || !state) {
     return (
@@ -349,7 +353,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
                 ))}
               </div>
               {/* Otur: çevrimiçi eşleşme açılana kadar bilgisayarlarla başlar */}
-              <SitFriendChoices onSit={() => start()} onFriend={() => setFriendWait(true)} note={t("privateRoomNote")} />
+              <SitFriendChoices onSit={() => start()} onFriend={() => setFriendWait(true)} note={t("friendRoomNote")} />
               <LobbyRulesLink onOpen={() => setIntro(true)} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t(K.forfeited)}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
@@ -371,7 +375,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   }
 
   const myTurn = state.current === ME && state.phase !== "over";
-  const leftPile = state.discards[prevOf(ME)];
+  const leftPile = state.discards[prevOf(ME, state.players.length)];
   const leftTop = leftPile[leftPile.length - 1];
   const pairs = Math.min(V.target, V.progress(state.players[ME].rack));
   const act = (f: (s: AnyState) => AnyState, snd?: "pick" | "discard") => {
@@ -502,7 +506,10 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const hint = state.phase === "over" ? "" : !myTurn ? t("ctHintOther", { name: state.players[state.current].name })
     : state.phase === "draw" ? t(state.turns === 0 ? K.hintFirst : "ctHintDraw") : t("ctHintDiscard");
   // Oturma düzeni: sol = bir önceki (taşını aldığım), üst = karşı, sağ = bir sonraki
-  const seats: [number, string][] = [[3, "left"], [2, "top"], [1, "right"]];
+  const n = state.players.length;
+  // 2 kişilik özel odada rakip karşıda (üstte) oturur.
+  const seats: [number, string][] = n === 2 ? [[1, "top"]] : [[3, "left"], [2, "top"], [1, "right"]];
+  const topSeat = n === 2 ? 1 : 2;
   // Karşıdaki oyuncu üst şeritte (başlıkla aynı sırada); masanın ortası desteye kalır
   const seatView = (i: number, pos: string) => {
     const p = state.players[i];
@@ -511,10 +518,10 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
       <div key={i} className={`ct-seat ct-${pos} ${state.current === i && !over ? "turn" : ""}`}>
         <Avatar name={p.name} seat={i} size="sm" />
         <span className="ct-seat-name">{p.name} · {p.rack.length}</span>
-        <span className="ct-pile">{top ? <Tile tile={top} small extra={i === prevOf(ME) && canDraw ? "ct-drag-src" : ""}
-          onPointerDown={i === prevOf(ME) && canDraw ? (e) => startDrag(e, "take") : undefined}
-          onClick={i === prevOf(ME) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>
-        {i === prevOf(ME) && myTurn && state.phase === "draw" && leftTop && <span className="ct-take-tag">⬇ {t("ctTake")}</span>}
+        <span className="ct-pile">{top ? <Tile tile={top} small extra={i === prevOf(ME, n) && canDraw ? "ct-drag-src" : ""}
+          onPointerDown={i === prevOf(ME, n) && canDraw ? (e) => startDrag(e, "take") : undefined}
+          onClick={i === prevOf(ME, n) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>
+        {i === prevOf(ME, n) && myTurn && state.phase === "draw" && leftTop && <span className="ct-take-tag">⬇ {t("ctTake")}</span>}
       </div>
     );
   };
@@ -524,7 +531,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   return (
     <div className={`ct-game ${V.id}-game`}>
       <div className="ct-top seat-up">
-        <span className="ct-title"><Icon /> {t(K.title)}<span className="table-kumbara" aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(2, "top")}
+        <span className="ct-title"><Icon /> {t(K.title)}<span className="table-kumbara" aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(topSeat, "top")}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
         <button type="button" className="ct-leave" onClick={() => (over ? (save(null), onBack()) : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
@@ -599,7 +606,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
               : <h3>{w === ME ? `🎉 ${t(K.win)}` : w === null ? `🤝 ${t("ctDrawn")}` : <><Icon /> {t(K.lost, { name: state.players[w].name })}</>}</h3>}
             {w !== ME && <p>{w === null ? <>{t("ctRefund")} <Chips amount={saved.entry} /></> : t("ctLostChips", { n: saved.entry.toLocaleString() })}</p>}
             <div className="modal-actions">
-              <button type="button" className="primary ct-again" onClick={() => start(saved.entry)}>{t("ctAgain")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>
+              <button type="button" className="primary ct-again" onClick={() => start(saved.entry, saved.state.players.length)}>{t("ctAgain")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>
               <button type="button" className="ct-menu" onClick={() => { save(null); onBack(); }}>{t("ctMenu")}</button>
             </div>
             {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}

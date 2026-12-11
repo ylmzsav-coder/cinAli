@@ -13,7 +13,7 @@
  * - Deste biterse atılan taşlar (her yığının en üstteki taşı yerinde kalır) karıştırılıp yeni deste olur;
  *   bu yalnızca bir kez olur. Deste yine biterse berabere, giriş ücretleri iade edilir.
  */
-import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, nextOf, prevOf, botDiscard, rng, takeDiscard } from "../match/engine";
+import { CState, CTile, discardTile, drawTile, endDraw, nextOf, prevOf, botDiscard, rng, takeDiscard } from "../match/engine";
 import { PLANETS, SKY, JOKER, type Sym } from "../uzay/engine";
 
 export const FIGS = [...PLANETS, ...SKY] as const;
@@ -52,7 +52,7 @@ export function newCifte(names: string[], bots: boolean[], seed: number): CfStat
     const j = Math.floor(r() * (i + 1));
     [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
   }
-  const starter = Math.floor(r() * PLAYERS);
+  const starter = Math.floor(r() * names.length);
   const players = names.map((name, i) => ({ name, bot: bots[i], rack: dealHand(tiles, DEAL) }));
   return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "draw", turns: 0 };
 }
@@ -96,7 +96,7 @@ export const fits = (rack: CfTile[]) => rack.length <= HAND && [...counts(rack).
 function afterGain(s: CfState): CfState {
   if (!fits(s.players[s.current].rack)) return s;
   if (isComplete(s.players[s.current].rack)) { s.phase = "over"; s.winner = s.current; return s; }
-  s.current = nextOf(s.current);
+  s.current = nextOf(s.current, s.players.length);
   s.turns++;
   s.phase = "draw";
   if (!s.deck.length) return endDraw(s);
@@ -144,7 +144,7 @@ export function _tuneTake(p: number) { BOT_TAKE = p; }
 export function botStep(s: CfState, r: () => number = Math.random): CfState {
   if (s.phase === "over") return s;
   if (s.phase === "draw") {
-    const pile = s.discards[prevOf(s.current)];
+    const pile = s.discards[prevOf(s.current, s.players.length)];
     const top = pile[pile.length - 1];
     if (top && helps(s.players[s.current].rack, top) && r() < BOT_TAKE) return takeCifte(s);
     if (s.deck.length) return drawCifte(s);

@@ -51,8 +51,9 @@ export function rng(seed: number) {
 }
 
 /** Bir önceki (soldaki) oyuncu: sıra 0 → 1 → 2 → 3 yönünde döner. */
-export const prevOf = (i: number) => (i + PLAYERS - 1) % PLAYERS;
-export const nextOf = (i: number) => (i + 1) % PLAYERS;
+/** n: masadaki oyuncu sayısı (4 kişilik masa ya da 2 kişilik özel oda). */
+export const prevOf = (i: number, n: number = PLAYERS) => (i + n - 1) % n;
+export const nextOf = (i: number, n: number = PLAYERS) => (i + 1) % n;
 
 export class MatchError extends Error {}
 
@@ -100,10 +101,10 @@ export function drawTile<F extends string>(prev: CState<F>): CState<F> {
 /** Soldaki oyuncunun attığı son taşı alır. */
 export function takeDiscard<F extends string>(prev: CState<F>): CState<F> {
   if (prev.phase !== "draw") throw new MatchError("notNow");
-  const pile = prev.discards[prevOf(prev.current)];
+  const pile = prev.discards[prevOf(prev.current, prev.players.length)];
   if (!pile.length) throw new MatchError("nothingToTake");
   const s = clone(prev);
-  s.players[s.current].rack.push(s.discards[prevOf(s.current)].pop()!);
+  s.players[s.current].rack.push(s.discards[prevOf(s.current, s.players.length)].pop()!);
   s.phase = "discard";
   return s;
 }
@@ -122,7 +123,7 @@ export function discardTile<F extends string>(prev: CState<F>, tileId: number, c
     s.winner = s.current;
     return s;
   }
-  s.current = nextOf(s.current);
+  s.current = nextOf(s.current, s.players.length);
   s.turns++;
   s.phase = "draw";
   // Deste bitti ve kimse kazanamadı: berabere (atılan taşlar elden ele dolaşıp oyun uzamasın)

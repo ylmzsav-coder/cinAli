@@ -241,6 +241,24 @@ for (const tb of TABLES) {
     const g2 = await game(p);
     check("Word 101: 9 sn sonra rövanş kendiliğinden başladı (giriş yeniden alındı)", g2?.state?.duel && g2.state.phase !== "gameOver" && (await p.locator(".next-auto").count()) === 0 && (await bal(p)) === dEnd - 100 && (await game(p))?.duel2 === true, `${dEnd} → ${await bal(p)}`);
     check("Word 101 Masa 2 testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
+    // Uzay ve Çiftetelli 'Arkadaşla oyna': diğer masalardaki gibi 2 kişilik özel oda
+    for (const [btn, key, nm] of [[".uzay-duel-row", "wordokey.uzay", "Uzay"], [".ciftetelli-hub", "wordokey.cifte", "Çiftetelli"]]) {
+      await toHub(p);
+      await p.evaluate((k) => localStorage.removeItem(k), key);
+      await p.locator(btn).tap(); await W(p, 400);
+      await p.locator(".duel-intro-ok").waitFor({ timeout: 2000 }).catch(() => {});
+      if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
+      const note = await p.locator(".sosyete-friend-note").innerText();
+      await p.locator(".room-stake button").first().tap();
+      await p.locator(".sosyete-friend").tap(); await W(p, 500);
+      const room = await p.evaluate(() => ({ invite: document.querySelectorAll(".invite-seat:not(.empty-seat)").length, empty: document.querySelectorAll(".empty-seat").length }));
+      check(`${nm} 'Arkadaşla oyna': 2 kişilik özel oda (tek davet koltuğu)`, note.includes("2 kişilik") && room.invite === 1 && room.empty === 0, `${note} ${JSON.stringify(room)}`);
+      await W(p, 11500);
+      const g = JSON.parse(await p.evaluate((k) => localStorage.getItem(k), key) || "null");
+      const ui = await p.evaluate(() => ({ left: document.querySelectorAll(".ct-seat.ct-left").length, right: document.querySelectorAll(".ct-seat.ct-right").length }));
+      check(`${nm} özel oda: 2 oyunculu oyun başladı, ödül giriş × 2`, g?.state.players.length === 2 && g.prize === g.entry * 2 && ui.left === 0 && ui.right === 0, JSON.stringify({ n: g?.state.players.length, entry: g?.entry, prize: g?.prize, ui }));
+      await p.evaluate((k) => localStorage.removeItem(k), key);
+    }
     // Uzay ve Çiftetelli: oyun bitince 9 sn sayaç, masadan ayrılmazsa aynı girişle yeni oyun
     for (const [btn, key, nm] of [[".uzay-duel-row", "wordokey.uzay", "Uzay"], [".ciftetelli-hub", "wordokey.cifte", "Çiftetelli"]]) {
       await toHub(p);

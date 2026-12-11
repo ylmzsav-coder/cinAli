@@ -12,7 +12,7 @@
  * - Deste biterse atılan taşlar (her yığının en üstteki taşı kalır) karıştırılıp yeni deste olur;
  *   bu yalnızca bir kez olur. Deste yine biterse berabere, giriş ücretleri iade edilir.
  */
-import { CState, CTile, PLAYERS, discardTile, drawTile, endDraw, prevOf, botDiscard, rng, takeDiscard } from "../match/engine";
+import { CState, CTile, discardTile, drawTile, endDraw, prevOf, botDiscard, rng, takeDiscard } from "../match/engine";
 
 export const PLANETS = ["mercury", "venus", "world", "mars", "jupiter", "saturn", "uranus", "neptune"] as const;
 export const SKY = ["sun", "moon", "star"] as const;
@@ -64,7 +64,7 @@ export function newUzay(names: string[], bots: boolean[], seed: number): UState 
     const j = Math.floor(r() * (i + 1));
     [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
   }
-  const starter = Math.floor(r() * PLAYERS);
+  const starter = Math.floor(r() * names.length);
   const players = names.map((name, i) => ({ name, bot: bots[i], rack: dealHand(tiles, HAND) }));
   return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "draw", turns: 0 };
 }
@@ -128,7 +128,7 @@ export function discardChoice(s: UState, i = s.current, r: () => number = Math.r
 export function botStep(s: UState, r: () => number = Math.random): UState {
   if (s.phase === "over") return s;
   if (s.phase === "draw") {
-    const pile = s.discards[prevOf(s.current)];
+    const pile = s.discards[prevOf(s.current, s.players.length)];
     const top = pile[pile.length - 1];
     // Bazen fırsatı kaçırır (oyun hep bilgisayara gitmesin)
     if (top && helps(s.players[s.current].rack, top) && r() < BOT_TAKE) return takeDiscard(s);
