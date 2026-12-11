@@ -38,7 +38,7 @@ import { playChipRain } from "../coinSound";
 import { ChipShower } from "./ChipShower";
 import { KumbaraIcon } from "./Kumbara";
 import { Chips } from "./Chips";
-import { formatChips } from "../economy/tables";
+import { TOP_SCORER_BONUS_RATE, formatChips, topScorers } from "../economy/tables";
 import { useWallet } from "../economy/useWallet";
 import { lookupMeaning, type Meaning } from "../meaning";
 import { BOT_REPLIES, BUBBLE_MS, CHAT_COOLDOWN_MS, CHAT_MESSAGES, EMOJIS, HELLO_MESSAGES, MAX_TEXT, helloFor, type ChatEvent, type ChatMessageId, type SendTextResult } from "../online/chat";
@@ -436,6 +436,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   if (state.phase === "draw" || state.phase === "play") playBalanceRef.current = w.balance;
   // Kazanan: düelloda oyunun sonucu, Word Okey'de en çok el kazanan(lar)
   const iWon = state.duel ? state.lastResult?.winner === ME : gameWinners(state).includes(ME);
+  // En çok puan bonusu (Word Okey masaları): masa ödülünün %50'si, eşitlikte paylaşılır
+  const bonusTop = !state.duel && tableName && prize > 0 ? topScorers(state) : [];
+  const bonusEach = bonusTop.length ? Math.floor(Math.floor(prize * TOP_SCORER_BONUS_RATE) / bonusTop.length) : 0;
   const winKumbara = state.phase === "gameOver" && !carry && !!tableName && !!payout && payout > 0 && iWon;
   // Oyun bitince 9 sn sayaç: masadan ayrılmazsa aynı masada yeni oyun başlar (Word 101'de rövanş)
   const autoNext = state.phase !== "gameOver" ? undefined : state.duel ? (remote ? undefined : onContinue) : (carry ? carry.onReplay : onContinue);
@@ -1512,6 +1515,11 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                 </div>
                 <div className="win-kumbara-plus">{t("chipsWon", { n: shownPayout ?? payout ?? 0 })}</div>
                 {result?.colorWin && <div className="banner">{t("colorBanner", { color: t(`color_${result.colorWin}`) })}</div>}
+              </div>
+            )}
+            {bonusEach > 0 && (
+              <div className={`banner top-bonus ${bonusTop.includes(ME) ? "mine" : ""}`}>
+                ⭐ {bonusTop.includes(ME) ? t("topBonusMe", { n: bonusEach }) : t("topBonusOther", { names: bonusTop.map((i) => state.players[i].name).join(", "), n: bonusEach })}
               </div>
             )}
             {duel && handOver && result && <DuelResult state={state} payout={winKumbara ? undefined : payout} hideTitle={winKumbara} />}

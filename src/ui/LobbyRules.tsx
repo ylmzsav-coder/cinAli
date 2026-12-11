@@ -4,11 +4,11 @@
  */
 import { useState } from "react";
 import { RULES } from "../game/engine";
-import { SOSYETE_OPEN_NEED } from "../economy/tables";
+import { SOSYETE_OPEN_NEED, TOP_SCORER_BONUS_RATE } from "../economy/tables";
 import { gameLang, type LangCode } from "../game/lang";
 import { JOKER_COUNT, letterTileTotal, letterValue } from "../game/tiles";
 import { t } from "../i18n";
-import { SOSYETE_TURN_SECONDS, TABLE_TURN_SECONDS } from "../economy/config";
+import { SOSYETE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, TABLE_TURN_SECONDS } from "../economy/config";
 
 /** Kural sayfasındaki örnek kelime (oyun dilinde). */
 const EXAMPLE: Record<LangCode, string> = {
@@ -35,6 +35,7 @@ export function wordOkeyRules(): string[] {
     t("rule_finish"),
     t("rule_timer", { n: TABLE_TURN_SECONDS, sosyete: SOSYETE_TURN_SECONDS }),
     t("rule_winner"),
+    t("rule_bonus", { entry: TABLE_ENTRY, prize: TABLE_PRIZE, bonus: Math.floor(TABLE_PRIZE * TOP_SCORER_BONUS_RATE) }),
     t("rule_nowinner"),
     t("rule_pro"),
     t("rule_rate"),

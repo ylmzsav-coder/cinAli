@@ -269,9 +269,45 @@ export function winnerPrize(t: TableConfig): number {
  * Puan sıralaması ödülü belirlemez. Oyuncunun yaptığı her Renk Bitirme için giriş ücreti
  * kadar ikramiye eklenir.
  */
-export function payout(t: TableConfig, winners: number[], me: number, colorWins: number): number {
+export function payout(t: TableConfig, winners: number[], me: number, colorWins: number, bonus = 0): number {
   const prize = winners.includes(me) ? Math.floor(winnerPrize(t) / winners.length) : 0;
-  return prize + colorWins * t.entry;
+  return prize + colorWins * t.entry + bonus;
+}
+
+/** En çok puan bonusu: masa ödülünün yarısı (%50). */
+export const TOP_SCORER_BONUS_RATE = 0.5;
+
+interface BonusState {
+  phase: string;
+  duel?: unknown;
+  players: { opened: boolean }[];
+  lastResult: { reason: string; laidPoints?: number[] } | null;
+}
+
+/**
+ * En çok puanı yapan(lar): oyun biri bitirerek sona erdiyse, eli açmış oyuncular arasında
+ * yere en çok puan koyan(lar). Bitiren de olabilir. Eşitlikte bonus paylaşılır.
+ */
+export function topScorers(state: BonusState): number[] {
+  const r = state.lastResult;
+  if (state.phase !== "gameOver" || state.duel || !r || r.reason !== "finished" || !r.laidPoints) return [];
+  const pts = r.laidPoints.map((v, i) => (state.players[i]?.opened && v > 0 ? v : 0));
+  const max = Math.max(0, ...pts);
+  if (max <= 0) return [];
+  return pts.map((v, i) => (v === max ? i : -1)).filter((i) => i >= 0);
+}
+
+/** Bonusun toplamı (Word Okey masaları: Çayhane, Çarli, Fifty Cent, Sosyete); diğer oyunlarda 0. */
+export function topScorerBonusTotal(t: TableConfig | undefined): number {
+  if (!t || t.game) return 0;
+  return Math.floor(winnerPrize(t) * TOP_SCORER_BONUS_RATE);
+}
+
+/** Oyuncunun alacağı en çok puan bonusu. */
+export function topScorerBonus(t: TableConfig | undefined, state: BonusState, me: number): number {
+  const top = topScorers(state);
+  if (!top.includes(me)) return 0;
+  return Math.floor(topScorerBonusTotal(t) / top.length);
 }
 
 export { formatNumber as formatChips } from "../i18n";

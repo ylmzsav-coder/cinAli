@@ -3,7 +3,7 @@ import { WordNumber } from "./ui/WordNumber";
 import { BACK_EVENT, setupBackButton } from "./backButton";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { doc, getDoc, onSnapshot } from "firebase/firestore";
-import { PLAYERS_PER_TABLE, TableConfig, duelTable, friendTableForRate, matchTable, noWinnerGame, payout, rateAllows, tableById, turnSecondsFor, winnerPrize } from "./economy/tables";
+import { PLAYERS_PER_TABLE, TableConfig, duelTable, friendTableForRate, matchTable, noWinnerGame, payout, rateAllows, topScorerBonus, tableById, turnSecondsFor, winnerPrize } from "./economy/tables";
 import { DUEL_TURN_SECONDS, MATCH_STAKES, TABLE_TURN_SECONDS } from "./economy/config";
 import { isOwner, wallet } from "./economy/wallet";
 import { Dictionary } from "./game/dictionary";
@@ -88,7 +88,7 @@ function settle(saved: SavedGame): SavedGame {
     return next;
   }
   const colorWins = colorWinsOf(saved.state, 0);
-  const amount = payout(table, gameWinners(saved.state), 0, colorWins);
+  const amount = payout(table, gameWinners(saved.state), 0, colorWins, topScorerBonus(table, saved.state, 0));
   const next = { ...saved, settled: true, payout: amount };
   paidGames.add(saved.state.seed);
   saveGame(next);

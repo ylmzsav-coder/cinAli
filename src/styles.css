@@ -2858,3 +2858,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .okey.duo .side-left > .take .tile { --tile-w: min(60cqw, 42cqh); }
 .okey.duo .side-left > .take .small { font-size: min(11cqh, 14cqw, 1.3rem); line-height: 1.1; white-space: nowrap; font-weight: 700; }
 .okey.duo .side-left > .take .slot-lg { width: min(60cqw, 42cqh); height: min(80cqw, 56cqh); }
+/* En çok puan bonusu duyurusu (oyun sonu) */
+.banner.top-bonus { background: linear-gradient(180deg, #ffe082, #ffb300); color: #3e2700; font-weight: 800; border-radius: 10px; padding: 6px 10px; margin: 6px 0; text-align: center; }
+.banner.top-bonus.mine { animation: pulse 1.6s infinite; box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.45); }

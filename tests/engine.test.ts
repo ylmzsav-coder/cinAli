@@ -885,3 +885,31 @@ describe("deste bitince yerdeki taşlar karıştırılır", () => {
     expect(s.deck.length).toBe(0);
   });
 });
+
+import { topScorerBonus, topScorerBonusTotal, topScorers } from "../src/economy/tables";
+describe("En çok puan bonusu (masa ödülünün %50'si)", () => {
+  const st = (laid: number[], opened: boolean[], reason = "finished") => ({
+    phase: "gameOver", players: opened.map((o) => ({ opened: o })), lastResult: { reason, laidPoints: laid },
+  });
+  const caylak = tableById("caylak")!;
+  it("100'lük Çayhane: ödül 400, bonus 200", () => {
+    expect(winnerPrize(caylak)).toBe(400);
+    expect(topScorerBonusTotal(caylak)).toBe(200);
+  });
+  it("yalnızca eli açanlar arasında en çok puan yapan alır; bitiren de alabilir", () => {
+    const s = st([120, 300, 90, 0], [true, true, true, false]);
+    expect(topScorers(s)).toEqual([1]);
+    expect(topScorerBonus(caylak, s, 1)).toBe(200);
+    expect(topScorerBonus(caylak, s, 0)).toBe(0);
+    expect(payout(caylak, [1], 1, 0, topScorerBonus(caylak, s, 1))).toBe(600);
+    expect(topScorers(st([0, 50, 400, 0], [false, true, false, false]))).toEqual([1]);
+  });
+  it("eşitlikte paylaşılır; kimse bitiremezse ya da başka oyunda bonus yok", () => {
+    const s = st([150, 150, 10, 0], [true, true, true, false]);
+    expect(topScorerBonus(caylak, s, 0)).toBe(100);
+    expect(topScorerBonus(caylak, s, 1)).toBe(100);
+    expect(topScorers(st([150, 10, 0, 0], [true, true, false, false], "deckEmpty"))).toEqual([]);
+    expect(topScorerBonusTotal(tableById("w101_100"))).toBe(0);
+    expect(topScorers({ ...s, duel: true })).toEqual([]);
+  });
+});

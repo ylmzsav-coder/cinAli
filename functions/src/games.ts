@@ -11,7 +11,7 @@ import {
   gameWinners, layWord, newGame, openHand, timeoutMove,
 } from "../../src/game/engine";
 import { LANGS, LangCode, setGameLang } from "../../src/game/lang";
-import { TableConfig, gameOf, gameOutcome, noWinnerGame, payout, turnSecondsFor, winnerPrize } from "../../src/economy/tables";
+import { TableConfig, gameOf, gameOutcome, noWinnerGame, payout, topScorerBonus, turnSecondsFor, winnerPrize } from "../../src/economy/tables";
 import { publicView, type Action, type SeatInfo } from "../../src/online/view";
 import { MATCH_RULES, matchView, type MatchAction, type MatchGameId } from "../../src/match/rules";
 import { MatchError, type CState } from "../../src/match/engine";
@@ -119,7 +119,7 @@ const okey: OnlineGame = {
   over: (s: GameState) => s.phase === "gameOver",
   noWinner: (s: GameState) => noWinnerGame(s),
   outcome: (s: GameState, seat) => gameOutcome(s, gameWinners(s), seat),
-  payout: (cfg, s: GameState, seat) => payout(cfg, gameWinners(s), seat, colorWinsOf(s, seat)),
+  payout: (cfg, s: GameState, seat) => payout(cfg, gameWinners(s), seat, colorWinsOf(s, seat), topScorerBonus(cfg, s, seat)),
   deadline(s: GameState, now, cfg) {
     if (s.phase === "handOver") return now + HAND_BREAK_MS;
     if (s.phase === "draw" || s.phase === "play") return now + turnSecondsFor(cfg) * 1000;
