@@ -845,7 +845,7 @@ for (const tb of TABLES) {
       await h.locator(".duel-hub:not(.duel2-hub)").tap(); await W(h, 400); await h.locator(".duel-lobby .sosyete-sit").tap(); await W(h, 800);
       while (await h.locator(".tutorial button").count()) { await h.locator(".tutorial button").first().tap(); await W(h, 150); }
       await h.locator(".quit-btn").tap(); await W(h, 300);
-      check("Düello: Oyundan çık → onay penceresi", (await h.locator(".quit-modal").count()) === 1);
+      check("Düello: Masadan ayrıl → onay penceresi", (await h.locator(".quit-modal").count()) === 1);
       await h.locator(".quit-modal button.danger").tap(); await W(h, 600);
       const r = await h.evaluate(() => ({ game: localStorage.getItem("cinali.game"), st: JSON.parse(localStorage.getItem("wordokey.duelStats") || "{}") }));
       await h.locator(".duel-hub:not(.duel2-hub)").tap(); await W(h, 500);
