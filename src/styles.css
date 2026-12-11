@@ -2822,3 +2822,25 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .tut-ex-word i { font-style: normal; font-weight: 800; width: 1.35em; height: 1.6em; display: inline-grid; place-items: center; border-radius: 4px; background: linear-gradient(#fffdf4, #efe6cf); color: #c62828; box-shadow: 0 2px 0 #b9a77e; font-size: 0.9rem; }
 .tut-ex-word i:nth-child(3n+2) { color: #1565c0; }
 .tut-ex-word i:nth-child(3n) { color: #111; }
+
+/* Deste masanın (yeşil alanın) içinde, sağ alt köşede; sağ sütunda yalnızca At kalır ve büyür */
+.okey { --felt-deck-w: clamp(64px, 9vw, 112px); }
+.okey .felt > .felt-deck {
+  position: absolute; right: 8px; bottom: 8px; z-index: 4; width: var(--felt-deck-w);
+  flex-direction: column !important; align-items: center; justify-content: center; gap: 4px !important; padding: 6px 4px;
+  background: rgba(0, 0, 0, 0.3); border-radius: 12px;
+}
+.okey .felt > .felt-deck .deck-stack { flex: none; margin: 0; }
+.okey .felt > .felt-deck .deck-words { display: flex; flex-direction: column; align-items: center; gap: 1px; min-width: 0; }
+.okey .felt > .felt-deck .deck-word { margin: 0; font-size: clamp(0.62rem, 1.4vw, 0.95rem); line-height: 1.05; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8); }
+.okey .felt > .felt-deck .deck-word.deck-sub { color: #ffd54f; }
+.okey .felt > .felt-deck .deck-word.long { font-size: clamp(0.55rem, 1.15vw, 0.8rem); }
+.okey .felt > .felt-deck:disabled { opacity: 1; }
+.okey .felt > .felt-deck:disabled .deck-stack { opacity: 0.6; }
+/* Kelimeler destenin altına girmesin */
+.okey .felt .table { padding-right: calc(var(--felt-deck-w) + 12px); }
+.okey .side-controls, .okey.quad .side-controls { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: minmax(0, 1fr) !important; }
+.okey .side-controls > .rack-discard, .okey.quad .side-controls > .rack-discard { grid-column: 1 !important; grid-row: 1 !important; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+.okey .side-controls > .rack-discard .rack-discard-arrow { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1; }
+.okey .side-controls > .rack-discard .rack-discard-word { font-size: clamp(1rem, 2.4vw, 1.6rem); }
+.okey .side-controls > .rack-discard .tile { --tile-w: min(calc(var(--slot-w) * 1.2), 70%); }
