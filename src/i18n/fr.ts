@@ -203,6 +203,7 @@ const fr: Messages = {
   wordNumStrokes: "Traits",
   wordNumTotal: "Total",
   wordNumNote: "On compte les majuscules. U compte 3 traits (gauche, bas, droite) ; Ü = U + deux points = 5.",
+  wordNumStrokeTitle: "Valeur numérique des traits",
   wordNumAlphaTitle: "Valeur numérique des lettres",
   wordNumAlphaPh: "Écris ton prénom…",
   wordNumAlphaNote: "Chaque lettre est remplacée par son rang dans l'alphabet turc (A 1, B 2 … I 11, İ 12 … Z 29). Les chiffres sont additionnés un à un, puis réduits à un seul chiffre.",

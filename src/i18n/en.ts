@@ -203,6 +203,7 @@ const en: Messages = {
   wordNumStrokes: "Strokes",
   wordNumTotal: "Total",
   wordNumNote: "Capital letters are counted. U counts as 3 strokes (left line, bottom, right line); Ü = U + two dots = 5.",
+  wordNumStrokeTitle: "Stroke number sum",
   wordNumAlphaTitle: "Letter number sum",
   wordNumAlphaPh: "Type your name…",
   wordNumAlphaNote: "Each letter is written as its position in the Turkish alphabet (A 1, B 2 … I 11, İ 12 … Z 29). The digits of the numbers are added one by one and reduced to a single digit.",

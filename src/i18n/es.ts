@@ -203,6 +203,7 @@ const es: Messages = {
   wordNumStrokes: "Trazos",
   wordNumTotal: "Total",
   wordNumNote: "Se cuentan las mayúsculas. U cuenta 3 trazos (izquierda, abajo, derecha); Ü = U + dos puntos = 5.",
+  wordNumStrokeTitle: "Valor numérico de los trazos",
   wordNumAlphaTitle: "Valor numérico de las letras",
   wordNumAlphaPh: "Escribe tu nombre…",
   wordNumAlphaNote: "Cada letra se escribe con su posición en el alfabeto turco (A 1, B 2 … I 11, İ 12 … Z 29). Las cifras se suman una a una y se reducen a un solo dígito.",

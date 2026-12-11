@@ -203,6 +203,7 @@ const de: Messages = {
   wordNumStrokes: "Striche",
   wordNumTotal: "Summe",
   wordNumNote: "Gezählt werden Großbuchstaben. U zählt 3 Striche (links, unten, rechts); Ü = U + zwei Punkte = 5.",
+  wordNumStrokeTitle: "Strich-Zahlenwert",
   wordNumAlphaTitle: "Buchstaben-Zahlenwert",
   wordNumAlphaPh: "Schreib deinen Namen…",
   wordNumAlphaNote: "Jeder Buchstabe wird als seine Stelle im türkischen Alphabet geschrieben (A 1, B 2 … I 11, İ 12 … Z 29). Die Ziffern werden einzeln addiert und auf eine Stelle reduziert.",

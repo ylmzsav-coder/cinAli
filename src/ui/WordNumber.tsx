@@ -303,6 +303,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           </h1>
           {/* Adının kader sayısı: sayfanın en üstünde, başlığın altında; çizgi hesabı kutu içinde */}
           <section className="wordnum-stroke-box">
+          <h3 className="wordnum-h">✏️ {t("wordNumStrokeTitle")}</h3>
           <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
             enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
             onChange={(e) => setWord(e.target.value)} onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
