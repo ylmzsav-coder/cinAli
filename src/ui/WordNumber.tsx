@@ -336,6 +336,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       {/* Çizgi çalışması: G, P, B — ET örneğinin hemen altında, açık */}
       <StrokeExtras />
       <EvCard />
+      {/* Uzay ve ışık tablosunun üstünde: özel sayılar kutusu */}
+      <section className="wordnum-special"><p className="wordnum-h">{t("wordNumSpecial")}</p></section>
       <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
       <table className="wordnum-table">
         <thead>

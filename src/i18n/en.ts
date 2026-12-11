@@ -204,6 +204,7 @@ const en: Messages = {
   wordNumTotal: "Total",
   wordNumNote: "Capital letters are counted. A counts as 3 strokes (two slanted lines, the middle bar); M counts as 4 strokes (left line, two slanted lines, right line).",
   wordNumStrokeTitle: "Stroke number sum",
+  wordNumSpecial: "The special numbers of the universe and the world are 7 and 8.",
   wordNumAlphaTitle: "Letter number sum",
   wordNumAlphaPh: "Type your name…",
   wordNumAlphaNote: "Each letter is written as its position in the Turkish alphabet (A 1, B 2 … I 11, İ 12 … Z 29). The digits of the numbers are added one by one and reduced to a single digit.",

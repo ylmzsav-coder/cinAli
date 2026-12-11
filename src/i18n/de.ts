@@ -204,6 +204,7 @@ const de: Messages = {
   wordNumTotal: "Summe",
   wordNumNote: "Gezählt werden Großbuchstaben. A zählt 3 Striche (zwei Schrägstriche, der Querstrich); M zählt 4 Striche (links, zwei Schrägstriche, rechts).",
   wordNumStrokeTitle: "Strich-Zahlenwert",
+  wordNumSpecial: "Die besonderen Zahlen des Universums und der Welt sind 7 und 8.",
   wordNumAlphaTitle: "Buchstaben-Zahlenwert",
   wordNumAlphaPh: "Schreib deinen Namen…",
   wordNumAlphaNote: "Jeder Buchstabe wird als seine Stelle im türkischen Alphabet geschrieben (A 1, B 2 … I 11, İ 12 … Z 29). Die Ziffern werden einzeln addiert und auf eine Stelle reduziert.",

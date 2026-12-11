@@ -204,6 +204,7 @@ const pt: Messages = {
   wordNumTotal: "Total",
   wordNumNote: "Contam-se as maiúsculas. A conta 3 traços (dois traços inclinados, a barra do meio); M conta 4 traços (esquerda, dois traços inclinados, direita).",
   wordNumStrokeTitle: "Valor numérico dos traços",
+  wordNumSpecial: "Os números especiais do universo e do mundo são o 7 e o 8.",
   wordNumAlphaTitle: "Valor numérico das letras",
   wordNumAlphaPh: "Escreva seu nome…",
   wordNumAlphaNote: "Cada letra é escrita com a sua posição no alfabeto turco (A 1, B 2 … I 11, İ 12 … Z 29). Os algarismos somam-se um a um e reduzem-se a um só dígito.",

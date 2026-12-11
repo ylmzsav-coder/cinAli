@@ -205,6 +205,7 @@ const tr = {
   wordNumTotal: "Toplam",
   wordNumNote: "Büyük harfle yazılış sayılır. A 3 hareket sayılır (iki eğik çizgi, ortadaki yatay çizgi); M 4 hareket sayılır (sol dikey, iki eğik çizgi, sağ dikey).",
   wordNumStrokeTitle: "Çizgi sayısal hesabı",
+  wordNumSpecial: "Evrenin ve dünyanın özel sayısı 7 ve 8'dir.",
   wordNumAlphaTitle: "Harf sayısal hesabı",
   wordNumAlphaPh: "Adını yaz…",
   wordNumAlphaNote: "Her harf Türk alfabesindeki sırasıyla yazılır (A 1, B 2 … I 11, İ 12 … Z 29). Sayıların rakamları tek tek toplanır, sonuç tek basamağa indirilir.",

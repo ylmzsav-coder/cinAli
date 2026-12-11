@@ -2864,3 +2864,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Harf sayısal hesabı kader sayısı kutusunun altında: fotoğraf üstte kalır, iki kutu alt alta */
 @media (min-width: 561px) { .wordnum-author { align-self: flex-start; margin-top: 52px; } }
 .wordnum-top + .wordnum-alpha { margin-top: 10px; }
+/* Kök Değeri: "Evrenin ve dünyanın özel sayısı 7 ve 8'dir." kutusu (başlıklarla aynı turuncu) */
+.wordnum-special { margin: 18px 0 14px; padding: 12px 16px; border: 2px solid rgba(255, 193, 7, 0.45); border-radius: 18px; background: rgba(0, 0, 0, 0.18); text-align: center; }
+.wordnum-special .wordnum-h { margin: 0; font-size: 1.35rem; font-weight: 800; line-height: 1.3; }
