@@ -314,8 +314,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           )}
           <p className="muted small wordnum-note">{t("wordNumNote")}</p>
           </section>
-          {/* Harf sayısal hesabı: kader sayısı kutusunun hemen altında (alt alta) */}
-          <AlphaCalc />
         </div>
         <figure className="wordnum-author">
           <img src={AUTHOR_IMG} alt={t("wordNumAuthor")} width={172} height={117} />
@@ -330,6 +328,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           </a>
         </figure>
       </header>
+      {/* Harf sayısal hesabı: kader sayısı kutusunun hemen altında; sağda profil resmiyle aynı hizaya kadar uzanır */}
+      <AlphaCalc />
       {/* Nasıl sayılır: en üstte ve küçük — sayfaya giren hesabın harf sırası değil, kalem hareketi olduğunu hemen görsün */}
       <div className="stroke-demo-top"><StrokeDemo compact /></div>
       {/* Çizgi çalışması: G, P, B — ET örneğinin hemen altında, açık */}
