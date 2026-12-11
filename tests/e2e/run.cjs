@@ -211,24 +211,24 @@ for (const tb of TABLES) {
   }
 
   if (want("2p")) {
-  console.log("\n== 2p. Word 101 Masa 2: başarı oranı %50 şartı, giriş 1.000 / 2.500 / 5.000");
+  console.log("\n== 2p. Word 101 Masa 2: başarı oranı %50 şartı, giriş 100 / 1.000 / 10.000 (Sosyete ile aynı)");
   {
     // Oran %90 (10 oyunda 9): masaya oturur, 1.000 çip giriş alınır
     const p = await fresh(browser, "Pixel 7 landscape", { balance: 20000 });
     check("Pratik (çipsiz) düğmesi kaldırıldı; yerinde Word 101 Masa 2", (await p.locator(".practice-hub").count()) === 0 && (await p.locator(".duel2-hub").count()) === 1);
     const sub = (await p.locator(".duel2-hub").innerText()).replace(/\s+/g, " ");
-    check("Word 101 Masa 2 düğmesi: üstte Word 101, altında Masa 2; başarı oranı yazısı ve 2 kişilik etiketi yok, giriş 1.000 – 5.000", /W ?O ?R ?D ?1 ?0 ?1 Masa 2/.test(sub.replace(/\s+/g, " ")) && !/Düello/.test(sub) && !/%50/.test(sub) && !/2 (kişilik|KİŞİLİK)/.test(sub) && /1\.000/.test(sub) && /5\.000/.test(sub), sub);
+    check("Word 101 Masa 2 düğmesi: üstte Word 101, altında Masa 2; başarı oranı yazısı ve 2 kişilik etiketi yok, giriş 100 – 10.000", /W ?O ?R ?D ?1 ?0 ?1 Masa 2/.test(sub.replace(/\s+/g, " ")) && !/Düello/.test(sub) && !/%50/.test(sub) && !/2 (kişilik|KİŞİLİK)/.test(sub) && /Giriş\D*100\D+10\.000/.test(sub), sub);
     await p.locator(".duel2-hub").tap(); await W(p, 400);
     if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
     check("Word 101 Masa 2 girişinde Sosyete gibi \"💬 Sohbetli oyun\" etiketi var", /Sohbetli oyun/.test(await p.locator(".duel-lobby .room-tag").innerText().catch(() => "")));
     const stakes = (await p.locator(".duel-lobby .room-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
-    check("Word 101 Masa 2 odası: üç masa 1.000 → 2.000, 2.500 → 5.000, 5.000 → 10.000", stakes.length === 3 && /1\.000.*2\.000/.test(stakes[0]) && /2\.500.*5\.000/.test(stakes[1]) && /5\.000.*10\.000/.test(stakes[2]), stakes.join(" | "));
+    check("Word 101 Masa 2 odası: giriş Sosyete ile aynı — 100 → 200, 1.000 → 2.000, 10.000 → 20.000", stakes.length === 3 && /^\D*100\D+200\b/.test(stakes[0]) && /1\.000.*2\.000/.test(stakes[1]) && /10\.000.*20\.000/.test(stakes[2]), stakes.join(" | "));
     const b0 = await bal(p);
     await p.locator(".duel-lobby .room-stake button").first().tap();
     await p.locator(".duel-lobby .sosyete-sit").tap(); await W(p, 300);
     await W(p, 1200);
     const g = await game(p);
-    check("Word 101 Masa 2 başladı: 1.000 çip giriş, kazanana 2.000", g?.state?.duel && g.entry === 1000 && g.prize === 2000 && (await bal(p)) === b0 - 1000, `giriş ${g?.entry} ödül ${g?.prize} kumbara ${b0} → ${await bal(p)}`);
+    check("Word 101 Masa 2 başladı: 100 çip giriş, kazanana 200 (Masa 1'in 100'lük masasıyla karışmaz: Masa 2 işaretli)", g?.state?.duel && g.entry === 100 && g.prize === 200 && g.duel2 === true && (await bal(p)) === b0 - 100, `giriş ${g?.entry} ödül ${g?.prize} kumbara ${b0} → ${await bal(p)}`);
     await p.locator(".chat-room-btn").first().tap().catch(() => {}); await W(p, 400);
     check("Word 101 Masa 2: odaya özel serbest yazı kutusu var (yetişkin)", (await p.locator(".chat-input input").count()) === 1);
     // Oyun bitince 9 sn sayaç: menüye dönülmezse rövanş kendiliğinden başlar (yeniden giriş alınır)
@@ -239,7 +239,7 @@ for (const tb of TABLES) {
     check("Word 101 oyun sonu: Rövanş · Menü ve 9 sn sayaç", (await p.locator(".modal .next-continue").count()) === 1 && (await p.locator(".modal .next-auto").count()) === 1, await p.locator(".modal .next-auto").innerText().catch(() => "sayaç yok"));
     await W(p, 10000);
     const g2 = await game(p);
-    check("Word 101: 9 sn sonra rövanş kendiliğinden başladı (giriş yeniden alındı)", g2?.state?.duel && g2.state.phase !== "gameOver" && (await p.locator(".next-auto").count()) === 0 && (await bal(p)) === dEnd - 1000, `${dEnd} → ${await bal(p)}`);
+    check("Word 101: 9 sn sonra rövanş kendiliğinden başladı (giriş yeniden alındı)", g2?.state?.duel && g2.state.phase !== "gameOver" && (await p.locator(".next-auto").count()) === 0 && (await bal(p)) === dEnd - 100 && (await game(p))?.duel2 === true, `${dEnd} → ${await bal(p)}`);
     check("Word 101 Masa 2 testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
     // Uzay ve Çiftetelli: oyun bitince 9 sn sayaç, masadan ayrılmazsa aynı girişle yeni oyun
     for (const [btn, key, nm] of [[".uzay-duel-row", "wordokey.uzay", "Uzay"], [".ciftetelli-hub", "wordokey.cifte", "Çiftetelli"]]) {

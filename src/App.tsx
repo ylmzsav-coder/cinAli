@@ -12,7 +12,7 @@ import { LangCode, setGameLang } from "./game/lang";
 import { CLOUD, currentUser, firestore } from "./online/cloud";
 import { loadDictionary } from "./online/dicts";
 import { botNames, setUiLang, t } from "./i18n";
-import { SavedGame, Settings, loadGame, loadParkedDuels, loadSettings, parkDuel, saveGame, unparkDuel, saveSettings } from "./storage";
+import { SavedGame, Settings, isDuel2, loadGame, loadParkedDuels, loadSettings, parkDuel, saveGame, unparkDuel, saveSettings } from "./storage";
 import { Game } from "./ui/Game";
 import { DuelSetup, Hub } from "./ui/Menu";
 import { Uzay } from "./ui/Uzay";
@@ -250,13 +250,14 @@ export function App() {
   };
 
   /** Word 101: bilgisayara karşı, iki kişilik, giriş ücretli. */
-  const startDuel = (s: Settings, opp?: string, entry: number = DUEL_STAKES[0].entry) => {
-    const stake = [...DUEL_STAKES, ...DUEL2_STAKES].find((x) => x.entry === entry) ?? DUEL_STAKES[0];
+  const startDuel = (s: Settings, opp?: string, entry: number = DUEL_STAKES[0].entry, second = false) => {
+    const STAKES = second ? DUEL2_STAKES : DUEL_STAKES;
+    const stake = STAKES.find((x) => x.entry === entry) ?? STAKES[0];
     // Aynı anda tek düello: yarım kalan varsa yeni oyun açılmaz, o oyun açılır
     if ((saved?.state.duel && saved.state.phase !== "gameOver") || loadParkedDuels().length) return openDuel();
     // Giriş ücreti: çip yetmezse mağazaya
     if (!wallet.spend(stake.entry, "masa-giris", "duel")) {
-      setShopNotice(t("needChipsTable", { table: t(DUEL2_STAKES.some((x) => x.entry === stake.entry) ? "duel2Title" : "duelTitle"), need: stake.entry.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
+      setShopNotice(t("needChipsTable", { table: t(second ? "duel2Title" : "duelTitle"), need: stake.entry.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
       setShopBack("hub");
       setScreen("shop");
       return;
@@ -264,7 +265,7 @@ export function App() {
     setGameLang(s.gameLang);
     const bots = botNames();
     const g = newDuel([s.name || t("defaultName"), opp || bots[Math.floor(Math.random() * bots.length)]], [false, true], Date.now() % 1_000_000);
-    const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0 }, entry: stake.entry, prize: stake.prize };
+    const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0 }, entry: stake.entry, prize: stake.prize, ...(second ? { duel2: true } : {}) };
     setSaved(next);
     saveGame(next);
     setScreen("game");
@@ -363,7 +364,7 @@ export function App() {
     const tb = tableOf(prev);
     setSaved(null);
     saveGame(null);
-    if (prev.state.duel) return startDuel(prev.settings, prev.state.players[1]?.name, prev.entry);
+    if (prev.state.duel) return startDuel(prev.settings, prev.state.players[1]?.name, prev.entry, isDuel2(prev));
     if (!tb) return setScreen("hub");
     if (blockedByRate(tb)) return setScreen("hub");
     if (!wallet.spend(tb.entry, "masa-giris", tb.id)) {
@@ -579,7 +580,7 @@ export function App() {
               setRateBlock({ title: t("rateBlockTitleDuel2"), text: t("rateBlockTextDuel2", { need: DUEL2_MIN_RATE, rate: me.rate, played: me.played, won: me.won }) });
               return;
             }
-            startDuel(s, undefined, entry);
+            startDuel(s, undefined, entry, true);
           }}
         />
       );
@@ -598,7 +599,7 @@ export function App() {
             vibration={settings.vibration}
             chatEnabled={settings.chat}
             onChatEnabled={(on) => changeSettings({ ...settings, chat: on })}
-            chatRoom={(!!activeTable?.chat || (!!saved.state.duel && DUEL2_STAKES.some((x) => x.entry === saved.entry))) && isAdult()}
+            chatRoom={(!!activeTable?.chat || (!!saved.state.duel && isDuel2(saved))) && isAdult()}
             onChange={update}
             onExit={() => setScreen("hub")}
             onNewGame={finishGame}
@@ -606,7 +607,7 @@ export function App() {
             carry={saved.carry ? { entry: activeTable?.entry ?? 0, onReplay: replayCarry, onLeave: leaveCarry } : undefined}
             onLeave={finishGame}
             onShop={saved.state.duel ? undefined : () => { setShopBack("game"); setScreen("shop"); }}
-            tableName={saved.state.duel ? t(DUEL2_STAKES.some((x) => x.entry === saved.entry) ? "duel2Title" : "duelTitle") : activeTable ? t(`table_${activeTable.id}` as "table_caylak") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
+            tableName={saved.state.duel ? t(isDuel2(saved) ? "duel2Title" : "duelTitle") : activeTable ? t(`table_${activeTable.id}` as "table_caylak") : undefined} tableId={activeTable?.id} prize={activeTable ? winnerPrize(activeTable) : 0}
             payout={saved.payout}
           />
         );

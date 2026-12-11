@@ -35,7 +35,7 @@ const en: Messages = {
   duelTable2: "Table 2",
   rateBlockTitleDuel2: "You can't sit at Word 101 Table 2",
   rateBlockTextDuel2: "Only players with a win rate of {need}% or more can sit at Word 101 Table 2. Your win rate is {rate}% ({won} wins in {played} games). Win at the tables to raise it.",
-  rule_duel2: "Word 101 Table 2: Played with the Word 101 Table 1 rules; only players with a win rate of 50% or more can sit. There are three tables: entry 1,000 chips (2,000 to the winner), 2,500 chips (5,000 to the winner) and 5,000 chips (10,000 to the winner); a draw refunds the entry.",
+  rule_duel2: "Word 101 Table 2: Played with the Word 101 Table 1 rules; only players with a win rate of 50% or more can sit. There are three tables: entry 100 chips (200 to the winner), 1,000 chips (2,000 to the winner) and 10,000 chips (20,000 to the winner); a draw refunds the entry.",
   duelTwoPlayers: "2 players",
   duelIntroTitle: "Welcome to Word 101!",
   spaceTitle: "Uzay",

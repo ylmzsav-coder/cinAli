@@ -35,7 +35,7 @@ const it: Messages = {
   duelTable2: "Tavolo 2",
   rateBlockTitleDuel2: "Non puoi sederti al tavolo 2 di Word 101",
   rateBlockTextDuel2: "Al Word 101 Tavolo 2 possono sedersi solo i giocatori con una percentuale di vittorie di almeno il {need}%. La tua è {rate}% ({won} vittorie su {played} partite). Vinci ai tavoli per aumentarla.",
-  rule_duel2: "Word 101 Tavolo 2: si gioca con le regole di Word 101 Tavolo 1; possono sedersi solo i giocatori con almeno il 50% di vittorie. Ci sono tre tavoli: ingresso 1.000 gettoni (2.000 al vincitore), 2.500 gettoni (5.000 al vincitore) e 5.000 gettoni (10.000 al vincitore); in caso di pareggio l’ingresso viene restituito.",
+  rule_duel2: "Word 101 Tavolo 2: si gioca con le regole di Word 101 Tavolo 1; possono sedersi solo i giocatori con almeno il 50% di vittorie. Ci sono tre tavoli: ingresso 100 gettoni (200 al vincitore), 1.000 gettoni (2.000 al vincitore) e 10.000 gettoni (20.000 al vincitore); in caso di pareggio l’ingresso viene restituito.",
   duelTwoPlayers: "2 giocatori",
   duelIntroTitle: "Benvenuto a Word 101!",
   spaceTitle: "Uzay",

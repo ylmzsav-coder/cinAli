@@ -98,6 +98,8 @@ export interface SavedGame {
   /** Oyun başladığındaki giriş ücreti ve birinciye ödül (fiyat değişse de bu oyun eski fiyatla biter). */
   entry?: number;
   prize?: number;
+  /** Word 101 Masa 2'de oynanıyor (giriş ücretleri Masa 1 ile çakışabildiği için ayrıca tutulur). */
+  duel2?: boolean;
   /** Masa ödülü ödendi mi (iki kez ödenmesin). */
   /** Bonus çipi ödenmiş el sayısı (kazanılan her el için). */
   handChipsPaid?: number;
@@ -150,3 +152,6 @@ export const unparkDuel = (seed: number): SavedGame | null => {
   write(KEY_DUELS, list.filter((x) => x.state.seed !== seed));
   return g;
 };
+
+/** Word 101 Masa 2 oyunu mu? (Eski kayıtlarda işaret yok: o zaman Masa 2 girişleri 1.000 ve üzeriydi.) */
+export const isDuel2 = (g: Pick<SavedGame, "duel2" | "entry">): boolean => g.duel2 ?? (g.entry ?? 0) >= 1000;

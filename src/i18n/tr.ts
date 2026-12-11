@@ -36,7 +36,7 @@ const tr = {
   duelTable2: "Masa 2",
   rateBlockTitleDuel2: "Word 101 Masa 2'ye oturamazsın",
   rateBlockTextDuel2: "Word 101 Masa 2'ye yalnızca başarı oranı %{need} ve üzeri olan oyuncular oturabilir. Senin başarı oranın %{rate} ({played} oyunda {won} galibiyet). Masalarda kazanarak oranını yükseltebilirsin.",
-  rule_duel2: "Word 101 Masa 2: Word 101 Masa 1'in kurallarıyla oynanır; masaya yalnızca başarı oranı %50 ve üzeri olan oyuncular oturabilir. Üç masa vardır: giriş 1.000 çip (birinciye 2.000), 2.500 çip (birinciye 5.000) ve 5.000 çip (birinciye 10.000); berabere biterse giriş iade edilir.",
+  rule_duel2: "Word 101 Masa 2: Word 101 Masa 1'in kurallarıyla oynanır; masaya yalnızca başarı oranı %50 ve üzeri olan oyuncular oturabilir. Üç masa vardır: giriş 100 çip (birinciye 200), 1.000 çip (birinciye 2.000) ve 10.000 çip (birinciye 20.000); berabere biterse giriş iade edilir.",
   duelTwoPlayers: "2 kişilik",
   duelIntroTitle: "Word 101'e hoş geldiniz!",
   spaceTitle: "Uzay",

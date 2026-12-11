@@ -15,11 +15,14 @@ export const DUEL_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 250, prize: 500 },
   { entry: 500, prize: 1000 },
 ];
-/** Word 101 Masa 2: yalnızca başarı oranı %50 ve üzeri olanlar oturur; giriş → kazanana ödül. */
+/**
+ * Word 101 Masa 2: yalnızca başarı oranı %50 ve üzeri olanlar oturur; giriş → kazanana ödül.
+ * Giriş ücretleri Sosyete ile aynıdır (100 / 1.000 / 10.000); iki kişilik olduğundan ödül girişin iki katı.
+ */
 export const DUEL2_STAKES: readonly { entry: number; prize: number }[] = [
+  { entry: 100, prize: 200 },
   { entry: 1000, prize: 2000 },
-  { entry: 2500, prize: 5000 },
-  { entry: 5000, prize: 10000 },
+  { entry: 10000, prize: 20000 },
 ];
 export const DUEL2_MIN_RATE = 50;
 /** Word 101: masadayken her hamle için sayaç (saniye). */

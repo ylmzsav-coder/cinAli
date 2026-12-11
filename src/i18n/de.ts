@@ -35,7 +35,7 @@ const de: Messages = {
   duelTable2: "Tisch 2",
   rateBlockTitleDuel2: "Du kannst nicht am Tisch 2 von Word 101 sitzen",
   rateBlockTextDuel2: "Am Word 101 Tisch 2 dürfen nur Spieler mit einer Siegquote von mindestens {need} % sitzen. Deine Siegquote liegt bei {rate} % ({won} Siege in {played} Spielen). Gewinne an den Tischen, um sie zu erhöhen.",
-  rule_duel2: "Word 101 Tisch 2: Gespielt wird nach den Regeln von Word 101 Tisch 1; Platz nehmen dürfen nur Spieler mit einer Siegquote ab 50 %. Es gibt drei Tische: Einsatz 1.000 Chips (2.000 für den Sieger), 2.500 Chips (5.000 für den Sieger) und 5.000 Chips (10.000 für den Sieger); bei Unentschieden gibt es den Einsatz zurück.",
+  rule_duel2: "Word 101 Tisch 2: Gespielt wird nach den Regeln von Word 101 Tisch 1; Platz nehmen dürfen nur Spieler mit einer Siegquote ab 50 %. Es gibt drei Tische: Einsatz 100 Chips (200 für den Sieger), 1.000 Chips (2.000 für den Sieger) und 10.000 Chips (20.000 für den Sieger); bei Unentschieden gibt es den Einsatz zurück.",
   duelTwoPlayers: "2 Spieler",
   duelIntroTitle: "Willkommen bei Word 101!",
   spaceTitle: "Uzay",

@@ -35,7 +35,7 @@ const es: Messages = {
   duelTable2: "Mesa 2",
   rateBlockTitleDuel2: "No puedes sentarte en la mesa 2 de Word 101",
   rateBlockTextDuel2: "Solo pueden sentarse en Word 101 Mesa 2 jugadores con un porcentaje de victorias de al menos {need} %. El tuyo es {rate} % ({won} victorias en {played} partidas). Gana en las mesas para subirlo.",
-  rule_duel2: "Word 101 Mesa 2: se juega con las reglas de Word 101 Mesa 1; solo pueden sentarse jugadores con un porcentaje de victorias de al menos 50 %. Hay tres mesas: entrada 1.000 fichas (2.000 al ganador), 2.500 fichas (5.000 al ganador) y 5.000 fichas (10.000 al ganador); en caso de empate se devuelve la entrada.",
+  rule_duel2: "Word 101 Mesa 2: se juega con las reglas de Word 101 Mesa 1; solo pueden sentarse jugadores con un porcentaje de victorias de al menos 50 %. Hay tres mesas: entrada 100 fichas (200 al ganador), 1.000 fichas (2.000 al ganador) y 10.000 fichas (20.000 al ganador); en caso de empate se devuelve la entrada.",
   duelTwoPlayers: "2 jugadores",
   duelIntroTitle: "¡Bienvenido al Duelo de Palabras!",
   spaceTitle: "Uzay",
