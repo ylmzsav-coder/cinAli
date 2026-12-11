@@ -56,7 +56,8 @@ interface TableDoc {
 /** Masaya nasıl girildiği. */
 export type OnlineEntry =
   | { kind: "public"; table: TableConfig; bot?: boolean; again?: number }
-  | { kind: "create"; table: TableConfig }
+  /** inviteUid: profildeki arkadaş listesinden oyun isteği; masa açılınca o arkadaşa davet gider. */
+  | { kind: "create"; table: TableConfig; inviteUid?: string }
   | { kind: "join"; code: string };
 
 interface Props {
@@ -346,7 +347,8 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
         </div>
         {doc_.private ? (
           <PrivateLobby code={doc_.code ?? ""} isHost={doc_.seats[0]?.uid === uid} onStart={() => call("startTable", { tableId })}
-            tableId={tableId!} seatedUids={doc_.uids} invitedMap={doc_.invited ?? {}} declinedMap={doc_.declined ?? {}} />
+            tableId={tableId!} seatedUids={doc_.uids} invitedMap={doc_.invited ?? {}} declinedMap={doc_.declined ?? {}}
+            autoInvite={entry.kind === "create" ? entry.inviteUid : undefined} />
         ) : (
           <>
             <p className="muted">{t("waitingDesc", { n: left })}</p>
@@ -405,7 +407,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
 }
 
 /** Özel masa bekleme alanı: davet kodu, paylaş, (kurucu için) başlat. */
-function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, declinedMap }: { code: string; isHost: boolean; onStart: () => Promise<unknown>; tableId: string; seatedUids: string[]; invitedMap: Record<string, string>; declinedMap: Record<string, string> }) {
+function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, declinedMap, autoInvite }: { code: string; isHost: boolean; onStart: () => Promise<unknown>; tableId: string; seatedUids: string[]; invitedMap: Record<string, string>; declinedMap: Record<string, string>; autoInvite?: string }) {
   // Arkadaş listesinden doğrudan davet.
   // Liste 10 sn'de bir yenilenir: çevrimiçi / oyunda / çevrimdışı durumu canlı görünür.
   const [friends, setFriends] = useState<FriendStatus[] | null>(null);
@@ -429,6 +431,16 @@ function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, 
   };
   const [msg, setMsg] = useState<string | null>(null);
   const [starting, setStarting] = useState(false);
+  // Profildeki arkadaş listesinden gelen oyun isteği: masa açılınca arkadaşa bir kez davet gider
+  const autoSent = useRef(false);
+  useEffect(() => {
+    if (!isHost || !autoInvite || autoSent.current || invitedMap[autoInvite]) return;
+    autoSent.current = true;
+    inviteFriend(tableId, autoInvite).then(
+      () => { setSent((s) => new Set(s).add(autoInvite)); setMsg(t("gameRequestSent")); },
+      (e) => setMsg(errorText(e)),
+    );
+  }, [isHost, autoInvite, tableId]);
   const link = `${location.origin}${location.pathname}#join=${code}`;
   const share = async () => {
     const text = t("inviteText", { code });

@@ -20,6 +20,8 @@ import { rateTier } from "../economy/tables";
 import { TileView } from "./TileView";
 import { FeedbackDialog } from "./Menu";
 import { FriendsPanel } from "./Friends";
+import type { FriendStatus } from "../online/social";
+import type { GameRequestGame } from "../economy/tables";
 import { MyGiftsPanel, ProfileGifts, SeatGifts } from "./Gifts";
 
 const AVATAR_COLORS = ["#C62828", "#1565C0", "#E09100", "#2E7D32", "#6A1B9A", "#00838F"];
@@ -128,7 +130,7 @@ function StatsDetail({ s }: { s: PlayerStats }) {
 }
 
 /** Sizin profil kartınız: fotoğraf, başarı yüzdesi, özet ve ayrıntılı istatistikler. */
-export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onShop }: { name: string; onClose: () => void; onJoin?: (code: string) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void }) {
+export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onShop }: { name: string; onClose: () => void; onJoin?: (code: string) => void; onFriendGame?: (f: FriendStatus, game: GameRequestGame) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void }) {
   // Oyun masasından açılınca ayarlar doğrudan kaydedilir ve uygulamaya olayla bildirilir
   const [localSettings, setLocalSettings] = useState<Settings>(() => settingsProp ?? loadSettings());
   const settings = settingsProp ?? (standalone ? localSettings : undefined);
@@ -161,7 +163,7 @@ export function MyStatsModal({ name, onClose, onJoin, settings: settingsProp, on
         ) : tab === "gifts" ? (
           <MyGiftsPanel />
         ) : tab === "friends" ? (
-          <FriendsPanel onJoin={onJoin && ((c) => { onClose(); onJoin(c); })} />
+          <FriendsPanel onJoin={onJoin && ((c) => { onClose(); onJoin(c); })} onGame={onFriendGame && ((f, g) => { onClose(); onFriendGame(f, g); })} />
         ) : tab === "detail" ? (
           <StatsDetail s={s} />
         ) : (

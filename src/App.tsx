@@ -3,7 +3,7 @@ import { WordNumber } from "./ui/WordNumber";
 import { BACK_EVENT, setupBackButton } from "./backButton";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { doc, getDoc, onSnapshot } from "firebase/firestore";
-import { PLAYERS_PER_TABLE, TableConfig, noWinnerGame, payout, rateAllows, tableById, turnSecondsFor, winnerPrize } from "./economy/tables";
+import { PLAYERS_PER_TABLE, TableConfig, friendTableForRate, noWinnerGame, payout, rateAllows, tableById, turnSecondsFor, winnerPrize } from "./economy/tables";
 import { DUEL_TURN_SECONDS, TABLE_TURN_SECONDS } from "./economy/config";
 import { isOwner, wallet } from "./economy/wallet";
 import { Dictionary } from "./game/dictionary";
@@ -616,6 +616,13 @@ export function App() {
   return (
     <Hub
       onJoinInvite={CLOUD ? (code) => { setOnline({ kind: "join", code }); setScreen("online"); } : undefined}
+      onFriendGame={CLOUD ? (f, game) => {
+        // Arkadaşa oyun isteği: kendi seviyesinin iki kişilik özel odası açılır, arkadaşa davet gider.
+        // Şimdilik yalnızca Word Okey'in çevrimiçi masası var (diğer oyunlar "yakında").
+        if (game !== "okey") return;
+        setOnline({ kind: "create", table: friendTableForRate(myRate().rate), inviteUid: f.uid });
+        setScreen("online");
+      } : undefined}
       settings={settings}
       onSettings={changeSettings}
       canResume={!!saved || !!online}

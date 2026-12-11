@@ -248,3 +248,21 @@ export { formatNumber as formatChips } from "../i18n";
 export function noWinnerGame(state: { phase: string; lastResult: { reason: string } | null }): boolean {
   return state.phase === "gameOver" && state.lastResult?.reason === "deckEmpty";
 }
+
+/**
+ * Oyun isteği yalnızca aynı seviyedeki (başarı oranı kategorisi: Çayhane, Çarli,
+ * Fifty Cent, Sosyete) arkadaşa gönderilebilir.
+ */
+export const sameTier = (a: number, b: number) => rateTierIndex(a) === rateTierIndex(b);
+
+/** Seviyeye göre arkadaşla oynanan iki kişilik özel oda (en düşük girişli masası). */
+const TIER_FRIEND_TABLE = ["caylak25", "carli", "ozel2", "usta"];
+export function friendTableForRate(rate: number): TableConfig {
+  return privateOf(tableById(TIER_FRIEND_TABLE[rateTierIndex(rate)])!);
+}
+
+/** Profildeki arkadaş listesinden oyun isteği gönderilebilen oyunlar. */
+export const GAME_REQUEST_GAMES = ["okey", "w101", "uzay", "cifte"] as const;
+export type GameRequestGame = (typeof GAME_REQUEST_GAMES)[number];
+/** Çevrimiçi masası olan oyunlar (diğerleri bilgisayara karşı oynanır; istek "yakında"). */
+export const ONLINE_GAMES: readonly GameRequestGame[] = ["okey"];

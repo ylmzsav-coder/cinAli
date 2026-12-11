@@ -2791,3 +2791,14 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .chat-history li.priv { color: #e1bee7; cursor: pointer; }
 .bubble.bubble-priv { background: #f3e5f5; border: 2px solid #ab47bc; color: #2a0a33; }
 .bubble .bubble-lock { font-weight: 800; }
+
+/* Arkadaş listesi: seviye rozeti ve oyun isteği */
+.friend-name-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.friend-tier { font-size: 0.68rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; white-space: nowrap; }
+.game-req-btn { white-space: nowrap; }
+.game-req-btn:disabled { opacity: 0.5; }
+.game-req-modal { max-width: 420px; text-align: center; }
+.game-req-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.game-req-list button { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.game-req-list button:disabled { opacity: 0.55; }
+.game-req-soon { font-size: 0.7rem; font-weight: 600; }

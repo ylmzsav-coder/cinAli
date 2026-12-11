@@ -13,6 +13,10 @@ import { onCall } from "firebase-functions/v2/https";
 import { db, fail, uidOf } from "./common";
 import { cleanName } from "./profanity";
 import { ONLINE_SHOW_AT } from "../../src/economy/config";
+import { ratePercent, sameTier } from "../../src/economy/tables";
+
+/** Kullanıcı belgesindeki oyun sayılarından başarı oranı (yüzde). */
+const rateOf = (u: Record<string, unknown> | undefined) => ratePercent(Number(u?.gamesWon ?? 0), Number(u?.gamesPlayed ?? 0));
 
 /** Son görülme bundan yeniyse çevrimiçi sayılır (istemci dakikada bir bildirir). */
 export const ONLINE_MS = 2.5 * 60_000;
@@ -119,6 +123,8 @@ export interface FriendStatus {
   name: string;
   online: boolean;
   tableStatus: "waiting" | "playing" | null;
+  /** Başarı oranı: oyun isteği yalnızca aynı seviyedeki arkadaşa gönderilir. */
+  rate: number;
 }
 
 /**
@@ -127,10 +133,11 @@ export interface FriendStatus {
  */
 export const friendsStatus = onCall(async (req) => {
   const uid = uidOf(req);
-  const [friends, requests, invites] = await Promise.all([
+  const [friends, requests, invites, meSnap] = await Promise.all([
     userRef(uid).collection("friends").limit(200).get(),
     userRef(uid).collection("requests").orderBy("at", "desc").limit(50).get(),
     userRef(uid).collection("invites").orderBy("at", "desc").limit(10).get(),
+    userRef(uid).get(),
   ]);
   const now = Date.now();
   const invTables = invites.empty ? [] : await db.getAll(...invites.docs.map((d) => tableRef(d.id)));
@@ -149,11 +156,13 @@ export const friendsStatus = onCall(async (req) => {
       name: (u.name as string) || (d.data().name as string) || "?",
       online: typeof u.lastSeen === "number" && now - u.lastSeen < ONLINE_MS,
       tableStatus: st,
+      rate: rateOf(u),
     };
   });
   // Çevrimiçi olanlar ve masada oynayanlar önce
   list.sort((a, b) => Number(!!b.tableStatus) - Number(!!a.tableStatus) || Number(b.online) - Number(a.online) || a.name.localeCompare(b.name));
   return {
+    myRate: rateOf(meSnap.data()),
     friends: list,
     requests: requests.docs.map((r) => ({ uid: r.id, name: (r.data().name as string) || "?" })),
     // Geçerli masa davetleri: davet eden masa hâlâ açık (bekliyor) ve süre dolmadı.
@@ -186,6 +195,8 @@ export const inviteFriend = onCall(async (req) => {
     const target = await t.get(userRef(fid));
     if (target.data()?.allowInvites === false) fail("invitesOff");
     if (await blockedEither(uid, fid, t)) fail("blocked", {}, "permission-denied");
+    // Oyun daveti yalnızca aynı seviyedeki (başarı oranı kategorisi) arkadaşa
+    if (!sameTier(rateOf(me.data()), rateOf(target.data()))) fail("tierMismatch", {}, "permission-denied");
     t.set(inviteRef(fid, id), {
       fromUid: uid,
       name: (me.data()?.name as string) || "?",

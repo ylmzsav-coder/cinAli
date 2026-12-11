@@ -24,7 +24,7 @@ import { chatTermsAccepted } from "../terms";
 import { KumbaraIcon } from "./Kumbara";
 import { DiceIcon } from "./Dice";
 import { Chips } from "./Chips";
-import { type TableConfig, privateOf, rateTier, tableById, winnerPrize } from "../economy/tables";
+import { type GameRequestGame, type TableConfig, privateOf, rateTier, tableById, winnerPrize } from "../economy/tables";
 import { RateRing, tierName } from "./RateRing";
 import { TeapotIcon } from "./Teapot";
 import { UzayIcon } from "../uzay/art";
@@ -32,7 +32,7 @@ import { myRate } from "../stats";
 import { duelRate, loadDuelStats } from "../stats";
 import { CLOUD } from "../online/cloud";
 import { duelsMyTurnCount } from "../duelNotify";
-import { type TableInvite, blockPlayer, declineInvite, friendsStatus } from "../online/social";
+import { type FriendStatus, type TableInvite, blockPlayer, declineInvite, friendsStatus } from "../online/social";
 import { Avatar, MyStatsModal } from "./Profile";
 import { TopHatIcon } from "./TopHat";
 import { MicIcon } from "./MicIcon";
@@ -70,9 +70,11 @@ interface HubProps {
   /** Arkadaşın masasını izle. */
   /** Gelen masa davetine katıl (davet kodu). */
   onJoinInvite?: (code: string) => void;
+  /** Profildeki arkadaş listesinden oyun isteği (aynı seviyedeki çevrimiçi arkadaşa). */
+  onFriendGame?: (f: FriendStatus, game: GameRequestGame) => void;
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -269,7 +271,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {ozelTerms && <ChatTermsModal room="fifty" onAccept={() => { setOzelTerms(false); setOzelOpen(true); }} onClose={() => setOzelTerms(false)} onRead={() => { setOzelTerms(false); onTerms(); }} onPrivacy={() => { setOzelTerms(false); onPrivacy(); }} onCommunity={() => { setOzelTerms(false); onCommunity(); }} />}
           {duel2Terms && <ChatTermsModal room="duel2" onAccept={() => { setDuel2Terms(false); onDuel2(); }} onClose={() => setDuel2Terms(false)} onRead={() => { setDuel2Terms(false); onTerms(); }} onPrivacy={() => { setDuel2Terms(false); onPrivacy(); }} onCommunity={() => { setDuel2Terms(false); onCommunity(); }} />}
           {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
-          {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onJoin={onJoinInvite}
+          {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onJoin={onJoinInvite} onFriendGame={onFriendGame}
             settings={settings} onSettings={onSettings} onShop={onShop} />}
         </div>
         <div className="hub-right">

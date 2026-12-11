@@ -7,6 +7,8 @@ export interface FriendStatus {
   name: string;
   online: boolean;
   tableStatus: "waiting" | "playing" | null;
+  /** Başarı oranı (eski sunucu sürümünde yok). */
+  rate?: number;
 }
 export interface FriendRequest {
   uid: string;
@@ -22,7 +24,7 @@ export interface TableInvite {
   /** Davet eden oyuncu (engellemek için). */
   fromUid?: string;
 }
-export const friendsStatus = () => call<{ friends: FriendStatus[]; requests: FriendRequest[]; invites: TableInvite[] }>("friendsStatus");
+export const friendsStatus = () => call<{ myRate?: number; friends: FriendStatus[]; requests: FriendRequest[]; invites: TableInvite[] }>("friendsStatus");
 export const inviteFriend = (tableId: string, friendUid: string) => call("inviteFriend", { tableId, friendUid });
 export const declineInvite = (tableId: string) => call("declineInvite", { tableId });
 export const sendFriendRequest = (targetUid: string) => call<{ status: "sent" | "friends" }>("sendFriendRequest", { targetUid });
