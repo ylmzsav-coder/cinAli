@@ -21,7 +21,7 @@ import {
   signInWithPopup,
   type User,
 } from "firebase/auth";
-import { Firestore, connectFirestoreEmulator, getFirestore } from "firebase/firestore";
+import { Firestore, connectFirestoreEmulator, doc, getDoc, getFirestore } from "firebase/firestore";
 import { Functions, connectFunctionsEmulator, getFunctions, httpsCallable } from "firebase/functions";
 
 const env = import.meta.env;
@@ -142,5 +142,10 @@ export async function call<T = unknown>(name: string, data?: unknown): Promise<T
 // Yalnızca emülatör (test) derlemesinde: uçtan uca testlerin sunucu test fonksiyonlarını
 // (testSetStats…) çağırabilmesi için. Gerçek sürümde bulunmaz.
 if (import.meta.env.VITE_FIREBASE_EMULATOR === "1" && typeof window !== "undefined") {
-  (window as unknown as { __woTest?: unknown }).__woTest = { call, uid: async () => (await currentUser()).uid };
+  (window as unknown as { __woTest?: unknown }).__woTest = {
+    call,
+    uid: async () => (await currentUser()).uid,
+    /** Oyuncunun oturduğu masa (testlerde sunucu ödemesini denemek için). */
+    activeTable: async () => (await getDoc(doc(firestore(), "users", (await currentUser()).uid))).data()?.activeTable ?? null,
+  };
 }

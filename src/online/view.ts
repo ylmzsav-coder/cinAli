@@ -13,7 +13,10 @@ export type Action =
   | { type: "open"; specs: WordSpec[] }
   | { type: "lay"; spec: WordSpec }
   | { type: "extend"; wordId: number; side: "start" | "end"; spec: WordSpec }
-  | { type: "discard"; tileId: number };
+  | { type: "discard"; tileId: number }
+  /** Word 101: işlek/açma yaptıktan sonra sırayı bitir; deste bitince pas. */
+  | { type: "endTurn" }
+  | { type: "pass" };
 
 export interface SeatInfo {
   uid: string | null;
@@ -72,11 +75,15 @@ export function rotatedState(view: PublicView, mySeat: number, myRack: Tile[]): 
     current: r(view.current),
     dealer: r(view.dealer),
     history: view.history.map((h) => rot(h)),
+    // Word 101: koltuk başına sıra sayısı
+    ...(view.turnsDone ? { turnsDone: rot(view.turnsDone) } : {}),
     lastResult: view.lastResult
       ? {
           ...view.lastResult,
           winner: view.lastResult.winner === null ? null : r(view.lastResult.winner),
           scores: rot(view.lastResult.scores),
+          ...(view.lastResult.laidPoints ? { laidPoints: rot(view.lastResult.laidPoints) } : {}),
+          ...(view.lastResult.rackPoints ? { rackPoints: rot(view.lastResult.rackPoints) } : {}),
         }
       : null,
   };

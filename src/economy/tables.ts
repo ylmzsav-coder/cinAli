@@ -1,5 +1,5 @@
 import type { BotLevel } from "../game/bot";
-import { CAYHANE_KUCUK_ENTRY, CAYHANE_KUCUK_PRIZE, CAYHANE_ORTA_ENTRY, CAYHANE_ORTA_PRIZE, CARLI_ENTRY, CARLI_PRIZE, CARLI_ORTA_ENTRY, CARLI_ORTA_PRIZE, CARLI_BUYUK_ENTRY, CARLI_BUYUK_PRIZE, TABLE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, USTA_ENTRY, USTA_PRIZE, SOSYETE_ORTA_ENTRY, SOSYETE_ORTA_PRIZE, SOSYETE_BUYUK_ENTRY, SOSYETE_BUYUK_PRIZE, OZEL_ENTRY, OZEL_PRIZE, OZEL_USTA_ENTRY, OZEL_USTA_PRIZE, OZEL_BUYUK_ENTRY, OZEL_BUYUK_PRIZE } from "./config";
+import { CAYHANE_KUCUK_ENTRY, CAYHANE_KUCUK_PRIZE, CAYHANE_ORTA_ENTRY, CAYHANE_ORTA_PRIZE, CARLI_ENTRY, CARLI_PRIZE, CARLI_ORTA_ENTRY, CARLI_ORTA_PRIZE, CARLI_BUYUK_ENTRY, CARLI_BUYUK_PRIZE, TABLE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, USTA_ENTRY, USTA_PRIZE, SOSYETE_ORTA_ENTRY, SOSYETE_ORTA_PRIZE, SOSYETE_BUYUK_ENTRY, SOSYETE_BUYUK_PRIZE, OZEL_ENTRY, OZEL_PRIZE, OZEL_USTA_ENTRY, OZEL_USTA_PRIZE, OZEL_BUYUK_ENTRY, OZEL_BUYUK_PRIZE, MATCH_STAKES, MATCH_TURN_SECONDS, DUEL_STAKES, DUEL2_STAKES, DUEL2_MIN_RATE, DUEL_TURN_SECONDS } from "./config";
 
 /** Sosyete masalarında eli açmak için gereken puan (diğer masalarda 101). */
 export const SOSYETE_OPEN_NEED = 119;
@@ -26,7 +26,13 @@ export interface TableConfig {
   chat?: boolean;
   /** Kimse bitiremezse hamlelerinin yarısını kendisi oynamayanın girişi iade edilmez (sohbetsiz Çarli için). */
   idleBurn?: boolean;
+  /** Masadaki oyun; yoksa Word Okey. */
+  game?: GameKind;
 }
+
+/** Çevrimiçi oynanan oyunlar: Word Okey, Uzay, Çiftetelli, Word 101. */
+export type GameKind = "okey" | "uzay" | "cifte" | "w101";
+export const gameOf = (t: TableConfig | undefined): GameKind => t?.game ?? "okey";
 
 /** Sosyete (profesyonel masa) giriş şartı: başarı oranı en az yüzde 76. */
 export const SOSYETE_MIN_RATE = 76;
@@ -190,12 +196,12 @@ export function privateOf(t: TableConfig): TableConfig {
  * Arkadaş da masanın başarı oranı şartını karşılamalıdır.
  */
 export function friendsAllowed(t: TableConfig | undefined): boolean {
-  return !!t && (t.id.startsWith("ozel") || [...SOSYETE_PRIVATE_TABLES, ...ROOM_PRIVATE_TABLES].some((x) => x.id === t.id));
+  return !!t && (t.id.startsWith("ozel") || (!!t.game && t.players === 2) || [...SOSYETE_PRIVATE_TABLES, ...ROOM_PRIVATE_TABLES].some((x) => x.id === t.id));
 }
 
 /** Özel masa (davet kodlu) kurulabilen türler: yalnızca arkadaşla oynanabilen masalar. */
 export function privateTableById(id: string | undefined): TableConfig | undefined {
-  const t = TABLES.find((x) => x.id === id) ?? SOSYETE_PRIVATE_TABLES.find((x) => x.id === id) ?? ROOM_PRIVATE_TABLES.find((x) => x.id === id);
+  const t = TABLES.find((x) => x.id === id) ?? SOSYETE_PRIVATE_TABLES.find((x) => x.id === id) ?? ROOM_PRIVATE_TABLES.find((x) => x.id === id) ?? MATCH_TABLES.find((x) => x.id === id) ?? DUEL_TABLES.find((x) => x.id === id);
   return friendsAllowed(t) ? t : undefined;
 }
 
@@ -214,13 +220,42 @@ export const isTextChatType = (type: string | undefined) => !!tableById(type)?.c
  */
 export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb?.id.startsWith("usta"); };
 
+/**
+ * Uzay ve Çiftetelli masaları: 4 kişilik masa (uzay100 …) ve arkadaşla oynanan
+ * 2 kişilik özel oda (uzayozel100 …, ödül giriş × 2). Başarı oranı şartı yok.
+ */
+export const MATCH_TABLES: TableConfig[] = (["uzay", "cifte"] as const).flatMap((g) =>
+  MATCH_STAKES.flatMap((x): TableConfig[] => [
+    { id: `${g}${x.entry}`, name: `${g} ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.prize, players: 4, game: g, turnSeconds: MATCH_TURN_SECONDS },
+    { id: `${g}ozel${x.entry}`, name: `${g} özel ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.entry * 2, players: 2, game: g, turnSeconds: MATCH_TURN_SECONDS },
+  ]),
+);
+/** Uzay / Çiftetelli masası: giriş ve oyuncu sayısına göre. */
+export function matchTable(game: "uzay" | "cifte", entry: number, players: 2 | 4 = 4): TableConfig | undefined {
+  return MATCH_TABLES.find((x) => x.game === game && x.entry === entry && x.players === players);
+}
+/**
+ * Word 101 masaları (2 kişilik): Masa 1 (w101_100 …) ve sohbetli, %50 şartlı Masa 2 (w101b_100 …).
+ * Rakip aranır, bulunamazsa bilgisayar oturur; arkadaşla aynı masa davet koduyla açılır.
+ */
+export const DUEL_TABLES: TableConfig[] = [
+  ...DUEL_STAKES.map((x): TableConfig => ({ id: `w101_${x.entry}`, name: `Word 101 ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.prize, players: 2, minWord: 3, game: "w101", turnSeconds: DUEL_TURN_SECONDS })),
+  ...DUEL2_STAKES.map((x): TableConfig => ({ id: `w101b_${x.entry}`, name: `Word 101 Masa 2 ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.prize, players: 2, minWord: 3, minRate: DUEL2_MIN_RATE, chat: true, game: "w101", turnSeconds: DUEL_TURN_SECONDS })),
+];
+/** Word 101 masası: giriş ve masa (1 ya da 2). */
+export function duelTable(entry: number, second = false): TableConfig | undefined {
+  return DUEL_TABLES.find((x) => x.entry === entry && x.id.startsWith(second ? "w101b_" : "w101_"));
+}
+/** Yeni oturulabilen (rastgele eşleşmeli) masalar: Word Okey masaları, 4 kişilik oyun masaları ve Word 101. */
+export const joinableTableById = (id: string | undefined) => TABLES.find((x) => x.id === id) ?? MATCH_TABLES.find((x) => x.id === id && x.players === 4) ?? DUEL_TABLES.find((x) => x.id === id);
+
 /** Eski masalar: yalnızca önceki sürümde başlamış oyunların ödemesi için. */
 const LEGACY_TABLES: TableConfig[] = [
   { id: "sampiyon", name: "Şampiyon", entry: 10_000, hands: 5, level: "zor" },
 ];
 
 export function tableById(id: string | undefined): TableConfig | undefined {
-  return TABLES.find((t) => t.id === id) ?? SOSYETE_PRIVATE_TABLES.find((t) => t.id === id) ?? ROOM_PRIVATE_TABLES.find((t) => t.id === id) ?? LEGACY_TABLES.find((t) => t.id === id);
+  return TABLES.find((t) => t.id === id) ?? SOSYETE_PRIVATE_TABLES.find((t) => t.id === id) ?? ROOM_PRIVATE_TABLES.find((t) => t.id === id) ?? MATCH_TABLES.find((t) => t.id === id) ?? DUEL_TABLES.find((t) => t.id === id) ?? LEGACY_TABLES.find((t) => t.id === id);
 }
 
 /** Birinciye ödenen tutar. */
@@ -265,4 +300,4 @@ export function friendTableForRate(rate: number): TableConfig {
 export const GAME_REQUEST_GAMES = ["okey", "w101", "uzay", "cifte"] as const;
 export type GameRequestGame = (typeof GAME_REQUEST_GAMES)[number];
 /** Çevrimiçi masası olan oyunlar (diğerleri bilgisayara karşı oynanır; istek "yakında"). */
-export const ONLINE_GAMES: readonly GameRequestGame[] = ["okey"];
+export const ONLINE_GAMES: readonly GameRequestGame[] = ["okey", "w101", "uzay", "cifte"];

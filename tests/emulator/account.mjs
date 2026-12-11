@@ -37,6 +37,10 @@ for (const type of ["caylak", "carli", "usta"]) {
 }
 const pt = await A.call("createPrivateTable", { type: "ozel2", lang: "tr", name: "Ali" });
 
+// Oyun daveti yalnızca aynı seviyedeki (başarı oranı kategorisi) arkadaşa: Ali Sosyete (%90), Bea Çayhane (%0)
+check("farklı seviyedeki arkadaşa davet gitmez", (await errCode(A.call("inviteFriend", { tableId: pt.tableId, friendUid: B.uid }))) === "tierMismatch");
+await B.call("testSetStats", { played: 10, won: 8 });
+check("arkadaş listesinde seviye için başarı oranı ve kendi oranı", (await A.call("friendsStatus")).friends.find((f) => f.uid === B.uid)?.rate === 80 && (await A.call("friendsStatus")).myRate === 90);
 // Oyun davetleri kapalı
 await B.call("heartbeat", { name: "Bea", invites: false });
 check("davetleri kapalı oyuncu davet edilemez", (await errCode(A.call("inviteFriend", { tableId: pt.tableId, friendUid: B.uid }))) === "invitesOff");

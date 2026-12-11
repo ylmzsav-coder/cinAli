@@ -24,7 +24,7 @@ import { chatTermsAccepted } from "../terms";
 import { KumbaraIcon } from "./Kumbara";
 import { DiceIcon } from "./Dice";
 import { Chips } from "./Chips";
-import { type GameRequestGame, type TableConfig, privateOf, rateTier, tableById, winnerPrize } from "../economy/tables";
+import { type GameRequestGame, type TableConfig, duelTable, privateOf, rateTier, tableById, winnerPrize } from "../economy/tables";
 import { RateRing, tierName } from "./RateRing";
 import { TeapotIcon } from "./Teapot";
 import { UzayIcon } from "../uzay/art";
@@ -34,6 +34,7 @@ import { CLOUD } from "../online/cloud";
 import { duelsMyTurnCount } from "../duelNotify";
 import { type FriendStatus, type TableInvite, blockPlayer, declineInvite, friendsStatus } from "../online/social";
 import { Avatar, MyStatsModal } from "./Profile";
+import { tableLabel } from "./tableLabel";
 import { TopHatIcon } from "./TopHat";
 import { MicIcon } from "./MicIcon";
 import { LeaderButtons, type LeaderKind, LeadersModal } from "./Leaders";
@@ -313,12 +314,12 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <h3>{t("inviteTitle")}</h3>
                 {/* Hangi odaya davet edildiği: Teke Tek Oda (giriş ve ödülüyle) */}
                 <div className="invite-room ozel">
-                  {invite.type.startsWith("ozel") ? `🚘 ${t("inviteToOzel")}` : t("inviteToTable", { table: t(`table_${invite.type}` as "table_caylak") })}
+                  {invite.type.startsWith("ozel") ? `🚘 ${t("inviteToOzel")}` : t("inviteToTable", { table: tableLabel(invite.type) })}
                   {tableById(invite.type) && (
                     <small>{t("entry")} <Chips amount={tableById(invite.type)!.entry} /> → {t("toWinner")} <Chips amount={winnerPrize(tableById(invite.type)!)} /></small>
                   )}
                 </div>
-                <p className="invite-text">{t("inviteWaiting", { name: invite.name, table: invite.type.startsWith("ozel") ? t("ozelShort") : t(`table_${invite.type}` as "table_caylak") })}</p>
+                <p className="invite-text">{t("inviteWaiting", { name: invite.name, table: invite.type.startsWith("ozel") ? t("ozelShort") : tableLabel(invite.type) })}</p>
                 <div className="modal-actions">
                   <button type="button" className="primary" onClick={() => { const c = invite.code; setInvite(null); onJoinInvite(c); }}>✅ {t("inviteAccept")}</button>
                   <button type="button" className="danger" onClick={() => { void declineInvite(invite.tableId); setInvite(null); }}>✖ {t("decline")}</button>
@@ -471,7 +472,9 @@ const DUEL_INTRO_KEY = "wordokey.duelIntroHide";
 
 /** Düello odasında son seçilen masa (giriş ücreti). */
 const DUEL_STAKE_KEY = "wordokey.duelStake";
-export function DuelSetup({ settings, onStart, onBack, second }: { settings: Settings; onStart: (s: Settings, entry: number) => void; onBack: () => void; /** Word 101 Masa 2 (yüksek girişli, %50 şartlı) */ second?: boolean }) {
+export function DuelSetup({ settings, onStart, onBack, second, onOnline }: { settings: Settings; onStart: (s: Settings, entry: number) => void; onBack: () => void; /** Word 101 Masa 2 (yüksek girişli, %50 şartlı) */ second?: boolean;
+  /** Çevrimiçi: Otur rakip arar (bulunamazsa bilgisayar), Arkadaşla oyna davet kodlu masa açar. */
+  onOnline?: (kind: "public" | "create", table: TableConfig) => void }) {
   const STAKES = second ? DUEL2_STAKES : DUEL_STAKES;
   const stakeKey = second ? `${DUEL_STAKE_KEY}2` : DUEL_STAKE_KEY;
   const [entry, setEntry] = useState(() => { try { const v = Number(localStorage.getItem(stakeKey)); return STAKES.some((x) => x.entry === v) ? v : STAKES[0].entry; } catch { return STAKES[0].entry; } });
@@ -505,8 +508,10 @@ export function DuelSetup({ settings, onStart, onBack, second }: { settings: Set
                 </button>
               ))}
             </div>
-            {/* Otur: çevrimiçi eşleşme açılana kadar bilgisayara karşı başlar */}
-            <SitFriendChoices onSit={() => onStart(settings, entry)} onFriend={() => setFriendWait(true)} note={t(second ? "sosyeteFriendNote" : "friendRoomNote")} />
+            {/* Otur: sunucu açıkken çevrimiçi rakip aranır (bulunamazsa bilgisayar), değilse cihazda bilgisayara karşı */}
+            <SitFriendChoices
+              onSit={() => { const tb = onOnline && duelTable(entry, second); if (onOnline && tb) onOnline("public", tb); else onStart(settings, entry); }}
+              onFriend={() => { const tb = onOnline && duelTable(entry, second); if (onOnline && tb) onOnline("create", tb); else setFriendWait(true); }} note={t(second ? "sosyeteFriendNote" : "friendRoomNote")} />
             <LobbyRulesLink onOpen={() => setIntro(true)} />
             {st.played > 0 && <p className="duel-record">📊 {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}
           </div>

@@ -810,11 +810,11 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       return;
     }
     if (state.turnPlays) {
-      void act(() => duelEndTurn(state), { type: "drawDeck" }, undefined, "drop");
+      void act(() => duelEndTurn(state), { type: "endTurn" }, undefined, "drop");
       return;
     }
     if (!confirm(t("duelPassAsk"))) return;
-    void act(() => duelPass(state), { type: "drawDeck" }, undefined, "drop");
+    void act(() => duelPass(state), { type: "pass" }, undefined, "drop");
   };
   const drawDeck = () => void act(() => (state.duel ? duelDraw(state) : drawFromDeck(state)), { type: "drawDeck" }, undefined, "drop");
   const drawTake = () => void act(() => (state.duel ? duelTake(state) : drawFromDiscard(state)), { type: "drawDiscard" }, undefined, "drop");

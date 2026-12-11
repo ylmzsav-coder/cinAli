@@ -4,7 +4,7 @@ import { type FriendStatus, friendsStatus, inviteFriend, sendFriendRequest, bloc
 import { Avatar } from "./Profile";
 import { sendGiftTo, tableGifts } from "../online/gifts";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { friendsAllowed, isChatType, isTextChatType, isVoiceType, tableById, turnSecondsFor, winnerPrize, type TableConfig } from "../economy/tables";
+import { gameOf, friendsAllowed, isChatType, isTextChatType, isVoiceType, tableById, turnSecondsFor, winnerPrize, type TableConfig } from "../economy/tables";
 import { isAdult } from "../age";
 import type { Dictionary } from "../game/dictionary";
 import { setGameLang, type LangCode } from "../game/lang";
@@ -16,6 +16,13 @@ import { rotatedState, type Action, type PublicView, type SeatInfo } from "../on
 import { type Settings } from "../storage";
 import { Game, type ChatChannel, type PlayerMenu, type RemoteControl } from "./Game";
 import { useVoice } from "../online/voice";
+import { MatchGame } from "./MatchGame";
+import { UZAY } from "./Uzay";
+import { CIFTE } from "./Cifte";
+import { rotatedMatch, type MatchView } from "../match/rules";
+import { tableLabel as labelOf } from "./tableLabel";
+const tableLabel = (cfg: TableConfig) => labelOf(cfg.id);
+
 
 /** Susturulan oyuncular cihazda hatırlanır (tüm masalarda geçerli). */
 const MUTED_KEY = "cinali.muted";
@@ -163,6 +170,9 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
   // Masanın dilinin sözlüğü (istemci tarafı ön kontrol için)
   useEffect(() => {
     if (!doc_) return;
+    // Sözlük Word Okey ve Word 101 için gerekir (Uzay ve Çiftetelli'de kelime yok)
+    const g = gameOf(tableById(doc_.type));
+    if (g === "uzay" || g === "cifte") return;
     setGameLang(doc_.lang);
     loadDictionary(doc_.lang).then(setDict, () => setError(t("dictError")));
   }, [doc_?.lang]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -336,7 +346,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
     return (
       <div className="page menu">
         <h1>{t("waitingTitle")}</h1>
-        <p className="muted">{t("tableTitle", { name: t(`table_${cfg.id}` as "table_caylak") })}</p>
+        <p className="muted">{t("tableTitle", { name: tableLabel(cfg) })}</p>
         <div className="waiting-seats">
           {seats.map((s, i) => (
             s ? <div key={i} className="waiting-seat taken">{s.name}</div>
@@ -363,6 +373,29 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
   if (doc_.status === "abandoned") {
     onDone();
     return null;
+  }
+
+  // Uzay ve Çiftetelli: çek-at masası
+  const game = gameOf(cfg);
+  if (game === "uzay" || game === "cifte") {
+    if (!doc_.view || !rack || !tableId) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
+    const mv = JSON.parse(doc_.view) as MatchView;
+    const seed = [...tableId].reduce((a, c) => (a * 31 + c.charCodeAt(0)) % 1_000_000, 7);
+    return (
+      <MatchGame variant={game === "uzay" ? UZAY : CIFTE} settings={settings} onBack={onExit} onShop={onExit}
+        online={{
+          state: rotatedMatch(mv, rack.seat, rack.rack as never, seed),
+          deadline: doc_.deadline,
+          entry: cfg.entry,
+          prize: winnerPrize(cfg),
+          payout: doc_.payouts?.[uid],
+          send: (action) => call("act", { tableId, action }),
+          timeout: () => call("claimTimeout", { tableId }),
+          leave: () => void leave(),
+          done: onDone,
+          again: onAgain && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined,
+        }} />
+    );
   }
 
   if (!doc_.view || !rack || !dict || !remote) return <div className="page"><p className="muted">{t("loadingDict")}</p></div>;
@@ -399,7 +432,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain }
       onNewGame={onDone}
       onContinue={onAgain && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined}
       onLeave={doc_.status === "playing" ? leave : undefined}
-      tableName={t(`table_${cfg.id}` as "table_caylak")} tableId={cfg.id} prize={winnerPrize(cfg)}
+      tableName={tableLabel(cfg)} tableId={cfg.id} prize={winnerPrize(cfg)}
       payout={doc_.payouts?.[uid]}
       idleStreak={isChatType(doc_.type) ? doc_.seats.find((x) => x.uid === uid)?.autoStreak ?? 0 : 0}
     />

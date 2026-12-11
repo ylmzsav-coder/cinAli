@@ -6,7 +6,6 @@ import { MatchGame, type Home, type Variant } from "./MatchGame";
 import { SymTile } from "./Uzay";
 import { CSYMBOLS, FIGS, TARGET, type CfState, type CfTile, type CSym, autoStep, botStep, discardCifte, drawCifte, takeCifte, newCifte, pairCount, VERSION } from "../cifte/engine";
 import { UzayIcon } from "../uzay/art";
-import type { Settings } from "../storage";
 
 const JOKER = "bulb";
 const order = (x: CfTile) => CSYMBOLS.indexOf(x.fig as CSym);
@@ -69,6 +68,6 @@ export const CIFTE: Variant = {
   home: CIFTE_HOME,
 };
 
-export function Cifte(p: { settings: Settings; onBack: () => void; onShop: () => void }) {
+export function Cifte(p: Omit<Parameters<typeof MatchGame>[0], "variant">) {
   return <MatchGame variant={CIFTE} {...p} />;
 }

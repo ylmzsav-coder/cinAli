@@ -10,61 +10,25 @@
  * Firestore iç içe dizileri desteklemediği için oyun durumu ve görünüm JSON
  * metni olarak saklanır.
  */
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { FieldValue, type Transaction } from "firebase-admin/firestore";
 import { onCall } from "firebase-functions/v2/https";
-import { BotLevel, botStep } from "../../src/game/bot";
-import { Dictionary } from "../../src/game/dictionary";
-import {
-  GameError,
-  GameState,
-  RULES,
-  dealHand,
-  discardTile,
-  drawFromDeck,
-  drawFromDiscard,
-  extendWord,
-  layWord,
-  newGame,
-  openHand,
-  timeoutMove,
-  gameWinners,
-  colorWinsOf,
-} from "../../src/game/engine";
-import { LANGS, LangCode, setGameLang } from "../../src/game/lang";
+import { LANGS, LangCode } from "../../src/game/lang";
 import { assertNotBanned } from "./admin";
 import { blockedWithAny } from "./blocks";
-import { TABLES, TableConfig, idleRefundDenied, isChatType, privateTableById, turnSecondsFor, gameOutcome, noWinnerGame, payout, rateAllows, rateTooHigh, ratePercent, tableById } from "../../src/economy/tables";
+import { TableConfig, idleRefundDenied, isChatType, joinableTableById, privateTableById, rateAllows, rateTooHigh, ratePercent, tableById } from "../../src/economy/tables";
 import { IS_EMULATOR, WalletDoc, applyTx, db, fail, uidOf, walletRef } from "./common";
 import { cleanName } from "./profanity";
-import { publicView, type Action, type PublicView, type SeatInfo } from "../../src/online/view";
+import { type PublicView, type SeatInfo } from "../../src/online/view";
+import { gameFor } from "./games";
 
 /** Masanın başlamadan önce oyuncu beklediği süre. */
 export const WAIT_MS = 8_000;
 /** İki kişilik masada rastgele eşleşme: çevrimiçi rakip için bekleme süresi. */
 export const TWO_WAIT_MS = 60_000;
-/** Hamle süresi (sunucu tarafı; istemcideki çerçeveyle aynı). */
-/** Varsayılan hamle süresi (ms); masaya göre: turnSecondsFor. */
-export const TURN_MS = 60_000;
 /** Ağ gecikmesi için ek süre. */
 const GRACE_MS = 1_500;
-/** El bittikten sonra sonraki ele geçmeden önce sonuç ekranı süresi. */
-const HAND_BREAK_MS = 12_000;
 /** Boşalan koltuğun izleyicilere açık kaldığı süre. */
 const BOT_NAMES = ["Bot Ada", "Bot Deniz", "Bot Kaan", "Bot Ece", "Bot Arda", "Bot Lale"];
-
-// ---- Sözlükler (sıcak örnekte bir kez yüklenir) -------------------------
-const dicts = new Map<LangCode, Dictionary>();
-function dictFor(code: LangCode): Dictionary {
-  let d = dicts.get(code);
-  if (!d) {
-    const text = readFileSync(join(__dirname, "dict", `${code}.txt`), "utf-8");
-    d = Dictionary.fromText(text, LANGS[code]);
-    dicts.set(code, d);
-  }
-  return d;
-}
 
 // ---- Veri tipleri -------------------------------------------------------
 export interface TableDoc {
@@ -108,7 +72,7 @@ function privateConfig(type: unknown): TableConfig {
 }
 /** Yeni oturma: yalnızca güncel masa türleri (kaldırılan türlere yeni oyun açılmaz). */
 function joinableConfig(type: unknown): TableConfig {
-  const c = TABLES.find((t) => t.id === type);
+  const c = joinableTableById(type as string);
   if (!c) fail("badRequest", {}, "invalid-argument");
   return c;
 }
@@ -129,39 +93,16 @@ function langOf(v: unknown): LangCode {
   return fail("badRequest", {}, "invalid-argument");
 }
 
-/** Motor hatasını istemciye çevrilebilir hata olarak iletir. */
-function engine<T>(fn: () => T): T {
-  try {
-    return fn();
-  } catch (e) {
-    if (e instanceof GameError) fail(e.code, e.params);
-    throw e;
-  }
-}
-
 // ---- Oyun ilerletme -----------------------------------------------------
 /** Sıra insana gelene (veya el/oyun bitene) kadar botları oynatır. */
-function runBots(state: GameState, level: BotLevel): GameState {
-  const dict = dictFor(state.lang);
-  let guard = 0;
-  while ((state.phase === "draw" || state.phase === "play") && state.players[state.current].isBot) {
-    // Bilgisayar hamlesinde beklenmedik bir hata olursa masa takılmasın: süre dolmuş gibi oynanır
-    try {
-      state = botStep(dict, state, level);
-    } catch (e) {
-      console.error("botStep", e);
-      state = timeoutMove(state);
-    }
-    if (++guard > 400) break;
-  }
-  return state;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type GameState = any;
+function runBots(state: GameState, cfg: TableConfig): GameState {
+  return gameFor(cfg).runBots(state, cfg);
 }
 
 function deadlineFor(state: GameState, now: number, cfg: TableConfig): number | null {
-  if (state.phase === "handOver") return now + HAND_BREAK_MS;
-  // Hamle süresi: bütün masalarda 60 sn
-  if (state.phase === "draw" || state.phase === "play") return now + turnSecondsFor(cfg) * 1000;
-  return null;
+  return gameFor(cfg).deadline(state, now, cfg);
 }
 
 /** Oyuncu hamlelerinin yarısından azını kendisi yaptı mı (geri kalanı süre dolumuyla otomatik). */
@@ -170,8 +111,9 @@ function idleSeat(seat: SeatInfo): boolean {
 }
 /** Sırası süre dolumuyla otomatik oynanan insan oyuncunun sayacını artırır. */
 function countAuto(table: TableDoc, state: GameState) {
-  const i = state.current;
-  if ((state.phase === "draw" || state.phase === "play") && table.seats[i]?.uid && !table.seats[i].bot) {
+  const G = gameFor(configFor(table.type));
+  const i = G.current(state);
+  if (G.awaiting(state) && table.seats[i]?.uid && !table.seats[i].bot) {
     table.seats = table.seats.map((x, k) => (k === i ? { ...x, auto: (x.auto ?? 0) + 1, autoStreak: (x.autoStreak ?? 0) + 1 } : x));
   }
 }
@@ -183,7 +125,8 @@ async function settle(t: Transaction, table: TableDoc, state: GameState, wallets
   // Kimse bitiremedi: kaybeden yok, giriş ücreti kesintisiz iade.
   // Sohbetli odalarda (Sosyete, Fifty Cent) hamlelerinin en az yarısını kendisi yapmayan (çoğu süre
   // dolunca otomatik oynanan) oyuncunun girişi iade edilmez: çipi yanar.
-  if (noWinnerGame(state)) {
+  const G = gameFor(cfg);
+  if (G.noWinner(state)) {
     const chat = isChatType(table.type);
     table.seats.forEach((seat) => {
       if (!seat.uid) return;
@@ -199,7 +142,7 @@ async function settle(t: Transaction, table: TableDoc, state: GameState, wallets
   }
   table.seats.forEach((seat, i) => {
     if (!seat.uid) return;
-    const amount = payout(cfg, gameWinners(state), i, colorWinsOf(state, i));
+    const amount = G.payout(cfg, state, i);
     payouts[seat.uid] = amount;
     const w = wallets.get(seat.uid);
     if (amount > 0 && w) wallets.set(seat.uid, applyTx(t, seat.uid, w, amount, "masa-odul", cfg.id));
@@ -213,17 +156,17 @@ async function settle(t: Transaction, table: TableDoc, state: GameState, wallets
  */
 async function persist(t: Transaction, id: string, table: TableDoc, state: GameState, wallets: Map<string, WalletDoc>) {
   const now = Date.now();
+  const G = gameFor(configFor(table.type));
   const next: TableDoc = { ...table, version: table.version + 1, deadline: deadlineFor(state, now, configFor(table.type)) };
-  if (state.phase === "gameOver" && table.status === "playing") {
+  if (G.over(state) && table.status === "playing") {
     next.status = "finished";
     next.payouts = await settle(t, table, state, wallets);
     // Başarı oranı: ilk bitiren kazanır, diğerleri kaybeder; kimse bitiremediyse sayılmaz
-    const winners = gameWinners(state);
     for (const uid of table.uids) {
       const seat = table.seats.findIndex((s) => s.uid === uid);
-      const outcome = seat >= 0 ? gameOutcome(state, winners, seat) : null;
+      const outcome = seat >= 0 ? G.outcome(state, seat) : null;
       // Toplam kazanılan çip: masadan kazanılan ödül (kimse bitiremeyince yapılan iade sayılmaz)
-      const won = !noWinnerGame(state) ? next.payouts?.[uid] ?? 0 : 0;
+      const won = !G.noWinner(state) ? next.payouts?.[uid] ?? 0 : 0;
       t.set(userRef(uid), {
         activeTable: null,
         ...(outcome ? { gamesPlayed: FieldValue.increment(1), ...(outcome === "won" ? { gamesWon: FieldValue.increment(1) } : {}) } : {}),
@@ -231,11 +174,11 @@ async function persist(t: Transaction, id: string, table: TableDoc, state: GameS
       }, { merge: true });
     }
   }
-  next.view = JSON.stringify(publicView(state, next.seats));
+  next.view = JSON.stringify(G.view(state, next.seats));
   t.set(tableRef(id), next);
   t.set(stateRef(id), { json: JSON.stringify(state) });
   table.seats.forEach((seat, i) => {
-    if (seat.uid) t.set(handRef(id, seat.uid), { seat: i, rack: state.players[i].rack, version: next.version });
+    if (seat.uid) t.set(handRef(id, seat.uid), { seat: i, rack: G.rack(state, i), version: next.version });
   });
 }
 
@@ -262,9 +205,8 @@ function startGame(table: TableDoc, seed: number): { table: TableDoc; state: Gam
   const cfg = configFor(table.type);
   const size = cfg.players ?? 4;
   while (seats.length < size) seats.push({ uid: null, name: BOT_NAMES[b++ % BOT_NAMES.length], bot: true });
-  setGameLang(table.lang);
-  let state = newGame(seats.map((s) => s.name), seats.map((s) => s.bot), cfg.hands, seed, cfg.minWord, cfg.openNeed);
-  state = runBots(state, cfg.level);
+  let state = gameFor(cfg).create(seats, cfg, seed, table.lang);
+  state = runBots(state, cfg);
   return { table: { ...table, seats, status: "playing" }, state };
 }
 
@@ -450,32 +392,21 @@ export const startTable = onCall(async (req) => {
 export const act = onCall(async (req) => {
   const uid = uidOf(req);
   const id = String(req.data?.tableId ?? "");
-  const action = req.data?.action as Action;
+  const action = req.data?.action as unknown;
   return db.runTransaction(async (t) => {
     const { table, state } = await load(t, id);
     if (table.status !== "playing" || !state) fail("notNow");
     const seat = table.seats.findIndex((s) => s.uid === uid);
     if (seat < 0) fail("notAtTable", {}, "permission-denied");
-    if (state.current !== seat) fail("notYourTurn");
     const cfg = configFor(table.type);
-    setGameLang(state.lang);
-    const dict = dictFor(state.lang);
-
-    let next = engine(() => {
-      switch (action?.type) {
-        case "drawDeck": return drawFromDeck(state);
-        case "drawDiscard": return drawFromDiscard(state);
-        case "open": return openHand(dict, state, action.specs);
-        case "lay": return layWord(dict, state, action.spec);
-        case "extend": return extendWord(dict, state, action.wordId, action.side, action.spec);
-        case "discard": return discardTile(state, action.tileId);
-        default: return fail("badRequest", {}, "invalid-argument");
-      }
-    });
+    const G = gameFor(cfg);
+    if (G.current(state) !== seat) fail("notYourTurn");
+    const done = G.act(state, action);
+    let next = done.next;
     // Oyuncu sırasını kendi eliyle tamamladı (taş attı): sohbetli odada iade oranına sayılır
-    if (action?.type === "discard") table.seats = table.seats.map((x, i) => (i === seat ? { ...x, manual: (x.manual ?? 0) + 1, autoStreak: 0 } : x));
-    next = runBots(next, cfg.level);
-    const wallets = next.phase === "gameOver" ? await walletsOf(t, table.uids) : new Map();
+    if (done.manual) table.seats = table.seats.map((x, i) => (i === seat ? { ...x, manual: (x.manual ?? 0) + 1, autoStreak: 0 } : x));
+    next = runBots(next, cfg);
+    const wallets = G.over(next) ? await walletsOf(t, table.uids) : new Map();
     await persist(t, id, table, next, wallets);
     return { ok: true };
   });
@@ -493,18 +424,16 @@ export const claimTimeout = onCall(async (req) => {
     if (!table.uids.includes(uid)) fail("notAtTable", {}, "permission-denied");
     if (table.status !== "playing" || !state) return { ok: false };
     const cfg = configFor(table.type);
-    setGameLang(state.lang);
+    const G = gameFor(cfg);
     const now = Date.now();
     if (!table.deadline) return { ok: false };
     if (now + 250 < table.deadline + GRACE_MS) return { ok: false };
-    let next: GameState;
-    if (state.phase === "handOver") next = dealHand(state);
-    else if (state.phase === "draw" || state.phase === "play") {
-      countAuto(table, state);
-      next = timeoutMove(state);
-    } else return { ok: false };
-    next = runBots(next, cfg.level);
-    const wallets = next.phase === "gameOver" ? await walletsOf(t, table.uids) : new Map();
+    const done = G.timeout(state);
+    if (!done) return { ok: false };
+    if (done.auto) countAuto(table, state);
+    let next = done.next;
+    next = runBots(next, cfg);
+    const wallets = G.over(next) ? await walletsOf(t, table.uids) : new Map();
     await persist(t, id, table, next, wallets);
     return { ok: true };
   });
@@ -522,32 +451,30 @@ export const testRunTimeouts = onCall(async (req) => {
     const { table, state } = await load(t, id);
     if (!table.uids.includes(uid)) fail("notAtTable", {}, "permission-denied");
     if (table.status !== "playing" || !state) return { ok: false };
-    setGameLang(state.lang);
+    const G = gameFor(configFor(table.type));
     let next = state;
     // İsteğe bağlı: önce masadaki insanların "manual" sayıda sırası elle oynanmış sayılır
     const manualTurns = Math.max(0, Math.floor(Number(req.data?.manualFor?.turns ?? 0)));
     const manualUid = String(req.data?.manualFor?.uid ?? "");
     // İsteğe bağlı: yalnızca bu kadar sıra oynatılır (uyarı testi için oyunu bitirmeden)
     const limit = req.data?.winnerUid ? 0 : Math.max(0, Math.floor(Number(req.data?.turns ?? 0))) || Infinity;
-    for (let guard = 0, n = 0; next.phase !== "gameOver" && guard < 2000 && n < limit; guard++, n++) {
-      if (next.phase === "handOver") { next = dealHand(next); continue; }
-      const seat = table.seats[next.current];
+    for (let guard = 0, n = 0; !G.over(next) && guard < 2000 && n < limit; guard++, n++) {
+      if (!G.awaiting(next)) { const d = G.timeout(next); if (!d) break; next = d.next; continue; }
+      const seat = table.seats[G.current(next)];
       const counted = table.seats.find((x) => x.uid === manualUid);
       if (seat?.uid === manualUid && (counted?.manual ?? 0) < manualTurns) {
         table.seats = table.seats.map((x) => (x.uid === manualUid ? { ...x, manual: (x.manual ?? 0) + 1, autoStreak: 0 } : x));
       } else countAuto(table, next);
-      next = timeoutMove(next);
+      const d = G.timeout(next);
+      if (!d) break;
+      next = d.next;
     }
     // İsteğe bağlı: oyunu bu oyuncu ıstakasını bitirmiş gibi kazanır (ödeme ve kayıt testleri)
     const winSeat = table.seats.findIndex((x) => x.uid === String(req.data?.winnerUid ?? "-"));
-    if (winSeat >= 0 && next.phase !== "gameOver") {
-      const scores = next.players.map((_, i) => (i === winSeat ? 100 : 0));
-      const result = { winner: winSeat, colorWin: null, scores, reason: "finished" as const };
-      next = { ...next, phase: "gameOver", lastResult: result, results: [...(next.results ?? []), result], history: [...next.history, scores] };
-    }
+    if (winSeat >= 0 && !G.over(next)) next = G.testWin(next, winSeat);
     const wallets = await walletsOf(t, table.uids);
     await persist(t, id, table, next, wallets);
-    return { ok: true, reason: next.lastResult?.reason ?? null };
+    return { ok: true, reason: next.lastResult?.reason ?? (G.over(next) && G.noWinner(next) ? "deckEmpty" : null) };
   });
 });
 
@@ -558,12 +485,13 @@ export const nextHand = onCall(async (req) => {
   return db.runTransaction(async (t) => {
     const { table, state } = await load(t, id);
     if (!table.uids.includes(uid)) fail("notAtTable", {}, "permission-denied");
-    if (table.status !== "playing" || !state || state.phase !== "handOver") return { ok: false };
+    if (table.status !== "playing" || !state) return { ok: false };
     // Tek gerçek oyunculu masada beklemeye gerek yok; çok oyunculuda süre dolunca dağıtılır.
     if (table.uids.length > 1) return { ok: false };
     const cfg = configFor(table.type);
-    setGameLang(state.lang);
-    const next = runBots(dealHand(state), cfg.level);
+    const dealt = gameFor(cfg).nextHand?.(state);
+    if (!dealt) return { ok: false };
+    const next = runBots(dealt, cfg);
     await persist(t, id, table, next, new Map());
     return { ok: true };
   });
@@ -584,7 +512,7 @@ export const leaveTable = onCall(async (req) => {
     if (seat < 0) return { ok: true };
     const seats = table.seats.map((s, i) => (i === seat ? { uid: null, name: s.name, bot: true } : s));
     // Oyun sürerken masadan kalkan oyuncu yenilmiş sayılır (başarı oranına işlenir)
-    if (table.status === "playing" && state && state.phase !== "gameOver") t.set(userRef(uid), { gamesPlayed: FieldValue.increment(1) }, { merge: true });
+    if (table.status === "playing" && state && gameFor(configFor(table.type)).rated && !gameFor(configFor(table.type)).over(state)) t.set(userRef(uid), { gamesPlayed: FieldValue.increment(1) }, { merge: true });
     if (table.status === "waiting") {
       // Başlamamış masadan kalkan oyuncuya giriş ücreti iade edilir.
       // Misafir ücret ödemediği için iade yok
@@ -599,9 +527,8 @@ export const leaveTable = onCall(async (req) => {
       return { ok: true };
     }
     const cfg = configFor(table.type);
-    setGameLang(state.lang);
-    state.players[seat].isBot = true;
-    const next = runBots(state, cfg.level);
+    gameFor(cfg).setBot(state, seat);
+    const next = runBots(state, cfg);
     await persist(t, id, { ...table, seats, uids }, next, others);
     return { ok: true };
   });

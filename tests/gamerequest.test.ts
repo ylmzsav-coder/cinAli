@@ -18,8 +18,8 @@ describe("oyun isteği", () => {
     expect(friendTableForRate(60).id).toBe("ozel2");
     expect(friendTableForRate(90).id).toBe("ustaozel");
   });
-  it("4 oyun listelenir; çevrimiçi masası olan Word Okey", () => {
+  it("4 oyun listelenir; çevrimiçi masası olanlar", () => {
     expect(GAME_REQUEST_GAMES).toEqual(["okey", "w101", "uzay", "cifte"]);
-    expect(ONLINE_GAMES).toEqual(["okey"]);
+    expect(ONLINE_GAMES).toEqual(["okey", "w101", "uzay", "cifte"]);
   });
 });

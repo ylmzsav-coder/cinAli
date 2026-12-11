@@ -5,7 +5,6 @@
 import { MatchGame, RACK_SLOTS, type Home, type TileProps, type Variant } from "./MatchGame";
 import { SYMBOLS, symName, TARGET, type Sym, type UState, type UTile, autoStep, botStep, discardUzay, distinctCount, newUzay, VERSION } from "../uzay/engine";
 import { SymArt, UzayIcon } from "../uzay/art";
-import type { Settings } from "../storage";
 import { uiLang } from "../i18n";
 
 export function SymTile({ tile, selected, onClick, small, paired, extra, onPointerDown }: TileProps) {
@@ -78,6 +77,6 @@ export const UZAY: Variant = {
   home: UZAY_HOME,
 };
 
-export function Uzay(p: { settings: Settings; onBack: () => void; onShop: () => void }) {
+export function Uzay(p: Omit<Parameters<typeof MatchGame>[0], "variant">) {
   return <MatchGame variant={UZAY} {...p} />;
 }

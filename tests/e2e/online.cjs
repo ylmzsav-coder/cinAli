@@ -60,7 +60,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   const browser = await chromium.launch({ args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"] });
   // CI'da iki parça aynı anda çalışır: ONLINE_PART=1 (sohbet, masalar, davet, hediye), 2 (masadan ayrılma, liderlik, Kök Değeri); boşsa hepsi
   const OP = process.env.ONLINE_PART || "";
-  if (OP !== "2") {
+  if (OP === "" || OP === "1") {
   console.log("\n== Çevrimiçi: Sosyete 4 kişilik masada sesli sohbet (mikrofonu açan herkes herkesle konuşur)");
   {
     const P = [await player(browser, "Sinan"), await player(browser, "Sevgi"), await player(browser, "Selma")];
@@ -281,6 +281,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   console.log("\n== Çevrimiçi: gelen davette Kabul et / Reddet / Engelle");
   const G = await player(browser, "Gül"), H = await player(browser, "Hakan");
   const hUid = await H.evaluate(() => window.__woTest.uid());
+  // Davet yalnızca aynı seviyedeki arkadaşa: Hakan da Sosyete seviyesinde
+  await H.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
   await G.evaluate(async (h) => {
     await window.__woTest.call("testSetStats", { played: 10, won: 9 }); // Fifty Cent özel masası için oran %50+
     await window.__woTest.call("sendFriendRequest", { targetUid: h });
@@ -334,7 +336,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
 
   }
 
-  if (OP !== "1") {
+  if (OP === "" || OP === "2") {
   // Oyun bitince biri masadan ayrılır, diğeri devam eder: dört masa türünde de aynı düzen
   {
     const tableOf = async (p) => {
@@ -444,6 +446,117 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     for (const p of [A, B]) await p.context().close();
   }
 
+  }
+
+  if (OP === "" || OP === "3") {
+  // ---- Uzay ve Çiftetelli: çevrimiçi masa (iki gerçek oyuncu) ----
+  for (const [hub, nm, code0] of [[".uzay-duel-row", "Uzay", "uzay"], [".ciftetelli-hub", "Çiftetelli", "cifte"]]) {
+    console.log(`\n== Çevrimiçi: ${nm} arkadaşla oyna (2 kişilik özel oda) ve 4 kişilik masa`);
+    const U = await player(browser, "Umut"), V = await player(browser, "Vildan");
+    const openGame = async (p) => {
+      await p.locator(hub).tap(); await W(p, 400);
+      await p.locator(".duel-intro-ok").waitFor({ timeout: 3000 }).catch(() => {});
+      if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
+    };
+    await openGame(U);
+    await U.locator(".room-stake button").first().tap();
+    await U.locator(".sosyete-friend").tap();
+    const gotCode = await until(async () => /^[A-Z0-9]{6}$/.test((await U.locator(".invite-code").innerText()).trim()));
+    const code = gotCode ? (await U.locator(".invite-code").innerText()).trim() : "";
+    check(`${nm}: Arkadaşla oyna çevrimiçi özel oda açtı, davet kodu göründü`, gotCode, code);
+    check(`${nm}: özel oda 2 kişilik, masa adı oyunun adı`, (await U.locator(".waiting-seats > *").count()) === 2 && new RegExp(nm).test(await U.locator(".page.menu .muted").first().innerText().catch(() => "")), await U.locator(".page.menu .muted").first().innerText().catch(() => ""));
+    await V.goto(BASE + "#join=" + code);
+    await V.reload();
+    await W(V, 800);
+    if (await V.locator(".splash-hit").count()) await V.locator(".splash-hit").tap();
+    const met = await until(async () => { const t = await U.locator(".waiting-seats").innerText(); return t.includes("Umut") && t.includes("Vildan"); }, 20000);
+    check(`${nm}: Vildan davet koduyla odaya oturdu`, met);
+    await U.getByRole("button", { name: "Şimdi başlat" }).tap();
+    const started = await until(async () => (await U.locator(`.${code0}-game`).count()) > 0 && (await V.locator(`.${code0}-game`).count()) > 0, 20000);
+    check(`${nm}: iki oyuncu aynı masada oyuna başladı`, started);
+    const oppName = async (p) => (await p.locator(".ct-top .ct-seat-name").innerText().catch(() => ""));
+    check(`${nm}: rakip karşıda (bilgisayar yok)`, /Vildan/.test(await oppName(U)) && /Umut/.test(await oppName(V)), `${await oppName(U)} / ${await oppName(V)}`);
+    // Sırası gelen desteden çeker ve bir taş atar; karşı taraf aynı anda görür
+    let moves = 0;
+    for (let k = 0; k < 4; k++) {
+      const turnOf = async () => ((await U.locator(".ct-deck.ready").count()) ? U : (await V.locator(".ct-deck.ready").count()) ? V : null);
+      let me = null;
+      await until(async () => !!(me = await turnOf()), 10000);
+      if (!me) break;
+      const other = me === U ? V : U;
+      const deck0 = Number((await me.locator(".ct-deck-n").innerText()).trim());
+      // Sırası gelen oyuncunun destesi nabız gibi atar (animasyon): dokunuş beklemeden yapılır
+      await me.locator(".ct-deck").tap({ force: true });
+      await until(async () => Number((await other.locator(".ct-deck-n").innerText()).trim()) === deck0 - 1, 8000);
+      if (k === 0) check(`${nm}: çekilen taş diğer oyuncunun ekranında desteden düştü`, Number((await other.locator(".ct-deck-n").innerText()).trim()) === deck0 - 1);
+      // Çiftetelli'de işe yarayan taş alınınca sıra kendiliğinden geçer
+      await W(me, 600);
+      if (await me.locator(".ct-discard.ready, .ct-discard:not([disabled])").count()) {
+        const before = await other.evaluate(() => document.querySelectorAll(".ct-pile .ct-tile").length);
+        await me.locator(".ct-rack .ct-tile").first().tap({ force: true });
+        await me.locator(".ct-discard").tap({ force: true });
+        await until(async () => (await me.locator(".ct-deck.ready").count()) === 0 && (await other.evaluate(() => document.querySelectorAll(".ct-pile .ct-tile").length)) >= Math.max(1, before), 8000);
+      }
+      moves++;
+    }
+    check(`${nm}: iki oyuncu sırayla hamle yaptı`, moves >= 3, `hamle ${moves}`);
+    check(`${nm}: süre sayacı yalnızca sırası gelende`, ((await U.locator(".ct-timer-badge").count()) + (await V.locator(".ct-timer-badge").count())) <= 1);
+    // Oyunu Umut kazanmış gibi bitir (sunucu ödemesi): Umut'ta kazanç, Vildan'da kaybetti
+    const tid = await U.evaluate(() => window.__woTest.activeTable?.());
+    if (tid) await U.evaluate(async (id) => { const uid = await window.__woTest.uid(); await window.__woTest.call("testRunTimeouts", { tableId: id, winnerUid: uid }); }, tid);
+    const lostShown = await until(async () => (await V.locator(".ct-over").count()) > 0, 15000);
+    check(`${nm}: oyun bitti, kaybeden Vildan sonucu gördü`, !!tid && lostShown, tid ?? "masa kimliği yok");
+    await until(async () => (await U.locator(".ct-over").count()) > 0, 15000);
+    check(`${nm}: özel odada 'Tekrar oyna' sayacı yok, Menü var`, (await U.locator(".ct-over .ct-menu").count()) === 1 && (await U.locator(".ct-over .next-auto").count()) === 0);
+    await U.locator(".ct-over .ct-menu").tap();
+    check(`${nm}: Menü ile ana ekrana dönüldü`, await until(async () => (await U.locator(hub).count()) > 0, 8000));
+    // 4 kişilik masa: Otur → bekleme odası → bilgisayarlarla başlar
+    await V.locator(".ct-over .ct-menu").tap();
+    await until(async () => (await V.locator(hub).count()) > 0, 8000);
+    await openGame(V);
+    await V.locator(".room-stake button").first().tap();
+    await V.locator(".sosyete-sit").tap();
+    const waiting = await until(async () => (await V.locator(".waiting-seats").count()) > 0, 15000);
+    check(`${nm}: Otur 4 kişilik çevrimiçi bekleme odasını açtı`, waiting && (await V.locator(".waiting-seats > *").count()) === 4);
+    await V.getByRole("button", { name: "Şimdi başlat" }).tap().catch(() => {});
+    const four = await until(async () => (await V.locator(`.${code0}-game .ct-seat`).count()) === 3, 20000);
+    check(`${nm}: 4 kişilik masa bilgisayarlarla başladı`, four);
+    check(`${nm} çevrimiçi testinde tarayıcı hatası yok`, !U.errors.length && !V.errors.length, [...U.errors, ...V.errors].slice(0, 2).join(" | "));
+    for (const p of [U, V]) await p.context().close();
+  }
+
+  // ---- Word 101: çevrimiçi iki kişilik masa (arkadaşla, davet kodu) ----
+  console.log("\n== Çevrimiçi: Word 101 Masa 1 arkadaşla oyna");
+  {
+    const X = await player(browser, "Yusuf"), Y = await player(browser, "Zeynep");
+    const opp = async (p) => (await p.locator(".opp .name-btn, .topbar-center .name-btn").allInnerTexts()).join(" ");
+    await X.locator(".duel-hub:not(.duel2-hub)").first().tap(); await W(X, 400);
+    if (await X.locator(".duel-intro-ok").count()) { await X.locator(".duel-intro-ok").tap(); await W(X, 200); }
+    await X.locator(".room-stake button").first().tap();
+    await X.locator(".sosyete-friend").tap();
+    const gotCode = await until(async () => /^[A-Z0-9]{6}$/.test((await X.locator(".invite-code").innerText()).trim()));
+    const code = gotCode ? (await X.locator(".invite-code").innerText()).trim() : "";
+    check("Word 101: Arkadaşla oyna çevrimiçi masa açtı, davet kodu göründü", gotCode, code);
+    check("Word 101: masa adı 'Word 101 Masa 1'", /Word 101 Masa 1/.test(await X.locator(".page.menu .muted").first().innerText().catch(() => "")));
+    await Y.goto(BASE + "#join=" + code);
+    await Y.reload();
+    await W(Y, 800);
+    if (await Y.locator(".splash-hit").count()) await Y.locator(".splash-hit").tap();
+    await until(async () => /Zeynep/.test(await X.locator(".waiting-seats").innerText()), 20000);
+    await X.getByRole("button", { name: "Şimdi başlat" }).tap();
+    const started = await until(async () => (await X.locator(".okey-rack").count()) > 0 && (await Y.locator(".okey-rack").count()) > 0, 25000);
+    check("Word 101: iki oyuncu aynı masada oyuna başladı", started);
+    check("Word 101: rakip karşıda, herkeste 19 taş, destede 38", /Zeynep/.test(await opp(X)) && /Yusuf/.test(await opp(Y)) && (await tilesOnRack(X).count()) === 19 && (await deckCount(X)) === 38, `${await opp(X)} · ${await tilesOnRack(X).count()} · ${await deckCount(X)}`);
+    // Sırası gelen desteden çeker (ekranda): deste iki oyuncuda da 37 olur
+    const first = (await myTurn(X)) ? X : Y, second = first === X ? Y : X;
+    await first.locator("button.deck").first().tap({ force: true });
+    check("Word 101: çekilen taş iki ekranda da desteden düştü", await until(async () => (await deckCount(first)) === 37 && (await deckCount(second)) === 37, 10000));
+    const tid = await first.evaluate(() => window.__woTest.activeTable());
+    if (tid) await first.evaluate(async (id) => { await window.__woTest.call("testRunTimeouts", { tableId: id, winnerUid: await window.__woTest.uid() }); }, tid);
+    check("Word 101: oyun bitti, iki oyuncu da sonucu gördü", await until(async () => (await first.locator(".next-leave").count()) > 0 && (await second.locator(".next-leave").count()) > 0 && (await second.locator(".duel-scores").count()) > 0, 20000));
+    check("Word 101 çevrimiçi testinde tarayıcı hatası yok", !X.errors.length && !Y.errors.length, [...X.errors, ...Y.errors].slice(0, 2).join(" | "));
+    for (const p of [X, Y]) await p.context().close();
+  }
   }
 
   await browser.close();

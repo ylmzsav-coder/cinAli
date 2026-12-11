@@ -3,8 +3,8 @@ import { WordNumber } from "./ui/WordNumber";
 import { BACK_EVENT, setupBackButton } from "./backButton";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { doc, getDoc, onSnapshot } from "firebase/firestore";
-import { PLAYERS_PER_TABLE, TableConfig, friendTableForRate, noWinnerGame, payout, rateAllows, tableById, turnSecondsFor, winnerPrize } from "./economy/tables";
-import { DUEL_TURN_SECONDS, TABLE_TURN_SECONDS } from "./economy/config";
+import { PLAYERS_PER_TABLE, TableConfig, duelTable, friendTableForRate, matchTable, noWinnerGame, payout, rateAllows, tableById, turnSecondsFor, winnerPrize } from "./economy/tables";
+import { DUEL_TURN_SECONDS, MATCH_STAKES, TABLE_TURN_SECONDS } from "./economy/config";
 import { isOwner, wallet } from "./economy/wallet";
 import { Dictionary } from "./game/dictionary";
 import { GAME_HANDS, GameState, colorWinsOf, newGame, gameWinners } from "./game/engine";
@@ -556,15 +556,18 @@ export function App() {
         />
       );
     case "cifte":
-      return <Cifte settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
+      return <Cifte settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
+        onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
     case "uzay":
-      return <Uzay settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
+      return <Uzay settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
+        onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
     case "duel":
       return (
         <DuelSetup
           settings={settings}
           onBack={() => setScreen("hub")}
           onStart={(s, entry) => startDuel(s, undefined, entry)}
+          onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined}
         />
       );
     case "duel2":
@@ -582,6 +585,15 @@ export function App() {
             }
             startDuel(s, undefined, entry, true);
           }}
+          onOnline={CLOUD ? (kind, table) => {
+            const me = myRate();
+            if (!isOwner() && me.rate < DUEL2_MIN_RATE) {
+              setRateBlock({ title: t("rateBlockTitleDuel2"), text: t("rateBlockTextDuel2", { need: DUEL2_MIN_RATE, rate: me.rate, played: me.played, won: me.won }) });
+              return;
+            }
+            setOnline({ kind, table });
+            setScreen("online");
+          } : undefined}
         />
       );
     case "game":
@@ -618,9 +630,9 @@ export function App() {
       onJoinInvite={CLOUD ? (code) => { setOnline({ kind: "join", code }); setScreen("online"); } : undefined}
       onFriendGame={CLOUD ? (f, game) => {
         // Arkadaşa oyun isteği: kendi seviyesinin iki kişilik özel odası açılır, arkadaşa davet gider.
-        // Şimdilik yalnızca Word Okey'in çevrimiçi masası var (diğer oyunlar "yakında").
-        if (game !== "okey") return;
-        setOnline({ kind: "create", table: friendTableForRate(myRate().rate), inviteUid: f.uid });
+        const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" ? matchTable(game, MATCH_STAKES[0].entry, 2) : duelTable(DUEL_STAKES[0].entry);
+        if (!table) return;
+        setOnline({ kind: "create", table, inviteUid: f.uid });
         setScreen("online");
       } : undefined}
       settings={settings}

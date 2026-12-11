@@ -1,6 +1,7 @@
 /**
- * Çek-at oyunu ekranı (Uzay): masa seçimi (giriş ücreti), oyun ekranı ve sonuç penceresi.
- * Diğer üç oyuncu şimdilik bilgisayar. Oyun bitmeden masadan çıkılırsa yenilgi sayılır, yarım oyun silinir.
+ * Çek-at oyunu ekranı (Uzay, Çiftetelli): masa seçimi (giriş ücreti), oyun ekranı ve sonuç penceresi.
+ * Sunucu açıkken (CLOUD) masa çevrimiçidir: gerçek oyuncularla eşleşilir, boş koltuklara bilgisayar oturur;
+ * değilse cihazda bilgisayarlara karşı oynanır. Oyun bitmeden masadan çıkılırsa yenilgi sayılır.
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
@@ -23,6 +24,8 @@ import { LobbyRulesLink } from "./LobbyRules";
 import { stopJingle } from "../jingles";
 import { SitFriendChoices, TableLobby } from "./Lobby";
 import { AUTO_NEXT_SECONDS } from "./Game";
+import type { MatchAction } from "../match/rules";
+import { matchTable, type TableConfig } from "../economy/tables";
 
 const ME = 0;
 
@@ -76,6 +79,28 @@ export interface Variant {
   Tile: (p: TileProps) => ReactNode;
   /** Istakadaki sabit yerler (Uzay): her yuvada soluk "gölge" taş durur, taş kendi gölgesine oturur. */
   home?: Home;
+}
+
+/**
+ * Çevrimiçi masa: durum sunucudan gelir (kendi koltuğumuz 0), hamleler sunucuya gider.
+ * Ödeme, süre dolumu ve bilgisayar hamleleri sunucudadır.
+ */
+export interface MatchOnline {
+  state: CState<string> | null;
+  deadline: number | null;
+  entry: number;
+  prize: number;
+  payout?: number;
+  send: (a: MatchAction) => Promise<unknown>;
+  timeout: () => Promise<unknown>;
+  /** Oyun sürerken masadan kalk (yeri bota geçer, giriş iade edilmez). */
+  leave: () => void;
+  /** Oyun bitti: menüye dön. */
+  done: () => void;
+  /** Aynı masada yeni oyun (yoksa sayaç yok). */
+  again?: () => void;
+  /** Masadaki gerçek oyuncuların başarı oranı (koltuk sırası, 0 = biz). */
+  seatRates?: (number | null)[];
 }
 
 /** Gölgeli ıstaka: yuva başına gölge sembolü ve her sembolün yerleşeceği yuvalar (sırayla). */
@@ -156,16 +181,25 @@ export function placeAt(slots: Slots, idx: number, id: number): Slots {
   return s;
 }
 
-export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: Variant; settings: Settings; onBack: () => void; onShop: () => void }) {
+export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnline }: { variant: Variant; settings: Settings; onBack: () => void; onShop: () => void;
+  /** Çevrimiçi masa (OnlineTable verir). */
+  online?: MatchOnline;
+  /** Çevrimiçi: lobide Otur / Arkadaşla oyna masayı sunucuda açar. */
+  onOnline?: (kind: "public" | "create", table: TableConfig) => void }) {
   const { Tile, Icon, keys: K } = V;
   const bank = useWallet();
   // Oyun bitmeden çıkılmışsa (uygulama kapatıldı, geri tuşu vb.) oyuncu yenilmiş sayılır: yarım oyun silinir
   const [forfeited] = useState(() => {
+    if (online) return false;
     const s = loadSaved(V);
     if (s && s.state.phase !== "over") { recordMatch(`${V.id}:${s.state.seed}`, false); write(V.saveKey, null); return true; }
     return false;
   });
-  const [saved, setSaved] = useState<Saved | null>(() => loadSaved(V));
+  const [localSaved, setSaved] = useState<Saved | null>(() => (online ? null : loadSaved(V)));
+  // Çevrimiçi: durum sunucudan; ödeme sunucuda yapıldığı için "settled"
+  const saved: Saved | null = online
+    ? online.state ? { state: online.state, entry: online.entry, prize: online.prize, settled: online.state.phase === "over", payout: online.payout } : null
+    : localSaved;
   const [entry, setEntry] = useState(() => read<number>(V.stakeKey) ?? MATCH_STAKES[0].entry);
   const [intro, setIntro] = useState(() => read<string>(V.introKey) !== "1");
   const [introHide, setIntroHide] = useState(false);
@@ -178,16 +212,16 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const name = settings.name || t("defaultName");
   const sound = settings.sound !== false;
 
-  const save = (s: Saved | null) => { setSaved(s); write(V.saveKey, s); };
+  const save = (s: Saved | null) => { if (online) return; setSaved(s); write(V.saveKey, s); };
   // Yarım oyunu bırakma: yenilgi yazılır, kayıt silinir (masadan ayrıl, geri tuşu, ekrandan çıkış)
-  const forfeit = (s: Saved | null) => { if (s && s.state.phase !== "over") recordMatch(`${V.id}:${s.state.seed}`, false); write(V.saveKey, null); };
+  const forfeit = (s: Saved | null) => { if (online) return; if (s && s.state.phase !== "over") recordMatch(`${V.id}:${s.state.seed}`, false); write(V.saveKey, null); };
   const savedRef = useRef(saved);
   savedRef.current = saved;
   // Ekrandan hangi yoldan çıkılırsa çıkılsın yarım oyun devam etmez
   useEffect(() => () => { const s = savedRef.current; if (s && s.state.phase !== "over") forfeit(s); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   // Android geri tuşu: oyun sürüyorsa önce "Masadan ayrıl" onayı, değilse menüye dönüş
   useEffect(() => {
-    const onHwBack = () => { const s = savedRef.current; if (s && s.state.phase !== "over") setLeaveAsk(true); else { save(null); onBack(); } };
+    const onHwBack = () => { const s = savedRef.current; if (s && s.state.phase !== "over") setLeaveAsk(true); else exit(); };
     window.addEventListener(BACK_EVENT, onHwBack);
     return () => window.removeEventListener(BACK_EVENT, onHwBack);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -210,8 +244,18 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     return () => clearTimeout(id);
   }, [msg]);
 
+  /** Masadan çıkış: çevrimiçi masada sunucudan kalkılır (oyun sürüyorsa yeri bota geçer). */
+  const exit = () => {
+    if (online) { if (savedRef.current && savedRef.current.state.phase !== "over") online.leave(); else online.done(); return; }
+    save(null);
+    onBack();
+  };
   /** players: 4 kişilik masa ya da 2 kişilik özel oda (arkadaşla). */
   const start = (e = entry, players = 4) => {
+    if (online) { online.again?.(); return; }
+    // Çevrimiçi: masa sunucuda açılır (gerçek oyuncularla eşleşme; boş koltuklara bilgisayar oturur)
+    const tb = onOnline ? matchTable(V.id, e, players === 2 ? 2 : 4) : undefined;
+    if (onOnline && tb) { onOnline(players === 2 ? "create" : "public", tb); return; }
     const stake = MATCH_STAKES.find((x) => x.entry === e) ?? MATCH_STAKES[0];
     if (!wallet.spend(stake.entry, "masa-giris", V.id)) { setMsg(t("ctNeedChips", { need: stake.entry.toLocaleString() })); return; }
     const pool = botNames().slice().sort(() => Math.random() - 0.5);
@@ -247,7 +291,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const againRef = useRef<() => void>(() => {});
   againRef.current = () => { if (saved) start(saved.entry, saved.state.players.length); };
   useEffect(() => {
-    if (!endShown) { setAutoLeft(null); return; }
+    if (!endShown || (online && !online.again)) { setAutoLeft(null); return; }
     let n = AUTO_NEXT_SECONDS;
     setAutoLeft(n);
     const id = window.setInterval(() => {
@@ -260,7 +304,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
 
   // Oyun bitince ödeme: kazanana ödül, berabere biterse giriş iadesi
   useEffect(() => {
-    if (!saved || saved.settled || saved.state.phase !== "over") return;
+    if (online || !saved || saved.settled || saved.state.phase !== "over") return;
     const w = saved.state.winner;
     const amount = w === ME ? saved.prize : w === null ? saved.entry : 0;
     if (amount > 0) wallet.add(amount, w === ME ? "masa-odul" : "iade", V.id);
@@ -274,12 +318,13 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const [deadline, setDeadline] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    setDeadline(myTurnKey === null ? null : Date.now() + MATCH_TURN_SECONDS * 1000);
+    // Çevrimiçi: süre sunucunun verdiği son an (yalnızca sıra bizdeyken çerçeve görünür)
+    setDeadline(myTurnKey === null ? null : online ? online.deadline : Date.now() + MATCH_TURN_SECONDS * 1000);
     setNow(Date.now());
-  }, [myTurnKey]);
+  }, [myTurnKey, online?.deadline]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (deadline === null) return;
-    // Saniyede bir kez (saniye sınırında) yenilenir; çerçeve CSS geçişiyle akar
+    // Saniyede bir kez (süre dolduktan sonra da: çevrimiçi masada otomatik hamle istemek için) (saniye sınırında) yenilenir; çerçeve CSS geçişiyle akar
     let id = 0;
     const next = () => { const rem = deadline - Date.now(); return rem > 0 ? (rem % 1000) + 15 : 250; };
     const loop = () => { setNow(Date.now()); id = window.setTimeout(loop, next()); };
@@ -295,8 +340,17 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     }, 250);
     return () => window.clearInterval(id);
   }, [deadline]);
+  // Çevrimiçi: süre dolunca sunucudan otomatik hamle istenir (sunucu süreyi kendisi denetler)
+  const claimed = useRef<number | null>(null);
   useEffect(() => {
-    if (deadline === null || now < deadline || !saved) return;
+    if (!online || deadline === null || now < deadline + 1700 || claimed.current === deadline) return;
+    claimed.current = deadline;
+    setSelected(null);
+    setMsg(t("ctTimeUp"));
+    online.timeout().catch(() => { claimed.current = null; });
+  }, [now, deadline]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (online || deadline === null || now < deadline || !saved) return;
     let s = saved.state;
     for (let k = 0; k < 3 && s.phase !== "over" && s.current === ME; k++) s = V.autoStep(s);
     setDeadline(null);
@@ -310,7 +364,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   // Bilgisayarların sırası: sıra gelince 3 sn düşünür, sonra taş çeker; ardından taş atar
   const state = saved?.state;
   useEffect(() => {
-    if (!saved || !state || state.phase === "over" || state.current === ME) return;
+    if (online || !saved || !state || state.phase === "over" || state.current === ME) return;
     const id = setTimeout(() => {
       const next = V.botStep(state);
       if (sound && next.phase === "draw" && next.discards[state.current].length > state.discards[state.current].length) tileSound("discard");
@@ -332,6 +386,30 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
     return V.highlighted([...rack.filter(atHome), ...rack.filter((x) => !atHome(x))]);
   }, [rack, layout]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Çevrimiçi: sunucudan gelen yeni taş parlar; sürükleyip bırakıldığı yuva varsa oraya oturur
+  const pendingAt = useRef<number | null>(null);
+  const prevIds = useRef<Set<number> | null>(null);
+  const myIds = (state?.players[ME].rack ?? []).map((x) => x.id).join(",");
+  useEffect(() => {
+    if (!online || !state) return;
+    const ids = new Set(state.players[ME].rack.map((x) => x.id));
+    const before = prevIds.current;
+    prevIds.current = ids;
+    if (!before) return;
+    const got = [...ids].find((id) => !before.has(id));
+    if (got === undefined) return;
+    setNewId(got);
+    const at = pendingAt.current;
+    pendingAt.current = null;
+    if (at !== null) {
+      const s = layout.slice();
+      const from = s.indexOf(got);
+      if (from >= 0) s[from] = null;
+      setSlots(placeAt(s, at, got));
+    }
+  }, [myIds]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (online && (!saved || !state)) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
   if ((!saved || !state) && friendWait) {
     return <TableLobby name={name} entry={entry} prize={entry * 2} className={`${V.id}-lobby`} players={2} friends onStart={() => { setFriendWait(false); start(entry, 2); }} onLeave={() => setFriendWait(false)} />;
   }
@@ -352,8 +430,8 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
                   </button>
                 ))}
               </div>
-              {/* Otur: çevrimiçi eşleşme açılana kadar bilgisayarlarla başlar */}
-              <SitFriendChoices onSit={() => start()} onFriend={() => setFriendWait(true)} note={t("friendRoomNote")} />
+              {/* Otur: çevrimiçi masa (sunucu açıkken), değilse bilgisayarlarla cihazda */}
+              <SitFriendChoices onSit={() => start()} onFriend={() => (onOnline ? start(entry, 2) : setFriendWait(true))} note={t("friendRoomNote")} />
               <LobbyRulesLink onOpen={() => setIntro(true)} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t(K.forfeited)}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
@@ -378,6 +456,17 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   const leftPile = state.discards[prevOf(ME, state.players.length)];
   const leftTop = leftPile[leftPile.length - 1];
   const pairs = Math.min(V.target, V.progress(state.players[ME].rack));
+  const sendOnline = (a: MatchAction) => {
+    online!.send(a).catch((e: { details?: { code?: string } }) => {
+      const code = e?.details?.code ?? "";
+      setMsg(code.startsWith("ct_") ? tk(`ctErr_${code.slice(3)}`) : t("err.network" as StringKey));
+    });
+  };
+  /** Taş atma: çevrimiçi masada sunucuya gider. */
+  const discardId = (id: number) => {
+    if (online) { if (sound) tileSound("discard"); setSelected(null); sendOnline({ type: "discard", tileId: id }); return; }
+    act((s) => V.discard(s, id), "discard");
+  };
   const act = (f: (s: AnyState) => AnyState, snd?: "pick" | "discard") => {
     try {
       const next = f(state);
@@ -414,6 +503,14 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
   /** Desteden çeker ya da soldakinin taşını alır; yeni taş istenen sıraya girer ve parlar. */
   const pull = (kind: "deck" | "take", at?: number | null) => {
     if (!canDraw) return;
+    if (online) {
+      // Yeni taşın hangi yuvaya bırakıldığı, taş sunucudan gelince uygulanır
+      pendingAt.current = at ?? null;
+      if (sound) tileSound("pick");
+      setSelected(null);
+      sendOnline({ type: kind === "deck" ? "draw" : "take" });
+      return;
+    }
     const before = new Set(state.players[ME].rack.map((x) => x.id));
     try {
       const next = (kind === "deck" ? V.draw ?? drawTile : V.take ?? takeDiscard)(state);
@@ -455,7 +552,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
       return;
     }
     if (d.id === undefined) return;
-    if (d.target === "discard" && canDiscard) { act((s) => V.discard(s, d.id!), "discard"); return; }
+    if (d.target === "discard" && canDiscard) { discardId(d.id!); return; }
     if (d.target === "rack" && d.at !== null) {
       // Taş kaldırıldığı yerden çıkar (yeri boş kalır), bırakıldığı yuvaya oturur
       const s = layout.slice();
@@ -534,7 +631,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
         <span className="ct-title"><Icon /> {t(K.title)}<span className="table-kumbara" aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(topSeat, "top")}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
-        <button type="button" className="ct-leave" onClick={() => (over ? (save(null), onBack()) : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
+        <button type="button" className="ct-leave" onClick={() => (over ? exit() : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
       </div>
       <div className="ct-table seat-up">
         {seats.filter(([, pos]) => pos !== "top").map(([i, pos]) => seatView(i, pos))}
@@ -548,7 +645,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
             </button>
             <button type="button" data-drop="discard" className={`ct-discard ${canDiscard && (selected !== null || dragging?.kind === "tile") ? "ready" : ""} ${dragging?.target === "discard" ? "over" : ""}`}
               disabled={!(myTurn && state.phase === "discard")}
-              onClick={() => (selected === null ? setMsg(t("ctPickTile")) : act((s) => V.discard(s, selected), "discard"))}>➜ {t("ctDiscard")}</button>
+              onClick={() => (selected === null ? setMsg(t("ctPickTile")) : discardId(selected))}>➜ {t("ctDiscard")}</button>
           </div>
           <p className="ct-hint">{hint}</p>
         </div>
@@ -591,7 +688,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
             <h3>🚪 {t("ctLeaveTitle")}</h3>
             <p>{t("ctLeaveAsk", { n: saved.entry.toLocaleString() })}</p>
             <div className="modal-actions">
-              <button type="button" className="danger" onClick={() => { setLeaveAsk(false); forfeit(saved); save(null); onBack(); }}>{t("ctLeaveYes")}</button>
+              <button type="button" className="danger" onClick={() => { setLeaveAsk(false); forfeit(saved); exit(); }}>{t("ctLeaveYes")}</button>
               <button type="button" onClick={() => setLeaveAsk(false)}>{t("ctLeaveLater")}</button>
             </div>
           </div>
@@ -606,8 +703,8 @@ export function MatchGame({ variant: V, settings, onBack, onShop }: { variant: V
               : <h3>{w === ME ? `🎉 ${t(K.win)}` : w === null ? `🤝 ${t("ctDrawn")}` : <><Icon /> {t(K.lost, { name: state.players[w].name })}</>}</h3>}
             {w !== ME && <p>{w === null ? <>{t("ctRefund")} <Chips amount={saved.entry} /></> : t("ctLostChips", { n: saved.entry.toLocaleString() })}</p>}
             <div className="modal-actions">
-              <button type="button" className="primary ct-again" onClick={() => start(saved.entry, saved.state.players.length)}>{t("ctAgain")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>
-              <button type="button" className="ct-menu" onClick={() => { save(null); onBack(); }}>{t("ctMenu")}</button>
+              {(!online || online.again) && <button type="button" className="primary ct-again" onClick={() => start(saved.entry, saved.state.players.length)}>{t("ctAgain")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>}
+              <button type="button" className="ct-menu" onClick={exit}>{t("ctMenu")}</button>
             </div>
             {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}
             {msg && <p className="duel-soon">{msg}</p>}
