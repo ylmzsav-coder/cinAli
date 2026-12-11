@@ -2179,7 +2179,7 @@ button.profile-gifts-convert { width: auto; padding: 6px 14px; }
 .hub .hub-right .hub-util .util-btn.daily-top { gap: 4px; }
 .hub .hub-right .hub-util .util-btn.daily-top .lbl { text-align: left; }
 /* Kök sayfası: kuruluş tarihi, kader sayısı kutusunun hemen üstünde küçük yazı */
-.wordnum-founded { margin: 0 0 4px 6px; font-size: 0.78rem; color: rgba(255,255,255,.72); font-style: italic; }
+.wordnum-founded { margin: 18px 0 8px; text-align: center; font-size: 0.78rem; color: rgba(255,255,255,.72); font-style: italic; }
 /* Word 101: menü düğmesi, kurulum sayfası, Değiştir/Pas kutusu */
 .hub .hub-right .duel-hub { background: linear-gradient(180deg, #5c6bc0, #303f9f) !important; color: #fff !important; border: 2px solid #9fa8da !important; }
 .duel-tag { background: #ffd54f !important; color: #1e3315 !important; }
