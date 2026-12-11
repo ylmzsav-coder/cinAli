@@ -2853,3 +2853,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Istakadaki grup etiketleri gösterilmez; boşalan yere masa (açılan kelimeler 3 sıra) ve At kutusu uzar */
 .okey .rack-groups { display: none; }
 .okey .side-controls > .rack-discard { margin-bottom: 0; }
+/* Word 101: "Rakipten al" taşı da At kutusundaki gibi büyük görünür */
+.okey.duo .side-left > .take { container-type: size; overflow: hidden; gap: 2cqh; }
+.okey.duo .side-left > .take .tile { --tile-w: min(60cqw, 42cqh); }
+.okey.duo .side-left > .take .small { font-size: min(11cqh, 14cqw, 1.3rem); line-height: 1.1; white-space: nowrap; font-weight: 700; }
+.okey.duo .side-left > .take .slot-lg { width: min(60cqw, 42cqh); height: min(80cqw, 56cqh); }
