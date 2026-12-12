@@ -804,7 +804,7 @@ const tr = {
   sosyeteChatTag: "Ücretsiz sohbet",
   sosyeteVoiceTag: "Sesli sohbet",
   sosyeteChat: "Sohbetli oyun · ücretsiz",
-  rule_sosyete_chat: "Sosyete sohbetli masadır: başarı oranı %76 ve üzeri olan oyuncular masada kendi aralarında ücretsiz yazışabilir. Küfür, hakaret ve yasa dışı içerik filtresi uygulanır, mesajlar kayıt altında tutulur. Yazışma 18 yaşından büyükler içindir. Sosyete'deki bilgisayar rakipler usta seviyede oynar: çok daha fazla kelime bilir, uzun kelimeler kurar ve bir sırada iki kelime koyabilir.",
+  rule_sosyete_chat: "Sosyete sohbetli masadır: başarı oranı %76 ve üzeri olan oyuncular masada kendi aralarında ücretsiz yazışabilir. Küfür, hakaret ve yasa dışı içerik filtresi uygulanır, mesajlar kayıt altında tutulur. Yazışma 18 yaşından büyükler içindir. Sosyete 100'de bilgisayar rakipler zor seviyede oynar; Sosyete 1000 ve Sosyete 10000'de usta seviyede oynar: çok daha fazla kelime bilir, uzun kelimeler kurar ve bir sırada iki kelime koyabilir.",
   rateBlockTitleOzel: "Fifty Cent masasına oturamazsın",
   rateBlockTextOzel: "Fifty Cent masasına yalnızca başarı oranı %{need} ve üzeri olan oyuncular oturabilir. Senin başarı oranın %{rate} ({played} oyunda {won} galibiyet). Çayhane'de kazanarak oranını yükseltebilirsin.",
   rule_rate_ozel: "Fifty Cent giriş şartı: Fifty Cent masalarına yalnızca başarı oranı %50 ve üzeri olan oyuncular oturabilir. Oranı %50'nin altında olan oyuncunun girişi engellenir ve nedeni ekranda yazılır; Çayhane'de kazanarak oranını yükseltebilir. Fifty Cent'teki bilgisayar rakip zor seviyede oynar (Sosyete'deki usta seviyenin bir altı).",
