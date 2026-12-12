@@ -487,10 +487,11 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       // Çiftetelli'de işe yarayan taş alınınca sıra kendiliğinden geçer
       await W(me, 600);
       if (await me.locator(".ct-discard.ready, .ct-discard:not([disabled])").count()) {
-        const before = await other.evaluate(() => document.querySelectorAll(".ct-pile .ct-tile").length);
-        await me.locator(".ct-rack .ct-tile").first().tap({ force: true });
+        // Gerçek bir taş seç + At (boş yuvaların "gölge" taşı seçilemez: .ghost); atış sunucuya ulaşınca At düğmesi kapanır
+        await me.locator(".ct-rack .ct-tile:not(.ghost)").first().tap({ force: true });
+        await W(me, 150);
         await me.locator(".ct-discard").tap({ force: true });
-        await until(async () => (await me.locator(".ct-deck.ready").count()) === 0 && (await other.evaluate(() => document.querySelectorAll(".ct-pile .ct-tile").length)) >= Math.max(1, before), 8000);
+        await until(async () => (await me.locator(".ct-discard[disabled]").count()) > 0, 8000);
       }
       moves++;
     }
