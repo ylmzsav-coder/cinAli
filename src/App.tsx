@@ -265,7 +265,7 @@ export function App() {
     setGameLang(s.gameLang);
     const bots = botNames();
     const g = newDuel([s.name || t("defaultName"), opp || bots[Math.floor(Math.random() * bots.length)]], [false, true], Date.now() % 1_000_000);
-    const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0, ...(second ? { level: "usta" as const } : {}) }, entry: stake.entry, prize: stake.prize, ...(second ? { duel2: true } : {}) };
+    const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0, level: second ? "usta" : "kolay" }, entry: stake.entry, prize: stake.prize, ...(second ? { duel2: true } : {}) };
     setSaved(next);
     saveGame(next);
     setScreen("game");
@@ -605,7 +605,7 @@ export function App() {
           <Game
             dict={dict}
             state={saved.state}
-            level={saved.state.duel && isDuel2(saved) ? "usta" : saved.settings.level}
+            level={saved.state.duel ? (isDuel2(saved) ? "usta" : "kolay") : saved.settings.level}
             speed={settings.speed}
             turnSeconds={saved.state.duel ? DUEL_TURN_SECONDS : activeTable ? turnSecondsFor(activeTable) : TABLE_TURN_SECONDS}
             sound={settings.sound}

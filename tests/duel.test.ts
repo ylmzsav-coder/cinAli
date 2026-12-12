@@ -322,6 +322,6 @@ describe("Word 101 Masa 2: usta bilgisayar", () => {
     const m2 = DUEL_TABLES.filter((t) => t.id.startsWith("w101b_"));
     expect(m2.length).toBeGreaterThan(0);
     expect(m2.every((t) => t.level === "usta")).toBe(true);
-    expect(DUEL_TABLES.filter((t) => t.id.startsWith("w101_")).every((t) => t.level === "orta")).toBe(true);
+    expect(DUEL_TABLES.filter((t) => t.id.startsWith("w101_")).every((t) => t.level === "kolay")).toBe(true);
   });
 });
