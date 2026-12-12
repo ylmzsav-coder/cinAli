@@ -265,7 +265,7 @@ describe("çip ödemesi (ıstakayı ilk bitiren kazanır)", () => {
   it("giriş 100, birinci 300 çip alır", () => {
     expect(TABLES.map((x) => x.id)).toEqual(["caylak25", "caylak50", "caylak", "carli", "carli2", "carli3", "usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
     // Bilgisayar seviyeleri: Çayhane 25 kolay; Çayhane 50/100 ve Çarli orta; Sosyete 100 ve Fifty Cent 100 orta; Fifty Cent 1000/5000 zor; Sosyete 1000/10000 usta
-    expect(TABLES.map((x) => x.level)).toEqual(["kolay", "orta", "orta", "orta", "orta", "orta", "orta", "usta", "usta", "zor", "zor", "zor"]);
+    expect(TABLES.map((x) => x.level)).toEqual(["kolay", "orta", "orta", "orta", "orta", "orta", "orta", "usta", "usta", "orta", "zor", "zor"]);
     const ozel = TABLES.find((x) => x.id === "ozel2")!;
     expect([ozel.players, ozel.entry, winnerPrize(ozel)]).toEqual([2, 100, 200]);
     const usta = TABLES.find((x) => x.id === "usta")!;
