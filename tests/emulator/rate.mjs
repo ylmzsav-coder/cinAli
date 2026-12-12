@@ -132,8 +132,8 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
   }
   const ep = await err(D.call("createPrivateTable", { type: "ozel2", lang, name: "Derya" }));
   check("%49 oyuncu Teke Tek özel masası (arkadaşla) kuramaz", ep.code === "rateTooLowOzel", JSON.stringify(ep));
-  const cj = await D.call("joinTable", { type: "caylak", lang: "de", name: "Derya" });
-  check("%49 oyuncu Çayhane'ye oturabilir", !!cj.tableId);
+  const cj = await D.call("joinTable", { type: "carli", lang: "de", name: "Derya" });
+  check("%49 oyuncu Çarli'ye oturabilir", !!cj.tableId);
   await D.call("leaveTable", { tableId: cj.tableId });
   // Davetle katılma: %50 kurar, %49 davetli katılamaz
   const E = await client("Ece");
@@ -179,7 +179,7 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
   const hj2 = await H2.call("joinTable", { type: "carli2", lang: "pt", name: "Hilal" });
   check("%31 oyuncu Çarli 500'e oturur, 500 giriş alınır", !!hj2.tableId && (await H2.balance()) === hb2 - 500);
 }
-// Seviye sınırı (üst sınır): oyuncu yalnızca kendi seviyesinin masasında ve bir alt grupta oynar
+// Seviye sınırı (üst sınır): oyuncu yalnızca kendi seviyesinin masasında ve bir alt grupta oynar; Çarli oyuncusu Çayhane'ye oturamaz
 {
   const S = await client("Sedat"); // Sosyete oyuncusu (%90)
   await S.call("testPurchase", { chips: 15000, productId: "wordokey_cip_15k" });
@@ -214,9 +214,10 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
 
   const K = await client("Kamil"); // Çarli oyuncusu (%40)
   await K.call("testSetStats", { played: 100, won: 40 });
-  const kc = await K.call("joinTable", { type: "caylak", lang: "tr", name: "Kamil" });
-  check("Çarli oyuncusu bir alt grup Çayhane'ye oturur", !!kc.tableId);
-  await K.call("leaveTable", { tableId: kc.tableId });
+  for (const type of ["caylak", "caylak25", "caylak50"]) {
+    const e = await err(K.call("joinTable", { type, lang: "tr", name: "Kamil" }));
+    check(`Çarli oyuncusu (%40) ${type} masasına oturamaz: rateTooHigh`, e.code === "rateTooHigh" && e.params.rate === 40, JSON.stringify(e));
+  }
   const kk = await K.call("joinTable", { type: "carli", lang: "tr", name: "Kamil" });
   check("Çarli oyuncusu kendi masası Çarli'ye oturur", !!kk.tableId);
   await K.call("leaveTable", { tableId: kk.tableId });

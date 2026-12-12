@@ -744,8 +744,8 @@ describe("Sosyete giriş şartı (başarı oranı)", () => {
       expect(rateAllows(tb, 76), tb.id).toBe(!carli && !cay);
       expect(rateAllows(tb, 75), tb.id).toBe(!pro && !cay); // Fifty Cent oyuncusu: Fifty Cent, Çarli
       expect(rateAllows(tb, 50), tb.id).toBe(!pro && !cay);
-      expect(rateAllows(tb, 49), tb.id).toBe(!pro && !teke); // Çarli oyuncusu: Çarli, Çayhane
-      expect(rateAllows(tb, 31), tb.id).toBe(!pro && !teke);
+      expect(rateAllows(tb, 49), tb.id).toBe(!pro && !teke && !cay); // Çarli oyuncusu: yalnızca Çarli (Çayhane'ye oturamaz)
+      expect(rateAllows(tb, 31), tb.id).toBe(!pro && !teke && !cay);
       expect(rateAllows(tb, 30), tb.id).toBe(!pro && !teke && !carli); // Çayhane oyuncusu: yalnızca Çayhane
       expect(rateAllows(tb, 0), tb.id).toBe(!pro && !teke && !carli);
     }
@@ -758,7 +758,9 @@ describe("Sosyete giriş şartı (başarı oranı)", () => {
     expect(rateAllows(cay, 60, 10)).toBe(false);
     expect(allowedTierTables(90)).toEqual(["usta", "ozel2"]);
     expect(allowedTierTables(60)).toEqual(["ozel2", "carli"]);
-    expect(allowedTierTables(40)).toEqual(["carli", "caylak"]);
+    expect(allowedTierTables(40)).toEqual(["carli"]);
+    expect(rateAllows(cay, 40, 9)).toBe(true); // ilk 10 oyunda Çarli oyuncusu da Çayhane'de oynayabilir
+    expect(rateAllows(cay, 40, 10)).toBe(false);
     expect(allowedTierTables(10)).toEqual(["caylak"]);
     // Çarli: 4 kişi, en az 3 harf, yazılı sohbet yok, 47 sn
     for (const id of ["carli", "carli2", "carli3"]) {

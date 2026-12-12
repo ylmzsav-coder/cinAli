@@ -9,7 +9,8 @@ export function rateBlockMessage(tb: TableConfig, me: ReturnType<typeof myRate>)
   if (rateTooHigh(tb, me.rate, me.played)) {
     const [own, below] = allowedTierTables(me.rate).map((x) => t(`table_${x}` as "table_caylak"));
     const table = t(`table_${RATE_TIERS[tableTierIndex(tb) ?? 0].table}` as "table_caylak");
-    return { title: t("rateHighTitle", { table }), text: t("rateHighText", { ...p, tier: own, own, below: below ?? own, table }) };
+    if (!below) return { title: t("rateHighTitle", { table }), text: t("rateHighTextCarli", { ...p, tier: own, own }) };
+    return { title: t("rateHighTitle", { table }), text: t("rateHighText", { ...p, tier: own, own, below, table }) };
   }
   if (tb.id.startsWith("ozel")) return { title: t("rateBlockTitleOzel"), text: t("rateBlockTextOzel", p) };
   if (tb.id.startsWith("carli")) return { title: t("rateBlockTitleCarli"), text: t("rateBlockTextCarli", p) };

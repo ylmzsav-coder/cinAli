@@ -103,7 +103,7 @@ for (const tb of TABLES) {
       const s = JSON.parse(localStorage.getItem("wordokey.stats") || "{}");
       const n = s.gamesPlayed || 0, rate = n ? Math.round(((s.gamesWon || 0) / n) * 100) : 0;
       const tier = rate >= 76 ? 3 : rate >= 50 ? 2 : rate >= 31 ? 1 : 0, need = [0, 31, 50, 76][ti];
-      if (rate >= need && (n < 10 || ti >= tier - 1)) return;
+      if (rate >= need && (n < 10 || (ti >= tier - 1 && !(ti === 0 && tier >= 1)))) return;
       // Yenilgi sayısına dokunulmaz (oran yalnızca oynanan / kazanılan)
       localStorage.setItem("wordokey.stats", JSON.stringify({ ...s, gamesPlayed: pl, gamesWon: w }));
     }, r);
@@ -906,7 +906,8 @@ for (const tb of TABLES) {
       [10, 9, ".carli-hub", ".carli-lobby", true, /Çarli masasına oturamazsın/],
       [10, 6, ".cayhane-hub", ".cayhane-lobby", true, /Çayhane masasına oturamazsın[\s\S]*Fifty Cent oyuncususun[\s\S]*Fifty Cent ve Çarli/],
       [10, 6, ".carli-hub", ".carli-lobby", false, null],
-      [10, 4, ".cayhane-hub", ".cayhane-lobby", false, null],
+      [10, 4, ".cayhane-hub", ".cayhane-lobby", true, /Çayhane masasına oturamazsın[\s\S]*Çarli oyuncususun[\s\S]*Çarli oyuncusu Çayhane'de oynayamaz/],
+      [10, 4, ".carli-hub", ".carli-lobby", false, null],
       [3, 3, ".cayhane-hub", ".cayhane-lobby", false, null], // yeni oyuncu koruması: 3 oyunda %100, sınır 10 oyundan sonra
     ]) {
       const h = await fresh(browser, "Pixel 7 landscape", { played: pl, won: w });

@@ -80,18 +80,21 @@ export const LEVEL_LIMIT_MIN_GAMES = 10;
 /**
  * Üst sınır: oyuncu yalnızca kendi seviyesinin masasında ve bir alt grupta oynar.
  * Sosyete (%76+) oyuncusu Çarli ve Çayhane'ye, Fifty Cent (%50+) oyuncusu Çayhane'ye oturamaz.
+ * Çarli (%31+) oyuncusu da Çayhane'ye oturamaz: Çayhane yalnızca Çayhane oyuncularınındır.
  */
 export function rateTooHigh(t: TableConfig, rate: number, played = Number.POSITIVE_INFINITY): boolean {
   // Yeni oyuncu koruması: ilk LEVEL_LIMIT_MIN_GAMES oyunda sınır yok (1 oyun kazanıp %100 olan oyuncu
   // ucuz masalardan atılmasın)
   if (played < LEVEL_LIMIT_MIN_GAMES) return false;
   const ti = tableTierIndex(t);
-  return ti !== null && ti < rateTierIndex(rate) - 1;
+  const tier = rateTierIndex(rate);
+  return ti !== null && (ti < tier - 1 || (ti === 0 && tier >= 1));
 }
 /** Oyuncunun seviyesinde oturabileceği masa grupları (kendi ve bir alt grup), yüksekten alçağa. */
 export function allowedTierTables(rate: number): RateTier["table"][] {
   const i = rateTierIndex(rate);
-  return [RATE_TIERS[i].table, ...(i > 0 ? [RATE_TIERS[i - 1].table] : [])];
+  // Çarli oyuncusunun alt grubu yok (Çayhane'ye oturamaz)
+  return [RATE_TIERS[i].table, ...(i > 1 ? [RATE_TIERS[i - 1].table] : [])];
 }
 
 /** Oyuncunun başarı oranı masanın şartını karşılıyor mu (alt sınır ve üst sınır). */
