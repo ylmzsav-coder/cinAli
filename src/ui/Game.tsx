@@ -55,6 +55,7 @@ import { GiftIcon } from "./GiftIcon";
 import { wallet } from "../economy/wallet";
 import { Slots, groupsOf, initialSlots, moveGroup, moveTile, syncSlots } from "./rack";
 import { TopHatIcon } from "./TopHat";
+import { dealStyle, useDealAnimation } from "./deal";
 
 const ME = 0;
 const SPEED_MS = { yavas: 1100, normal: 650, hizli: 250 } as const;
@@ -534,6 +535,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const myTurn = state.current === ME && (state.phase === "draw" || state.phase === "play");
   const canPlay = myTurn && state.phase === "play";
   const tileById = useMemo(() => new Map(me.rack.map((t) => [t.id, t])), [me.rack]);
+  // Yeni elin başında ıstaka boş görünür, taşlar sırayla ıstakaya dizilir (dağıtım animasyonu)
+  const freshHand = state.phase !== "gameOver" && !state.table.length && state.discards.every((d) => !d.length);
+  const dealing = useDealAnimation(freshHand ? `okey:${tableId ?? ""}:${state.seed}:${state.handNo}` : null, me.rack.length);
   const selectedTiles = selected.map((id) => tileById.get(id)!).filter(Boolean);
   // Sizin alabileceğiniz taş: soldaki oyuncunun attığı en üst taş
   const leftPile = state.discards[prevIndex(state, ME)];
@@ -1339,7 +1343,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           ))}
         </div>
         <div className="rack-row">
-          <section className={`rack okey-rack ${myTurn ? "my-turn" : ""} ${timerStyle(ME) ? "timed" : ""}`} aria-label={t("rackAria")}
+          <section className={`rack okey-rack ${myTurn ? "my-turn" : ""} ${timerStyle(ME) ? "timed" : ""} ${dealing ? "dealing" : ""}`} aria-label={t("rackAria")}
             style={timerStyle(ME)} data-drop="rack">
             {bubbleFor(ME)}
             {(duel ? !!duelNeedOf(state) : openNeedOf(state) > 0) && !me.opened && !handOver && (
@@ -1383,7 +1387,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               return (
                 <div key={i} className={`rack-slot ${i % 16 === 0 ? "edge-l" : i % 16 === 15 ? "edge-r" : ""} ${frame} ${drag?.target === `slot:${i}` ? "over" : ""}`} data-drop={`slot:${i}`}>
                   {tile && (
-                    <div className={`rack-tile ${isDragged ? "ghosted" : ""}`} {...tileHandlers(tile.id)}>
+                    <div className={`rack-tile ${isDragged ? "ghosted" : ""}`} {...tileHandlers(tile.id)} style={dealing ? dealStyle(slots.slice(0, i).filter((x) => x !== null).length) : undefined}>
                       <TileView tile={tile} as={jokerAs} selected={idx >= 0} order={idx >= 0 && selected.length > 1 && !selectedGroup ? idx + 1 : undefined}
                         onClick={() => !suppressClickRef.current && toggle(tile.id)} />
                     </div>

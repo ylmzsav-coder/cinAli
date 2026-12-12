@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
 import { CState, CTile, drawTile, prevOf, takeDiscard } from "../match/engine";
+import { dealStyle, useDealAnimation } from "./deal";
 import type { ReactNode } from "react";
 import { MATCH_STAKES, MATCH_TURN_SECONDS } from "../economy/config";
 import { wallet } from "../economy/wallet";
@@ -376,6 +377,9 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   // Istaka yuvaları: oyuncunun koyduğu yer korunur; alınan taşın yeri boş kalır
   const layout = useMemo(() => layoutSlots(slots, (V.home && !slots.length ? V.sortRack(state?.players[ME].rack ?? []) : state?.players[ME].rack) ?? [], V.home), [state, slots]);
   const byId = useMemo(() => new Map<number, AnyTile>((state?.players[ME].rack ?? []).map((x) => [x.id, x])), [state]);
+  // Yeni oyunun başında ıstaka boş görünür, taşlar sırayla ıstakaya dizilir (dağıtım animasyonu)
+  const freshDeal = !!state && state.phase !== "over" && state.discards.every((d) => !d.length);
+  const dealing = useDealAnimation(freshDeal ? `${V.id}:${online ? "on" : "off"}:${state!.seed}` : null, state?.players[ME].rack.length ?? 0);
   const rack = useMemo(() => layout.filter((id): id is number => id !== null).map((id) => byId.get(id)!), [layout, byId]);
   // Sayılan çiftlerdeki taşlar yeşil çerçeveyle işaretlenir
   // Gölgeli ıstakada kendi gölgesindeki taş öncelikli sayılır (yeşil çerçeve onda görünür)
@@ -656,12 +660,12 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
         {secondsLeft !== null && timeFrac !== null && (
           <span className={`timer-badge ct-timer-badge ${secondsLeft <= 10 ? "urgent" : ""}`} style={{ background: timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)" }} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {secondsLeft}</span>
         )}
-        <div className={`ct-rack ${dragging?.target === "rack" ? "drop-over" : ""}`} role="list" style={V.cols ? { gridTemplateColumns: `repeat(${V.cols}, minmax(0, 1fr))` } : undefined}>
+        <div className={`ct-rack ${dragging?.target === "rack" ? "drop-over" : ""} ${dealing ? "dealing" : ""}`} role="list" style={V.cols ? { gridTemplateColumns: `repeat(${V.cols}, minmax(0, 1fr))` } : undefined}>
           {layout.map((id, i) => {
             const x = id !== null ? byId.get(id) : undefined;
             const ghost = !x ? V.home?.ghosts[i] : undefined;
             return (
-              <div key={i} data-slot={i} className={`ct-slot ${x ? "" : "empty"} ${dropSlot === i ? "target" : ""}`}
+              <div key={i} data-slot={i} className={`ct-slot ${x ? "" : "empty"} ${dropSlot === i ? "target" : ""}`} style={dealing && x ? dealStyle(layout.slice(0, i).filter((y) => y !== null).length) : undefined}
                 onClick={x ? undefined : () => onSlot(i)}>
                 {!x && !ghost && V.home?.marks?.[i] && <span className="ct-slot-mark" aria-hidden="true">{[...t(V.home.marks[i] as never)].map((c, k) => <span key={k}>{c}</span>)}</span>}
                 {!x && !ghost && V.home?.markLines?.[i] && <span className="ct-slot-mark ct-slot-lines" aria-hidden="true">{V.home.markLines[i].map((k) => <span key={k}>{t(k as never)}</span>)}</span>}
