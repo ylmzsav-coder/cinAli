@@ -306,3 +306,22 @@ describe("Word 101: bilgisayarın attığı taş", () => {
     expect(q.rack.find((t) => t.id === discardChoice(q, new Set()))!.letter).toBe("K");
   });
 });
+
+describe("Word 101 Masa 2: usta bilgisayar", () => {
+  it("usta seviyede oyunu bitirir, taş kaybolmaz; Masa 2 masaları usta seviyededir", async () => {
+    for (let seed = 1; seed <= 4; seed++) {
+      let s = newDuel(["A", "B"], [true, true], seed * 23);
+      let k = 0;
+      while (s.phase !== "gameOver" && k++ < 3000) {
+        s = duelBotStep(dict, s, "usta");
+        expect(count(s)).toBe(TOTAL);
+      }
+      expect(s.phase).toBe("gameOver");
+    }
+    const { DUEL_TABLES } = await import("../src/economy/tables");
+    const m2 = DUEL_TABLES.filter((t) => t.id.startsWith("w101b_"));
+    expect(m2.length).toBeGreaterThan(0);
+    expect(m2.every((t) => t.level === "usta")).toBe(true);
+    expect(DUEL_TABLES.filter((t) => t.id.startsWith("w101_")).every((t) => t.level === "orta")).toBe(true);
+  });
+});

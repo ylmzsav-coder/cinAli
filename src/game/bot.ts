@@ -14,7 +14,7 @@ import { openNeedOf,
 } from "./engine";
 import { Letter, Tile, alphabet, isVowel, letterIndex, letterValue, tilePenalty } from "./tiles";
 
-export type BotLevel = "kolay" | "orta" | "zor";
+export type BotLevel = "kolay" | "orta" | "zor" | "usta";
 
 export interface BotProfile {
   /** Botun bildiği yaygın kelime sayısı. */
@@ -56,6 +56,8 @@ export const BOT_PROFILES: Record<BotLevel, BotProfile> = {
   kolay: { vocabulary: 1500, maxWordLen: 4, maxOpenWords: 2, playsPerTurn: 1, openStyle: "az", openFromRound: 5, extraExtends: 1, extendMaxTiles: 1 },
   orta: { vocabulary: 4000, maxWordLen: 5, maxOpenWords: 3, playsPerTurn: 1, openStyle: "az", openFromRound: 4, extraExtends: 1, extendMaxTiles: 1 },
   zor: { vocabulary: 10000, maxWordLen: 5, maxOpenWords: 3, playsPerTurn: 1, openStyle: "az", openFromRound: 4, extraExtends: 1, extendMaxTiles: 1 },
+  // Usta (Word 101 Masa 2): geniş dağarcık, 7 harfe kadar kelime, turda iki kelime ve iki harfe kadar işleme
+  usta: { vocabulary: 30000, maxWordLen: 7, maxOpenWords: 4, playsPerTurn: 2, openStyle: "az", openFromRound: 4, extraExtends: 2, extendMaxTiles: 2 },
 };
 
 const vocabCache = new WeakMap<Dictionary, Map<string, DictWord[]>>();

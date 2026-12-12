@@ -32,7 +32,7 @@ export const duelCanExtend = (s: GameState, i: number) => !!s.players[i].opened 
 /** Deste bitmeden oyunu bitiren arka arkaya pas/değiştir sayısı (iki oyuncu ikişer kez). */
 export const DUEL_STALL_PASSES = 4;
 /** Bilgisayar eli en erken kaçıncı sırasında açar (insana benzesin diye; açabilse de bekler). */
-export const DUEL_BOT_OPEN_TURN: Record<BotLevel, number> = { kolay: 4, orta: 3, zor: 2 };
+export const DUEL_BOT_OPEN_TURN: Record<BotLevel, number> = { kolay: 4, orta: 3, zor: 2, usta: 2 };
 /** Bilgisayar bu sırada eli açabilir mi (açtıysa ya da bekleme süresi dolduysa)? */
 const botMayOpen = (state: GameState, level: BotLevel) =>
   !!state.players[state.current].opened || (state.turnsDone?.[state.current] ?? 0) + 1 >= (DUEL_BOT_OPEN_TURN[level] ?? 3);

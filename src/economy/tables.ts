@@ -240,7 +240,7 @@ export function matchTable(game: "uzay" | "cifte", entry: number, players: 2 | 4
  */
 export const DUEL_TABLES: TableConfig[] = [
   ...DUEL_STAKES.map((x): TableConfig => ({ id: `w101_${x.entry}`, name: `Word 101 ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.prize, players: 2, minWord: 3, game: "w101", turnSeconds: DUEL_TURN_SECONDS })),
-  ...DUEL2_STAKES.map((x): TableConfig => ({ id: `w101b_${x.entry}`, name: `Word 101 Masa 2 ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.prize, players: 2, minWord: 3, minRate: DUEL2_MIN_RATE, chat: true, game: "w101", turnSeconds: DUEL_TURN_SECONDS })),
+  ...DUEL2_STAKES.map((x): TableConfig => ({ id: `w101b_${x.entry}`, name: `Word 101 Masa 2 ${x.entry}`, entry: x.entry, hands: 1, level: "usta", prize: x.prize, players: 2, minWord: 3, minRate: DUEL2_MIN_RATE, chat: true, game: "w101", turnSeconds: DUEL_TURN_SECONDS })),
 ];
 /** Word 101 masası: giriş ve masa (1 ya da 2). */
 export function duelTable(entry: number, second = false): TableConfig | undefined {
