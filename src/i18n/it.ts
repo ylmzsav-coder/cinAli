@@ -799,7 +799,7 @@ const it: Messages = {
   sosyeteChatTag: "Chat gratis",
   sosyeteVoiceTag: "Chat vocale",
   sosyeteChat: "Partita con chat · gratis",
-  rule_sosyete_chat: "L’Alta Società è un tavolo con chat: i giocatori con una percentuale di vittorie di almeno il 76% possono chattare gratis tra loro al tavolo. È attivo un filtro contro parolacce, insulti e contenuti illegali e i messaggi vengono registrati. La chat è per maggiorenni.",
+  rule_sosyete_chat: "L’Alta Società è un tavolo con chat: i giocatori con una percentuale di vittorie di almeno il 76% possono chattare gratis tra loro al tavolo. È attivo un filtro contro parolacce, insulti e contenuti illegali e i messaggi vengono registrati. La chat è per maggiorenni. All’Alta Società gli avversari computer giocano a livello maestro: conoscono molte più parole, formano parole lunghe e possono calare due parole in un turno.",
   rateBlockTitleOzel: "Non puoi sederti al tavolo Fifty Cent",
   rateBlockTextOzel: "Al Fifty Cent possono sedersi solo i giocatori con una percentuale di vittorie di almeno il {need}%. La tua è {rate}% ({won} vittorie su {played} partite). Vinci alla Sala da tè per aumentarla.",
   rule_rate_ozel: "Requisito del Fifty Cent: ai suoi tavoli possono sedersi solo i giocatori con una percentuale di vittorie di almeno il 50%. Sotto questa soglia l’ingresso è bloccato e il motivo appare sullo schermo; si può aumentare vincendo alla Sala da tè.",
