@@ -800,7 +800,7 @@ const de: Messages = {
   sosyeteChatTag: "Gratis-Chat",
   sosyeteVoiceTag: "Sprachchat",
   sosyeteChat: "Spiel mit Chat · kostenlos",
-  rule_sosyete_chat: "Schickeria ist ein Chat-Tisch: Spieler mit einer Siegquote ab 76 % können am Tisch kostenlos miteinander chatten. Ein Filter gegen Schimpfwörter, Beleidigungen und illegale Inhalte ist aktiv, Nachrichten werden protokolliert. Chatten ab 18. In der Schickeria 100 spielen die Computergegner auf schwerem Niveau, in der Schickeria 1000 und 10000 auf Meister-Niveau: Sie kennen viel mehr Wörter, bilden lange Wörter und können zwei Wörter in einem Zug legen.",
+  rule_sosyete_chat: "Schickeria ist ein Chat-Tisch: Spieler mit einer Siegquote ab 76 % können am Tisch kostenlos miteinander chatten. Ein Filter gegen Schimpfwörter, Beleidigungen und illegale Inhalte ist aktiv, Nachrichten werden protokolliert. Chatten ab 18. In der Schickeria 100 spielen die Computergegner auf mittlerem Niveau, in der Schickeria 1000 und 10000 auf Meister-Niveau: Sie kennen viel mehr Wörter, bilden lange Wörter und können zwei Wörter in einem Zug legen.",
   rateBlockTitleOzel: "Du kannst nicht am Fifty-Cent-Tisch sitzen",
   rateBlockTextOzel: "Am Fifty-Cent-Tisch dürfen nur Spieler mit einer Siegquote von mindestens {need} % sitzen. Deine Siegquote liegt bei {rate} % ({won} Siege in {played} Spielen). Gewinne im Teehaus, um sie zu erhöhen.",
   rule_rate_ozel: "Zugangsbedingung Fifty Cent: An den Fifty-Cent-Tischen dürfen nur Spieler mit einer Siegquote von mindestens 50 % sitzen. Spieler darunter werden abgewiesen und erfahren den Grund auf dem Bildschirm; sie können ihre Quote im Teehaus verbessern. Der Computergegner bei Fifty Cent spielt auf schwerem Niveau (eine Stufe unter dem Meister-Niveau der Schickeria).",

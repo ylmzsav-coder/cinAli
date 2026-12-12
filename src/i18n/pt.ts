@@ -800,7 +800,7 @@ const pt: Messages = {
   sosyeteChatTag: "Chat grátis",
   sosyeteVoiceTag: "Chat de voz",
   sosyeteChat: "Jogo com chat · grátis",
-  rule_sosyete_chat: "A Alta Sociedade é uma mesa com chat: jogadores com taxa de vitórias de pelo menos 76% podem conversar de graça entre si na mesa. Há filtro de palavrões, insultos e conteúdo ilegal, e as mensagens são registradas. O chat é para maiores de 18. Na Alta Sociedade 100 os adversários do computador jogam no nível difícil; na Alta Sociedade 1000 e 10000 jogam no nível mestre: conhecem muito mais palavras, formam palavras longas e podem colocar duas palavras numa jogada.",
+  rule_sosyete_chat: "A Alta Sociedade é uma mesa com chat: jogadores com taxa de vitórias de pelo menos 76% podem conversar de graça entre si na mesa. Há filtro de palavrões, insultos e conteúdo ilegal, e as mensagens são registradas. O chat é para maiores de 18. Na Alta Sociedade 100 os adversários do computador jogam no nível médio; na Alta Sociedade 1000 e 10000 jogam no nível mestre: conhecem muito mais palavras, formam palavras longas e podem colocar duas palavras numa jogada.",
   rateBlockTitleOzel: "Você não pode sentar na mesa Fifty Cent",
   rateBlockTextOzel: "Só podem sentar no Fifty Cent jogadores com taxa de vitórias de pelo menos {need}%. A sua é {rate}% ({won} vitórias em {played} jogos). Vença na Casa de chá para aumentá-la.",
   rule_rate_ozel: "Requisito do Fifty Cent: só podem sentar nas suas mesas jogadores com taxa de vitórias de pelo menos 50%. Abaixo disso, a entrada é bloqueada e o motivo aparece na tela; dá para aumentar vencendo na Casa de chá. No Fifty Cent, o adversário do computador joga no nível difícil (um abaixo do nível mestre da Alta Sociedade).",
