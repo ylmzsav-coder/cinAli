@@ -815,7 +815,7 @@ const es: Messages = {
   carliTitle: "Çarli · 4 jugadores",
   rateBlockTitleCarli: "No puedes sentarte en la mesa Çarli",
   rateBlockTextCarli: "Solo pueden sentarse en Çarli jugadores con un porcentaje de victorias de al menos {need} %. El tuyo es {rate} % ({won} victorias en {played} partidas). Por debajo del 31 % se juega en la Casa de té; gana allí para subirlo.",
-  rule_rate_carli: "Requisito de Çarli: solo pueden sentarse en las mesas Çarli (4 jugadores) quienes tengan un porcentaje de victorias de al menos 31 %. Por debajo se juega en la Casa de té; se explica el motivo en pantalla.",
+  rule_rate_carli: "Requisito de Çarli: solo pueden sentarse en las mesas Çarli (4 jugadores) quienes tengan un porcentaje de victorias de al menos 31 %. Por debajo se juega en la Casa de té; se explica el motivo en pantalla. En la Casa de té 25 los rivales de la computadora juegan en nivel fácil (para principiantes); en la Casa de té 50 y la Casa de té 100 juegan en nivel medio.",
   rule_rate_high: "Límite de nivel: cada jugador solo juega en las mesas de su nivel y un grupo por debajo. El jugador de Alta Sociedad (76 % o más) juega en Alta Sociedad y Fifty Cent, no en Çarli ni en la Casa de té; el jugador de Fifty Cent (50 % o más) juega en Fifty Cent y Çarli, no en la Casa de té; el jugador de Çarli (31 % o más) juega solo en Çarli, no en la Casa de té. La Casa de té es solo para jugadores con un porcentaje de victorias inferior al 31 %. Este límite empieza tras completar al menos 10 partidas; los jugadores nuevos pueden jugar en todas las mesas inferiores durante sus primeras 10 partidas.",
   leadersChips: "Más fichas ganadas",
   leadersRate: "Mejores porcentajes de victoria",

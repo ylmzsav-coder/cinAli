@@ -815,7 +815,7 @@ const de: Messages = {
   carliTitle: "Çarli · 4 Spieler",
   rateBlockTitleCarli: "Du kannst nicht am Çarli-Tisch sitzen",
   rateBlockTextCarli: "Am Çarli-Tisch dürfen nur Spieler mit einer Siegquote von mindestens {need} % sitzen. Deine Siegquote liegt bei {rate} % ({won} Siege in {played} Spielen). Spieler unter 31 % spielen im Teehaus; gewinne dort, um deine Quote zu erhöhen.",
-  rule_rate_carli: "Zugangsbedingung Çarli: An den Çarli-Tischen (4 Spieler) dürfen nur Spieler mit einer Siegquote von mindestens 31 % sitzen. Spieler darunter spielen im Teehaus; abgewiesene Spieler erfahren den Grund auf dem Bildschirm.",
+  rule_rate_carli: "Zugangsbedingung Çarli: An den Çarli-Tischen (4 Spieler) dürfen nur Spieler mit einer Siegquote von mindestens 31 % sitzen. Spieler darunter spielen im Teehaus; abgewiesene Spieler erfahren den Grund auf dem Bildschirm. Im Teehaus 25 spielen die Computergegner auf leichtem Niveau (für Anfänger); im Teehaus 50 und Teehaus 100 auf mittlerem Niveau.",
   rule_rate_high: "Stufengrenze: Jeder spielt nur an den Tischen seiner Stufe und eine Gruppe darunter. Schickeria-Spieler (ab 76 %) spielen an Schickeria und Fifty Cent, nicht an Çarli oder im Teehaus; Fifty-Cent-Spieler (ab 50 %) spielen an Fifty Cent und Çarli, nicht im Teehaus; Çarli-Spieler (ab 31 %) spielen nur an Çarli, nicht im Teehaus. Das Teehaus ist nur für Spieler mit einer Siegquote unter 31 %. Diese Grenze gilt erst nach mindestens 10 abgeschlossenen Spielen; neue Spieler dürfen in ihren ersten 10 Spielen an allen unteren Tischen spielen.",
   leadersChips: "Meiste gewonnene Chips",
   leadersRate: "Höchste Siegquoten",

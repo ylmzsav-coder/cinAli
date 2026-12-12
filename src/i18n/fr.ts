@@ -815,7 +815,7 @@ const fr: Messages = {
   carliTitle: "Çarli · 4 joueurs",
   rateBlockTitleCarli: "Tu ne peux pas t’asseoir à la table Çarli",
   rateBlockTextCarli: "Seuls les joueurs avec un taux de victoire d’au moins {need} % peuvent s’asseoir à Çarli. Ton taux est de {rate} % ({won} victoires sur {played} parties). En dessous de 31 %, on joue au Salon de thé ; gagne là-bas pour l’augmenter.",
-  rule_rate_carli: "Condition d’accès à Çarli : seuls les joueurs ayant un taux de victoire d’au moins 31 % peuvent s’asseoir aux tables Çarli (4 joueurs). En dessous, on joue au Salon de thé ; la raison du refus s’affiche à l’écran.",
+  rule_rate_carli: "Condition d’accès à Çarli : seuls les joueurs ayant un taux de victoire d’au moins 31 % peuvent s’asseoir aux tables Çarli (4 joueurs). En dessous, on joue au Salon de thé ; la raison du refus s’affiche à l’écran. Au Salon de thé 25, les adversaires ordinateur jouent au niveau facile (pour les débutants) ; au Salon de thé 50 et au Salon de thé 100, ils jouent au niveau moyen.",
   rule_rate_high: "Limite de niveau : chacun joue seulement aux tables de son niveau et un groupe en dessous. Le joueur Haute Société (76 % et plus) joue en Haute Société et Fifty Cent, pas au Çarli ni au Salon de thé ; le joueur Fifty Cent (50 % et plus) joue au Fifty Cent et au Çarli, pas au Salon de thé ; le joueur Çarli (31 % et plus) joue seulement au Çarli, pas au Salon de thé. Le Salon de thé est réservé aux joueurs dont le taux de victoire est inférieur à 31 %. Cette limite commence après au moins 10 parties terminées ; les nouveaux joueurs peuvent jouer à toutes les tables inférieures pendant leurs 10 premières parties.",
   leadersChips: "Plus gros gains de jetons",
   leadersRate: "Meilleurs taux de victoire",

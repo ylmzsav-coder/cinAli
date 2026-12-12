@@ -815,7 +815,7 @@ const it: Messages = {
   carliTitle: "Çarli · 4 giocatori",
   rateBlockTitleCarli: "Non puoi sederti al tavolo Çarli",
   rateBlockTextCarli: "Al Çarli possono sedersi solo i giocatori con una percentuale di vittorie di almeno il {need}%. La tua è {rate}% ({won} vittorie su {played} partite). Sotto il 31% si gioca alla Sala da tè; vinci lì per aumentarla.",
-  rule_rate_carli: "Requisito del Çarli: ai tavoli Çarli (4 giocatori) possono sedersi solo i giocatori con una percentuale di vittorie di almeno il 31%. Sotto questa soglia si gioca alla Sala da tè; il motivo appare sullo schermo.",
+  rule_rate_carli: "Requisito del Çarli: ai tavoli Çarli (4 giocatori) possono sedersi solo i giocatori con una percentuale di vittorie di almeno il 31%. Sotto questa soglia si gioca alla Sala da tè; il motivo appare sullo schermo. Alla Sala da tè 25 gli avversari computer giocano a livello facile (per i principianti); alla Sala da tè 50 e alla Sala da tè 100 giocano a livello medio.",
   rule_rate_high: "Limite di livello: ognuno gioca solo ai tavoli del proprio livello e un gruppo sotto. Il giocatore Alta Società (76% o più) gioca in Alta Società e Fifty Cent, non al Çarli né alla Sala da tè; il giocatore Fifty Cent (50% o più) gioca al Fifty Cent e al Çarli, non alla Sala da tè; il giocatore Çarli (31% o più) gioca solo al Çarli, non alla Sala da tè. La Sala da tè è solo per i giocatori con una percentuale di vittorie inferiore al 31%. Questo limite inizia dopo almeno 10 partite completate; i nuovi giocatori possono giocare a tutti i tavoli inferiori nelle prime 10 partite.",
   leadersChips: "Più fiche vinte",
   leadersRate: "Migliori percentuali di vittoria",

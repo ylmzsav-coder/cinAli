@@ -133,7 +133,7 @@ export const PLAYERS_PER_TABLE = 4;
 /** Oynanabilen masalar: Çaylak 100 → 300, Usta 500 → 1.500. */
 export const TABLES: TableConfig[] = [
   // Çayhane: dört kişilik, şart yok, iki harfli kelime geçerli (25 → 100, 50 → 200, 100 → 400)
-  { id: "caylak25", name: "Çayhane 25", entry: CAYHANE_KUCUK_ENTRY, hands: 1, level: "orta", prize: CAYHANE_KUCUK_PRIZE },
+  { id: "caylak25", name: "Çayhane 25", entry: CAYHANE_KUCUK_ENTRY, hands: 1, level: "kolay", prize: CAYHANE_KUCUK_PRIZE },
   { id: "caylak50", name: "Çayhane 50", entry: CAYHANE_ORTA_ENTRY, hands: 1, level: "orta", prize: CAYHANE_ORTA_PRIZE },
   { id: "caylak", name: "Çayhane", entry: TABLE_ENTRY, hands: 1, level: "orta", prize: TABLE_PRIZE },
   // Çarli: dört kişilik, başarı oranı %31+; iki harfli kelime yok; yazılı sohbet yok
