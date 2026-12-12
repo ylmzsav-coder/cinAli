@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef, useState } from "react";
+import { dealSound } from "../feedback";
 
 /** Dağıtım animasyonunda iki taş arasındaki süre (ms). */
 export const DEAL_STEP_MS = 70;
@@ -10,10 +11,11 @@ const shown = new Set<string>();
 
 /**
  * Yeni elin başında ıstaka boş görünür, taşlar sırayla ıstakaya dizilir.
- * key: elin kimliği (null = yeni el değil, animasyon yok); count: ıstakadaki taş sayısı.
+ * key: elin kimliği (null = yeni el değil, animasyon yok); count: ıstakadaki taş sayısı;
+ * sound: açıksa her taş ıstakaya oturunca taş sesi çıkar.
  * Otomatik testlerde (navigator.webdriver) animasyon kapalıdır: taş konumlarını ölçen denetimler etkilenmesin.
  */
-export function useDealAnimation(key: string | null, count: number): boolean {
+export function useDealAnimation(key: string | null, count: number, sound = false): boolean {
   const [dealing, setDealing] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useLayoutEffect(() => {
@@ -22,6 +24,7 @@ export function useDealAnimation(key: string | null, count: number): boolean {
     if (typeof navigator !== "undefined" && navigator.webdriver && !(window as { __dealAnim?: boolean }).__dealAnim) return;
     if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     setDealing(true);
+    if (sound) dealSound(count, DEAL_STEP_MS, Math.round(DEAL_TILE_MS * 0.7));
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setDealing(false), count * DEAL_STEP_MS + DEAL_TILE_MS + 150);
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps

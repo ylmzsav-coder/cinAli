@@ -175,6 +175,17 @@ export function tileSound(kind: TileSound) {
   }
 }
 
+/**
+ * Dağıtım sesi: taşlar ıstakaya sırayla inerken her taş için hafif bir "tak" (ıstakaya oturma anında).
+ * stepMs: iki taş arası; landMs: taşın inip ıstakaya değdiği an (animasyonun %70'i).
+ */
+export function dealSound(count: number, stepMs: number, landMs: number) {
+  const a = audio();
+  if (!a) return;
+  const t0 = a.currentTime + 0.01;
+  for (let i = 0; i < count; i++) clack(a, t0 + (i * stepMs + landMs) / 1000 + Math.random() * 0.008, 0.45 + Math.random() * 0.12, 1.05 * (0.92 + Math.random() * 0.16));
+}
+
 /** Roket kalkış sesi: gürleyen ateş (süzgeçli gürültü) ve alçak uğultu; ~2,2 sn. */
 export function rocketSound() {
   const a = audio();

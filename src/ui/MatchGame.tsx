@@ -379,7 +379,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   const byId = useMemo(() => new Map<number, AnyTile>((state?.players[ME].rack ?? []).map((x) => [x.id, x])), [state]);
   // Yeni oyunun başında ıstaka boş görünür, taşlar sırayla ıstakaya dizilir (dağıtım animasyonu)
   const freshDeal = !!state && state.phase !== "over" && state.discards.every((d) => !d.length);
-  const dealing = useDealAnimation(freshDeal ? `${V.id}:${online ? "on" : "off"}:${state!.seed}` : null, state?.players[ME].rack.length ?? 0);
+  const dealing = useDealAnimation(freshDeal ? `${V.id}:${online ? "on" : "off"}:${state!.seed}` : null, state?.players[ME].rack.length ?? 0, sound);
   const rack = useMemo(() => layout.filter((id): id is number => id !== null).map((id) => byId.get(id)!), [layout, byId]);
   // Sayılan çiftlerdeki taşlar yeşil çerçeveyle işaretlenir
   // Gölgeli ıstakada kendi gölgesindeki taş öncelikli sayılır (yeşil çerçeve onda görünür)

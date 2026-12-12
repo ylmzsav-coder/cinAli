@@ -537,7 +537,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const tileById = useMemo(() => new Map(me.rack.map((t) => [t.id, t])), [me.rack]);
   // Yeni elin başında ıstaka boş görünür, taşlar sırayla ıstakaya dizilir (dağıtım animasyonu)
   const freshHand = state.phase !== "gameOver" && !state.table.length && state.discards.every((d) => !d.length);
-  const dealing = useDealAnimation(freshHand ? `okey:${tableId ?? ""}:${state.seed}:${state.handNo}` : null, me.rack.length);
+  const dealing = useDealAnimation(freshHand ? `okey:${tableId ?? ""}:${state.seed}:${state.handNo}` : null, me.rack.length, sound);
   const selectedTiles = selected.map((id) => tileById.get(id)!).filter(Boolean);
   // Sizin alabileceğiniz taş: soldaki oyuncunun attığı en üst taş
   const leftPile = state.discards[prevIndex(state, ME)];
