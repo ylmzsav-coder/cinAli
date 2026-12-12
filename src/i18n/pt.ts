@@ -35,7 +35,7 @@ const pt: Messages = {
   duelTable2: "Mesa 2",
   rateBlockTitleDuel2: "Você não pode sentar na mesa 2 do Word 101",
   rateBlockTextDuel2: "Só podem sentar no Word 101 Mesa 2 jogadores com taxa de vitórias de pelo menos {need}%. A sua é {rate}% ({won} vitórias em {played} jogos). Vença nas mesas para aumentá-la.",
-  rule_duel2: "Word 101 Mesa 2: joga-se com as regras do Word 101; só podem sentar jogadores com taxa de vitórias de pelo menos 50%. Há três mesas: entrada 100 fichas (200 ao vencedor), 1.000 fichas (2.000 ao vencedor) e 10.000 fichas (20.000 ao vencedor); em caso de empate a entrada é devolvida. O adversário computador joga aqui no nível mestre: conhece muito mais palavras, forma palavras longas, pode baixar duas palavras por vez e abre a mão cedo.",
+  rule_duel2: "Word 101 Mesa 2: joga-se com as regras do Word 101; só podem sentar jogadores com taxa de vitórias de pelo menos 50%. Há três mesas: entrada 100 fichas (200 ao vencedor), 1.000 fichas (2.000 ao vencedor) e 10.000 fichas (20.000 ao vencedor); em caso de empate a entrada é devolvida. O adversário computador joga no nível difícil na mesa de 100 e no nível mestre nas mesas de 1.000 e 10.000. No nível mestre conhece muito mais palavras, forma palavras longas, pode baixar duas palavras por vez e abre a mão cedo.",
   duelTwoPlayers: "2 jogadores",
   duelIntroTitle: "Bem-vindo ao Duelo de Palavras!",
   spaceTitle: "Uzay",

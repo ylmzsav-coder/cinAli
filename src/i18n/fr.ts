@@ -35,7 +35,7 @@ const fr: Messages = {
   duelTable2: "Table 2",
   rateBlockTitleDuel2: "Tu ne peux pas t’asseoir à la table 2 de Word 101",
   rateBlockTextDuel2: "Seuls les joueurs avec un taux de victoire d’au moins {need} % peuvent s’asseoir à Word 101 Table 2. Ton taux est de {rate} % ({won} victoires sur {played} parties). Gagne aux tables pour l’augmenter.",
-  rule_duel2: "Word 101 Table 2 : se joue avec les règles de Word 101 Table 1 ; seuls les joueurs avec un taux de victoire d’au moins 50 % peuvent s’asseoir. Il y a trois tables : mise 100 jetons (200 au gagnant), 1 000 jetons (2 000 au gagnant) et 10 000 jetons (20 000 au gagnant) ; en cas d’égalité, la mise est remboursée. L’adversaire ordinateur joue ici au niveau maître : il connaît beaucoup plus de mots, forme des mots longs, peut poser deux mots par tour et ouvre sa main tôt.",
+  rule_duel2: "Word 101 Table 2 : se joue avec les règles de Word 101 Table 1 ; seuls les joueurs avec un taux de victoire d’au moins 50 % peuvent s’asseoir. Il y a trois tables : mise 100 jetons (200 au gagnant), 1 000 jetons (2 000 au gagnant) et 10 000 jetons (20 000 au gagnant) ; en cas d’égalité, la mise est remboursée. L’adversaire ordinateur joue au niveau difficile à la table 100 et au niveau maître aux tables 1 000 et 10 000. Au niveau maître, il connaît beaucoup plus de mots, forme des mots longs, peut poser deux mots par tour et ouvre sa main tôt.",
   duelTwoPlayers: "2 joueurs",
   duelIntroTitle: "Bienvenue dans Word 101 !",
   spaceTitle: "Uzay",
