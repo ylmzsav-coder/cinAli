@@ -322,6 +322,6 @@ describe("Word 101 Masa 2: usta bilgisayar", () => {
     const m2 = DUEL_TABLES.filter((t) => t.id.startsWith("w101b_"));
     expect(m2.length).toBeGreaterThan(0);
     expect(m2.map((t) => t.level)).toEqual(["zor", "usta", "usta"]); // Masa 2: 100'lük masa zor, 1000 ve 10000 usta
-    expect(DUEL_TABLES.filter((t) => t.id.startsWith("w101_")).every((t) => t.level === "kolay")).toBe(true);
+    expect(DUEL_TABLES.filter((t) => t.id.startsWith("w101_")).every((t) => t.level === "orta")).toBe(true);
   });
 });
