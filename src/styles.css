@@ -2948,3 +2948,12 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-bubbles .bubble { position: static; transform: none; background: #fffbe6; color: #222; border-radius: 12px; padding: 4px 12px; font-size: 0.9rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); overflow-wrap: anywhere; }
 .ct-bubbles .bubble.mine { background: #e3f2fd; }
 .ct-bubbles .bubble-emoji { font-size: 1.1rem; }
+/* Word 101 Masa 2: 💬 solda, mikrofon sağda (WORD 101 yazısının iki yanında) */
+.hub .duel-hub .w101-name .w101-ico-r { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 0.3em; display: inline-flex; align-items: center; color: #fff; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); }
+/* Çiftetelli: sohbet (💬) sol kenarda, mikrofon sağ kenarda */
+.hub .hub-row3 .ciftetelli-hub { position: relative; }
+.hub .hub-row3 .ciftetelli-hub .cift-side { position: absolute; top: 0.3em; font-size: 0.62em; line-height: 1; display: inline-flex; align-items: center; color: #fff; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); pointer-events: none; }
+.hub .hub-row3 .ciftetelli-hub .cift-chat { left: 0.6em; }
+.hub .hub-row3 .ciftetelli-hub .cift-mic { right: 0.6em; }
+/* Dar ekranda Word 101 taşları küçülür: Masa 2'nin 💬 ve 🎤 simgeleri düğmenin içinde kalır */
+@media (max-width: 760px) { .hub .duel-hub .w101-name { font-size: 0.8em; } }
