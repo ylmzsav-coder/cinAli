@@ -5,16 +5,16 @@ const T = (id: number, fig: string) => ({ id, fig }) as CfTile;
 const full = () => FIGS.flatMap((f, i) => [T(i * 2, f), T(i * 2 + 1, f)]);
 
 describe("Çiftetelli", () => {
-  it("10 figür × 7 taş + 4 BOŞ + 2 YILDIZ joker = 76 taş; yıldız figür değil", () => {
+  it("10 figür × 6 taş + 14 BOŞ + 2 YILDIZ joker = 76 taş; yıldız figür değil", () => {
     const s = createSet();
     expect(FIGS.length).toBe(10);
     expect(FIGS).not.toContain("star");
-    expect(COPIES).toBe(7);
+    expect(COPIES).toBe(6);
     expect(s.length).toBe(76);
     expect(s.filter((x) => x.fig === "jstar").length).toBe(2);
     expect(s.filter((x) => x.fig === "bulb").length).toBe(0);
-    expect(s.filter((x) => x.fig === "blank").length).toBe(4);
-    for (const f of FIGS) expect(s.filter((x) => x.fig === f).length).toBe(7);
+    expect(s.filter((x) => x.fig === "blank").length).toBe(14);
+    for (const f of FIGS) expect(s.filter((x) => x.fig === f).length).toBe(6);
   });
   it("BOŞ taş işe yaramaz: çifte girmez, joker sayılmaz; elinde BOŞ olan taş alınca atar, bilgisayar önce BOŞ taşı atar", () => {
     // 19 taş (9 çift + MERCURY tek) + BOŞ: joker sayılmaz, el tamam değil
