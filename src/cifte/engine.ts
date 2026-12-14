@@ -5,11 +5,11 @@
  *   Her figürden COPIES (5) taş: 50; 24 BOŞ taş: 74; 2 joker (YILDIZ: kırmızı zemin, sarı yıldız, köşelerde J): 76 taş.
  *   Joker eksik olan herhangi bir taşın yerine geçer. BOŞ taş (beyaz, üstünde yalnızca "BOŞ" yazar) işe yaramaz
  *   (karavana): hiçbir çifte girmez; elinde BOŞ taş olan oyuncu taş alınca bir taş atmak zorundadır.
- * - Herkese 13 taş dağıtılır; ilk başlayan da (Uzay'daki gibi) önce desteden taş çeker.
+ * - Herkese 10 taş dağıtılır; ilk başlayan da (Uzay'daki gibi) önce desteden taş çeker.
  *   Dağıtılan elde bir figürden en çok iki taş olur.
  * - Sırası gelen desteden bir taş çeker ya da rakibin attığı son taşı alır.
  *   Taş işine yarıyorsa (çifti eksik bir figür ya da joker) ıstakaya girer, taş atmadan sıra geçer;
- *   işine yaramıyorsa (o figürün çifti zaten tamam) bir taş atar. Istaka böylece 13 taştan 20 taşa büyür.
+ *   işine yaramıyorsa (o figürün çifti zaten tamam) bir taş atar. Istaka böylece 10 taştan 20 taşa büyür.
  * - 20 taşı 10 çift olan (her figürden iki; eksikleri joker tamamlar) elini açar ve kazanır.
  * - Deste biterse atılan taşlar (her yığının en üstteki taşı yerinde kalır) karıştırılıp yeni deste olur;
  *   bu yalnızca bir kez olur. Deste yine biterse berabere, giriş ücretleri iade edilir.
@@ -38,7 +38,7 @@ export function _tune(copies: number) { COPIES = copies; }
 /** Oyuncu sayısı (2 kişilik masa). */
 export const SEATS = 2;
 /** Dağıtılan taş ve oyunu bitiren ıstaka. */
-export const DEAL = 13;
+export const DEAL = 10;
 export const HAND = 20;
 /** Çift sayısı (hedef). */
 export const TARGET = FIGS.length; // 10
@@ -69,7 +69,7 @@ export function newCifte(names: string[], bots: boolean[], seed: number): CfStat
 
 /**
  * El dağıtma: taşlar okeydeki gibi sırayla birer birer dağıtılır; bir elde bir figürden en çok iki taş
- * olur, fazlası destede kalır. (Önce bir ele 13 taş verilseydi, onun atladığı taşlar hep ikinci ele
+ * olur, fazlası destede kalır. (Önce bir ele bütün taşları verilseydi, onun atladığı taşlar hep ikinci ele
  * geçer ve ikinci el biraz daha güçlü olurdu.)
  */
 function dealHands(deck: CfTile[], seats: number, n: number): CfTile[][] {

@@ -42,7 +42,7 @@ for (const game of ["uzay", "cifte"]) {
   };
   let { t, view, hand } = await read(A);
   check(`${game}: masa başladı, ${seats} koltuk (${seats - 2} bot)`, t.status === "playing" && t.seats.length === seats && t.seats.filter((s) => s.bot).length === seats - 2);
-  if (game === "cifte") check("cifte: herkese 13 taş, destede 76 − 26 − 1 (ilk başlayan çekti) ya da 50", [49, 50].includes(view.deckCount) && view.players.every((p) => p.rackCount === 13 || p.rackCount === 14), `deste ${view.deckCount}`);
+  if (game === "cifte") check("cifte: herkese 10 taş, destede 76 − 20 − 1 (ilk başlayan çekti) ya da 56", [55, 56].includes(view.deckCount) && view.players.every((p) => p.rackCount === 10 || p.rackCount === 11), `deste ${view.deckCount}`);
   check(`${game}: görünümde deste, ıstaka ve tohum yok`, !("deck" in view) && !("seed" in view) && view.players.every((p) => !("rack" in p) && p.rackCount > 0) && view.deckCount > 0, `deste ${view.deckCount}`);
   check(`${game}: başkasının ıstakası okunamaz`, (await getDoc(doc(A.db, "tables", id, "hands", B.uid)).then(() => "EVET", (e) => e.code)) === "permission-denied");
   check(`${game}: kendi ıstakası okunur`, Array.isArray(hand.rack) && hand.rack.length > 0, `${hand.rack.length} taş`);
