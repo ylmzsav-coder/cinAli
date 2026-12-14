@@ -5,16 +5,28 @@
 import { MatchGame, RACK_SLOTS, type Home, type TileProps, type Variant } from "./MatchGame";
 import { SYMBOLS, symName, TARGET, type Sym, type UState, type UTile, autoStep, botStep, discardUzay, distinctCount, newUzay, VERSION } from "../uzay/engine";
 import { SymArt, UzayIcon } from "../uzay/art";
-import { uiLang } from "../i18n";
+import { t, uiLang } from "../i18n";
 
 export function SymTile({ tile, selected, onClick, small, paired, extra, onPointerDown }: TileProps) {
   const sym = tile.fig as Sym;
-  const name = symName(sym, uiLang());
+  // Çiftetelli BOŞ taşı: beyaz, resimsiz, yalnızca siyah yazıyla BOŞ (işe yaramaz taş)
+  if ((tile.fig as string) === "blank") {
+    return (
+      <button type="button" className={`ct-tile uz-tile uz-blank ${selected ? "sel" : ""} ${small ? "small" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={t("cfBlank")} aria-pressed={selected}>
+        <span className="uz-blank-word">{t("cfBlank")}</span>
+      </button>
+    );
+  }
+  // Çiftetelli jokeri YILDIZ: Uzay jokeri gibi kırmızı zemin ve köşelerde J, üstünde sarı yıldız
+  const cfJoker = (tile.fig as string) === "jstar";
+  const art: Sym = cfJoker ? "star" : sym;
+  const joker = sym === "bulb" || cfJoker;
+  const name = symName(art, uiLang());
   return (
-    <button type="button" className={`ct-tile uz-tile uz-${sym} ${selected ? "sel" : ""} ${small ? "small" : ""} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
-      {sym === "bulb" && <span className="uz-joker-j" aria-hidden="true">J</span>}
-      {sym === "bulb" && <span className="uz-joker-j bl" aria-hidden="true">J</span>}
-      <span className="ct-art"><SymArt sym={sym} /></span>
+    <button type="button" className={`ct-tile uz-tile uz-${cfJoker ? "bulb uz-jstar" : sym} ${selected ? "sel" : ""} ${small ? "small" : ""} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
+      {joker && <span className="uz-joker-j" aria-hidden="true">J</span>}
+      {joker && <span className="uz-joker-j bl" aria-hidden="true">J</span>}
+      <span className="ct-art"><SymArt sym={art} /></span>
       <span className="ct-name">{name}</span>
     </button>
   );

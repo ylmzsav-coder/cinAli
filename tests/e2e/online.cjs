@@ -449,7 +449,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   if (OP === "" || OP === "3") {
   // ---- Uzay ve Çiftetelli: çevrimiçi masa (iki gerçek oyuncu) ----
   for (const [hub, nm, code0] of [[".uzay-duel-row", "Uzay", "uzay"], [".ciftetelli-hub", "Çiftetelli", "cifte"]]) {
-    console.log(`\n== Çevrimiçi: ${nm} arkadaşla oyna (2 kişilik özel oda) ve 4 kişilik masa`);
+    console.log(`\n== Çevrimiçi: ${nm} arkadaşla oyna (2 kişilik özel oda) ve oyunun masası`);
     const U = await player(browser, "Umut"), V = await player(browser, "Vildan");
     const openGame = async (p) => {
       await p.locator(hub).tap(); await W(p, 400);
@@ -506,17 +506,20 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     check(`${nm}: özel odada 'Tekrar oyna' sayacı yok, Menü var`, (await U.locator(".ct-over .ct-menu").count()) === 1 && (await U.locator(".ct-over .next-auto").count()) === 0);
     await U.locator(".ct-over .ct-menu").tap();
     check(`${nm}: Menü ile ana ekrana dönüldü`, await until(async () => (await U.locator(hub).count()) > 0, 8000));
-    // 4 kişilik masa: Otur → bekleme odası → bilgisayarlarla başlar
+    // Oyunun masası (Uzay 4, Çiftetelli 2 kişilik): Otur → bekleme odası → bilgisayarlarla başlar
+    const seatsN = code0 === "cifte" ? 2 : 4;
     await V.locator(".ct-over .ct-menu").tap();
     await until(async () => (await V.locator(hub).count()) > 0, 8000);
     await openGame(V);
     await V.locator(".room-stake button").first().tap();
     await V.locator(".sosyete-sit").tap();
     const waiting = await until(async () => (await V.locator(".waiting-seats").count()) > 0, 15000);
-    check(`${nm}: Otur 4 kişilik çevrimiçi bekleme odasını açtı`, waiting && (await V.locator(".waiting-seats > *").count()) === 4);
-    await V.getByRole("button", { name: "Şimdi başlat" }).tap().catch(() => {});
-    const four = await until(async () => (await V.locator(`.${code0}-game .ct-seat`).count()) === 3, 20000);
-    check(`${nm}: 4 kişilik masa bilgisayarlarla başladı`, four);
+    check(`${nm}: Otur ${seatsN} kişilik çevrimiçi bekleme odasını açtı${seatsN === 2 ? " (rakip aranıyor)" : ""}`, waiting && (await V.locator(".waiting-seats > *").count()) === seatsN && (seatsN === 4 || (await V.locator(".opp-searching").count()) === 1));
+    // 4 kişilik masada "Şimdi başlat", 2 kişilik rakip aramada "Bilgisayarla oyna"
+    if (seatsN === 2) await V.locator(".opp-searching .primary").tap().catch(() => {});
+    else await V.getByRole("button", { name: "Şimdi başlat" }).tap().catch(() => {});
+    const four = await until(async () => (await V.locator(`.${code0}-game .ct-seat`).count()) === seatsN - 1, 40000);
+    check(`${nm}: ${seatsN} kişilik masa bilgisayarlarla başladı`, four);
     check(`${nm} çevrimiçi testinde tarayıcı hatası yok`, !U.errors.length && !V.errors.length, [...U.errors, ...V.errors].slice(0, 2).join(" | "));
     for (const p of [U, V]) await p.context().close();
   }

@@ -58,6 +58,8 @@ export interface Variant {
   id: "uzay" | "cifte";
   /** Istaka sütun sayısı (iki sıra); yoksa 10 */
   cols?: number;
+  /** Masadaki oyuncu sayısı (Çiftetelli: 2); verilmezse 4. */
+  seats?: 2 | 4;
   saveKey: string;
   stakeKey: string;
   introKey: string;
@@ -251,12 +253,13 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
     save(null);
     onBack();
   };
-  /** players: 4 kişilik masa ya da 2 kişilik özel oda (arkadaşla). */
-  const start = (e = entry, players = 4) => {
+  /** friend: arkadaşla oynanan 2 kişilik özel oda; değilse oyunun masası (Uzay 4, Çiftetelli 2 kişilik). */
+  const start = (e = entry, friend = false) => {
     if (online) { online.again?.(); return; }
+    const players = friend ? 2 : V.seats ?? 4;
     // Çevrimiçi: masa sunucuda açılır (gerçek oyuncularla eşleşme; boş koltuklara bilgisayar oturur)
-    const tb = onOnline ? matchTable(V.id, e, players === 2 ? 2 : 4) : undefined;
-    if (onOnline && tb) { onOnline(players === 2 ? "create" : "public", tb); return; }
+    const tb = onOnline ? matchTable(V.id, e, friend) : undefined;
+    if (onOnline && tb) { onOnline(friend ? "create" : "public", tb); return; }
     const stake = MATCH_STAKES.find((x) => x.entry === e) ?? MATCH_STAKES[0];
     if (!wallet.spend(stake.entry, "masa-giris", V.id)) { setMsg(t("ctNeedChips", { need: stake.entry.toLocaleString() })); return; }
     const pool = botNames().slice().sort(() => Math.random() - 0.5);
@@ -290,7 +293,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   const endShown = saved?.state.phase === "over" && !(saved.state.winner === ME && rocket !== "done");
   const [autoLeft, setAutoLeft] = useState<number | null>(null);
   const againRef = useRef<() => void>(() => {});
-  againRef.current = () => { if (saved) start(saved.entry, saved.state.players.length); };
+  againRef.current = () => { if (saved) start(saved.entry, saved.state.players.length < (V.seats ?? 4)); };
   useEffect(() => {
     if (!endShown || (online && !online.again)) { setAutoLeft(null); return; }
     let n = AUTO_NEXT_SECONDS;
@@ -415,14 +418,14 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
 
   if (online && (!saved || !state)) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
   if ((!saved || !state) && friendWait) {
-    return <TableLobby name={name} entry={entry} prize={entry * 2} className={`${V.id}-lobby`} players={2} friends onStart={() => { setFriendWait(false); start(entry, 2); }} onLeave={() => setFriendWait(false)} />;
+    return <TableLobby name={name} entry={entry} prize={entry * 2} className={`${V.id}-lobby`} players={2} friends onStart={() => { setFriendWait(false); start(entry, true); }} onLeave={() => setFriendWait(false)} />;
   }
   if (!saved || !state) {
     return (
       <div className={`lobby ozel-lobby duel-lobby ct-lobby ${V.id}-lobby`}>
         <div className="lobby-felt">
           <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
-          <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span><Icon size="1.1em" /></span></span> {t(K.title)} · {t("ctFourPlayers")}</div>
+          <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span><Icon size="1.1em" /></span></span> {t(K.title)} · {t(V.seats === 2 ? "ctTwoPlayers" : "ctFourPlayers")}</div>
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
@@ -430,12 +433,12 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
                 {MATCH_STAKES.map((x) => (
                   <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => { setEntry(x.entry); write(V.stakeKey, x.entry); }}>
                     <span><Chips amount={x.entry} /></span>
-                    <span className="room-stake-arrow">→ <Chips amount={x.prize} /></span>
+                    <span className="room-stake-arrow">→ <Chips amount={V.seats === 2 ? x.entry * 2 : x.prize} /></span>
                   </button>
                 ))}
               </div>
               {/* Otur: çevrimiçi masa (sunucu açıkken), değilse bilgisayarlarla cihazda */}
-              <SitFriendChoices onSit={() => start()} onFriend={() => (onOnline ? start(entry, 2) : setFriendWait(true))} note={t("friendRoomNote")} />
+              <SitFriendChoices onSit={() => start()} onFriend={() => (onOnline ? start(entry, true) : setFriendWait(true))} note={t("friendRoomNote")} />
               <LobbyRulesLink onOpen={() => setIntro(true)} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t(K.forfeited)}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
@@ -707,7 +710,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
               : <h3>{w === ME ? `🎉 ${t(K.win)}` : w === null ? `🤝 ${t("ctDrawn")}` : <><Icon /> {t(K.lost, { name: state.players[w].name })}</>}</h3>}
             {w !== ME && <p>{w === null ? <>{t("ctRefund")} <Chips amount={saved.entry} /></> : t("ctLostChips", { n: saved.entry.toLocaleString() })}</p>}
             <div className="modal-actions">
-              {(!online || online.again) && <button type="button" className="primary ct-again" onClick={() => start(saved.entry, saved.state.players.length)}>{t("ctAgain")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>}
+              {(!online || online.again) && <button type="button" className="primary ct-again" onClick={() => start(saved.entry, saved.state.players.length < (V.seats ?? 4))}>{t("ctAgain")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>}
               <button type="button" className="ct-menu" onClick={exit}>{t("ctMenu")}</button>
             </div>
             {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}

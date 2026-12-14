@@ -1,39 +1,48 @@
 /**
- * Çiftetelli: 4 kişilik çift toplama oyunu (okey gibi çek-at), Uzay taşlarıyla.
+ * Çiftetelli: 2 kişilik çift toplama oyunu (okey gibi çek-at), Uzay taşlarıyla.
  *
- * - 11 figür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE)
- *   ve 3 gök cismi (GÜNEŞ, AY, YILDIZ). Her figürden COPIES (10) taş ve 2 joker (YILDIRIM): 112 taş.
- *   Joker eksik olan herhangi bir taşın yerine geçer.
- * - Herkese 14 taş dağıtılır; ilk başlayan da (Uzay'daki gibi) önce desteden taş çeker.
+ * - 10 figür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE) ve GÜNEŞ, AY.
+ *   Her figürden COPIES (7) taş: 70; 4 BOŞ taş: 74; 2 joker (YILDIZ: kırmızı zemin, sarı yıldız, köşelerde J): 76 taş.
+ *   Joker eksik olan herhangi bir taşın yerine geçer. BOŞ taş (beyaz, üstünde yalnızca "BOŞ" yazar) işe yaramaz
+ *   (karavana): hiçbir çifte girmez; elinde BOŞ taş olan oyuncu taş alınca bir taş atmak zorundadır.
+ * - Herkese 13 taş dağıtılır; ilk başlayan da (Uzay'daki gibi) önce desteden taş çeker.
  *   Dağıtılan elde bir figürden en çok iki taş olur.
- * - Sırası gelen desteden bir taş çeker ya da soldaki oyuncunun attığı son taşı alır.
+ * - Sırası gelen desteden bir taş çeker ya da rakibin attığı son taşı alır.
  *   Taş işine yarıyorsa (çifti eksik bir figür ya da joker) ıstakaya girer, taş atmadan sıra geçer;
- *   işine yaramıyorsa (o figürün çifti zaten tamam) bir taş atar. Istaka böylece 14 taştan 22 taşa büyür.
- * - 22 taşı 11 çift olan (her figürden iki; eksikleri joker tamamlar) elini açar ve kazanır.
+ *   işine yaramıyorsa (o figürün çifti zaten tamam) bir taş atar. Istaka böylece 13 taştan 20 taşa büyür.
+ * - 20 taşı 10 çift olan (her figürden iki; eksikleri joker tamamlar) elini açar ve kazanır.
  * - Deste biterse atılan taşlar (her yığının en üstteki taşı yerinde kalır) karıştırılıp yeni deste olur;
  *   bu yalnızca bir kez olur. Deste yine biterse berabere, giriş ücretleri iade edilir.
  */
 import { CState, CTile, discardTile, drawTile, endDraw, nextOf, prevOf, botDiscard, rng, takeDiscard } from "../match/engine";
-import { PLANETS, SKY, JOKER, type Sym } from "../uzay/engine";
+import { PLANETS } from "../uzay/engine";
 
-export const FIGS = [...PLANETS, ...SKY] as const;
-export const CSYMBOLS = [...FIGS, JOKER] as const;
-export type CSym = (typeof CSYMBOLS)[number] & Sym;
+export const FIGS = [...PLANETS, "sun", "moon"] as const;
+/** Çiftetelli jokeri: YILDIZ (kırmızı zemin üzerinde sarı yıldız, köşelerde J). */
+export const JOKER = "jstar" as const;
+/** İşe yaramayan boş taş (karavana). */
+export const BLANK = "blank" as const;
+export const CSYMBOLS = [...FIGS, JOKER, BLANK] as const;
+export type CSym = (typeof CSYMBOLS)[number];
 
 /** Her figürden kaç taş. */
-export let COPIES = 10;
-/** Joker (yıldırım) sayısı. */
+export let COPIES = 7;
+/** Joker (yıldız) sayısı. */
 export const JOKERS = 2;
-export const COUNT = (s: CSym) => (s === JOKER ? JOKERS : COPIES);
+/** BOŞ taş sayısı. */
+export const BLANKS = 4;
+export const COUNT = (s: CSym) => (s === JOKER ? JOKERS : s === BLANK ? BLANKS : COPIES);
 /** Yalnızca ayar ölçümü için. */
 export function _tune(copies: number) { COPIES = copies; }
 
+/** Oyuncu sayısı (2 kişilik masa). */
+export const SEATS = 2;
 /** Dağıtılan taş ve oyunu bitiren ıstaka. */
-export const DEAL = 14;
-export const HAND = 22;
+export const DEAL = 13;
+export const HAND = 20;
 /** Çift sayısı (hedef). */
-export const TARGET = FIGS.length; // 11
-export const VERSION = 4;
+export const TARGET = FIGS.length; // 10
+export const VERSION = 6;
 
 export type CfTile = CTile<CSym>;
 export type CfState = CState<CSym>;
@@ -70,27 +79,33 @@ function dealHand(deck: CfTile[], n: number): CfTile[] {
   return hand;
 }
 
+/** Figür taşlarının sayısı (joker ve BOŞ taş sayılmaz). */
 const counts = (rack: CfTile[]) => {
   const m = new Map<string, number>();
-  for (const x of rack) if (x.fig !== JOKER) m.set(x.fig!, (m.get(x.fig!) ?? 0) + 1);
+  for (const x of rack) if (x.fig !== JOKER && x.fig !== BLANK) m.set(x.fig!, (m.get(x.fig!) ?? 0) + 1);
   return m;
 };
+const jokersIn = (rack: CfTile[]) => rack.filter((x) => x.fig === JOKER).length;
+const hasBlank = (rack: CfTile[]) => rack.some((x) => x.fig === BLANK);
 
-/** Tamamlanan çift sayısı: tam çiftler + jokerle tamamlanan tekler (+ iki jokerden bir çift), en çok 11. */
+/** Tamamlanan çift sayısı: tam çiftler + jokerle tamamlanan tekler (+ iki jokerden bir çift), en çok 10. */
 export function pairCount(rack: CfTile[]): number {
   const m = counts(rack);
   let full = 0, single = 0;
   for (const f of FIGS) { const c = m.get(f) ?? 0; if (c >= 2) full++; else if (c === 1) single++; }
-  const j = rack.length - [...m.values()].reduce((a, b) => a + b, 0);
+  const j = jokersIn(rack);
   const used = Math.min(j, single);
   return Math.min(TARGET, full + used + Math.floor((j - used) / 2));
 }
 
-/** Istaka geçerli mi: hiçbir figürden ikiden fazla yok ve en çok 22 taş (fazla taş yoksa atmaya gerek yok). */
-export const fits = (rack: CfTile[]) => rack.length <= HAND && [...counts(rack).values()].every((n) => n <= 2);
+/**
+ * Istaka geçerli mi: BOŞ taş yok, hiçbir figürden ikiden fazla yok ve en çok 20 taş (fazla taş yoksa atmaya gerek yok).
+ * Elinde BOŞ taş olan oyuncu taş alınca bir taş atar (BOŞ taşı atarak ondan kurtulur).
+ */
+export const fits = (rack: CfTile[]) => rack.length <= HAND && !hasBlank(rack) && [...counts(rack).values()].every((n) => n <= 2);
 
 /**
- * Taş alındıktan sonra: işe yarıyorsa (ıstaka geçerli) taş tutulur; 11 çift tamamsa oyuncu kazanır,
+ * Taş alındıktan sonra: işe yarıyorsa (ıstaka geçerli) taş tutulur; 10 çift tamamsa oyuncu kazanır,
  * değilse taş atmadan sıra geçer. İşe yaramıyorsa oyuncu bir taş atar.
  */
 function afterGain(s: CfState): CfState {
@@ -106,7 +121,7 @@ export { refillDeck } from "../match/engine";
 export const drawCifte = (s: CfState) => { const n = drawTile(s); return n.phase === "discard" ? afterGain(n) : n; };
 export const takeCifte = (s: CfState) => afterGain(takeDiscard(s));
 
-/** 22 taş 11 çift mi (her figürden iki; eksikleri joker tamamlar)? */
+/** 20 taş 10 çift mi (her figürden iki; eksikleri joker tamamlar)? */
 export const isComplete = (rack: CfTile[]) => rack.length === HAND && pairCount(rack) === TARGET;
 
 export const discardCifte = (s: CfState, id: number) => discardTile(s, id, isComplete);
@@ -117,7 +132,7 @@ export const discardCifte = (s: CfState, id: number) => discardTile(s, id, isCom
 export const helps = (rack: CfTile[], t: CfTile) => fits([...rack, t]);
 
 /**
- * Atılacak taş: önce ikiden fazla olan figürlerin fazlası; yoksa tek kalan bir taş
+ * Atılacak taş: önce BOŞ taş, sonra ikiden fazla olan figürlerin fazlası; yoksa tek kalan bir taş
  * (masada çok görülen, yani tamamlanması zor olan önce). Joker atılmaz.
  */
 export function discardChoice(s: CfState, i = s.current, r: () => number = Math.random): number {
@@ -129,6 +144,7 @@ export function discardChoice(s: CfState, i = s.current, r: () => number = Math.
   let bestScore = -Infinity;
   for (const t of rack) {
     if (t.fig === JOKER) continue;
+    if (t.fig === BLANK) return t.id; // BOŞ taş işe yaramaz: önce o atılır
     const c = m.get(t.fig!) ?? 0;
     const score = (c > 2 ? 100 + c : c === 1 ? 10 : 0) + (seen.get(t.fig!) ?? 0) * 0.5 + r();
     if (score > bestScore) { bestScore = score; best = t; }

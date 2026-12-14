@@ -30,16 +30,19 @@ for (const game of ["uzay", "cifte"]) {
   const a0 = await A.balance();
   const ja = await A.call("joinTable", { type, lang: "tr", name: A.name });
   const jb = await B.call("joinTable", { type, lang: "tr", name: B.name });
-  check(`${game}: iki oyuncu aynı 4 kişilik masada, giriş 100`, ja.tableId === jb.tableId && (await A.balance()) === a0 - 100, `${a0} → ${await A.balance()}`);
+  // Uzay 4 kişilik (boş koltuklara bilgisayar), Çiftetelli 2 kişilik (dolunca kendiliğinden başlar, bilgisayar yok)
+  const seats = game === "cifte" ? 2 : 4, prize = game === "cifte" ? 200 : 400;
+  check(`${game}: iki oyuncu aynı ${seats} kişilik masada, giriş 100`, ja.tableId === jb.tableId && (await A.balance()) === a0 - 100, `${a0} → ${await A.balance()}`);
   const id = ja.tableId;
-  await A.call("startTable", { tableId: id });
+  if (seats === 4) await A.call("startTable", { tableId: id });
   const read = async (c) => {
     const t = (await getDoc(doc(c.db, "tables", id))).data();
     const h = (await getDoc(doc(c.db, "tables", id, "hands", c.uid))).data();
     return { t, view: t.view ? JSON.parse(t.view) : null, hand: h };
   };
   let { t, view, hand } = await read(A);
-  check(`${game}: masa başladı, 4 koltuk (2 bot)`, t.status === "playing" && t.seats.length === 4 && t.seats.filter((s) => s.bot).length === 2);
+  check(`${game}: masa başladı, ${seats} koltuk (${seats - 2} bot)`, t.status === "playing" && t.seats.length === seats && t.seats.filter((s) => s.bot).length === seats - 2);
+  if (game === "cifte") check("cifte: herkese 13 taş, destede 76 − 26 − 1 (ilk başlayan çekti) ya da 50", [49, 50].includes(view.deckCount) && view.players.every((p) => p.rackCount === 13 || p.rackCount === 14), `deste ${view.deckCount}`);
   check(`${game}: görünümde deste, ıstaka ve tohum yok`, !("deck" in view) && !("seed" in view) && view.players.every((p) => !("rack" in p) && p.rackCount > 0) && view.deckCount > 0, `deste ${view.deckCount}`);
   check(`${game}: başkasının ıstakası okunamaz`, (await getDoc(doc(A.db, "tables", id, "hands", B.uid)).then(() => "EVET", (e) => e.code)) === "permission-denied");
   check(`${game}: kendi ıstakası okunur`, Array.isArray(hand.rack) && hand.rack.length > 0, `${hand.rack.length} taş`);
@@ -65,12 +68,12 @@ for (const game of ["uzay", "cifte"]) {
   }
   ({ t, view } = await read(A));
   check(`${game}: insanlar hamle yaptı, botlar sunucuda oynadı`, moves >= 4 && view.turns >= moves, `hamle ${moves}, tur ${view.turns}`);
-  // A kazanmış gibi bitir: ödül 400, başarı sayıları
+  // A kazanmış gibi bitir: ödül (Uzay 400, Çiftetelli 200), başarı sayıları
   const [pa, wa] = await A.stats(), [pb] = await B.stats();
   const before = await A.balance();
   await A.call("testRunTimeouts", { tableId: id, winnerUid: A.uid });
   ({ t, view } = await read(A));
-  check(`${game}: oyun bitti, A kazandı, ödül 400`, t.status === "finished" && t.payouts[A.uid] === 400 && t.payouts[B.uid] === 0 && (await A.balance()) === before + 400, JSON.stringify(t.payouts));
+  check(`${game}: oyun bitti, A kazandı, ödül ${prize}`, t.status === "finished" && t.payouts[A.uid] === prize && t.payouts[B.uid] === 0 && (await A.balance()) === before + prize, JSON.stringify(t.payouts));
   const [pa2, wa2] = await A.stats(), [pb2] = await B.stats();
   check(`${game}: başarı oranı işlendi`, pa2 === pa + 1 && wa2 === wa + 1 && pb2 === pb + 1);
 

@@ -2892,3 +2892,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 @media (prefers-reduced-motion: reduce) {
   .okey-rack.dealing .rack-tile, .ct-rack.dealing .ct-slot > .ct-tile { animation: none; }
 }
+
+/* Çiftetelli BOŞ taşı: beyaz zemin, resim yok, siyah yazıyla BOŞ (işe yaramaz taş) */
+.ct-tile.uz-tile.uz-blank { background: linear-gradient(#ffffff, #eceff1); border-color: #b0bec5; box-shadow: 0 2px 0 #90a4ae; color: #111; display: flex; align-items: center; justify-content: center; }
+.ct-tile.uz-tile.uz-blank .uz-blank-word { color: #111; font-weight: 900; font-size: clamp(0.62rem, 1.9vw, 0.95rem); letter-spacing: 0.06em; }
+.ct-tile.uz-tile.uz-blank.small .uz-blank-word { font-size: 0.55rem; letter-spacing: 0; }

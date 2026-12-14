@@ -224,18 +224,19 @@ export const isTextChatType = (type: string | undefined) => !!tableById(type)?.c
 export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb?.id.startsWith("usta"); };
 
 /**
- * Uzay ve Çiftetelli masaları: 4 kişilik masa (uzay100 …) ve arkadaşla oynanan
- * 2 kişilik özel oda (uzayozel100 …, ödül giriş × 2). Başarı oranı şartı yok.
+ * Uzay ve Çiftetelli masaları: oyunun masası (uzay100 … 4 kişilik; cifte100 … 2 kişilik, ödül giriş × 2) ve
+ * arkadaşla oynanan 2 kişilik özel oda (uzayozel100 …, ödül giriş × 2). Başarı oranı şartı yok.
  */
+export const MATCH_SEATS = { uzay: 4, cifte: 2 } as const;
 export const MATCH_TABLES: TableConfig[] = (["uzay", "cifte"] as const).flatMap((g) =>
   MATCH_STAKES.flatMap((x): TableConfig[] => [
-    { id: `${g}${x.entry}`, name: `${g} ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.prize, players: 4, game: g, turnSeconds: MATCH_TURN_SECONDS },
+    { id: `${g}${x.entry}`, name: `${g} ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: MATCH_SEATS[g] === 2 ? x.entry * 2 : x.prize, players: MATCH_SEATS[g], game: g, turnSeconds: MATCH_TURN_SECONDS },
     { id: `${g}ozel${x.entry}`, name: `${g} özel ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.entry * 2, players: 2, game: g, turnSeconds: MATCH_TURN_SECONDS },
   ]),
 );
-/** Uzay / Çiftetelli masası: giriş ve oyuncu sayısına göre. */
-export function matchTable(game: "uzay" | "cifte", entry: number, players: 2 | 4 = 4): TableConfig | undefined {
-  return MATCH_TABLES.find((x) => x.game === game && x.entry === entry && x.players === players);
+/** Uzay / Çiftetelli masası: giriş ve tür (friend: arkadaşla oynanan özel oda) göre. */
+export function matchTable(game: "uzay" | "cifte", entry: number, friend = false): TableConfig | undefined {
+  return MATCH_TABLES.find((x) => x.game === game && x.entry === entry && x.id.startsWith(`${game}ozel`) === friend);
 }
 /**
  * Word 101 masaları (2 kişilik): Masa 1 (w101_100 …, bilgisayar orta) ve sohbetli, %50 şartlı Masa 2
@@ -251,7 +252,7 @@ export function duelTable(entry: number, second = false): TableConfig | undefine
   return DUEL_TABLES.find((x) => x.entry === entry && x.id.startsWith(second ? "w101b_" : "w101_"));
 }
 /** Yeni oturulabilen (rastgele eşleşmeli) masalar: Word Okey masaları, 4 kişilik oyun masaları ve Word 101. */
-export const joinableTableById = (id: string | undefined) => TABLES.find((x) => x.id === id) ?? MATCH_TABLES.find((x) => x.id === id && x.players === 4) ?? DUEL_TABLES.find((x) => x.id === id);
+export const joinableTableById = (id: string | undefined) => TABLES.find((x) => x.id === id) ?? MATCH_TABLES.find((x) => x.id === id && !x.id.includes("ozel")) ?? DUEL_TABLES.find((x) => x.id === id);
 
 /** Eski masalar: yalnızca önceki sürümde başlamış oyunların ödemesi için. */
 const LEGACY_TABLES: TableConfig[] = [

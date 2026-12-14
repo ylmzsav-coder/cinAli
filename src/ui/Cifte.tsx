@@ -1,13 +1,14 @@
 /**
- * Çiftetelli: Uzay taşlarıyla çift toplama oyunu. 8 gezegen + Güneş, Ay, Yıldız (11 figür) + Yıldırım (joker);
- * 22 taşla 11 çifti ilk dizen kazanır. Masa, ıstaka, sürükle-bırak, süre ve ödeme ortak çek-at ekranındadır (MatchGame).
+ * Çiftetelli: Uzay taşlarıyla 2 kişilik çift toplama oyunu. 8 gezegen + Güneş, Ay (10 figür) + Yıldız (joker) + BOŞ taş;
+ * 20 taşla 10 çifti ilk dizen kazanır. Masa, ıstaka, sürükle-bırak, süre ve ödeme ortak çek-at ekranındadır (MatchGame).
  */
 import { MatchGame, type Home, type Variant } from "./MatchGame";
 import { SymTile } from "./Uzay";
 import { CSYMBOLS, FIGS, TARGET, type CfState, type CfTile, type CSym, autoStep, botStep, discardCifte, drawCifte, takeCifte, newCifte, pairCount, VERSION } from "../cifte/engine";
 import { UzayIcon } from "../uzay/art";
 
-const JOKER = "bulb";
+const JOKER = "jstar";
+const BLANK = "blank";
 const order = (x: CfTile) => CSYMBOLS.indexOf(x.fig as CSym);
 
 /** Istakayı dizer: önce her figürün ilk iki taşı (sırasıyla), sonra joker (yıldırım), sonra fazlalar. */
@@ -17,7 +18,7 @@ function sortRack(rack: CfTile[]): CfTile[] {
   const extra: CfTile[] = [];
   for (const x of rack.slice().sort((a, b) => order(a) - order(b))) {
     const k = n.get(x.fig!) ?? 0;
-    if (x.fig === JOKER || k < 2) { n.set(x.fig!, k + 1); first.push(x); } else extra.push(x);
+    if (x.fig !== BLANK && (x.fig === JOKER || k < 2)) { n.set(x.fig!, k + 1); first.push(x); } else extra.push(x); // BOŞ taş en sona
   }
   return first.concat(extra);
 }
@@ -28,6 +29,7 @@ function highlighted(rack: CfTile[]): Set<number> {
   for (const x of rack) by.set(x.fig!, [...(by.get(x.fig!) ?? []), x]);
   const out = new Set<number>();
   for (const [f, xs] of by) {
+    if (f === BLANK) continue; // BOŞ taş hiçbir çifte girmez: çerçevesiz
     if (f === JOKER) xs.forEach((x) => out.add(x.id));
     else xs.slice(0, 2).forEach((x) => out.add(x.id)); // tek taş da kendi yuvasında çerçeveli; fazlası (3.) çerçevesiz
   }
@@ -35,10 +37,10 @@ function highlighted(rack: CfTile[]): Set<number> {
 }
 
 /**
- * Gölgeli ıstaka (12 sütun × 2 sıra): her figürün bir sütunu var, çiftin bir taşı üstte, diğeri hemen altında.
+ * Gölgeli ıstaka (11 sütun × 2 sıra): her figürün bir sütunu var, çiftin bir taşı üstte, diğeri hemen altında.
  * En sağdaki sütun fazla taşlar ve joker içindir (gölgesiz).
  */
-export const COLS = 12;
+export const COLS = FIGS.length + 1; // 10 figür + fazla taşlar/joker sütunu
 const HOME_SLOTS: Record<string, number[]> = Object.fromEntries(FIGS.map((f, c) => [f, [c, COLS + c]]));
 export const CIFTE_HOME: Home = {
   ghosts: Array.from({ length: COLS * 2 }, (_, i) => FIGS[i % COLS] ?? null),
@@ -53,6 +55,7 @@ export const CIFTE: Variant = {
   id: "cifte", saveKey: "wordokey.cifte", stakeKey: "wordokey.cifteStake", introKey: "wordokey.cifteIntroHide", version: VERSION,
   Icon: UzayIcon,
   cols: COLS,
+  seats: 2,
   keys: { title: "ciftetelliButton", introTitle: "cfIntroTitle", introText: "cfIntroText", progress: "cfProgress", hintFirst: "uzHintFirst", forfeited: "cfForfeited", win: "cfWin", lost: "cfLost" },
   newGame: (n, b, seed) => newCifte(n, b, seed) as unknown as S,
   botStep: (s) => botStep(s as unknown as CfState) as unknown as S,

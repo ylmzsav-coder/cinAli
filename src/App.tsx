@@ -631,7 +631,7 @@ export function App() {
       onJoinInvite={CLOUD ? (code) => { setOnline({ kind: "join", code }); setScreen("online"); } : undefined}
       onFriendGame={CLOUD ? (f, game) => {
         // Arkadaşa oyun isteği: kendi seviyesinin iki kişilik özel odası açılır, arkadaşa davet gider.
-        const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" ? matchTable(game, MATCH_STAKES[0].entry, 2) : duelTable(DUEL_STAKES[0].entry);
+        const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" ? matchTable(game, MATCH_STAKES[0].entry, true) : duelTable(DUEL_STAKES[0].entry);
         if (!table) return;
         setOnline({ kind: "create", table, inviteUid: f.uid });
         setScreen("online");
