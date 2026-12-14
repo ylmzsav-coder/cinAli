@@ -2987,3 +2987,26 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .cifte-game .ct-center-row > .ct-deck { position: static; right: auto; top: auto; }
 /* Kelimelerin Kök Değeri: Uzay Oyunu yazısıyla aynı ince stil */
 .hub .hub-wordnum-row .wordnum-hub { font-weight: 300 !important; letter-spacing: normal; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
+/* Sohbet düğmesi tüm sohbetli masalarda aynı: sarı, yuvarlak köşeli "💬 Sohbet et" (Çiftetelli'deki gibi), yazı her ekranda görünür */
+.okey .topbar-actions .chat-room-btn, .ct-top .ct-chat-btn {
+  width: auto !important; min-width: 0 !important; height: auto !important; min-height: 34px; padding: 4px 12px !important;
+  display: inline-flex !important; flex-direction: row !important; align-items: center; justify-content: center; gap: 0.3em !important;
+  background: #ffd54f !important; color: #3b2500 !important; border: 0 !important; border-radius: 12px !important;
+  font-size: 1rem !important; font-weight: 800; white-space: nowrap; overflow: visible; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3);
+}
+.okey .topbar-actions .chat-room-btn.on, .ct-top .ct-chat-btn.on { background: #f0a500 !important; }
+.okey .topbar-actions .chat-room-btn .chat-room-label, .ct-top .ct-chat-btn .chat-room-label { display: inline !important; font-size: 0.95em !important; font-weight: 800; margin: 0 !important; line-height: 1.1; color: #3b2500; }
+@media (max-width: 800px) {
+  .okey .topbar-actions .chat-room-btn, .ct-top .ct-chat-btn { font-size: 0.8rem !important; padding: 3px 8px !important; min-height: 30px; }
+}
+@media (max-width: 700px) {
+  .okey .topbar-actions .chat-room-btn { font-size: 0.72rem !important; padding: 2px 6px !important; gap: 0.2em !important; }
+  .okey .topbar-center > .buy-btn { width: 9.5vw !important; }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .okey .topbar-actions .chat-room-btn { font-size: 0.82rem !important; padding: 3px 8px !important; }
+  .okey .topbar-center > .buy-btn { width: 11.5vw !important; min-width: 0 !important; }
+}
+@media (min-width: 701px) and (max-width: 900px) {
+  .okey .topbar-actions > .quit-btn { width: 13vw !important; min-width: 0 !important; font-size: 0.7rem !important; padding-left: 4px !important; padding-right: 4px !important; }
+}
