@@ -16,7 +16,7 @@ Bu dosya her yeni oturumun başında okunur.
 - APK'yı kullanıcının kuzeni indirir; sormadan herkese açık sürüm (release) oluşturulmaz.
 - **Word 101 sayı düzeni (19'un katları) korunur:** deste 76 taş (74 harf + 2 joker = 19 × 4), herkese 19 taş
   dağıtılır (19 × 1), dağıtımdan sonra destede 38 taş (19 × 2; ilk başlayan da oyuna taş çekerek başlar),
-  hamle süresi 57 saniye (19 × 3). Bu sayılar ve destedeki harf adetleri kullanıcının onayı olmadan değiştirilmez;
+  hamle süresi 38 saniye (19 × 2; kullanıcının isteğiyle tüm masalarda 57 → 38). Bu sayılar ve destedeki harf adetleri kullanıcının onayı olmadan değiştirilmez;
   deste önerilerinde taş eklemek yerine harf değiştirme (toplam 76 kalacak şekilde) önerilir.
 - **Word 101 destesinde C yoktur:** 29 harfli alfabeden yalnızca C çıkarılmıştır, destede 28 harf çeşidi kullanılır.
   Bu bilinçli bir tasarım kararıdır; C'li kelimeler jokerle oynanır. Kullanıcının onayı olmadan C eklenmez.

@@ -26,17 +26,17 @@ export const DUEL2_STAKES: readonly { entry: number; prize: number }[] = [
 ];
 export const DUEL2_MIN_RATE = 50;
 /** Word 101: masadayken her hamle için sayaç (saniye). */
-export const DUEL_TURN_SECONDS = 57;
+export const DUEL_TURN_SECONDS = 38;
 /** Uzay hamle süresi (saniye): dolarsa taş otomatik çekilir ve atılır. */
-export const MATCH_TURN_SECONDS = 57;
+export const MATCH_TURN_SECONDS = 38;
 /**
  * Ana menüdeki "Çevrimiçi" düğmesi, aynı anda çevrimiçi oyuncu sayısı ilk kez bu sayıya
  * ulaşınca görünür; o andan sonra (sayı düşse de) hep görünür kalır.
  */
 export const ONLINE_SHOW_AT = 999;
 
-/** Hamle süresi (saniye): Word Okey masalarında 47 sn (Sosyete 38 sn). */
-export const TABLE_TURN_SECONDS = 47;
+/** Hamle süresi (saniye): tüm masalarda 38 sn (19 × 2). */
+export const TABLE_TURN_SECONDS = 38;
 /** Sosyete (profesyonel masa ve özel odaları): hamle süresi 38 sn (19 × 2). */
 export const SOSYETE_TURN_SECONDS = 38;
 /** Çayhane (4 kişi, şart yok): 25 → 100, 50 → 200, 100 → 400. */

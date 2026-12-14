@@ -20,7 +20,7 @@ export interface TableConfig {
   minWord?: number;
   /** Masaya oturmak için gereken en düşük başarı oranı (yüzde). Sosyete: 76. */
   minRate?: number;
-  /** Hamle süresi (saniye); verilmezse TABLE_TURN_SECONDS (47). Sosyete: 38. */
+  /** Hamle süresi (saniye); verilmezse TABLE_TURN_SECONDS (38). */
   turnSeconds?: number;
   /** Oyuncular arası serbest sohbet (küfür filtreli). Sosyete ve Fifty Cent'te ücretsiz. */
   chat?: boolean;

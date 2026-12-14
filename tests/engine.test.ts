@@ -764,10 +764,10 @@ describe("Sosyete giriş şartı (başarı oranı)", () => {
     expect(rateAllows(cay, 40, 9)).toBe(true); // ilk 10 oyunda Çarli oyuncusu da Çayhane'de oynayabilir
     expect(rateAllows(cay, 40, 10)).toBe(false);
     expect(allowedTierTables(10)).toEqual(["caylak"]);
-    // Çarli: 4 kişi, en az 3 harf, yazılı sohbet yok, 47 sn
+    // Çarli: 4 kişi, en az 3 harf, yazılı sohbet yok, 38 sn
     for (const id of ["carli", "carli2", "carli3"]) {
       const tb = TABLES.find((x) => x.id === id)!;
-      expect([tb.players ?? 4, tb.minWord, isTextChatType(id), turnFor(tb)], id).toEqual([4, 3, false, 47]);
+      expect([tb.players ?? 4, tb.minWord, isTextChatType(id), turnFor(tb)], id).toEqual([4, 3, false, 38]);
       expect(isChatType(id), id).toBe(true); // boşta kalanın girişi yanma kuralı sürüyor
     }
   });
@@ -798,8 +798,8 @@ describe("başarı oranı (sunucu ve cihaz aynı kural)", () => {
 
 import { turnSecondsFor } from "../src/economy/tables";
 describe("hamle süresi", () => {
-  it("Word Okey masalarında hamle süresi 47 sn, Sosyete'de 38 sn", () => {
-    for (const tb of TABLES) expect(turnSecondsFor(tb), tb.id).toBe(tb.id.startsWith("usta") ? 38 : 47);
+  it("Word Okey masalarında hamle süresi 38 sn (tüm masalar)", () => {
+    for (const tb of TABLES) expect(turnSecondsFor(tb), tb.id).toBe(38);
   });
 });
 
