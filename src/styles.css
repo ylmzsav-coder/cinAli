@@ -2927,3 +2927,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
   .modal.ref-invite-modal { gap: 8px; padding-top: 12px; padding-bottom: 12px; }
   .modal.ref-invite-modal .invite-rewards { margin: 0; }
 }
+/* Liderlik (19 oyuncu): başlık, kendi satırın ve Kapat sabit; yalnızca liste kayar */
+.leaders-modal { display: flex; flex-direction: column; overflow: hidden; }
+.leaders-modal > .leaders-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.leaders-modal > :not(.leaders-list) { flex: none; }

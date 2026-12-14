@@ -835,7 +835,7 @@ const pt: Messages = {
   leadersProgress: "{played}/{n} jogos",
   leadersLoading: "A carregar a lista…",
   leadersTierOf: "jogador {tier}",
-  rule_leaders: "Classificações: o menu principal mostra os 7 melhores jogadores em «Mais fichas ganhas» e «Melhores taxas de vitória». Para entrar na lista das melhores taxas é preciso concluir pelo menos 100 jogos, assim quem ganha 1 jogo a 100% e não volta a jogar não fica na lista.",
+  rule_leaders: "Classificações: o menu principal mostra os 19 melhores jogadores (no máximo 19) em «Mais fichas ganhas» e «Melhores taxas de vitória». Para entrar na lista das melhores taxas é preciso concluir pelo menos 100 jogos, assim quem ganha 1 jogo a 100% e não volta a jogar não fica na lista.",
   rule_pro: "Palavras de duas letras só são válidas na Casa de chá. No Çarli, Alta Sociedade (mesa profissional) e Fifty Cent não são válidas; abre-se e joga-se com palavras de pelo menos 3 letras.",
   close: "Fechar",
   handCol: "Rodada",

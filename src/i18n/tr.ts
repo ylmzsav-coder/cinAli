@@ -839,7 +839,7 @@ const tr = {
   leadersProgress: "{played}/{n} oyun",
   leadersLoading: "Liste yükleniyor…",
   leadersTierOf: "{tier} oyuncusu",
-  rule_leaders: "Liderlik listeleri: Ana menüde \"En çok çip kazananlar\" ve \"Başarı oranı en yüksekler\" listelerinde ilk 7 oyuncu sıralanır. Başarı oranı en yüksekler listesine girebilmek için en az 100 oyun tamamlanması gerekir; böylece 1 oyun kazanıp %100 oranla listeye yazılan ve sonra hiç oynamayan oyuncular listeyi tutamaz.",
+  rule_leaders: "Liderlik listeleri: Ana menüde \"En çok çip kazananlar\" ve \"Başarı oranı en yüksekler\" listelerinde ilk 19 oyuncu sıralanır (en fazla 19). Başarı oranı en yüksekler listesine girebilmek için en az 100 oyun tamamlanması gerekir; böylece 1 oyun kazanıp %100 oranla listeye yazılan ve sonra hiç oynamayan oyuncular listeyi tutamaz.",
   rule_pro: "İki harfli kelimeler yalnızca Çayhane masasında geçerlidir. Çarli, Sosyete (profesyonel masa), ve Fifty Cent'te iki harfli kelimeler geçerli değildir; en az 3 harfli kelimelerle açılır ve oynanır.",
   close: "Kapat",
   handCol: "El",

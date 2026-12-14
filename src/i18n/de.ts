@@ -835,7 +835,7 @@ const de: Messages = {
   leadersProgress: "{played}/{n} Spiele",
   leadersLoading: "Liste wird geladen…",
   leadersTierOf: "{tier}-Spieler",
-  rule_leaders: "Bestenlisten: Im Hauptmenü stehen die besten 7 Spieler in „Meiste gewonnene Chips“ und „Höchste Siegquoten“. Für die Liste der höchsten Siegquoten musst du mindestens 100 Spiele abgeschlossen haben – so kann niemand mit 1 Sieg und 100 % die Liste halten, ohne weiterzuspielen.",
+  rule_leaders: "Bestenlisten: Im Hauptmenü stehen die besten 19 Spieler (höchstens 19) in „Meiste gewonnene Chips“ und „Höchste Siegquoten“. Für die Liste der höchsten Siegquoten musst du mindestens 100 Spiele abgeschlossen haben – so kann niemand mit 1 Sieg und 100 % die Liste halten, ohne weiterzuspielen.",
   rule_pro: "Wörter mit zwei Buchstaben sind nur im Teehaus erlaubt. Bei Çarli, Schickeria (Profitisch) und Fifty Cent sind sie nicht erlaubt; eröffnet und gespielt wird mit Wörtern ab 3 Buchstaben.",
   close: "Schließen",
   handCol: "Runde",

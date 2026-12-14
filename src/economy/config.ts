@@ -100,8 +100,8 @@ export const INVITE_FRIEND_BONUS = 380;
 /** UTC gününe göre anahtar (günlük ödül ve reklam sınırı için). */
 export const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);
 
-/** Liderlik tabloları: her listede gösterilen oyuncu sayısı. */
-export const LEADER_SIZE = 7;
+/** Liderlik tabloları: her listede gösterilen oyuncu sayısı (en fazla 19). */
+export const LEADER_SIZE = 19;
 /**
  * "Başarı oranı en yüksekler" listesine girmek için tamamlanmış en az oyun sayısı
  * (1 oyun kazanıp %100 ile listeye yazılıp bir daha oynamayan oyuncu listeyi tutmasın).

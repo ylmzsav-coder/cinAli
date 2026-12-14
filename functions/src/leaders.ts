@@ -1,6 +1,6 @@
 /**
- * Liderlik tabloları (ana menü): en çok çip kazanan 7 oyuncu ve başarı oranı en yüksek
- * 7 oyuncu. Oran listesine yalnızca en az LEADER_MIN_GAMES oyun tamamlamış oyuncular girer.
+ * Liderlik tabloları (ana menü): en çok çip kazanan 19 oyuncu ve başarı oranı en yüksek
+ * 19 oyuncu (LEADER_SIZE). Oran listesine yalnızca en az LEADER_MIN_GAMES oyun tamamlamış oyuncular girer.
  * Engellenmiş (banlı) hesaplar listelenmez. Sonuç kısa süre önbellekte tutulur.
  *
  * Firestore: meta/leaders { at, chips: Leader[], rate: Leader[] }

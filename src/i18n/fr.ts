@@ -835,7 +835,7 @@ const fr: Messages = {
   leadersProgress: "{played}/{n} parties",
   leadersLoading: "Chargement de la liste…",
   leadersTierOf: "joueur {tier}",
-  rule_leaders: "Classements : le menu principal affiche les 7 meilleurs joueurs dans « Plus gros gains de jetons » et « Meilleurs taux de victoire ». Pour entrer dans la liste des meilleurs taux, il faut avoir terminé au moins 100 parties : un joueur qui gagne 1 partie à 100 % puis ne joue plus ne peut pas garder la liste.",
+  rule_leaders: "Classements : le menu principal affiche les 19 meilleurs joueurs (19 au maximum) dans « Plus gros gains de jetons » et « Meilleurs taux de victoire ». Pour entrer dans la liste des meilleurs taux, il faut avoir terminé au moins 100 parties : un joueur qui gagne 1 partie à 100 % puis ne joue plus ne peut pas garder la liste.",
   rule_pro: "Les mots de deux lettres ne sont acceptés qu’au Salon de thé. À Çarli, à la Haute Société (table pro) et au Fifty Cent, ils ne sont pas acceptés ; on ouvre et on joue avec des mots d’au moins 3 lettres.",
   close: "Fermer",
   handCol: "Manche",

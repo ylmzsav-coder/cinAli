@@ -31,10 +31,15 @@ await P.cem.call("testSetStats", { played: 99, won: 99, chipsWon: 7_000_000 });
 await P.dila.call("testSetStats", { played: 1, won: 1, chipsWon: 0 });
 await P.emre.call("testSetStats", { played: 500, won: 499, chipsWon: 99_000_000, banned: true });
 await P.fatma.call("testSetStats", { played: 100, won: 100, chipsWon: 1 });
+// Sınır denetimi: 20 oyuncu daha (%67, 1.000-20.000 çip) → listeler 19'da kesilmeli
+for (let i = 1; i <= 20; i++) {
+  const x = await client(`Oyuncu${i}`);
+  await x.call("testSetStats", { played: 150, won: 100, chipsWon: i * 1000 });
+}
 
 const r = await P.dila.call("leaderboards", {});
 const names = (l) => l.map((x) => x.name);
-check("iki liste de en fazla 7 oyuncu", r.chips.length <= 7 && r.rate.length <= 7, `${r.chips.length} / ${r.rate.length}`);
+check("iki listede de tam 19 oyuncu (25 aday varken 19'da kesildi)", r.chips.length === 19 && r.rate.length === 19, `${r.chips.length} / ${r.rate.length}`);
 check("listeye girme şartı 100 oyun", r.minGames === 100);
 // Çip listesi: Ayla > Barış > Cem sırasıyla, engelli Emre yok
 const ci = ["Ayla", "Barış", "Cem"].map((n) => names(r.chips).indexOf(n));
