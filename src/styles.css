@@ -3010,3 +3010,10 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 @media (min-width: 701px) and (max-width: 900px) {
   .okey .topbar-actions > .quit-btn { width: 13vw !important; min-width: 0 !important; font-size: 0.7rem !important; padding-left: 4px !important; padding-right: 4px !important; }
 }
+/* Uzay / Çiftetelli: hamle sırası gelen rakibin profil resmi yeşil halka içine alınır (yanıp söner) */
+.ct-seat.turn { border-color: #43d16b; box-shadow: 0 0 10px rgba(67, 209, 107, 0.6); }
+.ct-top.seat-up .ct-seat.ct-top.turn { background: none; box-shadow: none; border-color: transparent; }
+.ct-seat.turn .avatar { box-shadow: 0 0 0 3px #43d16b, 0 0 14px 2px rgba(67, 209, 107, 0.85); animation: ct-turn-ring 1.2s ease-in-out infinite; }
+.ct-seat.turn .ct-seat-name { color: #7dff9f; }
+@keyframes ct-turn-ring { 50% { box-shadow: 0 0 0 4px #43d16b, 0 0 22px 6px rgba(67, 209, 107, 0.55); } }
+@media (prefers-reduced-motion: reduce) { .ct-seat.turn .avatar { animation: none; } }
