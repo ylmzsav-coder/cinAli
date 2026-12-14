@@ -148,7 +148,7 @@ export function safeDiscard<F extends string>(s: CState<F>, id: number, complete
   const without = (tid: number) => p.rack.filter((x) => x.id !== tid);
   if (!complete(without(id))) return id;
   const ok = (t: CTile<F>) => !complete(without(t.id));
-  const isJoker = (t: CTile<F>) => t.fig === null || t.fig === "bulb";
+  const isJoker = (t: CTile<F>) => t.fig === null || t.fig === "bulb" || t.fig === "jstar";
   return (p.rack.find((t) => !isJoker(t) && ok(t)) ?? p.rack.find(ok))?.id ?? id;
 }
 

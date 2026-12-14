@@ -62,21 +62,27 @@ export function newCifte(names: string[], bots: boolean[], seed: number): CfStat
     [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
   }
   const starter = Math.floor(r() * names.length);
-  const players = names.map((name, i) => ({ name, bot: bots[i], rack: dealHand(tiles, DEAL) }));
+  const hands = dealHands(tiles, names.length, DEAL);
+  const players = names.map((name, i) => ({ name, bot: bots[i], rack: hands[i] }));
   return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "draw", turns: 0 };
 }
 
-/** El dağıtma: bir figürden en çok iki taş verilir; fazlası destede kalır. */
-function dealHand(deck: CfTile[], n: number): CfTile[] {
-  const hand: CfTile[] = [];
-  const m = new Map<string, number>();
-  for (let i = 0; i < deck.length && hand.length < n; ) {
-    const t = deck[i];
-    const k = m.get(t.fig!) ?? 0;
-    if (t.fig === JOKER || k < 2) { m.set(t.fig!, k + 1); hand.push(t); deck.splice(i, 1); }
-    else i++;
+/**
+ * El dağıtma: taşlar okeydeki gibi sırayla birer birer dağıtılır; bir elde bir figürden en çok iki taş
+ * olur, fazlası destede kalır. (Önce bir ele 13 taş verilseydi, onun atladığı taşlar hep ikinci ele
+ * geçer ve ikinci el biraz daha güçlü olurdu.)
+ */
+function dealHands(deck: CfTile[], seats: number, n: number): CfTile[][] {
+  const hands: CfTile[][] = Array.from({ length: seats }, () => []);
+  const m = hands.map(() => new Map<string, number>());
+  for (let round = 0; round < n; round++) for (let p = 0; p < seats; p++) {
+    const i = deck.findIndex((t) => t.fig === JOKER || (m[p].get(t.fig!) ?? 0) < 2);
+    if (i < 0) continue;
+    const [t] = deck.splice(i, 1);
+    m[p].set(t.fig!, (m[p].get(t.fig!) ?? 0) + 1);
+    hands[p].push(t);
   }
-  return hand;
+  return hands;
 }
 
 /** Figür taşlarının sayısı (joker ve BOŞ taş sayılmaz). */

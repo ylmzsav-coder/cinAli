@@ -65,7 +65,8 @@ export function newUzay(names: string[], bots: boolean[], seed: number): UState 
     [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
   }
   const starter = Math.floor(r() * names.length);
-  const players = names.map((name, i) => ({ name, bot: bots[i], rack: dealHand(tiles, HAND) }));
+  const hands = dealHands(tiles, names.length, HAND);
+  const players = names.map((name, i) => ({ name, bot: bots[i], rack: hands[i] }));
   return { v: VERSION, seed, players, deck: tiles, discards: players.map(() => []), current: starter, phase: "draw", turns: 0 };
 }
 
@@ -76,16 +77,20 @@ export function newUzay(names: string[], bots: boolean[], seed: number): UState 
  * 14 peri tamamlamak için daha çok taş çekmek gerekir ve oyun uzar. Kural herkes için aynıdır.
  */
 export let DEAL_DISTINCT = 8;
-function dealHand(deck: UTile[], n: number): UTile[] {
-  const hand: UTile[] = [];
-  const kinds = new Set<string>();
-  for (let i = 0; i < deck.length && hand.length < n; ) {
-    const t = deck[i];
-    const key = t.fig === JOKER ? `j${t.id}` : t.fig!;
-    if (kinds.has(key) || kinds.size < DEAL_DISTINCT) { kinds.add(key); hand.push(t); deck.splice(i, 1); }
-    else i++;
+// Taşlar okeydeki gibi sırayla birer birer dağıtılır (önce bir ele hepsi verilseydi, onun atladığı
+// taşlar sonraki ellere geçer ve ilk el, yani oyuncunun eli, biraz zayıf kalırdı).
+function dealHands(deck: UTile[], seats: number, n: number): UTile[][] {
+  const hands: UTile[][] = Array.from({ length: seats }, () => []);
+  const kinds = hands.map(() => new Set<string>());
+  for (let round = 0; round < n; round++) for (let p = 0; p < seats; p++) {
+    const key = (t: UTile) => (t.fig === JOKER ? `j${t.id}` : t.fig!);
+    const i = deck.findIndex((t) => kinds[p].has(key(t)) || kinds[p].size < DEAL_DISTINCT);
+    if (i < 0) continue;
+    const [t] = deck.splice(i, 1);
+    kinds[p].add(key(t));
+    hands[p].push(t);
   }
-  return hand;
+  return hands;
 }
 
 /** Bilgisayar işine yarayan atılmış taşı bu olasılıkla alır (gerisinde desteden çeker). */
