@@ -2978,3 +2978,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-take-label { color: #fff; font-weight: 900; font-size: clamp(0.85rem, 2vw, 1.15rem); white-space: nowrap; }
 .ct-take-box.ready { border-color: #ffd54f; box-shadow: 0 0 12px rgba(255, 213, 79, 0.45); cursor: pointer; }
 .ct-take-box.ready .ct-take-label { color: #ffd54f; }
+/* Çiftetelli: uyarı yazısı masanın ortasında değil, en üstte */
+.cifte-game .ct-center { justify-content: flex-start; align-self: stretch; }
+.cifte-game .ct-center .ct-hint { order: -1; margin-top: 2px; }
