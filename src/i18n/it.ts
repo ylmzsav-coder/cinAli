@@ -353,6 +353,9 @@ const it: Messages = {
   wordTotal: "Totale {n}",
   autoDone: "Ordine auto: {words} (totale {total})",
   autoNone: "Nessuna parola possibile con queste tessere.",
+  arrangeTop: "ORDINA",
+  arrangeBottom: "TESSERE",
+  arrangeTilesAria: "Ordina tessere: allinea le parole automaticamente",
   start: "Inizia",
 
   tablesDesc: "La quota viene addebitata quando ti siedi. Il primo giocatore che finisce le tessere del suo leggio vince il premio.",

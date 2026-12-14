@@ -3017,3 +3017,14 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-seat.turn .ct-seat-name { color: #7dff9f; }
 @keyframes ct-turn-ring { 50% { box-shadow: 0 0 0 4px #43d16b, 0 0 22px 6px rgba(67, 209, 107, 0.55); } }
 @media (prefers-reduced-motion: reduce) { .ct-seat.turn .avatar { animation: none; } }
+/* TAŞ DİZ: ıstakanın solunda (101 PUAN AÇAR rozetinin yerinde), iki satır yazılı yuvarlak köşeli sarı düğme */
+.okey-rack .rack-arrange {
+  position: absolute; left: 8px; top: 50%; transform: translateY(-50%); z-index: 3;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  width: auto; min-width: 0; padding: 8px 8px; border-radius: 12px; cursor: pointer;
+  background: linear-gradient(#ffe082, #f0a500); color: #3b2500; border: 2px solid #8a5a00;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 3px 6px rgba(0, 0, 0, 0.4);
+  font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; font-weight: 900; line-height: 1;
+  font-size: clamp(0.7rem, 2.6vh, 1.05rem); letter-spacing: 0.02em;
+}
+.okey-rack .rack-arrange:active { transform: translateY(-50%) scale(0.95); }

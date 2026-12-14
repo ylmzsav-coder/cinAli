@@ -354,6 +354,9 @@ const tr = {
   wordTotal: "Toplam {n}",
   autoDone: "Otomatik per: {words} (toplam {total})",
   autoNone: "Bu taşlarla kelime bulunamadı.",
+  arrangeTop: "TAŞ",
+  arrangeBottom: "DİZ",
+  arrangeTilesAria: "Taş diz: kelimeleri otomatik diz",
   start: "Başla",
 
   // Masalar

@@ -5,7 +5,7 @@ import { VoiceButton } from "./Voice";
 import { TeaGlass } from "./GiftIcon";
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { CartIcon } from "./CartIcon";
-import { BOT_PROFILES, BotLevel, botStep } from "../game/bot";
+import { BOT_PROFILES, BotLevel, bestArrangement, botStep } from "../game/bot";
 import { Dictionary } from "../game/dictionary";
 import { duelHasMove, duelBotStep, duelCanExtend, duelNeedOf, duelEndTurn, duelExtend, duelOpen, duelPass, duelDraw, duelDiscard, duelAutoMove, duelTake } from "../game/duel";
 import { openNeedOf,
@@ -55,7 +55,7 @@ import { GiftSendModal } from "./Gifts";
 import { type Gift } from "../economy/gifts";
 import { GiftIcon } from "./GiftIcon";
 import { wallet } from "../economy/wallet";
-import { Slots, groupsOf, initialSlots, moveGroup, moveTile, syncSlots } from "./rack";
+import { Slots, arrangeWords, groupsOf, initialSlots, moveGroup, moveTile, syncSlots } from "./rack";
 import { TopHatIcon } from "./TopHat";
 import { dealStyle, useDealAnimation } from "./deal";
 
@@ -881,6 +881,33 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       .catch(() => req === meaningReq.current && setMeaning({ word, status: "error" }));
   };
 
+  /**
+   * TAŞ DİZ (Çayhane, Çarli, Fifty Cent): ıstakadaki taşlarla en çok puanlı kelimeleri (ve aynı harf
+   * per'lerini) bulup yan yana dizer; kalan taşlar sağa dizilir. Yalnızca ıstakayı düzenler, hamle yapmaz.
+   */
+  const arrangeTiles = () => {
+    const min = state.minWord ?? 2;
+    const res = bestArrangement(dict, me.rack).filter((r) => [...r.word].length >= min);
+    if (!res.length) {
+      setMessage({ text: t("autoNone"), error: true });
+      return;
+    }
+    const used = new Set(res.flatMap((r) => r.spec.tileIds));
+    const rest = slots.filter((id): id is number => id !== null && !used.has(id));
+    setSlots(arrangeWords(res.map((r) => r.spec.tileIds), rest));
+    // Jokerin seçilen harfini hatırla (ıstakada ve el açarken kullanılsın)
+    const picks: Record<number, Letter[]> = {};
+    for (const r of res) {
+      const jokerId = r.spec.tileIds.find((id) => tileById.get(id)?.letter === null);
+      if (jokerId !== undefined && r.spec.jokerLetters?.length) picks[jokerId] = r.spec.jokerLetters;
+    }
+    setJokerPick((p) => ({ ...p, ...picks }));
+    setSelected([]);
+    const total = res.reduce((n, r) => n + [...r.word].reduce((a, ch) => a + letterValue(ch), 0), 0);
+    setMessage({ text: t("autoDone", { words: res.map((r) => r.word).join(", "), total }) });
+    play("open");
+  };
+
   /** Grup etiketine dokununca: jokerli grupta harf seçtir. */
   const chooseGroupJoker = (g: GroupInfo) => {
     if (g.options.length < 2) return;
@@ -1360,6 +1387,13 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                 <small>{t("pointsWord")}</small>
                 <small>{t("opensWord")}</small>
               </span>
+            )}
+            {/* Solda (Çayhane, Çarli, Fifty Cent: açma puanı sınırı olmayan masalar): TAŞ DİZ düğmesi */}
+            {!duel && !openNeedOf(state) && !handOver && (
+              <button type="button" className="rack-arrange" onClick={arrangeTiles} aria-label={t("arrangeTilesAria")}>
+                <span>{t("arrangeTop")}</span>
+                <span>{t("arrangeBottom")}</span>
+              </button>
             )}
             {/* Sağda: yere açtığı ve işlediği kelimelerden topladığı puan */}
             <span className={`rack-score ${!me.opened && groupTotal > 0 ? "live" : ""}`} aria-label={t("myTableScore", { n: liveScore })}>

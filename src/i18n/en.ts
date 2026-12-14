@@ -353,6 +353,9 @@ const en: Messages = {
   wordTotal: "Total {n}",
   autoDone: "Auto arrange: {words} (total {total})",
   autoNone: "No words can be made with these tiles.",
+  arrangeTop: "ARRANGE",
+  arrangeBottom: "TILES",
+  arrangeTilesAria: "Arrange tiles: line up words automatically",
   start: "Start",
 
   tablesDesc: "The entry fee is taken when you sit down. The first player to finish the tiles on their rack wins the prize.",

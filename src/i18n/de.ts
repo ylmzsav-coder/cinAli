@@ -353,6 +353,9 @@ const de: Messages = {
   wordTotal: "Summe {n}",
   autoDone: "Auto-Ordnen: {words} (gesamt {total})",
   autoNone: "Mit diesen Steinen lässt sich kein Wort bilden.",
+  arrangeTop: "STEINE",
+  arrangeBottom: "ORDNEN",
+  arrangeTilesAria: "Steine ordnen: Wörter automatisch legen",
   start: "Los",
 
   tablesDesc: "Der Einsatz wird beim Hinsetzen abgezogen. Wer als Erster alle Steine seines Bretts ausspielt, gewinnt den Preis.",

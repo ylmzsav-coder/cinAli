@@ -353,6 +353,9 @@ const es: Messages = {
   wordTotal: "Total {n}",
   autoDone: "Orden auto: {words} (total {total})",
   autoNone: "No se puede formar ninguna palabra con estas fichas.",
+  arrangeTop: "ORDENAR",
+  arrangeBottom: "FICHAS",
+  arrangeTilesAria: "Ordenar fichas: colocar las palabras automáticamente",
   start: "Empezar",
 
   tablesDesc: "La entrada se cobra al sentarte. El primer jugador que termina las fichas de su atril gana el premio.",

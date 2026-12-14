@@ -353,6 +353,9 @@ const pt: Messages = {
   wordTotal: "Total {n}",
   autoDone: "Organização auto: {words} (total {total})",
   autoNone: "Nenhuma palavra possível com estas peças.",
+  arrangeTop: "ORGANIZAR",
+  arrangeBottom: "PEÇAS",
+  arrangeTilesAria: "Organizar peças: alinhar as palavras automaticamente",
   start: "Começar",
 
   tablesDesc: "A entrada é cobrada quando você se senta. O primeiro jogador que terminar as peças do seu suporte leva o prêmio.",

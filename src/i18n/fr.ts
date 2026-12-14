@@ -353,6 +353,9 @@ const fr: Messages = {
   wordTotal: "Total {n}",
   autoDone: "Rangement auto : {words} (total {total})",
   autoNone: "Aucun mot possible avec ces tuiles.",
+  arrangeTop: "RANGER",
+  arrangeBottom: "TUILES",
+  arrangeTilesAria: "Ranger les tuiles : aligner les mots automatiquement",
   start: "Jouer",
 
   tablesDesc: "La mise est prélevée quand vous vous asseyez. Le premier joueur qui termine les tuiles de son chevalet remporte le prix.",
