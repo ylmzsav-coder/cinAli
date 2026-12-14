@@ -2985,3 +2985,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .cifte-game .ct-center .ct-hint { display: none; }
 .cifte-game .ct-center { justify-content: center; }
 .cifte-game .ct-center-row > .ct-deck { position: static; right: auto; top: auto; }
+/* Kelimelerin Kök Değeri: Uzay Oyunu yazısıyla aynı ince stil */
+.hub .hub-wordnum-row .wordnum-hub { font-weight: 300 !important; letter-spacing: normal; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
