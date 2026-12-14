@@ -2981,3 +2981,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Çiftetelli: uyarı yazısı masanın ortasında değil, en üstte */
 .cifte-game .ct-center { justify-content: flex-start; align-self: stretch; }
 .cifte-game .ct-center .ct-hint { order: -1; margin-top: 2px; }
+/* Çiftetelli: uyarı yazısı gösterilmez; Deste-Çek masanın tam ortasında (büyük) */
+.cifte-game .ct-center .ct-hint { display: none; }
+.cifte-game .ct-center { justify-content: center; }
+.cifte-game .ct-center-row > .ct-deck { position: static; right: auto; top: auto; }
