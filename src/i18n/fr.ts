@@ -356,6 +356,7 @@ const fr: Messages = {
   arrangeTop: "RANGER",
   arrangeBottom: "TUILES",
   arrangeTilesAria: "Ranger les tuiles : aligner les mots automatiquement",
+  arrangeUsed: "Ranger les tuiles ne s'utilise qu'une fois par partie.",
   start: "Jouer",
 
   tablesDesc: "La mise est prélevée quand vous vous asseyez. Le premier joueur qui termine les tuiles de son chevalet remporte le prix.",

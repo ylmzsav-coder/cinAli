@@ -356,6 +356,7 @@ const en: Messages = {
   arrangeTop: "ARRANGE",
   arrangeBottom: "TILES",
   arrangeTilesAria: "Arrange tiles: line up words automatically",
+  arrangeUsed: "Arrange tiles can be used only once per game.",
   start: "Start",
 
   tablesDesc: "The entry fee is taken when you sit down. The first player to finish the tiles on their rack wins the prize.",

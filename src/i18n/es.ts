@@ -356,6 +356,7 @@ const es: Messages = {
   arrangeTop: "ORDENAR",
   arrangeBottom: "FICHAS",
   arrangeTilesAria: "Ordenar fichas: colocar las palabras automáticamente",
+  arrangeUsed: "Ordenar fichas solo se puede usar una vez por partida.",
   start: "Empezar",
 
   tablesDesc: "La entrada se cobra al sentarte. El primer jugador que termina las fichas de su atril gana el premio.",

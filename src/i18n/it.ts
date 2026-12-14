@@ -356,6 +356,7 @@ const it: Messages = {
   arrangeTop: "ORDINA",
   arrangeBottom: "TESSERE",
   arrangeTilesAria: "Ordina tessere: allinea le parole automaticamente",
+  arrangeUsed: "Ordina tessere si può usare una sola volta per partita.",
   start: "Inizia",
 
   tablesDesc: "La quota viene addebitata quando ti siedi. Il primo giocatore che finisce le tessere del suo leggio vince il premio.",

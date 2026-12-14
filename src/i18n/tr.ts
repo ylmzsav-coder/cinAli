@@ -357,6 +357,7 @@ const tr = {
   arrangeTop: "TAŞ",
   arrangeBottom: "DİZ",
   arrangeTilesAria: "Taş diz: kelimeleri otomatik diz",
+  arrangeUsed: "TAŞ DİZ her oyunda yalnızca bir kez kullanılır.",
   start: "Başla",
 
   // Masalar

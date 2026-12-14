@@ -885,7 +885,17 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
    * TAŞ DİZ (Çayhane, Çarli, Fifty Cent): ıstakadaki taşlarla en çok puanlı kelimeleri (ve aynı harf
    * per'lerini) bulup yan yana dizer; kalan taşlar sağa dizilir. Yalnızca ıstakayı düzenler, hamle yapmaz.
    */
+  // Her oyunda yalnızca bir kez (sayfa yenilense de hatırlanır)
+  const arrangeKey = `wordokey.arranged:${tableId ?? "off"}:${state.seed}:${state.handNo}`;
+  const [arranged, setArranged] = useState(false);
+  useEffect(() => {
+    try { setArranged(localStorage.getItem(arrangeKey) === "1"); } catch { setArranged(false); }
+  }, [arrangeKey]);
   const arrangeTiles = () => {
+    if (arranged) {
+      setMessage({ text: t("arrangeUsed"), error: true });
+      return;
+    }
     const min = state.minWord ?? 2;
     const res = bestArrangement(dict, me.rack).filter((r) => [...r.word].length >= min);
     if (!res.length) {
@@ -895,6 +905,12 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     const used = new Set(res.flatMap((r) => r.spec.tileIds));
     const rest = slots.filter((id): id is number => id !== null && !used.has(id));
     setSlots(arrangeWords(res.map((r) => r.spec.tileIds), rest));
+    setArranged(true);
+    try {
+      // Eski oyunların kayıtları birikmesin: önceki TAŞ DİZ kayıtları silinir
+      for (const k of Object.keys(localStorage)) if (k.startsWith("wordokey.arranged:")) localStorage.removeItem(k);
+      localStorage.setItem(arrangeKey, "1");
+    } catch { /* depolama kapalı: bu oturumda yine bir kez */ }
     // Jokerin seçilen harfini hatırla (ıstakada ve el açarken kullanılsın)
     const picks: Record<number, Letter[]> = {};
     for (const r of res) {
@@ -1390,7 +1406,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             )}
             {/* Solda (Çayhane, Çarli, Fifty Cent: açma puanı sınırı olmayan masalar): TAŞ DİZ düğmesi */}
             {!duel && !openNeedOf(state) && !handOver && (
-              <button type="button" className="rack-arrange" onClick={arrangeTiles} aria-label={t("arrangeTilesAria")}>
+              <button type="button" className={`rack-arrange ${arranged ? "used" : ""}`} onClick={arrangeTiles} disabled={arranged}
+                aria-label={t(arranged ? "arrangeUsed" : "arrangeTilesAria")} title={t(arranged ? "arrangeUsed" : "arrangeTilesAria")}>
                 <span>{t("arrangeTop")}</span>
                 <span>{t("arrangeBottom")}</span>
               </button>

@@ -356,6 +356,7 @@ const pt: Messages = {
   arrangeTop: "ORGANIZAR",
   arrangeBottom: "PEÇAS",
   arrangeTilesAria: "Organizar peças: alinhar as palavras automaticamente",
+  arrangeUsed: "Organizar peças só pode ser usado uma vez por partida.",
   start: "Começar",
 
   tablesDesc: "A entrada é cobrada quando você se senta. O primeiro jogador que terminar as peças do seu suporte leva o prêmio.",
