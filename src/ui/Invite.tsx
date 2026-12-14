@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useFitToScreen } from "./fit";
 import { INVITE_FRIEND_BONUS, INVITE_SHARE_REWARD } from "../economy/config";
 import { formatNumber, t } from "../i18n";
 import { canClaimShareReward, claimShareReward, inviteLink, inviteRewardsOn, shareInvite } from "../invite";
@@ -7,6 +8,7 @@ import { canClaimShareReward, claimShareReward, inviteLink, inviteRewardsOn, sha
 export function InviteModal({ onClose, onToast }: { onClose: () => void; onToast: (s: string) => void }) {
   const link = inviteLink();
   const [canReward, setCanReward] = useState(canClaimShareReward);
+  const fitRef = useFitToScreen<HTMLDivElement>();
   const text = t("refShareText", { chips: formatNumber(INVITE_FRIEND_BONUS), link });
   const done = (how: "shared" | "copied" | "cancel") => {
     if (how === "cancel") return;
@@ -16,7 +18,7 @@ export function InviteModal({ onClose, onToast }: { onClose: () => void; onToast
   };
   return (
     <div className="modal-bg" onClick={onClose}>
-      <div className="modal ref-invite-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("refTitle")}>
+      <div ref={fitRef} className="modal ref-invite-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("refTitle")}>
         <p className="welcome-gift" aria-hidden>🎁</p>
         <h3>{t("refTitle")}</h3>
         {inviteRewardsOn() ? (

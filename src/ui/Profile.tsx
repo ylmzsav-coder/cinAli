@@ -23,6 +23,7 @@ import { FriendsPanel } from "./Friends";
 import type { FriendStatus } from "../online/social";
 import type { GameRequestGame } from "../economy/tables";
 import { MyGiftsPanel, ProfileGifts, SeatGifts } from "./Gifts";
+import { useFitToScreen } from "./fit";
 
 const AVATAR_COLORS = ["#C62828", "#1565C0", "#E09100", "#2E7D32", "#6A1B9A", "#00838F"];
 const PHOTO_KEY = "wordokey.avatar";
@@ -216,9 +217,10 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
   const [, setPhotoV] = useState(0);
   const photo = settings?.showPhoto === false ? null : loadPhoto();
   const [tab, setTab] = useState<"summary" | "detail" | "friends" | "gifts" | "settings">("summary");
+  const fitRef = useFitToScreen<HTMLDivElement>();
   return (
     <div className="modal-bg" onClick={onClose}>
-      <div className={`modal profile-modal${tab === "detail" || tab === "settings" ? " profile-detail" : ""}`} onClick={(e) => e.stopPropagation()}>
+      <div ref={fitRef} className={`modal profile-modal${tab === "detail" || tab === "settings" ? " profile-detail" : ""}`} onClick={(e) => e.stopPropagation()}>
         <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
         <div className="profile-banner">
           <div className="profile-photo">
@@ -438,9 +440,10 @@ export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, rate
   const live = sums.map((v, i) => v + (active ? state.players[i].points ?? 0 : 0));
   const rank = [...live].sort((a, b) => b - a).indexOf(score) + 1;
   const words = state.table.filter((w) => w.owner === seat);
+  const fitRef = useFitToScreen<HTMLDivElement>();
   return (
     <div className="modal-bg" onClick={onClose}>
-      <div className="modal profile-modal" onClick={(e) => e.stopPropagation()}>
+      <div ref={fitRef} className="modal profile-modal" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
         <div className="profile-banner">
           <Avatar name={p.name} seat={seat} size="lg" rate={rate} />
