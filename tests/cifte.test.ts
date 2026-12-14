@@ -5,15 +5,15 @@ const T = (id: number, fig: string) => ({ id, fig }) as CfTile;
 const full = () => FIGS.flatMap((f, i) => [T(i * 2, f), T(i * 2 + 1, f)]);
 
 describe("Çiftetelli", () => {
-  it("10 figür × 5 taş + 24 BOŞ + 2 YILDIZ joker = 76 taş; yıldız figür değil", () => {
+  it("10 figür × 5 taş + 14 BOŞ + 2 YILDIZ joker = 66 taş; yıldız figür değil", () => {
     const s = createSet();
     expect(FIGS.length).toBe(10);
     expect(FIGS).not.toContain("star");
     expect(COPIES).toBe(5);
-    expect(s.length).toBe(76);
+    expect(s.length).toBe(66);
     expect(s.filter((x) => x.fig === "jstar").length).toBe(2);
     expect(s.filter((x) => x.fig === "bulb").length).toBe(0);
-    expect(s.filter((x) => x.fig === "blank").length).toBe(24);
+    expect(s.filter((x) => x.fig === "blank").length).toBe(14);
     for (const f of FIGS) expect(s.filter((x) => x.fig === f).length).toBe(5);
   });
   it("BOŞ taş işe yaramaz: çifte girmez, joker sayılmaz; elinde BOŞ olan taş alınca atar, bilgisayar önce BOŞ taşı atar", () => {
@@ -36,7 +36,7 @@ describe("Çiftetelli", () => {
     for (let seed = 1; seed < 40; seed++) {
       const g = newCifte(["a", "b"], [false, true], seed);
       expect(g.phase).toBe("draw");
-      expect(g.deck.length).toBe(76 - 20);
+      expect(g.deck.length).toBe(66 - 20);
       g.players.forEach((p, i) => {
         expect(p.rack.length).toBe(10);
         for (const f of FIGS) expect(p.rack.filter((x) => x.fig === f).length).toBeLessThanOrEqual(2);
@@ -83,7 +83,7 @@ describe("Çiftetelli", () => {
       for (let k = 0; k < 3000 && s.phase !== "over"; k++) s = botStep(s);
       expect(s.phase).toBe("over");
       const n = s.deck.length + s.players.reduce((a, p) => a + p.rack.length, 0) + s.discards.reduce((a, d) => a + d.length, 0);
-      expect(n).toBe(76);
+      expect(n).toBe(66);
     }
   });
   it("deste bitince atılan taşlar karıştırılıp yeni deste olur, yığınların üst taşı kalır", () => {
