@@ -3,10 +3,15 @@ import { EXTRA_WORDS, LangCode, LangPack, TWO_LETTER_WORDS, VOWELS, gameLang } f
 export const MIN_WORD_LENGTH = 3;
 /** Oynanabilen en kısa kelime: iki harfli kural (biri sesli, biri sessiz). */
 export const MIN_PLAY_LENGTH = 2;
-/** Aynı harf per'i: aynı harften en az bu kadar taş yan yana gelince (renk önemsiz) geçerli sayılır (III, JJJ, PPP…); üst sınır yok. */
+/**
+ * Aynı harf per'i (okeydeki gibi): aynı harften 3 ya da 4 taş yan yana, her taş ayrı renkte
+ * (3'lü per 3 ayrı renk, 4'lü per 4 ayrı renk: JJJJ). Joker eksik taşın yerine geçer.
+ * Renk kontrolü taşlarla yapılır (engine.sameLetterProblem); sözlük yalnızca harf ve uzunluğa bakar.
+ */
 export const SAME_LETTER_MIN = 3;
-/** Bilgisayarın yere açabileceği aynı harf per'i uzunlukları (kuralda üst sınır yok; işlemeyle uzar). */
-const SAME_LENGTHS = [3, 4, 5];
+export const SAME_LETTER_MAX = 4;
+/** Bilgisayarın yere açabileceği aynı harf per'i uzunlukları. */
+const SAME_LENGTHS = [3, 4];
 
 export interface DictWord {
   word: string;
@@ -84,10 +89,10 @@ export class Dictionary {
     return this.words.has(word) || this.isTwoLetter(word) || this.isSameLetter(word);
   }
 
-  /** Aynı harf per'i: aynı harften en az 3 taş yan yana (renk önemsiz; joker eksik harfin yerine geçebilir). */
+  /** Aynı harf per'i: aynı harften 3 ya da 4 taş yan yana (renkler ayrıca taşlarla denetlenir). */
   isSameLetter(word: string): boolean {
     const ch = [...word];
-    return ch.length >= SAME_LETTER_MIN && this.alphabetSet.has(ch[0]) && ch.every((c) => c === ch[0]);
+    return ch.length >= SAME_LETTER_MIN && ch.length <= SAME_LETTER_MAX && this.alphabetSet.has(ch[0]) && ch.every((c) => c === ch[0]);
   }
 
   /**

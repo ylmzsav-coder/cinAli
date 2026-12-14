@@ -74,32 +74,37 @@ describe("taş seti", () => {
 describe("kurallar", () => {
   const base = newGame(["Sen", "B1", "B2", "B3"], [false, true, true, true], 3, 42);
 
-  it("aynı harf per'i: aynı harften 3 taş (renk önemsiz) geçerli; jokerle tamamlanır, aynı harf işlenir, farklı harf işlenmez", () => {
+  it("aynı harf per'i: aynı harften 3–4 taş, her biri ayrı renkte; joker tamamlar; rakip eksik rengi işler; 5. taş ve aynı renk geçmez", () => {
     expect(dict.has("III") && dict.has("JJJ") && dict.has("PPPP")).toBe(true);
-    expect(dict.has("PP") || dict.has("PPJ") || dict.has("XXX")).toBe(false);
+    expect(dict.has("PP") || dict.has("PPJ") || dict.has("XXX") || dict.has("PPPPP")).toBe(false);
+    // Aynı renkten iki taş: geçersiz
+    const bad = [t("K", "kirmizi"), t("K", "kirmizi"), t("K", "mavi")];
+    expectErr(() => openHand(dict, rig(base, [...bad, t("A"), t("B")]), [{ tileIds: bad.map((x) => x.id) }]), "sameColors");
+    // 3 ayrı renk: geçerli
     const ppp = [t("P", "kirmizi"), t("P", "mavi"), t("P", "siyah")];
     let o = openHand(dict, rig(base, [...ppp, t("A"), t("B")]), [{ tileIds: ppp.map((x) => x.id) }]);
     const w = o.table[o.table.length - 1];
     expect(w.tiles.map((x) => x.letter).join("")).toBe("PPP");
-    const j = [t("J"), t("J"), t(null)];
+    // Joker eksik taşın yerine geçer (rengi sayılmaz)
+    const j = [t("J", "kirmizi"), t("J", "mavi"), t(null, "kirmizi")];
     const o2 = openHand(dict, rig(base, [...j, t("A"), t("B")]), [{ tileIds: j.map((x) => x.id), jokerLetters: ["J"] }]);
     expect(o2.table[o2.table.length - 1].tiles.map((x) => x.letter).join("")).toBe("JJJ");
+    // Rakip, yerdeki PPP'ye eksik rengi (sarı) işler → PPPP; aynı renkli P ve farklı harf geçmez
     o = structuredClone(o);
-    const p4 = t("P", "sari"), a = o.players[o.current].rack.find((x) => x.letter === "A")!;
-    o.players[o.current].rack.push(p4);
-    expectErr(() => extendWord(dict, o, w.id, "end", { tileIds: [a.id] }), "notInDict", { word: "PPPA" });
-    o = extendWord(dict, o, w.id, "end", { tileIds: [p4.id] });
-    expect(o.table.find((x) => x.id === w.id)!.tiles.length).toBe(4);
-    // Sınır yok ve rakip de işler: sıradaki oyuncu PPPP'nin başına iki P daha ekler → PPPPPP
     o.phase = "play";
     o.current = (o.current + 1) % o.players.length;
     const opp = o.players[o.current];
     opp.opened = true;
-    const pp = [t("P", "kirmizi"), t("P", "mavi")];
-    opp.rack.push(...pp, t("K"));
-    o = extendWord(dict, o, w.id, "start", { tileIds: pp.map((x) => x.id) });
-    expect(o.table.find((x) => x.id === w.id)!.tiles.map((x) => x.letter).join("")).toBe("PPPPPP");
-    expect(dict.has("PPPPPPP")).toBe(true);
+    const pRed = t("P", "kirmizi"), pYel = t("P", "sari"), a = t("A");
+    opp.rack.push(pRed, pYel, a, t("K"));
+    expectErr(() => extendWord(dict, o, w.id, "end", { tileIds: [pRed.id] }), "sameColors");
+    expectErr(() => extendWord(dict, o, w.id, "end", { tileIds: [a.id] }), "notInDict", { word: "PPPA" });
+    o = extendWord(dict, o, w.id, "start", { tileIds: [pYel.id] });
+    expect(o.table.find((x) => x.id === w.id)!.tiles.map((x) => x.letter).join("")).toBe("PPPP");
+    // En çok 4 taş
+    const p5 = t("P", "mavi");
+    o.players[o.current].rack.push(p5);
+    expectErr(() => extendWord(dict, o, w.id, "end", { tileIds: [p5.id] }), "sameMax");
   });
 
   it("başlayan 15, diğerleri 14 taş alır", () => {

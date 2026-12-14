@@ -9,6 +9,7 @@ import { openNeedOf,
   extendWord,
   layWord,
   openHand,
+  sameLetterProblem,
   takeableDiscard,
   wordString,
 } from "./engine";
@@ -122,9 +123,13 @@ export function specFor(word: string, tiles: Tile[]): WordSpec | null {
   const jokerLetters: Letter[] = [];
   const pending: number[] = [];
   const letters: Letter[] = [...word];
+  // Aynı harf per'inde (JJJ) her taş ayrı renkte olmalı: renk tekrar ederse eksik taşı joker tamamlar
+  const same = letters.length >= 3 && letters.every((l) => l === letters[0]);
+  const colors = new Set<string>();
   letters.forEach((l, i) => {
-    const t = tiles.find((x) => x.letter === l && !used.has(x.id));
+    const t = tiles.find((x) => x.letter === l && !used.has(x.id) && !(same && colors.has(x.color)));
     if (t) {
+      colors.add(t.color);
       used.add(t.id);
       ids[i] = t.id;
     } else pending.push(i);
@@ -358,6 +363,8 @@ export function findExtension(dict: Dictionary, state: GameState, rack: Tile[], 
   let best: { wordId: number; side: "start" | "end"; tileIds: number[]; score: number } | null = null;
   const consider = (wordId: number, side: "start" | "end", tiles: Tile[], word: string) => {
     if (rack.length - tiles.length < keep || word.length > maxLen || !dict.has(word)) return;
+    const tw = state.table.find((x) => x.id === wordId)!;
+    if (sameLetterProblem(word, [...tw.tiles.map((x) => x.tile), ...tiles])) return;
     const score = tiles.length * 100 + tiles.reduce((n, t) => n + letterValue(t.letter!), 0);
     if (!best || score > best.score) best = { wordId, side, tileIds: tiles.map((t) => t.id), score };
   };

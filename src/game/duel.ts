@@ -14,7 +14,7 @@
  * Sürüm 1 (eski, yarım kalan düellolar): 14 taş, açılan taş kadar taş gelir, kalan taşlar düşülmez.
  */
 import { Dictionary, MIN_PLAY_LENGTH } from "./dictionary";
-import { GameError, GameState, PlacedTile, WordSpec, buildWord, newGame, nextIndex, placedValue, refillDeck, wordString } from "./engine";
+import { GameError, GameState, PlacedTile, WordSpec, assertSameLetter, buildWord, newGame, nextIndex, placedValue, refillDeck, wordString } from "./engine";
 import { BOT_PROFILES, BotLevel, candidateWords, findExtension, jokersNeeded, planOpening, poolOf, specFor, vocabularyFor } from "./bot";
 import { DictWord } from "./dictionary";
 import { gameLang, letterValue } from "./lang";
@@ -187,6 +187,7 @@ export function duelExtend(dict: Dictionary, prev: GameState, wordId: number, si
   });
   const tiles = side === "start" ? [...added, ...target.tiles] : [...target.tiles, ...added];
   const w = wordString(tiles);
+  assertSameLetter(tiles);
   if (!dict.has(w)) throw new GameError("notInDict", { word: w });
   const before = wordString(target.tiles);
   p.rack = p.rack.filter((t) => !ids.has(t.id));

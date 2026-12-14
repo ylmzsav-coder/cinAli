@@ -23,6 +23,7 @@ import { openNeedOf,
   extendWord,
   jokerOptions,
   layWord,
+  sameLetterProblem,
   openHand,
   prevIndex,
   timeoutMove,
@@ -558,10 +559,10 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       const pattern = tiles.map((x) => x.letter);
       if (!pattern.includes(null)) {
         const word = pattern.join("");
-        const valid = dict.has(word);
+        const valid = dict.has(word) && !sameLetterProblem(word, tiles);
         return { ...base, word, valid, value: valid ? [...word].reduce((s, ch) => s + letterValue(ch), 0) : 0 };
       }
-      const options = jokerOptions(dict, pattern);
+      const options = jokerOptions(dict, pattern).filter((o) => { let j = 0; return !sameLetterProblem(pattern.map((p) => p ?? o[j++]).join(""), tiles); });
       if (!options.length) return { ...base, word: pattern.map((p) => p ?? "?").join("") };
       // Oyuncunun seçtiği harf; yoksa en yüksek değerli seçenek
       const jokerId = tiles.find((x) => x.letter === null)!.id;
@@ -729,8 +730,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     resolveJokers(pattern, t("jokerWhich"), (jokerLetters) => {
       let j = 0;
       const word = pattern.map((p) => p ?? jokerLetters[j++]).join("");
-      if (!dict.has(word)) {
-        setMessage({ text: t("err.notInDict", { word }), error: true });
+      const same = sameLetterProblem(word, selectedTiles);
+      if (same || !dict.has(word)) {
+        setMessage({ text: same ? t(`err.${same}`, { word, max: 4 }) : t("err.notInDict", { word }), error: true });
         return;
       }
       const spec: WordSpec = { tileIds: selected.slice(), jokerLetters };

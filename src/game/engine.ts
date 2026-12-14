@@ -1,4 +1,4 @@
-import { Dictionary, MIN_PLAY_LENGTH } from "./dictionary";
+import { Dictionary, MIN_PLAY_LENGTH, SAME_LETTER_MAX, SAME_LETTER_MIN } from "./dictionary";
 import { LangCode, alphabet, gameLang, letterValue } from "./lang";
 import { Color, Letter, Tile, createTileSet, makeRng, shuffle } from "./tiles";
 
@@ -147,6 +147,24 @@ const tileLabel = (t: Tile) => t.letter ?? "★";
 
 // ---- Yardımcılar -------------------------------------------------------
 const clone = (s: GameState): GameState => structuredClone(s);
+
+/**
+ * Aynı harf per'i kuralı (okeydeki gibi): aynı harften en çok 4 taş ve her taş ayrı renkte
+ * (joker eksik taşın yerine geçer, rengi sayılmaz). Sorun yoksa null, varsa hata kodu.
+ */
+export function sameLetterProblem(word: string, tiles: Tile[]): "sameMax" | "sameColors" | null {
+  const ch = [...word];
+  if (ch.length < SAME_LETTER_MIN || ch.some((c) => c !== ch[0])) return null;
+  if (ch.length > SAME_LETTER_MAX) return "sameMax";
+  const colors = tiles.filter((x) => x.letter !== null).map((x) => x.color);
+  return new Set(colors).size === colors.length ? null : "sameColors";
+}
+
+/** Aynı harf per'i kuralına uymayan grupta hata atar. */
+export function assertSameLetter(placed: PlacedTile[]) {
+  const code = sameLetterProblem(wordString(placed), placed.map((x) => x.tile));
+  if (code) throw new GameError(code, { word: wordString(placed), max: SAME_LETTER_MAX });
+}
 
 export function wordString(tiles: PlacedTile[]): string {
   return tiles.map((t) => t.letter).join("");
@@ -306,6 +324,7 @@ export function buildWord(dict: Dictionary, rack: Tile[], spec: WordSpec, minWor
   if (spec.tileIds.length < min) throw new GameError("minLength", { n: min });
   const placed = placeTiles(takeTilesFromRack(rack, spec.tileIds), spec.jokerLetters);
   const w = wordString(placed);
+  assertSameLetter(placed);
   if (!dict.has(w)) throw new GameError("notInDict", { word: w });
   return placed;
 }
@@ -370,6 +389,7 @@ export function extendWord(
   const added = placeTiles(takeTilesFromRack(p.rack, spec.tileIds), spec.jokerLetters);
   const tiles = side === "start" ? [...added, ...target.tiles] : [...target.tiles, ...added];
   const w = wordString(tiles);
+  assertSameLetter(tiles);
   if (!dict.has(w)) throw new GameError("notInDict", { word: w });
   removeFromRack(p, new Set(spec.tileIds));
   const before = wordString(target.tiles);
