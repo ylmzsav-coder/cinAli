@@ -74,6 +74,24 @@ describe("taş seti", () => {
 describe("kurallar", () => {
   const base = newGame(["Sen", "B1", "B2", "B3"], [false, true, true, true], 3, 42);
 
+  it("aynı harf per'i: aynı harften 3 taş (renk önemsiz) geçerli; jokerle tamamlanır, aynı harf işlenir, farklı harf işlenmez", () => {
+    expect(dict.has("III") && dict.has("JJJ") && dict.has("PPPP")).toBe(true);
+    expect(dict.has("PP") || dict.has("PPJ") || dict.has("XXX")).toBe(false);
+    const ppp = [t("P", "kirmizi"), t("P", "mavi"), t("P", "siyah")];
+    let o = openHand(dict, rig(base, [...ppp, t("A"), t("B")]), [{ tileIds: ppp.map((x) => x.id) }]);
+    const w = o.table[o.table.length - 1];
+    expect(w.tiles.map((x) => x.letter).join("")).toBe("PPP");
+    const j = [t("J"), t("J"), t(null)];
+    const o2 = openHand(dict, rig(base, [...j, t("A"), t("B")]), [{ tileIds: j.map((x) => x.id), jokerLetters: ["J"] }]);
+    expect(o2.table[o2.table.length - 1].tiles.map((x) => x.letter).join("")).toBe("JJJ");
+    o = structuredClone(o);
+    const p4 = t("P", "sari"), a = o.players[o.current].rack.find((x) => x.letter === "A")!;
+    o.players[o.current].rack.push(p4);
+    expectErr(() => extendWord(dict, o, w.id, "end", { tileIds: [a.id] }), "notInDict", { word: "PPPA" });
+    o = extendWord(dict, o, w.id, "end", { tileIds: [p4.id] });
+    expect(o.table.find((x) => x.id === w.id)!.tiles.length).toBe(4);
+  });
+
   it("başlayan 15, diğerleri 14 taş alır", () => {
     expect(base.players.map((p) => p.rack.length).sort()).toEqual([14, 14, 14, 15]);
     expect(base.deck.length).toBe(106 - 57);

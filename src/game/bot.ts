@@ -70,7 +70,7 @@ export function vocabularyFor(dict: Dictionary, level: BotLevel, minWord = 0): D
   let v = m.get(key);
   if (!v) {
     const pr = BOT_PROFILES[level];
-    m.set(key, (v = dict.entries.slice(0, pr.vocabulary).filter((w) => w.len <= pr.maxWordLen && w.len >= minWord)));
+    m.set(key, (v = dict.entries.slice(0, pr.vocabulary + dict.sameCount).filter((w) => w.len <= pr.maxWordLen && w.len >= minWord)));
   }
   return v;
 }

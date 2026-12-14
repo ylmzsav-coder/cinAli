@@ -3,6 +3,10 @@ import { EXTRA_WORDS, LangCode, LangPack, TWO_LETTER_WORDS, VOWELS, gameLang } f
 export const MIN_WORD_LENGTH = 3;
 /** Oynanabilen en kısa kelime: iki harfli kural (biri sesli, biri sessiz). */
 export const MIN_PLAY_LENGTH = 2;
+/** Aynı harf per'i: aynı harften en az bu kadar taş yan yana gelince (renk önemsiz) geçerli sayılır (III, JJJ, PPP…). */
+export const SAME_LETTER_MIN = 3;
+/** Bilgisayarın listesine eklenen aynı harf per'i uzunlukları (3'lü ve işlemeyle 4'lü). */
+const SAME_LENGTHS = [3, 4];
 
 export interface DictWord {
   word: string;
@@ -20,10 +24,12 @@ export class Dictionary {
   private readonly index: Int16Array;
   private readonly size: number;
   private entryCache: DictWord[] | null = null;
+  private readonly alphabetList: string[];
 
   constructor(list: Iterable<string>, pack: LangPack = gameLang()) {
     this.lang = pack.code;
     this.alphabetSet = new Set(pack.alphabet);
+    this.alphabetList = pack.alphabet.filter((l) => l.length === 1);
     this.size = pack.alphabet.length;
     // Harf → sıra tablosu (UTF-16 koduyla doğrudan erişim; Map'ten çok daha hızlı)
     const index = (this.index = new Int16Array(65536).fill(-1));
@@ -48,6 +54,13 @@ export class Dictionary {
     if (this.entryCache) return this.entryCache;
     const { index, size } = this;
     const out: DictWord[] = [];
+    // Aynı harf per'leri (III, JJJ…) listenin başında: her seviyedeki bilgisayar bu kuralı bilir
+    for (const len of SAME_LENGTHS) for (const l of this.alphabetList) {
+      const idx = index[l.charCodeAt(0)];
+      const counts = new Uint8Array(size);
+      counts[idx] = len;
+      out.push({ word: l.repeat(len), value: (idx + 1) * len, counts, len });
+    }
     for (const w of this.words) {
       const counts = new Uint8Array(size);
       let value = 0;
@@ -61,9 +74,20 @@ export class Dictionary {
     return (this.entryCache = out);
   }
 
-  /** Geçerli kelime mi: sözlükte olan (3+ harf) ya da iki harfli kural. */
+  /** Listenin başındaki aynı harf per'i sayısı (bilgisayarın dağarcığına ayrıca eklenir). */
+  get sameCount(): number {
+    return SAME_LENGTHS.length * this.alphabetList.length;
+  }
+
+  /** Geçerli kelime mi: sözlükte olan (3+ harf), iki harfli kural ya da aynı harf per'i (III, JJJ…). */
   has(word: string): boolean {
-    return this.words.has(word) || this.isTwoLetter(word);
+    return this.words.has(word) || this.isTwoLetter(word) || this.isSameLetter(word);
+  }
+
+  /** Aynı harf per'i: aynı harften en az 3 taş yan yana (renk önemsiz; joker eksik harfin yerine geçebilir). */
+  isSameLetter(word: string): boolean {
+    const ch = [...word];
+    return ch.length >= SAME_LETTER_MIN && this.alphabetSet.has(ch[0]) && ch.every((c) => c === ch[0]);
   }
 
   /**
