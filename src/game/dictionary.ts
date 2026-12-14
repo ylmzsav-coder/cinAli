@@ -3,10 +3,10 @@ import { EXTRA_WORDS, LangCode, LangPack, TWO_LETTER_WORDS, VOWELS, gameLang } f
 export const MIN_WORD_LENGTH = 3;
 /** Oynanabilen en kısa kelime: iki harfli kural (biri sesli, biri sessiz). */
 export const MIN_PLAY_LENGTH = 2;
-/** Aynı harf per'i: aynı harften en az bu kadar taş yan yana gelince (renk önemsiz) geçerli sayılır (III, JJJ, PPP…). */
+/** Aynı harf per'i: aynı harften en az bu kadar taş yan yana gelince (renk önemsiz) geçerli sayılır (III, JJJ, PPP…); üst sınır yok. */
 export const SAME_LETTER_MIN = 3;
-/** Bilgisayarın listesine eklenen aynı harf per'i uzunlukları (3'lü ve işlemeyle 4'lü). */
-const SAME_LENGTHS = [3, 4];
+/** Bilgisayarın yere açabileceği aynı harf per'i uzunlukları (kuralda üst sınır yok; işlemeyle uzar). */
+const SAME_LENGTHS = [3, 4, 5];
 
 export interface DictWord {
   word: string;

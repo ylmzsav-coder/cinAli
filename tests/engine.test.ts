@@ -90,6 +90,16 @@ describe("kurallar", () => {
     expectErr(() => extendWord(dict, o, w.id, "end", { tileIds: [a.id] }), "notInDict", { word: "PPPA" });
     o = extendWord(dict, o, w.id, "end", { tileIds: [p4.id] });
     expect(o.table.find((x) => x.id === w.id)!.tiles.length).toBe(4);
+    // Sınır yok ve rakip de işler: sıradaki oyuncu PPPP'nin başına iki P daha ekler → PPPPPP
+    o.phase = "play";
+    o.current = (o.current + 1) % o.players.length;
+    const opp = o.players[o.current];
+    opp.opened = true;
+    const pp = [t("P", "kirmizi"), t("P", "mavi")];
+    opp.rack.push(...pp, t("K"));
+    o = extendWord(dict, o, w.id, "start", { tileIds: pp.map((x) => x.id) });
+    expect(o.table.find((x) => x.id === w.id)!.tiles.map((x) => x.letter).join("")).toBe("PPPPPP");
+    expect(dict.has("PPPPPPP")).toBe(true);
   });
 
   it("başlayan 15, diğerleri 14 taş alır", () => {
