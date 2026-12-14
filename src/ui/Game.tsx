@@ -1176,6 +1176,14 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           <span className="title-name">{tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{state.duel && <span className="title-ico"><W101Icon /></span>}{shownName ?? ""} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}</span>
           {/* Oyuncunun kumbarası: masa adının sağında, ayrı kutuda (Uzay gibi) */}
           {tableName && <span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(w.balance)}`}><KumbaraIcon size="1.45em" /><b>{formatChips(w.balance)}</b></span>}
+          {/* Word 101 (Masa 1 ve 2): TAŞ DİZ kumbaranın yanında (ıstakanın solunda 101 PUAN AÇAR yazısı durur) */}
+          {duel && !handOver && (
+            <button type="button" className={`top-arrange ${arranged ? "used" : ""}`} onClick={arrangeTiles} disabled={arranged}
+              aria-label={t(arranged ? "arrangeUsed" : "arrangeTilesAria")} title={t(arranged ? "arrangeUsed" : "arrangeTilesAria")}>
+              <span>{t("arrangeTop")}</span>
+              <span>{t("arrangeBottom")}</span>
+            </button>
+          )}
         </div>
         <div className="topbar-center">
           {onShop && (
@@ -1404,7 +1412,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                 <small>{t("opensWord")}</small>
               </span>
             )}
-            {/* Solda (Çayhane, Çarli, Fifty Cent: açma puanı sınırı olmayan masalar): TAŞ DİZ düğmesi */}
+            {/* Solda (Çayhane, Çarli, Fifty Cent: açma puanı sınırı olmayan masalar): TAŞ DİZ düğmesi (Word 101'de üst çubukta) */}
             {!duel && !openNeedOf(state) && !handOver && (
               <button type="button" className={`rack-arrange ${arranged ? "used" : ""}`} onClick={arrangeTiles} disabled={arranged}
                 aria-label={t(arranged ? "arrangeUsed" : "arrangeTilesAria")} title={t(arranged ? "arrangeUsed" : "arrangeTilesAria")}>
