@@ -37,16 +37,17 @@ function highlighted(rack: CfTile[]): Set<number> {
 }
 
 /**
- * Gölgeli ıstaka (11 sütun × 2 sıra): her figürün bir sütunu var, çiftin bir taşı üstte, diğeri hemen altında.
- * En sağdaki sütun fazla taşlar ve joker içindir (gölgesiz).
+ * Gölgeli ıstaka (12 sütun × 2 sıra): her figürün bir sütunu var, çiftin bir taşı üstte, diğeri hemen altında.
+ * En soldaki ve en sağdaki sütun fazla taşlar, joker ve BOŞ taşlar içindir (gölgesiz, "TAŞ / KOY" yazılı 4 yuva).
  */
-export const COLS = FIGS.length + 1; // 10 figür + fazla taşlar/joker sütunu
-const HOME_SLOTS: Record<string, number[]> = Object.fromEntries(FIGS.map((f, c) => [f, [c, COLS + c]]));
+export const COLS = FIGS.length + 2; // sol "TAŞ KOY" sütunu + 10 figür + sağ "TAŞ KOY" sütunu
+const HOME_SLOTS: Record<string, number[]> = Object.fromEntries(FIGS.map((f, c) => [f, [c + 1, COLS + c + 1]]));
+const DROP = ["cfDropTop", "cfDropBottom"] as [string, string];
 export const CIFTE_HOME: Home = {
-  ghosts: Array.from({ length: COLS * 2 }, (_, i) => FIGS[i % COLS] ?? null),
+  ghosts: Array.from({ length: COLS * 2 }, (_, i) => FIGS[(i % COLS) - 1] ?? null),
   slotsFor: (fig) => HOME_SLOTS[fig] ?? [],
-  // En sağ sütun: yeni başlayanlar için "TAŞ / KOY" alanı (buraya bırakılan taş kendi yuvasına dizilir)
-  markLines: { [COLS - 1]: ["cfDropTop", "cfDropBottom"], [COLS * 2 - 1]: ["cfDropTop", "cfDropBottom"] },
+  // Baştaki ve sondaki sütun: yeni başlayanlar için "TAŞ / KOY" alanı (buraya bırakılan taş kendi yuvasına dizilir)
+  markLines: { 0: DROP, [COLS - 1]: DROP, [COLS]: DROP, [COLS * 2 - 1]: DROP },
 };
 
 type S = Variant["newGame"] extends (...a: never[]) => infer R ? R : never;
