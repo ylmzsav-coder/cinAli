@@ -6,7 +6,8 @@
  *   Joker eksik olan herhangi bir taşın yerine geçer. BOŞ taş (beyaz, üstünde yalnızca "BOŞ" yazar) işe yaramaz
  *   (karavana): hiçbir çifte girmez; elinde BOŞ taş olan oyuncu taş alınca bir taş atmak zorundadır.
  * - Herkese 10 taş dağıtılır; ilk başlayan da (Uzay'daki gibi) önce desteden taş çeker.
- *   Dağıtılan elde bir figürden en çok iki taş olur.
+ *   Dağıtım serbesttir: kime ne gelirse (bir figürden ikiden fazla ya da birden çok BOŞ taş gelebilir;
+ *   fazlası işe yaramaz, oyuncu taş aldıkça bunları atar).
  * - Sırası gelen desteden bir taş çeker ya da rakibin attığı son taşı alır.
  *   Taş işine yarıyorsa (çifti eksik bir figür ya da joker) ıstakaya girer, taş atmadan sıra geçer;
  *   işine yaramıyorsa (o figürün çifti zaten tamam) bir taş atar. Istaka böylece 10 taştan 20 taşa büyür.
@@ -42,7 +43,7 @@ export const DEAL = 10;
 export const HAND = 20;
 /** Çift sayısı (hedef). */
 export const TARGET = FIGS.length; // 10
-export const VERSION = 9;
+export const VERSION = 10;
 
 export type CfTile = CTile<CSym>;
 export type CfState = CState<CSym>;
@@ -68,20 +69,11 @@ export function newCifte(names: string[], bots: boolean[], seed: number): CfStat
 }
 
 /**
- * El dağıtma: taşlar okeydeki gibi sırayla birer birer dağıtılır; bir elde bir figürden en çok iki taş
- * olur, fazlası destede kalır. (Önce bir ele bütün taşları verilseydi, onun atladığı taşlar hep ikinci ele
- * geçer ve ikinci el biraz daha güçlü olurdu.)
+ * El dağıtma: taşlar okeydeki gibi sırayla birer birer dağıtılır (kime ne gelirse; sınır yok).
  */
 function dealHands(deck: CfTile[], seats: number, n: number): CfTile[][] {
   const hands: CfTile[][] = Array.from({ length: seats }, () => []);
-  const m = hands.map(() => new Map<string, number>());
-  for (let round = 0; round < n; round++) for (let p = 0; p < seats; p++) {
-    const i = deck.findIndex((t) => t.fig === JOKER || (m[p].get(t.fig!) ?? 0) < 2);
-    if (i < 0) continue;
-    const [t] = deck.splice(i, 1);
-    m[p].set(t.fig!, (m[p].get(t.fig!) ?? 0) + 1);
-    hands[p].push(t);
-  }
+  for (let round = 0; round < n; round++) for (let p = 0; p < seats; p++) hands[p].push(deck.shift()!);
   return hands;
 }
 
