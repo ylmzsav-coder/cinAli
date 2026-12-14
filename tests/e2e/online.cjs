@@ -555,6 +555,40 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     for (const p of [X, Y]) await p.context().close();
   }
 
+  // ---- Word 101 Masa 2: sesli sohbet (iki oyuncu mikrofonu açınca konuşur) ----
+  console.log("\n== Çevrimiçi: Word 101 Masa 2 sesli sohbet");
+  {
+    const X = await player(browser, "Kerem"), Y = await player(browser, "Leyla");
+    for (const p of [X, Y]) {
+      await p.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
+      await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
+      await p.evaluate(() => localStorage.setItem("wordokey.chatTerms", "2026-12-01"));
+      await W(p, 600);
+    }
+    await X.locator(".duel2-hub").first().tap(); await W(X, 400);
+    if (await X.locator(".duel-intro-ok").count()) { await X.locator(".duel-intro-ok").tap(); await W(X, 200); }
+    await X.locator(".room-stake button").first().tap();
+    await X.locator(".sosyete-friend").tap();
+    const gotCode = await until(async () => /^[A-Z0-9]{6}$/.test((await X.locator(".invite-code").innerText()).trim()));
+    const code = gotCode ? (await X.locator(".invite-code").innerText()).trim() : "";
+    check("Word 101 Masa 2: Arkadaşla oyna davet kodu göründü", gotCode, code);
+    await Y.goto(BASE + "#join=" + code);
+    await Y.reload();
+    await W(Y, 800);
+    if (await Y.locator(".splash-hit").count()) await Y.locator(".splash-hit").tap();
+    const started = await until(async () => (await X.locator(".okey-rack").count()) > 0 && (await Y.locator(".okey-rack").count()) > 0, 25000);
+    check("Word 101 Masa 2: iki oyuncu oyuna başladı", started);
+    check("Word 101 Masa 2: masada 🎤 sesli sohbet düğmesi var", (await X.locator(".voice-btn").count()) === 1 && (await Y.locator(".voice-btn").count()) === 1);
+    for (const p of [X, Y]) {
+      await p.locator(".voice-btn").tap(); await W(p, 300);
+      if (await p.locator(".voice-accept").count()) await p.locator(".voice-accept").tap();
+      await W(p, 300);
+    }
+    check("Word 101 Masa 2: iki oyuncu mikrofonu açınca ikisinde de 'Açık'", await until(async () => (await X.locator(".voice-btn.voice-on").count()) > 0 && (await Y.locator(".voice-btn.voice-on").count()) > 0, 40000));
+    check("Word 101 Masa 2 sesli sohbet testinde tarayıcı hatası yok", !X.errors.length && !Y.errors.length, [...X.errors, ...Y.errors].slice(0, 2).join(" | "));
+    for (const p of [X, Y]) await p.context().close();
+  }
+
   // ---- Oyundaki arkadaşa oyun isteği: "Oyunun bitince benimle oynar mısın?" → bitince masaya geçer ----
   {
     console.log("\n== Çevrimiçi: oyundaki arkadaşa oyun isteği (oyun bitince masasına geçer)");

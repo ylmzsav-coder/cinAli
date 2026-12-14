@@ -393,7 +393,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 {duelWaiting && <span className="sosyete-tags"><small className="pro-tag duel-tag">▶ {t("duelContinue")}</small></span>}
               </button>
               <button type="button" className="big duel-hub caylak-hub duel2-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setDuel2Terms(true) : onDuel2())}>
-                <span className="w101-name"><span className="duel2-chat w101-ico" role="img" aria-label={t("sosyeteChatTag")}>💬</span><WordTiles /><span className="w101-num"><NumTiles /></span></span>
+                <span className="w101-name"><span className="duel2-chat w101-ico" role="img" aria-label={`${t("sosyeteChatTag")}, ${t("sosyeteVoiceTag")}`}>💬<MicIcon size="0.9em" /></span><WordTiles /><span className="w101-num"><NumTiles /></span></span>
                 <span className="w101-table">{t("duelTable2")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL2_STAKES[0].entry} /> – <Chips amount={DUEL2_STAKES[DUEL2_STAKES.length - 1].entry} /></span>
               </button>
@@ -503,7 +503,7 @@ export function DuelSetup({ settings, onStart, onBack, second, onOnline, canSit 
         <div className="lobby-panel">
           <div className="lobby-info">
             {/* Word 101 Masa 2 sohbetli (Sosyete gibi) */}
-            {second && <div className="room-tag">💬 {t("sosyeteChat")}</div>}
+            {second && <div className="room-tag">💬 <MicIcon size="1em" /> {t("sosyeteChat")}</div>}
             <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
               {STAKES.map((x) => (
                 <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => pickStake(x.entry)}>

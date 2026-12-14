@@ -686,6 +686,7 @@ const es: Messages = {
   voiceStart: "Activar micrófono",
   chatTermsVoice2: "Están prohibidos los insultos y el acoso; puedes silenciar, denunciar y bloquear a un jugador.",
   sosyeteTermsVoice1: "Alta Sociedad tiene chat de voz; las conversaciones no se graban y el audio va directo entre los jugadores que activan su micrófono.",
+  duel2TermsVoice1: "Word 101 Mesa 2 tiene chat de voz; las conversaciones no se graban y el audio va directo entre los dos jugadores que activan su micrófono.",
   chatLogged: "Los mensajes se registran · prohibido contenido ilegal y datos de contacto",
   termsOnly: "Condiciones de uso",
   privacyLink: "Política de privacidad",

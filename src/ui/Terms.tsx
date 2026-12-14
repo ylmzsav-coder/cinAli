@@ -41,9 +41,9 @@ export function ChatTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommuni
           <li>📵 {t("chatTerms2")}</li>
           <li>🗂️ {t("chatTerms3")}</li>
           <li>⛔ {t("chatTerms4")}</li>
-          {room === "sosyete" && (
+          {(room === "sosyete" || room === "duel2") && (
             <>
-              <li>🎙️ {t("sosyeteTermsVoice1")}</li>
+              <li>🎙️ {t(room === "duel2" ? "duel2TermsVoice1" : "sosyeteTermsVoice1")}</li>
               <li>🔇 {t("chatTermsVoice2")}</li>
             </>
           )}

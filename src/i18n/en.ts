@@ -686,6 +686,7 @@ const en: Messages = {
   voiceStart: "Turn on microphone",
   chatTermsVoice2: "Swearing, insults and harassment are forbidden; you can mute, report and block a player who talks inappropriately.",
   sosyeteTermsVoice1: "High Society has voice chat; conversations are not recorded and audio goes directly between the players who turn on their microphone.",
+  duel2TermsVoice1: "Word 101 Table 2 has voice chat; conversations are not recorded and audio goes directly between the two players who turn on their microphone.",
   chatLogged: "Messages are logged · illegal content and contact details are forbidden",
   termsOnly: "Terms of Use",
   privacyLink: "Privacy Policy",

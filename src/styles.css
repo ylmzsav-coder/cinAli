@@ -2933,3 +2933,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .leaders-modal > :not(.leaders-list) { flex: none; }
 /* Ana ekran: Profilim ve Kumbara düğmeleri %18 küçük */
 .hub-left > .hub-me, .hub-me { zoom: 0.82; }
+/* Word 101 Masa 2: sohbet + mikrofon simgeleri yan yana */
+.hub .duel2-hub .duel2-chat { display: inline-flex; align-items: center; gap: 0.12em; white-space: nowrap; }
+.hub .duel2-hub .duel2-chat svg { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); }

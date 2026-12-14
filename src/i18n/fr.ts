@@ -686,6 +686,7 @@ const fr: Messages = {
   voiceStart: "Activer le micro",
   chatTermsVoice2: "Jurons, insultes et harcèlement sont interdits ; tu peux rendre muet, signaler et bloquer un joueur.",
   sosyeteTermsVoice1: "La Haute Société a un chat vocal ; les conversations ne sont pas enregistrées et le son passe directement entre les joueurs qui activent leur micro.",
+  duel2TermsVoice1: "Word 101 Table 2 a un chat vocal ; les conversations ne sont pas enregistrées et le son passe directement entre les deux joueurs qui activent leur micro.",
   chatLogged: "Messages enregistrés · contenus illégaux et coordonnées interdits",
   termsOnly: "Conditions d’utilisation",
   privacyLink: "Politique de confidentialité",

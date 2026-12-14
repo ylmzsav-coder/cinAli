@@ -690,6 +690,7 @@ const tr = {
   voiceStart: "Mikrofonu aç",
   chatTermsVoice2: "Küfür, hakaret ve taciz yasaktır; uygunsuz konuşan oyuncuyu susturabilir, şikâyet edebilir ve engelleyebilirsin.",
   sosyeteTermsVoice1: "Sosyete'de sesli sohbet vardır; konuşmalar kaydedilmez, ses doğrudan mikrofonunu açan oyuncular arasında iletilir.",
+  duel2TermsVoice1: "Word 101 Masa 2'de sesli sohbet vardır; konuşmalar kaydedilmez, ses doğrudan mikrofonunu açan iki oyuncu arasında iletilir.",
   chatLogged: "Mesajlar kayıt altındadır · yasa dışı içerik ve iletişim bilgisi yasaktır",
   termsOnly: "Kullanım Koşulları",
   privacyLink: "Gizlilik Politikası",

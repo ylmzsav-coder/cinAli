@@ -917,3 +917,11 @@ describe("En çok puan bonusu (masa ödülünün %50'si)", () => {
     expect(topScorers({ ...s, duel: true })).toEqual([]);
   });
 });
+
+import { isVoiceType } from "../src/economy/tables";
+describe("Sesli sohbet masaları", () => {
+  it("Sosyete ve Word 101 Masa 2'de sesli sohbet var; Masa 1'de, Çayhane'de, Uzay'da yok", () => {
+    for (const id of ["usta", "usta2", "usta5", "ustaozel", "w101b_100", "w101b_1000", "w101b_10000"]) expect(isVoiceType(id), id).toBe(true);
+    for (const id of ["w101_100", "caylak", "fifty", "uzay100"]) expect(isVoiceType(id), id).toBe(false);
+  });
+});

@@ -686,6 +686,7 @@ const de: Messages = {
   voiceStart: "Mikrofon einschalten",
   chatTermsVoice2: "Fluchen, Beleidigungen und Belästigung sind verboten; du kannst einen Spieler stummschalten, melden und blockieren.",
   sosyeteTermsVoice1: "An der Schickeria gibt es Sprachchat; Gespräche werden nicht aufgezeichnet, der Ton geht direkt zwischen den Spielern mit eingeschaltetem Mikrofon.",
+  duel2TermsVoice1: "An Word 101 Tisch 2 gibt es Sprachchat; Gespräche werden nicht aufgezeichnet, der Ton geht direkt zwischen den beiden Spielern mit eingeschaltetem Mikrofon.",
   chatLogged: "Nachrichten werden gespeichert · illegale Inhalte und Kontaktdaten sind verboten",
   termsOnly: "Nutzungsbedingungen",
   privacyLink: "Datenschutzerklärung",

@@ -223,10 +223,10 @@ export const isChatType = (type: string | undefined) => { const tb = tableById(t
 /** Serbest yazılı sohbet olan masa: Sosyete ve Fifty Cent (özel odaları dahil). Çarli'de sohbet yok. */
 export const isTextChatType = (type: string | undefined) => !!tableById(type)?.chat;
 /**
- * Sesli sohbet olan masa: Sosyete (4 kişilik ve 2 kişilik özel oda).
- * firestore.rules'taki liste ile aynı: usta, usta2, usta5, ustaozel, ustaozel2, ustaozel5.
+ * Sesli sohbet olan masa: Sosyete (4 kişilik ve 2 kişilik özel oda) ve Word 101 Masa 2.
+ * firestore.rules'taki liste ile aynı: usta, usta2, usta5, ustaozel, ustaozel2, ustaozel5, w101b_*.
  */
-export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb?.id.startsWith("usta"); };
+export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb && (tb.id.startsWith("usta") || tb.id.startsWith("w101b_")); };
 
 /**
  * Uzay ve Çiftetelli masaları: oyunun masası (uzay100 … 4 kişilik; cifte100 … 2 kişilik, ödül giriş × 2) ve
