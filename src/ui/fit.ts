@@ -4,7 +4,8 @@ import { useEffect, useRef } from "react";
  * Pencereyi ekrana sığdırır: içerik ekran yüksekliğinden uzunsa (küçük telefon, yan ekran ya da
  * telefonun büyük yazı ayarı) pencere CSS zoom ile küçültülür; içerik değişince yeniden ölçülür.
  */
-export function useFitToScreen<T extends HTMLElement>(min = 0.55) {
+/** `open`: pencere sonradan açılıyorsa (koşullu gösterim) açıldığında yeniden ölçmek için. */
+export function useFitToScreen<T extends HTMLElement>(min = 0.55, open: unknown = true) {
   const ref = useRef<T>(null);
   useEffect(() => {
     const el = ref.current;
@@ -29,6 +30,6 @@ export function useFitToScreen<T extends HTMLElement>(min = 0.55) {
     mo.observe(el, { childList: true, subtree: true, characterData: true });
     window.addEventListener("resize", fit);
     return () => { mo.disconnect(); window.removeEventListener("resize", fit); };
-  }, [min]);
+  }, [min, open]);
   return ref;
 }

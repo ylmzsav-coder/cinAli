@@ -49,6 +49,7 @@ import { TileView } from "./TileView";
 import { Tutorial, shouldShowTutorial } from "./Tutorial";
 import { Avatar, SeatStatsModal } from "./Profile";
 import { myChipsWon, myRate } from "../stats";
+import { useFitToScreen } from "./fit";
 import { GiftSendModal } from "./Gifts";
 import { type Gift } from "../economy/gifts";
 import { GiftIcon } from "./GiftIcon";
@@ -440,7 +441,10 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   // En çok puan bonusu (Word Okey masaları): masa ödülünün %50'si, eşitlikte paylaşılır
   const bonusTop = !state.duel && tableName && prize > 0 ? topScorers(state) : [];
   const bonusEach = bonusTop.length ? Math.floor(Math.floor(prize * TOP_SCORER_BONUS_RATE) / bonusTop.length) : 0;
-  const winKumbara = state.phase === "gameOver" && !carry && !!tableName && !!payout && payout > 0 && iWon;
+  // Oyun sonu bütün masalarda aynı ekran: el dökümü / puan tablosu, kazanan ve kazanılan çip (ayrı Kumbara ekranı yok);
+  // kazanınca çipler "+… çip kazandınız" yazısına akar
+  const winKumbara = false as boolean;
+  const endFitRef = useFitToScreen<HTMLDivElement>(0.55, showScores || state.phase === "handOver" || state.phase === "gameOver");
   // Oyun bitince 9 sn sayaç: masadan ayrılmazsa aynı masada yeni oyun başlar (Word 101'de rövanş)
   const autoNext = state.phase !== "gameOver" ? undefined : state.duel ? (remote ? undefined : onContinue) : (carry ? carry.onReplay : onContinue);
   const [autoLeft, setAutoLeft] = useState<number | null>(null);
@@ -1505,7 +1509,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
 
       {(showScores || handOver) && (
         <div className="modal-bg">
-          <div className={`modal ${winKumbara ? "win-modal" : ""}`}>
+          <div ref={endFitRef} className={`modal end-modal ${winKumbara ? "win-modal" : ""}`}>
             {winKumbara && (
               // Kazandın: kart yerine Kumbara; çipler içine akar, bakiye sayarak artar
               <div className="win-kumbara">
