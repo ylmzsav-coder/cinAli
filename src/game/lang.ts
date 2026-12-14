@@ -74,20 +74,11 @@ export const KURMANJI_WORDS: readonly string[] = [
   "HEV", // birbiri
 ];
 /**
- * Türkçe ekrana ek kelimeler: en sık kullanılan 3 harfli İngilizce kelimeler, bütün masalarda geçerli.
- * Türkçe taşlarda Q, W, X olmadığı için bu harfleri içerenler yok (BOX, TWO, WEB…). İngilizcedeki "i"
- * İngilizcede yazıldığı gibi noktasız I taşıyla yazılır (BIG, ICE, OIL).
+ * Dile göre sözlüğe eklenen kelimeler (yalnızca Türkçe: Kürtçe kelimeler). Eskiden eklenen 3 harfli İngilizce
+ * kelimeler (SKY, GYM, CAT…) kullanıcının isteğiyle bütün Word Okey oyunlarında geçersizdir; Türkçe sözlükte de
+ * olanlar (TOP, NET, SET…) Türkçe kelime olarak geçerli kalır.
  */
-export const ENGLISH_WORDS: readonly string[] = [
-  "AND", "YES", "BIG", "CAT", "DOG", "SUN", "CAR", "BUS", "BOY", "MAN", "RED", "HOT",
-  "TOP", "FUN", "JOB", "MAP", "PEN", "CUP", "BED", "EGG", "TEA", "SEA", "ICE", "KEY",
-  "SKY", "DAY", "BAD", "YOU", "ONE", "TEN", "OLD", "AGE", "AIR", "ART", "ARM", "LEG",
-  "EYE", "EAR", "HAT", "BAG", "FAN", "GAS", "GYM", "HIT", "NET", "OIL", "PET", "RUN",
-  "SAD", "TOY", "VAN", "ZOO", "ZIP", "GET", "SET", "PUT", "CUT", "BUY", "PAY", "SAY",
-  "SEE", "TRY", "USE", "FLY", "SIT",
-];
-/** Dile göre sözlüğe eklenen kelimeler (yalnızca Türkçe: Kürtçe ve İngilizce kelimeler). */
-export const EXTRA_WORDS: Partial<Record<LangCode, readonly string[]>> = { tr: [...KURMANJI_WORDS, ...ENGLISH_WORDS] };
+export const EXTRA_WORDS: Partial<Record<LangCode, readonly string[]>> = { tr: [...KURMANJI_WORDS] };
 
 export const TWO_LETTER_WORDS: Partial<Record<LangCode, readonly string[]>> = {
   // Yalnızca Türkçede anlamı olan iki harfli kelimeler (TDK): isimler, fiil kökleri, zamirler, ünlemler.

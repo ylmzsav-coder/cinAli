@@ -535,7 +535,7 @@ describe("Türkçe sözlük (lisanslı kaynaklar)", () => {
   });
 });
 
-import { ENGLISH_WORDS, KURMANJI_WORDS, LANGS, TWO_LETTER_WORDS } from "../src/game/lang";
+import { KURMANJI_WORDS, LANGS, TWO_LETTER_WORDS } from "../src/game/lang";
 describe("iki harfli kelimeler bütün dillerde", () => {
   it("her oynanabilir dilin listesi var ve yalnızca o dilin harflerinden oluşur", () => {
     for (const code of Object.keys(LANGS) as (keyof typeof LANGS)[]) {
@@ -577,14 +577,10 @@ describe("Türkçe ekranda 3 harfli Kürtçe kelimeler", () => {
   });
 });
 
-describe("Türkçe ekranda 3 harfli İngilizce kelimeler", () => {
-  it("İngilizce kelimeler Türkçe sözlükte geçerli; Q/W/X yok; i noktasız I ile", () => {
-    for (const w of ENGLISH_WORDS) {
-      expect([...w].length, w).toBe(3);
-      for (const ch of w) expect(LANGS.tr.alphabet.includes(ch), w).toBe(true);
-    }
-    const tr = new Dictionary(["KALEM"], LANGS.tr);
-    for (const w of ["CAT", "DOG", "SUN", "BIG", "ICE", "YES", "KEY", "ZOO"]) expect(tr.has(w), w).toBe(true);
+describe("Türkçe ekranda İngilizce kelimeler geçersiz", () => {
+  it("eklenmiş İngilizce kelimeler yok; Türkçe sözlükte de olanlar (TOP, NET) geçerli", () => {
+    for (const w of ["SKY", "GYM", "CAT", "DOG", "YES", "ICE", "KEY", "ZOO", "BIG", "AND"]) expect(dict.has(w), w).toBe(false);
+    for (const w of ["TOP", "NET", "SET"]) expect(dict.has(w), w).toBe(true);
   });
 });
 
