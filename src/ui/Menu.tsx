@@ -472,7 +472,9 @@ const DUEL_INTRO_KEY = "wordokey.duelIntroHide";
 
 /** Düello odasında son seçilen masa (giriş ücreti). */
 const DUEL_STAKE_KEY = "wordokey.duelStake";
-export function DuelSetup({ settings, onStart, onBack, second, onOnline }: { settings: Settings; onStart: (s: Settings, entry: number) => void; onBack: () => void; /** Word 101 Masa 2 (yüksek girişli, %50 şartlı) */ second?: boolean;
+export function DuelSetup({ settings, onStart, onBack, second, onOnline, canSit }: { settings: Settings; onStart: (s: Settings, entry: number) => void; onBack: () => void;
+  /** Otur (cihazda): bekleme masasından önce şart denetimi (başarı oranı, çip); false ise masa açılmaz */
+  canSit?: (entry: number) => boolean; /** Word 101 Masa 2 (yüksek girişli, %50 şartlı) */ second?: boolean;
   /** Çevrimiçi: Otur rakip arar (bulunamazsa bilgisayar), Arkadaşla oyna davet kodlu masa açar. */
   onOnline?: (kind: "public" | "create", table: TableConfig) => void }) {
   const STAKES = second ? DUEL2_STAKES : DUEL_STAKES;
@@ -482,11 +484,13 @@ export function DuelSetup({ settings, onStart, onBack, second, onOnline }: { set
   const st = loadDuelStats();
   // Arkadaşla oyna: davet koltuklu bekleme masası; süre dolunca bilgisayar oturur
   const [friendWait, setFriendWait] = useState(false);
+  // Otur (cihazda): önce bekleme masası; süre dolunca bilgisayar oturur
+  const [sitWait, setSitWait] = useState(false);
   const [intro, setIntro] = useState(() => { try { return localStorage.getItem(DUEL_INTRO_KEY) !== "1"; } catch { return true; } });
   const [introHide, setIntroHide] = useState(false);
   const closeIntro = () => { if (introHide) { try { localStorage.setItem(DUEL_INTRO_KEY, "1"); } catch { /* yok */ } } setIntro(false); };
   const name = settings.name || t("defaultName");
-  if (friendWait) return <TableLobby name={name} entry={entry} prize={STAKES.find((x) => x.entry === entry)?.prize ?? entry * 2} players={2} friends onStart={() => { setFriendWait(false); onStart(settings, entry); }} onLeave={() => setFriendWait(false)} />;
+  if (friendWait || sitWait) return <TableLobby name={name} entry={entry} prize={STAKES.find((x) => x.entry === entry)?.prize ?? entry * 2} players={2} friends={friendWait} onStart={() => { setFriendWait(false); setSitWait(false); onStart(settings, entry); }} onLeave={() => { setFriendWait(false); setSitWait(false); }} />;
   return (
     <div className="lobby ozel-lobby duel-lobby">
       <div className="lobby-felt">
@@ -510,7 +514,7 @@ export function DuelSetup({ settings, onStart, onBack, second, onOnline }: { set
             </div>
             {/* Otur: sunucu açıkken çevrimiçi rakip aranır (bulunamazsa bilgisayar), değilse cihazda bilgisayara karşı */}
             <SitFriendChoices
-              onSit={() => { const tb = onOnline && duelTable(entry, second); if (onOnline && tb) onOnline("public", tb); else onStart(settings, entry); }}
+              onSit={() => { const tb = onOnline && duelTable(entry, second); if (onOnline && tb) onOnline("public", tb); else if (!canSit || canSit(entry)) setSitWait(true); }}
               onFriend={() => { const tb = onOnline && duelTable(entry, second); if (onOnline && tb) onOnline("create", tb); else setFriendWait(true); }} note={t(second ? "sosyeteFriendNote" : "friendRoomNote")} />
             <LobbyRulesLink onOpen={() => setIntro(true)} />
             {st.played > 0 && <p className="duel-record">📊 {t("duelStatLine", { played: st.played, won: st.won, lost: st.lost, drawn: st.drawn, rate: duelRate(st) })}</p>}

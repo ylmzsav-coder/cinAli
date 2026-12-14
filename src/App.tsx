@@ -271,6 +271,23 @@ export function App() {
     setScreen("game");
   };
 
+  /** Word 101 "Otur" (cihazda): bekleme masasına geçmeden önce şartlar (başarı oranı, çip, yarım düello). */
+  const canSitDuel = (entry: number, second = false) => {
+    if ((saved?.state.duel && saved.state.phase !== "gameOver") || loadParkedDuels().length) { openDuel(); return false; }
+    const me = myRate();
+    if (second && !isOwner() && me.rate < DUEL2_MIN_RATE) {
+      setRateBlock({ title: t("rateBlockTitleDuel2"), text: t("rateBlockTextDuel2", { need: DUEL2_MIN_RATE, rate: me.rate, played: me.played, won: me.won }) });
+      return false;
+    }
+    if (wallet.snapshot.balance < entry) {
+      setShopNotice(t("needChipsTable", { table: t(second ? "duel2Title" : "duelTitle"), need: entry.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
+      setShopBack("hub");
+      setScreen("shop");
+      return false;
+    }
+    return true;
+  };
+
   const [shopNotice, setShopNotice] = useState<string | null>(null);
   const [rateBlock, setRateBlock] = useState<{ title: string; text: string } | null>(null);
   /** Başarı oranı şartı (Sosyete %76, Teke Tek %50): karşılanmıyorsa nedeni uyarıyla söylenir. */
@@ -568,6 +585,7 @@ export function App() {
           settings={settings}
           onBack={() => setScreen("hub")}
           onStart={(s, entry) => startDuel(s, undefined, entry)}
+          canSit={(entry) => canSitDuel(entry)}
           onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined}
         />
       );
@@ -576,6 +594,7 @@ export function App() {
         <DuelSetup
           second
           settings={settings}
+          canSit={(entry) => canSitDuel(entry, true)}
           onBack={() => setScreen("hub")}
           onStart={(s, entry) => {
             // Word 101 Masa 2: yalnızca başarı oranı %50 ve üzeri olanlar (sahip modunda şart yok)

@@ -2899,3 +2899,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-tile.uz-tile.uz-blank { background: linear-gradient(#ffffff, #eceff1); border: clamp(2px, 0.5vw, 3px) solid #111; box-shadow: 0 2px 0 #444; color: #111; display: flex; align-items: center; justify-content: center; }
 .ct-tile.uz-tile.uz-blank .uz-blank-word { color: #111; font-weight: 900; font-size: clamp(0.55rem, 1.6vw, 0.85rem); letter-spacing: 0.02em; display: flex; align-items: center; justify-content: center; width: 78%; aspect-ratio: 1; border: clamp(2px, 0.45vw, 3px) solid #e53935; border-radius: 50%; box-sizing: border-box; }
 .ct-tile.uz-tile.uz-blank.small .uz-blank-word { font-size: 0.5rem; letter-spacing: 0; border-width: 2px; }
+/* Bekleme masasında dolu koltuk (çevrimiçi): oturan oyuncunun adı */
+.invite-seat.taken-seat { cursor: default; text-transform: none; letter-spacing: 0; background: linear-gradient(#1f4d33, #0f2c1c); }
+.invite-seat.taken-seat .invite-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95em; }

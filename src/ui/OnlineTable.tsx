@@ -1,5 +1,5 @@
 import { addDoc, collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, where } from "firebase/firestore";
-import { EmptySeat, InviteSeat, shareInvite } from "./Lobby";
+import { EmptySeat, InviteSeat, TableLobby, WAIT_SECONDS, shareInvite } from "./Lobby";
 import { type FriendStatus, type TableInvite, acceptInvite, declineInvite, friendsStatus, inviteFriend, sendFriendRequest, blockPlayer, blockedList, unblockPlayer } from "../online/social";
 import { Avatar } from "./Profile";
 import { sendGiftTo, tableGifts } from "../online/gifts";
@@ -347,21 +347,19 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
   const cfg = tableById(doc_.type) ?? (entry.kind !== "join" ? entry.table : undefined);
   if (!cfg) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
 
-  if (doc_.status === "waiting" && (cfg.players ?? 4) === 2 && !doc_.private) {
-    // İki kişilik rastgele eşleşme: çevrimiçi rakip aranır
-    const left = Math.max(0, Math.ceil((doc_.startAt - now) / 1000));
+  if (doc_.status === "waiting" && !doc_.private) {
+    // Rastgele eşleşme (bütün masalar aynı bekleme düzeninde): çevrimiçi oyuncu aranır,
+    // süre (38 sn) dolunca ya da "Şimdi başlat" ile boş koltuklara bilgisayar oturur
+    const left = Math.min(WAIT_SECONDS, Math.max(0, Math.ceil((doc_.startAt - now) / 1000)));
+    const size = cfg.players ?? 4;
+    const me = Math.max(0, doc_.seats.findIndex((x) => x?.uid === uid));
+    // Koltuklar: 2 kişilikte rakip üstte; 4 kişilikte karşıdaki üstte, sonraki sağda, önceki solda
+    const order = size === 2 ? [1] : [2, 3, 1];
+    const others = order.map((k) => doc_.seats[(me + k) % size]?.name ?? null);
     return (
-      <div className="page menu opp-searching">
-        <div className="room-radar" aria-hidden><span>🚘</span></div>
-        <h1>{t("oppSearching")}</h1>
-        <p className="muted">{t("oppSearchingDesc", { n: left })}</p>
-        <div className="waiting-seats">
-          <div className="waiting-seat taken">{doc_.seats[0]?.name}</div>
-          <div className="waiting-seat searching">🔎 {t("oppSearchSeat")}</div>
-        </div>
-        <button type="button" className="primary big" onClick={() => void call("startTable", { tableId }).catch(() => {})}>🤖 {t("playBotNow")}</button>
-        <button type="button" className="big" onClick={leave}>{t("cancelSearch")}</button>
-      </div>
+      <TableLobby name={doc_.seats[me]?.name ?? settings.name} entry={cfg.entry} prize={winnerPrize(cfg)} players={size} friends={false}
+        className={`online-lobby ${size === 2 ? "opp-searching" : "online-waiting"}`} remaining={left} others={others}
+        onStart={() => void call("startTable", { tableId }).catch(() => {})} onLeave={() => void leave()} />
     );
   }
 

@@ -13,8 +13,8 @@ import { DiceIcon } from "./Dice";
 import { TeapotIcon } from "./Teapot";
 import { TopHatIcon } from "./TopHat";
 
-/** Bekleme süresi: bu sürede gelen olmazsa boş koltuklara bilgisayar oyuncuları oturur. */
-const WAIT_SECONDS = 10;
+/** Bekleme süresi (19 × 2 = 38 sn): bu sürede çevrimiçi oyuncu gelmezse boş koltuklara bilgisayar oyuncuları oturur. */
+export const WAIT_SECONDS = 38;
 
 /** Oyun bağlantısını (davet) paylaşır; paylaşım yoksa panoya kopyalar. Sonuç mesajını döndürür. */
 export async function shareInvite(code?: string): Promise<string | null> {
@@ -37,16 +37,26 @@ export async function shareInvite(code?: string): Promise<string | null> {
 /** Boş koltuk (arkadaş daveti olmayan masalarda): oyuncu bekleniyor. */
 export function EmptySeat({ className = "" }: { className?: string }) {
   return (
-    <div className={`invite-seat empty-seat ${className}`} aria-label={t("seatWaiting")}>
+    <div className={`invite-seat empty-seat lobby-seat ${className}`} aria-label={t("seatWaiting")}>
       <span className="invite-plus" aria-hidden>…</span>
       <span className="invite-label">{t("seatWaiting")}</span>
     </div>
   );
 }
 
+/** Dolu koltuk (çevrimiçi bekleme masası): oturan oyuncunun adı. */
+export function TakenSeat({ name, seat, className = "" }: { name: string; seat: number; className?: string }) {
+  return (
+    <div className={`invite-seat taken-seat lobby-seat ${className}`}>
+      <Avatar name={name} seat={seat} size="sm" />
+      <span className="invite-label">{name}</span>
+    </div>
+  );
+}
+
 export function InviteSeat({ onInvite, className = "" }: { onInvite: () => void; className?: string }) {
   return (
-    <button type="button" className={`invite-seat ${className}`} onClick={onInvite}>
+    <button type="button" className={`invite-seat lobby-seat ${className}`} onClick={onInvite}>
       <span className="invite-plus" aria-hidden>+</span>
       <span className="invite-label">{t("inviteSeat")}</span>
     </button>
@@ -58,19 +68,25 @@ export function InviteSeat({ onInvite, className = "" }: { onInvite: () => void;
  * arkadaş davet edilebilir; süre dolunca ya da "Şimdi başlat" ile boş koltuklara
  * bilgisayar oyuncuları oturur ve oyun başlar. Giriş ücreti oyun başlarken alınır.
  */
-export function TableLobby({ table, name, onStart, onLeave, entry, prize, players, friends: friendsProp, className = "" }: { table?: TableConfig; className?: string; name: string; onStart: () => void; onLeave: () => void;
+export function TableLobby({ table, name, onStart, onLeave, entry, prize, players, friends: friendsProp, className = "", remaining, others }: { table?: TableConfig; className?: string; name: string; onStart: () => void; onLeave: () => void;
   /** Masa tanımı olmayan odalar (Word 101, Uzay, Çiftetelli) için giriş, ödül, kişi sayısı ve davet */
-  entry?: number; prize?: number; players?: number; friends?: boolean }) {
-  const [left, setLeft] = useState(WAIT_SECONDS);
+  entry?: number; prize?: number; players?: number; friends?: boolean;
+  /** Çevrimiçi masa: kalan süreyi sunucu verir (sayaç burada işlemez, süre dolunca masayı sunucu başlatır) */
+  remaining?: number;
+  /** Çevrimiçi masa: üst, sol, sağ koltuklarda oturanların adları (boşsa null) */
+  others?: (string | null)[] }) {
+  const [own, setLeft] = useState(WAIT_SECONDS);
+  const left = remaining ?? own;
   const [msg, setMsg] = useState<string | null>(null);
   useEffect(() => {
-    if (left <= 0) {
+    if (remaining !== undefined) return;
+    if (own <= 0) {
       onStart();
       return;
     }
     const id = setTimeout(() => setLeft((n) => n - 1), 1000);
     return () => clearTimeout(id);
-  }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [own, remaining]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const invite = async () => setMsg(await shareInvite());
   // Arkadaş daveti yalnızca Fifty Cent ve Sosyete Özel'de (Çayhane ve Çarli'de yok)
@@ -81,14 +97,12 @@ export function TableLobby({ table, name, onStart, onLeave, entry, prize, player
     <div className={`lobby ${className}`}>
       <div className="lobby-felt">
         <button type="button" className="leave-round" onClick={onLeave}>{t("leaveTableShort")}</button>
-        {friends ? (
-          <InviteSeat className="seat-top" onInvite={() => void invite()} />
-        ) : (
-          <EmptySeat className="seat-top" />
-        )}
-        {seats > 2 && (friends ? <InviteSeat className="seat-left" onInvite={() => void invite()} /> : <EmptySeat className="seat-left" />)}
-        {seats > 2 && (friends ? <InviteSeat className="seat-right" onInvite={() => void invite()} /> : <EmptySeat className="seat-right" />)}
-        <div className="lobby-me">
+        {(seats > 2 ? ["seat-top", "seat-left", "seat-right"] : ["seat-top"]).map((pos, i) => {
+          const who = others?.[i];
+          if (who) return <TakenSeat key={pos} className={pos} name={who} seat={i + 1} />;
+          return friends ? <InviteSeat key={pos} className={pos} onInvite={() => void invite()} /> : <EmptySeat key={pos} className={pos} />;
+        })}
+        <div className="lobby-me lobby-seat">
           <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
           <span>{name}</span>
         </div>

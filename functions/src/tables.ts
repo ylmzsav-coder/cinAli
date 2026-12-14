@@ -21,10 +21,10 @@ import { cleanName } from "./profanity";
 import { type PublicView, type SeatInfo } from "../../src/online/view";
 import { gameFor } from "./games";
 
-/** Masanın başlamadan önce oyuncu beklediği süre. */
-export const WAIT_MS = 8_000;
-/** İki kişilik masada rastgele eşleşme: çevrimiçi rakip için bekleme süresi. */
-export const TWO_WAIT_MS = 60_000;
+/** Masanın başlamadan önce oyuncu beklediği süre (19 × 2 = 38 sn). */
+export const WAIT_MS = 38_000;
+/** İki kişilik masada rastgele eşleşme: çevrimiçi rakip için bekleme süresi (38 sn). */
+export const TWO_WAIT_MS = 38_000;
 /** Ağ gecikmesi için ek süre. */
 const GRACE_MS = 1_500;
 /** Boşalan koltuğun izleyicilere açık kaldığı süre. */

@@ -235,7 +235,7 @@ for (const tb of TABLES) {
     check("Word 101 Masa 2 odası: giriş Sosyete ile aynı — 100 → 200, 1.000 → 2.000, 10.000 → 20.000", stakes.length === 3 && /^\D*100\D+200\b/.test(stakes[0]) && /1\.000.*2\.000/.test(stakes[1]) && /10\.000.*20\.000/.test(stakes[2]), stakes.join(" | "));
     const b0 = await bal(p);
     await p.locator(".duel-lobby .room-stake button").first().tap();
-    await p.locator(".duel-lobby .sosyete-sit").tap(); await W(p, 300);
+    await p.locator(".duel-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); await W(p, 600);
     await W(p, 1200);
     const g = await game(p);
     check("Word 101 Masa 2 başladı: 100 çip giriş, kazanana 200 (Masa 1'in 100'lük masasıyla karışmaz: Masa 2 işaretli)", g?.state?.duel && g.entry === 100 && g.prize === 200 && g.duel2 === true && (await bal(p)) === b0 - 100, `giriş ${g?.entry} ödül ${g?.prize} kumbara ${b0} → ${await bal(p)}`);
@@ -263,7 +263,9 @@ for (const tb of TABLES) {
       await p.locator(".sosyete-friend").tap(); await W(p, 500);
       const room = await p.evaluate(() => ({ invite: document.querySelectorAll(".invite-seat:not(.empty-seat)").length, empty: document.querySelectorAll(".empty-seat").length }));
       check(`${nm} 'Arkadaşla oyna': 2 kişilik özel oda (tek davet koltuğu)`, note.includes("2 kişilik") && room.invite === 1 && room.empty === 0, `${note} ${JSON.stringify(room)}`);
-      await W(p, 11500);
+      const wait = await p.locator(".lobby-panel").innerText();
+      check(`${nm} özel oda: bekleme süresi 38 saniye`, /3[78] saniye/.test(wait), wait.replace(/\s+/g, " ").slice(0, 120));
+      await p.locator(".lobby-panel .primary").tap(); await W(p, 800);
       const g = JSON.parse(await p.evaluate((k) => localStorage.getItem(k), key) || "null");
       const ui = await p.evaluate(() => ({ left: document.querySelectorAll(".ct-seat.ct-left").length, right: document.querySelectorAll(".ct-seat.ct-right").length }));
       check(`${nm} özel oda: 2 oyunculu oyun başladı, ödül giriş × 2`, g?.state.players.length === 2 && g.prize === g.entry * 2 && ui.left === 0 && ui.right === 0, JSON.stringify({ n: g?.state.players.length, entry: g?.entry, prize: g?.prize, ui }));
@@ -277,6 +279,11 @@ for (const tb of TABLES) {
       if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
       await p.locator(".room-stake button").first().tap();
       await p.locator(".sosyete-sit").tap(); await W(p, 800);
+      {
+        const lb = await p.evaluate(() => ({ seats: document.querySelectorAll(".lobby-felt .empty-seat").length, text: document.querySelector(".lobby-panel")?.textContent ?? "" }));
+        check(`${nm} Otur: önce bekleme masası (${nm === "Uzay" ? 3 : 1} boş koltuk, 38 sn sonra bilgisayar oturur)`, lb.seats === (nm === "Uzay" ? 3 : 1) && /3[78] saniye/.test(lb.text), JSON.stringify(lb).slice(0, 160));
+      }
+      await p.locator(".lobby-panel .primary").tap(); await W(p, 600);
       const realKey = await p.evaluate((k) => Object.keys(localStorage).find((x) => x === k) || Object.keys(localStorage).find((x) => /uzay|cift/i.test(x) && !/Stake|Intro/i.test(x) && localStorage.getItem(x)?.includes('"state"')), key);
       const s0 = JSON.parse(await p.evaluate((k) => localStorage.getItem(k), realKey));
       await p.evaluate((k) => { const s = JSON.parse(localStorage.getItem(k)); s.state.phase = "over"; s.state.winner = 1; localStorage.setItem(k, JSON.stringify(s)); const _set = Storage.prototype.setItem, _rm = Storage.prototype.removeItem; Storage.prototype.setItem = function (x, v) { if (x !== k) _set.call(this, x, v); }; Storage.prototype.removeItem = function (x) { if (x !== k) _rm.call(this, x); }; }, realKey);
@@ -856,7 +863,7 @@ for (const tb of TABLES) {
     {
       const h = await fresh(browser, "Pixel 7 landscape");
       await h.evaluate(() => localStorage.setItem("wordokey.duelIntroHide", "1"));
-      await h.locator(".duel-hub:not(.duel2-hub)").tap(); await W(h, 400); await h.locator(".duel-lobby .sosyete-sit").tap(); await W(h, 800);
+      await h.locator(".duel-hub:not(.duel2-hub)").tap(); await W(h, 400); await h.locator(".duel-lobby .sosyete-sit").tap(); await W(h, 800); await h.locator(".lobby-panel .primary").tap(); await W(h, 600);
       while (await h.locator(".tutorial button").count()) { await h.locator(".tutorial button").first().tap(); await W(h, 150); }
       await h.locator(".quit-btn").tap(); await W(h, 300);
       check("Düello: Masadan ayrıl → onay penceresi", (await h.locator(".quit-modal").count()) === 1);
