@@ -648,7 +648,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   return (
     <div className={`ct-game ${V.id}-game`}>
       <div className="ct-top seat-up">
-        <span className="ct-title"><Icon /> {t(K.title)}<span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(topSeat, "top")}
+        <span className="ct-title"><Icon /> <span className="ct-title-text">{t(K.title)}</span><span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(topSeat, "top")}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
         {V.id === "cifte" && <MatchChat chat={online?.chat} voice={online?.voice} names={state.players.map((p) => p.name)} sound={sound} onNote={setMsg} />}

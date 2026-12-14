@@ -2957,3 +2957,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .hub-row3 .ciftetelli-hub .cift-mic { right: 0.6em; }
 /* Dar ekranda Word 101 taşları küçülür: Masa 2'nin 💬 ve 🎤 simgeleri düğmenin içinde kalır */
 @media (max-width: 760px) { .hub .duel-hub .w101-name { font-size: 0.8em; } }
+/* Çiftetelli: At düğmesi sağ üstte, "Masadan ayrıl"ın altında ve daha büyük */
+.cifte-game .ct-center-row > .ct-discard { position: absolute; z-index: 2; top: calc(max(6px, env(safe-area-inset-top)) + 46px); right: max(8px, env(safe-area-inset-right));
+  height: clamp(86px, 27vh, 124px); font-size: clamp(1rem, 2.4vw, 1.35rem); border-width: 3px; }
+@media (max-width: 760px) { .ct-top .ct-chat-btn .chat-room-label { display: none; } }
+@media (max-width: 760px) { .ct-top .ct-title-text { display: none; } }
