@@ -2931,3 +2931,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .leaders-modal { display: flex; flex-direction: column; overflow: hidden; }
 .leaders-modal > .leaders-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .leaders-modal > :not(.leaders-list) { flex: none; }
+/* Ana ekran: Profilim ve Kumbara düğmeleri %18 küçük */
+.hub-left > .hub-me, .hub-me { zoom: 0.82; }
