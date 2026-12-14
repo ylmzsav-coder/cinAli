@@ -71,6 +71,7 @@ const tr = {
   ctPickTile: "Atmak için önce bir taş seçin.",
   ctHintOther: "{name} oynuyor…",
   ctHintDraw: "Sıra sende: desteden ya da soldaki oyuncudan taşı sürükleyip ıstakana bırak.",
+  ctHintDraw2: "Sıra sende: desteden ya da rakibinin attığı taştan çek (taşa ya da Al'a dokun, ya da ıstakana sürükle).",
   ctHintDiscard: "Bir taşı At'a sürükle ya da seçip At'a bas.",
   ctTimeUp: "Süre doldu: hamleniz otomatik yapıldı.",
   ctTimer: "Kalan süre {n} saniye",

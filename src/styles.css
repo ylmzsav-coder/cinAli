@@ -2299,7 +2299,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-seat-name { font-weight: 800; font-size: 0.8rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 .ct-pile { min-height: 40px; display: flex; align-items: center; }
 .ct-empty { display: inline-block; width: 36px; height: 44px; border: 2px dashed rgba(255, 255, 255, 0.3); border-radius: 8px; }
-.ct-take-tag { background: #ffd54f; color: #3b2500; border-radius: 999px; padding: 1px 8px; font-size: 0.72rem; font-weight: 900; animation: ct-pulse 1.1s ease-in-out infinite; }
+.ct-take-tag { border: 0; cursor: pointer; background: #ffd54f; color: #3b2500; border-radius: 999px; padding: 1px 8px; font-size: 0.72rem; font-weight: 900; animation: ct-pulse 1.1s ease-in-out infinite; }
 @keyframes ct-pulse { 50% { transform: scale(1.1); } }
 .ct-center { grid-area: center; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 0; }
 .ct-deck { display: flex; flex-direction: column; align-items: center; gap: 2px; background: linear-gradient(#3e5f8a, #22395a); color: #fff; border: 2px solid #90caf9; border-radius: 12px; padding: 6px 14px; font-weight: 900; font-size: 0.8rem; }
@@ -2969,3 +2969,4 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .cifte-game .ct-center-row > .ct-deck span:not(.ct-deck-n) { font-size: clamp(0.85rem, 2vw, 1.1rem); }
 .cifte-game .ct-center-row > .ct-deck .ct-deck-n { font-size: clamp(1.4rem, 3.4vw, 2rem); }
 .cifte-game .ct-hint { max-width: 44vw; margin-left: auto; margin-right: auto; }
+.ct-seat .ct-take-tag { padding: 4px 12px; font-size: 0.85rem; }

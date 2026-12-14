@@ -70,6 +70,7 @@ const pt: Messages = {
   ctPickTile: "Primeiro escolha uma peça para descartar.",
   ctHintOther: "{name} está jogando…",
   ctHintDraw: "Sua vez: arraste uma peça do monte ou do jogador à esquerda para o seu suporte.",
+  ctHintDraw2: "Sua vez: compre do monte ou pegue a peça descartada pelo adversário (toque na peça ou em Pegar, ou arraste-a para o suporte).",
   ctHintDiscard: "Arraste uma peça para Descartar, ou escolha-a e toque em Descartar.",
   ctTimeUp: "Tempo esgotado: sua jogada foi feita automaticamente.",
   ctTimer: "Faltam {n} segundos",

@@ -621,7 +621,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   const ghostTile = dragging?.kind === "take" ? leftTop : dragging?.kind === "tile" ? rack.find((x) => x.id === dragging.id) : undefined;
 
   const hint = state.phase === "over" ? "" : !myTurn ? t("ctHintOther", { name: state.players[state.current].name })
-    : state.phase === "draw" ? t(state.turns === 0 ? K.hintFirst : "ctHintDraw") : t("ctHintDiscard");
+    : state.phase === "draw" ? t(state.turns === 0 ? K.hintFirst : state.players.length === 2 ? "ctHintDraw2" : "ctHintDraw") : t("ctHintDiscard");
   // Oturma düzeni: sol = bir önceki (taşını aldığım), üst = karşı, sağ = bir sonraki
   const n = state.players.length;
   // 2 kişilik özel odada rakip karşıda (üstte) oturur.
@@ -638,7 +638,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
         <span className="ct-pile">{top ? <Tile tile={top} small extra={i === prevOf(ME, n) && canDraw ? "ct-drag-src" : ""}
           onPointerDown={i === prevOf(ME, n) && canDraw ? (e) => startDrag(e, "take") : undefined}
           onClick={i === prevOf(ME, n) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>
-        {i === prevOf(ME, n) && myTurn && state.phase === "draw" && leftTop && <span className="ct-take-tag">⬇ {t("ctTake")}</span>}
+        {i === prevOf(ME, n) && myTurn && state.phase === "draw" && leftTop && <button type="button" className="ct-take-tag" onClick={() => { if (!suppressClick.current) pull("take"); }}>⬇ {t("ctTake")}</button>}
       </div>
     );
   };

@@ -70,6 +70,7 @@ const es: Messages = {
   ctPickTile: "Primero elige una ficha para descartar.",
   ctHintOther: "{name} está jugando…",
   ctHintDraw: "Tu turno: arrastra una ficha del mazo o del jugador de tu izquierda a tu atril.",
+  ctHintDraw2: "Tu turno: roba del mazo o toma la ficha que descartó tu rival (toca la ficha o Tomar, o arrástrala a tu atril).",
   ctHintDiscard: "Arrastra una ficha a Descartar, o elígela y toca Descartar.",
   ctTimeUp: "Se acabó el tiempo: tu jugada se hizo automáticamente.",
   ctTimer: "Quedan {n} segundos",

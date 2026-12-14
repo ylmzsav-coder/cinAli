@@ -70,6 +70,7 @@ const en: Messages = {
   ctPickTile: "Select a tile to discard first.",
   ctHintOther: "{name} is playing…",
   ctHintDraw: "Your turn: drag a tile from the deck or from the player on your left onto your rack.",
+  ctHintDraw2: "Your turn: draw from the deck or take your opponent's discard (tap the tile or Take, or drag it onto your rack).",
   ctHintDiscard: "Drag a tile onto Discard, or select it and tap Discard.",
   ctTimeUp: "Time's up: your move was made automatically.",
   ctTimer: "{n} seconds left",
