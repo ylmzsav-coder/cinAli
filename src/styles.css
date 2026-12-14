@@ -2559,6 +2559,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-tile.uz-tile .uz-joker-j { position: absolute; top: 3px; right: 6px; font-weight: 900; font-size: 1.05rem; line-height: 1; color: #ffd54f; text-shadow: 0 1px 0 #4a0000; }
 .ct-tile.uz-tile.small .uz-joker-j { font-size: 0.6rem; top: 1px; right: 3px; }
 .ct-tile.uz-tile .uz-joker-j.bl { top: auto; right: auto; left: 5px; bottom: calc(clamp(0.5rem, 1.35vw, 0.7rem) + 5px); }
+.ct-tile.uz-tile.uz-jstar .ct-art { transform: scale(0.72) translate(-8%, 16%); }
+.ct-tile.uz-tile.uz-jstar .uz-joker-j { z-index: 1; }
 .ct-tile.uz-tile.small .uz-joker-j.bl { top: auto; right: auto; left: 3px; bottom: 9px; }
 /* Ana menü: Mağaza ve Kurallar üst çubukta, ses düğmelerinin solunda */
 .hub-right > .hub-toggles .top-pill { display: inline-flex; align-items: center; gap: 5px; height: 32px; min-height: 0 !important; padding: 0 12px !important; border-radius: 10px; flex: none; width: auto;

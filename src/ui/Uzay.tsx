@@ -17,7 +17,7 @@ export function SymTile({ tile, selected, onClick, small, paired, extra, onPoint
       </button>
     );
   }
-  // Çiftetelli jokeri YILDIZ: Uzay jokeri gibi kırmızı zemin ve köşelerde J, üstünde sarı yıldız
+  // Çiftetelli jokeri YILDIZ: Uzay jokeri gibi kırmızı zemin, üstünde sarı yıldız; J yalnızca sağ üst köşede
   const cfJoker = (tile.fig as string) === "jstar";
   const art: Sym = cfJoker ? "star" : sym;
   const joker = sym === "bulb" || cfJoker;
@@ -25,7 +25,7 @@ export function SymTile({ tile, selected, onClick, small, paired, extra, onPoint
   return (
     <button type="button" className={`ct-tile uz-tile uz-${cfJoker ? "bulb uz-jstar" : sym} ${selected ? "sel" : ""} ${small ? "small" : ""} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
       {joker && <span className="uz-joker-j" aria-hidden="true">J</span>}
-      {joker && <span className="uz-joker-j bl" aria-hidden="true">J</span>}
+      {joker && !cfJoker && <span className="uz-joker-j bl" aria-hidden="true">J</span>}
       <span className="ct-art"><SymArt sym={art} /></span>
       <span className="ct-name">{name}</span>
     </button>
