@@ -25,6 +25,8 @@ const DICT_VERSIONS = Object.fromEntries(
 
 /** Kök değeri 7 ve 8 olan kelime sayıları (düğmelerde gösterilir; listeler tools/kok7.ts ile üretilir). */
 const ROOT_COUNTS = Object.fromEntries([7, 8].map((r) => [r, readFileSync(`public/dict/kok${r}-tr.txt`, "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#")).length]));
+// Türkçe sözlükteki toplam kelime sayısı (kök listelerinin ilk satırı: "# 84767")
+ROOT_COUNTS.all = Number(readFileSync("public/dict/kok7-tr.txt", "utf8").split("\n")[0].replace("#", "").trim()) || 0;
 
 export default defineConfig({
   // Göreli yol: GitHub Pages alt klasöründe ve yerelde aynı şekilde çalışır.

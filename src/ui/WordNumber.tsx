@@ -410,6 +410,9 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       {allOpen && <AllRootList root={7} specials={SPECIAL7} extra={EXTRA7} onCard={setCard} />}
       {all8Open && <AllRootList root={8} specials={SPECIAL8} extra={EXTRA8} onCard={setCard} />}
       {/* Kuruluş tarihi: sayfanın en altında */}
+      {typeof __ROOT_COUNTS__ !== "undefined" && __ROOT_COUNTS__.all ? (
+        <p className="wordnum-dict-total">📖 {t("wordNumDictTotal", { n: formatNumber(__ROOT_COUNTS__.all) })}</p>
+      ) : null}
       <p className="wordnum-founded">{t("wordNumFounded")}</p>
       {card && (
         <div className="modal-bg" onClick={() => setCard(null)}>
