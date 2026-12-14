@@ -10,7 +10,7 @@ import { dealStyle, useDealAnimation } from "./deal";
 import type { ReactNode } from "react";
 import { MATCH_STAKES, MATCH_TURN_SECONDS } from "../economy/config";
 import { wallet } from "../economy/wallet";
-import { recordMatch } from "../stats";
+import { myRate, recordMatch } from "../stats";
 import { botNames, t, tk, type StringKey } from "../i18n";
 import { tileSound } from "../feedback";
 import type { Settings } from "../storage";
@@ -18,7 +18,7 @@ import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
 import { KumbaraIcon } from "./Kumbara";
 import { useWallet } from "../economy/useWallet";
-import { formatChips } from "../economy/tables";
+import { formatChips, kumbaraBorder } from "../economy/tables";
 import { WinKumbara } from "./WinKumbara";
 import { RocketLaunch } from "./RocketLaunch";
 import { LobbyRulesLink } from "./LobbyRules";
@@ -641,7 +641,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   return (
     <div className={`ct-game ${V.id}-game`}>
       <div className="ct-top seat-up">
-        <span className="ct-title"><Icon /> {t(K.title)}<span className="table-kumbara" aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(topSeat, "top")}
+        <span className="ct-title"><Icon /> {t(K.title)}<span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(topSeat, "top")}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
         <button type="button" className="ct-leave" onClick={() => (over ? exit() : setLeaveAsk(true))}>{t("leaveTableShort")}</button>

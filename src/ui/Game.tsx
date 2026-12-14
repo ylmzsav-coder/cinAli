@@ -38,7 +38,7 @@ import { playChipRain } from "../coinSound";
 import { ChipShower } from "./ChipShower";
 import { KumbaraIcon } from "./Kumbara";
 import { Chips } from "./Chips";
-import { TOP_SCORER_BONUS_RATE, formatChips, topScorers } from "../economy/tables";
+import { TOP_SCORER_BONUS_RATE, formatChips, kumbaraBorder, topScorers } from "../economy/tables";
 import { useWallet } from "../economy/useWallet";
 import { lookupMeaning, type Meaning } from "../meaning";
 import { BOT_REPLIES, BUBBLE_MS, CHAT_COOLDOWN_MS, CHAT_MESSAGES, EMOJIS, HELLO_MESSAGES, MAX_TEXT, helloFor, type ChatEvent, type ChatMessageId, type SendTextResult } from "../online/chat";
@@ -1124,7 +1124,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         <div className="title" ref={titleRef}>
           <span className="title-name">{tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{state.duel && <span className="title-ico"><W101Icon /></span>}{shownName ?? ""} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}</span>
           {/* Oyuncunun kumbarası: masa adının sağında, ayrı kutuda (Uzay gibi) */}
-          {tableName && <span className="table-kumbara" aria-label={`${t("kumbara")} ${formatChips(w.balance)}`}><KumbaraIcon size="1.45em" /><b>{formatChips(w.balance)}</b></span>}
+          {tableName && <span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(w.balance)}`}><KumbaraIcon size="1.45em" /><b>{formatChips(w.balance)}</b></span>}
         </div>
         <div className="topbar-center">
           {onShop && (

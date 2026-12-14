@@ -63,6 +63,11 @@ export function rateTier(rate: number): { tier: RateTier; next: RateTier | null 
   return { tier: RATE_TIERS[i], next: RATE_TIERS[i + 1] ?? null };
 }
 
+/** Masadaki kumbaranın çerçeve rengi: oyuncunun başarı oranının seviye (branş) rengi (Çarli sarı …). */
+export function kumbaraBorder(rate: number): { borderColor: string; borderWidth: number } {
+  return { borderColor: rateTier(rate).tier.color, borderWidth: 2 };
+}
+
 /** Başarı oranının seviye sırası: 0 Çayhane, 1 Çarli, 2 Fifty Cent, 3 Sosyete. */
 export function rateTierIndex(rate: number): number {
   return RATE_TIERS.indexOf(rateTier(rate).tier);
