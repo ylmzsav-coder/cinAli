@@ -1,4 +1,4 @@
-# 84769
+# 84767
 ZAMAN
 İYİ
 İLK
@@ -5865,7 +5865,6 @@ ZÜHUL
 ZÜLÜFLÜ
 ZÜRRİYET
 BİP
-GAG
 KİÇ
 ONU
 RİT
