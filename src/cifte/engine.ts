@@ -2,7 +2,7 @@
  * Çiftetelli: 2 kişilik çift toplama oyunu (okey gibi çek-at), Uzay taşlarıyla.
  *
  * - 10 figür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE) ve GÜNEŞ, AY.
- *   Her figürden COPIES (6) taş: 60; 14 BOŞ taş: 74; 2 joker (YILDIZ: kırmızı zemin, sarı yıldız, köşelerde J): 76 taş.
+ *   Her figürden COPIES (5) taş: 50; 24 BOŞ taş: 74; 2 joker (YILDIZ: kırmızı zemin, sarı yıldız, köşelerde J): 76 taş.
  *   Joker eksik olan herhangi bir taşın yerine geçer. BOŞ taş (beyaz, üstünde yalnızca "BOŞ" yazar) işe yaramaz
  *   (karavana): hiçbir çifte girmez; elinde BOŞ taş olan oyuncu taş alınca bir taş atmak zorundadır.
  * - Herkese 13 taş dağıtılır; ilk başlayan da (Uzay'daki gibi) önce desteden taş çeker.
@@ -26,11 +26,11 @@ export const CSYMBOLS = [...FIGS, JOKER, BLANK] as const;
 export type CSym = (typeof CSYMBOLS)[number];
 
 /** Her figürden kaç taş. */
-export let COPIES = 6;
+export let COPIES = 5;
 /** Joker (yıldız) sayısı. */
 export const JOKERS = 2;
 /** BOŞ taş sayısı. */
-export const BLANKS = 14;
+export const BLANKS = 24;
 export const COUNT = (s: CSym) => (s === JOKER ? JOKERS : s === BLANK ? BLANKS : COPIES);
 /** Yalnızca ayar ölçümü için. */
 export function _tune(copies: number) { COPIES = copies; }
@@ -42,7 +42,7 @@ export const DEAL = 13;
 export const HAND = 20;
 /** Çift sayısı (hedef). */
 export const TARGET = FIGS.length; // 10
-export const VERSION = 7;
+export const VERSION = 8;
 
 export type CfTile = CTile<CSym>;
 export type CfState = CState<CSym>;
