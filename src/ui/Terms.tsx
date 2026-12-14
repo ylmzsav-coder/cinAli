@@ -30,8 +30,8 @@ export function LegalOverlay({ kind, onClose }: { kind: LegalKind; onClose: () =
 }
 
 /** Sohbetli odaya (Sosyete, Fifty Cent, Çarli) ilk girişte gösterilen kurallar ve kayıt uyarısı: kabul edilmeden oda açılmaz. */
-export function ChatTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommunity, room }: { onAccept: () => void; onClose: () => void; onRead: () => void; onPrivacy?: () => void; onCommunity?: () => void; room: "sosyete" | "fifty" | "carli" | "duel2" }) {
-  const title = room === "sosyete" ? t("sosyeteTermsTitle") : room === "carli" ? t("carliTermsTitle") : room === "duel2" ? t("duel2TermsTitle") : t("fiftyTermsTitle");
+export function ChatTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommunity, room }: { onAccept: () => void; onClose: () => void; onRead: () => void; onPrivacy?: () => void; onCommunity?: () => void; room: "sosyete" | "fifty" | "carli" | "cifte" | "duel2" }) {
+  const title = room === "sosyete" ? t("sosyeteTermsTitle") : room === "carli" ? t("carliTermsTitle") : room === "duel2" ? t("duel2TermsTitle") : room === "cifte" ? t("cifteTermsTitle") : t("fiftyTermsTitle");
   return (
     <div className="modal-bg" onClick={onClose}>
       <div className="modal chat-terms" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={title}>
@@ -41,13 +41,13 @@ export function ChatTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommuni
           <li>📵 {t("chatTerms2")}</li>
           <li>🗂️ {t("chatTerms3")}</li>
           <li>⛔ {t("chatTerms4")}</li>
-          {(room === "sosyete" || room === "duel2") && (
+          {(room === "sosyete" || room === "duel2" || room === "cifte") && (
             <>
-              <li>🎙️ {t(room === "duel2" ? "duel2TermsVoice1" : "sosyeteTermsVoice1")}</li>
+              <li>🎙️ {t(room === "duel2" ? "duel2TermsVoice1" : room === "cifte" ? "cifteTermsVoice1" : "sosyeteTermsVoice1")}</li>
               <li>🔇 {t("chatTermsVoice2")}</li>
             </>
           )}
-          <li>🔞 {room === "sosyete" ? t("sosyeteTerms5") : room === "carli" ? t("carliTerms5") : room === "duel2" ? t("duel2Terms5") : t("fiftyTerms5")}</li>
+          <li>🔞 {room === "sosyete" ? t("sosyeteTerms5") : room === "carli" ? t("carliTerms5") : room === "duel2" ? t("duel2Terms5") : room === "cifte" ? t("cifteTerms5") : t("fiftyTerms5")}</li>
         </ul>
         <div className="legal-links">
           <button type="button" className="link" onClick={onRead}>{t("termsOnly")}</button>

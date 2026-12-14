@@ -471,6 +471,30 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     check(`${nm}: Vildan davet koduyla oturdu, oda dolunca oyun kendiliğinden başladı`, started);
     const oppName = async (p) => (await p.locator(".ct-top .ct-seat-name").innerText().catch(() => ""));
     check(`${nm}: rakip karşıda (bilgisayar yok)`, /Vildan/.test(await oppName(U)) && /Umut/.test(await oppName(V)), `${await oppName(U)} / ${await oppName(V)}`);
+    if (code0 !== "cifte") check(`${nm}: masada sohbet düğmesi yok`, (await U.locator(".ct-chat-btn, .voice-btn").count()) === 0);
+    else {
+      // Çiftetelli: yazılı sohbet (sunucu filtreli) ve sesli sohbet
+      for (const p of [U, V]) {
+        await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
+        await p.evaluate(() => localStorage.setItem("wordokey.chatTerms", "2026-12-01"));
+      }
+      check("Çiftetelli: masada 💬 sohbet ve 🎤 sesli sohbet düğmesi var", (await U.locator(".ct-chat-btn").count()) === 1 && (await U.locator(".voice-btn").count()) === 1 && (await V.locator(".voice-btn").count()) === 1);
+      await U.locator(".ct-chat-btn").tap(); await W(U, 300);
+      await U.locator(".ct-chat-panel .chat-input input").fill("Selam Vildan");
+      await U.locator(".ct-chat-panel .chat-input button").tap();
+      check("Çiftetelli: yazılan mesaj rakibin ekranında balon olarak göründü", await until(async () => /Umut: Selam Vildan/.test((await V.locator(".ct-bubbles").allInnerTexts()).join(" ")), 10000));
+      await U.locator(".ct-chat-bg").click({ position: { x: 5, y: 5 } }); await W(U, 200);
+      await V.locator(".ct-chat-btn").tap(); await W(V, 300);
+      await V.locator(".ct-chat-panel .chat-emojis button").first().tap();
+      check("Çiftetelli: emoji karşıya ulaştı", await until(async () => /Vildan:/.test((await U.locator(".ct-bubbles").allInnerTexts()).join(" ")), 10000));
+      for (const p of [U, V]) {
+        await p.locator(".voice-btn").tap(); await W(p, 300);
+        if (await p.locator(".voice-accept").count()) await p.locator(".voice-accept").tap();
+        await W(p, 300);
+      }
+      check("Çiftetelli: iki oyuncu mikrofonu açınca ikisinde de 'Açık'", await until(async () => (await U.locator(".voice-btn.voice-on").count()) > 0 && (await V.locator(".voice-btn.voice-on").count()) > 0, 40000));
+      for (const p of [U, V]) await p.locator(".voice-btn").tap().catch(() => {});
+    }
     // Sırası gelen desteden çeker ve bir taş atar; karşı taraf aynı anda görür
     let moves = 0;
     for (let k = 0; k < 4; k++) {

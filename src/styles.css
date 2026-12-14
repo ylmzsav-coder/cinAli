@@ -2936,3 +2936,15 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Word 101 Masa 2: sohbet + mikrofon simgeleri yan yana */
 .hub .duel2-hub .duel2-chat { display: inline-flex; align-items: center; gap: 0.12em; white-space: nowrap; }
 .hub .duel2-hub .duel2-chat svg { filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); }
+/* Çiftetelli sohbeti: üst çubukta 💬 (ve 🎤), panel ekranın ortasında, balonlar üstte */
+.ct-top .ct-chat-btn, .ct-top .voice-btn { flex: none; padding: 4px 10px; border-radius: 10px; font-size: 0.9rem; }
+.ct-top .ct-chat-btn { background: #ffd54f; color: #3b2500; border: 0; font-weight: 800; }
+.ct-top .ct-chat-btn.on { background: #f0a500; }
+.ct-chat-bg { position: fixed; inset: 0; z-index: 40; background: rgba(0, 0, 0, 0.35); display: flex; align-items: flex-start; justify-content: center; padding: 48px 12px 12px; }
+.ct-chat-panel { width: min(560px, 100%); max-height: calc(100vh - 64px); overflow: auto; background: #0d3f28; border: 2px solid #ffd54f; border-radius: 14px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+.ct-chat-panel .chat-emojis, .ct-chat-panel .chat-msgs { display: flex; flex-wrap: wrap; gap: 5px; }
+.ct-chat-panel .chat-emojis button, .ct-chat-panel .chat-msgs button { padding: 4px 8px; font-size: 0.85rem; }
+.ct-bubbles { position: fixed; top: 46px; left: 50%; transform: translateX(-50%); z-index: 35; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; max-width: 90vw; }
+.ct-bubbles .bubble { position: static; transform: none; background: #fffbe6; color: #222; border-radius: 12px; padding: 4px 12px; font-size: 0.9rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); overflow-wrap: anywhere; }
+.ct-bubbles .bubble.mine { background: #e3f2fd; }
+.ct-bubbles .bubble-emoji { font-size: 1.1rem; }

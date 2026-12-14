@@ -3,6 +3,9 @@
  * Sunucu açıkken (CLOUD) masa çevrimiçidir: gerçek oyuncularla eşleşilir, boş koltuklara bilgisayar oturur;
  * değilse cihazda bilgisayarlara karşı oynanır. Oyun bitmeden masadan çıkılırsa yenilgi sayılır.
  */
+import { MatchChat } from "./MatchChat";
+import type { ChatChannel } from "./Game";
+import type { VoiceControl } from "../online/voice";
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
 import { CState, CTile, drawTile, prevOf, takeDiscard } from "../match/engine";
@@ -104,6 +107,10 @@ export interface MatchOnline {
   again?: () => void;
   /** Masadaki gerçek oyuncuların başarı oranı (koltuk sırası, 0 = biz). */
   seatRates?: (number | null)[];
+  /** Sohbet (Çiftetelli): hazır mesaj, emoji ve serbest yazışma */
+  chat?: ChatChannel;
+  /** Sesli sohbet (Çiftetelli, 18+) */
+  voice?: VoiceControl;
 }
 
 /** Gölgeli ıstaka: yuva başına gölge sembolü ve her sembolün yerleşeceği yuvalar (sırayla). */
@@ -644,6 +651,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
         <span className="ct-title"><Icon /> {t(K.title)}<span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(topSeat, "top")}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
+        {V.id === "cifte" && <MatchChat chat={online?.chat} voice={online?.voice} names={state.players.map((p) => p.name)} sound={sound} onNote={setMsg} />}
         <button type="button" className="ct-leave" onClick={() => (over ? exit() : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
       </div>
       <div className="ct-table seat-up">
