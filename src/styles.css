@@ -2902,3 +2902,15 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Bekleme masasında dolu koltuk (çevrimiçi): oturan oyuncunun adı */
 .invite-seat.taken-seat { cursor: default; text-transform: none; letter-spacing: 0; background: linear-gradient(#1f4d33, #0f2c1c); }
 .invite-seat.taken-seat .invite-label { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.95em; }
+/* Profil kartı: fotoğrafın altında "Düzenle" ve alttan açılan seçim penceresi (Fotoğraf çek / Galeriden seç) */
+.profile-photo { position: relative; display: flex; flex-direction: column; align-items: center; flex: none; }
+.photo-edit-btn { display: inline-flex; align-items: center; gap: 5px; margin-top: 10px; position: relative; z-index: 1; padding: 3px 10px; border-radius: 999px; background: #f2f2f2; color: #111; border: 1px solid rgba(0, 0, 0, 0.15); font-weight: 800; font-size: 0.75rem; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3); }
+.photo-sheet-bg { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, 0.45); display: flex; align-items: flex-end; justify-content: center; }
+.photo-sheet { width: min(100%, 520px); background: #fff; color: #111; border-radius: 20px 20px 0 0; padding: 10px 20px max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; animation: photo-sheet-up 0.2s ease-out; }
+.photo-sheet-grip { align-self: center; width: 46px; height: 5px; border-radius: 3px; background: #d0d0d0; margin-bottom: 8px; }
+.photo-sheet-item { display: flex; align-items: center; gap: 16px; padding: 14px 4px; font-size: 1.1rem; font-weight: 600; color: #111; background: none; border: none; border-bottom: 1px solid #ddd; border-radius: 0; text-align: left; cursor: pointer; }
+.photo-sheet-item svg { width: 26px; height: 26px; flex: none; }
+.photo-sheet .photo-sheet-item.danger { color: #c62828; background: none; box-shadow: none; }
+.photo-sheet-cancel { margin-top: 10px; padding: 10px; background: #eee; color: #111; border: none; border-radius: 12px; font-weight: 800; }
+.photo-sheet-err { color: #c62828; font-weight: 700; margin: 8px 0 0; }
+@keyframes photo-sheet-up { from { transform: translateY(100%); } to { transform: none; } }

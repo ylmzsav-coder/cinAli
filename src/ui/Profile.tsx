@@ -7,7 +7,7 @@ import { loadSettings, saveSettings, type Settings } from "../storage";
 export const SETTINGS_EVENT = "wordokey:settings";
 import { blockedList, deleteAccount, unblockPlayer } from "../online/social";
 import { CLOUD } from "../online/cloud";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 import type { GameState } from "../game/engine";
 import { handWinsOf, totals } from "../game/engine";
 import { COLORS, type Tile } from "../game/tiles";
@@ -27,24 +27,99 @@ import { MyGiftsPanel, ProfileGifts, SeatGifts } from "./Gifts";
 const AVATAR_COLORS = ["#C62828", "#1565C0", "#E09100", "#2E7D32", "#6A1B9A", "#00838F"];
 const PHOTO_KEY = "wordokey.avatar";
 
+/** Oyuncunun kendi yüklediği fotoğraf (kameradan ya da galeriden): yalnızca bu cihazda saklanır, sunucuya gönderilmez. */
+const UPLOAD_KEY = "wordokey.avatarUpload";
+
 /**
- * Profil resmi: yalnızca sosyal medya (Facebook) ile bağlanan oyuncuda o hesabın resmi.
- * E-posta (Gmail) ya da misafir girişinde resim yoktur; adın baş harfi görünür.
- * Uygulamada resim yükleme/değiştirme yoktur.
+ * Profil resmi: oyuncunun yüklediği fotoğraf; yoksa Facebook ile bağlanan oyuncuda o hesabın resmi;
+ * ikisi de yoksa adın baş harfi görünür. "Profil fotoğrafını göster" kapalıysa resim gösterilmez.
  */
 export function loadPhoto(): string | null {
-  if (loadSettings().showPhoto === false || loadAccount()?.method !== "facebook") return null;
+  if (loadSettings().showPhoto === false) return null;
   try {
+    const up = localStorage.getItem(UPLOAD_KEY);
+    if (up?.startsWith("data:image/")) return up;
+    if (loadAccount()?.method !== "facebook") return null;
     const p = localStorage.getItem(PHOTO_KEY);
-    // Eski sürümde cihazdan yüklenen resimler (data:) artık kullanılmaz
-    if (p?.startsWith("data:")) {
-      localStorage.removeItem(PHOTO_KEY);
-      return null;
-    }
+    // Eski sürümde bu anahtarda saklanan resimler (data:) kullanılmaz
+    if (p?.startsWith("data:")) { localStorage.removeItem(PHOTO_KEY); return null; }
     return p;
   } catch {
     return null;
   }
+}
+
+/** Yüklenen fotoğraf var mı (Kaldır seçeneği için). */
+export function hasUploadedPhoto(): boolean {
+  try { return !!localStorage.getItem(UPLOAD_KEY); } catch { return false; }
+}
+
+/** Seçilen resmi kare kırpıp küçültür (256 × 256 JPEG) ve cihazda saklar. */
+export async function saveUploadedPhoto(file: File): Promise<boolean> {
+  try {
+    const url = URL.createObjectURL(file);
+    const img = await new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+    const side = Math.min(img.naturalWidth, img.naturalHeight);
+    const c = document.createElement("canvas");
+    c.width = c.height = 256;
+    c.getContext("2d")!.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
+    URL.revokeObjectURL(url);
+    localStorage.setItem(UPLOAD_KEY, c.toDataURL("image/jpeg", 0.85));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function removeUploadedPhoto() {
+  try { localStorage.removeItem(UPLOAD_KEY); } catch { /* depolama yok */ }
+}
+
+/** Profil kartında fotoğrafın altında "Düzenle": Fotoğraf çek / Galeriden seç / Fotoğrafı kaldır. */
+function PhotoEdit({ onChange }: { onChange: () => void }) {
+  const [open, setOpen] = useState(false);
+  const [err, setErr] = useState(false);
+  const pick = async (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    e.target.value = "";
+    if (!f) return;
+    const ok = await saveUploadedPhoto(f);
+    setErr(!ok);
+    if (ok) { setOpen(false); onChange(); }
+  };
+  return (
+    <>
+      <button type="button" className="photo-edit-btn" onClick={() => { setErr(false); setOpen(true); }}>
+        <svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
+        {t("photoEdit")}
+      </button>
+      {open && (
+        <div className="photo-sheet-bg" onClick={(e) => { e.stopPropagation(); setOpen(false); }}>
+          <div className="photo-sheet" role="dialog" aria-label={t("photoEdit")} onClick={(e) => e.stopPropagation()}>
+            <span className="photo-sheet-grip" aria-hidden />
+            <label className="photo-sheet-item">
+              <svg viewBox="0 0 24 24" aria-hidden><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" strokeWidth="1.8" /></svg>
+              {t("photoTake")}
+              <input type="file" accept="image/*" capture="user" hidden onChange={(e) => void pick(e)} />
+            </label>
+            <label className="photo-sheet-item">
+              <svg viewBox="0 0 24 24" aria-hidden><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" strokeWidth="1.8" /><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" d="M3 16l5-5 4 4 3-3 6 6" /><circle cx="16" cy="9" r="1.5" fill="currentColor" /></svg>
+              {t("photoPick")}
+              <input type="file" accept="image/*" hidden onChange={(e) => void pick(e)} />
+            </label>
+            {hasUploadedPhoto() && (
+              <button type="button" className="photo-sheet-item danger" onClick={() => { removeUploadedPhoto(); setOpen(false); onChange(); }}>
+                <svg viewBox="0 0 24 24" aria-hidden><path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" /></svg>
+                {t("photoRemove")}
+              </button>
+            )}
+            {err && <p className="photo-sheet-err">{t("photoError")}</p>}
+            <button type="button" className="photo-sheet-cancel" onClick={() => setOpen(false)}>{t("cancel")}</button>
+          </div>
+        </div>
+      )}
+    </>
+  );
 }
 
 /** Facebook profil resmi: her Facebook girişinde güncellenir. */
@@ -138,6 +213,7 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
   const s = loadStats();
   const [editName, setEditName] = useState(false);
   const shown = (settings?.name ?? name) || t("defaultName");
+  const [, setPhotoV] = useState(0);
   const photo = settings?.showPhoto === false ? null : loadPhoto();
   const [tab, setTab] = useState<"summary" | "detail" | "friends" | "gifts" | "settings">("summary");
   return (
@@ -145,7 +221,10 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
       <div className={`modal profile-modal${tab === "detail" || tab === "settings" ? " profile-detail" : ""}`} onClick={(e) => e.stopPropagation()}>
         <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
         <div className="profile-banner">
-          <Avatar name={shown} seat={0} size="lg" photo={photo} rate={myRate().rate} />
+          <div className="profile-photo">
+            <Avatar name={shown} seat={0} size="lg" photo={photo} rate={myRate().rate} />
+            {settings && onSettings && <PhotoEdit onChange={() => { setPhotoV((v) => v + 1); window.dispatchEvent(new CustomEvent(SETTINGS_EVENT)); }} />}
+          </div>
           {editName && settings && onSettings ? (
             <form className="name-edit" onSubmit={(e) => { e.preventDefault(); setEditName(false); }}>
               <input autoFocus value={settings.name} maxLength={12} placeholder={t("defaultName")} aria-label={t("yourName")}

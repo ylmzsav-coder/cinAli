@@ -713,15 +713,32 @@ for (const tb of TABLES) {
       check("oyun masasında üst çubukta kendi profil kutun yok (Uzay'daki gibi), bilgisayar oyuncularında rozet yok", g.me === 0 && g.bots === 0, JSON.stringify(g));
       await h.context().close();
     }
-    // Profil resmi: uygulamada yükleme yok; Facebook hesabında Facebook resmi, e-postada baş harf
+    // Profil resmi: yüklenen fotoğraf yoksa Facebook hesabında Facebook resmi, e-postada baş harf
     for (const [method, stored, want] of [["facebook", "https://example.com/fb.jpg", "photo"], ["email", "https://example.com/fb.jpg", "letter"], ["facebook", "data:image/jpeg;base64,AAAA", "letter"]]) {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
       await h.evaluate(([m, ph]) => { localStorage.setItem("wordokey.account", JSON.stringify({ method: m })); localStorage.setItem("wordokey.avatar", ph); }, [method, stored]);
       await h.reload(); await W(h, 800); if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 400);
       await h.locator(".hub-rate").tap(); await W(h, 400);
-      const r = await h.evaluate(() => { const a = document.querySelector(".profile-banner .avatar"); return { photo: a.classList.contains("avatar-photo"), bg: a.style.backgroundImage, letter: a.firstChild?.nodeType === 3 ? a.firstChild.textContent : "", camera: document.body.innerText.includes("📷") || !!document.querySelector(".profile-modal input[type=file]"), left: localStorage.getItem("wordokey.avatar") }; });
-      const ok = !r.camera && (want === "photo" ? r.photo && r.bg.includes("fb.jpg") : !r.photo && r.letter === "Y") && (stored.startsWith("data:") ? r.left === null : true);
-      check(`profil resmi (${method}${stored.startsWith("data:") ? ", eskiden yüklenmiş resim" : ""}): ${want === "photo" ? "Facebook resmi" : "adın baş harfi"}, fotoğraf değiştirme yok`, ok, JSON.stringify(r));
+      const r = await h.evaluate(() => { const a = document.querySelector(".profile-banner .avatar"); return { photo: a.classList.contains("avatar-photo"), bg: a.style.backgroundImage, letter: a.firstChild?.nodeType === 3 ? a.firstChild.textContent : "", camera: !!document.querySelector(".profile-modal .photo-edit-btn"), left: localStorage.getItem("wordokey.avatar") }; });
+      const ok = r.camera && (want === "photo" ? r.photo && r.bg.includes("fb.jpg") : !r.photo && r.letter === "Y") && (stored.startsWith("data:") ? r.left === null : true);
+      check(`profil resmi (${method}${stored.startsWith("data:") ? ", eskiden yüklenmiş resim" : ""}): ${want === "photo" ? "Facebook resmi" : "adın baş harfi"}, fotoğrafın altında Düzenle düğmesi`, ok, JSON.stringify(r));
+      await h.context().close();
+    }
+    {
+      // Fotoğraf yükleme: Düzenle → Galeriden seç; resim kare 256 px JPEG olarak cihazda saklanır, Kaldır ile silinir
+      const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
+      await h.locator(".hub-rate").tap(); await W(h, 400);
+      await h.locator(".photo-edit-btn").tap(); await W(h, 300);
+      const items = await h.locator(".photo-sheet-item").allInnerTexts();
+      const png = Buffer.from(await h.evaluate(() => { const c = document.createElement("canvas"); c.width = 400; c.height = 300; const x = c.getContext("2d"); x.fillStyle = "#c00"; x.fillRect(0, 0, 400, 300); return c.toDataURL("image/png").split(",")[1]; }), "base64");
+      await h.locator(".photo-sheet-item input:not([capture])").setInputFiles({ name: "ben.png", mimeType: "image/png", buffer: png }); await W(h, 800);
+      const up = await h.evaluate(() => { const a = document.querySelector(".profile-banner .avatar"); const v = localStorage.getItem("wordokey.avatarUpload") || ""; return { photo: a.classList.contains("avatar-photo"), jpeg: v.startsWith("data:image/jpeg"), sheet: !!document.querySelector(".photo-sheet") }; });
+      check("profil fotoğrafı: Düzenle → Fotoğraf çek / Galeriden seç; seçilen resim profil resmi oldu", items.length === 2 && /Fotoğraf çek/.test(items[0]) && /Galeriden seç/.test(items[1]) && up.photo && up.jpeg && !up.sheet, JSON.stringify({ items, up }));
+      await h.locator(".photo-edit-btn").tap(); await W(h, 300);
+      await h.locator(".photo-sheet-item.danger").tap(); await W(h, 400);
+      const rm = await h.evaluate(() => ({ photo: document.querySelector(".profile-banner .avatar").classList.contains("avatar-photo"), left: localStorage.getItem("wordokey.avatarUpload") }));
+      check("profil fotoğrafı: Fotoğrafı kaldır → yeniden adın baş harfi", !rm.photo && rm.left === null, JSON.stringify(rm));
+      check("profil fotoğrafı testinde tarayıcı hatası yok", !h.errors?.length, (h.errors || []).slice(0, 2).join(" | "));
       await h.context().close();
     }
     // Kazanınca çip yağmuru: çipler ödül yazısına uçar, yazı 0'dan ödüle sayar; kaybedince yok
