@@ -70,7 +70,7 @@ const fr: Messages = {
   ctPickTile: "Choisissez d'abord une tuile à jeter.",
   ctHintOther: "{name} joue…",
   ctHintDraw: "À toi : fais glisser une tuile de la pioche ou du joueur de gauche sur ton chevalet.",
-  ctHintDraw2: "À toi : pioche ou prends la tuile défaussée par ton adversaire (touche la tuile ou Prendre, ou fais-la glisser sur ton chevalet).",
+  ctHintDraw2: "À toi : pioche ou prends la tuile défaussée par ton adversaire (touche la case Prendre ou fais glisser la tuile sur ton chevalet).",
   ctHintDiscard: "Fais glisser une tuile sur Jeter, ou choisis-la et touche Jeter.",
   ctTimeUp: "Temps écoulé : votre coup a été joué automatiquement.",
   ctTimer: "Il reste {n} secondes",

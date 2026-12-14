@@ -70,7 +70,7 @@ const de: Messages = {
   ctPickTile: "Wähle zuerst einen Stein zum Ablegen.",
   ctHintOther: "{name} ist dran…",
   ctHintDraw: "Du bist dran: Ziehe einen Stein vom Stapel oder vom Spieler links auf dein Bänkchen.",
-  ctHintDraw2: "Du bist dran: Ziehe vom Stapel oder nimm den abgelegten Stein des Gegners (tippe auf den Stein oder Nehmen, oder zieh ihn auf dein Bänkchen).",
+  ctHintDraw2: "Du bist dran: Ziehe vom Stapel oder nimm den abgelegten Stein des Gegners (tippe auf das Feld Nehmen oder zieh den Stein auf dein Bänkchen).",
   ctHintDiscard: "Ziehe einen Stein auf Ablegen oder wähle ihn und tippe auf Ablegen.",
   ctTimeUp: "Zeit abgelaufen: Dein Zug wurde automatisch gemacht.",
   ctTimer: "Noch {n} Sekunden",

@@ -635,10 +635,10 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
       <div key={i} className={`ct-seat ct-${pos} ${state.current === i && !over ? "turn" : ""}`}>
         <Avatar name={p.name} seat={i} size="sm" />
         <span className="ct-seat-name">{p.name} · {p.rack.length}</span>
-        <span className="ct-pile">{top ? <Tile tile={top} small extra={i === prevOf(ME, n) && canDraw ? "ct-drag-src" : ""}
+        {n !== 2 && <span className="ct-pile">{top ? <Tile tile={top} small extra={i === prevOf(ME, n) && canDraw ? "ct-drag-src" : ""}
           onPointerDown={i === prevOf(ME, n) && canDraw ? (e) => startDrag(e, "take") : undefined}
-          onClick={i === prevOf(ME, n) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>
-        {i === prevOf(ME, n) && myTurn && state.phase === "draw" && leftTop && <button type="button" className="ct-take-tag" onClick={() => { if (!suppressClick.current) pull("take"); }}>⬇ {t("ctTake")}</button>}
+          onClick={i === prevOf(ME, n) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>}
+        {n !== 2 && i === prevOf(ME, n) && myTurn && state.phase === "draw" && leftTop && <button type="button" className="ct-take-tag" onClick={() => { if (!suppressClick.current) pull("take"); }}>⬇ {t("ctTake")}</button>}
       </div>
     );
   };
@@ -656,6 +656,18 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
       </div>
       <div className="ct-table seat-up">
         {seats.filter(([, pos]) => pos !== "top").map(([i, pos]) => seatView(i, pos))}
+        {/* İki kişilik oyun: rakibin attığı son taş masanın solunda büyük kutuda (Word 101'deki gibi "Rakipten al") */}
+        {n === 2 && (() => {
+          const ready = myTurn && state.phase === "draw" && !!leftTop;
+          return (
+            <div className={`ct-take-box ${ready ? "ready" : ""}`} role="button" aria-label={t("duelTakeOpp")} aria-disabled={!ready}
+              onPointerDown={ready && canDraw ? (e) => startDrag(e, "take") : undefined}
+              onClick={ready && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined}>
+              {leftTop ? <Tile tile={leftTop} extra="ct-drag-src" /> : <span className="ct-empty" />}
+              <span className="ct-take-label">{t("duelTakeOpp")}</span>
+            </div>
+          );
+        })()}
         <div className="ct-center">
           {/* Diz ve At: ıstakada yer açmak için destenin iki yanında */}
           <div className="ct-center-row">

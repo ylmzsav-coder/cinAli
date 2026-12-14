@@ -70,7 +70,7 @@ const it: Messages = {
   ctPickTile: "Prima scegli una tessera da scartare.",
   ctHintOther: "Sta giocando {name}…",
   ctHintDraw: "Tocca a te: trascina una tessera dal mazzo o dal giocatore di sinistra sul tuo leggio.",
-  ctHintDraw2: "Tocca a te: pesca dal mazzo o prendi la tessera scartata dall'avversario (tocca la tessera o Prendi, o trascinala sul leggio).",
+  ctHintDraw2: "Tocca a te: pesca dal mazzo o prendi la tessera scartata dall'avversario (tocca il riquadro Prendi o trascina la tessera sul leggio).",
   ctHintDiscard: "Trascina una tessera su Scarta, oppure sceglila e tocca Scarta.",
   ctTimeUp: "Tempo scaduto: la tua mossa è stata fatta automaticamente.",
   ctTimer: "Restano {n} secondi",
