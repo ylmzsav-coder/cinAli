@@ -76,3 +76,10 @@ SİKME
 SİKLEME
 SİKLEMEME
 SİKLEMEMEK
+# Türkçe sözlükte TDK'da bulunmayan İngilizce kelimeler (kullanıcı isteği)
+MOD
+BARYON
+FOB
+SPANGLE
+MENTOR
+RUT
