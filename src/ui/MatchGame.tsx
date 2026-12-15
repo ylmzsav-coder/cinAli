@@ -3,6 +3,7 @@
  * Sunucu açıkken (CLOUD) masa çevrimiçidir: gerçek oyuncularla eşleşilir, boş koltuklara bilgisayar oturur;
  * değilse cihazda bilgisayarlara karşı oynanır. Oyun bitmeden masadan çıkılırsa yenilgi sayılır.
  */
+import { ExitIcon } from "./ExitIcon";
 import { MatchChat } from "./MatchChat";
 import type { ChatChannel } from "./Game";
 import type { VoiceControl } from "../online/voice";
@@ -663,7 +664,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
         <MatchChat room={V.id} chat={online?.chat} voice={online?.voice} names={state.players.map((p) => p.name)} sound={sound} onNote={setMsg} />
-        <button type="button" className="ct-leave" onClick={() => (over ? exit() : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
+        <button type="button" className="ct-leave exit-square" onClick={() => (over ? exit() : setLeaveAsk(true))} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
       </div>
       <div className="ct-table seat-up">
         {seats.filter(([, pos]) => pos !== "top").map(([i, pos]) => seatView(i, pos))}

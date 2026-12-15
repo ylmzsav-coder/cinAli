@@ -539,6 +539,7 @@ const fr: Messages = {
   inviteSeat: "Inviter",
   seatWaiting: "En attente",
   inviteAppText: "Rejoins ma table sur Word Uzay Okey ! Jouons au rami avec des lettres.",
+  exitShort: "Sortir",
   leaveTableShort: "Quitter la table",
   lobbyWaiting: "En attente d'autres joueurs…",
   lobbyBots: "Des joueurs ordinateur prendront les places libres dans {n} secondes.",

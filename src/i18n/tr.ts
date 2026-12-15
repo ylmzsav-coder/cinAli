@@ -543,6 +543,7 @@ const tr = {
   inviteSeat: "Davet et",
   seatWaiting: "Bekleniyor",
   inviteAppText: "Word Uzay Okey'de masama gel! Harflerle okey oynayalım.",
+  exitShort: "Çıkış",
   leaveTableShort: "Masadan ayrıl",
   lobbyWaiting: "Diğer oyuncuların masaya katılması bekleniyor…",
   lobbyBots: "{n} saniye içinde boş koltuklara bilgisayar oyuncuları oturacak.",

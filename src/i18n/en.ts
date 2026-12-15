@@ -539,6 +539,7 @@ const en: Messages = {
   inviteSeat: "Invite",
   seatWaiting: "Waiting",
   inviteAppText: "Join my table in Word Uzay Okey! Let's play rummy with letters.",
+  exitShort: "Exit",
   leaveTableShort: "Leave table",
   lobbyWaiting: "Waiting for other players to join the table…",
   lobbyBots: "Computer players will take the empty seats in {n} seconds.",

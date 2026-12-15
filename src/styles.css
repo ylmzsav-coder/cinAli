@@ -3058,3 +3058,14 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .okey .topbar > .title > .top-need span { display: flex; flex-direction: column; gap: 2px; }
 .okey .topbar > .title > .top-need small { font-size: 0.62rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; }
 @media (max-width: 800px) { .okey .topbar > .title > .top-need { height: 36px; padding: 0 6px; gap: 3px; } .okey .topbar > .title > .top-need b { font-size: 1.15rem; } .okey .topbar > .title > .top-need small { font-size: 0.5rem; } }
+
+/* Düğme yazıları uzun basınca seçilmesin (telefonda "Kopyala / Paylaş" menüsü açılmasın) */
+button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Kare Çıkış düğmesi (Word Okey, Word 101, Uzay, Çiftetelli): yalnızca kırmızı çerçeveli simge */
+.quit-btn.exit-square, .okey .quit-btn.exit-square, .ct-leave.exit-square {
+  background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
+  width: auto !important; min-width: 0 !important; height: auto; flex: none; display: inline-flex; align-items: center; justify-content: center; overflow: visible;
+}
+.exit-square .exit-ico { width: clamp(38px, 10.5vh, 56px); height: clamp(38px, 10.5vh, 56px); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); transition: transform 0.1s; }
+.exit-square:active .exit-ico { transform: scale(0.92); }
+.okey .exit-square .exit-ico { width: clamp(40px, 12.5vh, 60px); height: clamp(40px, 12.5vh, 60px); }

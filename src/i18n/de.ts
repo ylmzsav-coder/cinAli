@@ -539,6 +539,7 @@ const de: Messages = {
   inviteSeat: "Einladen",
   seatWaiting: "Wartet",
   inviteAppText: "Komm an meinen Tisch bei Word Uzay Okey! Lass uns Rommé mit Buchstaben spielen.",
+  exitShort: "Verlassen",
   leaveTableShort: "Tisch verlassen",
   lobbyWaiting: "Warte auf weitere Spieler…",
   lobbyBots: "In {n} Sekunden setzen sich Computerspieler auf die freien Plätze.",
