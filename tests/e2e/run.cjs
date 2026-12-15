@@ -3,6 +3,8 @@
  *   npm run build && npx vite preview --port 4173 &  node tests/e2e/run.cjs
  * Herhangi bir denetim başarısız olursa çıkış kodu 1 olur (CI kırmızı yanar, e-posta uyarısı gider).
  */
+// Kök değeri 8 olan kelime sayısı (sözlükten kelime çıkarılınca değişir): listeden okunur
+const N8 = require("fs").readFileSync(require("path").join(__dirname, "../../public/dict/kok8-tr.txt"), "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#")).length.toLocaleString("tr-TR");
 /** En çok puan bonusu (oyuncu 0): elini açanlar arasında en çok puanı yaptıysa masa ödülünün %50'si (eşitlikte paylaşılır). */
 function topBonus(g, prize) {
   const r = g.state.lastResult;
@@ -642,7 +644,7 @@ for (const tb of TABLES) {
         const bs = [...g.querySelectorAll(".wordnum-chip")], ws = bs.map((b) => Math.round(b.getBoundingClientRect().width)), words = bs.map((b) => b.textContent);
         return { equal: Math.max(...ws) - Math.min(...ws) <= 1, fits: bs.every((b) => b.scrollWidth <= b.clientWidth + 1), sorted: words.every((w, i) => i === 0 || words[i - 1].localeCompare(w, "tr") < 0), n: [...words[0]].length };
       }));
-      check("Kök Değeri: bütün sekizler (9.446 kelime): enerji üçlüsü beyaz taşlarda kendi grubunda, harf sayısına göre gruplar, eşit taşlar, alfabetik, uzundan kısaya", /\d+\.\d{3} kelimeden 9\.446 tanesinin kök değeri 8/.test(cnt8) && sp8.length === 0 && lay8.length > 3 && lay8.every((g) => g.equal && g.fits && g.sorted) && lay8.every((g, i) => i === 0 || lay8[i - 1].n > g.n), `${cnt8} | ${sp8.join(" ")}`);
+      check(`Kök Değeri: bütün sekizler (${N8} kelime): enerji üçlüsü beyaz taşlarda kendi grubunda, harf sayısına göre gruplar, eşit taşlar, alfabetik, uzundan kısaya`, new RegExp(`\\d+\\.\\d{3} kelimeden ${N8.replace(".", "\\.")} tanesinin kök değeri 8`).test(cnt8) && sp8.length === 0 && lay8.length > 3 && lay8.every((g) => g.equal && g.fits && g.sorted) && lay8.every((g, i) => i === 0 || lay8[i - 1].n > g.n), `${cnt8} | ${sp8.join(" ")}`);
       await h.locator(".wordnum-all-8 .wordnum-chip:not(.energy)").first().tap(); await W(h, 200);
       check("Kök Değeri: sekizler listesinde kelimeye dokununca hesabı açılır (8)", (await h.locator(".wordnum-card .wordnum-root b").innerText()).trim() === "8");
       await h.locator(".wordnum-card .primary").tap(); await W(h, 150);
