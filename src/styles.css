@@ -3037,18 +3037,14 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-take-box.ready.helpful .ct-take-label { color: #7dff9f; }
 @keyframes ct-take-glow { 0%, 100% { box-shadow: 0 0 10px rgba(67, 209, 107, 0.55); } 50% { box-shadow: 0 0 26px 6px rgba(67, 209, 107, 0.95); } }
 @media (prefers-reduced-motion: reduce) { .ct-take-box.ready.helpful { animation: none; box-shadow: 0 0 20px 4px rgba(67, 209, 107, 0.85); } }
-/* Word 101: TAŞ DİZ üst çubukta, kumbaranın yanında (iki satır, sarı) */
-.okey .topbar > .title > .top-arrange {
-  flex: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; pointer-events: auto;
-  width: auto; min-width: 0; height: 38px; padding: 0 9px; margin-left: 4px; border-radius: 10px; cursor: pointer;
-  background: linear-gradient(#ffe082, #f0a500); color: #3b2500; border: 2px solid #8a5a00;
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), 0 2px 4px rgba(0, 0, 0, 0.35);
-  font-family: "Arial Black", "Helvetica Neue", Arial, sans-serif; font-weight: 900; font-size: 0.72rem; line-height: 1.05;
-}
-.okey .topbar > .title > .top-arrange.used, .okey .topbar > .title > .top-arrange:disabled { filter: grayscale(1); opacity: 0.45; cursor: default; box-shadow: none; }
-@media (max-width: 800px) { .okey .topbar > .title > .top-arrange { height: 30px; padding: 0 6px; font-size: 0.6rem; } }
-/* Word 101 Masa 1: TAŞ DİZ daha büyük (kullanıcı isteği) */
-.okey .topbar > .title > .top-arrange { height: 46px; padding: 0 11px; font-size: 0.9rem; border-radius: 12px; }
-@media (max-width: 800px) { .okey .topbar > .title > .top-arrange { height: 36px; padding: 0 7px; font-size: 0.72rem; } }
 /* Çayhane TAŞ DİZ daha büyük (kullanıcı isteği) */
 .okey-rack .rack-arrange { padding: 12px 11px; border-radius: 14px; font-size: clamp(0.85rem, 3.4vh, 1.35rem); gap: 3px; }
+/* Word 101 Masa 1: "101 PUAN AÇAR" üst çubukta, kumbaranın yanında (TAŞ DİZ ıstakanın solunda) */
+.okey .topbar > .title > .top-need {
+  flex: none; display: inline-flex; align-items: center; gap: 5px; height: 46px; padding: 0 10px; margin-left: 4px;
+  border-radius: 12px; background: rgba(0, 0, 0, 0.35); border: 2px solid #ffd54f; color: #fff; line-height: 1;
+}
+.okey .topbar > .title > .top-need b { font-size: 1.55rem; font-weight: 900; font-style: italic; color: #ffd54f; letter-spacing: -1px; }
+.okey .topbar > .title > .top-need span { display: flex; flex-direction: column; gap: 2px; }
+.okey .topbar > .title > .top-need small { font-size: 0.62rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; }
+@media (max-width: 800px) { .okey .topbar > .title > .top-need { height: 36px; padding: 0 6px; gap: 3px; } .okey .topbar > .title > .top-need b { font-size: 1.15rem; } .okey .topbar > .title > .top-need small { font-size: 0.5rem; } }

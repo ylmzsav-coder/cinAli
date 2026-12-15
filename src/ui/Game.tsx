@@ -1182,12 +1182,12 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           {/* Oyuncunun kumbarası: masa adının sağında, ayrı kutuda (Uzay gibi) */}
           {tableName && <span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(w.balance)}`}><KumbaraIcon size="1.45em" /><b>{formatChips(w.balance)}</b></span>}
           {/* Word 101 Masa 1: TAŞ DİZ kumbaranın yanında (Masa 2'de yok) */}
-          {duel && duelArrange && !handOver && (
-            <button type="button" className={`top-arrange ${arranged ? "used" : ""}`} onClick={arrangeTiles} disabled={arranged}
-              aria-label={t(arranged ? "arrangeUsed" : "arrangeTilesAria")} title={t(arranged ? "arrangeUsed" : "arrangeTilesAria")}>
-              <span>{t("arrangeTop")}</span>
-              <span>{t("arrangeBottom")}</span>
-            </button>
+          {/* Word 101 Masa 1: "101 PUAN AÇAR" üst çubukta, kumbaranın yanında (TAŞ DİZ ıstakanın solunda) */}
+          {duel && duelArrange && !!duelNeedOf(state) && !me.opened && !handOver && (
+            <span className="top-need" aria-label={t("openNeedShort", { need: openNeedOf(state) })}>
+              <b>{openNeedOf(state)}</b>
+              <span><small>{t("pointsWord")}</small><small>{t("opensWord")}</small></span>
+            </span>
           )}
         </div>
         <div className="topbar-center">
@@ -1410,15 +1410,15 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           <section className={`rack okey-rack ${myTurn ? "my-turn" : ""} ${timerStyle(ME) ? "timed" : ""} ${dealing ? "dealing" : ""}`} aria-label={t("rackAria")}
             style={timerStyle(ME)} data-drop="rack">
             {bubbleFor(ME)}
-            {(duel ? !!duelNeedOf(state) : openNeedOf(state) > 0) && !me.opened && !handOver && (
+            {(duel ? !!duelNeedOf(state) && !duelArrange : openNeedOf(state) > 0) && !me.opened && !handOver && (
               <span className="rack-need" aria-label={t("openNeedShort", { need: openNeedOf(state) })}>
                 <b>{openNeedOf(state)}</b>
                 <small>{t("pointsWord")}</small>
                 <small>{t("opensWord")}</small>
               </span>
             )}
-            {/* Solda: TAŞ DİZ düğmesi yalnızca Çayhane masalarında (25, 50, 100; Çarli, Fifty Cent ve Word 101'de yok: oyunu çok kolaylaştırıyordu) */}
-            {!duel && !openNeedOf(state) && !handOver && tableId?.startsWith("caylak") && (
+            {/* Solda: TAŞ DİZ düğmesi Çayhane masalarında (25, 50, 100) ve Word 101 Masa 1'de (Çarli, Fifty Cent ve Masa 2'de yok) */}
+            {(duel ? duelArrange : !openNeedOf(state) && tableId?.startsWith("caylak")) && !handOver && (
               <button type="button" className={`rack-arrange ${arranged ? "used" : ""}`} onClick={arrangeTiles} disabled={arranged}
                 aria-label={t(arranged ? "arrangeUsed" : "arrangeTilesAria")} title={t(arranged ? "arrangeUsed" : "arrangeTilesAria")}>
                 <span>{t("arrangeTop")}</span>
