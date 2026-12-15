@@ -901,7 +901,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     }
     const min = state.minWord ?? 2;
     // Çayhane TAŞ DİZ yalnızca 3, 4 ve 5 harfli kelimeleri dizer (6 harf ve üstü dizilmez)
-    const res = (duel ? bestArrangement(dict, me.rack) : bestArrangement(dict, me.rack, 6, { min: Math.max(min, ARRANGE_MIN), max: ARRANGE_MAX })).filter((r) => [...r.word].length >= min);
+    // Word 101 Masa 1: yalnızca 3 harfli kelimeler
+    const res = (duel ? bestArrangement(dict, me.rack, 6, { min: 3, max: 3 }) : bestArrangement(dict, me.rack, 6, { min: Math.max(min, ARRANGE_MIN), max: ARRANGE_MAX })).filter((r) => [...r.word].length >= min);
     if (!res.length) {
       setMessage({ text: t("autoNone"), error: true });
       return;
