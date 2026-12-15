@@ -892,8 +892,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const ARRANGE_LEN = 3;
   /** TAŞ DİZ olan masalar: Çayhane 25/50, Çarli (100/500/1000) ve Fifty Cent (100/1000/5000), arkadaş odaları dahil */
   const ARRANGE_TABLES = /^(caylak(ozel)?(25|50)|carli(ozel)?\d*|ozel2[ub]?)$/;
-  /** En çok per sayısı: Word 101 Masa 1'de 4 (12 taş), Çayhane, Çarli ve Fifty Cent'te 3 (9 taş) */
-  const ARRANGE_MAX_WORDS = duel ? 4 : 3;
+  /** En çok per sayısı: bütün masalarda 3 (9 taş), Word 101 Masa 1 dahil */
+  const ARRANGE_MAX_WORDS = 3;
   const arrangeKey = `wordokey.arranged:${tableId ?? "off"}:${state.seed}:${state.handNo}`;
   const [arranged, setArranged] = useState(false);
   useEffect(() => {
