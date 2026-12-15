@@ -2950,7 +2950,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-bubbles .bubble-emoji { font-size: 1.1rem; }
 /* Word 101 Masa 2: 💬 solda, mikrofon sağda (WORD 101 yazısının iki yanında) */
 /* Word 101 Masa 2: mikrofonun altında küçük başarı oranı etiketi (%50) */
-.hub .duel-hub .w101-name .duel2-rate { position: absolute; left: 100%; top: 100%; margin-left: 0.1em; margin-top: 0.05em; font-size: 0.5em; font-weight: 900; line-height: 1; padding: 0.15em 0.35em; border-radius: 999px; background: #ffd54f; color: #3b2500; white-space: nowrap; pointer-events: none; }
+.hub .duel-hub .w101-name .duel2-rate { position: absolute; left: 100%; top: 100%; margin-left: 0.55em; margin-top: 0.05em; font-size: 0.66em; font-weight: 900; line-height: 1; padding: 0.15em 0.35em; border-radius: 999px; background: #ffd54f; color: #3b2500; white-space: nowrap; pointer-events: none; }
 .hub .duel-hub .w101-name .w101-ico-r { position: absolute; left: 100%; top: 50%; transform: translateY(-50%); margin-left: 0.3em; display: inline-flex; align-items: center; color: #fff; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); }
 /* Çiftetelli: sohbet (💬) sol kenarda, mikrofon sağ kenarda */
 .hub .hub-row3 .uzay-duel-row, .hub .hub-row3 .ciftetelli-hub { position: relative; }
@@ -2958,7 +2958,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .hub-row3 .uzay-duel-row .cift-chat, .hub .hub-row3 .ciftetelli-hub .cift-chat { left: 0.6em; }
 .hub .hub-row3 .uzay-duel-row .cift-mic, .hub .hub-row3 .ciftetelli-hub .cift-mic { right: 0.6em; }
 /* Dar ekranda Word 101 taşları küçülür: Masa 2'nin 💬 ve 🎤 simgeleri düğmenin içinde kalır */
-@media (max-width: 760px) { .hub .duel-hub .w101-name { font-size: 0.8em; } }
+@media (max-width: 760px) { .hub .duel-hub .w101-name { font-size: 0.8em; } .hub .duel-hub .w101-name .duel2-rate { margin-left: 0; transform: translateX(-45%); } }
 /* Çiftetelli: At düğmesi sağ üstte, "Masadan ayrıl"ın altında ve daha büyük */
 .cifte-game .ct-center-row > .ct-discard { position: absolute; z-index: 2; top: calc(max(6px, env(safe-area-inset-top)) + 46px); right: max(8px, env(safe-area-inset-right));
   height: clamp(86px, 27vh, 124px); font-size: clamp(1rem, 2.4vw, 1.35rem); border-width: 3px; }
