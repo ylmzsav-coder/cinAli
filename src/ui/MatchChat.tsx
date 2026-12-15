@@ -12,11 +12,12 @@ import type { ChatChannel } from "./Game";
 const ME = 0;
 
 /**
- * Çiftetelli masasında sohbet: hazır mesaj ve emoji (herkes), serbest yazışma (18+, küfür filtresi
+ * Çiftetelli ve Uzay masasında sohbet: hazır mesaj ve emoji (herkes), serbest yazışma (18+, küfür filtresi
  * sunucuda) ve sesli sohbet düğmesi (çevrimiçi). Çevrimiçi değilken (bilgisayara karşı) mesajlar
  * cihazda kalır, bilgisayar bazen cevap verir.
  */
-export function MatchChat({ chat, voice, names, sound, onNote }: {
+export function MatchChat({ room = "cifte", chat, voice, names, sound, onNote }: {
+  room?: "cifte" | "uzay";
   chat?: ChatChannel;
   voice?: VoiceControl;
   /** Görünümdeki koltuk sırasıyla oyuncu adları (0 = biz) */
@@ -57,9 +58,10 @@ export function MatchChat({ chat, voice, names, sound, onNote }: {
   const label = (e: ChatEvent) => (e.kind === "emoji" ? e.id : e.kind === "text" ? e.text : e.kind === "gift" ? `🎁 → ${e.text ?? ""}` : t(`chat_${e.id}` as "chat_hello"));
 
   const botReply = (ev: ChatEvent) => {
+    const seat = 1 + Math.floor(Math.random() * Math.max(1, names.length - 1));
     const reply = ev.kind === "msg" ? BOT_REPLIES[ev.id as ChatMessageId]?.[0] : undefined;
-    if (reply) setTimeout(() => setLocal((p) => [...p.slice(-20), { seat: 1, kind: "msg", id: reply, at: Date.now() }]), 1300);
-    else if (Math.random() < 0.5) setTimeout(() => setLocal((p) => [...p.slice(-20), { seat: 1, kind: "emoji", id: ["👍", "😂", "😮", "🔥"][Math.floor(Math.random() * 4)], at: Date.now() }]), 1300);
+    if (reply) setTimeout(() => setLocal((p) => [...p.slice(-20), { seat, kind: "msg", id: reply, at: Date.now() }]), 1300);
+    else if (Math.random() < 0.5) setTimeout(() => setLocal((p) => [...p.slice(-20), { seat, kind: "emoji", id: ["👍", "😂", "😮", "🔥"][Math.floor(Math.random() * 4)], at: Date.now() }]), 1300);
   };
 
   const send = (kind: "msg" | "emoji", id: string) => {
@@ -141,7 +143,7 @@ export function MatchChat({ chat, voice, names, sound, onNote }: {
         </div>
       )}
       {terms && (
-        <ChatTermsModal room="cifte" onAccept={() => { setTerms(false); setOpen(true); }} onClose={() => setTerms(false)}
+        <ChatTermsModal room={room} onAccept={() => { setTerms(false); setOpen(true); }} onClose={() => setTerms(false)}
           onRead={() => { setTerms(false); setLegal("terms"); }} onPrivacy={() => { setTerms(false); setLegal("privacy"); }}
           onCommunity={() => { setTerms(false); setLegal("community"); }} />
       )}

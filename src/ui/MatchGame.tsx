@@ -653,7 +653,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
         <span className="ct-title"><Icon /> <span className="ct-title-text">{t(K.title)}</span><span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(topSeat, "top")}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
-        {V.id === "cifte" && <MatchChat chat={online?.chat} voice={online?.voice} names={state.players.map((p) => p.name)} sound={sound} onNote={setMsg} />}
+        <MatchChat room={V.id} chat={online?.chat} voice={online?.voice} names={state.players.map((p) => p.name)} sound={sound} onNote={setMsg} />
         <button type="button" className="ct-leave" onClick={() => (over ? exit() : setLeaveAsk(true))}>{t("leaveTableShort")}</button>
       </div>
       <div className="ct-table seat-up">
