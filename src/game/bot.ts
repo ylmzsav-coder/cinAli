@@ -402,9 +402,11 @@ export function bestArrangement(
   dict: Dictionary,
   rack: Tile[],
   maxWords = 5,
+  /** Kelime uzunluğu sınırı (ör. Çayhane TAŞ DİZ: 3–5 harf) */
+  lens: { min?: number; max?: number } = {},
 ): { word: string; spec: WordSpec }[] {
   const list = candidateWords(dict.entries, rack)
-    .slice()
+    .filter((w) => w.len >= (lens.min ?? 0) && w.len <= (lens.max ?? Infinity))
     .sort((a, b) => b.value - a.value || b.len - a.len)
     .slice(0, 400);
   const pool = poolOf(rack);

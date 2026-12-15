@@ -886,6 +886,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
    * per'lerini) bulup yan yana dizer; kalan taşlar sağa dizilir. Yalnızca ıstakayı düzenler, hamle yapmaz.
    */
   // Her oyunda yalnızca bir kez (sayfa yenilense de hatırlanır)
+  const ARRANGE_MIN = 3, ARRANGE_MAX = 5;
   const arrangeKey = `wordokey.arranged:${tableId ?? "off"}:${state.seed}:${state.handNo}`;
   const [arranged, setArranged] = useState(false);
   useEffect(() => {
@@ -897,7 +898,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       return;
     }
     const min = state.minWord ?? 2;
-    const res = bestArrangement(dict, me.rack).filter((r) => [...r.word].length >= min);
+    // Çayhane TAŞ DİZ yalnızca 3, 4 ve 5 harfli kelimeleri dizer (6 harf ve üstü dizilmez)
+    const res = bestArrangement(dict, me.rack, 6, { min: Math.max(min, ARRANGE_MIN), max: ARRANGE_MAX }).filter((r) => [...r.word].length >= min);
     if (!res.length) {
       setMessage({ text: t("autoNone"), error: true });
       return;
