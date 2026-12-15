@@ -3047,3 +3047,6 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 }
 .okey .topbar > .title > .top-arrange.used, .okey .topbar > .title > .top-arrange:disabled { filter: grayscale(1); opacity: 0.45; cursor: default; box-shadow: none; }
 @media (max-width: 800px) { .okey .topbar > .title > .top-arrange { height: 30px; padding: 0 6px; font-size: 0.6rem; } }
+/* Word 101 Masa 1: TAŞ DİZ daha büyük (kullanıcı isteği) */
+.okey .topbar > .title > .top-arrange { height: 46px; padding: 0 11px; font-size: 0.9rem; border-radius: 12px; }
+@media (max-width: 800px) { .okey .topbar > .title > .top-arrange { height: 36px; padding: 0 7px; font-size: 0.72rem; } }
