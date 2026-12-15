@@ -468,7 +468,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
       onNewGame={onDone}
       onContinue={onAgain && !goInvite && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined}
       onLeave={doc_.status === "playing" ? leave : undefined}
-      tableName={tableLabel(cfg)} tableId={cfg.id} duelArrange={cfg.id.startsWith("w101_")} prize={winnerPrize(cfg)}
+      tableName={tableLabel(cfg)} tableId={cfg.id} duelArrange={cfg.id === "w101_100"} prize={winnerPrize(cfg)}
       payout={doc_.payouts?.[uid]}
       idleStreak={isChatType(doc_.type) ? doc_.seats.find((x) => x.uid === uid)?.autoStreak ?? 0 : 0}
     />

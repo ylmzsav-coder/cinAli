@@ -185,7 +185,7 @@ interface Props {
   prize?: number;
   /** Masa kimliği: başlıkta simge (Çayhane çay, Sosyete fötr şapka) */
   tableId?: string;
-  /** Word 101 Masa 1: TAŞ DİZ düğmesi üst çubukta (Masa 2'de yok) */
+  /** Word 101 Masa 1'in 100'lük masası: TAŞ DİZ ıstakada, 101 PUAN AÇAR üst çubukta (250, 500 ve Masa 2'de yok) */
   duelArrange?: boolean;
   /** Oyun sonunda kazanılan çip. */
   payout?: number;
