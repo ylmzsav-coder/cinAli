@@ -89,6 +89,8 @@ export const UZAY: Variant = {
   home: UZAY_HOME,
   // Soldakinin taşı ıstakada olmayan bir figür ya da yıldırımsa yeşil parlar
   helps: (rack, tile) => helps(rack as UTile[], tile as UTile),
+  // Tek taş uyarısı: atınca dizilen per sayısı düşüyorsa (tek figür ya da yıldırım) önce sorulur
+  risky: (rack, tile) => distinctCount((rack as UTile[]).filter((x) => x.id !== tile.id)) < distinctCount(rack as UTile[]),
 };
 
 export function Uzay(p: Omit<Parameters<typeof MatchGame>[0], "variant">) {

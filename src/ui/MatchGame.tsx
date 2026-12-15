@@ -78,6 +78,8 @@ export interface Variant {
   take?: (s: AnyState) => AnyState;
   /** Rakibin attığı taş ıstakaya yarar mı (Çiftetelli: "Rakipten al" kutusu yeşil parlar) */
   helps?: (rack: AnyTile[], tile: AnyTile) => boolean;
+  /** Tek taş uyarısı: bu taşı atmak ilerlemeyi geri götürür mü (dizili taş)? */
+  risky?: (rack: AnyTile[], tile: AnyTile) => boolean;
   /** Istakanın ilerlemesi (Uzay: farklı sembol sayısı) ve hedef */
   progress: (rack: AnyTile[]) => number;
   target: number;
@@ -221,6 +223,9 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   // Istaka yuvaları (taş kimlikleri; null = boş yuva)
   const [slots, setSlots] = useState<Slots>([]);
   const [leaveAsk, setLeaveAsk] = useState(false);
+  /** Dizili taşı atmadan önce sorulan taş (tek taş uyarısı) */
+  const [riskyAsk, setRiskyAsk] = useState<number | null>(null);
+  useEffect(() => setRiskyAsk(null), [saved?.state.turns]);
   const [msg, setMsg] = useState<string | null>(null);
   const name = settings.name || t("defaultName");
   const sound = settings.sound !== false;
@@ -485,7 +490,9 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
     });
   };
   /** Taş atma: çevrimiçi masada sunucuya gider. */
-  const discardId = (id: number) => {
+  const discardId = (id: number, confirmed = false) => {
+    const tile = state.players[ME].rack.find((x) => x.id === id);
+    if (!confirmed && tile && V.risky?.(state.players[ME].rack, tile)) { setRiskyAsk(id); return; }
     if (online) { if (sound) tileSound("discard"); setSelected(null); sendOnline({ type: "discard", tileId: id }); return; }
     act((s) => V.discard(s, id), "discard");
   };
@@ -720,6 +727,18 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
         </div>
       )}
 
+      {riskyAsk !== null && myTurn && state.phase === "discard" && (
+        <div className="modal-bg" onClick={() => setRiskyAsk(null)}>
+          <div className="modal quit-modal risky-modal" role="alertdialog" onClick={(e) => e.stopPropagation()}>
+            <h3>⚠️ {t("ctRiskyTitle")}</h3>
+            <p>{t("ctRiskyAsk")}</p>
+            <div className="modal-actions">
+              <button type="button" className="primary" onClick={() => setRiskyAsk(null)}>{t("cancel")}</button>
+              <button type="button" className="danger" onClick={() => { const id = riskyAsk; setRiskyAsk(null); if (myTurn && state.phase === "discard") discardId(id, true); }}>{t("ctRiskyYes")}</button>
+            </div>
+          </div>
+        </div>
+      )}
       {leaveAsk && (
         <div className="modal-bg" onClick={() => setLeaveAsk(false)}>
           <div className="modal quit-modal" role="alertdialog" onClick={(e) => e.stopPropagation()}>
