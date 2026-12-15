@@ -890,7 +890,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   // Her oyunda yalnızca bir kez (sayfa yenilense de hatırlanır)
   /** TAŞ DİZ (Çayhane ve Word 101 Masa 1) yalnızca 3 harfli kelimeleri dizer */
   const ARRANGE_LEN = 3;
-  /** En çok per sayısı: Word 101 Masa 1'de 4 (12 taş), Çayhane'de 3 (9 taş) */
+  /** TAŞ DİZ olan masalar: Çayhane 25/50, Çarli (100/500/1000) ve Fifty Cent (100/1000/5000), arkadaş odaları dahil */
+  const ARRANGE_TABLES = /^(caylak(ozel)?(25|50)|carli(ozel)?\d*|ozel2[ub]?)$/;
+  /** En çok per sayısı: Word 101 Masa 1'de 4 (12 taş), Çayhane, Çarli ve Fifty Cent'te 3 (9 taş) */
   const ARRANGE_MAX_WORDS = duel ? 4 : 3;
   const arrangeKey = `wordokey.arranged:${tableId ?? "off"}:${state.seed}:${state.handNo}`;
   const [arranged, setArranged] = useState(false);
@@ -1420,8 +1422,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                 <small>{t("opensWord")}</small>
               </span>
             )}
-            {/* Solda: TAŞ DİZ düğmesi Çayhane 25 ve 50'de ve Word 101 Masa 1'in 100'lük masasında (Çayhane 100, Çarli, Fifty Cent ve Masa 2'de yok) */}
-            {(duel ? duelArrange : !openNeedOf(state) && /^caylak(ozel)?(25|50)$/.test(tableId ?? "")) && !handOver && (
+            {/* Solda: TAŞ DİZ düğmesi Çayhane 25 ve 50'de, Çarli'de, Fifty Cent'te ve Word 101 Masa 1'in 100'lük masasında (Çayhane 100, Sosyete ve Masa 2'de yok) */}
+            {(duel ? duelArrange : !openNeedOf(state) && ARRANGE_TABLES.test(tableId ?? "")) && !handOver && (
               <button type="button" className={`rack-arrange ${arranged ? "used" : ""}`} onClick={arrangeTiles} disabled={arranged}
                 aria-label={t(arranged ? "arrangeUsed" : "arrangeTilesAria")} title={t(arranged ? "arrangeUsed" : "arrangeTilesAria")}>
                 <span>{t("arrangeTop")}</span>
