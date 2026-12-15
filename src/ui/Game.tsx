@@ -1407,8 +1407,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                 <small>{t("opensWord")}</small>
               </span>
             )}
-            {/* Solda: TAŞ DİZ düğmesi yalnızca Çayhane 25 ve 50'de (Çayhane 100, Çarli, Fifty Cent ve Word 101'de yok: oyunu çok kolaylaştırıyordu) */}
-            {!duel && !openNeedOf(state) && !handOver && (tableId === "caylak25" || tableId === "caylak50") && (
+            {/* Solda: TAŞ DİZ düğmesi yalnızca Çayhane masalarında (25, 50, 100; Çarli, Fifty Cent ve Word 101'de yok: oyunu çok kolaylaştırıyordu) */}
+            {!duel && !openNeedOf(state) && !handOver && tableId?.startsWith("caylak") && (
               <button type="button" className={`rack-arrange ${arranged ? "used" : ""}`} onClick={arrangeTiles} disabled={arranged}
                 aria-label={t(arranged ? "arrangeUsed" : "arrangeTilesAria")} title={t(arranged ? "arrangeUsed" : "arrangeTilesAria")}>
                 <span>{t("arrangeTop")}</span>
