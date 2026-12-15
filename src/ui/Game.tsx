@@ -890,6 +890,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   // Her oyunda yalnızca bir kez (sayfa yenilense de hatırlanır)
   /** TAŞ DİZ (Çayhane ve Word 101 Masa 1) yalnızca 3 harfli kelimeleri dizer */
   const ARRANGE_LEN = 3;
+  const ARRANGE_MAX_WORDS = 4;
   const arrangeKey = `wordokey.arranged:${tableId ?? "off"}:${state.seed}:${state.handNo}`;
   const [arranged, setArranged] = useState(false);
   useEffect(() => {
@@ -902,7 +903,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     }
     const min = state.minWord ?? 2;
     // TAŞ DİZ yalnızca 3 harfli kelimeleri dizer
-    const res = bestArrangement(dict, me.rack, 6, { min: ARRANGE_LEN, max: ARRANGE_LEN }).filter((r) => [...r.word].length >= min);
+    // En çok 4 per (4 × 3 = 12 taş): bütün taşlar dizilmesin (Word 101 Masa 1'de 19 taştan en çok 12'si)
+    const res = bestArrangement(dict, me.rack, ARRANGE_MAX_WORDS, { min: ARRANGE_LEN, max: ARRANGE_LEN }).filter((r) => [...r.word].length >= min);
     if (!res.length) {
       setMessage({ text: t("autoNone"), error: true });
       return;
