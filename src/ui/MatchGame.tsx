@@ -76,6 +76,8 @@ export interface Variant {
   /** Desteden çekme / soldakinin taşını alma (yoksa ortak kural: çek, sonra at) */
   draw?: (s: AnyState) => AnyState;
   take?: (s: AnyState) => AnyState;
+  /** Rakibin attığı taş ıstakaya yarar mı (Çiftetelli: "Rakipten al" kutusu yeşil parlar) */
+  helps?: (rack: AnyTile[], tile: AnyTile) => boolean;
   /** Istakanın ilerlemesi (Uzay: farklı sembol sayısı) ve hedef */
   progress: (rack: AnyTile[]) => number;
   target: number;
@@ -659,8 +661,9 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
         {/* İki kişilik oyun: rakibin attığı son taş masanın solunda büyük kutuda (Word 101'deki gibi "Rakipten al") */}
         {n === 2 && (() => {
           const ready = myTurn && state.phase === "draw" && !!leftTop;
+          const useful = ready && !!V.helps?.(state.players[ME].rack, leftTop);
           return (
-            <div className={`ct-take-box ${ready ? "ready" : ""}`} role="button" aria-label={t("duelTakeOpp")} aria-disabled={!ready}
+            <div className={`ct-take-box ${ready ? "ready" : ""}${useful ? " helpful" : ""}`} role="button" aria-label={t("duelTakeOpp")} aria-disabled={!ready}
               onPointerDown={ready && canDraw ? (e) => startDrag(e, "take") : undefined}
               onClick={ready && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined}>
               {leftTop ? <Tile tile={leftTop} extra="ct-drag-src" /> : <span className="ct-empty" />}

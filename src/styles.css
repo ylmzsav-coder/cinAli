@@ -3042,3 +3042,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 @media (max-width: 800px) { .okey .topbar > .title > .top-arrange { height: 30px; padding: 0 6px; font-size: 0.6rem; } }
 /* Kök değeri sayfası: Türkçe sözlükteki toplam kelime sayısı (en altta, kuruluş tarihinin üstünde) */
 .wordnum-dict-total { margin: 22px 0 0; text-align: center; font-size: 0.95rem; font-weight: 600; color: #ffe082; }
+/* Çiftetelli: rakibin attığı taş işe yarıyorsa "Rakipten al" kutusu yeşil parlar */
+.ct-take-box.ready.helpful { border-color: #43d16b; animation: ct-take-glow 1.1s ease-in-out infinite; }
+.ct-take-box.ready.helpful .ct-take-label { color: #7dff9f; }
+@keyframes ct-take-glow { 0%, 100% { box-shadow: 0 0 10px rgba(67, 209, 107, 0.55); } 50% { box-shadow: 0 0 26px 6px rgba(67, 209, 107, 0.95); } }
+@media (prefers-reduced-motion: reduce) { .ct-take-box.ready.helpful { animation: none; box-shadow: 0 0 20px 4px rgba(67, 209, 107, 0.85); } }

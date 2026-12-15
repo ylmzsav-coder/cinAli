@@ -64,6 +64,8 @@ export const CIFTE: Variant = {
   discard: (s, id) => discardCifte(s as unknown as CfState, id) as unknown as S,
   draw: (s) => drawCifte(s as unknown as CfState) as unknown as S,
   take: (s) => takeCifte(s as unknown as CfState) as unknown as S,
+  // İşe yarar: yıldız joker ya da ıstakada ikiden az olan bir figür (elde BOŞ taş olsa da: BOŞ atılır, bu taş kalır)
+  helps: (rack, tile) => tile.fig === "jstar" || (tile.fig !== "blank" && rack.filter((x) => x.fig === tile.fig).length < 2),
   progress: (rack) => pairCount(rack as CfTile[]),
   target: TARGET,
   sortRack: (rack) => sortRack(rack as CfTile[]),
