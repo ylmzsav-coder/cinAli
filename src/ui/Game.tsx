@@ -948,6 +948,20 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const dragRef = useRef<DragState | null>(null);
   const suppressClickRef = useRef(false);
   const canDraw = state.duel ? myTurn && state.phase === "play" && !state.drew && !state.turnPlays && state.deck.length > 0 : myTurn && state.phase === "draw";
+  // Yeşil parlama: soldakinin (düelloda rakibin) taşı işe yarıyorsa "Rakipten al" yeşil parlar.
+  // İşe yarar: joker ya da ıstakadaki kelimelere en az 2 taş daha kazandıran harf (yeni kelime açar ya da kelimeyi büyütür).
+  const [takeUseful, setTakeUseful] = useState(false);
+  const rackKey = me.rack.map((x) => x.id).join(",");
+  useEffect(() => {
+    setTakeUseful(false);
+    if (!canDraw || !discardTop || tutorial) return;
+    if (discardTop.letter === null) { setTakeUseful(true); return; }
+    const id = window.setTimeout(() => {
+      const used = (r: typeof me.rack) => bestArrangement(dict, r).reduce((n, w) => n + w.spec.tileIds.length, 0);
+      setTakeUseful(used([...me.rack, discardTop]) - used(me.rack) >= 2);
+    }, 30);
+    return () => window.clearTimeout(id);
+  }, [canDraw, discardTop?.id, rackKey, dict, tutorial]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const targetAt = (x: number, y: number): string | null => {
     const el = document.elementFromPoint(x, y)?.closest("[data-drop]") as HTMLElement | null;
@@ -1257,7 +1271,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         <aside className="side side-left">
           {!duo && renderOpp(3)}
           {/* Soldaki (düelloda rakibin) attığı taş: dokun ya da ıstakaya sürükle */}
-          <button type="button" className={`take ${nudgeDraw && discardTop ? "nudge" : ""}`} disabled={!(canDraw && discardTop)}
+          <button type="button" className={`take ${nudgeDraw && discardTop ? "nudge" : ""}${takeUseful && canDraw && discardTop ? " helpful" : ""}`} disabled={!(canDraw && discardTop)}
             onClick={() => !suppressClickRef.current && drawTake()}
             onPointerDown={(e) => canDraw && discardTop && startDrag(e, "take", [])}
             aria-label={duel ? t("duelTakeOpp") : t("takeLeft")}>
