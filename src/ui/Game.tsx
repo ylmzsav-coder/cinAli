@@ -185,6 +185,8 @@ interface Props {
   prize?: number;
   /** Masa kimliği: başlıkta simge (Çayhane çay, Sosyete fötr şapka) */
   tableId?: string;
+  /** Word 101 Masa 1: TAŞ DİZ düğmesi üst çubukta (Masa 2'de yok) */
+  duelArrange?: boolean;
   /** Oyun sonunda kazanılan çip. */
   payout?: number;
   /** Sohbetli odada: oyuncunun arka arkaya otomatik oynanan sıra sayısı (2 ve üstünde uyarı). */
@@ -194,7 +196,7 @@ interface Props {
 /** Oyun bitince yeni oyuna kadar bekleme (sn). */
 export const AUTO_NEXT_SECONDS = 9;
 
-export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onSuspend, onShop, tableName, carry, tableId, seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
+export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onSuspend, onShop, tableName, carry, tableId, duelArrange = false, seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
   // Başarı oranı rozetleri: sizinki her zaman (güncel), çevrimiçi rakiplerinki sunucudan
   const rates = state.players.map((p, i) => (i === ME && !p.isBot ? myRate().rate : seatRates?.[i] ?? null));
   const chipsTotals = state.players.map((p, i) => (i === ME && !p.isBot ? myChipsWon() : seatChips?.[i] ?? null));
@@ -899,7 +901,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     }
     const min = state.minWord ?? 2;
     // Çayhane TAŞ DİZ yalnızca 3, 4 ve 5 harfli kelimeleri dizer (6 harf ve üstü dizilmez)
-    const res = bestArrangement(dict, me.rack, 6, { min: Math.max(min, ARRANGE_MIN), max: ARRANGE_MAX }).filter((r) => [...r.word].length >= min);
+    const res = (duel ? bestArrangement(dict, me.rack) : bestArrangement(dict, me.rack, 6, { min: Math.max(min, ARRANGE_MIN), max: ARRANGE_MAX })).filter((r) => [...r.word].length >= min);
     if (!res.length) {
       setMessage({ text: t("autoNone"), error: true });
       return;
@@ -1178,7 +1180,14 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           <span className="title-name">{tableId?.startsWith("caylak") && <span className="title-ico"><TeaGlass size="1.25em" /></span>}{tableId?.startsWith("usta") && <><TopHatIcon size="1.2em" />{" "}</>}{state.duel && <span className="title-ico"><W101Icon /></span>}{shownName ?? ""} {state.totalHands > 1 && <span className="muted">· {t("handOf", { n: state.handNo, total: state.totalHands })}</span>}</span>
           {/* Oyuncunun kumbarası: masa adının sağında, ayrı kutuda (Uzay gibi) */}
           {tableName && <span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(w.balance)}`}><KumbaraIcon size="1.45em" /><b>{formatChips(w.balance)}</b></span>}
-          {/* Word 101 (Masa 1 ve 2): TAŞ DİZ düğmesi yok (kullanıcı isteği: oyunu çok kolaylaştırıyordu) */}
+          {/* Word 101 Masa 1: TAŞ DİZ kumbaranın yanında (Masa 2'de yok) */}
+          {duel && duelArrange && !handOver && (
+            <button type="button" className={`top-arrange ${arranged ? "used" : ""}`} onClick={arrangeTiles} disabled={arranged}
+              aria-label={t(arranged ? "arrangeUsed" : "arrangeTilesAria")} title={t(arranged ? "arrangeUsed" : "arrangeTilesAria")}>
+              <span>{t("arrangeTop")}</span>
+              <span>{t("arrangeBottom")}</span>
+            </button>
+          )}
         </div>
         <div className="topbar-center">
           {onShop && (
