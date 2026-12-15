@@ -342,7 +342,7 @@ for (const tb of TABLES) {
     const expected = carry ? 0 : (g.state.lastResult?.winner === 0 ? prize : 0) + topBonus(g, prize);
     await W(p, 600);
     check(`Fifty Cent ${entry}: oyun bitti ve doğru ödendi`, g.state.phase === "gameOver" && (await bal(p)) === b1 + expected, `bitiren ${g.state.lastResult?.winner ?? "yok"}, puanlar ${tot.join("/")}, ödeme ${(await bal(p)) - b1}${carry ? " (kimse bitiremedi: ücret devreder)" : ""}`);
-    check(`Fifty Cent ${entry}: oyunda en az 3 harf kuralı`, g.state.minWord === 3);
+    check(`Fifty Cent ${entry}: iki harfli kelimeler geçerli (en az 3 harf kuralı yok)`, !g.state.minWord);
     check(`Fifty Cent ${entry}: tarayıcı hatası yok`, !p.errors.length, p.errors.slice(0, 2).join(" | "));
     await p.context().close();
   }
@@ -455,7 +455,6 @@ for (const tb of TABLES) {
     const all = [pick("Fifty Cent 100"), pick("Fifty Cent 1000"), pick("Fifty Cent 5000"), pick("Çayhane 25"), pick("Çayhane 50"), pick("Çayhane"), pick("Çarli 100"), pick("Çarli 500"), pick("Çarli 1000"), pick("Sosyete 100"), pick("Sosyete 1000"), pick("Sosyete 10000")];
     // 5: ilk üç masa, 5b: sonraki dört, 5c: sonraki üç, 5d: son üç (CI'da dört parça aynı anda)
     for (const tb of all.filter((_, i) => half5[i < 3 ? 0 : i < 7 ? 1 : i < 10 ? 2 : 3])) {
-      const pro = !tb.name.startsWith("Çayhane");
       for (const [word, value] of WORDS) {
         // Art arda açılıp bırakılan oyunlar oranı düşürür; Sosyete (%76) şartı için oran yenilenir
         // Kumbara da her masadan önce doldurulur (onlarca giriş ücreti kumbarayı boşaltır)
@@ -475,7 +474,8 @@ for (const tb of TABLES) {
         if (!(await p.locator(".group-chip").count())) { await p.locator(".hub-right button.primary, .hub-right .resume").first().tap().catch(() => {}); await W(p, 1200); }
         const chip = (await p.locator(".group-chip").allInnerTexts()).join(" ");
         const ok = (await p.locator(".group-chip.ok").count()) === 1;
-        const want = value !== null && !(pro && word.length === 2);
+        // İki harfli kelimeler bütün masalarda geçerli (kullanıcı isteği)
+        const want = value !== null;
         check(`${tb.name}: ${word} (${word.length} harf) ${want ? "geçerli" : "geçersiz"}`, ok === want && (!want || chip.includes(String(value))), chip);
       }
     }
@@ -1064,11 +1064,11 @@ for (const tb of TABLES) {
     const dice = await p.evaluate(() => { const d = document.querySelector(".carli-hub .dice-icon"); return d ? d.querySelectorAll("circle").length : 0; });
     check(`Çarli düğmesi (${lang}): tek zar, 4 gösterir (4 nokta)`, dice === 4, String(dice));
     await p.context().close();
-    // %31 (100 oyunda 31): oturur, 4 kişilik, en az 3 harf
+    // %31 (100 oyunda 31): oturur, 4 kişilik, iki harfli kelimeler geçerli
     const q = await fresh(browser, "Pixel 7 landscape", { lang, played: 100, won: 31 });
     await TABLES.find((x) => x.name === "Çarli 100").open(q); await W(q, 1200);
     const g = await game(q);
-    check(`Çarli (${lang}) %31: oturabilir, 4 kişilik, en az 3 harf`, g?.tableId === "carli" && g?.state.players.length === 4 && g?.state.minWord === 3 && (await bal(q)) === 50000 - 100);
+    check(`Çarli (${lang}) %31: oturabilir, 4 kişilik, iki harfli kelimeler geçerli`, g?.tableId === "carli" && g?.state.players.length === 4 && !g?.state.minWord && (await bal(q)) === 50000 - 100);
     check(`Çarli (${lang}): tarayıcı hatası yok`, !p.errors.length && !q.errors.length, [...p.errors, ...q.errors].slice(0, 2).join(" | "));
     await q.context().close();
   }

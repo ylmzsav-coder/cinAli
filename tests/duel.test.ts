@@ -174,10 +174,12 @@ describe("Word 101", () => {
     expect(count(s)).toBe(TOTAL);
   });
 
-  it("en az 3 harf; sözlükte olmayan kelime ve işlek reddedilir", () => {
+  it("iki harfli kelime geçerli (en az 2 harf); sözlükte olmayan kelime ve işlek reddedilir", () => {
     const s = withRack(newDuel(["A", "B"], [false, true], 9), ["E", "V"]);
-    expect(s.minWord).toBe(3);
-    expect(() => duelOpen(dict, s, [{ tileIds: s.players[s.current].rack.slice(0, 2).map((t) => t.id) }])).toThrow();
+    expect(s.minWord).toBeUndefined();
+    // Eli açmış oyuncu iki harfli EV kelimesini yere koyabilir
+    const ev = duelOpen(dict, s, [{ tileIds: s.players[s.current].rack.slice(0, 2).map((t) => t.id) }]);
+    expect(ev.table.at(-1)!.tiles.map((x) => x.letter).join("")).toBe("EV");
     let t = withRack(newDuel(["A", "B"], [false, true], 13), ["K", "A", "L"]);
     t = duelOpen(dict, t, [{ tileIds: t.players[t.current].rack.slice(0, 3).map((x) => x.id) }]);
     t = withRack(t, ["F"]); // KALF yok

@@ -413,10 +413,9 @@ describe("iki harfli kelimeler", () => {
     expect(o.table.at(-1)?.tiles.map((x) => x.letter).join("")).toBe("EK");
     expectErr(() => layWord(dict, o, { tileIds: [b.id] }), "minLength", { n: 2 });
   });
-  it("Sosyete (en az 3 harf): iki harfli kelime ne açılışta ne sonra geçerli", () => {
-    // İki harfli kelime yalnızca Çayhane masalarında geçerli
-    expect(TABLES.filter((x) => x.minWord === 3).map((x) => x.id)).toEqual(["carli", "carli2", "carli3", "usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
-    expect(TABLES.filter((x) => !x.minWord).map((x) => x.id)).toEqual(["caylak25", "caylak50", "caylak"]);
+  it("motor: en az 3 harf kuralı (eski kayıtlı oyunlar) — iki harfli kelime ne açılışta ne sonra geçerli", () => {
+    // Kullanıcı isteği: iki harfli kelimeler artık bütün masalarda geçerli (hiçbir masada en az 3 harf kuralı yok)
+    expect(TABLES.filter((x) => x.minWord).map((x) => x.id)).toEqual([]);
     const pro = { ...base, minWord: 3 };
     const kalem = tiles("KALEM"), cay = tiles("ÇAY"), tuz = tiles("TUZ"), ek = tiles("EK"), at = tiles("AT"), b = t("B");
     const s = rig(pro, [...kalem, ...cay, ...tuz, ...ek, ...at, b]);
@@ -467,7 +466,8 @@ describe("iki harfli kelimeler", () => {
     expectErr(() => layWord(dict, o, { tileIds: kzal.map((x) => x.id) }), "notInDict", { word: "KZAL" });
   });
   it("Çayhane: 2, 3 ve 4 harfli kelimelerle açılır, koyulur ve işlenir", () => {
-    for (const id of ["caylak"]) {
+    // İki harfli kelimeler bütün masalarda geçerli
+    for (const id of TABLES.map((x) => x.id)) {
       const cfg = TABLES.find((x) => x.id === id);
       expect(cfg?.minWord, id).toBeUndefined();
       const g = newGame(["A", "B"], [false, true], 1, 5, cfg?.minWord);
@@ -488,10 +488,9 @@ describe("iki harfli kelimeler", () => {
       expect(o.table.map((w) => w.tiles.map((x) => x.letter).join("")).sort(), id).toEqual(["AT", "EK", "KALEM", "KARA", "KUZU", "SÜT"]);
     }
   });
-  it("Teke Tek: iki harfli kelime ne açılışta ne sonra geçerli; 3 ve 4 harfli geçerli", () => {
+  it("en az 3 harf kuralı (motor, eski oyunlar): iki harfli kelime ne açılışta ne sonra geçerli; 3 ve 4 harfli geçerli", () => {
     for (const id of ["ozel2", "ozel2u", "ozel2b"]) {
-      const cfg = TABLES.find((x) => x.id === id)!;
-      const g = newGame(["A", "B"], [false, true], 1, 5, cfg.minWord);
+      const g = newGame(["A", "B"], [false, true], 1, 5, 3);
       expect(g.minWord, id).toBe(3);
       const st = { ...base, minWord: g.minWord };
       const ek = tiles("EK"), sut = tiles("SÜT"), kuzu = tiles("KUZU"), at = tiles("AT"), kar = tiles("KAR"), kale = tiles("KALE"), m = t("M"), a = t("A");
@@ -796,7 +795,7 @@ describe("Sosyete giriş şartı (başarı oranı)", () => {
     // Çarli: 4 kişi, en az 3 harf, yazılı sohbet yok, 38 sn
     for (const id of ["carli", "carli2", "carli3"]) {
       const tb = TABLES.find((x) => x.id === id)!;
-      expect([tb.players ?? 4, tb.minWord, isTextChatType(id), turnFor(tb)], id).toEqual([4, 3, false, 38]);
+      expect([tb.players ?? 4, tb.minWord, isTextChatType(id), turnFor(tb)], id).toEqual([4, undefined, false, 38]);
       expect(isChatType(id), id).toBe(true); // boşta kalanın girişi yanma kuralı sürüyor
     }
   });
@@ -841,7 +840,7 @@ describe("Sosyete arkadaşla oyna: iki kişilik özel oda", () => {
       expect(p.players).toBe(2);
       expect(winnerPrize(p)).toBe(entry * 2);
       expect(p.minRate).toBe(76);
-      expect(p.minWord).toBe(3);
+      expect(p.minWord).toBeUndefined();
       expect(isChatType(p.id)).toBe(true);
       expect(turnSecondsFor(p)).toBe(38);
     }

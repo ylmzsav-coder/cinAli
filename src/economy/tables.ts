@@ -142,18 +142,18 @@ export const TABLES: TableConfig[] = [
   { id: "caylak50", name: "Çayhane 50", entry: CAYHANE_ORTA_ENTRY, hands: 1, level: "orta", prize: CAYHANE_ORTA_PRIZE },
   { id: "caylak", name: "Çayhane", entry: TABLE_ENTRY, hands: 1, level: "orta", prize: TABLE_PRIZE },
   // Çarli: dört kişilik, başarı oranı %31+; iki harfli kelime yok; yazılı sohbet yok
-  { id: "carli", name: "Çarli", entry: CARLI_ENTRY, hands: 1, level: "orta", prize: CARLI_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE, idleBurn: true },
-  { id: "carli2", name: "Çarli 500", entry: CARLI_ORTA_ENTRY, hands: 1, level: "orta", prize: CARLI_ORTA_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE, idleBurn: true },
-  { id: "carli3", name: "Çarli 1000", entry: CARLI_BUYUK_ENTRY, hands: 1, level: "orta", prize: CARLI_BUYUK_PRIZE, minWord: 3, minRate: CARLI_MIN_RATE, idleBurn: true },
+  { id: "carli", name: "Çarli", entry: CARLI_ENTRY, hands: 1, level: "orta", prize: CARLI_PRIZE, minRate: CARLI_MIN_RATE, idleBurn: true },
+  { id: "carli2", name: "Çarli 500", entry: CARLI_ORTA_ENTRY, hands: 1, level: "orta", prize: CARLI_ORTA_PRIZE, minRate: CARLI_MIN_RATE, idleBurn: true },
+  { id: "carli3", name: "Çarli 1000", entry: CARLI_BUYUK_ENTRY, hands: 1, level: "orta", prize: CARLI_BUYUK_PRIZE, minRate: CARLI_MIN_RATE, idleBurn: true },
   // Sosyete: dört kişilik profesyonel masalar (100 → 400, 1.000 → 4.000, 10.000 → 40.000)
-  { id: "usta", name: "Sosyete", entry: USTA_ENTRY, hands: 1, level: "orta", prize: USTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
-  { id: "usta2", name: "Sosyete 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "usta", prize: SOSYETE_ORTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
-  { id: "usta5", name: "Sosyete 10000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "usta", prize: SOSYETE_BUYUK_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
+  { id: "usta", name: "Sosyete", entry: USTA_ENTRY, hands: 1, level: "orta", prize: USTA_PRIZE, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
+  { id: "usta2", name: "Sosyete 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "usta", prize: SOSYETE_ORTA_PRIZE, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
+  { id: "usta5", name: "Sosyete 10000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "usta", prize: SOSYETE_BUYUK_PRIZE, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
   // Özel oda: herkese açık iki kişilik masa (rastgele oyuncu / arkadaş / bilgisayar).
   // İki harfli kelime yalnızca Çayhane masasında geçerli; diğer masalarda en az 3 harf.
-  { id: "ozel2", name: "Fifty Cent", entry: OZEL_ENTRY, hands: 1, level: "orta", prize: OZEL_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
-  { id: "ozel2u", name: "Fifty Cent 1000", entry: OZEL_USTA_ENTRY, hands: 1, level: "zor", prize: OZEL_USTA_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
-  { id: "ozel2b", name: "Fifty Cent 5000", entry: OZEL_BUYUK_ENTRY, hands: 1, level: "zor", prize: OZEL_BUYUK_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
+  { id: "ozel2", name: "Fifty Cent", entry: OZEL_ENTRY, hands: 1, level: "orta", prize: OZEL_PRIZE, players: 2, minRate: TEKE_TEK_MIN_RATE, chat: true },
+  { id: "ozel2u", name: "Fifty Cent 1000", entry: OZEL_USTA_ENTRY, hands: 1, level: "zor", prize: OZEL_USTA_PRIZE, players: 2, minRate: TEKE_TEK_MIN_RATE, chat: true },
+  { id: "ozel2b", name: "Fifty Cent 5000", entry: OZEL_BUYUK_ENTRY, hands: 1, level: "zor", prize: OZEL_BUYUK_PRIZE, players: 2, minRate: TEKE_TEK_MIN_RATE, chat: true },
 ];
 
 /**
@@ -163,9 +163,9 @@ export const TABLES: TableConfig[] = [
  * Giriş Sosyete masasındaki seçimle aynı; birinciye iki girişin toplamı ödenir.
  */
 export const SOSYETE_PRIVATE_TABLES: TableConfig[] = [
-  { id: "ustaozel", name: "Sosyete Özel", entry: USTA_ENTRY, hands: 1, level: "orta", prize: USTA_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
-  { id: "ustaozel2", name: "Sosyete Özel 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "usta", prize: SOSYETE_ORTA_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
-  { id: "ustaozel5", name: "Sosyete Özel 10000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "usta", prize: SOSYETE_BUYUK_ENTRY * 2, players: 2, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
+  { id: "ustaozel", name: "Sosyete Özel", entry: USTA_ENTRY, hands: 1, level: "orta", prize: USTA_ENTRY * 2, players: 2, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
+  { id: "ustaozel2", name: "Sosyete Özel 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "usta", prize: SOSYETE_ORTA_ENTRY * 2, players: 2, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
+  { id: "ustaozel5", name: "Sosyete Özel 10000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "usta", prize: SOSYETE_BUYUK_ENTRY * 2, players: 2, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
 ];
 
 /**
@@ -250,8 +250,8 @@ export function matchTable(game: "uzay" | "cifte", entry: number, friend = false
  * Rakip aranır, bulunamazsa bilgisayar oturur; arkadaşla aynı masa davet koduyla açılır.
  */
 export const DUEL_TABLES: TableConfig[] = [
-  ...DUEL_STAKES.map((x): TableConfig => ({ id: `w101_${x.entry}`, name: `Word 101 ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.prize, players: 2, minWord: 3, game: "w101", turnSeconds: DUEL_TURN_SECONDS })),
-  ...DUEL2_STAKES.map((x): TableConfig => ({ id: `w101b_${x.entry}`, name: `Word 101 Masa 2 ${x.entry}`, entry: x.entry, hands: 1, level: x.entry === DUEL2_STAKES[0].entry ? "zor" : "usta", prize: x.prize, players: 2, minWord: 3, minRate: DUEL2_MIN_RATE, chat: true, game: "w101", turnSeconds: DUEL_TURN_SECONDS })),
+  ...DUEL_STAKES.map((x): TableConfig => ({ id: `w101_${x.entry}`, name: `Word 101 ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.prize, players: 2, game: "w101", turnSeconds: DUEL_TURN_SECONDS })),
+  ...DUEL2_STAKES.map((x): TableConfig => ({ id: `w101b_${x.entry}`, name: `Word 101 Masa 2 ${x.entry}`, entry: x.entry, hands: 1, level: x.entry === DUEL2_STAKES[0].entry ? "zor" : "usta", prize: x.prize, players: 2, minRate: DUEL2_MIN_RATE, chat: true, game: "w101", turnSeconds: DUEL_TURN_SECONDS })),
 ];
 /** Word 101 masası: giriş ve masa (1 ya da 2). */
 export function duelTable(entry: number, second = false): TableConfig | undefined {

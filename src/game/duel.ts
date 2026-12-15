@@ -21,8 +21,8 @@ import { gameLang, letterValue } from "./lang";
 import { Letter, Tile, makeRng, shuffle, tilePenalty, COLORS, createTileSet, isVowel } from "./tiles";
 
 export const DUEL_HAND = 14;
-/** Düelloda kelimeler en az 3 harfli olur (2 harfli kelime açılamaz). */
-export const DUEL_MIN_WORD = 3;
+/** Düelloda kelimeler en az 2 harfli olur (kullanıcı isteği: 2 harfli kelimeler bütün masalarda geçerli). */
+export const DUEL_MIN_WORD = 2;
 /** Düelloda eli açmak için gereken en az puan. */
 export const DUEL_OPEN_NEED = 101;
 /** Bu düellonun açma eşiği (kural gelmeden başlamış eski düellolarda 0: eşik yok). */

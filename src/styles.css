@@ -3050,3 +3050,5 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 /* Word 101 Masa 1: TAŞ DİZ daha büyük (kullanıcı isteği) */
 .okey .topbar > .title > .top-arrange { height: 46px; padding: 0 11px; font-size: 0.9rem; border-radius: 12px; }
 @media (max-width: 800px) { .okey .topbar > .title > .top-arrange { height: 36px; padding: 0 7px; font-size: 0.72rem; } }
+/* Çayhane TAŞ DİZ daha büyük (kullanıcı isteği) */
+.okey-rack .rack-arrange { padding: 12px 11px; border-radius: 14px; font-size: clamp(0.85rem, 3.4vh, 1.35rem); gap: 3px; }
