@@ -221,8 +221,8 @@ export function turnSecondsFor(t: TableConfig): number {
 /** Sohbetli masa ya da Çarli: kimse bitiremezse boşta kalan oyuncunun girişi yanar. */
 // Çiftetelli sohbetli ama ödeme kuralı değişmez (boşta kalanın girişi yanmaz)
 export const isChatType = (type: string | undefined) => { const tb = tableById(type); return !!((tb?.chat && tb.game !== "cifte") || tb?.idleBurn); };
-/** Serbest yazılı sohbet olan masa: Sosyete ve Fifty Cent (özel odaları dahil). Çarli'de sohbet yok. */
-export const isTextChatType = (type: string | undefined) => !!tableById(type)?.chat;
+/** Serbest yazılı sohbet olan masa: Sosyete, Fifty Cent (özel odaları dahil) ve Word 101 Masa 1-2. Çarli ve Çayhane'de yok. */
+export const isTextChatType = (type: string | undefined) => !!tableById(type)?.chat || !!type?.startsWith("w101_");
 /**
  * Sesli sohbet olan masa: Sosyete (4 kişilik ve 2 kişilik özel oda), Word 101 Masa 2 ve Çiftetelli.
  * firestore.rules'taki liste ile aynı: usta, usta2, usta5, ustaozel, ustaozel2, ustaozel5, w101b_*, cifte*.

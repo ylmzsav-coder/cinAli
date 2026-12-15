@@ -152,6 +152,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   // Fifty Cent sohbet kuralları (ilk girişte, Sosyete gibi)
   const [ozelTerms, setOzelTerms] = useState(false);
   const [duel2Terms, setDuel2Terms] = useState(false);
+  const [duel1Terms, setDuel1Terms] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   // Liderlik tabloları (Profilim ve Kumbara'nın altındaki iki düğme)
   const [leaders, setLeaders] = useState<LeaderKind | null>(null);
@@ -270,6 +271,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               onPick={(tb, mode) => { setOzelOpen(false); onTwo(tb, mode); }} />
           )}
           {ozelTerms && <ChatTermsModal room="fifty" onAccept={() => { setOzelTerms(false); setOzelOpen(true); }} onClose={() => setOzelTerms(false)} onRead={() => { setOzelTerms(false); onTerms(); }} onPrivacy={() => { setOzelTerms(false); onPrivacy(); }} onCommunity={() => { setOzelTerms(false); onCommunity(); }} />}
+          {duel1Terms && <ChatTermsModal room="duel1" onAccept={() => { setDuel1Terms(false); onDuel(); }} onClose={() => setDuel1Terms(false)} onRead={() => { setDuel1Terms(false); onTerms(); }} onPrivacy={() => { setDuel1Terms(false); onPrivacy(); }} onCommunity={() => { setDuel1Terms(false); onCommunity(); }} />}
           {duel2Terms && <ChatTermsModal room="duel2" onAccept={() => { setDuel2Terms(false); onDuel2(); }} onClose={() => setDuel2Terms(false)} onRead={() => { setDuel2Terms(false); onTerms(); }} onPrivacy={() => { setDuel2Terms(false); onPrivacy(); }} onCommunity={() => { setDuel2Terms(false); onCommunity(); }} />}
           {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onJoin={onJoinInvite} onFriendGame={onFriendGame}
@@ -386,8 +388,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           </div>
           {/* Word 101 Masa 1 ve Masa 2 (Masa 2: başarı oranı %50 ve üzeri): masaların altında yan yana, aynı renk */}
           <div className="hub-row duel-row">
-              <button type="button" className="big duel-hub caylak-hub" onClick={onDuel}>
-                <span className="w101-name"><WordTiles /><span className="w101-num"><NumTiles /></span></span>
+              <button type="button" className="big duel-hub caylak-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setDuel1Terms(true) : onDuel())}>
+                <span className="w101-name"><span className="duel2-chat w101-ico" role="img" aria-label={t("sosyeteChatTag")}>💬</span><WordTiles /><span className="w101-num"><NumTiles /></span></span>
                 <span className="w101-table">{t("duelTable1")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
                 {duelWaiting && <span className="sosyete-tags"><small className="pro-tag duel-tag">▶ {t("duelContinue")}</small></span>}
@@ -503,7 +505,7 @@ export function DuelSetup({ settings, onStart, onBack, second, onOnline, canSit 
         <div className="lobby-panel">
           <div className="lobby-info">
             {/* Word 101 Masa 2 sohbetli (Sosyete gibi) */}
-            {second && <div className="room-tag">💬 <MicIcon size="1em" /> {t("sosyeteChat")}</div>}
+            <div className="room-tag">💬 {second && <MicIcon size="1em" />} {t("sosyeteChat")}</div>
             <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
               {STAKES.map((x) => (
                 <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => pickStake(x.entry)}>
