@@ -633,14 +633,16 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   const seatView = (i: number, pos: string) => {
     const p = state.players[i];
     const top = state.discards[i][state.discards[i].length - 1];
+    // Soldakinin attığı taş işe yarıyorsa yeşil parlar (Çiftetelli'deki "Rakipten al" gibi)
+    const useful = n !== 2 && i === prevOf(ME, n) && myTurn && state.phase === "draw" && !!top && !!V.helps?.(state.players[ME].rack, top);
     return (
       <div key={i} className={`ct-seat ct-${pos} ${state.current === i && !over ? "turn" : ""}`}>
         <Avatar name={p.name} seat={i} size="sm" />
         <span className="ct-seat-name">{p.name} · {p.rack.length}</span>
-        {n !== 2 && <span className="ct-pile">{top ? <Tile tile={top} small extra={i === prevOf(ME, n) && canDraw ? "ct-drag-src" : ""}
+        {n !== 2 && <span className={`ct-pile${useful ? " helpful" : ""}`}>{top ? <Tile tile={top} small extra={i === prevOf(ME, n) && canDraw ? "ct-drag-src" : ""}
           onPointerDown={i === prevOf(ME, n) && canDraw ? (e) => startDrag(e, "take") : undefined}
           onClick={i === prevOf(ME, n) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>}
-        {n !== 2 && i === prevOf(ME, n) && myTurn && state.phase === "draw" && leftTop && <button type="button" className="ct-take-tag" onClick={() => { if (!suppressClick.current) pull("take"); }}>⬇ {t("ctTake")}</button>}
+        {n !== 2 && i === prevOf(ME, n) && myTurn && state.phase === "draw" && leftTop && <button type="button" className={`ct-take-tag${useful ? " helpful" : ""}`} onClick={() => { if (!suppressClick.current) pull("take"); }}>⬇ {t("ctTake")}</button>}
       </div>
     );
   };

@@ -3,7 +3,7 @@
  * Masa, ıstaka, sürükle-bırak, süre ve ödeme ortak çek-at ekranındadır (MatchGame).
  */
 import { MatchGame, RACK_SLOTS, type Home, type TileProps, type Variant } from "./MatchGame";
-import { SYMBOLS, symName, TARGET, type Sym, type UState, type UTile, autoStep, botStep, discardUzay, distinctCount, newUzay, VERSION } from "../uzay/engine";
+import { SYMBOLS, symName, TARGET, type Sym, type UState, type UTile, autoStep, botStep, discardUzay, distinctCount, helps, newUzay, VERSION } from "../uzay/engine";
 import { SymArt, UzayIcon } from "../uzay/art";
 import { t, uiLang } from "../i18n";
 
@@ -87,6 +87,8 @@ export const UZAY: Variant = {
   highlighted: (rack) => highlighted(rack as UTile[]),
   Tile: SymTile,
   home: UZAY_HOME,
+  // Soldakinin taşı ıstakada olmayan bir figür ya da yıldırımsa yeşil parlar
+  helps: (rack, tile) => helps(rack as UTile[], tile as UTile),
 };
 
 export function Uzay(p: Omit<Parameters<typeof MatchGame>[0], "variant">) {
