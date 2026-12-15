@@ -1,5 +1,5 @@
 import { BACK_EVENT } from "../backButton";
-import { DUEL_STAKES, DUEL2_STAKES } from "../economy/config";
+import { DUEL_STAKES, DUEL2_STAKES, DUEL2_MIN_RATE } from "../economy/config";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -395,7 +395,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 {duelWaiting && <span className="sosyete-tags"><small className="pro-tag duel-tag">▶ {t("duelContinue")}</small></span>}
               </button>
               <button type="button" className="big duel-hub caylak-hub duel2-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setDuel2Terms(true) : onDuel2())}>
-                <span className="w101-name"><span className="duel2-chat w101-ico" role="img" aria-label={t("sosyeteChatTag")}>💬</span><WordTiles /><span className="w101-num"><NumTiles /></span><span className="duel2-mic w101-ico-r" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="0.9em" /></span></span>
+                <span className="w101-name"><span className="duel2-chat w101-ico" role="img" aria-label={t("sosyeteChatTag")}>💬</span><WordTiles /><span className="w101-num"><NumTiles /></span><span className="duel2-mic w101-ico-r" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="0.9em" /></span><span className="duel2-rate" aria-label={t("rateTag", { n: DUEL2_MIN_RATE })}>%{DUEL2_MIN_RATE}</span></span>
                 <span className="w101-table">{t("duelTable2")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={DUEL2_STAKES[0].entry} /> – <Chips amount={DUEL2_STAKES[DUEL2_STAKES.length - 1].entry} /></span>
               </button>
