@@ -3,7 +3,7 @@ import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
 import { Capacitor } from "@capacitor/core";
 import { Share } from "@capacitor/share";
-import { BIRD16_WORDS, BIRD17_WORDS, ENERGY_WORDS, FISH_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, LIGHT_WORDS, SEA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
+import { ENERGY_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, LIGHT_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo, StrokeExtras } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
 import { shareCard, type CardData } from "./shareCard";
@@ -199,17 +199,9 @@ function Breakdown({ word, share = false }: { word: string; share?: boolean }) {
 }
 
 const STEP = 600;
-/** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji 3., deniz 4., balık 5., kuş 16 6., kuş 17 7., kara 16 8., kara 17 9., ülke 7 10., ülke 8 11., İstanbul mahalleleri 12., okyanuslar 13.). Yeni grup buraya eklenir. */
+/** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji, İstanbul mahalleleri, okyanuslar; deniz, balık, kanatlı, kara ve ülke listeleri kullanıcı isteğiyle kaldırıldı). Yeni grup buraya eklenir. */
 const EXTRA_GROUPS = [
   { cls: "wordnum-energy", noteCls: "wordnum-energy-note", icon: "⚡", title: "wordNumGroupEnergy", words: ENERGY_WORDS, note: "wordNumEnergyNote" },
-  { cls: "wordnum-sea", noteCls: "", icon: "🐋", title: "wordNumGroupSea", words: SEA_WORDS, note: "" },
-  { cls: "wordnum-fish", noteCls: "", icon: "🐟", title: "wordNumGroupFish", words: FISH_WORDS, note: "" },
-  { cls: "wordnum-bird16", noteCls: "", icon: "🦅", title: "wordNumGroupBird16", words: BIRD16_WORDS, note: "" },
-  { cls: "wordnum-bird17", noteCls: "", icon: "🦉", title: "wordNumGroupBird17", words: BIRD17_WORDS, note: "" },
-  { cls: "wordnum-land16", noteCls: "", icon: "🐅", title: "wordNumGroupLand16", words: LAND16_WORDS, note: "" },
-  { cls: "wordnum-land17", noteCls: "", icon: "🦫", title: "wordNumGroupLand17", words: LAND17_WORDS, note: "" },
-  { cls: "wordnum-country7", noteCls: "", icon: "🌍", title: "wordNumGroupCountry7", words: COUNTRY7_WORDS, note: "" },
-  { cls: "wordnum-country8", noteCls: "", icon: "🌎", title: "wordNumGroupCountry8", words: COUNTRY8_WORDS, note: "" },
   // İstanbul mahalleleri: 34 tane 7'li, 34 tane 8'li (İstanbul plakası 34)
   { cls: "wordnum-mah-table", noteCls: "", icon: "🏘️", title: "wordNumMahTitle", words: [...MAH16_WORDS, ...MAH17_WORDS], note: "",
     parts: [{ icon: "7️⃣", label: "wordNumMah16", words: MAH16_WORDS }, { icon: "8️⃣", label: "wordNumMah17", words: MAH17_WORDS }] },
