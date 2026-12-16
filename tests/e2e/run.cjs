@@ -342,7 +342,7 @@ for (const tb of TABLES) {
     const expected = carry ? 0 : (g.state.lastResult?.winner === 0 ? prize : 0) + topBonus(g, prize);
     await W(p, 600);
     check(`Fifty Cent ${entry}: oyun bitti ve doğru ödendi`, g.state.phase === "gameOver" && (await bal(p)) === b1 + expected, `bitiren ${g.state.lastResult?.winner ?? "yok"}, puanlar ${tot.join("/")}, ödeme ${(await bal(p)) - b1}${carry ? " (kimse bitiremedi: ücret devreder)" : ""}`);
-    check(`Fifty Cent ${entry}: iki harfli kelimeler geçerli (en az 3 harf kuralı yok)`, !g.state.minWord);
+    check(`Fifty Cent ${entry}: oyunda en az 3 harf kuralı (iki harfli kelime yok)`, g.state.minWord === 3);
     check(`Fifty Cent ${entry}: tarayıcı hatası yok`, !p.errors.length, p.errors.slice(0, 2).join(" | "));
     await p.context().close();
   }
@@ -474,8 +474,8 @@ for (const tb of TABLES) {
         if (!(await p.locator(".group-chip").count())) { await p.locator(".hub-right button.primary, .hub-right .resume").first().tap().catch(() => {}); await W(p, 1200); }
         const chip = (await p.locator(".group-chip").allInnerTexts()).join(" ");
         const ok = (await p.locator(".group-chip.ok").count()) === 1;
-        // İki harfli kelimeler bütün masalarda geçerli (kullanıcı isteği)
-        const want = value !== null;
+        // İki harfli kelimeler Çayhane ve Çarli'de geçerli; Fifty Cent ve Sosyete'de en az 3 harf (kullanıcı isteği)
+        const want = value !== null && !(word.length === 2 && /^(Fifty Cent|Sosyete)/.test(tb.name));
         check(`${tb.name}: ${word} (${word.length} harf) ${want ? "geçerli" : "geçersiz"}`, ok === want && (!want || chip.includes(String(value))), chip);
       }
     }
