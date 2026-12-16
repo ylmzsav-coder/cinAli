@@ -206,7 +206,7 @@ function StatsDetail({ s }: { s: PlayerStats }) {
 }
 
 /** Sizin profil kartınız: fotoğraf, başarı yüzdesi, özet ve ayrıntılı istatistikler. */
-export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onShop }: { name: string; onClose: () => void; onJoin?: (code: string) => void; onFriendGame?: (f: FriendStatus, game: GameRequestGame) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void }) {
+export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onShop, onInvite }: { name: string; onClose: () => void; onJoin?: (code: string) => void; onFriendGame?: (f: FriendStatus, game: GameRequestGame) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void; onInvite?: () => void }) {
   // Oyun masasından açılınca ayarlar doğrudan kaydedilir ve uygulamaya olayla bildirilir
   const [localSettings, setLocalSettings] = useState<Settings>(() => settingsProp ?? loadSettings());
   const settings = settingsProp ?? (standalone ? localSettings : undefined);
@@ -249,7 +249,11 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
           <StatsDetail s={s} />
         ) : (
           <div className="profile-summary">
-            {(() => { const me = myRate(); return <RateCard rate={me.rate} won={me.won} played={me.played} />; })()}
+            {/* Sol sütun: başarı oranı kartı, altında "Arkadaşını davet et" (ana menüden buraya taşındı) */}
+            <div className="profile-left">
+              {(() => { const me = myRate(); return <RateCard rate={me.rate} won={me.won} played={me.played} />; })()}
+              {onInvite && <button type="button" className="leader-btn leader-invite profile-invite" onClick={() => { onClose(); onInvite(); }}>🎁 {t("refBtn")}</button>}
+            </div>
             <TotalChips value={myChipsWon()} />
             <ProfileGifts />
             <div className="stats-row2">

@@ -234,7 +234,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="plus-chip">+</span>
             </button>
           </div>
-          <LeaderButtons onOpen={setLeaders} onInvite={() => setInviteOpen(true)} />
+          <LeaderButtons onOpen={setLeaders} />
           {/* Çip bitince: yükleme süresi "Başarı oranı en yüksekler" düğmesinin altında */}
           <div className="refill-slot">
               {refillAt !== null && (refillAt <= now ? (refillFailed && (
@@ -276,7 +276,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {duel1Terms && <ChatTermsModal room="duel1" onAccept={() => { setDuel1Terms(false); onDuel(); }} onClose={() => setDuel1Terms(false)} onRead={() => { setDuel1Terms(false); onTerms(); }} onPrivacy={() => { setDuel1Terms(false); onPrivacy(); }} onCommunity={() => { setDuel1Terms(false); onCommunity(); }} />}
           {duel2Terms && <ChatTermsModal room="duel2" onAccept={() => { setDuel2Terms(false); onDuel2(); }} onClose={() => setDuel2Terms(false)} onRead={() => { setDuel2Terms(false); onTerms(); }} onPrivacy={() => { setDuel2Terms(false); onPrivacy(); }} onCommunity={() => { setDuel2Terms(false); onCommunity(); }} />}
           {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
-          {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onJoin={onJoinInvite} onFriendGame={onFriendGame}
+          {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onInvite={() => setInviteOpen(true)} onJoin={onJoinInvite} onFriendGame={onFriendGame}
             settings={settings} onSettings={onSettings} onShop={onShop} />}
         </div>
         <div className="hub-right">
