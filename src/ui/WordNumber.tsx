@@ -199,15 +199,15 @@ function Breakdown({ word, share = false }: { word: string; share?: boolean }) {
 }
 
 const STEP = 600;
-/** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji, İstanbul mahalleleri, okyanuslar; deniz, balık, kanatlı, kara ve ülke listeleri kullanıcı isteğiyle kaldırıldı). Yeni grup buraya eklenir. */
+/** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji, okyanuslar, İstanbul mahalleleri; deniz, balık, kanatlı, kara ve ülke listeleri kullanıcı isteğiyle kaldırıldı). Yeni grup buraya eklenir. */
 const EXTRA_GROUPS = [
   { cls: "wordnum-energy", noteCls: "wordnum-energy-note", icon: "⚡", title: "wordNumGroupEnergy", words: ENERGY_WORDS, note: "wordNumEnergyNote" },
+  // Okyanuslar: iki 16'lı (kök 7), iki 17'li (kök 8); sayı az olduğu için tek tabloda, enerji üçlüsünün hemen altında
+  { cls: "wordnum-ocean-table", noteCls: "", icon: "🌊", title: "wordNumOceanTitle", words: [...OCEAN16_WORDS, ...OCEAN17_WORDS], note: "",
+    parts: [{ icon: "7️⃣", label: "wordNumOcean16", words: OCEAN16_WORDS }, { icon: "8️⃣", label: "wordNumOcean17", words: OCEAN17_WORDS }] },
   // İstanbul mahalleleri: 34 tane 7'li, 34 tane 8'li (İstanbul plakası 34)
   { cls: "wordnum-mah-table", noteCls: "", icon: "🏘️", title: "wordNumMahTitle", words: [...MAH16_WORDS, ...MAH17_WORDS], note: "",
     parts: [{ icon: "7️⃣", label: "wordNumMah16", words: MAH16_WORDS }, { icon: "8️⃣", label: "wordNumMah17", words: MAH17_WORDS }] },
-  // Okyanuslar: iki 16'lı (kök 7), iki 17'li (kök 8); sayı az olduğu için tek tabloda, en altta
-  { cls: "wordnum-ocean-table", noteCls: "", icon: "🌊", title: "wordNumOceanTitle", words: [...OCEAN16_WORDS, ...OCEAN17_WORDS], note: "",
-    parts: [{ icon: "7️⃣", label: "wordNumOcean16", words: OCEAN16_WORDS }, { icon: "8️⃣", label: "wordNumOcean17", words: OCEAN17_WORDS }] },
 ] as { cls: string; noteCls: string; icon: string; title: StringKey; words: string[]; note: StringKey | ""; parts?: { icon: string; label: StringKey; words: string[] }[] }[];
 /** Bazı kelimelerin yanında gösterilen küçük resim (emoji). */
 const WORD_EMOJI: Record<string, string> = { MELEK: "🕊️" };
