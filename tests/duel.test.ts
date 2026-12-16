@@ -186,6 +186,15 @@ describe("Word 101", () => {
     expect(() => duelExtend(dict, t, t.table[0].id, "end", { tileIds: [t.players[t.current].rack[0].id] })).toThrow();
   });
 
+  it("Masa 2: iki harfli kelime geçersiz (en az 3 harf); Masa 1'de geçerli", async () => {
+    const { duelTable } = await import("../src/economy/tables");
+    expect(duelTable(100)?.minWord).toBeUndefined();
+    for (const e of [100, 1000, 10000]) expect(duelTable(e, true)?.minWord).toBe(3);
+    const s = withRack(newDuel(["A", "B"], [false, true], 9, duelTable(100, true)?.minWord), ["E", "V"]);
+    expect(s.minWord).toBe(3);
+    expect(() => duelOpen(dict, s, [{ tileIds: s.players[s.current].rack.slice(0, 2).map((t) => t.id) }])).toThrow();
+  });
+
   it("el açma: ilk açışta en az 101 puan; açmayan işlek yapamaz", () => {
     const s = newDuel(["A", "B"], [false, true], 17);
     expect(s.openNeed).toBe(DUEL_OPEN_NEED);

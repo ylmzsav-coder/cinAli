@@ -258,7 +258,7 @@ export function App() {
     }
     setGameLang(s.gameLang);
     const bots = botNames();
-    const g = newDuel([s.name || t("defaultName"), opp || bots[Math.floor(Math.random() * bots.length)]], [false, true], Date.now() % 1_000_000);
+    const g = newDuel([s.name || t("defaultName"), opp || bots[Math.floor(Math.random() * bots.length)]], [false, true], Date.now() % 1_000_000, duelTable(stake.entry, second)?.minWord);
     const next: SavedGame = { version: 2, state: g, settings: { ...s, turnSeconds: 0, level: duelTable(stake.entry, second)?.level ?? (second ? "usta" : "orta") }, entry: stake.entry, prize: stake.prize, ...(second ? { duel2: true } : {}) };
     setSaved(next);
     saveGame(next);

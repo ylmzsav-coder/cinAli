@@ -558,7 +558,7 @@ for (const tb of TABLES) {
     // Kelimelerin Kök Değeri: kalem hareketleri toplanır, rakamları tek basamağa iner; uzay tablosu altı kelime, hepsi 16 → 7
     {
       const h = await fresh(browser, "Pixel 7 landscape");
-      await h.locator(".wordnum-hub").tap(); await W(h, 300);
+      await h.locator(".wordnum-hub:not(.practice-hub)").tap(); await W(h, 300);
       // Paylaş: uzay, ışık ve enerji listeleri (hesaplarıyla) ve oyunun bağlantısı paylaşılır
       await h.evaluate(() => { navigator.share = async (d) => { window.__shared = d.text; }; });
       await h.locator(".wordnum-share-btn").tap(); await W(h, 300);

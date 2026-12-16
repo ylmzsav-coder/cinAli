@@ -139,9 +139,9 @@ const okey: OnlineGame = {
 
 // ---- Word 101 (iki kişilik puan oyunu) -------------------------------------
 const w101: OnlineGame = {
-  create(seats, _cfg, seed, lang) {
+  create(seats, cfg, seed, lang) {
     setGameLang(lang);
-    return newDuel([seats[0].name, seats[1].name], [seats[0].bot, seats[1].bot], seed);
+    return newDuel([seats[0].name, seats[1].name], [seats[0].bot, seats[1].bot], seed, cfg.minWord);
   },
   runBots(state: GameState, cfg) {
     setGameLang(state.lang);

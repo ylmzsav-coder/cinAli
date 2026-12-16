@@ -63,8 +63,9 @@ export function createDuelTileSet(): Tile[] {
 }
 
 /** Yeni düello: düello destesi karılır, herkese 19 taş; ilk başlayan da önce taş çeker. */
-export function newDuel(names: [string, string], bots: [boolean, boolean], seed: number): GameState {
-  const s = newGame(names, bots, 1, seed, DUEL_MIN_WORD, DUEL_OPEN_NEED);
+export function newDuel(names: [string, string], bots: [boolean, boolean], seed: number, minWord = DUEL_MIN_WORD): GameState {
+  // En kısa kelime: Masa 1'de 2 harf; Masa 2'de 3 harf (masa ayarından gelir)
+  const s = newGame(names, bots, 1, seed, minWord, DUEL_OPEN_NEED);
   const tiles = shuffle(createDuelTileSet(), makeRng(seed * 1000 + 77));
   s.players.forEach((p) => (p.rack = tiles.splice(0, DUEL_DEAL)));
   s.deck = tiles;
