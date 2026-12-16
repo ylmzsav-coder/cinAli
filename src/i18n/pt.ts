@@ -186,7 +186,7 @@ const pt: Messages = {
   wordNumShareIntro: "Somam-se os traços de cada letra maiúscula e o resultado é reduzido a um único algarismo.",
   wordNumShareCta: "Descubra você também o número do destino do seu nome:",
   wordNumRoot: "Valor raiz",
-  wordNumSpace: "Espaço e luz: 18 palavras, todas 7",
+  wordNumSpace: "Espaço e luz: 19 palavras, todas 7",
   wordNumGroupSpace: "As seis do espaço: todas 16",
   wordNumGroupLight: "As doze da luz: valor raiz 7",
   wordNumGroupEnergy: "O trio da energia: todas 17, valor raiz 8",

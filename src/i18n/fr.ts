@@ -186,7 +186,7 @@ const fr: Messages = {
   wordNumShareIntro: "On additionne les traits de chaque lettre majuscule et on réduit le résultat à un seul chiffre.",
   wordNumShareCta: "Découvre toi aussi le nombre du destin de ton prénom :",
   wordNumRoot: "Valeur racine",
-  wordNumSpace: "Espace et lumière : 18 mots, tous 7",
+  wordNumSpace: "Espace et lumière : 19 mots, tous 7",
   wordNumGroupSpace: "Les six de l’espace : tous 16",
   wordNumGroupLight: "Les douze de la lumière : valeur racine 7",
   wordNumGroupEnergy: "Le trio de l’énergie : tous 17, valeur racine 8",

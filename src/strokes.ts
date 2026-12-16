@@ -31,6 +31,8 @@ export function wordNumber(word: string) {
 
 /** Uzayla ilgili altı kelime: hepsi 16 hareket, sayısı 7. */
 export const SPACE_WORDS = ["ZAMAN", "GALAKSİ", "GÜNEŞ", "DÜNYA", "EVREN", "KAİNAT"];
+/** Uzay altılısının altında ayrı satır: KARA DELİK (3+3+3+3+2+4+2+2+3 = 25 → 7); altılının "hepsi 16" özelliği korunur. */
+export const SPACE_EXTRA_WORDS = ["KARA DELİK"];
 
 /** Enerji üçlüsü: üçü de 17 hareket, kök değeri 8 (birbiriyle ilgili üç kelimede aynı kök: 81'de 1 ihtimal). */
 export const ENERGY_WORDS = ["ŞİMŞEK", "YILDIRIM", "ENERJİ"];

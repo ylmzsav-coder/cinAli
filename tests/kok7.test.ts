@@ -1,10 +1,15 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
+import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
 
 describe("Kelimelerin Kök Değeri", () => {
   it("uzay altılısı: hepsi 16 hareket, kök değeri 7", () => {
     for (const w of SPACE_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
+  });
+  it("KARA DELİK: 3+3+3+3+2+4+2+2+3 = 25, kök değeri 7 (altılının altında ayrı satır)", () => {
+    expect(SPACE_EXTRA_WORDS).toEqual(["KARA DELİK"]);
+    const r = wordNumber("KARA DELİK");
+    expect([r.parts, r.total, r.root]).toEqual([[3, 3, 3, 3, 2, 4, 2, 2, 3], 25, 7]);
   });
   it("ışık 12'lisi: hepsinin kök değeri 7; uzayla birlikte 18 kelime (GÜNEŞ yalnızca uzayda)", () => {
     expect(LIGHT_WORDS.length).toBe(12);

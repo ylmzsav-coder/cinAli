@@ -186,7 +186,7 @@ const de: Messages = {
   wordNumShareIntro: "Die Stiftstriche jedes Großbuchstabens werden addiert und das Ergebnis auf eine Ziffer reduziert.",
   wordNumShareCta: "Finde auch die Schicksalszahl deines Namens:",
   wordNumRoot: "Wurzelwert",
-  wordNumSpace: "Weltraum und Licht: 18 Wörter, alle 7",
+  wordNumSpace: "Weltraum und Licht: 19 Wörter, alle 7",
   wordNumGroupSpace: "Die Weltraum-Sechs: alle 16",
   wordNumGroupLight: "Die Licht-Zwölf: Wurzelwert 7",
   wordNumGroupEnergy: "Das Energie-Trio: alle 17, Wurzelwert 8",

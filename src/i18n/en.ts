@@ -186,7 +186,7 @@ const en: Messages = {
   wordNumShareIntro: "The pen strokes of each capital letter are added up and the result is reduced to a single digit.",
   wordNumShareCta: "Find your name’s destiny number too:",
   wordNumRoot: "Root value",
-  wordNumSpace: "Space and light: 18 words, all 7",
+  wordNumSpace: "Space and light: 19 words, all 7",
   wordNumGroupSpace: "The space six: all 16",
   wordNumGroupLight: "The light twelve: root value 7",
   wordNumGroupEnergy: "The energy three: all 17, root value 8",

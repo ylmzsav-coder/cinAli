@@ -187,7 +187,7 @@ const tr = {
   wordNumShareIntro: "Her harfin büyük harfle yazılışındaki kalem hareketleri toplanır, sonuç tek basamağa indirilir.",
   wordNumShareCta: "Sen de adının kader sayısını öğren:",
   wordNumRoot: "Kök değeri",
-  wordNumSpace: "Uzay ve ışık: 18 kelime, hepsi 7",
+  wordNumSpace: "Uzay ve ışık: 19 kelime, hepsi 7",
   wordNumGroupSpace: "Uzay altılısı: hepsi 16",
   wordNumGroupLight: "Işık 12'lisi: kök değeri 7",
   wordNumGroupEnergy: "Enerji üçlüsü: hepsi 17, kök değeri 8",

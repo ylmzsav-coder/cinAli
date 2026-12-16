@@ -3,7 +3,7 @@ import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
 import { Capacitor } from "@capacitor/core";
 import { Share } from "@capacitor/share";
-import { ENERGY_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, LIGHT_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
+import { ENERGY_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo, StrokeExtras } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
 import { shareCard, type CardData } from "./shareCard";
@@ -222,13 +222,14 @@ export function wordNumShareText(): string {
   const line = (w: string) => { const s = wordNumber(w); return `${w}${WORD_EMOJI[w] ? " " + WORD_EMOJI[w] : ""}: ${s.parts.join("+")} = ${s.total} → ${s.root}`; };
   const groups: [string, string[], string?][] = [
     [`🌌 ${t("wordNumGroupSpace")}`, SPACE_WORDS, t("wordNumSpaceNote")],
+    ["", SPACE_EXTRA_WORDS],
     [`💡 ${t("wordNumGroupLight")}`, LIGHT_WORDS],
     ...EXTRA_GROUPS.map((g) => [`${g.icon} ${t(g.title)}`, g.parts ? g.parts.flatMap((pt) => [`${pt.icon} ${t(pt.label, { n: pt.words.length })}`, ...pt.words]) : g.words, g.note ? t(g.note) : undefined] as [string, string[], string?]),
   ];
   return [
     `🔢 ${t("wordNumTitle")} — Word Uzay Okey`,
     t("wordNumShareIntro"),
-    ...groups.map(([h, ws, note]) => ["", h, ...ws.map((w) => (/^[A-ZÇĞİÖŞÜ]+$/.test(w) ? line(w) : w)), ...(note ? [note] : [])].join("\n")),
+    ...groups.map(([h, ws, note]) => [...(h ? ["", h] : []), ...ws.map((w) => (/^[A-ZÇĞİÖŞÜ]+( [A-ZÇĞİÖŞÜ]+)*$/.test(w) ? line(w) : w)), ...(note ? [note] : [])].join("\n")),
     "",
     `${t("wordNumShareCta")} ${SHARE_LINK}`,
   ].join("\n");
@@ -245,7 +246,7 @@ async function shareText(text: string): Promise<"shared" | "copied" | "cancel"> 
     return "cancel";
   }
 }
-const SPACE = new Set(SPACE_WORDS);
+const SPACE = new Set([...SPACE_WORDS, ...SPACE_EXTRA_WORDS]);
 /** Bütün yediler / sekizler listesinin başındaki renkli taşlar. */
 // En başta ayrı kutu yok: uzay altılısı, ışık 12'lisi ve enerji üçlüsü diğer kelimeler gibi
 // beyaz taşlarda, kendi harf sayısının grubunda yer alır (sözlükte olmasalar da listeye eklenir).
@@ -363,6 +364,15 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             }),
             // Uzay altılısının ihtimal notu: kendi grubunun hemen altında
             ...(g === "space" ? [<tr key="space-note" className="wordnum-note-row"><td colSpan={4} className="muted small wordnum-space-note">{t("wordNumSpaceNote")}</td></tr>] : []),
+            // KARA DELİK: altılının altında ayrı satır (toplamı 25, kök değeri yine 7)
+            ...(g === "space" ? SPACE_EXTRA_WORDS.map((w) => {
+              const s = wordNumber(w);
+              return (
+                <tr key={`space-extra-${w}`} className="wordnum-space-extra" onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
+                  <td><b>{w}</b></td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
+                </tr>
+              );
+            }) : []),
           ])}
         </tbody>
       </table>

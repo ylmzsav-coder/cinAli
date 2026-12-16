@@ -186,7 +186,7 @@ const it: Messages = {
   wordNumShareIntro: "Si sommano i tratti di ogni lettera maiuscola e il risultato si riduce a una sola cifra.",
   wordNumShareCta: "Scopri anche tu il numero del destino del tuo nome:",
   wordNumRoot: "Valore radice",
-  wordNumSpace: "Spazio e luce: 18 parole, tutte 7",
+  wordNumSpace: "Spazio e luce: 19 parole, tutte 7",
   wordNumGroupSpace: "Le sei dello spazio: tutte 16",
   wordNumGroupLight: "Le dodici della luce: valore radice 7",
   wordNumGroupEnergy: "Il trio dell’energia: tutte 17, valore radice 8",
