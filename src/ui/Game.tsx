@@ -891,7 +891,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   // Her oyunda yalnızca bir kez (sayfa yenilense de hatırlanır)
   /** TAŞ DİZ (Çayhane ve Word 101 Masa 1) yalnızca 3 harfli kelimeleri dizer */
   const ARRANGE_LEN = 3;
-  /** TAŞ DİZ olan masalar: Çayhane 25/50, Çarli (100/500/1000) ve Fifty Cent (100/1000/5000), arkadaş odaları dahil */
+  /** TAŞ DİZ olan masalar: Çayhane 25/50, Çarli (100/500/1000) ve Fifty Cent (100/1000/5000), arkadaş odaları dahil; ayrıca Pratik (çipsiz) masa */
   const ARRANGE_TABLES = /^(caylak(ozel)?(25|50)|carli(ozel)?\d*|ozel2[ub]?)$/;
   /** En çok per sayısı: bütün masalarda 3 (9 taş), Word 101 Masa 1 dahil */
   const ARRANGE_MAX_WORDS = 3;
@@ -1431,7 +1431,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               </span>
             )}
             {/* Solda: TAŞ DİZ düğmesi Çayhane 25 ve 50'de, Çarli'de, Fifty Cent'te ve Word 101 Masa 1'in 100'lük masasında (Çayhane 100, Sosyete ve Masa 2'de yok) */}
-            {(duel ? duelArrange : !openNeedOf(state) && ARRANGE_TABLES.test(tableId ?? "")) && !handOver && (
+            {(duel ? duelArrange : !openNeedOf(state) && (ARRANGE_TABLES.test(tableId ?? "") || (!tableId && !remote))) && !handOver && (
               <button type="button" className={`rack-arrange ${arranged ? "used" : ""}`} onClick={arrangeTiles} disabled={arranged}
                 aria-label={t(arranged ? "arrangeUsed" : "arrangeTilesAria")} title={t(arranged ? "arrangeUsed" : "arrangeTilesAria")}>
                 <span>{t("arrangeTop")}</span>
