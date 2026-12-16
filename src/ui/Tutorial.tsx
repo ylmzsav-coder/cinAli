@@ -8,13 +8,17 @@ import { t } from "../i18n";
 
 const SEEN_KEY = "wordokey.tutorialSeen";
 const FORCE_KEY = "wordokey.tutorialForce";
+/** Pratik (çipsiz) masaya ilk girişte, başka masada görülmüş olsa da eğitim bir kez daha gösterilir. */
+const PRACTICE_SEEN_KEY = "wordokey.tutorialPracticeSeen";
+let seenKeys = [SEEN_KEY];
 
-/** Eğitim gösterilsin mi: ilk oyunda bir kez (otomatik testlerde gösterilmez). */
-export function shouldShowTutorial(): boolean {
+/** Eğitim gösterilsin mi: ilk oyunda ve Pratik masasına ilk girişte bir kez (otomatik testlerde gösterilmez). */
+export function shouldShowTutorial(practice = false): boolean {
   try {
+    seenKeys = practice ? [SEEN_KEY, PRACTICE_SEEN_KEY] : [SEEN_KEY];
     if (localStorage.getItem(FORCE_KEY)) return true;
     if (typeof navigator !== "undefined" && navigator.webdriver) return false;
-    return !localStorage.getItem(SEEN_KEY);
+    return !localStorage.getItem(practice ? PRACTICE_SEEN_KEY : SEEN_KEY);
   } catch {
     return false;
   }
@@ -22,7 +26,7 @@ export function shouldShowTutorial(): boolean {
 
 function markSeen() {
   try {
-    localStorage.setItem(SEEN_KEY, "1");
+    for (const k of seenKeys) localStorage.setItem(k, "1");
     localStorage.removeItem(FORCE_KEY);
   } catch {
     /* depolama kapalı */

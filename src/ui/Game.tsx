@@ -227,7 +227,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     oppDiscardsRef.current = oppDiscards;
   }, [oppDiscards]); // eslint-disable-line react-hooks/exhaustive-deps
   /** İlk oyun eğitimi (yalnızca bilgisayara karşı): açıkken süre ve bilgisayar oyuncuları bekler. */
-  const [tutorial, setTutorial] = useState(() => !remote && !state.duel && shouldShowTutorial());
+  const [tutorial, setTutorial] = useState(() => !remote && !state.duel && shouldShowTutorial(!tableId));
   /** Word 101: taş çekme/atma/işleme yok; Eli Aç, Değiştir ve Pas. */
   const duel = !!state.duel;
 
