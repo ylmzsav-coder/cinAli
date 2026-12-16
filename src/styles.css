@@ -3069,3 +3069,10 @@ button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: no
 .exit-square .exit-ico { width: clamp(38px, 10.5vh, 56px); height: clamp(38px, 10.5vh, 56px); filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5)); transition: transform 0.1s; }
 .exit-square:active .exit-ico { transform: scale(0.92); }
 .okey .exit-square .exit-ico { width: clamp(40px, 12.5vh, 60px); height: clamp(40px, 12.5vh, 60px); }
+/* En alt sıra ikiye bölündü: solda Pratik (çipsiz), sağda Kelimelerin Kök Değeri */
+.hub .hub-row.hub-wordnum-row.hub-wordnum-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+.hub .hub-wordnum-row.hub-wordnum-split .wordnum-hub { white-space: normal; overflow: hidden; line-height: 1.08; padding: 2px 6px; font-size: clamp(0.8rem, 1.75vw, 1.12rem) !important; display: flex; align-items: center; justify-content: center; gap: 0.3em; text-align: center; }
+.hub .hub-wordnum-row .practice-hub { background: linear-gradient(#2e7d32, #1b5e20 55%, #0d3d12) !important; border-color: rgba(165, 214, 167, 0.5); }
+/* Pratik odası: düello odasıyla aynı masa; tek düğme ortada */
+.practice-lobby .lobby-info .two-choices { grid-template-columns: minmax(0, 420px); justify-content: center; }
+.practice-lobby .practice-note { margin: 4px 0 0; font-size: 0.82rem; color: #e8f5e9; text-align: center; line-height: 1.3; }

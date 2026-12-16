@@ -14,7 +14,7 @@ import { loadDictionary } from "./online/dicts";
 import { botNames, setUiLang, t } from "./i18n";
 import { SavedGame, Settings, isDuel2, loadGame, loadParkedDuels, loadSettings, parkDuel, saveGame, unparkDuel, saveSettings } from "./storage";
 import { Game } from "./ui/Game";
-import { DuelSetup, Hub } from "./ui/Menu";
+import { DuelSetup, Hub, Practice } from "./ui/Menu";
 import { Uzay } from "./ui/Uzay";
 import { Cifte } from "./ui/Cifte";
 import { newDuel } from "./game/duel";
@@ -37,7 +37,7 @@ import { startHeartbeat } from "./online/social";
 import { Shop } from "./ui/Shop";
 import { Tables } from "./ui/Tables";
 
-type Screen = "hub" | "duel" | "duel2" | "uzay" | "cifte" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
+type Screen = "hub" | "practice" | "duel" | "duel2" | "uzay" | "cifte" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
 
 const paidGames = new Set<number>();
 
@@ -135,11 +135,6 @@ export function App() {
       saveGame(null);
       return null;
     }
-    // Kaldırılan Pratik (çipsiz) masada kalmış oyun silinir
-    if (g && !g.tableId && !g.state.duel) {
-      saveGame(null);
-      return null;
-    }
     const tb = tableById(g?.tableId);
     if (g && tb && g.state.phase !== "gameOver" && g.state.players.length !== (tb.players ?? PLAYERS_PER_TABLE)) {
       wallet.add(g.entry ?? tb.entry, "iade", tb.id);
@@ -226,23 +221,22 @@ export function App() {
     });
   }, []);
 
-  const startGame = (s: Settings, table: TableConfig) => {
+  const startGame = (s: Settings, table?: TableConfig) => {
     if (saved?.state.duel && saved.state.phase !== "gameOver") parkDuel(saved);
     setGameLang(s.gameLang);
-    // Masanın oyuncu sayısı (belirtilmemişse 4: Çayhane, Sosyete)
-    const size = table.players ?? PLAYERS_PER_TABLE;
+    // Pratik (çipsiz) iki kişilik; çipli masalarda masanın oyuncu sayısı (belirtilmemişse 4: Çayhane, Sosyete)
+    const size = table ? table.players ?? PLAYERS_PER_TABLE : 2;
     const bots = botNames();
     const names = [s.name || t("defaultName"), ...bots].slice(0, size);
     // Oyun tek el: taşlarını ilk bitiren olunca oyun biter
-    const hands = table.hands ?? GAME_HANDS;
-    const g = newGame(names, names.map((_, i) => i > 0), hands, Date.now() % 1_000_000, table.minWord, table.openNeed);
+    const hands = table?.hands ?? GAME_HANDS;
+    const g = newGame(names, names.map((_, i) => i > 0), hands, Date.now() % 1_000_000, table?.minWord, table?.openNeed);
     const next: SavedGame = {
       version: 2,
       state: g,
-      settings: { ...s, level: table.level, turnSeconds: turnSecondsFor(table) },
-      tableId: table.id,
-      entry: table.entry,
-      prize: winnerPrize(table),
+      settings: { ...s, level: table?.level ?? s.level, turnSeconds: table ? turnSecondsFor(table) : TABLE_TURN_SECONDS },
+      tableId: table?.id,
+      ...(table ? { entry: table.entry, prize: winnerPrize(table) } : {}),
     };
     setSaved(next);
     saveGame(next);
@@ -382,7 +376,8 @@ export function App() {
     setSaved(null);
     saveGame(null);
     if (prev.state.duel) return startDuel(prev.settings, prev.state.players[1]?.name, prev.entry, isDuel2(prev));
-    if (!tb) return setScreen("hub");
+    // Pratik (çipsiz) masada yeni Pratik oyunu
+    if (!tb) return startGame(prev.settings);
     if (blockedByRate(tb)) return setScreen("hub");
     if (!wallet.spend(tb.entry, "masa-giris", tb.id)) {
       setShopNotice(t("needChipsTable", { table: t(`table_${tb.id}` as "table_caylak"), need: tb.entry.toLocaleString(), have: wallet.snapshot.balance.toLocaleString() }));
@@ -589,6 +584,17 @@ export function App() {
           onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined}
         />
       );
+    case "practice":
+      return (
+        <Practice
+          settings={settings}
+          onBack={() => setScreen("hub")}
+          onStart={(s) => {
+            changeSettings(s);
+            startGame(s);
+          }}
+        />
+      );
     case "duel2":
       return (
         <DuelSetup
@@ -682,6 +688,7 @@ export function App() {
       onShop={() => { setShopBack("hub"); setScreen("shop"); }}
       onRules={() => setScreen("rules")}
       onWordNum={() => setScreen("wordnum")}
+      onPractice={() => setScreen("practice")}
       onTerms={() => setScreen("terms")}
       onPrivacy={() => setScreen("privacy")}
       onCommunity={() => setScreen("community")}

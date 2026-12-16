@@ -227,7 +227,7 @@ for (const tb of TABLES) {
   {
     // Oran %90 (10 oyunda 9): masaya oturur, 1.000 çip giriş alınır
     const p = await fresh(browser, "Pixel 7 landscape", { balance: 20000 });
-    check("Pratik (çipsiz) düğmesi kaldırıldı; yerinde Word 101 Masa 2", (await p.locator(".practice-hub").count()) === 0 && (await p.locator(".duel2-hub").count()) === 1);
+    check("Pratik (çipsiz) düğmesi Kök Değeri ile aynı sırada; Word 101 Masa 2 duruyor", (await p.locator(".hub-wordnum-split .practice-hub").count()) === 1 && (await p.locator(".duel2-hub").count()) === 1);
     const sub = (await p.locator(".duel2-hub").innerText()).replace(/\s+/g, " ");
     check("Word 101 Masa 2 düğmesi: üstte Word 101, altında Masa 2; mikrofon altında küçük %50 etiketi, 2 kişilik etiketi yok, giriş 100 – 10.000", /W ?O ?R ?D ?1 ?0 ?1 ?(%50 )?Masa 2/.test(sub.replace(/\s+/g, " ")) && !/Düello/.test(sub) && (await p.locator(".duel2-hub .duel2-rate").innerText()) === "%50" && !/Başarı oranı/.test(sub) && !/2 (kişilik|KİŞİLİK)/.test(sub) && /Giriş\D*100\D+10\.000/.test(sub), sub);
     await p.locator(".duel2-hub").tap(); await W(p, 400);

@@ -64,6 +64,8 @@ interface HubProps {
   onShop: () => void;
   onRules: () => void;
   onWordNum?: () => void;
+  /** Pratik (çipsiz) eğitim masası */
+  onPractice?: () => void;
   onTerms: () => void;
   onPrivacy: () => void;
   onCommunity: () => void;
@@ -75,7 +77,7 @@ interface HubProps {
   onFriendGame?: (f: FriendStatus, game: GameRequestGame) => void;
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onPractice, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -406,10 +408,11 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
             <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-side cift-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="cift-over">Uzay</span><span className="cift-line"><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></span></button>
           </div>
-          {/* Kelimelerin Kök Değeri: en altta, Mağaza'nın altında, tam genişlikte */}
-          {onWordNum && (
-            <div className="hub-row hub-wordnum-row">
-              <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>
+          {/* En alt sıra: solda Pratik (çipsiz eğitim masası), sağda Kelimelerin Kök Değeri */}
+          {(onWordNum || onPractice) && (
+            <div className={`hub-row hub-wordnum-row${onPractice && onWordNum ? " hub-wordnum-split" : ""}`}>
+              {onPractice && <button type="button" className="big wordnum-hub practice-hub" onClick={onPractice}><span aria-hidden>🎓</span> {t("practice")}</button>}
+              {onWordNum && <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>}
             </div>
           )}
         </div>
@@ -468,6 +471,36 @@ export const COPYRIGHT_YEAR = "2026";
 
 export function Logo() {
   return <BrandLogo size="lg" />;
+}
+
+/**
+ * Pratik odası: düello odası gibi masa görünümü (yeşil çuha, Masadan ayrıl, oyuncu).
+ * Çipsiz, iki kişilik, yalnızca bilgisayara karşı; rakip seviyesi "Orta". Başarı oranına işlenmez.
+ */
+export function Practice({ settings, onStart, onBack }: { settings: Settings; onStart: (s: Settings) => void; onBack: () => void }) {
+  const name = settings.name || t("defaultName");
+  return (
+    <div className="lobby ozel-lobby duel-lobby practice-lobby">
+      <div className="lobby-felt">
+        <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
+        <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>🎓</span></span> {t("practiceTitle")} · {t("duelTwoPlayers")}</div>
+        <div className="lobby-me">
+          <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
+          <span>{name}</span>
+        </div>
+        <div className="lobby-panel">
+          <div className="lobby-info">
+            <div className="room-single duel-single">{t("practiceFree")} · {t("opponentLevel")}: {t("level_orta")}</div>
+            <div className="two-choices">
+              <button type="button" className="duel-bot practice-start" onClick={() => onStart({ ...settings, level: "orta", speed: "normal" })}>🤖 {t("tpBot")}</button>
+            </div>
+            <p className="practice-note">{t("practiceDesc")}</p>
+            <LobbyRulesLink />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
 }
 
 const DUEL_INTRO_KEY = "wordokey.duelIntroHide";
