@@ -461,6 +461,15 @@ for (const tb of TABLES) {
     await p.waitForFunction(() => document.querySelectorAll(".feed-post").length === 2, null, { timeout: 8000 }).catch(() => {});
     const card = await p.locator(".feed-post").first().locator("img.feed-img").evaluate((i) => new Promise((ok) => (i.complete ? ok([i.naturalWidth, i.naturalHeight]) : (i.onload = () => ok([i.naturalWidth, i.naturalHeight]))))).catch(() => [0, 0]);
     check("Kart paylaş: başarı tablosunun resmi yazıyla birlikte paylaşılır", (await p.locator(".feed-post").count()) === 2 && card[0] > 500 && card[1] > card[0] && (await p.locator(".feed-post").first().innerText()).includes("Başarı tablom"), JSON.stringify(card));
+    {
+      // Paylaşım sonrası: "Paylaşıldı" bildirimi, yeni paylaşım parlar ve ekranda görünür (oraya kaydırılır)
+      const nt = (await p.locator(".feed-note").innerText().catch(() => "")) || "";
+      await W(p, 900);
+      const vis = await p.locator(".feed-post").first().evaluate((el) => { const r = el.getBoundingClientRect(); return { cls: el.classList.contains("feed-post-new"), top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight }; });
+      check("paylaşım sonrası 'Paylaşıldı' bildirimi; yeni paylaşım parlar ve ekranda görünür", /Paylaşıldı/.test(nt) && vis.cls && vis.top < vis.h && vis.bottom > 0, `${nt} ${JSON.stringify(vis)}`);
+      await W(p, 3200);
+      check("'Paylaşıldı' bildirimi kendiliğinden kapanır", (await p.locator(".feed-note").count()) === 0);
+    }
     // Akıştaki resme dokununca tam ekran açılır; çift dokunuşla büyür, ✕ ile kapanır
     await p.locator(".feed-post").first().locator("img.feed-img").tap(); await W(p, 200);
     const opened = (await p.locator(".img-viewer img").count()) === 1;

@@ -28,6 +28,7 @@ import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "../economy/tables
 import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type VideoDraft } from "../video";
 import { tierName } from "./RateRing";
 import { ImageViewer } from "./ImageViewer";
+import { postedSound } from "../feedback";
 
 /** Paylaşım ve yorum sahibine yapılan işler: oyun isteği, sayfasını açma, sahiplik. */
 interface Ctx {
@@ -40,6 +41,8 @@ interface Ctx {
   follows: (a: FeedAuthor, kind: FollowKind) => void;
   note: (s: string) => void;
   reload: () => void;
+  /** Paylaşım yapıldı: ses, "Paylaşıldı" bildirimi, akış yenilenir ve yeni paylaşıma kaydırılır. */
+  posted: () => void;
 }
 
 const KIND_ICON: Record<PostKind, string> = { text: "✍️", duel: "⚔️", moment: "🏆", personal: "💬" };
@@ -408,7 +411,7 @@ function Composer({ ctx, draft, followers }: { ctx: Ctx; draft?: { kind: PostKin
     try {
       await ctx.api.post(kind, ctx.me, text, video ? { video } : { image }, (pct) => setUpload(pct));
       setText(""); setImage(undefined); setVideo(null); setErr(null); setKind("text");
-      ctx.reload();
+      ctx.posted();
     } catch (x) {
       setErr(failText(x));
     } finally {
@@ -425,7 +428,7 @@ function Composer({ ctx, draft, followers }: { ctx: Ctx; draft?: { kind: PostKin
       const card = await statsCardImage(ctx.me);
       await ctx.api.post("text", ctx.me, text, { image: card });
       setText(""); setImage(undefined); setVideo(null); setErr(null); setKind("text");
-      ctx.reload();
+      ctx.posted();
     } catch (x) {
       setErr(failText(x));
     } finally {
@@ -519,8 +522,11 @@ function fresh(a: FeedAuthor, ctx: Ctx): FeedAuthor {
   return ctx.mine(a) ? { ...a, photo: ctx.me.photo } : a;
 }
 
-function PostCard({ p: initial, ctx }: { p: FeedPost; ctx: Ctx }) {
+function PostCard({ p: initial, ctx, isNew = false }: { p: FeedPost; ctx: Ctx; isNew?: boolean }) {
   const [p, setP] = useState(initial);
+  // Yeni yapılan paylaşım: görünür olsun diye ona kaydırılır (parlama CSS'te)
+  const artRef = useRef<HTMLElement>(null);
+  useEffect(() => { if (isNew) artRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, [isNew]);
   const [zoom, setZoom] = useState(false);
   useEffect(() => setP(initial), [initial]);
   const [open, setOpen] = useState(false);
@@ -545,7 +551,7 @@ function PostCard({ p: initial, ctx }: { p: FeedPost; ctx: Ctx }) {
   };
   const count = p.commentCount ?? p.comments.length;
   return (
-    <article className={`feed-post feed-${p.kind}`}>
+    <article ref={artRef} className={`feed-post feed-${p.kind}${isNew ? " feed-post-new" : ""}`}>
       <AuthorLine a={fresh(p.author, ctx)} at={p.at} ctx={ctx}
         onDelete={mine ? () => { if (confirm(t("feedDeleteAsk"))) void run(() => ctx.api.remove(p.id)); } : undefined}
         onReport={!mine ? () => { if (confirm(t("feedReportAsk"))) void run(() => ctx.api.report(p.id), t("feedReported")); } : undefined} />
@@ -621,6 +627,9 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
   const [follow, setFollow] = useState<{ who: FeedAuthor; kind: FollowKind } | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
+  // Paylaşımdan sonra liste yenilenince yeni paylaşıma kaydırılır ve kısa süre parlatılır
+  const justPosted = useRef(false);
+  const [freshId, setFreshId] = useState<string | null>(null);
 
   const scope: FeedScope = view.tab === "player" ? { kind: "player", uid: view.a.uid ?? "" } : { kind: view.tab };
   const scopeKey = view.tab === "player" ? `p:${view.a.uid}` : view.tab;
@@ -635,6 +644,11 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
         setViews(page.views);
       }
       setLoadErr(null);
+      if (!before && justPosted.current && page.list[0]) {
+        justPosted.current = false;
+        setFreshId(page.list[0].id);
+        window.setTimeout(() => setFreshId(null), 2600);
+      }
     } catch (e) {
       setLoadErr(errorText(e));
       setPosts((cur) => cur ?? []);
@@ -658,6 +672,14 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
     api, me, mine,
     note: setNote,
     reload: () => setVer((v) => v + 1),
+    posted: () => {
+      if (settings.sound !== false) postedSound();
+      const msg = t("feedPosted");
+      setNote(msg);
+      window.setTimeout(() => setNote((n) => (n === msg ? null : n)), 3000);
+      justPosted.current = true;
+      setVer((v) => v + 1);
+    },
     ask: (a) => {
       if (mine(a)) return setNote(t("feedReqSelf"));
       if (!CLOUD || !onGame) return setNote(t("feedReqOffline"));
@@ -721,7 +743,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
           {loadErr && <p className="feed-err">{loadErr} <button type="button" className="link" onClick={() => void load()}>{t("retry")}</button></p>}
           {posts === null ? <p className="feed-empty muted">…</p>
             : posts.length === 0 ? <p className="feed-empty muted">{t(view.tab === "player" ? "feedEmptyPlayer" : "feedEmpty")}</p>
-            : posts.map((p) => <PostCard key={p.id} p={p} ctx={ctx} />)}
+            : posts.map((p) => <PostCard key={p.id} p={p} ctx={ctx} isNew={p.id === freshId} />)}
           {posts && more.more && <button type="button" className="feed-more" onClick={() => void load(more.next)}>{t("feedMore")}</button>}
         </div>
         {note && (

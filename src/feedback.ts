@@ -70,6 +70,34 @@ export function pop() {
   osc.stop(t0 + 0.2);
 }
 
+/**
+ * Paylaşım yapıldı sesi ("diririring"): hızla yükselen beş notalık parlak arpej ve sonunda kısa bir
+ * çınlama (yaklaşık 0,7 sn). Dosya gerekmez (Web Audio).
+ */
+export function postedSound() {
+  const a = audio();
+  if (!a) return;
+  const t0 = a.currentTime + 0.01;
+  const notes = [1046.5, 1318.5, 1568, 2093, 2637]; // Do6 Mi6 Sol6 Do7 Mi7
+  notes.forEach((f, i) => {
+    const t = t0 + i * 0.065;
+    const last = i === notes.length - 1;
+    const dur = last ? 0.45 : 0.14;
+    for (const [type, mul, vol] of [["triangle", 1, 0.16], ["sine", 2, 0.05]] as const) {
+      const osc = a.createOscillator();
+      const gain = a.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(f * mul, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain).connect(a.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.03);
+    }
+  });
+}
+
 /** Kısa titreşim; son saniyede daha güçlü. */
 export function buzz(final = false) {
   if (Capacitor.isNativePlatform()) {

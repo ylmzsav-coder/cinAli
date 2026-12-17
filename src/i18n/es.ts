@@ -1102,6 +1102,7 @@ const es: Messages = {
   feedErrLong: "Texto demasiado largo.",
   feedErrProfane: "Tu texto contiene insultos; no se publicó.",
   feedErrLink: "No se permiten enlaces.",
+  feedPosted: "✅ ¡Publicado! Tu publicación está arriba en tu muro.",
   feedErrContact: "No se pueden compartir números de teléfono, cuentas de redes sociales ni direcciones de correo.",
   feedErrImage: "No se pudo abrir la imagen.",
   feedErrFull: "Sin espacio; elimina publicaciones antiguas.",
