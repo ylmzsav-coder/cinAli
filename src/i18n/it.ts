@@ -1046,6 +1046,7 @@ const it: Messages = {
   feedTabAll: "Tutti",
   feedTabMine: "I miei post",
   feedOfflineAll: "I post degli altri giocatori appariranno qui all'apertura della bacheca online; per ora solo i tuoi.",
+  feedHeroAll: "Feed principale · Esplora",
   feedEmptyPlayer: "Questo giocatore non ha post.",
   feedMore: "Mostra altri",
   feedReport: "Segnala",

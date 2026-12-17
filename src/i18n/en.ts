@@ -1046,6 +1046,7 @@ const en: Messages = {
   feedTabAll: "Everyone",
   feedTabMine: "My posts",
   feedOfflineAll: "Other players' posts will appear here once the online feed opens; for now only yours are shown.",
+  feedHeroAll: "Main Feed · Explore",
   feedEmptyPlayer: "This player has no posts.",
   feedMore: "Show more",
   feedReport: "Report",

@@ -512,6 +512,12 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
               <PlayerHeader a={view.a} ctx={ctx} followers={followers} />
             </>
           )}
+          {view.tab === "all" && (
+            <header className="feed-hero">
+              <div className="feed-hero-brand">WORD UZAY OKEY</div>
+              <div className="feed-hero-title">🌍 {t("feedHeroAll").toLocaleUpperCase(uiLocale())}</div>
+            </header>
+          )}
           {view.tab === "mine" && <MeHeader me={me} ctx={ctx} followers={followers} />}
           {!CLOUD && view.tab !== "player" && <p className="feed-offline muted small">🔒 {t(view.tab === "all" ? "feedOfflineAll" : "feedOffline")}</p>}
           {/* Paylaşım yalnızca Akış (kendi sayfam) üzerinden; Ana akışta yalnızca paylaşımlar */}

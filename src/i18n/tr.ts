@@ -1053,6 +1053,7 @@ const tr = {
   feedTabAll: "Ana akış",
   feedTabMine: "Paylaşımlarım",
   feedOfflineAll: "Diğer oyuncuların paylaşımları çevrimiçi akış açılınca burada görünecek; şimdilik yalnızca seninkiler var.",
+  feedHeroAll: "Ana Akış · Keşfet",
   feedEmptyPlayer: "Bu oyuncunun paylaşımı yok.",
   feedMore: "Daha fazla göster",
   feedReport: "Şikâyet et",

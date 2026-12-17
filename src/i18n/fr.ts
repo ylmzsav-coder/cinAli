@@ -1046,6 +1046,7 @@ const fr: Messages = {
   feedTabAll: "Tous",
   feedTabMine: "Mes publications",
   feedOfflineAll: "Les publications des autres joueurs apparaîtront ici à l'ouverture du fil en ligne ; pour l'instant seulement les tiennes.",
+  feedHeroAll: "Fil principal · Découvrir",
   feedEmptyPlayer: "Ce joueur n'a aucune publication.",
   feedMore: "Afficher plus",
   feedReport: "Signaler",
