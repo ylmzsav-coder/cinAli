@@ -3160,3 +3160,4 @@ button.feed-author-name { background: none; border: none; box-shadow: none; padd
 /* Ana ekran: Akış ve Ana akış yan yana */
 .hub-feed-row { display: grid; grid-template-columns: 1fr 1fr; gap: inherit; }
 .hub-leaders .leader-feed-all { background: linear-gradient(#26a69a, #00796b); }
+.photo-sheet-busy { margin: 4px 0; text-align: center; font-weight: 700; }

@@ -14,7 +14,7 @@ import { cloudFeed, reportPhoto } from "../online/feed";
 import { loadStats } from "../stats";
 import { GAME_REQUEST_GAMES, ONLINE_GAMES, rateTier, type GameRequestGame } from "../economy/tables";
 import { loadSettings } from "../storage";
-import { Avatar, loadPhoto } from "./Profile";
+import { Avatar, checkPhoto, loadPhoto } from "./Profile";
 import { gameLabel } from "./Friends";
 import { CLOUD, currentUser } from "../online/cloud";
 import type { FriendStatus } from "../online/social";
@@ -129,6 +129,7 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
   const [image, setImage] = useState<string | undefined>(draft?.image);
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [checking, setChecking] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
   const placeholder = t(kind === "duel" ? "feedPhDuel" : kind === "moment" ? "feedPhMoment" : "feedPhText", { name: ctx.me.name });
 
@@ -138,7 +139,18 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
     if (!f) return;
     const url = await new Promise<string>((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result)); r.onerror = rej; r.readAsDataURL(f); }).catch(() => "");
     if (!url) return;
-    try { setImage(await shrinkImage(url)); } catch { setErr(t("feedErrImage")); }
+    try {
+      const small = await shrinkImage(url);
+      // Galeriden seçilen resim uygunsuz içerik denetiminden geçer (cihazda)
+      setChecking(true);
+      const img = await new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = small; });
+      const v = await checkPhoto(img);
+      setChecking(false);
+      if (v === "ok") { setImage(small); setErr(null); } else setErr(t(v === "bad" ? "photoInappropriate" : "photoCheckFailed"));
+    } catch {
+      setChecking(false);
+      setErr(t("feedErrImage"));
+    }
   };
 
   const submit = async () => {
@@ -174,12 +186,13 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
         </div>
       )}
       {kind === "moment" && !image && <p className="muted small feed-hint">{t("feedMomentHint")}</p>}
+      {checking && <p className="muted small feed-hint">⏳ {t("photoChecking")}</p>}
       {err && <p className="feed-err">{err}</p>}
       <div className="feed-compose-bar">
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={pick} />
         <button type="button" onClick={() => fileRef.current?.click()}>🖼️ {t("feedAddImage")}</button>
         <span className="feed-count muted small">{text.length}/{MAX_POST_TEXT}</span>
-        <button type="button" className="primary" disabled={busy} onClick={submit}>📤 {t("feedShare")}</button>
+        <button type="button" className="primary" disabled={busy || checking} onClick={submit}>📤 {t("feedShare")}</button>
       </div>
     </div>
   );

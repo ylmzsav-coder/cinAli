@@ -55,8 +55,23 @@ export function hasUploadedPhoto(): boolean {
   try { return !!localStorage.getItem(UPLOAD_KEY); } catch { return false; }
 }
 
-/** Seçilen resmi kare kırpıp küçültür (256 × 256 JPEG) ve cihazda saklar. */
-export async function saveUploadedPhoto(file: File): Promise<boolean> {
+export type PhotoResult = "ok" | "bad" | "error";
+
+/** Resmi denetler (cihazda, uygunsuz içerik modeli): "bad" uygunsuz, "error" denetlenemedi. */
+export async function checkPhoto(img: HTMLCanvasElement | HTMLImageElement): Promise<PhotoResult> {
+  try {
+    const { isInappropriate } = await import("../photocheck");
+    return (await isInappropriate(img)) ? "bad" : "ok";
+  } catch {
+    return "error";
+  }
+}
+
+/**
+ * Seçilen resmi kare kırpıp küçültür (256 × 256 JPEG), uygunsuz içerik denetiminden geçirir ve
+ * cihazda saklar. Uygunsuz ya da denetlenemeyen resim kaydedilmez.
+ */
+export async function saveUploadedPhoto(file: File): Promise<PhotoResult> {
   try {
     const url = URL.createObjectURL(file);
     const img = await new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
@@ -65,11 +80,38 @@ export async function saveUploadedPhoto(file: File): Promise<boolean> {
     c.width = c.height = 256;
     c.getContext("2d")!.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
     URL.revokeObjectURL(url);
-    localStorage.setItem(UPLOAD_KEY, c.toDataURL("image/jpeg", 0.85));
-    return true;
+    const verdict = await checkPhoto(c);
+    if (verdict !== "ok") return verdict;
+    const data = c.toDataURL("image/jpeg", 0.85);
+    localStorage.setItem(UPLOAD_KEY, data);
+    markPhotoChecked(data);
+    return "ok";
   } catch {
-    return false;
+    return "error";
   }
+}
+
+/** Denetimden geçmiş fotoğrafın imzası (eski sürümde denetimsiz yüklenenler bir kez denetlenir). */
+const CHECKED_KEY = "wordokey.avatarChecked";
+const photoSig = (data: string) => `${data.length}:${data.slice(-48)}`;
+function markPhotoChecked(data: string) {
+  try { localStorage.setItem(CHECKED_KEY, photoSig(data)); } catch { /* depolama yok */ }
+}
+
+/**
+ * Cihazdaki yüklenmiş fotoğraf denetlenmemişse (eski sürüm) denetler; uygunsuzsa siler.
+ * Döner: fotoğraf kullanılabilir mi.
+ */
+export async function ensurePhotoChecked(): Promise<boolean> {
+  let data: string | null = null;
+  try { data = localStorage.getItem(UPLOAD_KEY); } catch { return true; }
+  if (!data?.startsWith("data:image/")) return true;
+  if (localStorage.getItem(CHECKED_KEY) === photoSig(data)) return true;
+  const img = await new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = data!; }).catch(() => null);
+  const v = img ? await checkPhoto(img) : "bad";
+  if (v === "ok") { markPhotoChecked(data); return true; }
+  if (v === "bad") { removeUploadedPhoto(); window.dispatchEvent(new CustomEvent(SETTINGS_EVENT)); }
+  return false;
 }
 
 export function removeUploadedPhoto() {
@@ -79,18 +121,20 @@ export function removeUploadedPhoto() {
 /** Profil kartında fotoğrafın altında "Düzenle": Fotoğraf çek / Galeriden seç / Fotoğrafı kaldır. */
 function PhotoEdit({ onChange }: { onChange: () => void }) {
   const [open, setOpen] = useState(false);
-  const [err, setErr] = useState(false);
+  const [err, setErr] = useState<PhotoResult | null>(null);
+  const [busy, setBusy] = useState(false);
   const pick = async (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     e.target.value = "";
     if (!f) return;
-    const ok = await saveUploadedPhoto(f);
-    setErr(!ok);
-    if (ok) { setOpen(false); onChange(); }
+    setBusy(true); setErr(null);
+    const r = await saveUploadedPhoto(f);
+    setBusy(false);
+    if (r === "ok") { setOpen(false); onChange(); } else setErr(r);
   };
   return (
     <>
-      <button type="button" className="photo-edit-btn" onClick={() => { setErr(false); setOpen(true); }}>
+      <button type="button" className="photo-edit-btn" onClick={() => { setErr(null); setOpen(true); }}>
         <svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden><path fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" d="M4 8h3l2-3h6l2 3h3v11H4z" /><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" strokeWidth="2" /></svg>
         {t("photoEdit")}
       </button>
@@ -114,7 +158,8 @@ function PhotoEdit({ onChange }: { onChange: () => void }) {
                 {t("photoRemove")}
               </button>
             )}
-            {err && <p className="photo-sheet-err">{t("photoError")}</p>}
+            {busy && <p className="photo-sheet-busy">⏳ {t("photoChecking")}</p>}
+            {err && <p className="photo-sheet-err">{t(err === "bad" ? "photoInappropriate" : "photoCheckFailed")}</p>}
             <button type="button" className="photo-sheet-cancel" onClick={() => setOpen(false)}>{t("cancel")}</button>
           </div>
         </div>

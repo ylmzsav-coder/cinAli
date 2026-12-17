@@ -1032,6 +1032,9 @@ const fr: Messages = {
   feedReportPhoto: "Signaler la photo",
   feedReportPhotoAsk: "La photo de profil de ce joueur est-elle inappropriée ? Signaler ?",
   "err.photoBlocked": "Ta photo a été retirée après des signalements ; pas de nouvelle photo pendant 24 heures.",
+  photoChecking: "Vérification de la photo…",
+  photoInappropriate: "Cette photo peut contenir du contenu inapproprié et ne peut pas être utilisée. Choisis-en une autre.",
+  photoCheckFailed: "Impossible de vérifier la photo. Vérifie ta connexion et réessaie.",
 };
 
 export default fr;

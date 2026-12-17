@@ -1,4 +1,4 @@
-import { SETTINGS_EVENT, loadPhoto } from "./ui/Profile";
+import { SETTINGS_EVENT, ensurePhotoChecked, loadPhoto } from "./ui/Profile";
 import { WordNumber } from "./ui/WordNumber";
 import { BACK_EVENT, setupBackButton } from "./backButton";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -457,7 +457,8 @@ export function App() {
   }, [started, settings.name, settings.invites]);
   // Profil fotoğrafı akışta görünsün: değişince (ya da "göster" kapanınca) sunucuya bildirilir
   useEffect(() => {
-    if (started && CLOUD) void syncPhoto(loadPhoto());
+    // Eski sürümde denetimsiz yüklenen fotoğraf önce denetlenir; uygunsuzsa silinir, gönderilmez
+    if (started && CLOUD) void ensurePhotoChecked().then((ok) => syncPhoto(ok ? loadPhoto() : null));
   }, [started, settings]);
 
   // Yenilemeden sonra tam ekran ve müzik ilk dokunuşta geri gelir (tarayıcı dokunuş ister)

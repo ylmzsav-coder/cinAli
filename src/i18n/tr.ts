@@ -1039,6 +1039,9 @@ const tr = {
   feedReportPhoto: "Fotoğrafı şikâyet et",
   feedReportPhotoAsk: "Bu oyuncunun profil fotoğrafı uygunsuz mu? Şikâyet edilsin mi?",
   "err.photoBlocked": "Fotoğrafın şikâyetler üzerine kaldırıldı; 24 saat yeni fotoğraf koyamazsın.",
+  photoChecking: "Fotoğraf denetleniyor…",
+  photoInappropriate: "Bu fotoğraf uygunsuz içerik barındırabilir, kullanılamaz. Başka bir fotoğraf seç.",
+  photoCheckFailed: "Fotoğraf denetlenemedi. İnternet bağlantını kontrol edip tekrar dene.",
 };
 
 export default tr;

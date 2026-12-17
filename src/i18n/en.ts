@@ -1032,6 +1032,9 @@ const en: Messages = {
   feedReportPhoto: "Report photo",
   feedReportPhotoAsk: "Is this player's profile photo inappropriate? Report it?",
   "err.photoBlocked": "Your photo was removed after reports; you can't set a new one for 24 hours.",
+  photoChecking: "Checking photo…",
+  photoInappropriate: "This photo may contain inappropriate content and can't be used. Choose another photo.",
+  photoCheckFailed: "The photo couldn't be checked. Check your connection and try again.",
 };
 
 export default en;

@@ -1032,6 +1032,9 @@ const pt: Messages = {
   feedReportPhoto: "Denunciar foto",
   feedReportPhotoAsk: "A foto de perfil deste jogador é imprópria? Denunciar?",
   "err.photoBlocked": "Sua foto foi removida após denúncias; você não pode colocar outra por 24 horas.",
+  photoChecking: "Verificando a foto…",
+  photoInappropriate: "Esta foto pode ter conteúdo impróprio e não pode ser usada. Escolha outra.",
+  photoCheckFailed: "Não foi possível verificar a foto. Verifique sua conexão e tente de novo.",
 };
 
 export default pt;

@@ -1032,6 +1032,9 @@ const de: Messages = {
   feedReportPhoto: "Foto melden",
   feedReportPhotoAsk: "Ist das Profilfoto dieses Spielers unangemessen? Melden?",
   "err.photoBlocked": "Dein Foto wurde nach Meldungen entfernt; 24 Stunden lang kannst du kein neues setzen.",
+  photoChecking: "Foto wird geprüft…",
+  photoInappropriate: "Dieses Foto kann unangemessene Inhalte enthalten und ist nicht erlaubt. Wähle ein anderes.",
+  photoCheckFailed: "Das Foto konnte nicht geprüft werden. Prüfe deine Verbindung und versuche es erneut.",
 };
 
 export default de;
