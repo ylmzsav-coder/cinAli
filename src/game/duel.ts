@@ -15,7 +15,7 @@
  */
 import { Dictionary, MIN_PLAY_LENGTH } from "./dictionary";
 import { GameError, GameState, PlacedTile, WordSpec, assertSameLetter, buildWord, newGame, nextIndex, placedValue, refillDeck, wordString } from "./engine";
-import { BOT_PROFILES, BotLevel, candidateWords, findExtension, jokersNeeded, planOpening, poolOf, specFor, vocabularyFor } from "./bot";
+import { BOT_PROFILES, BotLevel, alphaKeepIds, bestAlphaRun, candidateWords, findExtension, jokersNeeded, planOpening, planOpeningRunFirst, poolOf, specFor, vocabularyFor } from "./bot";
 import { DictWord } from "./dictionary";
 import { gameLang, letterValue } from "./lang";
 import { Letter, Tile, makeRng, shuffle, tilePenalty, COLORS, createTileSet, isVowel } from "./tiles";
@@ -308,11 +308,18 @@ export function duelPlan(dict: Dictionary, state: GameState, level: BotLevel): s
   const p = state.players[state.current];
   const profile = BOT_PROFILES[level];
   const vocab = vocabularyFor(dict, level, state.minWord ?? 0);
-  if (!p.opened) return planOpening(vocab, p.rack, profile.maxOpenWords, profile.openStyle, duelNeedOf(state));
-  // Dağarcık sıklık sırasında: en bilinen kelime önce
-  const cands = candidateWords(vocab, p.rack).slice(0, 40);
+  // Alfabe per'i önce (açarken de, açtıktan sonra da)
+  if (!p.opened) return planOpeningRunFirst(vocab, p.rack, profile.maxOpenWords, profile.openStyle, duelNeedOf(state));
   const words: string[] = [];
   let rest = p.rack.slice();
+  const run = bestAlphaRun(rest);
+  const runSpec = run && specFor(run, rest);
+  if (runSpec) {
+    words.push(run);
+    rest = rest.filter((t) => !runSpec.tileIds.includes(t.id));
+  }
+  // Dağarcık sıklık sırasında: en bilinen kelime önce
+  const cands = candidateWords(vocab, rest).slice(0, 40);
   for (const w of cands) {
     if (words.length >= profile.playsPerTurn) break;
     const spec = specFor(w.word, rest);
@@ -399,7 +406,8 @@ export function duelBotStep(dict: Dictionary, state: GameState, level: BotLevel 
     }
   }
   // Taş çektiyse bir taş atar: bulduğu kelimelerin taşlarını ve sesli harfleri tutar; joker atılmaz (discardChoice)
-  if (state.drew) return duelDiscard(state, discardChoice(p, keep));
+  // A'dan başlayan dizinin (AB, ABC…) taşları da tutulur: alfabe per'i önceliği
+  if (state.drew) return duelDiscard(state, discardChoice(p, new Set([...keep, ...alphaKeepIds(p.rack)])));
   // İşlek yaptıysa sırayı bitirir
   if (state.turnPlays) return duelEndTurn(state);
   // Kelime yok: rakibin attığı taş açmaya yarıyorsa onu alır, yoksa desteden çeker; deste bittiyse pas

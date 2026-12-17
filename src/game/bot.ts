@@ -1,4 +1,4 @@
-import { DictWord, Dictionary } from "./dictionary";
+import { ALPHA_RUN_MAX, ALPHA_RUN_MIN, DictWord, Dictionary } from "./dictionary";
 import { openNeedOf,
   GameState,
   RULES,
@@ -147,6 +147,76 @@ export function specFor(word: string, tiles: Tile[]): WordSpec | null {
   return { tileIds: ids, jokerLetters };
 }
 
+// ---- Alfabe per'i önceliği -------------------------------------------------
+/** Alfabe per'inde en çok kaç joker harcanır (joker değerli: dizinin tek eksiğini tamamlar). */
+const RUN_MAX_JOKERS = 1;
+
+/**
+ * Istakadaki A'dan başlayan sıralı dizi (alfabe per'i adayı): her harften bir taş, eksik bir harfi joker
+ * tamamlar. A gerçek taş olmalı. Dizideki harfler ve kullanılan taşlar döner (en çok 7 harf).
+ */
+export function alphaChain(rack: Tile[]): { letters: Letter[]; ids: number[] } {
+  const abc = alphabet().filter((l) => l.length === 1) as Letter[];
+  const letters: Letter[] = [];
+  const ids: number[] = [];
+  let jokers = Math.min(RUN_MAX_JOKERS, rack.filter((t) => t.letter === null).length);
+  if (!rack.some((t) => t.letter === abc[0])) return { letters, ids };
+  for (const l of abc.slice(0, ALPHA_RUN_MAX)) {
+    const t = rack.find((x) => x.letter === l);
+    if (t) ids.push(t.id);
+    else if (jokers > 0) jokers--;
+    else break;
+    letters.push(l);
+  }
+  // Sondaki joker diziyi uzatmaz (ABC + joker yerine ABC yeter): yalnızca aradaki eksiği tamamlar
+  while (letters.length && !rack.some((x) => x.letter === letters[letters.length - 1])) letters.pop();
+  return { letters, ids };
+}
+
+/** Istakadan kurulabilecek en uzun alfabe per'i (ABC … ABCÇDEF); yoksa null. */
+export function bestAlphaRun(rack: Tile[]): string | null {
+  const { letters } = alphaChain(rack);
+  return letters.length >= ALPHA_RUN_MIN ? letters.join("") : null;
+}
+
+/** Atılmaması gereken taşlar: A'dan başlayan dizinin (en az 2 harf: AB…) taşları. */
+export function alphaKeepIds(rack: Tile[]): Set<number> {
+  const { letters, ids } = alphaChain(rack);
+  return new Set(letters.length >= 2 ? ids : []);
+}
+
+/** Bu taş ıstakadaki A'dan başlayan diziyi uzatır mı (yandan almaya değer mi)? */
+export function extendsAlphaChain(rack: Tile[], t: Tile): boolean {
+  if (!t.letter) return false;
+  const before = alphaChain(rack).letters.length;
+  return alphaChain([...rack, t]).letters.length > before && alphaChain([...rack, t]).letters.length >= 2;
+}
+
+/**
+ * Açılış planı, alfabe per'i önce: ıstakada alfabe per'i varsa onunla açar (eşik varsa kalan taşlarla
+ * tamamlanır); olmazsa normal plan.
+ */
+export function planOpeningRunFirst(
+  vocab: DictWord[],
+  rack: Tile[],
+  maxWords = 4,
+  style: "az" | "cok" = "cok",
+  threshold = RULES.openThreshold,
+): string[] | null {
+  const run = bestAlphaRun(rack);
+  if (run) {
+    const spec = specFor(run, rack);
+    if (spec) {
+      const value = [...run].reduce((s, l) => s + letterValue(l), 0);
+      if (value >= threshold) return [run];
+      const rest = rack.filter((t) => !spec.tileIds.includes(t.id));
+      const more = planOpening(vocab, rest, Math.max(1, maxWords - 1), style, threshold - value);
+      if (more) return [run, ...more];
+    }
+  }
+  return planOpening(vocab, rack, maxWords, style, threshold);
+}
+
 /** El açmak için açılış eşiğine ulaşan, birbirinden bağımsız kelimeler arar. */
 export function planOpening(
   vocab: DictWord[],
@@ -228,11 +298,14 @@ function chooseDiscard(state: GameState, vocab: DictWord[]): Tile {
   const vowels = nonJokers.filter((t) => isVowel(t.letter!)).length;
   const tooManyVowels = vowels * 2 > nonJokers.length;
   const same = (l: string) => nonJokers.filter((t) => t.letter === l).length;
+  // A'dan başlayan dizinin (AB, ABC…) taşları tutulur: alfabe per'i önceliği
+  const runKeep = alphaKeepIds(p.rack);
   let best = options[0];
   let bestScore = -Infinity;
   for (const t of options) {
     const rest = p.rack.filter((x) => x.id !== t.id);
     let s = handStrength(rest, cands);
+    if (runKeep.has(t.id)) s -= 5_000;
     if (p.opened) s += tilePenalty(t) * 0.5;
     if (t.letter && isVowel(t.letter) && !tooManyVowels) s -= 10_000;
     if (t.letter && same(t.letter) > 1) s += 5;
@@ -291,6 +364,8 @@ export function botStep(dict: Dictionary, state: GameState, level: BotLevel = "o
       // aynı taşları sonsuza dek birbirine atıp almasını önler.
       const usable = !p.opened || usableNow(dict, vocab, state, p.rack, top);
       if (gain >= 15 && usable) return drawFromDiscard(state);
+      // Alfabe per'i önceliği: A'dan başlayan diziyi uzatan taş yandan alınır (açmamışken)
+      if (!p.opened && extendsAlphaChain(p.rack, top)) return drawFromDiscard(state);
     }
     return drawFromDeck(state);
   }
@@ -314,7 +389,7 @@ export function botStep(dict: Dictionary, state: GameState, level: BotLevel = "o
       if (next) return next;
     }
   } else if (!p.opened && roundOf(state) + 1 >= (profile.openFromRound ?? 1)) {
-    const plan = planOpening(vocab, p.rack, profile.maxOpenWords, profile.openStyle, Math.max(openNeedOf(state), profile.openThreshold ?? 0));
+    const plan = planOpeningRunFirst(vocab, p.rack, profile.maxOpenWords, profile.openStyle, Math.max(openNeedOf(state), profile.openThreshold ?? 0));
     if (plan) {
       const specs: WordSpec[] = [];
       let remaining = p.rack;
@@ -336,6 +411,16 @@ export function botStep(dict: Dictionary, state: GameState, level: BotLevel = "o
     // Önce yerdeki kelimelere işle (oyunu hareketlendirir), sonra yeni kelime koy (en bilinen önce)
     const next = tryExtend();
     if (next) return next;
+    // Alfabe per'i önce: ıstakada ABC… varsa yere konur
+    const run = bestAlphaRun(p.rack);
+    const runSpec = run && specFor(run, p.rack);
+    if (runSpec) {
+      try {
+        return layWord(dict, state, runSpec);
+      } catch {
+        /* olmazsa kelimelere geç */
+      }
+    }
     // Dağarcık sıklık sırasında: en bilinen kelime önce
     const cands = candidateWords(vocab, p.rack).filter((w) => w.len <= p.rack.length - keep);
     for (const w of cands.slice(0, 20)) {
@@ -362,10 +447,13 @@ export function findExtension(dict: Dictionary, state: GameState, rack: Tile[], 
   const letters = rack.filter((t) => t.letter !== null);
   let best: { wordId: number; side: "start" | "end"; tileIds: number[]; score: number } | null = null;
   const consider = (wordId: number, side: "start" | "end", tiles: Tile[], word: string) => {
-    if (rack.length - tiles.length < keep || word.length > maxLen || !dict.has(word)) return;
+    // Alfabe per'i 7 taşa kadar uzatılabilir (seviyenin kelime uzunluğu sınırına takılmaz)
+    const run = dict.isAlphaRun(word);
+    if (rack.length - tiles.length < keep || (word.length > maxLen && !run) || !dict.has(word)) return;
     const tw = state.table.find((x) => x.id === wordId)!;
     if (sameLetterProblem(word, [...tw.tiles.map((x) => x.tile), ...tiles])) return;
-    const score = tiles.length * 100 + tiles.reduce((n, t) => n + letterValue(t.letter!), 0);
+    // Alfabe per'ini uzatmak önce gelir
+    const score = (run ? 10_000 : 0) + tiles.length * 100 + tiles.reduce((n, t) => n + letterValue(t.letter!), 0);
     if (!best || score > best.score) best = { wordId, side, tileIds: tiles.map((t) => t.id), score };
   };
   for (const tw of state.table) {
