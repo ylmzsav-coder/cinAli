@@ -405,6 +405,19 @@ for (const tb of TABLES) {
     await p.locator(".name-btn").tap(); await p.locator(".name-edit input").fill("0532123456"); await p.locator(".name-edit button").tap(); await W(p, 200);
     const nn = (await p.locator(".name-note").textContent().catch(() => "")) || "";
     check("telefon numarası ad olamaz: eski ad geri gelir, uyarı çıkar", JSON.parse(await p.evaluate(() => localStorage.getItem("cinali.settings"))).name === "Deneme" && /Telefon/.test(nn), nn);
+    {
+      // Sahip modu: sürüm yazısına 7 dokunuş açar; açıkken 7 dokunuş onay ister (Vazgeç: açık kalır)
+      const q = await fresh(browser, "Pixel 7 landscape");
+      const taps = async () => { for (let k = 0; k < 7; k++) await q.locator("p.legal").click(); await W(q, 300); };
+      await taps();
+      const on1 = await q.evaluate(() => localStorage.getItem("wordokey.owner")) === "1" && (await q.locator(".admin-top").count()) === 1;
+      q.once("dialog", (d) => d.dismiss()); await taps();
+      const stay = await q.evaluate(() => localStorage.getItem("wordokey.owner")) === "1" && (await q.locator(".admin-top").count()) === 1;
+      q.once("dialog", (d) => d.accept()); await taps();
+      const off = !(await q.evaluate(() => localStorage.getItem("wordokey.owner"))) && (await q.locator(".admin-top").count()) === 0;
+      check("sahip modu: 7 dokunuş açar (Yönetici paneli görünür); kapatmak onay ister, Vazgeç'te açık kalır", on1 && stay && off, JSON.stringify({ on1, stay, off }));
+      await q.context().close();
+    }
     await p.locator(".profile-actions button").nth(1).tap(); await W(p, 200);
     await p.locator(".settings-list .switch").nth(2).tap(); await W(p, 200);
     check("ayar anahtarı kaydedilir (oyun sesleri); bildirimler var, sohbet anahtarları yok", (await p.locator(".settings-list .switch").count()) === 4 && JSON.parse(await p.evaluate(() => localStorage.getItem("cinali.settings"))).sound === true);

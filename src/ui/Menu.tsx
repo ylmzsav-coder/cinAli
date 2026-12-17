@@ -30,7 +30,7 @@ import { TeapotIcon } from "./Teapot";
 import { UzayIcon } from "../uzay/art";
 import { myRate } from "../stats";
 import { duelRate, loadDuelStats } from "../stats";
-import { CLOUD } from "../online/cloud";
+import { CLOUD, call } from "../online/cloud";
 import { duelsMyTurnCount } from "../duelNotify";
 import { type FollowNotice, type TableInvite, blockPlayer, clearNotices, declineInvite, friendsStatus } from "../online/social";
 import { notifyAsyncTurns, notifyFollows } from "../followNotify";
@@ -128,6 +128,19 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   const [sosyeteTerms, setSosyeteTerms] = useState(false);
   const openSosyete = () => (isAdult() && !chatTermsAccepted() ? setSosyeteTerms(true) : setSosyeteOpen(true));
   const ownerTaps = useRef(0);
+  // Sunucuda yönetici olarak tanımlı hesap: Yönetici paneli düğmesi sahip modu olmadan da görünür
+  // (son yanıt cihazda saklanır, düğme açılışta hemen görünsün; asıl yetki kontrolü sunucuda)
+  const [serverAdmin, setServerAdmin] = useState(() => { try { return localStorage.getItem(ADMIN_KEY) === "1"; } catch { return false; } });
+  useEffect(() => {
+    if (!CLOUD) return;
+    let live = true;
+    call<{ admin: boolean }>("adminWhoAmI").then((r) => {
+      if (!live) return;
+      setServerAdmin(!!r.admin);
+      try { if (r.admin) localStorage.setItem(ADMIN_KEY, "1"); else localStorage.removeItem(ADMIN_KEY); } catch { /* yok say */ }
+    }, () => { /* bağlantı yoksa son bilinen durum kalır */ });
+    return () => { live = false; };
+  }, []);
   // Gelen masa davetleri (sunucu açıkken yarım dakikada bir bakılır)
   const [invite, setInvite] = useState<TableInvite | null>(null);
   // Daveti gönderen oyuncuyu engelleme onayı
@@ -247,7 +260,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <div className="lang-bar">
               <LangPicker value={settings.uiLang} onChange={changeUi} />
               {/* Yönetici paneli (yalnızca sahip modunda), kaldırılan kelime dili seçicisinin yerinde */}
-              {isOwner() && <button type="button" className="admin-link admin-top" onClick={onAdmin} aria-label="Yönetici paneli">🛡️<span className="admin-label"> Yönetici paneli</span></button>}
+              {(isOwner() || (CLOUD && serverAdmin)) && <button type="button" className="admin-link admin-top" onClick={onAdmin} aria-label="Yönetici paneli">🛡️<span className="admin-label"> Yönetici paneli</span></button>}
               <AdButton />
             </div>
           </div>
@@ -523,13 +536,21 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
         const n = (ownerTaps.current = ownerTaps.current + 1);
         if (n < 7) return;
         ownerTaps.current = 0;
-        const on = !isOwner();
-        setOwner(on);
-        setToast(on ? "🔓 Sahip modu açık: bütün masalar açık, çip bitmez (yalnızca bu cihaz)" : "🔒 Sahip modu kapalı");
+        // 7 dokunuş yalnızca açar; açıkken kapatmak için ayrıca onay istenir (yanlışlıkla kapanmasın)
+        if (!isOwner()) {
+          setOwner(true);
+          setToast("🔓 Sahip modu açık: bütün masalar açık, çip bitmez (yalnızca bu cihaz)");
+        } else if (window.confirm("Sahip modu kapatılsın mı? Yönetici paneli düğmesi de gizlenir.")) {
+          setOwner(false);
+          setToast("🔒 Sahip modu kapalı");
+        }
       }}>{t("legal")} {t("copyright", { year: COPYRIGHT_YEAR })}{typeof __APP_VERSION__ !== "undefined" && ` · v ${__APP_VERSION__}`}{isOwner() && " · 🔓 Sahip modu"}</p>
     </div>
   );
 }
+
+/** Sunucunun son "yönetici misin" yanıtı (cihazda). */
+const ADMIN_KEY = "wordokey.serverAdmin";
 
 /** Telif yılı (sayı biçimlendirmesi uygulanmasın diye metin). */
 export const COPYRIGHT_YEAR = "2026";
