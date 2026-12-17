@@ -464,6 +464,9 @@ for (const tb of TABLES) {
     {
       // Paylaşım sonrası: "Paylaşıldı" bildirimi, yeni paylaşım parlar ve ekranda görünür (oraya kaydırılır)
       const nt = (await p.locator(".feed-note").innerText().catch(() => "")) || "";
+      const nb = await p.locator(".feed-note").evaluate((el) => { const n = el.getBoundingClientRect(), t = document.querySelector(".feed-top").getBoundingClientRect(); return { top: Math.round(n.top), barBottom: Math.round(t.bottom), h: innerHeight }; }).catch(() => null);
+      check("'Paylaşıldı' bildirimi sayfanın üstünde, sekme çubuğunun hemen altında", !!nb && nb.top >= nb.barBottom && nb.top < nb.barBottom + 40 && nb.top < nb.h / 3, JSON.stringify(nb));
+      await p.screenshot({ path: process.env.SHOT_NOTE || "/dev/null" }).catch(() => {});
       await W(p, 900);
       const vis = await p.locator(".feed-post").first().evaluate((el) => { const r = el.getBoundingClientRect(); return { cls: el.classList.contains("feed-post-new"), top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight }; });
       check("paylaşım sonrası 'Paylaşıldı' bildirimi; yeni paylaşım parlar ve ekranda görünür", /Paylaşıldı/.test(nt) && vis.cls && vis.top < vis.h && vis.bottom > 0, `${nt} ${JSON.stringify(vis)}`);

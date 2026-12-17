@@ -626,6 +626,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
   const [pick, setPick] = useState<FeedAuthor | null>(null);
   const [follow, setFollow] = useState<{ who: FeedAuthor; kind: FollowKind } | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const topRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   // Paylaşımdan sonra liste yenilenince yeni paylaşıma kaydırılır ve kısa süre parlatılır
   const justPosted = useRef(false);
@@ -715,7 +716,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
   return (
     <div className="modal-bg feed-bg" onClick={onClose}>
       <div className="modal feed-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="feed-top">
+        <div className="feed-top" ref={topRef}>
           {/* Akış düğmesi: kendi sayfam (paylaşımlarım); Ana akış: herkesin paylaşımları */}
           <button type="button" role="tab" aria-selected={view.tab === "mine"} className={`feed-mine-tab ${view.tab === "mine" ? "primary" : ""}`} onClick={() => setView({ tab: "mine" })}>📰 {t("myProfile")}</button>
           <div className="feed-tabs" role="tablist">
@@ -748,7 +749,8 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
           {posts && more.more && <button type="button" className="feed-more" onClick={() => void load(more.next)}>{t("feedMore")}</button>}
         </div>
         {note && (
-          <div className="feed-note" role="status" onClick={() => setNote(null)}>
+          // Bildirim sayfanın üstünde, sekme çubuğunun hemen altında (kullanıcının isteğiyle)
+          <div className="feed-note" role="status" style={{ top: (topRef.current?.offsetHeight ?? 56) + 8 }} onClick={() => setNote(null)}>
             <span>{note}</span>
             <button type="button" className="primary" onClick={() => setNote(null)}>{t("close")}</button>
           </div>

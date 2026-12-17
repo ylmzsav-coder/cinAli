@@ -3166,7 +3166,7 @@ button.primary.feed-share-profile { background: linear-gradient(180deg, #1e88e5,
   0%, 30% { box-shadow: 0 0 0 4px #ffd54f, 0 0 24px rgba(255, 213, 79, 0.8); }
   100% { box-shadow: 0 0 0 0 rgba(255, 213, 79, 0); }
 }
-.feed-note { position: absolute; left: 12px; right: 12px; bottom: 12px; background: #fffdf5; color: #1b1b1b; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,0.45); }
+.feed-note { position: absolute; left: 12px; right: 12px; top: 64px; z-index: 5; background: #fffdf5; color: #1b1b1b; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,0.45); }
 .feed-note span { flex: 1; font-weight: 600; }
 .feed-req-bg { z-index: 45; }
 /* Ana ekran: liderlik düğmelerinin altında Akış (genel akış) */
