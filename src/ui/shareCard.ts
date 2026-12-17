@@ -21,7 +21,7 @@ export interface CardData {
 const W = 1080;
 const PAD = 60;
 
-function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
+export function roundRect(g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
   g.beginPath();
   g.moveTo(x + r, y);
   g.arcTo(x + w, y, x + w, y + h, r);
@@ -137,9 +137,16 @@ const toBlob = (c: HTMLCanvasElement) => new Promise<Blob>((ok, no) => c.toBlob(
  * Sonuç: "shared" (paylaşım menüsü açıldı), "saved" (resim indirildi), "cancel".
  */
 export async function shareCard(d: CardData, text: string, dialogTitle: string): Promise<"shared" | "saved" | "cancel"> {
-  try { await navigator.clipboard?.writeText(text); } catch { /* pano kullanılamıyor */ }
-  const canvas = drawCard(d);
   const name = `kok-degeri-${d.letters.join("").toLocaleLowerCase("tr") || "kart"}.png`;
+  return shareCanvas(drawCard(d), name, text, dialogTitle);
+}
+
+/**
+ * Çizilmiş bir resmi paylaşım menüsüyle paylaşır (Android: Capacitor, web: navigator.share);
+ * menü yoksa resim indirilir. Yazı panoya da kopyalanır.
+ */
+export async function shareCanvas(canvas: HTMLCanvasElement, name: string, text: string, dialogTitle: string): Promise<"shared" | "saved" | "cancel"> {
+  try { await navigator.clipboard?.writeText(text); } catch { /* pano kullanılamıyor */ }
   try {
     if (Capacitor.isNativePlatform()) {
       const data = canvas.toDataURL("image/png").split(",")[1];

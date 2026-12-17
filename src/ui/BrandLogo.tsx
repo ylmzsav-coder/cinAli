@@ -2,14 +2,14 @@
  * Word Uzay Okey logosu: tek sırada aynı büyüklükte renkli taşlarda "WORD UZAY", altında ortada
  * altın sarısı "OKEY".
  */
-const LETTERS: [string, string][] = [
+export const LETTERS: [string, string][] = [
   ["W", "#c62828"],
   ["O", "#1565c0"],
   ["R", "#e09100"],
   ["D", "#2e7d32"],
 ];
 
-const UZAY: [string, string][] = [
+export const UZAY: [string, string][] = [
   ["U", "#c62828"],
   ["Z", "#1565c0"],
   ["A", "#e09100"],

@@ -409,6 +409,22 @@ for (const tb of TABLES) {
     await p.locator(".leader-feed-mine").tap(); await W(p, 300);
     check("Akış düğmesi Paylaşımlarım'ı açar", (await p.locator(".feed-me").count()) === 1);
     check("kendi kartımda ad yerine renkli WORD UZAY OKEY logosu (karta sığar)", (await p.locator(".feed-me .feed-me-name").count()) === 0 && (await p.locator(".feed-me .brand-line .brand-tile").count()) === 8 && await p.evaluate(() => { const c = document.querySelector(".feed-me").getBoundingClientRect(), l = document.querySelector(".brand-line").getBoundingClientRect(); return l.left >= c.left && l.right <= c.right; }));
+    {
+      // Profilini paylaş: Paylaş'ın altında tam genişlik; paylaşım menüsü yoksa kart resmi (PNG) indirilir
+      const sp = p.locator(".feed-share-profile");
+      const full = await p.evaluate(() => { const b = document.querySelector(".feed-share-profile")?.getBoundingClientRect(), c = document.querySelector(".feed-compose")?.getBoundingClientRect(); return !!b && !!c && b.width >= c.width - 40; });
+      const dl = p.waitForEvent("download", { timeout: 8000 }).catch(() => null);
+      await sp.tap();
+      const d = await dl;
+      const path = d && await d.path();
+      const png = path ? require("fs").readFileSync(path) : null;
+      if (png && process.env.PROFILE_CARD_OUT) require("fs").writeFileSync(process.env.PROFILE_CARD_OUT, png);
+      await p.locator(".feed-note").waitFor({ timeout: 3000 }).catch(() => {});
+      const noted = await p.locator(".feed-note").count();
+      check("Profilini paylaş düğmesi tam genişlik; kart resmi oluşur (1080×1350 PNG) ve bilgi notu çıkar", (await sp.count()) === 1 && full && !!png && png.readUInt32BE(16) === 1080 && png.readUInt32BE(20) === 1350 && noted === 1, d ? d.suggestedFilename() : "indirme yok");
+      if (noted) await p.locator(".feed-note button.primary").tap();
+      await W(p, 200);
+    }
     check("çevrimdışıyken de Takipçiler / Takip görünür (0 / 0)", /^0\s*Takipçiler\s*0\s*Takip$/.test((await p.locator(".feed-followers").innerText()).trim()));
     await p.locator(".feed-follow-followers").tap();
     await p.locator(".feed-follow-modal .feed-empty").waitFor({ timeout: 5000 }).catch(() => {});

@@ -21,6 +21,7 @@ import { CLOUD, currentUser } from "../online/cloud";
 import { setPortraitPage } from "../display";
 import { VideoTrim } from "./VideoTrim";
 import { BrandLine } from "./BrandLogo";
+import { GAME_LINK, shareProfileCard } from "./profileCard";
 import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "../economy/tables";
 import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type VideoDraft } from "../video";
 import type { FriendStatus } from "../online/social";
@@ -208,7 +209,22 @@ function PlayerHeader({ a, ctx, followers }: { a: FeedAuthor; ctx: Ctx; follower
   );
 }
 
-function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: string } | null }) {
+/** Kendi kartımı resim olarak paylaşır (altında oyunun adresi): görenler oyuna davet edilmiş olur. */
+async function shareMyProfile(me: FeedAuthor, followers: Follow | undefined, note: (s: string) => void) {
+  const s = loadStats();
+  const since = new Date(s.since).toLocaleDateString(uiLocale(), { month: "long", year: "numeric" });
+  const rows: [string, string][] = [
+    [`🎮 ${t("feedFavorite")}`, favoriteLabel(me.favorite) ?? "–"],
+    [`🏆 ${t("stWins")} / ${t("stLosses")}`, `${formatNumber(s.gamesWon)} / ${formatNumber(s.gamesLost)}`],
+    [`👥 ${t("feedFollowers")} / ${t("feedFollowing")}`, `${formatNumber(followers?.followers ?? 0)} / ${formatNumber(followers?.following ?? 0)}`],
+    [`📅 ${t("feedSince")}`, since],
+  ];
+  const text = `${t("feedShareProfileText")} ${GAME_LINK}`;
+  const r = await shareProfileCard({ name: me.name, photo: me.photo, rate: me.rate, tierLabel: tierName(me.rate), rows, invite: t("feedShareProfileText"), footer: "🎮 ylmzsav-coder.github.io/cinAli" }, text, t("feedShareProfile"));
+  if (r === "saved") note(t("feedShareProfileSaved"));
+}
+
+function Composer({ ctx, draft, followers }: { ctx: Ctx; draft?: { kind: PostKind; image?: string } | null; followers?: Follow }) {
   const [kind, setKind] = useState<PostKind>(draft?.kind ?? "text");
   const [text, setText] = useState("");
   const [image, setImage] = useState<string | undefined>(draft?.image);
@@ -326,6 +342,8 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
         <span className="feed-count muted small">{text.length}/{MAX_POST_TEXT}</span>
         <button type="button" className="primary" disabled={busy || checking || !!vCheck} onClick={submit}>📤 {t("feedShare")}</button>
       </div>
+      {/* Profil kartımın resmi ve oyunun adresi sosyal medyada paylaşılır */}
+      <button type="button" className="primary feed-share-profile" onClick={() => void shareMyProfile(ctx.me, followers, ctx.note)}>🔗 {t("feedShareProfile")}</button>
     </div>
   );
 }
@@ -530,7 +548,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
           {view.tab === "mine" && <MeHeader me={me} ctx={ctx} followers={followers} />}
           {!CLOUD && view.tab !== "player" && <p className="feed-offline muted small">🔒 {t(view.tab === "all" ? "feedOfflineAll" : "feedOffline")}</p>}
           {/* Paylaşım yalnızca Akış (kendi sayfam) üzerinden; Ana akışta yalnızca paylaşımlar */}
-          {view.tab === "mine" && <Composer ctx={ctx} draft={draft} />}
+          {view.tab === "mine" && <Composer ctx={ctx} draft={draft} followers={followers} />}
           {loadErr && <p className="feed-err">{loadErr} <button type="button" className="link" onClick={() => void load()}>{t("retry")}</button></p>}
           {posts === null ? <p className="feed-empty muted">…</p>
             : posts.length === 0 ? <p className="feed-empty muted">{t(view.tab === "player" ? "feedEmptyPlayer" : "feedEmpty")}</p>
