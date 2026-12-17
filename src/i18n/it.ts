@@ -989,6 +989,8 @@ const it: Messages = {
   feedSince: "Iscritto",
   feedFollowers: "Follower",
   feedFollowing: "Seguiti",
+  feedFollowEmpty: "Ancora nessuno.",
+  feedFollowOffline: "L'elenco amici apparirà qui quando il gioco online sarà disponibile.",
   feedKindText: "Testo",
   feedKindDuel: "Sfida",
   feedKindMoment: "Momento di gioco",

@@ -409,6 +409,10 @@ for (const tb of TABLES) {
     await p.locator(".leader-feed-mine").tap(); await W(p, 300);
     check("Akış düğmesi Paylaşımlarım'ı açar", (await p.locator(".feed-me").count()) === 1);
     check("çevrimdışıyken de Takipçiler / Takip görünür (0 / 0)", /^0\s*Takipçiler\s*0\s*Takip$/.test((await p.locator(".feed-followers").innerText()).trim()));
+    await p.locator(".feed-follow-followers").tap();
+    await p.locator(".feed-follow-modal .feed-empty").waitFor({ timeout: 5000 }).catch(() => {});
+    check("çevrimdışıyken Takipçiler listesi açılır ve bilgi notu gösterir", (await p.locator(".feed-follow-modal .feed-empty").count()) === 1, await p.locator(".feed-follow-modal").count() + " pencere");
+    await p.locator(".feed-follow-modal .profile-close").tap();
     await p.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
     await p.locator(".feed-compose textarea").fill("amk"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
     const blocked = await p.locator(".feed-compose .feed-err").count();

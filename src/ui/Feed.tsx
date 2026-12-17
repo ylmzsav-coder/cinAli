@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "reac
 import { errorText, formatNumber, t, uiLocale } from "../i18n";
 import {
   FEED_EVENT, MAX_COMMENT_TEXT, MAX_POST_TEXT, checkText, favoriteLabel, localFeed, myAuthor, shrinkImage,
-  type CheckResult, type FeedApi, type FeedAuthor, type FeedPost, type FeedScope, type PostKind,
+  type CheckResult, type FeedApi, type FeedAuthor, type FeedPost, type FeedScope, type FollowKind, type PostKind,
 } from "../feed";
 import { cloudFeed, reportPhoto } from "../online/feed";
 import { loadStats } from "../stats";
@@ -28,6 +28,8 @@ interface Ctx {
   mine: (a: FeedAuthor) => boolean;
   ask: (a: FeedAuthor) => void;
   open: (a: FeedAuthor) => void;
+  /** Takipçi / takip listesini aç (uid yoksa kendi listem) */
+  follows: (a: FeedAuthor, kind: FollowKind) => void;
   note: (s: string) => void;
   reload: () => void;
 }
@@ -94,18 +96,52 @@ type Follow = { followers: number; following: number };
  * Takipçi (onu arkadaş listesine ekleyenler) ve takip (kendi listesindekiler). Her zaman görünür:
  * çevrimdışıyken arkadaş listesi olmadığından 0; çevrimiçi sayılar sunucudan gelene dek "–".
  */
-function Followers({ n }: { n?: Follow }) {
+function Followers({ n, onOpen }: { n?: Follow; onOpen: (kind: FollowKind) => void }) {
   const show = (v: number | undefined) => (v !== undefined ? formatNumber(v) : CLOUD ? "–" : "0");
   return (
     <div className="feed-followers">
-      <span><b>{show(n?.followers)}</b> {t("feedFollowers")}</span>
-      <span><b>{show(n?.following)}</b> {t("feedFollowing")}</span>
+      <button type="button" className="feed-follow-btn feed-follow-followers" onClick={() => onOpen("followers")}><b>{show(n?.followers)}</b> {t("feedFollowers")}</button>
+      <button type="button" className="feed-follow-btn feed-follow-following" onClick={() => onOpen("following")}><b>{show(n?.following)}</b> {t("feedFollowing")}</button>
+    </div>
+  );
+}
+
+/** Takipçi / takip listesi: dokunulan oyuncunun akış sayfası açılır. */
+function FollowSheet({ who, kind, ctx, onClose }: { who: FeedAuthor; kind: FollowKind; ctx: Ctx; onClose: () => void }) {
+  const [list, setList] = useState<FeedAuthor[] | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  useEffect(() => {
+    const uid = who.uid ?? ctx.me.uid;
+    if (!CLOUD || !uid) { setList([]); return; }
+    ctx.api.follows(uid, kind).then(setList, (e) => { setErr(errorText(e)); setList([]); });
+  }, [who.uid, kind]); // eslint-disable-line react-hooks/exhaustive-deps
+  const title = `${who.name} · ${t(kind === "followers" ? "feedFollowers" : "feedFollowing")}`;
+  return (
+    <div className="modal-bg feed-follow-bg" onClick={(e) => { e.stopPropagation(); onClose(); }}>
+      <div className="modal feed-follow-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={title}>
+        <div className="feed-follow-top">
+          <h3>{title}</h3>
+          <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
+        </div>
+        {err && <p className="feed-err">{err}</p>}
+        <div className="feed-follow-list">
+          {list === null ? <p className="muted">…</p>
+            : list.length === 0 ? <p className="feed-empty muted">{t(CLOUD ? "feedFollowEmpty" : "feedFollowOffline")}</p>
+            : list.map((p) => (
+              <button key={p.uid} type="button" className="feed-follow-row" onClick={() => { onClose(); ctx.open(p); }}>
+                <Avatar name={p.name} seat={1} size="sm" photo={p.photo} />
+                <span className="feed-follow-name">{p.name}</span>
+                <TierBadge rate={p.rate} />
+              </button>
+            ))}
+        </div>
+      </div>
     </div>
   );
 }
 
 /** Paylaşımlarım: oyuncunun kendi kartı. */
-function MeHeader({ me, followers }: { me: FeedAuthor; followers?: Follow }) {
+function MeHeader({ me, ctx, followers }: { me: FeedAuthor; ctx: Ctx; followers?: Follow }) {
   const s = loadStats();
   const since = new Date(s.since).toLocaleDateString(uiLocale(), { month: "long", year: "numeric" });
   return (
@@ -113,7 +149,7 @@ function MeHeader({ me, followers }: { me: FeedAuthor; followers?: Follow }) {
       <CardPhoto name={me.name} photo={me.photo} rate={me.rate} />
       <div className="feed-me-info">
         <div className="feed-me-name">{me.name}</div>
-        <Followers n={followers} />
+        <Followers n={followers} onOpen={(k) => ctx.follows(me, k)} />
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={me.rate} /></div>
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(me.favorite) ?? "–"}</b></div>
@@ -132,7 +168,7 @@ function PlayerHeader({ a, ctx, followers }: { a: FeedAuthor; ctx: Ctx; follower
       <CardPhoto name={a.name} photo={a.photo} rate={a.rate} />
       <div className="feed-me-info">
         <div className="feed-me-name">{a.name}</div>
-        <Followers n={followers} />
+        <Followers n={followers} onOpen={(k) => ctx.follows(a, k)} />
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={a.rate} /></div>
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(a.favorite) ?? "–"}</b></div>
@@ -317,6 +353,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
   const [myUid, setMyUid] = useState<string | null>(null);
   useEffect(() => { if (CLOUD) void currentUser().then((u) => setMyUid(u.uid)).catch(() => {}); }, []);
   const [pick, setPick] = useState<FeedAuthor | null>(null);
+  const [follow, setFollow] = useState<{ who: FeedAuthor; kind: FollowKind } | null>(null);
   const [note, setNote] = useState<string | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -357,6 +394,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
       if (!CLOUD || !onGame) return setNote(t("feedReqOffline"));
       setPick(a);
     },
+    follows: (who, kind) => setFollow({ who, kind }),
     open: (a) => {
       if (mine(a)) return setView({ tab: "mine" });
       setView({ tab: "player", a, back: view.tab === "player" ? view.back : view.tab });
@@ -381,7 +419,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
               <PlayerHeader a={view.a} ctx={ctx} followers={followers} />
             </>
           )}
-          {view.tab === "mine" && <MeHeader me={me} followers={followers} />}
+          {view.tab === "mine" && <MeHeader me={me} ctx={ctx} followers={followers} />}
           {!CLOUD && view.tab !== "player" && <p className="feed-offline muted small">🔒 {t(view.tab === "all" ? "feedOfflineAll" : "feedOffline")}</p>}
           {view.tab !== "player" && <Composer ctx={ctx} draft={draft} />}
           {loadErr && <p className="feed-err">{loadErr} <button type="button" className="link" onClick={() => void load()}>{t("retry")}</button></p>}
@@ -397,6 +435,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
           </div>
         )}
       </div>
+      {follow && <FollowSheet who={follow.who} kind={follow.kind} ctx={ctx} onClose={() => setFollow(null)} />}
       {pick && onGame && (
         <div className="modal-bg game-req-bg feed-req-bg" onClick={(e) => { e.stopPropagation(); setPick(null); }}>
           <div className="modal game-req-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("gameRequestTitle", { name: pick.name })}>

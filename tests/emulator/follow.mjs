@@ -39,6 +39,18 @@ await C.call("sendFriendRequest", { targetUid: A.uid });
 await D.call("sendFriendRequest", { targetUid: A.uid });
 await A.call("sendFriendRequest", { targetUid: E.uid });
 check("üç kişi ekledi, A iki kişiyi ekledi: A 3/2", (await counts(E, A)) === "3/2");
+{
+  const names = (r) => r.list.map((x) => x.name).sort().join(",");
+  const fol = await E.call("followList", { uid: A.uid, kind: "followers" });
+  check("takipçi listesi: onu ekleyenler", names(fol) === "Banu,Cem,Dila", names(fol));
+  const ing = await E.call("followList", { uid: A.uid, kind: "following" });
+  check("takip listesi: kendi listesindekiler", names(ing) === "Banu,Ece", names(ing));
+  check("listede seviye ve fotoğraf alanları var", fol.list.every((x) => typeof x.rate === "number" && "photo" in x && x.uid));
+  await E.call("blockPlayer", { targetUid: C.uid, name: "Cem" });
+  check("engellediği oyuncu listede görünmez", names(await E.call("followList", { uid: A.uid, kind: "followers" })) === "Banu,Dila");
+  await E.call("unblockPlayer", { targetUid: C.uid });
+  check("kimsesi olmayan oyuncunun listesi boş", (await A.call("followList", { uid: D.uid, kind: "followers" })).list.length === 0);
+}
 
 const all = await C.call("feedList", {});
 check("genel akışta sayı gönderilmez", all.followers == null && all.following == null);

@@ -58,12 +58,26 @@ async function player(browser, name, photo) {
     const aUid = posts.documents.find((d) => d.fields.name?.stringValue === "Ayse").fields.uid.stringValue;
     const writes = [];
     for (let i = 0; i < 1250; i++) writes.push({ update: { name: `projects/demo-cinali/databases/(default)/documents/users/fan${i}/friends/${aUid}`, fields: { name: { stringValue: "Ayse" }, fid: { stringValue: aUid } } } });
+    // Listede görünsünler diye üç takipçinin oyuncu kaydı
+    for (const [i, n] of [[0, "Zeynep"], [1, "Mert"], [10, "Elif"]]) writes.push({ update: { name: `projects/demo-cinali/databases/(default)/documents/users/fan${i}`, fields: { name: { stringValue: n }, gamesPlayed: { integerValue: "10" }, gamesWon: { integerValue: "6" } } } });
     for (let i = 0; i < 2; i++) writes.push({ update: { name: `projects/demo-cinali/databases/(default)/documents/users/${aUid}/friends/pal${i}`, fields: { name: { stringValue: "Pal" }, fid: { stringValue: `pal${i}` } } } });
     for (let i = 0; i < writes.length; i += 400) await fetch(`${DB}:commit`, { method: "POST", headers: H, body: JSON.stringify({ writes: writes.slice(i, i + 400) }) });
   }
   await B.locator(".feed-back").tap();
   await B.locator(".feed-post .feed-author-name").first().tap();
   check("B: kayıtlardan sonra 1.250 Takipçiler 2 Takip", await until(async () => /^1\.250\s*Takipçiler\s*2\s*Takip$/.test((await B.locator(".feed-followers").innerText()).trim())));
+  await B.locator(".feed-follow-followers").tap();
+  check("B: Takipçiler'e basınca liste açılır", await until(async () => (await B.locator(".feed-follow-row").count()) === 3));
+  check("B: listede adlar sıralı", (await B.locator(".feed-follow-name").allInnerTexts()).join(",") === "Elif,Mert,Zeynep");
+  await B.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/follow-list.png` : "/dev/null" }).catch(() => {});
+  await B.locator(".feed-follow-row").first().tap();
+  check("B: listeden oyuncuya basınca onun sayfası açılır", await until(async () => (await B.locator(".feed-me-name").innerText()) === "Elif" && (await B.locator(".feed-follow-modal").count()) === 0));
+  await B.locator(".feed-back").tap();
+  await B.locator(".feed-post .feed-author-name").first().tap();
+  await until(async () => (await B.locator(".feed-me-name").innerText()) === "Ayse");
+  await B.locator(".feed-follow-following").tap();
+  check("B: Takip listesi açılır (kaydı olmayanlar gösterilmez)", await until(async () => (await B.locator(".feed-follow-modal .feed-empty").count()) === 1));
+  await B.locator(".feed-follow-modal .profile-close").tap();
   await B.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/feed-player.png` : "/dev/null" }).catch(() => {});
   await B.locator(".feed-player-req").tap();
   check("B: oyuncu sayfasında fotoğrafı şikâyet düğmesi", (await B.locator(".feed-photo-report").count()) === 1);

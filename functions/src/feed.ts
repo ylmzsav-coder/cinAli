@@ -169,6 +169,32 @@ export async function followCounts(uid: string): Promise<{ followers: number; fo
   return { followers: followers.data().count, following: following.data().count };
 }
 
+export const FOLLOW_LIST_MAX = 200;
+
+/**
+ * Takipçi ya da takip listesi: kind "followers" (oyuncuyu ekleyenler) ya da "following" (oyuncunun listesi).
+ * En çok 200 kişi; engellenenler gösterilmez. Ad, fotoğraf ve seviye oyuncunun kendi kaydından alınır.
+ */
+export const followList = onCall(async (req) => {
+  const me = uidOf(req);
+  const uid = str(req.data?.uid);
+  const kind = req.data?.kind === "following" ? "following" : "followers";
+  if (!uid) fail("badRequest", {}, "invalid-argument");
+  const snap = kind === "following"
+    ? await db.collection("users").doc(uid).collection("friends").select().limit(FOLLOW_LIST_MAX).get()
+    : await db.collectionGroup("friends").where("fid", "==", uid).select().limit(FOLLOW_LIST_MAX).get();
+  const ids = [...new Set(snap.docs.map((d) => (kind === "following" ? d.id : d.ref.parent.parent?.id ?? "")).filter(Boolean))];
+  if (!ids.length) return { list: [] };
+  const [hide, docs] = await Promise.all([hiddenUids(me, ids), db.getAll(...ids.map((id) => db.collection("users").doc(id)))]);
+  const list = docs.filter((d) => d.exists && !hide.has(d.id)).map((d) => {
+    const u = d.data() ?? {};
+    const played = Number(u.gamesPlayed ?? 0), won = Number(u.gamesWon ?? 0);
+    return { uid: d.id, name: (u.name as string) || "?", photo: (u.photo as string | undefined) ?? null, rate: ratePercent(won, played), played, won, favorite: null };
+  });
+  list.sort((a, b) => a.name.localeCompare(b.name, "tr"));
+  return { list };
+});
+
 /** Yazarların profil fotoğrafları (users/{uid}.photo; oyuncu "Profil fotoğrafını göster"i kapatınca silinir). */
 async function photosOf(uids: Iterable<string>): Promise<Map<string, string | null>> {
   const ids = [...new Set(uids)].filter(Boolean);

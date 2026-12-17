@@ -188,6 +188,8 @@ export interface FeedPage { list: FeedPost[]; more: boolean; next: number; /** O
 /** Akışın ne gösterdiği: genel akış, kendi paylaşımlarım ya da bir oyuncunun sayfası. */
 export type FeedScope = { kind: "all" } | { kind: "mine" } | { kind: "player"; uid: string };
 
+export type FollowKind = "followers" | "following";
+
 export interface FeedApi {
   list(scope: FeedScope, before?: number): Promise<FeedPage>;
   post(kind: PostKind, author: FeedAuthor, text: string, image?: string): Promise<void>;
@@ -196,6 +198,8 @@ export interface FeedApi {
   remove(id: string): Promise<void>;
   removeComment(id: string, cid: string): Promise<void>;
   report(id: string, cid?: string): Promise<void>;
+  /** Takipçi (onu ekleyenler) ya da takip (kendi arkadaş listesi) listesi */
+  follows(uid: string, kind: FollowKind): Promise<FeedAuthor[]>;
 }
 
 /** Cihazdaki akış (sunucu yokken): bütün paylaşımlar bu oyuncunundur. */
@@ -216,4 +220,5 @@ export const localFeed: FeedApi = {
   async remove(id) { deletePost(id); },
   async removeComment(id, cid) { deleteComment(id, cid); },
   async report() { /* cihazda başka oyuncu yok */ },
+  async follows() { return []; /* arkadaş listesi çevrimiçi */ },
 };

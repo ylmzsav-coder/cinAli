@@ -1,7 +1,7 @@
 /** Herkese açık akış (sunucu çağrıları: functions/src/feed.ts). */
 import { uiLang } from "../i18n";
 import { call, currentUser } from "./cloud";
-import type { FeedApi, FeedPage } from "../feed";
+import type { FeedApi, FeedAuthor, FeedPage } from "../feed";
 
 export const cloudFeed: FeedApi = {
   async list(scope, before) {
@@ -16,6 +16,7 @@ export const cloudFeed: FeedApi = {
   async remove(id) { await call("feedDelete", { id }); },
   async removeComment(id, cid) { await call("feedDeleteComment", { id, cid }); },
   async report(id, cid) { await call("feedReport", { id, cid }); },
+  async follows(uid, kind) { return (await call<{ list: FeedAuthor[] }>("followList", { uid, kind })).list; },
 };
 
 const PHOTO_SENT_KEY = "wordokey.photoSent";

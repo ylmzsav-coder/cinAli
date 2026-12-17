@@ -989,6 +989,8 @@ const en: Messages = {
   feedSince: "Joined",
   feedFollowers: "Followers",
   feedFollowing: "Following",
+  feedFollowEmpty: "No one here yet.",
+  feedFollowOffline: "The friend list appears here once online play is on.",
   feedKindText: "Post",
   feedKindDuel: "Duel call",
   feedKindMoment: "Game moment",

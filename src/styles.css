@@ -3095,6 +3095,16 @@ button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: no
 .feed-me-name:has(+ .feed-followers) { margin-bottom: 0; }
 .feed-followers { font-size: 0.9rem; opacity: 0.85; margin: 2px 0 6px; display: flex; gap: 16px; }
 .feed-followers b { font-size: 1.05rem; margin-right: 2px; }
+.feed-follow-btn { background: none; border: none; padding: 2px 0; color: inherit; font: inherit; cursor: pointer; text-decoration: underline dotted rgba(255,255,255,0.4); text-underline-offset: 3px; box-shadow: none; min-height: 0; }
+.feed-follow-btn:active { opacity: 0.6; }
+.feed-follow-bg { z-index: 60; }
+.feed-follow-modal { width: min(440px, 94vw); max-height: 86vh; display: flex; flex-direction: column; padding: 12px 14px; }
+.feed-follow-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.feed-follow-top h3 { margin: 0; font-size: 1.05rem; }
+.feed-follow-top .profile-close { position: static; flex: none; }
+.feed-follow-list { overflow-y: auto; display: grid; gap: 6px; }
+.feed-follow-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 6px 8px; border-radius: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); color: inherit; box-shadow: none; min-height: 0; }
+.feed-follow-name { flex: 1; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .feed-me-rows { display: grid; gap: 4px; font-size: 0.9rem; }
 .feed-me-rows > div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 3px; }
 .feed-me-rows span { opacity: 0.8; }
