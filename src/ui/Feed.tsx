@@ -431,7 +431,8 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
           )}
           {view.tab === "mine" && <MeHeader me={me} ctx={ctx} followers={followers} />}
           {!CLOUD && view.tab !== "player" && <p className="feed-offline muted small">🔒 {t(view.tab === "all" ? "feedOfflineAll" : "feedOffline")}</p>}
-          {view.tab !== "player" && <Composer ctx={ctx} draft={draft} />}
+          {/* Paylaşım yalnızca Akış (kendi sayfam) üzerinden; Ana akışta yalnızca paylaşımlar */}
+          {view.tab === "mine" && <Composer ctx={ctx} draft={draft} />}
           {loadErr && <p className="feed-err">{loadErr} <button type="button" className="link" onClick={() => void load()}>{t("retry")}</button></p>}
           {posts === null ? <p className="feed-empty muted">…</p>
             : posts.length === 0 ? <p className="feed-empty muted">{t(view.tab === "player" ? "feedEmptyPlayer" : "feedEmpty")}</p>

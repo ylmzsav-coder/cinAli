@@ -31,7 +31,7 @@ async function player(browser, name, photo) {
 (async () => {
   const b = await chromium.launch();
   const A = await player(b, "Ayse", PHOTO), B = await player(b, "Bora");
-  await A.locator(".leader-feed-all").tap();
+  await A.locator(".leader-feed-mine").tap();
   await A.locator(".feed-compose button[role=tab]").nth(2).tap();
   await A.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın!");
   await A.locator(".feed-compose-bar button.primary").tap();

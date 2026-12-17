@@ -431,6 +431,7 @@ for (const tb of TABLES) {
     await p.locator(".feed-close").tap(); await W(p, 300);
     await p.locator(".leader-feed-all").tap(); await W(p, 300);
     check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-tabs button[aria-selected=true]").innerText()).includes("Ana akış") && (await p.locator(".feed-post").count()) === 2);
+    check("Ana akışta paylaşım alanı yok (paylaşım yalnızca Akış sayfasında)", (await p.locator(".feed-compose").count()) === 0);
     await p.locator(".feed-mine-tab").tap(); await W(p, 300);
     check("Ana akıştan soldaki Akış düğmesiyle kendi sayfama dönülür", (await p.locator(".feed-me").count()) === 1 && (await p.locator(".feed-mine-tab").getAttribute("aria-selected")) === "true");
     await p.locator(".feed-close").tap(); await W(p, 300);
