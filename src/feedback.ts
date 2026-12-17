@@ -71,19 +71,20 @@ export function pop() {
 }
 
 /**
- * Paylaşım yapıldı sesi ("diririring"): hızla yükselen beş notalık parlak arpej ve sonunda kısa bir
+ * Paylaşım yapıldı sesi ("diririring"): hızla yükselen beş notalık dolgun arpej ve sonunda kısa bir
  * çınlama (yaklaşık 0,7 sn). Dosya gerekmez (Web Audio).
  */
 export function postedSound() {
   const a = audio();
   if (!a) return;
   const t0 = a.currentTime + 0.01;
-  const notes = [1046.5, 1318.5, 1568, 2093, 2637]; // Do6 Mi6 Sol6 Do7 Mi7
+  // Kullanıcının isteğiyle bir oktav kalın (ince değil, dolgun "tin"): Do5 Mi5 Sol5 Do6 Mi6
+  const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
   notes.forEach((f, i) => {
     const t = t0 + i * 0.065;
     const last = i === notes.length - 1;
     const dur = last ? 0.45 : 0.14;
-    for (const [type, mul, vol] of [["triangle", 1, 0.16], ["sine", 2, 0.05]] as const) {
+    for (const [type, mul, vol] of [["triangle", 1, 0.2], ["sine", 2, 0.04], ["sine", 0.5, 0.06]] as const) {
       const osc = a.createOscillator();
       const gain = a.createGain();
       osc.type = type;
