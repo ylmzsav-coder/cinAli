@@ -38,6 +38,8 @@ import { Avatar, MyStatsModal } from "./Profile";
 import type { OnGame } from "./Friends";
 import { tableLabel } from "./tableLabel";
 import { TopHatIcon } from "./TopHat";
+import { ChipRain } from "./ChipRain";
+import { RAIN_MIN_GAMES } from "../economy/config";
 import { MicIcon } from "./MicIcon";
 import { LeaderButtons, type LeaderKind, LeadersModal } from "./Leaders";
 import { FeedModal } from "./Feed";
@@ -156,8 +158,22 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
     if (open) setFeedPlayer(notice);
     setNotice(null);
   };
-  // Çipi biten oyuncunun hediye sayacı (dakikada bir güncellenir)
-  const refillAt = w.ready ? wallet.refillAt() : null;
+  // Günlük çip yağmuru: bakiyesi 100'ün altına düşen, en az 10 oyun tamamlamış oyuncuya günde bir kez,
+  // seviyesine göre (Sosyete 400, Fifty Cent 300, Çarli 200, Çayhane 100); ana menüde kendiliğinden yağar
+  const [rain, setRain] = useState<string | null>(null);
+  const rainBusy = useRef(false);
+  const { rate: myR, played: myPlayed } = myRate();
+  const rainReady = w.ready && wallet.canClaimRain(myPlayed);
+  useEffect(() => {
+    if (!rainReady || rainBusy.current) return;
+    rainBusy.current = true;
+    wallet.claimRain(myR, myPlayed)
+      .then((n) => setRain(t("rainToast", { n, tier: tierName(myR) })))
+      .catch(() => { /* bugün alınmış ya da şartlar sağlanmıyor */ })
+      .finally(() => { rainBusy.current = false; });
+  }, [rainReady, myR, myPlayed]);
+  // Çipi biten oyuncunun hediye sayacı (dakikada bir güncellenir); 10 oyundan sonra yerini çip yağmuru alır
+  const refillAt = w.ready && myPlayed < RAIN_MIN_GAMES ? wallet.refillAt() : null;
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     if (refillAt === null) return;
@@ -402,6 +418,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             </div>
           )}
           {toast && <div className="toast">{toast}</div>}
+          {rain && <ChipRain text={rain} onDone={() => setRain(null)} />}
           {canResume && <button type="button" className="primary big" onClick={onResume}>{resumeLabel}</button>}
           {/* Masalar: [Çayhane, Çarli] [Fifty Cent, Sosyete]; ardından [Mağaza, Kurallar] */}
           <div className="hub-row">

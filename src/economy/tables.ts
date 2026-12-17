@@ -1,5 +1,5 @@
 import type { BotLevel } from "../game/bot";
-import { CAYHANE_KUCUK_ENTRY, CAYHANE_KUCUK_PRIZE, CAYHANE_ORTA_ENTRY, CAYHANE_ORTA_PRIZE, CARLI_ENTRY, CARLI_PRIZE, CARLI_ORTA_ENTRY, CARLI_ORTA_PRIZE, CARLI_BUYUK_ENTRY, CARLI_BUYUK_PRIZE, TABLE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, USTA_ENTRY, USTA_PRIZE, SOSYETE_ORTA_ENTRY, SOSYETE_ORTA_PRIZE, SOSYETE_BUYUK_ENTRY, SOSYETE_BUYUK_PRIZE, OZEL_ENTRY, OZEL_PRIZE, OZEL_USTA_ENTRY, OZEL_USTA_PRIZE, OZEL_BUYUK_ENTRY, OZEL_BUYUK_PRIZE, MATCH_STAKES, MATCH_TURN_SECONDS, DUEL_STAKES, DUEL2_STAKES, DUEL2_MIN_RATE, DUEL_TURN_SECONDS, SOSYETE_TURN_SECONDS } from "./config";
+import { CAYHANE_KUCUK_ENTRY, CAYHANE_KUCUK_PRIZE, CAYHANE_ORTA_ENTRY, CAYHANE_ORTA_PRIZE, CARLI_ENTRY, CARLI_PRIZE, CARLI_ORTA_ENTRY, CARLI_ORTA_PRIZE, CARLI_BUYUK_ENTRY, CARLI_BUYUK_PRIZE, TABLE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, USTA_ENTRY, USTA_PRIZE, SOSYETE_ORTA_ENTRY, SOSYETE_ORTA_PRIZE, SOSYETE_BUYUK_ENTRY, SOSYETE_BUYUK_PRIZE, OZEL_ENTRY, OZEL_PRIZE, OZEL_USTA_ENTRY, OZEL_USTA_PRIZE, OZEL_BUYUK_ENTRY, OZEL_BUYUK_PRIZE, MATCH_STAKES, MATCH_TURN_SECONDS, DUEL_STAKES, DUEL2_STAKES, DUEL2_MIN_RATE, DUEL_TURN_SECONDS, SOSYETE_TURN_SECONDS, RAIN_CHIPS } from "./config";
 
 /** Sosyete masalarında eli açmak için gereken puan (diğer Word Okey masalarında sınır yok: bir kelime yeter). */
 export const SOSYETE_OPEN_NEED = 101;
@@ -61,6 +61,11 @@ export function rateTier(rate: number): { tier: RateTier; next: RateTier | null 
   let i = 0;
   while (i + 1 < RATE_TIERS.length && rate >= RATE_TIERS[i + 1].min) i++;
   return { tier: RATE_TIERS[i], next: RATE_TIERS[i + 1] ?? null };
+}
+
+/** Günlük çip yağmuru: başarı oranının seviyesine göre çip (Çayhane 100, Çarli 200, Fifty Cent 300, Sosyete 400). */
+export function rainChipsFor(rate: number): number {
+  return RAIN_CHIPS[rateTier(rate).tier.table as keyof typeof RAIN_CHIPS] ?? RAIN_CHIPS.caylak;
 }
 
 /** Masadaki kumbaranın çerçeve rengi: oyuncunun başarı oranının seviye (branş) rengi (Çarli sarı …). */

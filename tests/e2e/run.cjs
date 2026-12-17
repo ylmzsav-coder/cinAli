@@ -964,9 +964,27 @@ for (const tb of TABLES) {
       check("hazır mesajlarda 'Seri olalım lütfen' yok (11 mesaj)", !msgs.some((m) => m.includes("Seri olalım")) && msgs.length === 11, msgs.join(" | "));
       await h.context().close();
     }
-    // Ücretsiz destek: çipi biten oyuncuya 12 saat sonra 100 çip kendiliğinden yüklenir (düğme yok)
+    // Günlük çip yağmuru: bakiyesi 100'ün altında, en az 10 oyun: seviyesine göre (Sosyete 400 … Çayhane 100), günde bir kez
+    for (const [won, chips, tier] of [[9, 400, "Sosyete"], [1, 100, "Çayhane"]]) {
+      const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won });
+      await h.evaluate(() => { const w = JSON.parse(localStorage.getItem("cinali.wallet")); w.balance = 50; localStorage.setItem("cinali.wallet", JSON.stringify(w)); });
+      await h.reload(); await W(h, 800); if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 700);
+      const r = await h.evaluate(() => ({ bal: JSON.parse(localStorage.getItem("cinali.wallet")).balance, rain: document.querySelector(".chip-rain-card")?.textContent ?? "", drops: document.querySelectorAll(".chip-drop").length }));
+      await h.reload(); await W(h, 800); if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 700);
+      const again = await h.evaluate(() => ({ bal: JSON.parse(localStorage.getItem("cinali.wallet")).balance, rain: !!document.querySelector(".chip-rain") }));
+      check(`çip yağmuru (${tier}): 50 → ${50 + chips}, çipler yağar; aynı gün ikinci kez yağmaz`, r.bal === 50 + chips && r.rain.includes(`${chips} çip`) && r.rain.includes(tier) && r.drops > 10 && again.bal === 50 + chips && !again.rain, JSON.stringify({ r, again }));
+      await h.context().close();
+    }
     {
-      const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 4 });
+      const h = await fresh(browser, "Pixel 7 landscape", { played: 9, won: 5 });
+      await h.evaluate(() => { const w = JSON.parse(localStorage.getItem("cinali.wallet")); w.balance = 50; localStorage.setItem("cinali.wallet", JSON.stringify(w)); });
+      await h.reload(); await W(h, 800); if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 700);
+      check("çip yağmuru 10 oyundan önce yok (9 oyun, 50 çip)", JSON.parse(await h.evaluate(() => localStorage.getItem("cinali.wallet"))).balance === 50 && (await h.locator(".chip-rain").count()) === 0);
+      await h.context().close();
+    }
+    // Ücretsiz destek (10 oyundan önce): çipi biten oyuncuya 12 saat sonra 100 çip kendiliğinden yüklenir (düğme yok)
+    {
+      const h = await fresh(browser, "Pixel 7 landscape", { played: 9, won: 4 });
       await h.evaluate(() => { const w = JSON.parse(localStorage.getItem("cinali.wallet")); w.balance = 10; w.brokeSince = Date.now() - 3 * 3600_000; localStorage.setItem("cinali.wallet", JSON.stringify(w)); });
       await h.reload(); await W(h, 800); if (await h.locator(".splash-hit").count()) await h.locator(".splash-hit").tap(); await W(h, 500);
       const wait = await h.locator(".refill-wait").innerText().catch(() => "");

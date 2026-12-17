@@ -3327,3 +3327,13 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .img-viewer-stage img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center; user-select: none; -webkit-user-drag: none; will-change: transform; }
 .img-viewer-x { position: absolute; top: calc(10px + env(safe-area-inset-top, 0px)); right: 12px; width: 44px; height: 44px; border-radius: 50%; padding: 0;
   background: rgba(0,0,0,0.55); color: #fff; border: 1px solid rgba(255,255,255,0.35); font-size: 1.3rem; z-index: 1; }
+
+/* Günlük çip yağmuru: yağan altın çipler ve ortada hediye yazısı */
+.chip-rain { position: fixed; inset: 0; z-index: 2500; overflow: hidden; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.25); }
+.chip-drop { position: absolute; top: -60px; border-radius: 50%; animation-name: chip-fall; animation-timing-function: linear; animation-iteration-count: 2;
+  background: radial-gradient(circle at 35% 30%, #fff3b0 0 14%, #ffd54f 15% 52%, #f5a623 53% 70%, #c77c00 71%); box-shadow: 0 2px 4px rgba(0,0,0,0.4); }
+.chip-drop::after { content: ""; position: absolute; inset: 22%; border-radius: 50%; border: 2px dashed rgba(140,80,0,0.55); }
+@keyframes chip-fall { from { transform: translateY(0) rotate(0deg); } to { transform: translateY(calc(100vh + 120px)) rotate(540deg); } }
+.chip-rain-card { position: relative; max-width: min(88vw, 460px); padding: 16px 22px; border-radius: 18px; text-align: center; font-weight: 800; font-size: 1.15rem; line-height: 1.35;
+  color: #3b2500; background: linear-gradient(#ffe082, #ffb300); border: 3px solid #fff3c4; box-shadow: 0 8px 24px rgba(0,0,0,0.45); animation: rain-pop 0.45s ease-out; }
+@keyframes rain-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }

@@ -1,5 +1,6 @@
 import { onCall } from "firebase-functions/v2/https";
-import { AD_DAILY_LIMIT, AD_REWARD, DAILY_BONUS, REFILL_CHIPS, REFILL_MS, WELCOME_CHIPS, dayKey } from "../../src/economy/config";
+import { AD_DAILY_LIMIT, AD_REWARD, DAILY_BONUS, RAIN_BELOW, RAIN_MIN_GAMES, REFILL_CHIPS, REFILL_MS, WELCOME_CHIPS, dayKey } from "../../src/economy/config";
+import { rainChipsFor } from "../../src/economy/tables";
 import { IS_EMULATOR, WalletDoc, applyTx, db, fail, uidOf, walletRef } from "./common";
 import { cleanName } from "./profanity";
 
@@ -48,6 +49,23 @@ export const claimRefill = onCall(async (req) => {
     if (!w) return fail("noWallet");
     if (!w.brokeSince || Date.now() < w.brokeSince + REFILL_MS) fail("refillNotReady");
     return view(applyTx(t, uid, w, REFILL_CHIPS, "destek", null, { brokeSince: null }));
+  });
+});
+
+/**
+ * Günlük çip yağmuru: bakiyesi 100'ün altındaki, en az 10 oyun tamamlamış oyuncuya günde bir kez,
+ * başarı oranı seviyesine göre (Çayhane 100, Çarli 200, Fifty Cent 300, Sosyete 400).
+ */
+export const claimRain = onCall(async (req) => {
+  const uid = uidOf(req);
+  return db.runTransaction(async (t) => {
+    const w = (await t.get(walletRef(uid))).data() as WalletDoc | undefined;
+    if (!w) return fail("noWallet");
+    const u = (await t.get(db.collection("users").doc(uid))).data() as { gamesPlayed?: number; gamesWon?: number } | undefined;
+    const played = u?.gamesPlayed ?? 0, won = u?.gamesWon ?? 0;
+    if (played < RAIN_MIN_GAMES || w.balance >= RAIN_BELOW || w.lastRain === dayKey()) fail("rainNotReady");
+    const chips = rainChipsFor(played ? Math.round((won / played) * 100) : 0);
+    return { ...view(applyTx(t, uid, w, chips, "cip-yagmuru", null, { lastRain: dayKey() })), chips };
   });
 });
 

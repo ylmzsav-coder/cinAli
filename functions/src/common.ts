@@ -34,6 +34,8 @@ export interface WalletDoc {
   createdAt: number;
   /** Bakiye en ucuz masa girişinin altına düştüğü an (hediye çip sayacı). */
   brokeSince?: number | null;
+  /** Günlük çip yağmurunun en son alındığı gün. */
+  lastRain?: string | null;
 }
 
 export const walletRef = (uid: string) => db.collection("wallets").doc(uid);

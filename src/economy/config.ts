@@ -85,10 +85,18 @@ export const REFILL_MS = REFILL_HOURS * 3_600_000;
 /** Bakiyeye göre "çipi bitti" zamanını günceller (yeterliyse null, yeni bittiyse şimdi). */
 export const nextBrokeSince = (balance: number, prev: number | null | undefined, now = Date.now()): number | null =>
   balance >= REFILL_BELOW ? null : prev ?? now;
+/**
+ * Günlük çip yağmuru: bakiyesi 100 çipin altına düşen ve en az 10 oyun tamamlamış oyuncuya günde bir kez,
+ * başarı oranı seviyesine göre hediye çip (Sosyete 400, Fifty Cent 300, Çarli 200, Çayhane 100).
+ * 10 oyundan önce eski destek (12 saat sonra 100 çip) geçerlidir; 10 oyundan sonra yalnızca yağmur.
+ */
+export const RAIN_BELOW = 100;
+export const RAIN_MIN_GAMES = 10;
+export const RAIN_CHIPS = { caylak: 100, carli: 200, ozel2: 300, usta: 400 } as const;
 export const AD_REWARD = 50;
 export const AD_DAILY_LIMIT = 5;
 
-export type TxReason = "hosgeldin" | "gunluk" | "reklam" | "satin-alma" | "masa-giris" | "masa-odul" | "iade" | "destek" | "el-bonus" | "hediye-gonder" | "hediye-cip" | "davet" | "profil-bakan";
+export type TxReason = "hosgeldin" | "gunluk" | "reklam" | "satin-alma" | "masa-giris" | "masa-odul" | "iade" | "destek" | "el-bonus" | "hediye-gonder" | "hediye-cip" | "davet" | "profil-bakan" | "cip-yagmuru";
 
 /** Profiline bakanlar: gizli bir ziyaretçinin adını ve fotoğrafını açmanın bedeli (çip). */
 export const PROFILE_VIEW_PRICE = 100;

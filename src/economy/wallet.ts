@@ -7,7 +7,8 @@
  */
 import { doc, onSnapshot } from "firebase/firestore";
 import { CLOUD, call, currentUser, firestore } from "../online/cloud";
-import { AD_DAILY_LIMIT, AD_REWARD, DAILY_BONUS, REFILL_CHIPS, REFILL_MS, TxReason, WELCOME_CHIPS, WELCOME_GAMES, dayKey, nextBrokeSince } from "./config";
+import { AD_DAILY_LIMIT, AD_REWARD, DAILY_BONUS, RAIN_BELOW, RAIN_MIN_GAMES, REFILL_CHIPS, REFILL_MS, TxReason, WELCOME_CHIPS, WELCOME_GAMES, dayKey, nextBrokeSince } from "./config";
+import { rainChipsFor } from "./tables";
 
 export { AD_DAILY_LIMIT, AD_REWARD, DAILY_BONUS, REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES };
 export type { TxReason };
@@ -19,6 +20,8 @@ export interface WalletData {
   adsToday: number;
   /** Bakiye en ucuz masa girişinin altına düştüğü an (hediye çip sayacı); yeterliyse null. */
   brokeSince?: number | null;
+  /** Günlük çip yağmurunun en son alındığı gün. */
+  lastRain?: string | null;
   /** Sunucu modunda ilk veri geldi mi. */
   ready: boolean;
   /** Kumbara bu açılışta yeni oluşturuldu (hoş geldin hediyesi verildi). */
@@ -38,6 +41,10 @@ export interface WalletApi {
   refillAt(): number | null;
   canClaimRefill(): boolean;
   claimRefill(): Promise<void>;
+  /** Günlük çip yağmuru alınabilir mi (bakiye 100'ün altında, en az 10 oyun, bugün alınmadı). */
+  canClaimRain(played: number): boolean;
+  /** Çip yağmurunu alır; yüklenen çip sayısını döndürür. */
+  claimRain(rate: number, played: number): Promise<number>;
   /** Reklam izlendikten sonra ödülü ister. */
   rewardAd(): Promise<void>;
   /** Satın alma onaylandıktan sonra çipleri ekler. */
@@ -77,6 +84,10 @@ abstract class Base {
   canClaimRefill(): boolean {
     const at = this.refillAt();
     return at !== null && Date.now() >= at;
+  }
+
+  canClaimRain(played: number): boolean {
+    return this.data.ready && played >= RAIN_MIN_GAMES && this.data.balance < RAIN_BELOW && this.data.lastRain !== dayKey();
   }
 
   adsLeftToday(): number {
@@ -128,6 +139,7 @@ class LocalWallet extends Base implements WalletApi {
       adsDay: stored?.adsDay ?? null,
       adsToday: stored?.adsToday ?? 0,
       brokeSince: stored?.brokeSince ?? null,
+      lastRain: stored?.lastRain ?? null,
       ready: true,
       welcome: !stored,
     };
@@ -182,6 +194,13 @@ class LocalWallet extends Base implements WalletApi {
     this.commit(REFILL_CHIPS, { brokeSince: null });
   }
 
+  async claimRain(rate: number, played: number) {
+    if (!this.canClaimRain(played)) throw Object.assign(new Error("rainNotReady"), { code: "rainNotReady", params: {} });
+    const n = rainChipsFor(rate);
+    this.commit(n, { lastRain: dayKey() });
+    return n;
+  }
+
   async rewardAd() {
     const used = this.data.adsDay === dayKey() ? this.data.adsToday : 0;
     if (used >= AD_DAILY_LIMIT) throw Object.assign(new Error("adLimit"), { code: "adLimit", params: {} });
@@ -208,7 +227,7 @@ class CloudWallet extends Base implements WalletApi {
         onSnapshot(doc(firestore(), "wallets", user.uid), (snap) => {
           const d = snap.data();
           if (!d) return;
-          this.emit({ balance: d.balance, lastDaily: d.lastDaily ?? null, adsDay: d.adsDay ?? null, adsToday: d.adsToday ?? 0, brokeSince: d.brokeSince ?? null, ready: true, welcome });
+          this.emit({ balance: d.balance, lastDaily: d.lastDaily ?? null, adsDay: d.adsDay ?? null, adsToday: d.adsToday ?? 0, brokeSince: d.brokeSince ?? null, lastRain: d.lastRain ?? null, ready: true, welcome });
         });
       })
       .catch(() => {
@@ -222,6 +241,11 @@ class CloudWallet extends Base implements WalletApi {
 
   async claimRefill() {
     await call("claimRefill");
+  }
+
+  async claimRain() {
+    const r = (await call("claimRain")) as { chips?: number } | undefined;
+    return r?.chips ?? 0;
   }
 
   async rewardAd() {
