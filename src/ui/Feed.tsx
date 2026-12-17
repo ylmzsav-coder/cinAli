@@ -412,9 +412,9 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
           <h3>📰 {t("feedTitle")}</h3>
           <div className="feed-tabs" role="tablist">
             <button type="button" role="tab" aria-selected={view.tab === "all"} className={view.tab === "all" ? "primary" : ""} onClick={() => setView({ tab: "all" })}>🌍 {t("feedTabAll")}</button>
-            <button type="button" role="tab" aria-selected={view.tab === "mine"} className={view.tab === "mine" ? "primary" : ""} onClick={() => setView({ tab: "mine" })}>👤 {t("feedTabMine")}</button>
           </div>
-          <button type="button" className="profile-close feed-close" onClick={onClose} aria-label={t("close")}>✕</button>
+          {/* Çıkış: Akış kapanır, ana menüye (ya da oyun sonu ekranına) dönülür */}
+          <button type="button" className="feed-close feed-exit" onClick={onClose}>🚪 {t("exitShort")}</button>
         </div>
         <div className="feed-scroll" ref={scrollRef}>
           {view.tab === "player" && (

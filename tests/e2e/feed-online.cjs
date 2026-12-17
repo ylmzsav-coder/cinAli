@@ -89,7 +89,7 @@ async function player(browser, name, photo) {
   await A.locator(".feed-c .feed-c-req").tap();
   check("A: yorumcuya oyun isteği penceresi", await until(async () => (await A.locator(".game-req-modal").count()) === 1));
   await A.locator(".game-req-modal .link").tap();
-  await A.locator(".feed-tabs button").nth(1).tap();
+  await A.locator(".feed-close").tap(); await A.locator(".leader-feed-mine").tap();
   check("A: Paylaşımlarım sekmesinde kendi paylaşımı", await until(async () => (await A.locator(".feed-me").count()) === 1 && (await A.locator(".feed-post").count()) === 1));
   check("A: kendi kartında da 1.250 Takipçiler 2 Takip", await until(async () => /^1\.250\s*Takipçiler\s*2\s*Takip$/.test((await A.locator(".feed-followers").innerText()).trim())));
   await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/feed-mine.png` : "/dev/null" }).catch(() => {});
