@@ -79,7 +79,7 @@ export function postedSound() {
   const a = audio();
   if (!a) return;
   // Kullanıcının isteğiyle: açılış müziğinin (piyano) en sondaki bitiş vuruşu (public/audio/posted.m4a,
-  // 0,45 sn: yalnızca vuruş, sonda uzama yok; tık sesi olmasın diye son 0,04 sn kısılır). Kayıt yüklenemezse aşağıdaki kod içi "tin" sesi çalar.
+  // 0,65 sn: vuruş ve kısa bir tını, sonda uzama yok; son 0,12 sn yumuşakça kısılır). Kayıt yüklenemezse aşağıdaki kod içi "tin" sesi çalar.
   if (postedBuf) {
     const src = a.createBufferSource();
     const g = a.createGain();
