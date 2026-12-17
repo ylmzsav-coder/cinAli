@@ -78,12 +78,12 @@ export function pop() {
 export function postedSound() {
   const a = audio();
   if (!a) return;
-  // Kullanıcının isteğiyle: açılış müziğinin (piyano) en sondaki bitiş vuruşu (public/audio/posted.m4a,
-  // 0,65 sn: vuruş ve kısa bir tını, sonda uzama yok; son 0,12 sn yumuşakça kısılır). Kayıt yüklenemezse aşağıdaki kod içi "tin" sesi çalar.
+  // Kullanıcının seçtiği ses: iki notalı yumuşak "din-don" (Mi5 → Do5, 0,6 sn; public/audio/posted.m4a).
+  // Kayıt yüklenemezse aşağıda aynı ses kodla çalınır.
   if (postedBuf) {
     const src = a.createBufferSource();
     const g = a.createGain();
-    g.gain.value = 0.08; // kullanıcının isteğiyle hafif bir "tin" (0,5 → 0,25 → 0,08)
+    g.gain.value = 0.11; // önceki kısık paylaşım sesiyle aynı duyulan seviye
     src.buffer = postedBuf;
     src.connect(g).connect(a.destination);
     src.start();
@@ -101,25 +101,22 @@ export function preparePostedSound() {
 
 function synthPosted(a: AudioContext) {
   const t0 = a.currentTime + 0.01;
-  // Kullanıcının isteğiyle bir oktav kalın (ince değil, dolgun "tin"): Do5 Mi5 Sol5 Do6 Mi6
-  const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
-  notes.forEach((f, i) => {
-    const t = t0 + i * 0.065;
-    const last = i === notes.length - 1;
-    const dur = last ? 0.45 : 0.14;
-    for (const [type, mul, vol] of [["triangle", 1, 0.035], ["sine", 2, 0.007], ["sine", 0.5, 0.01]] as const) {
+  // Mi5 → Do5 (0,14 sn arayla), her nota kısa vuruş ve sönen tını
+  for (const [f, at, dur] of [[659.25, 0, 0.45], [523.25, 0.14, 0.46]] as const) {
+    const t = t0 + at;
+    for (const [mul, vol] of [[1, 0.03], [2, 0.006], [0.5, 0.011]] as const) {
       const osc = a.createOscillator();
       const gain = a.createGain();
-      osc.type = type;
+      osc.type = "sine";
       osc.frequency.setValueAtTime(f * mul, t);
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(vol, t + 0.012);
+      gain.gain.exponentialRampToValueAtTime(vol, t + 0.01);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       osc.connect(gain).connect(a.destination);
       osc.start(t);
       osc.stop(t + dur + 0.03);
     }
-  });
+  }
 }
 
 /** Kısa titreşim; son saniyede daha güçlü. */
