@@ -29,6 +29,8 @@ import { LobbyRulesLink } from "./LobbyRules";
 import { stopJingle } from "../jingles";
 import { SitFriendChoices, TableLobby } from "./Lobby";
 import { AUTO_NEXT_SECONDS } from "./Game";
+import { FeedModal } from "./Feed";
+import { captureElement } from "../feed";
 import type { MatchAction } from "../match/rules";
 import { matchTable, type TableConfig } from "../economy/tables";
 
@@ -308,10 +310,14 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   // Oyun bitince 9 sn sayaç: sonuç penceresi açıkken masadan ayrılmazsa aynı girişle yeni oyun başlar
   const endShown = saved?.state.phase === "over" && !(saved.state.winner === ME && rocket !== "done");
   const [autoLeft, setAutoLeft] = useState<number | null>(null);
+  // Oyun anı Akış'ta paylaşılırken (görüntü alınırken ve Akış açıkken) otomatik yeni oyun bekler
+  const [feedDraft, setFeedDraft] = useState<{ kind: "moment"; image?: string } | null>(null);
+  const [shooting, setShooting] = useState(false);
+  const overRef = useRef<HTMLDivElement>(null);
   const againRef = useRef<() => void>(() => {});
   againRef.current = () => { if (saved) start(saved.entry, saved.state.players.length < (V.seats ?? 4)); };
   useEffect(() => {
-    if (!endShown || (online && !online.again)) { setAutoLeft(null); return; }
+    if (!endShown || feedDraft || shooting || (online && !online.again)) { setAutoLeft(null); return; }
     let n = AUTO_NEXT_SECONDS;
     setAutoLeft(n);
     const id = window.setInterval(() => {
@@ -320,7 +326,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
       if (n <= 0) { window.clearInterval(id); againRef.current(); }
     }, 1000);
     return () => window.clearInterval(id);
-  }, [endShown, saved?.state.seed]);
+  }, [endShown, saved?.state.seed, !!feedDraft, shooting]);
 
   // Oyun bitince ödeme: kazanana ödül, berabere biterse giriş iadesi
   useEffect(() => {
@@ -755,7 +761,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
       {over && w === ME && rocket === "fly" && <RocketLaunch sound={sound} vibration={settings.vibration !== false} onDone={() => setRocket("done")} />}
       {over && !(w === ME && rocket !== "done") && (
         <div className="modal-bg">
-          <div className="modal ct-over" role="dialog">
+          <div ref={overRef} className="modal ct-over" role="dialog">
             {/* Kazanınca Word Okey'deki gibi: çipler rakiplerden uçup Kumbara'ya düşer */}
             {w === ME && saved.settled && (saved.payout ?? 0) > 0 ? <WinKumbara prize={saved.payout!} from=".ct-seat" sound={sound} vibration={settings.vibration !== false} />
               : <h3>{w === ME ? `🎉 ${t(K.win)}` : w === null ? `🤝 ${t("ctDrawn")}` : <><Icon /> {t(K.lost, { name: state.players[w].name })}</>}</h3>}
@@ -766,9 +772,19 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
             </div>
             {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}
             {msg && <p className="duel-soon">{msg}</p>}
+            {/* Kazanılan oyunun anı: pencerenin ekran görüntüsü Akış'ta paylaşılabilir (oyuncu isterse) */}
+            {w === ME && (
+              <button type="button" className="feed-moment-btn no-shot" disabled={shooting} onClick={async () => {
+                setShooting(true);
+                const image = overRef.current ? await captureElement(overRef.current) : null;
+                setShooting(false);
+                setFeedDraft({ kind: "moment", image: image ?? undefined });
+              }}>📸 {t("feedShareMoment")}</button>
+            )}
           </div>
         </div>
       )}
+      {feedDraft && <FeedModal draft={feedDraft} onClose={() => setFeedDraft(null)} />}
     </div>
   );
 }
