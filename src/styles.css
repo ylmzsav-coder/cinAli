@@ -3126,8 +3126,6 @@ button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: no
 .feed-compose-bar { display: flex; align-items: center; gap: 8px; }
 .feed-compose-bar .feed-count { margin-left: auto; }
 /* Profilini paylaş: Paylaş'ın altında, soldan sağa tam genişlik (mavi; oyuna davet) */
-.feed-share-profile { display: flex; width: 100%; margin-top: 6px; justify-content: center; padding: 10px 14px; font-size: 1.05rem; }
-button.primary.feed-share-profile { background: linear-gradient(180deg, #1e88e5, #1565c0); color: #fff; border-color: #0d47a1; }
 .feed-compose-img { position: relative; }
 .feed-compose-img img, .feed-img { width: 100%; max-height: 360px; object-fit: contain; border-radius: 10px; background: #0b2c1d; display: block; }
 .feed-img-x { position: absolute; top: 6px; right: 6px; border-radius: 50%; width: 32px; height: 32px; padding: 0; }
@@ -3286,8 +3284,8 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 /* Profiline bakanlar: kartta düğme; listede gizli kişiler bulanık ve "?", 👁️ ile çiple açılır */
 /* Renk: ana menüdeki Pratik (çipsiz) masa düğmesiyle aynı yeşil */
 /* Profiline bakanlar: profil kartının zemin rengi; yazı üstteki satırlarla aynı boy ve kalınlıkta (kullanıcının isteğiyle) */
-.feed-views-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 8px 0 2px; padding: 6px 10px; font: inherit; font-size: 0.9rem; font-weight: 400; background: #133f2a; color: inherit; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; text-shadow: none; box-shadow: none; }
-.feed-views-btn b { background: rgba(255,255,255,0.12); border-radius: 999px; padding: 0 8px; }
+.feed-views-btn, .feed-share-profile { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 0; padding: 6px 10px; font: inherit; font-size: 0.9rem; font-weight: 400; background: #133f2a; color: inherit; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; text-shadow: none; box-shadow: none; }
+.feed-views-btn b, .feed-share-profile b { background: rgba(255,255,255,0.12); border-radius: 999px; padding: 0 8px; }
 .feed-views-total { margin-top: 2px; }
 .feed-views-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 4px; }
 .feed-views-tabs button { justify-content: center; padding: 6px 8px; }

@@ -430,7 +430,7 @@ for (const tb of TABLES) {
     {
       // Profilini paylaş: Paylaş'ın altında tam genişlik; paylaşım menüsü yoksa kart resmi (PNG) indirilir
       const sp = p.locator(".feed-share-profile");
-      const full = await p.evaluate(() => { const b = document.querySelector(".feed-share-profile")?.getBoundingClientRect(), c = document.querySelector(".feed-compose")?.getBoundingClientRect(); return !!b && !!c && b.width >= c.width - 40; });
+      const full = await p.evaluate(() => { const b = document.querySelector(".feed-share-profile")?.getBoundingClientRect(), v = document.querySelector(".feed-views-btn")?.getBoundingClientRect(), c = document.querySelector(".feed-me")?.getBoundingClientRect(); return !!b && !!v && !!c && b.width >= c.width - 30 && v.width >= c.width - 30 && b.top >= v.bottom; });
       const dl = p.waitForEvent("download", { timeout: 8000 }).catch(() => null);
       await sp.tap();
       const d = await dl;
@@ -439,7 +439,7 @@ for (const tb of TABLES) {
       if (png && process.env.PROFILE_CARD_OUT) require("fs").writeFileSync(process.env.PROFILE_CARD_OUT, png);
       await p.locator(".feed-note").waitFor({ timeout: 3000 }).catch(() => {});
       const noted = await p.locator(".feed-note").count();
-      check("Profilini paylaş düğmesi tam genişlik; kart resmi oluşur (1080×1460 PNG) ve bilgi notu çıkar", (await sp.count()) === 1 && full && !!png && png.readUInt32BE(16) === 1080 && png.readUInt32BE(20) === 1460 && noted === 1, d ? d.suggestedFilename() : "indirme yok");
+      check("Profiline bakanlar ve altında Profilini paylaş kart genişliğinde; kart resmi oluşur (1080×1460 PNG) ve bilgi notu çıkar", (await sp.count()) === 1 && full && !!png && png.readUInt32BE(16) === 1080 && png.readUInt32BE(20) === 1460 && noted === 1, d ? d.suggestedFilename() : "indirme yok");
       if (noted) await p.locator(".feed-note button.primary").tap();
       await W(p, 200);
     }

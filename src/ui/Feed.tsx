@@ -267,14 +267,15 @@ function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; fol
           <div><span>🏆 {t("stWins")} / {t("stLosses")}</span><b>{formatNumber(s.gamesWon)} / {formatNumber(s.gamesLost)}</b></div>
           <div><span>📅 {t("feedSince")}</span><b>{since}</b></div>
         </div>
-        {/* Profiline bakanlar: katılma tarihinin altında; kimin baktığı gizli, çiple açılır */}
-        <button type="button" className="feed-views-btn" onClick={() => setViewsOpen(true)}>
-          👁️ {t("feedViews")} <b>{views !== undefined ? formatNumber(views) : CLOUD ? "–" : "0"}</b>
-        </button>
-        {viewsOpen && <ViewsSheet ctx={ctx} onClose={() => setViewsOpen(false)} />}
-
       </div>
       </div>
+      {/* Kartın altında, kart genişliğinde (kullanıcının isteğiyle): Profiline bakanlar (kimin baktığı gizli,
+          çiple açılır) ve altında Profilini paylaş (kart resmi ve oyunun adresi sosyal medyada paylaşılır) */}
+      <button type="button" className="feed-views-btn" onClick={() => setViewsOpen(true)}>
+        👁️ {t("feedViews")} <b>{views !== undefined ? formatNumber(views) : CLOUD ? "–" : "0"}</b>
+      </button>
+      <button type="button" className="feed-share-profile" onClick={() => void shareMyProfile(me, followers, ctx.note)}>🔗 {t("feedShareProfile")}</button>
+      {viewsOpen && <ViewsSheet ctx={ctx} onClose={() => setViewsOpen(false)} />}
     </div>
   );
 }
@@ -346,7 +347,7 @@ async function statsCardImage(me: FeedAuthor): Promise<string> {
   return shrinkImage(canvas.toDataURL("image/jpeg", 0.9), 1080);
 }
 
-function Composer({ ctx, draft, followers }: { ctx: Ctx; draft?: { kind: PostKind; image?: string } | null; followers?: Follow }) {
+function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: string } | null }) {
   const [kind, setKind] = useState<PostKind>(draft?.kind ?? "text");
   const [text, setText] = useState("");
   const [image, setImage] = useState<string | undefined>(draft?.image);
@@ -486,8 +487,6 @@ function Composer({ ctx, draft, followers }: { ctx: Ctx; draft?: { kind: PostKin
         <span className="feed-count muted small">{text.length}/{MAX_POST_TEXT}</span>
         <button type="button" className="primary" disabled={busy || checking || !!vCheck} onClick={submit}>📤 {t("feedShare")}</button>
       </div>
-      {/* Profil kartımın resmi ve oyunun adresi sosyal medyada paylaşılır */}
-      <button type="button" className="primary feed-share-profile" onClick={() => void shareMyProfile(ctx.me, followers, ctx.note)}>🔗 {t("feedShareProfile")}</button>
     </div>
   );
 }
@@ -746,7 +745,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
           {view.tab === "mine" && <MeHeader me={me} ctx={ctx} followers={followers} views={views} />}
           {!CLOUD && view.tab !== "player" && <p className="feed-offline muted small">🔒 {t(view.tab === "all" ? "feedOfflineAll" : "feedOffline")}</p>}
           {/* Paylaşım yalnızca Akış (kendi sayfam) üzerinden; Ana akışta yalnızca paylaşımlar */}
-          {view.tab === "mine" && <Composer ctx={ctx} draft={draft} followers={followers} />}
+          {view.tab === "mine" && <Composer ctx={ctx} draft={draft} />}
           {loadErr && <p className="feed-err">{loadErr} <button type="button" className="link" onClick={() => void load()}>{t("retry")}</button></p>}
           {posts === null ? <p className="feed-empty muted">…</p>
             : posts.length === 0 ? <p className="feed-empty muted">{t(view.tab === "player" ? "feedEmptyPlayer" : "feedEmpty")}</p>
