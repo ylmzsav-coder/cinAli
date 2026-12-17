@@ -1034,6 +1034,7 @@ const fr: Messages = {
   feedNow: "maintenant",
   feedMinAgo: "il y a {n} min",
   feedHourAgo: "il y a {n} h",
+  feedDayAgo: "il y a {n} j",
   feedErrEmpty: "Écris quelque chose ou ajoute une image ou une vidéo.",
   feedErrLong: "Texte trop long.",
   feedErrProfane: "Ton texte contient des insultes ; non publié.",

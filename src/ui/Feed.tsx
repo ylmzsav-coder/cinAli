@@ -9,6 +9,7 @@ import { errorText, formatNumber, t, uiLocale } from "../i18n";
 import {
   FEED_EVENT, MAX_COMMENT_TEXT, MAX_POST_TEXT, checkText, favoriteLabel, localFeed, myAuthor, shrinkImage,
   type CheckResult, type FeedApi, type FeedAuthor, type FeedPost, type FeedScope, type FollowKind, type PostKind,
+  fullTime, timeLabel,
 } from "../feed";
 import { cloudFeed, reportPhoto } from "../online/feed";
 import { loadStats } from "../stats";
@@ -47,13 +48,19 @@ function errText(r: CheckResult): string | null {
 }
 const failText = (e: unknown) => ((e as Error)?.message === "full" ? t("feedErrFull") : errorText(e));
 
-function timeAgo(at: number): string {
-  const m = Math.floor((Date.now() - at) / 60000);
-  if (m < 1) return t("feedNow");
-  if (m < 60) return t("feedMinAgo", { n: m });
-  const h = Math.floor(m / 60);
-  if (h < 24) return t("feedHourAgo", { n: h });
-  return new Date(at).toLocaleDateString(uiLocale(), { day: "numeric", month: "long" });
+/** Paylaşım zamanı: dakikada bir kendiliğinden güncellenir; dokununca tam tarih ve saat. */
+function TimeAgo({ at }: { at: number }) {
+  const [, tick] = useState(0);
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    const id = window.setInterval(() => tick((n) => n + 1), 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+  return (
+    <button type="button" className="feed-time" title={fullTime(at)} onClick={() => setFull((f) => !f)}>
+      <time dateTime={new Date(at).toISOString()}>{full ? fullTime(at) : timeLabel(at)}</time>
+    </button>
+  );
 }
 
 /** Oyuncu rozeti: seviye (Çayhane, Çarli …) seviyenin renginde ve başarı oranı. */
@@ -73,7 +80,7 @@ function AuthorLine({ a, at, ctx, onDelete, onReport }: { a: FeedAuthor; at: num
         <div className="feed-author-meta">
           <TierBadge rate={a.rate} />
           {a.favorite && <span className="feed-fav">🎮 {favoriteLabel(a.favorite)}</span>}
-          <span className="feed-time">{timeAgo(at)}</span>
+          <TimeAgo at={at} />
         </div>
       </div>
       {onDelete && <button type="button" className="feed-del" onClick={onDelete} aria-label={t("feedDelete")} title={t("feedDelete")}>🗑️</button>}
@@ -403,7 +410,7 @@ function PostCard({ p: initial, ctx }: { p: FeedPost; ctx: Ctx }) {
                 <div className="feed-c-body">
                   <button type="button" className="feed-author-name" onClick={() => ctx.open(c.author)}>{c.author.name}</button> <TierBadge rate={c.author.rate} />
                   <p>{c.text}</p>
-                  <span className="feed-time">{timeAgo(c.at)}</span>
+                  <TimeAgo at={c.at} />
                 </div>
                 <div className="feed-c-tools">
                   <button type="button" className="feed-c-req" onClick={() => ctx.ask(c.author)} title={t("feedGameReq")} aria-label={t("feedGameReq")}>🎮</button>

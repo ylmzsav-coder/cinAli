@@ -8,7 +8,7 @@
 import { containsLink, containsProfanity } from "../functions/src/profanity";
 import { containsAdult } from "../functions/src/adult";
 import { loadDuelStats, loadStats, myRate } from "./stats";
-import { t } from "./i18n";
+import { t, uiLocale } from "./i18n";
 import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "./economy/tables";
 import { deleteLocalVideo, pruneLocalVideos, putLocalVideo, type VideoDraft } from "./video";
 
@@ -32,6 +32,28 @@ export interface FeedVideo {
   duration: number;
   /** Video yer açmak için kaldırıldı (kapak ve paylaşım kalır). */
   removed?: boolean;
+}
+
+/**
+ * Paylaşım zamanı (Facebook'taki gibi): şimdi, 5 dk önce, 3 sa önce, 2 gün önce; bir haftadan eskiyse
+ * tarih ("10 Aralık"), başka yıldansa yıl da ("20 Kasım 2024").
+ */
+export function timeLabel(at: number, now = Date.now(), locale = uiLocale()): string {
+  const m = Math.floor((now - at) / 60000);
+  if (m < 1) return t("feedNow");
+  if (m < 60) return t("feedMinAgo", { n: m });
+  const h = Math.floor(m / 60);
+  if (h < 24) return t("feedHourAgo", { n: h });
+  const d = Math.floor(h / 24);
+  if (d < 7) return t("feedDayAgo", { n: d });
+  const sameYear = new Date(at).getFullYear() === new Date(now).getFullYear();
+  return new Date(at).toLocaleDateString(locale, { day: "numeric", month: "long", ...(sameYear ? {} : { year: "numeric" }) });
+}
+
+/** Tam tarih ve saat ("17 Aralık 2026 12:01"): zamana dokununca görünür. */
+export function fullTime(at: number, locale = uiLocale()): string {
+  const d = new Date(at);
+  return `${d.toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" })} ${d.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })}`;
 }
 
 /** Paylaşıma eklenen resim ya da video (ikisi birden olmaz). */

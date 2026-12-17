@@ -1041,6 +1041,7 @@ const tr = {
   feedNow: "şimdi",
   feedMinAgo: "{n} dk önce",
   feedHourAgo: "{n} sa önce",
+  feedDayAgo: "{n} gün önce",
   feedErrEmpty: "Bir şey yaz, resim ya da video ekle.",
   feedErrLong: "Yazı çok uzun.",
   feedErrProfane: "Yazında küfür ya da hakaret var; paylaşılmadı.",

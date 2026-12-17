@@ -442,6 +442,7 @@ for (const tb of TABLES) {
     check("video seçilince denetlenir, kapak ve süre görünür", (await p.locator(".feed-compose-video img").count()) === 1 && /^▶ 0:0[12]$/.test((await p.locator(".feed-compose-video .feed-video-dur").innerText().catch(() => "")).trim()), await p.locator(".feed-compose .feed-err").innerText().catch(() => ""));
     await p.locator(".feed-compose textarea").fill("Kısa bir video"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 500);
     check("videolu paylaşım yayımlanır (kapak ve ▶)", (await p.locator(".feed-post").count()) === 3 && (await p.locator(".feed-post").first().locator(".feed-video-cover .feed-video-play").count()) === 1);
+    check("paylaşım zamanı görünür (şimdi); dokununca tam tarih ve saat", (await p.locator(".feed-post").first().locator(".feed-time").innerText()).trim() === "şimdi" && await (async () => { await p.locator(".feed-post").first().locator(".feed-time").tap(); const v = (await p.locator(".feed-post").first().locator(".feed-time").innerText()).trim(); await p.locator(".feed-post").first().locator(".feed-time").tap(); return /^\d{1,2} \S+ \d{4} \d{2}:\d{2}$/.test(v); })());
     await p.locator(".feed-post").first().locator(".feed-video-cover").tap();
     await p.locator(".feed-post video.feed-video").waitFor({ timeout: 5000 }).catch(() => {});
     check("dokununca video cihazdan (IndexedDB) oynatılır", /^blob:/.test((await p.locator(".feed-post video.feed-video").getAttribute("src").catch(() => "")) || ""));

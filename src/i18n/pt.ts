@@ -1034,6 +1034,7 @@ const pt: Messages = {
   feedNow: "agora",
   feedMinAgo: "há {n} min",
   feedHourAgo: "há {n} h",
+  feedDayAgo: "há {n} d",
   feedErrEmpty: "Escreva algo ou adicione uma imagem ou um vídeo.",
   feedErrLong: "Texto longo demais.",
   feedErrProfane: "Seu texto tem palavrões ou insultos; não publicado.",

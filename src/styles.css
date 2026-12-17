@@ -3132,7 +3132,7 @@ button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: no
 .feed-author-info { flex: 1; min-width: 0; }
 .feed-author-name { font-size: 1.02rem; }
 .feed-author-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0.78rem; color: #555; }
-.feed-time { color: #777; font-size: 0.75rem; }
+.feed-time { color: #777; font-size: 0.75rem; background: none; border: none; box-shadow: none; padding: 0; min-height: 0; font-weight: 400; cursor: pointer; }
 .feed-del { background: transparent; border: none; box-shadow: none; padding: 4px 6px; min-width: 0; color: #888; }
 .feed-kind-tag { font-weight: 800; font-size: 0.85rem; color: #b71c1c; }
 .feed-moment .feed-kind-tag { color: #a66b00; }

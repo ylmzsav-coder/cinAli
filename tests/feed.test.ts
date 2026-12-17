@@ -25,3 +25,18 @@ describe("Akış: en çok oynanan oyun", () => {
     expect(favoriteGame()).toBe("cifte");
   });
 });
+
+describe("paylaşım zamanı", () => {
+  const now = new Date(2026, 11, 17, 12, 0).getTime();
+  const min = 60_000, hour = 60 * min, day = 24 * hour;
+  it("şimdi, dakika, saat, gün; bir haftadan eskiyse tarih, başka yıldansa yıl", async () => {
+    const { timeLabel, fullTime } = await import("../src/feed");
+    expect(timeLabel(now - 20_000, now, "tr-TR")).toBe("şimdi");
+    expect(timeLabel(now - 5 * min, now, "tr-TR")).toBe("5 dk önce");
+    expect(timeLabel(now - 3 * hour, now, "tr-TR")).toBe("3 sa önce");
+    expect(timeLabel(now - 2 * day, now, "tr-TR")).toBe("2 gün önce");
+    expect(timeLabel(new Date(2026, 11, 10, 9, 0).getTime(), now, "tr-TR")).toBe("10 Aralık");
+    expect(timeLabel(new Date(2024, 10, 20, 9, 0).getTime(), now, "tr-TR")).toBe("20 Kasım 2024");
+    expect(fullTime(new Date(2026, 11, 17, 12, 1).getTime(), "tr-TR")).toBe("17 Aralık 2026 12:01");
+  });
+});
