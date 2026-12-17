@@ -16,7 +16,7 @@ import { db, fail, uidOf } from "./common";
 import { containsInsult, containsLink, containsProfanity } from "./profanity";
 import { containsContact } from "./contact";
 import { illegalCategory } from "./illegal";
-import { isAdmin } from "./admin";
+import { assertActive, isAdmin } from "./admin";
 
 export const WORDNUM_COMMENT_MAX = 200;
 const MIN_GAP_MS = 30_000;
@@ -30,7 +30,7 @@ const comments = () => db.collection("wordnumComments");
 
 async function userOf(uid: string) {
   const u = (await db.collection("users").doc(uid).get()).data() ?? {};
-  if (u.banned) fail("accountBanned", {}, "permission-denied");
+  assertActive(u);
   return u;
 }
 

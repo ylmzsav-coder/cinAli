@@ -1,7 +1,7 @@
 /**
  * Liderlik tabloları (ana menü): en çok çip kazanan 19 oyuncu ve başarı oranı en yüksek
  * 19 oyuncu (LEADER_SIZE). Oran listesine yalnızca en az LEADER_MIN_GAMES oyun tamamlamış oyuncular girer.
- * Engellenmiş (banlı) hesaplar listelenmez. Sonuç kısa süre önbellekte tutulur.
+ * Engellenmiş (banlı) ve askıdaki hesaplar listelenmez. Sonuç kısa süre önbellekte tutulur.
  *
  * Firestore: meta/leaders { at, chips: Leader[], rate: Leader[] }
  */
@@ -9,6 +9,7 @@ import { onCall } from "firebase-functions/v2/https";
 import { LEADER_MIN_GAMES, LEADER_SIZE } from "../../src/economy/config";
 import { ratePercent } from "../../src/economy/tables";
 import { IS_EMULATOR, db, uidOf } from "./common";
+import { accountOff } from "./admin";
 
 export interface Leader { uid: string; name: string; chipsWon: number; rate: number; played: number }
 
@@ -27,11 +28,11 @@ export async function computeLeaders(): Promise<{ chips: Leader[]; rate: Leader[
     db.collection("users").where("gamesPlayed", ">=", LEADER_MIN_GAMES).orderBy("gamesPlayed", "desc").limit(2000).get(),
   ]);
   const chips = chipsSnap.docs
-    .filter((d) => !d.data().banned && Number(d.data().chipsWon ?? 0) > 0)
+    .filter((d) => !accountOff(d.data()) && Number(d.data().chipsWon ?? 0) > 0)
     .slice(0, LEADER_SIZE)
     .map((d) => leaderOf(d.id, d.data()));
   const rate = rateSnap.docs
-    .filter((d) => !d.data().banned)
+    .filter((d) => !accountOff(d.data()))
     .map((d) => ({ d, exact: Number(d.data().gamesWon ?? 0) / Number(d.data().gamesPlayed) }))
     // Oran eşitse daha çok oyun oynayan önde
     .sort((a, b) => b.exact - a.exact || Number(b.d.data().gamesPlayed) - Number(a.d.data().gamesPlayed))

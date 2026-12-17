@@ -25,10 +25,28 @@ async function requireAdmin(req: CallableRequest<unknown>): Promise<string> {
   return uid;
 }
 
-/** Hesap kalıcı olarak engelli mi (masaya oturma, sohbet, hediye, arkadaşlık kapalı). */
-export async function assertNotBanned(uid: string) {
-  const u = (await db.collection("users").doc(uid).get()).data();
+/** Askıya alma süreleri (gün): yönetici panelindeki düğmeler. */
+export const SUSPEND_DAYS = [1, 7, 30] as const;
+const DAY_MS = 24 * 60 * 60_000;
+
+/** Hesap kapalı mı: kalıcı engel ya da süresi dolmamış askı (liderlik listelerinde de gösterilmez). */
+export function accountOff(u: Record<string, unknown> | undefined, now = Date.now()): boolean {
+  return !!u?.banned || Number(u?.suspendedUntil ?? 0) > now;
+}
+
+/**
+ * Kapalı hesap işlem yapamaz (masaya oturma, sohbet, Akış, hediye, arkadaşlık): kalıcı engel ya da
+ * askı. Askı süresi dolunca hesap kendiliğinden açılır (ayrıca bir işlem gerekmez).
+ */
+export function assertActive(u: Record<string, unknown> | undefined, now = Date.now()) {
   if (u?.banned) fail("accountBanned", {}, "permission-denied");
+  const until = Number(u?.suspendedUntil ?? 0);
+  if (until > now) fail("accountSuspended", { n: Math.max(1, Math.ceil((until - now) / DAY_MS)) }, "permission-denied");
+}
+
+/** Hesap engelli ya da askıda mı (masaya oturma, sohbet, hediye, arkadaşlık kapalı). */
+export async function assertNotBanned(uid: string) {
+  assertActive((await db.collection("users").doc(uid).get()).data());
 }
 
 const ms = (v: unknown): number | null => (v instanceof Timestamp ? v.toMillis() : typeof v === "number" ? v : null);
@@ -43,15 +61,17 @@ export const adminWhoAmI = onCall(async (req) => {
 /** Açık ihlal kayıtları, açık şikâyetler, incelemedeki ve engelli hesaplar. */
 export const adminOverview = onCall(async (req) => {
   await requireAdmin(req);
-  const [mods, reports, review, banned] = await Promise.all([
+  const [mods, reports, review, banned, suspended] = await Promise.all([
     db.collection("moderation").where("status", "==", "open").orderBy("at", "desc").limit(100).get(),
     db.collection("reports").where("status", "==", "open").orderBy("at", "desc").limit(50).get(),
     db.collection("users").where("modReview", "==", true).limit(100).get(),
     db.collection("users").where("banned", "==", true).limit(200).get(),
+    db.collection("users").where("suspendedUntil", ">", Date.now()).limit(200).get(),
   ]);
   const user = (d: FirebaseFirestore.QueryDocumentSnapshot) => ({
     uid: d.id, name: (d.data().name as string) || "?", strikes: (d.data().modStrikes as number) ?? 0,
     chatBannedUntil: (d.data().chatBannedUntil as number) ?? null, banned: !!d.data().banned, banReason: (d.data().banReason as string) ?? "",
+    suspendedUntil: Number(d.data().suspendedUntil ?? 0) > Date.now() ? Number(d.data().suspendedUntil) : null, suspendReason: (d.data().suspendReason as string) ?? "",
   });
   return {
     moderation: mods.docs.map((d) => {
@@ -67,6 +87,7 @@ export const adminOverview = onCall(async (req) => {
     }),
     review: review.docs.map(user),
     banned: banned.docs.map(user),
+    suspended: suspended.docs.map(user),
   };
 });
 
@@ -83,6 +104,7 @@ export const adminChatLog = onCall(async (req) => {
     uid: target,
     name: (u.data()?.name as string) || "?",
     banned: !!u.data()?.banned,
+    suspendedUntil: Number(u.data()?.suspendedUntil ?? 0) > Date.now() ? Number(u.data()?.suspendedUntil) : null,
     strikes: (u.data()?.modStrikes as number) ?? 0,
     messages: logs.docs.map((d) => {
       const x = d.data();
@@ -106,6 +128,28 @@ export const adminSetBan = onCall(async (req) => {
   );
   await db.collection("adminLog").add({ admin, target, action: banned ? "ban" : "unban", reason, at: FieldValue.serverTimestamp() });
   return { ok: true };
+});
+
+/**
+ * Hesabı süreli askıya al (1, 7 ya da 30 gün) ya da askıyı kaldır (days: 0). Askıdaki hesap masaya
+ * oturamaz, sohbet edemez, Akış'ta paylaşım yapamaz, hediye ve arkadaşlık isteği gönderemez; liderlik
+ * listelerinde görünmez. Süre dolunca kendiliğinden açılır. Her işlem adminLog'a yazılır.
+ */
+export const adminSetSuspend = onCall(async (req) => {
+  const admin = await requireAdmin(req);
+  const target = str(req.data?.uid);
+  const days = Number(req.data?.days ?? -1);
+  const reason = str(req.data?.reason, 200);
+  if (!target || target === admin || !(days === 0 || (SUSPEND_DAYS as readonly number[]).includes(days))) fail("badRequest", {}, "invalid-argument");
+  const until = days ? Date.now() + days * DAY_MS : 0;
+  await db.collection("users").doc(target).set(
+    days
+      ? { suspendedUntil: until, suspendReason: reason, suspendedAt: Date.now(), suspendedBy: admin, modReview: false }
+      : { suspendedUntil: 0, suspendReason: "" },
+    { merge: true },
+  );
+  await db.collection("adminLog").add({ admin, target, action: days ? `suspend-${days}d` : "unsuspend", reason, until, at: FieldValue.serverTimestamp() });
+  return { ok: true, until };
 });
 
 /** İhlal kaydını ya da şikâyeti "incelendi" olarak kapat. */

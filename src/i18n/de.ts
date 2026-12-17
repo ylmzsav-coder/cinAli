@@ -933,6 +933,7 @@ const de: Messages = {
   "err.illegalBanned": "Nachricht nicht gesendet, erneuter Regelverstoß: dein Chat ist für {h} Stunden gesperrt.",
   "err.chatBanned": "Dein Chat ist wegen eines Regelverstoßes gesperrt (noch {h} Std.).",
   "err.accountBanned": "Dein Konto wurde wegen Regelverstößen gesperrt.",
+  "err.accountSuspended": "Dein Konto wurde von einem Administrator gesperrt; es wird in {n} Tagen wieder freigeschaltet.",
   "err.adminOnly": "Nur ein Administrator darf das.",
   "err.tierMismatch": "Dein Freund ist auf einer anderen Stufe; Spielanfragen gehen nur an Spieler derselben Stufe.",
   "err.invitesOff": "Dein Freund hat Einladungen ausgeschaltet.",

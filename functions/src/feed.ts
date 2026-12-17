@@ -41,7 +41,7 @@ import { containsInsult, containsLink, containsProfanity } from "./profanity";
 import { containsAdult } from "./adult";
 import { containsContact } from "./contact";
 import { illegalCategory } from "./illegal";
-import { isAdmin } from "./admin";
+import { assertActive, isAdmin } from "./admin";
 import { blockRef } from "./blocks";
 
 export const FEED_POST_MAX = 280;
@@ -64,7 +64,7 @@ const ms = (v: unknown) => (v as Timestamp | undefined)?.toMillis?.() ?? Date.no
 
 async function userOf(uid: string) {
   const u = (await db.collection("users").doc(uid).get()).data() ?? {};
-  if (u.banned) fail("accountBanned", {}, "permission-denied");
+  assertActive(u);
   return u;
 }
 

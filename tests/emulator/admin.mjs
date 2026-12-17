@@ -72,6 +72,28 @@ check("tekrar masaya oturabilir", !!(await K.call("joinTable", { type: "caylak",
 check("istemci config/admins okuyamaz", (await getDoc(doc(N.db, "config", "admins")).then(() => "EVET", (e) => e.code)) === "permission-denied");
 check("işlem günlüğü tutuldu", ((await get("adminLog")).documents ?? []).length === 2);
 
+// Süreli askıya alma (1, 7, 30 gün): masa, sohbet, Akış, arkadaşlık kapanır; askı kaldırılınca açılır
+check("oyuncu askıya alamaz", (await errCode(N.call("adminSetSuspend", { uid: K.uid, days: 7 }))) === "adminOnly");
+check("yalnızca 1, 7, 30 gün", (await errCode(Y.call("adminSetSuspend", { uid: K.uid, days: 3 }))) === "badRequest");
+check("askıya alındı (7 gün)", (await Y.call("adminSetSuspend", { uid: K.uid, days: 7, reason: "hakaret" })).ok === true);
+{
+  const e = await K.call("joinTable", { type: "caylak", lang: "tr", name: "Kötü" }).then(() => null, (x) => x);
+  check("askıdaki masaya oturamaz (7 gün kaldı)", e?.details?.code === "accountSuspended" && e?.details?.params?.n === 7, JSON.stringify(e?.details));
+}
+check("askıdaki arkadaş isteği gönderemez", (await errCode(K.call("sendFriendRequest", { targetUid: N.uid }))) === "accountSuspended");
+const ov3 = await Y.call("adminOverview");
+check("Askıda listesinde (sebep ve bitiş tarihi)", ov3.suspended.some((u) => u.uid === K.uid && u.suspendReason === "hakaret" && u.suspendedUntil > Date.now()));
+await Y.call("adminSetSuspend", { uid: K.uid, days: 0 });
+check("askı kalktı: tekrar masaya oturabilir", !!(await K.call("joinTable", { type: "caylak", lang: "tr", name: "Kötü" })).tableId && !(await Y.call("adminOverview")).suspended.some((u) => u.uid === K.uid));
+// Süresi dolan askı kendiliğinden açılır
+await Y.call("adminSetSuspend", { uid: K.uid, days: 1, reason: "deneme" });
+await fetch(`${BASE}/users/${K.uid}?updateMask.fieldPaths=suspendedUntil`, { method: "PATCH", headers: owner, body: JSON.stringify({ fields: { suspendedUntil: { integerValue: String(Date.now() - 1000) } } }) });
+{
+  const c = await errCode(K.call("sendFriendRequest", { targetUid: N.uid }));
+  check("süresi dolan askı kendiliğinden açılır", c !== "accountSuspended" && c !== "accountBanned", c);
+}
+check("askı işlemleri günlüğe yazıldı", ((await get("adminLog")).documents ?? []).length === 5);
+
 // Oda raporu (çevrimiçi açılışın ilk haftası): odalardaki oyun ve oyuncu sayıları, şartı karşılayanlar
 {
   const R1 = await client("Rapor1"), R2 = await client("Rapor2"), R3 = await client("Rapor3");

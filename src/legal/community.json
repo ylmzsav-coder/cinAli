@@ -80,7 +80,7 @@
       {
         "h": "10. Kuralları çiğnersen",
         "items": [
-          "İhlalin türüne ve tekrarına göre: mesaj gönderilmez, sohbet geçici olarak kapanır (10 dakika, 24 saat, 30 gün), hesap incelemeye alınır veya kalıcı olarak engellenir.",
+          "İhlalin türüne ve tekrarına göre: mesaj gönderilmez, sohbet geçici olarak kapanır (10 dakika, 24 saat, 30 gün), hesap incelemeye alınır, yönetici tarafından süreli olarak askıya alınır (1, 7 ya da 30 gün; süre dolunca kendiliğinden açılır) veya kalıcı olarak engellenir.",
           "Ağır ihlallerde uyarı yapılmadan hesap kapatılabilir; hesaptaki çipler ve hediyeler iade edilmez.",
           "Bir kararın hatalı olduğunu düşünüyorsan \"Şikayet / Öneri\" bölümünden itiraz edebilirsin."
         ]
@@ -175,7 +175,7 @@
       {
         "h": "10. If you break the rules",
         "items": [
-          "Depending on the violation and how often it happens: the message is not sent, chat is disabled for a while (10 minutes, 24 hours, 30 days), the account is reviewed or banned permanently.",
+          "Depending on the violation and how often it happens: the message is not sent, chat is disabled for a while (10 minutes, 24 hours, 30 days), the account is reviewed, suspended by an administrator for a set time (1, 7 or 30 days; it reopens automatically) or banned permanently.",
           "Serious violations may lead to closing the account without warning; chips and gifts are not refunded.",
           "If you think a decision was wrong, you can appeal through the Feedback section."
         ]

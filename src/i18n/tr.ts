@@ -938,6 +938,7 @@ const tr = {
   "err.illegalBanned": "Mesaj gönderilmedi ve kurallar tekrar ihlal edildi: sohbetin {h} saat kapatıldı.",
   "err.chatBanned": "Kural ihlali nedeniyle sohbetin kapalı ({h} saat kaldı).",
   "err.accountBanned": "Hesabın kural ihlali nedeniyle engellendi.",
+  "err.accountSuspended": "Hesabın yönetici tarafından askıya alındı; {n} gün sonra yeniden açılır.",
   "err.adminOnly": "Bu işlem yalnızca yöneticiye açık.",
   "err.tierMismatch": "Arkadaşın farklı seviyede; oyun isteği yalnızca aynı seviyedeki oyunculara gönderilir.",
   "err.invitesOff": "Arkadaşın oyun davetlerini kapatmış.",

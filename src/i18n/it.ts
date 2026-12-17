@@ -933,6 +933,7 @@ const it: Messages = {
   "err.illegalBanned": "Messaggio non inviato, nuova violazione: la tua chat è disattivata per {h} ore.",
   "err.chatBanned": "La tua chat è disattivata per violazione delle regole (mancano {h} ore).",
   "err.accountBanned": "Il tuo account è stato bloccato per violazione delle regole.",
+  "err.accountSuspended": "Il tuo account è stato sospeso da un amministratore; verrà riaperto tra {n} giorni.",
   "err.adminOnly": "Solo un amministratore può farlo.",
   "err.tierMismatch": "Il tuo amico è di un altro livello; le richieste di partita vanno solo a giocatori dello stesso livello.",
   "err.invitesOff": "Il tuo amico ha disattivato gli inviti.",

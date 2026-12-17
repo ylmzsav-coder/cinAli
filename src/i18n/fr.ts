@@ -933,6 +933,7 @@ const fr: Messages = {
   "err.illegalBanned": "Message non envoyé, nouvelle infraction : ton chat est désactivé pendant {h} heures.",
   "err.chatBanned": "Ton chat est désactivé pour infraction aux règles (encore {h} h).",
   "err.accountBanned": "Ton compte a été bloqué pour infraction aux règles.",
+  "err.accountSuspended": "Ton compte a été suspendu par un administrateur ; il sera rouvert dans {n} jours.",
   "err.adminOnly": "Réservé à l’administrateur.",
   "err.tierMismatch": "Ton ami est d'un autre niveau ; les demandes de partie ne vont qu'aux joueurs du même niveau.",
   "err.invitesOff": "Ton ami a désactivé les invitations.",

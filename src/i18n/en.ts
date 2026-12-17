@@ -933,6 +933,7 @@ const en: Messages = {
   "err.illegalBanned": "Message not sent and the rules were broken again: your chat is disabled for {h} hours.",
   "err.chatBanned": "Your chat is disabled for breaking the rules ({h} hours left).",
   "err.accountBanned": "Your account has been blocked for breaking the rules.",
+  "err.accountSuspended": "Your account has been suspended by an administrator; it reopens in {n} days.",
   "err.adminOnly": "Only an administrator can do this.",
   "err.tierMismatch": "Your friend is at a different level; game requests go only to players at the same level.",
   "err.invitesOff": "Your friend has turned off game invitations.",

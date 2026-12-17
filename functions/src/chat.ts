@@ -23,6 +23,7 @@ import { onCall } from "firebase-functions/v2/https";
 import { LANGS } from "../../src/game/lang";
 import { isTextChatType } from "../../src/economy/tables";
 import { db, fail, uidOf } from "./common";
+import { assertActive } from "./admin";
 import { containsInsult, containsLink, containsProfanity } from "./profanity";
 import { containsContact } from "./contact";
 import { illegalCategory } from "./illegal";
@@ -84,7 +85,7 @@ export const sendText = onCall(async (req) => {
   const tableRef = db.collection("tables").doc(tableId);
   const metaRef = tableRef.collection("chatmeta").doc(uid);
   const user = (await db.collection("users").doc(uid).get()).data() ?? {};
-  if (user.banned) fail("accountBanned", {}, "permission-denied");
+  assertActive(user);
   if (user.adult === false) fail("chatAdultOnly", {}, "permission-denied");
   const bannedUntil = (user.chatBannedUntil as number | undefined) ?? 0;
   if (bannedUntil > Date.now()) fail("chatBanned", { h: Math.max(1, Math.ceil((bannedUntil - Date.now()) / 3_600_000)) }, "permission-denied");

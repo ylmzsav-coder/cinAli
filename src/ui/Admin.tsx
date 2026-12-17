@@ -8,13 +8,13 @@ import { errorText } from "../i18n";
 
 interface ModRow { id: string; uid: string; name: string; text: string; category: string; strikes: number; tableId: string; ip: string | null; at: number | null }
 interface ReportRow { id: string; reporter: string; target: string; reason: string; tableId: string; at: number | null; recentChat: { uid: string; text: string }[] }
-interface UserRow { uid: string; name: string; strikes: number; chatBannedUntil: number | null; banned: boolean; banReason: string }
-interface Overview { moderation: ModRow[]; reports: ReportRow[]; review: UserRow[]; banned: UserRow[] }
-interface ChatLog { uid: string; name: string; banned: boolean; strikes: number; messages: { text: string; tableId: string; tableType: string; ip: string | null; at: number | null }[] }
+interface UserRow { uid: string; name: string; strikes: number; chatBannedUntil: number | null; banned: boolean; banReason: string; suspendedUntil?: number | null; suspendReason?: string }
+interface Overview { moderation: ModRow[]; reports: ReportRow[]; review: UserRow[]; banned: UserRow[]; suspended?: UserRow[] }
+interface ChatLog { uid: string; name: string; banned: boolean; suspendedUntil?: number | null; strikes: number; messages: { text: string; tableId: string; tableType: string; ip: string | null; at: number | null }[] }
 
 const CAT: Record<string, string> = { drugs: "💊 Uyuşturucu", weapons: "🔫 Silah", gambling: "🎰 Kumar", selling: "💰 Alım-satım", contact: "📵 İletişim/ödeme" };
 const when = (n: number | null) => (n ? new Date(n).toLocaleString("tr-TR") : "–");
-type Tab = "moderation" | "reports" | "review" | "banned" | "rooms";
+type Tab = "moderation" | "reports" | "review" | "suspended" | "banned" | "rooms";
 interface RoomReport { days: number; since: number; rooms: { room: string; games: number; players: number; byType: Record<string, number> }[]; rated: { players: number; carli: number; teketek: number; sosyete: number } }
 const ROOM: Record<string, string> = { caylak: "🫖 Çayhane", carli: "🎲 Çarli", sosyete: "🎩 Sosyete", teketek: "🚘 Fifty Cent" };
 
@@ -63,11 +63,26 @@ export function Admin({ onBack }: { onBack: () => void }) {
   const unban = (uid: string, name: string) => {
     if (confirm(`${name} için engel kaldırılsın mı? İhlal sayacı da sıfırlanır.`)) void run(() => call("adminSetBan", { uid, banned: false }));
   };
+  // Süreli askıya alma (1, 7, 30 gün): süre dolunca hesap kendiliğinden açılır
+  const suspend = (uid: string, name: string) => {
+    const d = prompt(`${name} kaç gün askıya alınsın? 1, 7 ya da 30 yaz:`, "7");
+    if (d === null) return;
+    const days = Number(d.trim());
+    if (![1, 7, 30].includes(days)) { alert("Yalnızca 1, 7 ya da 30 gün seçilebilir."); return; }
+    const reason = prompt(`${name} · ${days} gün askı. Sebep yaz:`, "Kural ihlali");
+    if (reason !== null) void run(() => call("adminSetSuspend", { uid, days, reason }));
+  };
+  const unsuspend = (uid: string, name: string) => {
+    if (confirm(`${name} için askı kaldırılsın mı? Hesap hemen açılır.`)) void run(() => call("adminSetSuspend", { uid, days: 0 }));
+  };
   const resolve = (kind: "moderation" | "report", id: string) => void run(() => call("adminResolve", { kind, id }));
 
-  const UserActions = ({ uid, name, banned }: { uid: string; name: string; banned?: boolean }) => (
+  const UserActions = ({ uid, name, banned, suspended }: { uid: string; name: string; banned?: boolean; suspended?: boolean }) => (
     <span className="admin-actions">
       <button type="button" onClick={() => openLog(uid)}>🗂️ Sohbet kaydı</button>
+      {!banned && (suspended
+        ? <button type="button" onClick={() => unsuspend(uid, name)} disabled={busy}>▶️ Askıyı kaldır</button>
+        : <button type="button" onClick={() => suspend(uid, name)} disabled={busy}>⏸️ Askıya al</button>)}
       {banned
         ? <button type="button" onClick={() => unban(uid, name)} disabled={busy}>✅ Engeli kaldır</button>
         : <button type="button" className="danger" onClick={() => ban(uid, name)} disabled={busy}>⛔ Engelle</button>}
@@ -93,6 +108,7 @@ export function Admin({ onBack }: { onBack: () => void }) {
               ["moderation", `İhlaller (${data.moderation.length})`],
               ["reports", `Şikâyetler (${data.reports.length})`],
               ["review", `İncelemede (${data.review.length})`],
+              ["suspended", `Askıda (${data.suspended?.length ?? 0})`],
               ["banned", `Engelliler (${data.banned.length})`],
               ["rooms", "📊 Oda raporu"],
             ] as [Tab, string][]).map(([k, label]) => (
@@ -151,13 +167,13 @@ export function Admin({ onBack }: { onBack: () => void }) {
               ))}
             </ul>
           )}
-          {(tab === "review" || tab === "banned") && (
+          {(tab === "review" || tab === "banned" || tab === "suspended") && (
             <ul className="admin-list">
-              {(tab === "review" ? data.review : data.banned).length === 0 && <li className="muted">Liste boş.</li>}
-              {(tab === "review" ? data.review : data.banned).map((u) => (
+              {(tab === "review" ? data.review : tab === "suspended" ? data.suspended ?? [] : data.banned).length === 0 && <li className="muted">Liste boş.</li>}
+              {(tab === "review" ? data.review : tab === "suspended" ? data.suspended ?? [] : data.banned).map((u) => (
                 <li key={u.uid}>
-                  <div><b>{u.name}</b> · {u.strikes} ihlal{u.banReason ? ` · sebep: ${u.banReason}` : ""}{u.chatBannedUntil && u.chatBannedUntil > Date.now() ? ` · sohbet kapalı: ${when(u.chatBannedUntil)}` : ""}</div>
-                  <UserActions uid={u.uid} name={u.name} banned={u.banned} />
+                  <div><b>{u.name}</b> · {u.strikes} ihlal{u.banReason ? ` · sebep: ${u.banReason}` : ""}{u.suspendedUntil ? ` · askıda: ${when(u.suspendedUntil)} tarihine kadar${u.suspendReason ? ` (${u.suspendReason})` : ""}` : ""}{u.chatBannedUntil && u.chatBannedUntil > Date.now() ? ` · sohbet kapalı: ${when(u.chatBannedUntil)}` : ""}</div>
+                  <UserActions uid={u.uid} name={u.name} banned={u.banned} suspended={!!u.suspendedUntil} />
                 </li>
               ))}
             </ul>
@@ -168,7 +184,8 @@ export function Admin({ onBack }: { onBack: () => void }) {
         <div className="modal-bg" onClick={() => setLog(null)}>
           <div className="modal admin-log" onClick={(e) => e.stopPropagation()}>
             <h3>🗂️ {log.name} · sohbet kaydı</h3>
-            <p className="muted small">{log.strikes} ihlal{log.banned ? " · ENGELLİ" : ""} · <code>{log.uid}</code></p>
+            <p className="muted small">{log.strikes} ihlal{log.banned ? " · ENGELLİ" : ""}{log.suspendedUntil ? ` · ASKIDA (${when(log.suspendedUntil)} tarihine kadar)` : ""} · <code>{log.uid}</code></p>
+            <UserActions uid={log.uid} name={log.name} banned={log.banned} suspended={!!log.suspendedUntil} />
             <ul className="admin-list">
               {log.messages.length === 0 && <li className="muted">Kayıtlı mesaj yok.</li>}
               {log.messages.map((m, i) => (
