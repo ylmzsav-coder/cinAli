@@ -26,7 +26,10 @@ export interface TableInvite {
   /** Oyundaki oyuncu "oyunum bitince gelirim" dedi. */
   accepted?: boolean;
 }
-export const friendsStatus = () => call<{ myRate?: number; friends: FriendStatus[]; requests: FriendRequest[]; invites: TableInvite[] }>("friendsStatus");
+/** "… seni takip etmeye başladı" bildirimi. */
+export interface FollowNotice { id: string; kind: string; uid: string; name: string; photo: string | null; rate: number; played: number; won: number; at: number }
+export const friendsStatus = () => call<{ myRate?: number; friends: FriendStatus[]; requests: FriendRequest[]; invites: TableInvite[]; notices?: FollowNotice[] }>("friendsStatus");
+export const clearNotices = (ids: string[]) => call("clearNotices", { ids });
 export const inviteFriend = (tableId: string, friendUid: string) => call("inviteFriend", { tableId, friendUid });
 export const acceptInvite = (tableId: string) => call<{ ok: boolean; code: string }>("acceptInvite", { tableId });
 export const declineInvite = (tableId: string) => call("declineInvite", { tableId });

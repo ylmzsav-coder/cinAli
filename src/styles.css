@@ -3175,6 +3175,10 @@ button.feed-author-name { background: none; border: none; box-shadow: none; padd
 .feed-player-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
 .feed-player-btns .feed-player-req { margin-top: 0; }
 .feed-photo-report { font-size: 0.85rem; padding: 6px 10px; }
+/* Takip et (mavi) / Takip ediliyor (sade, onaylı): oyuncu sayfasında tam genişlik */
+.feed-follow-toggle { flex: 1 1 100%; display: flex; justify-content: center; padding: 9px 12px; font-size: 1.05rem; font-weight: 800; }
+button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5, #1565c0); color: #fff; border-color: #0d47a1; }
+.feed-follow-toggle.is-on { background: rgba(255, 255, 255, 0.12); color: #c8e6c9; border: 2px solid #66bb6a; }
 /* Profil penceresi: sol altta Mağaza düğmesi (geri geldi) */
 .profile-actions .profile-shop-btn { display: inline-flex; align-items: center; justify-content: center; gap: 4px; }
 .profile-actions .profile-shop-btn .cart-ico { width: 1.35em; height: 1.35em; flex: none; }
@@ -3254,3 +3258,10 @@ button.feed-author-name { background: none; border: none; box-shadow: none; padd
 .brand-line .brand-word { gap: 0.9cqi; }
 .brand-line .brand-tile { --s: min(7.4cqi, 40px); border-radius: 5px; box-shadow: 0 2px 0 var(--tile-shadow), 0 3px 6px rgba(0,0,0,0.35); }
 .brand-line .brand-sub { font-size: min(9cqi, 48px); margin: 0 0 0 0.5cqi; letter-spacing: 0.04em; }
+
+/* Ana menü: "… seni takip etmeye başladı" bildirimi */
+.follow-notice { max-width: 360px; text-align: center; }
+.follow-notice h3 { margin: 0 0 10px; }
+.follow-notice-who { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.follow-notice-who p { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.follow-notice-btns { display: flex; gap: 8px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }

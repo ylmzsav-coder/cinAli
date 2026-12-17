@@ -83,6 +83,25 @@ async function player(browser, name, photo) {
   check("B: oyuncu sayfasında fotoğrafı şikâyet düğmesi", (await B.locator(".feed-photo-report").count()) === 1);
   check("B: oyun isteği penceresi açılır (oyun seçimi)", await until(async () => (await B.locator(".game-req-modal").count()) === 1));
   await B.locator(".game-req-modal .link").tap();
+  // Takip et: düğme "Takip ediliyor" olur, takipçi sayısı artar; A'ya bildirim gider
+  check("B: oyuncu sayfasında Takip et düğmesi", (await B.locator(".feed-follow-toggle").innerText()).includes("Takip et"));
+  await B.locator(".feed-follow-toggle").tap();
+  check("B: takip edince düğme Takip ediliyor, A: 1.251 takipçi", await until(async () => /Takip ediliyor/.test(await B.locator(".feed-follow-toggle").innerText()) && /^1\.251\s*Takipçiler/.test((await B.locator(".feed-followers").innerText()).trim())));
+  check("B: takip bilgi notu", await until(async () => /takip ediyorsun/.test(await B.locator(".feed-note").innerText())));
+  await B.locator(".feed-note button.primary").tap();
+  await B.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/feed-follow.png` : "/dev/null" }).catch(() => {});
+  await B.locator(".feed-back").tap();
+  await B.locator(".feed-post .feed-author-name").first().tap();
+  check("B: sayfa yeniden açılınca da Takip ediliyor (sunucudan)", await until(async () => /Takip ediliyor/.test(await B.locator(".feed-follow-toggle").innerText())));
+  // A: Akış kapanınca ana menüde "Bora seni takip etmeye başladı" penceresi; "Akışına bak" Bora'nın sayfasını açar
+  await A.locator(".feed-close").tap();
+  check("A: ana menüde takip bildirimi", await until(async () => /Bora seni takip etmeye başladı/.test(await A.locator(".follow-notice").innerText()), 40000));
+  await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/follow-notice.png` : "/dev/null" }).catch(() => {});
+  await A.locator(".follow-notice button.primary").tap();
+  check("A: Akışına bak, Bora'nın sayfasını açar", await until(async () => (await A.locator(".feed-me-name").innerText()) === "Bora"));
+  await A.locator(".feed-close").tap(); await W(A, 600);
+  check("A: görülen bildirim yeniden çıkmaz", (await A.locator(".follow-notice").count()) === 0);
+  await A.locator(".leader-feed-mine").tap();
   // A tarafında yenile: beğeni ve yorum görünür, yorumcuya istek düğmesi
   await A.locator(".feed-close").tap(); await A.locator(".leader-feed-all").tap();
   check("A: beğeni 1 ve Bora'nın yorumu görünür", await until(async () => /· 1/.test(await A.locator(".feed-post .feed-actions button").nth(0).innerText()) && (await A.locator(".feed-c").count()) === 1));
@@ -91,7 +110,7 @@ async function player(browser, name, photo) {
   await A.locator(".game-req-modal .link").tap();
   await A.locator(".feed-close").tap(); await A.locator(".leader-feed-mine").tap();
   check("A: Paylaşımlarım sekmesinde kendi paylaşımı", await until(async () => (await A.locator(".feed-me").count()) === 1 && (await A.locator(".feed-post").count()) === 1));
-  check("A: kendi kartında da 1.250 Takipçiler 2 Takip", await until(async () => /^1\.250\s*Takipçiler\s*2\s*Takip$/.test((await A.locator(".feed-followers").innerText()).trim())));
+  check("A: kendi kartında da 1.251 Takipçiler 2 Takip", await until(async () => /^1\.251\s*Takipçiler\s*2\s*Takip$/.test((await A.locator(".feed-followers").innerText()).trim())));
   await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/feed-mine.png` : "/dev/null" }).catch(() => {});
   check("tarayıcı hatası yok", !A.errors.length && !B.errors.length, [...A.errors, ...B.errors].join(" | "));
   console.log(ok ? "HEPSİ GEÇTİ" : "HATA VAR");

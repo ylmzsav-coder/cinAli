@@ -32,7 +32,8 @@ import { myRate } from "../stats";
 import { duelRate, loadDuelStats } from "../stats";
 import { CLOUD } from "../online/cloud";
 import { duelsMyTurnCount } from "../duelNotify";
-import { type FriendStatus, type TableInvite, blockPlayer, declineInvite, friendsStatus } from "../online/social";
+import { type FollowNotice, type FriendStatus, type TableInvite, blockPlayer, clearNotices, declineInvite, friendsStatus } from "../online/social";
+import { notifyFollows } from "../followNotify";
 import { Avatar, MyStatsModal } from "./Profile";
 import { tableLabel } from "./tableLabel";
 import { TopHatIcon } from "./TopHat";
@@ -124,13 +125,30 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   const [invite, setInvite] = useState<TableInvite | null>(null);
   // Daveti gönderen oyuncuyu engelleme onayı
   const [blockAsk, setBlockAsk] = useState(false);
+  // "… seni takip etmeye başladı" bildirimi (aynı sorguyla gelir; görülünce sunucudan silinir)
+  const [notice, setNotice] = useState<FollowNotice | null>(null);
+  const noticeDone = useRef(new Set<string>());
+  const [feedPlayer, setFeedPlayer] = useState<FollowNotice | null>(null);
   useEffect(() => {
-    if (!CLOUD || !onJoinInvite || settings.invites === false) return;
-    const check = () => friendsStatus().then((r) => setInvite(r.invites?.[0] ?? null), () => {});
+    if (!CLOUD) return;
+    const wantInvites = !!onJoinInvite && settings.invites !== false;
+    const check = () => friendsStatus().then((r) => {
+      if (wantInvites) setInvite(r.invites?.[0] ?? null);
+      const list = (r.notices ?? []).filter((n) => !noticeDone.current.has(`${n.id}@${n.at}`));
+      void notifyFollows(list, settings.notify !== false);
+      setNotice((cur) => cur ?? list[0] ?? null);
+    }, () => {});
     check();
-    const id = setInterval(check, 10_000);
+    const id = setInterval(check, wantInvites ? 10_000 : 30_000);
     return () => clearInterval(id);
-  }, [onJoinInvite, settings.invites]);
+  }, [onJoinInvite, settings.invites, settings.notify]);
+  const closeNotice = (open: boolean) => {
+    if (!notice) return;
+    noticeDone.current.add(`${notice.id}@${notice.at}`);
+    void clearNotices([notice.id]).catch(() => {});
+    if (open) setFeedPlayer(notice);
+    setNotice(null);
+  };
   // Çipi biten oyuncunun hediye sayacı (dakikada bir güncellenir)
   const refillAt = w.ready ? wallet.refillAt() : null;
   const [now, setNow] = useState(() => Date.now());
@@ -258,6 +276,25 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           </div>
           {inviteOpen && <InviteModal onClose={() => setInviteOpen(false)} onToast={setToast} />}
           {feedOpen && <FeedModal start={feedOpen} onClose={() => setFeedOpen(null)} onGame={onFriendGame} />}
+          {feedPlayer && (
+            <FeedModal onClose={() => setFeedPlayer(null)} onGame={onFriendGame}
+              player={{ uid: feedPlayer.uid, name: feedPlayer.name, photo: feedPlayer.photo, rate: feedPlayer.rate, played: feedPlayer.played, won: feedPlayer.won, favorite: null }} />
+          )}
+          {notice && !invite && !feedOpen && !feedPlayer && (
+            <div className="modal-bg" onClick={() => closeNotice(false)}>
+              <div className="modal follow-notice" role="alertdialog" aria-label={t("noticeFollowTitle")} onClick={(e) => e.stopPropagation()}>
+                <h3>{t("noticeFollowTitle")}</h3>
+                <div className="follow-notice-who">
+                  <Avatar name={notice.name} seat={1} size="sm" photo={notice.photo} />
+                  <p>{t("noticeFollow", { name: notice.name })}</p>
+                </div>
+                <div className="follow-notice-btns">
+                  <button type="button" className="primary" onClick={() => closeNotice(true)}>👀 {t("noticeOpenFeed")}</button>
+                  <button type="button" onClick={() => closeNotice(false)}>{t("close")}</button>
+                </div>
+              </div>
+            </div>
+          )}
           {leaders && <LeadersModal kind={leaders} name={settings.name || t("defaultName")} onClose={() => setLeaders(null)} />}
           {sosyeteOpen && (
             <SosyeteLobby name={settings.name || t("defaultName")} onClose={() => setSosyeteOpen(false)}

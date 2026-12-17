@@ -5,6 +5,7 @@
  *  users/{uid}                  { name, activeTable, lastSeen }
  *  users/{uid}/friends/{fid}    { name, since }       (iki tarafa da sunucu yazar)
  *  users/{uid}/requests/{from}  { name, at }          (bekleyen arkadaşlık isteği)
+ *  users/{uid}/notices/follow_{from} { kind, from, name, at }  ("… seni takip etmeye başladı" bildirimi)
  */
 import { assertNotBanned } from "./admin";
 import { blockedEither } from "./blocks";
@@ -25,6 +26,10 @@ export const ONLINE_MS = 2.5 * 60_000;
 const userRef = (uid: string) => db.collection("users").doc(uid);
 const friendRef = (uid: string, fid: string) => userRef(uid).collection("friends").doc(fid);
 const requestRef = (uid: string, from: string) => userRef(uid).collection("requests").doc(from);
+/** Takip bildirimi: takip edene göre tek kayıt (bırakıp yeniden takip edince yenilenir, çoğalmaz). */
+export const followNoticeRef = (uid: string, from: string) => userRef(uid).collection("notices").doc(`follow_${from}`);
+/** Bildirim listesinde en çok bu kadar kayıt gösterilir. */
+export const NOTICES_MAX = 20;
 const tableRef = (id: string) => db.collection("tables").doc(id);
 
 const str = (v: unknown, max = 128) => (typeof v === "string" ? v.slice(0, max) : "");
@@ -69,8 +74,8 @@ export const onlineCount = onCall(async (req) => {
 });
 
 /**
- * Arkadaş ekle (tek taraflı): oyuncu istediği kişiyi kendi arkadaş listesine kaydeder.
- * Eklenen kişiye istek ya da bildirim gitmez, haberi olmaz; kendi listesi değişmez.
+ * Arkadaş ekle / takip et (tek taraflı): oyuncu istediği kişiyi kendi listesine kaydeder.
+ * Eklenen kişiye "… seni takip etmeye başladı" bildirimi gider; onun listesi değişmez.
  * (İşlev adı eski sürümlerle uyum için aynı kaldı.)
  */
 export const sendFriendRequest = onCall(async (req) => {
@@ -79,11 +84,13 @@ export const sendFriendRequest = onCall(async (req) => {
   const target = str(req.data?.targetUid);
   if (!target || target === uid) fail("badRequest", {}, "invalid-argument");
   return db.runTransaction(async (t) => {
-    const [them, already] = await Promise.all([t.get(userRef(target)), t.get(friendRef(uid, target))]);
+    const [them, already, me] = await Promise.all([t.get(userRef(target)), t.get(friendRef(uid, target)), t.get(userRef(uid))]);
     if (!them.exists) return fail("userNotFound", {}, "not-found");
     if (await blockedEither(uid, target, t)) fail("blocked", {}, "permission-denied");
     if (already.exists) return { status: "friends" };
-    t.set(friendRef(uid, target), { name: (them.data()?.name as string) || "?", fid: target, since: Date.now() });
+    const now = Date.now();
+    t.set(friendRef(uid, target), { name: (them.data()?.name as string) || "?", fid: target, since: now });
+    t.set(followNoticeRef(target, uid), { kind: "follow", from: uid, name: (me.data()?.name as string) || "?", at: now });
     // Eski sürümden kalan bekleyen istekler temizlenir
     t.delete(requestRef(uid, target));
     t.delete(requestRef(target, uid));
@@ -114,7 +121,19 @@ export const removeFriend = onCall(async (req) => {
   const uid = uidOf(req);
   const fid = str(req.data?.friendUid);
   if (!fid) fail("badRequest", {}, "invalid-argument");
-  await friendRef(uid, fid).delete();
+  // Takip bırakılınca henüz görülmemiş "takip etmeye başladı" bildirimi de kalkar
+  await Promise.all([friendRef(uid, fid).delete(), followNoticeRef(fid, uid).delete()]);
+  return { ok: true };
+});
+
+/** Görülen bildirimleri sil (yalnızca kendi bildirimleri). */
+export const clearNotices = onCall(async (req) => {
+  const uid = uidOf(req);
+  const ids = Array.isArray(req.data?.ids) ? (req.data.ids as unknown[]).slice(0, 50).map((x) => str(x)).filter(Boolean) : [];
+  if (!ids.length) return { ok: true };
+  const batch = db.batch();
+  for (const id of ids) batch.delete(userRef(uid).collection("notices").doc(id));
+  await batch.commit();
   return { ok: true };
 });
 
@@ -133,13 +152,16 @@ export interface FriendStatus {
  */
 export const friendsStatus = onCall(async (req) => {
   const uid = uidOf(req);
-  const [friends, requests, invites, meSnap] = await Promise.all([
+  const [friends, requests, invites, meSnap, notices] = await Promise.all([
     userRef(uid).collection("friends").limit(200).get(),
     userRef(uid).collection("requests").orderBy("at", "desc").limit(50).get(),
     userRef(uid).collection("invites").orderBy("at", "desc").limit(10).get(),
     userRef(uid).get(),
+    userRef(uid).collection("notices").orderBy("at", "desc").limit(NOTICES_MAX).get(),
   ]);
   const now = Date.now();
+  // Bildirimi gönderenlerin güncel adı, fotoğrafı ve seviyesi (bildirime dokununca sayfası açılır)
+  const noticeUsers = notices.empty ? [] : await db.getAll(...notices.docs.map((n) => userRef(String(n.data().from || "x"))));
   const invTables = invites.empty ? [] : await db.getAll(...invites.docs.map((d) => tableRef(d.id)));
   const inviteTables = new Map(invTables.map((s) => [s.id, s.data()?.status as string | undefined]));
   const users = friends.empty ? [] : await db.getAll(...friends.docs.map((d) => userRef(d.id)));
@@ -165,6 +187,12 @@ export const friendsStatus = onCall(async (req) => {
     myRate: rateOf(meSnap.data()),
     friends: list,
     requests: requests.docs.map((r) => ({ uid: r.id, name: (r.data().name as string) || "?" })),
+    // "… seni takip etmeye başladı" bildirimleri (görülünce clearNotices ile silinir)
+    notices: notices.docs.map((n, i) => {
+      const u = noticeUsers[i]?.data();
+      const played = Number(u?.gamesPlayed ?? 0), won = Number(u?.gamesWon ?? 0);
+      return { id: n.id, kind: n.data().kind as string, uid: n.data().from as string, name: (u?.name as string) || (n.data().name as string) || "?", photo: (u?.photo as string | undefined) ?? null, rate: ratePercent(won, played), played, won, at: Number(n.data().at ?? 0) };
+    }),
     // Geçerli masa davetleri: davet eden masa hâlâ açık (bekliyor) ve süre dolmadı.
     // Oyundaki arkadaşın daveti bekler; oyunu bitip menüye dönünce görür.
     invites: invites.docs

@@ -179,7 +179,7 @@ function MeHeader({ me, ctx, followers }: { me: FeedAuthor; ctx: Ctx; followers?
 }
 
 /** Bir oyuncunun sayfası: paylaşımındaki bilgilerle kartı ve oyun isteği düğmesi. */
-function PlayerHeader({ a, ctx, followers }: { a: FeedAuthor; ctx: Ctx; followers?: Follow }) {
+function PlayerHeader({ a, ctx, followers, iFollow, onFollow }: { a: FeedAuthor; ctx: Ctx; followers?: Follow; iFollow?: boolean; onFollow: () => void }) {
   return (
     <div className="feed-me">
       {/* Ad en üstte, fotoğraf ve bilgiler altında */}
@@ -194,6 +194,10 @@ function PlayerHeader({ a, ctx, followers }: { a: FeedAuthor; ctx: Ctx; follower
           <div><span>🏆 {t("stWins")} / {t("stLosses")}</span><b>{formatNumber(a.won)} / {formatNumber(Math.max(0, a.played - a.won))}</b></div>
         </div>
         <div className="feed-player-btns">
+          {/* Takip et: takip edilene "… seni takip etmeye başladı" bildirimi gider */}
+          <button type="button" className={`feed-follow-toggle ${iFollow ? "is-on" : "primary"}`} aria-pressed={!!iFollow} onClick={onFollow}>
+            {iFollow ? `✓ ${t("feedFollowingBtn")}` : `➕ ${t("feedFollow")}`}
+          </button>
           <button type="button" className="primary feed-player-req" onClick={() => ctx.ask(a)}>🎮 {t("feedGameReq")}</button>
           {/* Uygunsuz profil fotoğrafı: 3 farklı oyuncu şikâyet edince sunucu kaldırır */}
           {CLOUD && a.photo && a.uid && (
@@ -460,14 +464,17 @@ type View = { tab: "all" } | { tab: "mine" } | { tab: "player"; a: FeedAuthor; b
  * Akış penceresi. start: açılış sekmesi (ana ekrandan Genel akış, profilden Paylaşımlarım).
  * draft: oyun sonundan gelen ekran görüntüsü (oyun anı).
  */
-export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose: () => void; draft?: { kind: PostKind; image?: string } | null; onGame?: OnGame; start?: "all" | "mine" }) {
-  const [view, setView] = useState<View>({ tab: start });
+export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { onClose: () => void; draft?: { kind: PostKind; image?: string } | null; onGame?: OnGame; start?: "all" | "mine"; player?: FeedAuthor }) {
+  // player: bildirimden gelince doğrudan o oyuncunun sayfası açılır
+  const [view, setView] = useState<View>(player ? { tab: "player", a: player, back: "all" } : { tab: start });
   // Akış dikey açılır; kapanınca oyun yeniden yatay
   useEffect(() => { void setPortraitPage(true); return () => { void setPortraitPage(false); }; }, []);
   const [posts, setPosts] = useState<FeedPost[] | null>(null);
   const [more, setMore] = useState<{ more: boolean; next: number }>({ more: false, next: 0 });
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [followers, setFollowers] = useState<Follow | undefined>(undefined);
+  const [iFollow, setIFollow] = useState<boolean | undefined>(undefined);
+  const followBusy = useRef(false);
   const [ver, setVer] = useState(0);
   const [myUid, setMyUid] = useState<string | null>(null);
   useEffect(() => { if (CLOUD) void currentUser().then((u) => setMyUid(u.uid)).catch(() => {}); }, []);
@@ -483,14 +490,17 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
       const page = await api.list(scope, before);
       setPosts((cur) => (before && cur ? [...cur, ...page.list] : page.list));
       setMore({ more: page.more, next: page.next });
-      if (!before) setFollowers(page.followers != null ? { followers: page.followers, following: page.following ?? 0 } : undefined);
+      if (!before) {
+        setFollowers(page.followers != null ? { followers: page.followers, following: page.following ?? 0 } : undefined);
+        setIFollow(page.iFollow);
+      }
       setLoadErr(null);
     } catch (e) {
       setLoadErr(errorText(e));
       setPosts((cur) => cur ?? []);
     }
   }, [scopeKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { setPosts(null); setFollowers(undefined); void load(); scrollRef.current?.scrollTo(0, 0); }, [load]);
+  useEffect(() => { setPosts(null); setFollowers(undefined); setIFollow(undefined); void load(); scrollRef.current?.scrollTo(0, 0); }, [load]);
   useEffect(() => { if (ver) void load(); }, [ver]); // eslint-disable-line react-hooks/exhaustive-deps
   // Cihazdaki akış başka bir pencereden (oyun sonu) değişince yenilenir
   useEffect(() => {
@@ -520,6 +530,25 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
     },
   };
 
+  /** Oyuncu sayfasındaki Takip et / Takip ediliyor düğmesi */
+  const toggleFollow = async (a: FeedAuthor) => {
+    if (!CLOUD || !a.uid) return setNote(t("feedFollowNeedsOnline"));
+    if (followBusy.current) return;
+    const on = !iFollow;
+    if (!on && !confirm(t("feedUnfollowAsk", { name: a.name }))) return;
+    followBusy.current = true;
+    try {
+      await api.follow(a.uid, on);
+      setIFollow(on);
+      setFollowers((f) => (f ? { ...f, followers: Math.max(0, f.followers + (on ? 1 : -1)) } : f));
+      if (on) setNote(t("feedFollowDone", { name: a.name }));
+    } catch (e) {
+      setNote(failText(e));
+    } finally {
+      followBusy.current = false;
+    }
+  };
+
   return (
     <div className="modal-bg feed-bg" onClick={onClose}>
       <div className="modal feed-modal" onClick={(e) => e.stopPropagation()}>
@@ -536,7 +565,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
           {view.tab === "player" && (
             <>
               <button type="button" className="link feed-back" onClick={() => setView({ tab: view.back })}>← {t(view.back === "all" ? "feedTabAll" : "feedTabMine")}</button>
-              <PlayerHeader a={view.a} ctx={ctx} followers={followers} />
+              <PlayerHeader a={view.a} ctx={ctx} followers={followers} iFollow={iFollow} onFollow={() => void toggleFollow(view.a)} />
             </>
           )}
           {view.tab === "all" && (

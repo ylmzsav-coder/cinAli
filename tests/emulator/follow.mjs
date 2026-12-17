@@ -79,5 +79,34 @@ check("tek taraflı eklemede A: 1/2", (await counts(B, A)) === "1/2");
 await C.call("deleteAccount", {});
 check("tek taraflı eklenen hesap silinince A: 1/1", (await counts(B, A)) === "1/1" && !(await exists(`users/${A.uid}/friends/${C.uid}`)));
 
+// Takip et düğmesi ve "… seni takip etmeye başladı" bildirimi
+{
+  const F = await client("Fatoş"), G = await client("Gül");
+  check("oyuncu sayfasında takip etmiyorum (iFollow false)", (await F.call("feedList", { uid: G.uid })).iFollow === false);
+  check("kendi sayfamda iFollow gönderilmez", (await G.call("feedList", { uid: G.uid })).iFollow === undefined);
+  await F.call("sendFriendRequest", { targetUid: G.uid });
+  check("takip edince iFollow true ve G: 1 takipçi", (await F.call("feedList", { uid: G.uid })).iFollow === true && (await counts(F, G)) === "1/0");
+  let n = (await G.call("friendsStatus", {})).notices;
+  check("takip edilene bildirim gider (ad ve seviye ile)", n.length === 1 && n[0].uid === F.uid && n[0].name === "Fatoş" && n[0].kind === "follow" && typeof n[0].rate === "number", JSON.stringify(n));
+  check("takip edenin kendisine bildirim gitmez", (await F.call("friendsStatus", {})).notices.length === 0);
+  await F.call("sendFriendRequest", { targetUid: G.uid });
+  check("ikinci kez takip bildirimi çoğaltmaz", (await G.call("friendsStatus", {})).notices.length === 1);
+  await G.call("clearNotices", { ids: [n[0].id] });
+  check("görülen bildirim silinir", (await G.call("friendsStatus", {})).notices.length === 0);
+  await F.call("clearNotices", { ids: [n[0].id] });
+  await F.call("removeFriend", { friendUid: G.uid });
+  check("takibi bırakınca iFollow false, G: 0 takipçi", (await F.call("feedList", { uid: G.uid })).iFollow === false && (await counts(F, G)) === "0/0");
+  await F.call("sendFriendRequest", { targetUid: G.uid });
+  await F.call("removeFriend", { friendUid: G.uid });
+  check("takip edip hemen bırakınca görülmemiş bildirim de kalkar", (await G.call("friendsStatus", {})).notices.length === 0);
+  await G.call("blockPlayer", { targetUid: F.uid, name: "Fatoş" });
+  const blocked = await F.call("sendFriendRequest", { targetUid: G.uid }).then(() => "ok", (e) => e.details?.code ?? e.message);
+  check("engelleyen oyuncu takip edilemez, bildirim gitmez", blocked !== "ok" && (await G.call("friendsStatus", {})).notices.length === 0, blocked);
+  await G.call("unblockPlayer", { targetUid: F.uid });
+  await F.call("sendFriendRequest", { targetUid: G.uid });
+  await F.call("deleteAccount", {});
+  check("takip eden hesabını silince bildirimi de silinir", (await G.call("friendsStatus", {})).notices.length === 0);
+}
+
 console.log(ok ? "\nHEPSİ GEÇTİ" : "\nHATA VAR");
 process.exit(ok ? 0 : 1);

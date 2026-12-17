@@ -226,7 +226,7 @@ export async function captureElement(el: HTMLElement): Promise<string | null> {
 
 // ---- Ortak arayüz: sunucu varsa herkese açık akış, yoksa bu cihaz ----
 
-export interface FeedPage { list: FeedPost[]; more: boolean; next: number; /** Oyuncu sayfasında: onu ekleyenler (takipçi) ve kendi listesindekiler (takip) */ followers?: number; following?: number }
+export interface FeedPage { list: FeedPost[]; more: boolean; next: number; /** Oyuncu sayfasında: onu ekleyenler (takipçi) ve kendi listesindekiler (takip) */ followers?: number; following?: number; /** Oyuncu sayfasında: onu takip ediyor muyum */ iFollow?: boolean }
 
 /** Akışın ne gösterdiği: genel akış, kendi paylaşımlarım ya da bir oyuncunun sayfası. */
 export type FeedScope = { kind: "all" } | { kind: "mine" } | { kind: "player"; uid: string };
@@ -245,6 +245,8 @@ export interface FeedApi {
   report(id: string, cid?: string): Promise<void>;
   /** Takipçi (onu ekleyenler) ya da takip (kendi arkadaş listesi) listesi */
   follows(uid: string, kind: FollowKind): Promise<FeedAuthor[]>;
+  /** Oyuncuyu takip et / takibi bırak (takip edilene "… seni takip etmeye başladı" bildirimi gider) */
+  follow(uid: string, on: boolean): Promise<void>;
 }
 
 const VIDEO_DAY_KEY = "wordokey.feedVideoAt";
@@ -285,4 +287,5 @@ export const localFeed: FeedApi = {
   async removeComment(id, cid) { deleteComment(id, cid); },
   async report() { /* cihazda başka oyuncu yok */ },
   async follows() { return []; /* arkadaş listesi çevrimiçi */ },
+  async follow() { throw new Error("offline"); /* takip çevrimiçi */ },
 };

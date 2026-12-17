@@ -36,6 +36,8 @@ export const cloudFeed: FeedApi = {
   async removeComment(id, cid) { await call("feedDeleteComment", { id, cid }); },
   async report(id, cid) { await call("feedReport", { id, cid }); },
   async follows(uid, kind) { return (await call<{ list: FeedAuthor[] }>("followList", { uid, kind })).list; },
+  // Takip = kişiyi kendi listesine eklemek (tek taraflı); bırakınca listeden çıkar
+  async follow(uid, on) { await call(on ? "sendFriendRequest" : "removeFriend", on ? { targetUid: uid } : { friendUid: uid }); },
 };
 
 const PHOTO_SENT_KEY = "wordokey.photoSent";

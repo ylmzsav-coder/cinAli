@@ -137,10 +137,12 @@ export const feedList = onCall(async (req) => {
   q = q.orderBy("at", "desc");
   if (before > 0) q = q.startAfter(Timestamp.fromMillis(before));
   // Oyuncu sayfasında takipçi sayısı
-  const [snap, admin, follow] = await Promise.all([
+  const [snap, admin, follow, iFollow] = await Promise.all([
     q.limit(PAGE).get(),
     isAdmin(uid, req),
     only && !before ? followCounts(only) : Promise.resolve(undefined),
+    // Oyuncu sayfasındaki "Takip et" düğmesi: izleyen bu oyuncuyu takip ediyor mu?
+    only && !before && only !== uid ? db.collection("users").doc(uid).collection("friends").doc(only).get().then((d) => d.exists) : Promise.resolve(undefined),
   ]);
   const loaded = await Promise.all(snap.docs.map(async (d) => {
     const [liked, cs] = await Promise.all([
@@ -170,7 +172,7 @@ export const feedList = onCall(async (req) => {
       }),
     };
   });
-  return { list, admin, ...follow, more: snap.size === PAGE, next: snap.size ? ms(snap.docs[snap.size - 1].data().at) : 0 };
+  return { list, admin, ...follow, ...(iFollow === undefined ? {} : { iFollow }), more: snap.size === PAGE, next: snap.size ? ms(snap.docs[snap.size - 1].data().at) : 0 };
 });
 
 /**
