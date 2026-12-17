@@ -28,7 +28,7 @@ import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "../economy/tables
 import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type VideoDraft } from "../video";
 import { tierName } from "./RateRing";
 import { ImageViewer } from "./ImageViewer";
-import { postedSound } from "../feedback";
+import { postedSound, preparePostedSound } from "../feedback";
 
 /** Paylaşım ve yorum sahibine yapılan işler: oyun isteği, sayfasını açma, sahiplik. */
 interface Ctx {
@@ -629,6 +629,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
   const scrollRef = useRef<HTMLDivElement>(null);
   // Paylaşımdan sonra liste yenilenince yeni paylaşıma kaydırılır ve kısa süre parlatılır
   const justPosted = useRef(false);
+  useEffect(() => { preparePostedSound(); }, []);
   const [freshId, setFreshId] = useState<string | null>(null);
 
   const scope: FeedScope = view.tab === "player" ? { kind: "player", uid: view.a.uid ?? "" } : { kind: view.tab };

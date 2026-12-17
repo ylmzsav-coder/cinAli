@@ -6,6 +6,7 @@
  *   navigator.vibrate (Android tarayıcıları; iPhone Safari desteklemez).
  */
 import { Capacitor } from "@capacitor/core";
+import { loadRecording } from "./music";
 
 let ctx: AudioContext | null = null;
 
@@ -71,12 +72,34 @@ export function pop() {
 }
 
 /**
- * Paylaşım yapıldı sesi ("diririring"): hızla yükselen beş notalık dolgun arpej ve sonunda kısa bir
- * çınlama (yaklaşık 0,7 sn). Dosya gerekmez (Web Audio).
+ * Paylaşım yapıldı sesi: açılış müziğinin son bitiş vuruşu (kayıt dosyası). Yedek olarak kod içi
+ * "diririring" (hızla yükselen beş notalık dolgun arpej, ~0,7 sn).
  */
 export function postedSound() {
   const a = audio();
   if (!a) return;
+  // Kullanıcının isteğiyle: açılış müziğinin (piyano) en sondaki bitiş vuruşu (public/audio/posted.m4a,
+  // ~1,5 sn). Kayıt yüklenemezse aşağıdaki kod içi "tin" sesi çalar.
+  if (postedBuf) {
+    const src = a.createBufferSource();
+    const g = a.createGain();
+    g.gain.value = 0.5; // açılış müziğinin çalma seviyesi (VOLUME × OUTPUT ≈ 0,48)
+    src.buffer = postedBuf;
+    src.connect(g).connect(a.destination);
+    src.start();
+    return;
+  }
+  synthPosted(a);
+}
+
+let postedBuf: AudioBuffer | null = null;
+/** Paylaşım sesini önceden yükler (Akış açılınca); ilk paylaşımda beklemesin. */
+export function preparePostedSound() {
+  if (postedBuf) return;
+  void loadRecording("posted").then((b) => { if (b) postedBuf = b; });
+}
+
+function synthPosted(a: AudioContext) {
   const t0 = a.currentTime + 0.01;
   // Kullanıcının isteğiyle bir oktav kalın (ince değil, dolgun "tin"): Do5 Mi5 Sol5 Do6 Mi6
   const notes = [523.25, 659.25, 783.99, 1046.5, 1318.5];
