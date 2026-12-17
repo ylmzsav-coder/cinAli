@@ -61,7 +61,7 @@ import { wallet } from "../economy/wallet";
 import { Slots, arrangeWords, groupsOf, initialSlots, moveGroup, moveTile, syncSlots } from "./rack";
 import { TopHatIcon } from "./TopHat";
 import { dealStyle, useDealAnimation } from "./deal";
-import { FeedModal } from "./Feed";
+import { momentShareError, shareMomentNow } from "./Feed";
 import { captureElement } from "../feed";
 
 const ME = 0;
@@ -460,10 +460,10 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const [autoLeft, setAutoLeft] = useState<number | null>(null);
   const autoRef = useRef(autoNext);
   autoRef.current = autoNext;
-  // Oyun anı akışta paylaşılırken (Akış penceresi açık) otomatik devam bekler
-  const [feedDraft, setFeedDraft] = useState<{ kind: "moment"; image?: string } | null>(null);
+  // Akışta paylaş: Akış sayfası açılmaz, paylaşım arka planda yapılır; oyun sonu sayacı durmadan sürer
   const [shooting, setShooting] = useState(false);
-  const hasAuto = !!autoNext && !feedDraft && !shooting;
+  const [moment, setMoment] = useState<{ seed: number; done?: boolean; err?: string } | null>(null);
+  const hasAuto = !!autoNext;
   useEffect(() => {
     if (!hasAuto) { setAutoLeft(null); return; }
     let n = AUTO_NEXT_SECONDS;
@@ -1600,8 +1600,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           </div>
         </div>
       )}
-
-      {feedDraft && <FeedModal draft={feedDraft} onClose={() => setFeedDraft(null)} />}
       {(showScores || handOver) && (
         <div className="modal-bg">
           <div ref={endFitRef} className={`modal end-modal ${winKumbara ? "win-modal" : ""}`}>
@@ -1712,13 +1710,22 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             )}
             {/* Kazanılan oyunun anı: pencerenin ekran görüntüsü alınıp Akış'ta paylaşılabilir (oyuncu isterse) */}
             {state.phase === "gameOver" && iWon && (
-              <button type="button" className="feed-moment-btn no-shot" disabled={shooting} onClick={async () => {
-                const el = endFitRef.current;
-                setShooting(true);
-                const image = el ? await captureElement(el) : null;
-                setShooting(false);
-                setFeedDraft({ kind: "moment", image: image ?? undefined });
-              }}>📸 {t("feedShareMoment")}</button>
+              <>
+                <button type="button" className="feed-moment-btn no-shot" disabled={shooting || (moment?.seed === state.seed && moment.done)} onClick={async () => {
+                  const el = endFitRef.current;
+                  const seed = state.seed;
+                  setShooting(true);
+                  try {
+                    const image = el ? await captureElement(el) : null;
+                    if (!image) throw new Error("capture");
+                    await shareMomentNow(image);
+                    setMoment({ seed, done: true });
+                  } catch (e) {
+                    setMoment({ seed, err: momentShareError(e) });
+                  } finally { setShooting(false); }
+                }}>{moment?.seed === state.seed && moment.done ? `✅ ${t("feedMomentShared")}` : `📸 ${t("feedShareMoment")}`}</button>
+                {moment?.seed === state.seed && moment.err && <p className="muted small">{moment.err}</p>}
+              </>
             )}
           </div>
         </div>

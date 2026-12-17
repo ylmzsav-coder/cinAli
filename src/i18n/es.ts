@@ -1087,6 +1087,7 @@ const es: Messages = {
   feedViewsOffline: "Las visitas aparecerán aquí cuando se abra el muro en línea.",
   feedViewsHint: "Los nombres y fotos están ocultos; toca 👁️ para ver uno por {n} fichas. Toca a una persona revelada para abrir su muro.",
   feedShareMoment: "Compartir en el muro",
+  feedMomentShared: "Compartido en el muro",
   feedLike: "Me gusta",
   feedComment: "Comentar",
   feedPhComment: "Escribe un comentario…",

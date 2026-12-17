@@ -612,6 +612,19 @@ function PostCard({ p: initial, ctx, isNew = false }: { p: FeedPost; ctx: Ctx; i
 type View = { tab: "all" } | { tab: "mine" } | { tab: "player"; a: FeedAuthor; back: "all" | "mine" };
 
 /**
+ * Oyun anını Akış sayfasını açmadan doğrudan paylaşır (kullanıcının isteği: oyun sonu sayacı sürsün,
+ * oyuncu masadan kopmasın). Hata olursa çağıran gösterir.
+ */
+export async function shareMomentNow(image: string): Promise<void> {
+  const settings = loadSettings();
+  const uid = CLOUD ? await currentUser().then((u) => u.uid).catch(() => undefined) : undefined;
+  const me = { ...myAuthor(settings.name || t("defaultName"), loadPhoto()), uid };
+  await api.post("moment", me, "", { image });
+  if (settings.sound !== false) postedSound();
+}
+export const momentShareError = failText;
+
+/**
  * Akış penceresi. start: açılış sekmesi (ana ekrandan Genel akış, profilden Paylaşımlarım).
  * draft: oyun sonundan gelen ekran görüntüsü (oyun anı).
  */

@@ -1087,6 +1087,7 @@ const fr: Messages = {
   feedViewsOffline: "Les visiteurs apparaîtront ici à l’ouverture du fil en ligne.",
   feedViewsHint: "Les noms et photos des visiteurs sont masqués ; touche 👁️ pour en voir un pour {n} jetons. Touche une personne révélée pour ouvrir son fil.",
   feedShareMoment: "Partager",
+  feedMomentShared: "Partagé",
   feedLike: "J'aime",
   feedComment: "Commenter",
   feedPhComment: "Écrire un commentaire…",
