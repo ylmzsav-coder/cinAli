@@ -34,12 +34,12 @@ interface Ctx {
   reload: () => void;
 }
 
-const KIND_ICON: Record<PostKind, string> = { text: "✍️", duel: "⚔️", moment: "🏆" };
+const KIND_ICON: Record<PostKind, string> = { text: "✍️", duel: "⚔️", moment: "🏆", personal: "💬" };
 const api: FeedApi = CLOUD ? cloudFeed : localFeed;
 
 function errText(r: CheckResult): string | null {
   if (r === "ok") return null;
-  return t(r === "empty" ? "feedErrEmpty" : r === "long" ? "feedErrLong" : r === "profane" ? "feedErrProfane" : "feedErrLink");
+  return t(r === "empty" ? "feedErrEmpty" : r === "long" ? "feedErrLong" : r === "profane" ? "feedErrProfane" : r === "adult" ? "err.adultContent" : "feedErrLink");
 }
 const failText = (e: unknown) => ((e as Error)?.message === "full" ? t("feedErrFull") : errorText(e));
 
@@ -197,7 +197,7 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
-  const placeholder = t(kind === "duel" ? "feedPhDuel" : kind === "moment" ? "feedPhMoment" : "feedPhText", { name: ctx.me.name });
+  const placeholder = t(kind === "duel" ? "feedPhDuel" : kind === "moment" ? "feedPhMoment" : kind === "personal" ? "feedPhPersonal" : "feedPhText", { name: ctx.me.name });
 
   const pick = async (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
@@ -237,9 +237,9 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
   return (
     <div className="feed-compose">
       <div className="feed-kinds" role="tablist">
-        {(["text", "duel", "moment"] as PostKind[]).map((k) => (
+        {(["text", "personal", "duel", "moment"] as PostKind[]).map((k) => (
           <button key={k} type="button" role="tab" aria-selected={kind === k} className={kind === k ? "primary" : ""} onClick={() => setKind(k)}>
-            {KIND_ICON[k]} {t(k === "text" ? "feedKindText" : k === "duel" ? "feedKindDuel" : "feedKindMoment")}
+            {KIND_ICON[k]} {t(k === "text" ? "feedKindText" : k === "duel" ? "feedKindDuel" : k === "personal" ? "feedKindPersonal" : "feedKindMoment")}
           </button>
         ))}
       </div>
@@ -252,6 +252,7 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
         </div>
       )}
       {kind === "moment" && !image && <p className="muted small feed-hint">{t("feedMomentHint")}</p>}
+      {kind === "personal" && <p className="muted small feed-hint feed-rules">🔞 {t("feedPersonalRules")}</p>}
       {checking && <p className="muted small feed-hint">⏳ {t("photoChecking")}</p>}
       {err && <p className="feed-err">{err}</p>}
       <div className="feed-compose-bar">
@@ -293,7 +294,7 @@ function PostCard({ p: initial, ctx }: { p: FeedPost; ctx: Ctx }) {
       <AuthorLine a={p.author} at={p.at} ctx={ctx}
         onDelete={mine ? () => { if (confirm(t("feedDeleteAsk"))) void run(() => ctx.api.remove(p.id)); } : undefined}
         onReport={!mine ? () => { if (confirm(t("feedReportAsk"))) void run(() => ctx.api.report(p.id), t("feedReported")); } : undefined} />
-      {p.kind !== "text" && <div className="feed-kind-tag">{KIND_ICON[p.kind]} {t(p.kind === "duel" ? "feedKindDuel" : "feedKindMoment")}</div>}
+      {p.kind !== "text" && <div className="feed-kind-tag">{KIND_ICON[p.kind]} {t(p.kind === "duel" ? "feedKindDuel" : p.kind === "personal" ? "feedKindPersonal" : "feedKindMoment")}</div>}
       {p.text && <p className="feed-text">{p.text}</p>}
       {p.image && <img className="feed-img" src={p.image} alt={t("feedImage")} loading="lazy" />}
       <div className="feed-actions">

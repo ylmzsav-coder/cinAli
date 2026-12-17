@@ -6,10 +6,11 @@
  * Küfür ve bağlantı süzgeci sunucudaki sohbet süzgeciyle aynıdır.
  */
 import { containsLink, containsProfanity } from "../functions/src/profanity";
+import { containsAdult } from "../functions/src/adult";
 import { loadDuelStats, loadStats, myRate } from "./stats";
 import { t } from "./i18n";
 
-export type PostKind = "text" | "duel" | "moment";
+export type PostKind = "text" | "duel" | "moment" | "personal";
 
 /** Paylaşımı yapan oyuncunun paylaşım anındaki kimliği (kişisel bilgi yok: takma ad ve oyun bilgileri). */
 export interface FeedAuthor {
@@ -112,7 +113,7 @@ export function myAuthor(name: string, photo: string | null): FeedAuthor {
   return { name, photo, rate: r.rate, played: r.played, won: r.won, favorite: favoriteGame() };
 }
 
-export type CheckResult = "ok" | "empty" | "long" | "profane" | "link";
+export type CheckResult = "ok" | "empty" | "long" | "profane" | "link" | "adult";
 
 /** Yazının paylaşılabilir olup olmadığı (boş, uzun, küfür, bağlantı). */
 export function checkText(text: string, max: number, allowEmpty = false): CheckResult {
@@ -121,6 +122,7 @@ export function checkText(text: string, max: number, allowEmpty = false): CheckR
   if (s.length > max) return "long";
   if (containsProfanity(s, ["tr", "en"])) return "profane";
   if (containsLink(s)) return "link";
+  if (containsAdult(s)) return "adult";
   return "ok";
 }
 

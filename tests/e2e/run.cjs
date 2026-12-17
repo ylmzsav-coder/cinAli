@@ -418,12 +418,19 @@ for (const tb of TABLES) {
     const blocked = await p.locator(".feed-compose .feed-err").count();
     await p.locator(".feed-post .feed-actions button").nth(1).tap(); await p.locator(".feed-c-form input").fill("Ben varım"); await p.locator(".feed-c-form button").tap(); await W(p, 200);
     check("Akış: paylaşım ve yorum görünür, küfürlü yazı paylaşılmaz", (await p.locator(".feed-post").count()) === 1 && blocked === 1 && (await p.locator(".feed-c").count()) === 1);
-    await p.locator(".feed-post .feed-req").tap(); await W(p, 200);
+    // Özel paylaşım: kurallar yazılı; +18 yazı paylaşılmaz, bir söz paylaşılır
+    await p.locator(".feed-compose button[role=tab]").nth(1).tap(); await W(p, 100);
+    check("Özel paylaşım sekmesinde +18 kuralı yazılı", /\+18/.test(await p.locator(".feed-compose .feed-rules").innerText()));
+    await p.locator(".feed-compose textarea").fill("+18 sohbet isteyen yazsın"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
+    check("+18 yazı paylaşılmaz", /\+18/.test(await p.locator(".feed-compose .feed-err").innerText()) && (await p.locator(".feed-post").count()) === 1);
+    await p.locator(".feed-compose textarea").fill("En tehlikeli insan tipi az anlayan, çok inanandır. Anton Çehov"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 300);
+    check("Özel paylaşım (söz) yayımlanır, etiketi Özel", (await p.locator(".feed-post").count()) === 2 && (await p.locator(".feed-post .feed-kind-tag").first().innerText()).includes("Özel"));
+    await p.locator(".feed-post .feed-req").first().tap(); await W(p, 200);
     check("Akış: kendi paylaşımına oyun isteği atılmaz (bilgi notu çıkar)", (await p.locator(".feed-note").count()) === 1 && (await p.locator(".game-req-modal").count()) === 0);
     await p.locator(".feed-note button").tap(); await W(p, 200);
     await p.locator(".feed-close").tap(); await W(p, 300);
     await p.locator(".leader-feed-all").tap(); await W(p, 300);
-    check("Ana akış düğmesi genel akışı açar, paylaşım orada", (await p.locator(".feed-tabs button[aria-selected=true]").innerText()).includes("Ana akış") && (await p.locator(".feed-post").count()) === 1);
+    check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-tabs button[aria-selected=true]").innerText()).includes("Ana akış") && (await p.locator(".feed-post").count()) === 2);
     await p.locator(".feed-close").tap(); await W(p, 300);
     await p.evaluate(() => window.dispatchEvent(new CustomEvent("wordokey:back"))); await W(p, 200);
     check("menüde geri tuşu kapatma onayı sorar", (await p.locator(".quit-modal").count()) === 1);

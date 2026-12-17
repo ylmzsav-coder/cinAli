@@ -65,6 +65,21 @@ check("yorum görünür, sayı 1", post.commentCount === 1 && post.comments[0]?.
 check("küfürlü yorum yayımlanmaz", (await errCode(C.call("feedComment", { id: p1.id, text: "salak" }))) === "commentBlocked");
 check("hızlı ikinci yorum reddedilir", (await errCode(B.call("feedComment", { id: p1.id, text: "Hadi" }))) === "tooFast");
 
+// Özel paylaşım: söz, düşünce, resim; uygunsuz ve +18 içerik paylaşılmaz
+await resetRate(C.uid);
+const quote = "data:image/jpeg;base64," + "A".repeat(2000);
+const pp = await C.call("feedPost", { kind: "personal", text: "En tehlikeli insan tipi az anlayan, çok inanandır. Anton Çehov", image: quote });
+check("özel paylaşım (söz + resim) yayımlanır", (await C.call("feedList", {})).list.find((x) => x.id === pp.id)?.kind === "personal");
+await resetRate(C.uid);
+check("+18 yazılı paylaşım reddedilir", (await errCode(C.call("feedPost", { kind: "personal", text: "+18 sohbet isteyen yazsın" }))) === "adultContent");
+await resetRate(C.uid);
+check("cinsel içerikli paylaşım reddedilir", (await errCode(C.call("feedPost", { kind: "personal", text: "seksi fotoğraflarım burada" }))) === "adultContent");
+await resetRate(D.uid);
+check("+18 yorum reddedilir", (await errCode(D.call("feedComment", { id: pp.id, text: "porno" }))) !== "BAŞARI");
+await resetRate(C.uid); await resetRate(D.uid);
+check("seksen (80) gibi masum sözcük reddedilmez", (await errCode(C.call("feedPost", { kind: "personal", text: "Seksen yaşında okey şampiyonu oldum" }))) === "BAŞARI");
+await resetRate(C.uid);
+
 // Oyuncunun akış sayfası
 await resetRate(B.uid);
 const pb = await B.call("feedPost", { kind: "text", text: "Bora'nın paylaşımı" });

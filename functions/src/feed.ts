@@ -28,6 +28,7 @@ import { LANGS } from "../../src/game/lang";
 import { ratePercent } from "../../src/economy/tables";
 import { db, fail, uidOf } from "./common";
 import { containsInsult, containsLink, containsProfanity } from "./profanity";
+import { containsAdult } from "./adult";
 import { illegalCategory } from "./illegal";
 import { isAdmin } from "./admin";
 import { blockRef } from "./blocks";
@@ -40,7 +41,7 @@ const COMMENTS_SHOWN = 30;
 const REPORTS_TO_HIDE = 3;
 const DAY = 24 * 60 * 60_000;
 const LIMITS = { post: { gap: 60_000, perDay: 10 }, comment: { gap: 15_000, perDay: 60 } } as const;
-const KINDS = ["text", "duel", "moment"] as const;
+const KINDS = ["text", "duel", "moment", "personal"] as const;
 /** "En çok oynadığı oyun": istemcinin gönderebileceği oyun kodları (her oyuncu kendi dilinde görür). */
 const FAVORITES = ["okey", "w101", "uzay", "cifte"];
 
@@ -69,6 +70,8 @@ async function checkText(uid: string, user: Record<string, unknown>, text: strin
     fail("illegalContent", {}, "permission-denied");
   }
   if (containsProfanity(text, langs) || containsInsult(text, langs)) fail("commentBlocked", {}, "invalid-argument");
+  // Uygunsuz ve +18 içerik paylaşılmaz
+  if (containsAdult(text)) fail("adultContent", {}, "invalid-argument");
 }
 
 /** Hız sınırı (işlem içinde). */
