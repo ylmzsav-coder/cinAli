@@ -266,6 +266,11 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
   );
 }
 
+/** Kendi paylaşımımda ve yorumumda her zaman güncel fotoğrafım (paylaşım anındaki değil). */
+function fresh(a: FeedAuthor, ctx: Ctx): FeedAuthor {
+  return ctx.mine(a) ? { ...a, photo: ctx.me.photo } : a;
+}
+
 function PostCard({ p: initial, ctx }: { p: FeedPost; ctx: Ctx }) {
   const [p, setP] = useState(initial);
   useEffect(() => setP(initial), [initial]);
@@ -292,7 +297,7 @@ function PostCard({ p: initial, ctx }: { p: FeedPost; ctx: Ctx }) {
   const count = p.commentCount ?? p.comments.length;
   return (
     <article className={`feed-post feed-${p.kind}`}>
-      <AuthorLine a={p.author} at={p.at} ctx={ctx}
+      <AuthorLine a={fresh(p.author, ctx)} at={p.at} ctx={ctx}
         onDelete={mine ? () => { if (confirm(t("feedDeleteAsk"))) void run(() => ctx.api.remove(p.id)); } : undefined}
         onReport={!mine ? () => { if (confirm(t("feedReportAsk"))) void run(() => ctx.api.report(p.id), t("feedReported")); } : undefined} />
       {p.kind !== "text" && <div className="feed-kind-tag">{KIND_ICON[p.kind]} {t(p.kind === "duel" ? "feedKindDuel" : p.kind === "personal" ? "feedKindPersonal" : "feedKindMoment")}</div>}
@@ -310,7 +315,7 @@ function PostCard({ p: initial, ctx }: { p: FeedPost; ctx: Ctx }) {
             return (
               <div key={c.id} className="feed-c">
                 <button type="button" className="feed-author-hit" onClick={() => ctx.open(c.author)} aria-label={t("profileOf", { name: c.author.name })}>
-                  <Avatar name={c.author.name} seat={cMine ? 0 : 1} size="sm" photo={c.author.photo} />
+                  <Avatar name={c.author.name} seat={cMine ? 0 : 1} size="sm" photo={cMine ? ctx.me.photo : c.author.photo} />
                 </button>
                 <div className="feed-c-body">
                   <button type="button" className="feed-author-name" onClick={() => ctx.open(c.author)}>{c.author.name}</button> <TierBadge rate={c.author.rate} />
