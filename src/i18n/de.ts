@@ -988,6 +988,7 @@ const de: Messages = {
   feedFavorite: "Meistgespielt",
   feedSince: "Dabei seit",
   feedFollowers: "Follower",
+  feedFollowing: "Folgt",
   feedKindText: "Beitrag",
   feedKindDuel: "Duell-Aufruf",
   feedKindMoment: "Spielmoment",

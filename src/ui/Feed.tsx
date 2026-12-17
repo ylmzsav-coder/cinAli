@@ -76,14 +76,21 @@ function AuthorLine({ a, at, ctx, onDelete, onReport }: { a: FeedAuthor; at: num
   );
 }
 
-/** Takipçi sayısı (arkadaş listesindeki kişi sayısı); çevrimdışıyken gösterilmez. */
-function Followers({ n }: { n?: number }) {
-  if (n === undefined) return null;
-  return <div className="feed-followers"><b>{formatNumber(n)}</b> {t("feedFollowers")}</div>;
+type Follow = { followers: number; following: number };
+
+/** Takipçi (onu arkadaş listesine ekleyenler) ve takip (kendi listesindekiler); çevrimdışıyken gösterilmez. */
+function Followers({ n }: { n?: Follow }) {
+  if (!n) return null;
+  return (
+    <div className="feed-followers">
+      <span><b>{formatNumber(n.followers)}</b> {t("feedFollowers")}</span>
+      <span><b>{formatNumber(n.following)}</b> {t("feedFollowing")}</span>
+    </div>
+  );
 }
 
 /** Paylaşımlarım: oyuncunun kendi kartı. */
-function MeHeader({ me, followers }: { me: FeedAuthor; followers?: number }) {
+function MeHeader({ me, followers }: { me: FeedAuthor; followers?: Follow }) {
   const s = loadStats();
   const since = new Date(s.since).toLocaleDateString(uiLocale(), { month: "long", year: "numeric" });
   return (
@@ -104,7 +111,7 @@ function MeHeader({ me, followers }: { me: FeedAuthor; followers?: number }) {
 }
 
 /** Bir oyuncunun sayfası: paylaşımındaki bilgilerle kartı ve oyun isteği düğmesi. */
-function PlayerHeader({ a, ctx, followers }: { a: FeedAuthor; ctx: Ctx; followers?: number }) {
+function PlayerHeader({ a, ctx, followers }: { a: FeedAuthor; ctx: Ctx; followers?: Follow }) {
   return (
     <div className="feed-me">
       <Avatar name={a.name} seat={1} size="lg" photo={a.photo} rate={a.rate} />
@@ -290,7 +297,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
   const [posts, setPosts] = useState<FeedPost[] | null>(null);
   const [more, setMore] = useState<{ more: boolean; next: number }>({ more: false, next: 0 });
   const [loadErr, setLoadErr] = useState<string | null>(null);
-  const [followers, setFollowers] = useState<number | undefined>(undefined);
+  const [followers, setFollowers] = useState<Follow | undefined>(undefined);
   const [ver, setVer] = useState(0);
   const [myUid, setMyUid] = useState<string | null>(null);
   useEffect(() => { if (CLOUD) void currentUser().then((u) => setMyUid(u.uid)).catch(() => {}); }, []);
@@ -305,7 +312,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
       const page = await api.list(scope, before);
       setPosts((cur) => (before && cur ? [...cur, ...page.list] : page.list));
       setMore({ more: page.more, next: page.next });
-      if (!before) setFollowers(page.followers ?? undefined);
+      if (!before) setFollowers(page.followers != null ? { followers: page.followers, following: page.following ?? 0 } : undefined);
       setLoadErr(null);
     } catch (e) {
       setLoadErr(errorText(e));

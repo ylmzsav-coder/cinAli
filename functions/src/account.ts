@@ -22,10 +22,17 @@ export const deleteAccount = onCall(async (req) => {
     const st = (await db.collection("tables").doc(user.activeTable as string).get()).data()?.status;
     if (st === "waiting" || st === "playing") fail("leaveTableFirst");
   }
-  const friends = await userRef.collection("friends").get();
-  const batch = db.batch();
-  for (const f of friends.docs) batch.delete(db.collection("users").doc(f.id).collection("friends").doc(uid));
-  await batch.commit();
+  // Karşılıklı arkadaşlık kayıtları ve oyuncuyu listesine ekleyenlerin kayıtları silinir
+  const [friends, adders] = await Promise.all([
+    userRef.collection("friends").get(),
+    db.collectionGroup("friends").where("fid", "==", uid).get(),
+  ]);
+  const refs = [...friends.docs.map((f) => db.collection("users").doc(f.id).collection("friends").doc(uid)), ...adders.docs.map((d) => d.ref)];
+  for (let i = 0; i < refs.length; i += 400) {
+    const batch = db.batch();
+    for (const r of refs.slice(i, i + 400)) batch.delete(r);
+    await batch.commit();
+  }
   // Akıştaki paylaşımlar ve yorumlar da silinir
   await deleteFeedOf(uid);
   await db.recursiveDelete(userRef);

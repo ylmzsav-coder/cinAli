@@ -121,11 +121,11 @@ export const feedList = onCall(async (req) => {
   if (only) q = q.where("uid", "==", only);
   q = q.orderBy("at", "desc");
   if (before > 0) q = q.startAfter(Timestamp.fromMillis(before));
-  // Oyuncu sayfasında takipçi sayısı: arkadaş listesindeki kişi sayısı
-  const [snap, admin, followers] = await Promise.all([
+  // Oyuncu sayfasında takipçi sayısı
+  const [snap, admin, follow] = await Promise.all([
     q.limit(PAGE).get(),
     isAdmin(uid, req),
-    only && !before ? db.collection("users").doc(only).collection("friends").count().get().then((c) => c.data().count) : Promise.resolve(undefined),
+    only && !before ? followCounts(only) : Promise.resolve(undefined),
   ]);
   const loaded = await Promise.all(snap.docs.map(async (d) => {
     const [liked, cs] = await Promise.all([
@@ -154,8 +154,20 @@ export const feedList = onCall(async (req) => {
       }),
     };
   });
-  return { list, admin, followers, more: snap.size === PAGE, next: snap.size ? ms(snap.docs[snap.size - 1].data().at) : 0 };
+  return { list, admin, ...follow, more: snap.size === PAGE, next: snap.size ? ms(snap.docs[snap.size - 1].data().at) : 0 };
 });
+
+/**
+ * Takip sayıları: takipçi = oyuncuyu arkadaş listesine ekleyenler, takip = oyuncunun kendi listesindekiler.
+ * Arkadaş kaydındaki fid alanı eklenen oyuncunun kimliğidir (users/{ekleyen}/friends/{fid}).
+ */
+export async function followCounts(uid: string): Promise<{ followers: number; following: number }> {
+  const [following, followers] = await Promise.all([
+    db.collection("users").doc(uid).collection("friends").count().get(),
+    db.collectionGroup("friends").where("fid", "==", uid).count().get(),
+  ]);
+  return { followers: followers.data().count, following: following.data().count };
+}
 
 /** Yazarların profil fotoğrafları (users/{uid}.photo; oyuncu "Profil fotoğrafını göster"i kapatınca silinir). */
 async function photosOf(uids: Iterable<string>): Promise<Map<string, string | null>> {

@@ -83,7 +83,7 @@ export const sendFriendRequest = onCall(async (req) => {
     if (!them.exists) return fail("userNotFound", {}, "not-found");
     if (await blockedEither(uid, target, t)) fail("blocked", {}, "permission-denied");
     if (already.exists) return { status: "friends" };
-    t.set(friendRef(uid, target), { name: (them.data()?.name as string) || "?", since: Date.now() });
+    t.set(friendRef(uid, target), { name: (them.data()?.name as string) || "?", fid: target, since: Date.now() });
     // Eski sürümden kalan bekleyen istekler temizlenir
     t.delete(requestRef(uid, target));
     t.delete(requestRef(target, uid));
@@ -103,8 +103,8 @@ export const respondFriendRequest = onCall(async (req) => {
     t.delete(r.ref);
     if (!accept) return { status: "declined" };
     const now = Date.now();
-    t.set(friendRef(uid, from), { name: r.data()!.name ?? "?", since: now });
-    t.set(friendRef(from, uid), { name: (me.data()?.name as string) || "?", since: now });
+    t.set(friendRef(uid, from), { name: r.data()!.name ?? "?", fid: from, since: now });
+    t.set(friendRef(from, uid), { name: (me.data()?.name as string) || "?", fid: uid, since: now });
     return { status: "friends" };
   });
 });

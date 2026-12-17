@@ -183,7 +183,7 @@ export async function captureElement(el: HTMLElement): Promise<string | null> {
 
 // ---- Ortak arayüz: sunucu varsa herkese açık akış, yoksa bu cihaz ----
 
-export interface FeedPage { list: FeedPost[]; more: boolean; next: number; /** Oyuncu sayfasında: arkadaş (takipçi) sayısı */ followers?: number }
+export interface FeedPage { list: FeedPost[]; more: boolean; next: number; /** Oyuncu sayfasında: onu ekleyenler (takipçi) ve kendi listesindekiler (takip) */ followers?: number; following?: number }
 
 /** Akışın ne gösterdiği: genel akış, kendi paylaşımlarım ya da bir oyuncunun sayfası. */
 export type FeedScope = { kind: "all" } | { kind: "mine" } | { kind: "player"; uid: string };
