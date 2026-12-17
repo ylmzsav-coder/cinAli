@@ -902,7 +902,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   // Her oyunda yalnızca bir kez (sayfa yenilense de hatırlanır)
   /** TAŞ DİZ (Çayhane ve Word 101 Masa 1) yalnızca 3 harfli kelimeleri dizer */
   const ARRANGE_LEN = 3;
-  /** TAŞ DİZ olan masalar: Çayhane 25/50, Çarli (100/500/1000) ve Fifty Cent (100/1000/5000), arkadaş odaları dahil; ayrıca Pratik (çipsiz) masa */
+  /** TAŞ DİZ olan masalar: Çayhane 25/50, Çarli (100/250/500) ve Fifty Cent (100/1000/5000), arkadaş odaları dahil; ayrıca Pratik (çipsiz) masa */
   const ARRANGE_TABLES = /^(caylak(ozel)?(25|50)|carli(ozel)?\d*|ozel2[ub]?)$/;
   /** En çok per sayısı: bütün masalarda 3 (9 taş), Word 101 Masa 1 dahil */
   const ARRANGE_MAX_WORDS = 3;

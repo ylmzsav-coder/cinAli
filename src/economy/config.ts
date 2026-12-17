@@ -46,13 +46,13 @@ export const CAYHANE_ORTA_ENTRY = 50;
 export const CAYHANE_ORTA_PRIZE = 200;
 export const TABLE_ENTRY = 100;
 export const TABLE_PRIZE = 400;
-/** Çarli (4 kişi, başarı oranı %31+): 100 → 400, 200 → 800, 300 → 1.200. */
+/** Çarli (4 kişi, başarı oranı %31+): 100 → 400, 250 → 1.000, 500 → 2.000 (kullanıcının isteğiyle). */
 export const CARLI_ENTRY = 100;
 export const CARLI_PRIZE = 400;
-export const CARLI_ORTA_ENTRY = 500;
-export const CARLI_ORTA_PRIZE = 2_000;
-export const CARLI_BUYUK_ENTRY = 1_000;
-export const CARLI_BUYUK_PRIZE = 4_000;
+export const CARLI_ORTA_ENTRY = 250;
+export const CARLI_ORTA_PRIZE = 1_000;
+export const CARLI_BUYUK_ENTRY = 500;
+export const CARLI_BUYUK_PRIZE = 2_000;
 /** Sosyete (ilk masa): giriş ve birinciye ödül. */
 export const USTA_ENTRY = 100;
 export const USTA_PRIZE = 400;

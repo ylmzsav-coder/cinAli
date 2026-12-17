@@ -738,7 +738,7 @@ describe("işleme (yerdeki kelimeye harf ekleme) denetimi", () => {
 describe("bütün masaların giriş ve ödülleri", () => {
   it("Teke Tek, Sosyete, Çarli, Çayhane: giriş, bitirene ödül, kaybedene 0", () => {
     const want: Record<string, [number, number, number]> = {
-      caylak25: [25, 100, 4], caylak50: [50, 200, 4], caylak: [100, 400, 4], carli: [100, 400, 4], carli2: [500, 2000, 4], carli3: [1000, 4000, 4], usta: [100, 400, 4], usta2: [1000, 4000, 4], usta5: [10000, 40000, 4],
+      caylak25: [25, 100, 4], caylak50: [50, 200, 4], caylak: [100, 400, 4], carli: [100, 400, 4], carli2: [250, 1000, 4], carli3: [500, 2000, 4], usta: [100, 400, 4], usta2: [1000, 4000, 4], usta5: [10000, 40000, 4],
       ozel2: [100, 200, 2], ozel2u: [1000, 2000, 2], ozel2b: [5000, 10000, 2],
     };
     expect(TABLES.map((x) => x.id).sort()).toEqual(Object.keys(want).sort());
