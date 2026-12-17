@@ -1057,6 +1057,7 @@ const de: Messages = {
   "err.badVideo": "Das Video konnte nicht gepostet werden.",
   "err.videoDailyLimit": "Du kannst höchstens {n} Video am Tag teilen; versuch es morgen wieder.",
   "err.videoViewLimit": "Das heutige Limit zum Ansehen von Videos ist erreicht; versuch es morgen wieder.",
+  "err.videoSosyeteOnly": "🎬 Videos teilen ist vorerst nur auf Sosyete-Stufe möglich: mindestens {need} % Erfolgsquote und mindestens {games} Spiele (du: {rate} %, {played} Spiele).",
   "err.feedDailyLimit": "Du kannst höchstens {n} Beiträge am Tag teilen.",
   feedReportPhoto: "Foto melden",
   feedReportPhotoAsk: "Ist das Profilfoto dieses Spielers unangemessen? Melden?",

@@ -3233,3 +3233,4 @@ button.feed-author-name { background: none; border: none; box-shadow: none; padd
 .video-trim-range { width: 100%; }
 .video-trim-times { display: flex; justify-content: center; gap: 8px; font-weight: 700; }
 .video-trim-sel { color: #f8c537; }
+.feed-add-video.feed-locked { opacity: 0.75; }

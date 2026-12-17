@@ -19,6 +19,7 @@ import { gameLabel } from "./Friends";
 import { CLOUD, currentUser } from "../online/cloud";
 import { setPortraitPage } from "../display";
 import { VideoTrim } from "./VideoTrim";
+import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "../economy/tables";
 import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type VideoDraft } from "../video";
 import type { FriendStatus } from "../online/social";
 import { tierName } from "./RateRing";
@@ -209,6 +210,8 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
   const vRef = useRef<HTMLInputElement>(null);
   // 15 saniyeden uzun video: önce "Videoyu kırp" ekranı (paylaşılacak 15 saniyelik bölüm seçilir)
   const [trim, setTrim] = useState<{ file: File; duration: number } | null>(null);
+  // Video şimdilik yalnızca Sosyete seviyesine açık (sunucu da denetler)
+  const videoOk = canPostVideo(ctx.me.won, ctx.me.played);
   const videoErr = (reason: string) => setErr(t(reason === "big" ? "videoTooBig" : reason === "long" ? "videoTooLong" : reason === "bad" ? "videoBad" : reason === "type" ? "videoType" : "videoFailed"));
   const prepareVideo = async (f: File, range?: { start: number; end: number }) => {
     setVCheck(t("videoChecking", { n: 0 }));
@@ -307,7 +310,10 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={pick} />
         <button type="button" onClick={() => fileRef.current?.click()}>🖼️ {t("feedAddImage")}</button>
         <input ref={vRef} type="file" accept="video/mp4,video/webm,video/quicktime,video/*" hidden onChange={pickVideo} />
-        <button type="button" className="feed-add-video" disabled={!!vCheck || busy} onClick={() => vRef.current?.click()}>🎬 {t("feedAddVideo")}</button>
+        <button type="button" className={`feed-add-video${videoOk ? "" : " feed-locked"}`} disabled={!!vCheck || busy}
+          onClick={() => (videoOk ? vRef.current?.click() : setErr(t("err.videoSosyeteOnly", { need: VIDEO_MIN_RATE, games: VIDEO_MIN_GAMES, rate: ctx.me.rate, played: ctx.me.played })))}>
+          {videoOk ? "🎬" : "🔒"} {t("feedAddVideo")}
+        </button>
         <span className="feed-count muted small">{text.length}/{MAX_POST_TEXT}</span>
         <button type="button" className="primary" disabled={busy || checking || !!vCheck} onClick={submit}>📤 {t("feedShare")}</button>
       </div>

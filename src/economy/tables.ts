@@ -113,6 +113,16 @@ export function ratePercent(won: number, played: number): number {
 }
 
 /**
+ * Akışta video paylaşımı şimdilik yalnızca Sosyete seviyesine açık: başarı oranı en az %76 ve
+ * (tek oyunla %100 olmasın diye) en az 10 tamamlanmış oyun.
+ */
+export const VIDEO_MIN_RATE = SOSYETE_MIN_RATE;
+export const VIDEO_MIN_GAMES = 10;
+export function canPostVideo(won: number, played: number): boolean {
+  return played >= VIDEO_MIN_GAMES && ratePercent(won, played) >= VIDEO_MIN_RATE;
+}
+
+/**
  * Bitmiş oyunun oyuncu için sonucu (başarı oranına işlenir): ıstakasını ilk bitiren
  * kazanır, diğerleri kaybeder. Deste bitip kimse bitiremediyse oyun sayılmaz (null).
  */

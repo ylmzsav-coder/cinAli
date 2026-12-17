@@ -1064,6 +1064,7 @@ const tr = {
   "err.badVideo": "Video paylaşılamadı.",
   "err.videoDailyLimit": "Günde en fazla {n} video paylaşabilirsin; yarın tekrar dene.",
   "err.videoViewLimit": "Bugünkü video izleme sınırı doldu; yarın tekrar dene.",
+  "err.videoSosyeteOnly": "🎬 Video paylaşımı şimdilik yalnızca Sosyete seviyesine açık: başarı oranı en az %{need} ve en az {games} oyun gerekir (senin oranın %{rate}, {played} oyun).",
   "err.feedDailyLimit": "Günde en fazla {n} paylaşım yapabilirsin.",
   feedReportPhoto: "Fotoğrafı şikâyet et",
   feedReportPhotoAsk: "Bu oyuncunun profil fotoğrafı uygunsuz mu? Şikâyet edilsin mi?",

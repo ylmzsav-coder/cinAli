@@ -16,7 +16,8 @@
  *    filtresi (Türkçe + gönderenin arayüz dili). Takılan yazı HİÇ yayımlanmaz.
  *  - Resim (oyun anının ekran görüntüsü): yalnızca JPEG/PNG data URL, en fazla 300 KB.
  *  - Hız sınırı: paylaşım en az 60 sn arayla ve günde en fazla 10; yorum 15 sn arayla, günde 60.
- *  - Kısa video (Firebase Storage): en çok 15 sn ve 10 MB, oyuncu başına günde 1. Ücretsiz payın
+ *  - Kısa video (Firebase Storage): şimdilik yalnızca Sosyete seviyesi (%76+, en az 10 oyun);
+ *    en çok 15 sn ve 10 MB, oyuncu başına günde 1. Ücretsiz payın
  *    aşılmaması için toplam depolama 4 GB'ı geçmez (dolunca en eski videolar kaldırılır, paylaşım ve
  *    kapak resmi kalır) ve bütün oyuncular günde en çok 900 MB video izleyebilir (dolunca ertesi gün).
  *  - Sohbet yasağı ya da hesap yasağı olan paylaşım/yorum yapamaz.
@@ -32,7 +33,7 @@ import { randomUUID } from "node:crypto";
 import { getStorage } from "firebase-admin/storage";
 import { onCall } from "firebase-functions/v2/https";
 import { LANGS } from "../../src/game/lang";
-import { ratePercent } from "../../src/economy/tables";
+import { canPostVideo, ratePercent, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "../../src/economy/tables";
 import { db, fail, uidOf } from "./common";
 import { containsInsult, containsLink, containsProfanity } from "./profanity";
 import { containsAdult } from "./adult";
@@ -331,6 +332,9 @@ export const feedVideoSlot = onCall(async (req) => {
   const user = await userOf(uid);
   const bannedUntil = (user.chatBannedUntil as number | undefined) ?? 0;
   if (bannedUntil > Date.now()) fail("chatBanned", { h: Math.max(1, Math.ceil((bannedUntil - Date.now()) / 3_600_000)) }, "permission-denied");
+  // Şimdilik yalnızca Sosyete seviyesi (başarı oranı %76+, en az 10 oyun)
+  const won = Number(user.gamesWon ?? 0), played = Number(user.gamesPlayed ?? 0);
+  if (!canPostVideo(won, played)) fail("videoSosyeteOnly", { need: VIDEO_MIN_RATE, games: VIDEO_MIN_GAMES, rate: ratePercent(won, played), played }, "permission-denied");
   const ext = VIDEO_EXT[str(req.data?.type, 30)] ?? "mp4";
   let stale: string | null = null;
   const path = await db.runTransaction(async (t) => {

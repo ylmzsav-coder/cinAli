@@ -1057,6 +1057,7 @@ const it: Messages = {
   "err.badVideo": "Impossibile pubblicare il video.",
   "err.videoDailyLimit": "Puoi condividere al massimo {n} video al giorno; riprova domani.",
   "err.videoViewLimit": "Il limite giornaliero di visione dei video è stato raggiunto; riprova domani.",
+  "err.videoSosyeteOnly": "🎬 Per ora la condivisione di video è aperta solo al livello Sosyete: servono almeno il {need}% di successo e {games} partite (tu: {rate}%, {played} partite).",
   "err.feedDailyLimit": "Puoi pubblicare al massimo {n} volte al giorno.",
   feedReportPhoto: "Segnala foto",
   feedReportPhotoAsk: "La foto profilo di questo giocatore è inappropriata? Segnalare?",

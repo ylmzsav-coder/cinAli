@@ -471,6 +471,15 @@ for (const tb of TABLES) {
     await p.locator(".feed-compose-video").waitFor({ timeout: 60000 }).catch(() => {});
     check("kırpılan bölüm (15 sn) hazırlanır", (await p.locator(".video-trim-bg").count()) === 0 && /^▶ 0:15$/.test((await p.locator(".feed-compose-video .feed-video-dur").innerText().catch(() => "")).trim()), await p.locator(".feed-compose .feed-err").innerText().catch(() => ""));
     await p.locator(".feed-compose .feed-img-x").tap();
+    // Sosyete altındaki oyuncu (10 oyunda 7 galibiyet, %70): video düğmesi kilitli, bilgi notu çıkar
+    await p.locator(".feed-close").tap(); await W(p, 200);
+    const keepStats = await p.evaluate(() => { const k = localStorage.getItem("wordokey.stats"); localStorage.setItem("wordokey.stats", JSON.stringify({ gamesPlayed: 10, gamesWon: 7, gamesLost: 3 })); return k; });
+    await p.locator(".leader-feed-mine").tap(); await W(p, 300);
+    await p.locator(".feed-add-video").tap(); await W(p, 200);
+    check("Sosyete altındaki oyuncuya video kilitli (🔒, %76 ve 10 oyun şartı yazılı)", (await p.locator(".feed-add-video.feed-locked").count()) === 1 && /Sosyete.*%76.*10 oyun.*%70/.test(await p.locator(".feed-compose .feed-err").innerText().catch(() => "")));
+    await p.evaluate((k) => localStorage.setItem("wordokey.stats", k), keepStats);
+    await p.locator(".feed-close").tap(); await W(p, 200);
+    await p.locator(".leader-feed-mine").tap(); await W(p, 300);
     await p.locator(".feed-close").tap(); await W(p, 300);
     await p.locator(".leader-feed-all").tap(); await W(p, 300);
     check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-tabs button[aria-selected=true]").innerText()).includes("Ana akış") && (await p.locator(".feed-post").count()) === 3);

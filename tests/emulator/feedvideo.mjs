@@ -31,7 +31,16 @@ const errCode = (p) => p.then(() => "BAŞARI", (e) => e.details?.code ?? e.code)
 let ok = true;
 const check = (label, cond, extra = "") => { console.log(`${cond ? "✓" : "✗"} ${label}${extra ? " — " + extra : ""}`); if (!cond) ok = false; };
 
-const A = await client("Ayşe"), B = await client("Bora");
+const A = await client("Ayşe"), B = await client("Bora"), C = await client("Can");
+
+// Video şimdilik yalnızca Sosyete seviyesi: başarı oranı %76+ ve en az 10 oyun
+check("yeni oyuncu (0 oyun) video izni alamaz", (await errCode(C.call("feedVideoSlot", { type: "video/mp4" }))) === "videoSosyeteOnly");
+await C.call("testSetStats", { played: 10, won: 7 });
+check("%70 oyuncu (Fifty Cent) video izni alamaz", (await errCode(C.call("feedVideoSlot", { type: "video/mp4" }))) === "videoSosyeteOnly");
+await C.call("testSetStats", { played: 1, won: 1 });
+check("tek oyunla %100 olan oyuncu da alamaz (en az 10 oyun)", (await errCode(C.call("feedVideoSlot", { type: "video/mp4" }))) === "videoSosyeteOnly");
+await A.call("testSetStats", { played: 10, won: 8 });
+await B.call("testSetStats", { played: 20, won: 19 });
 const bytes = new Uint8Array(4096).fill(7);
 const poster = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP" + "A".repeat(200);
 

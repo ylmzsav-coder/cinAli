@@ -9,6 +9,7 @@ import { containsLink, containsProfanity } from "../functions/src/profanity";
 import { containsAdult } from "../functions/src/adult";
 import { loadDuelStats, loadStats, myRate } from "./stats";
 import { t } from "./i18n";
+import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "./economy/tables";
 import { deleteLocalVideo, pruneLocalVideos, putLocalVideo, type VideoDraft } from "./video";
 
 export type PostKind = "text" | "duel" | "moment" | "personal";
@@ -236,7 +237,8 @@ export const localFeed: FeedApi = {
   async post(kind, author, text, media) {
     const v = media?.video;
     if (v) {
-      // Cihazda da günde 1 video (sunucudaki kuralla aynı)
+      // Cihazda da sunucudaki kurallar: yalnızca Sosyete seviyesi, günde 1 video
+      if (!canPostVideo(author.won, author.played)) throw Object.assign(new Error("videoSosyeteOnly"), { code: "videoSosyeteOnly", params: { need: VIDEO_MIN_RATE, games: VIDEO_MIN_GAMES, rate: author.rate, played: author.played } });
       const last = Number(localStorage.getItem(VIDEO_DAY_KEY) ?? 0);
       if (Date.now() - last < 24 * 3600_000) throw Object.assign(new Error("videoDailyLimit"), { code: "videoDailyLimit", params: { n: 1 } });
       const id = newId();

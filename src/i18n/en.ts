@@ -1057,6 +1057,7 @@ const en: Messages = {
   "err.badVideo": "The video couldn't be posted.",
   "err.videoDailyLimit": "You can share at most {n} video a day; try again tomorrow.",
   "err.videoViewLimit": "Today's video viewing limit has been reached; try again tomorrow.",
+  "err.videoSosyeteOnly": "🎬 Video sharing is open only to the Sosyete level for now: you need a success rate of at least {need}% and at least {games} games (yours: {rate}%, {played} games).",
   "err.feedDailyLimit": "You can post at most {n} times a day.",
   feedReportPhoto: "Report photo",
   feedReportPhotoAsk: "Is this player's profile photo inappropriate? Report it?",
