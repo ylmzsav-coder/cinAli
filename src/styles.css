@@ -3089,6 +3089,9 @@ button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: no
 .feed-me { display: flex; gap: 14px; align-items: center; background: #133f2a; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 12px; }
 .feed-me-info { flex: 1; min-width: 0; }
 .feed-me-name { font-size: 1.35rem; font-weight: 800; margin-bottom: 6px; }
+.feed-me-name:has(+ .feed-followers) { margin-bottom: 0; }
+.feed-followers { font-size: 0.9rem; opacity: 0.85; margin: 2px 0 6px; }
+.feed-followers b { font-size: 1.05rem; margin-right: 2px; }
 .feed-me-rows { display: grid; gap: 4px; font-size: 0.9rem; }
 .feed-me-rows > div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 3px; }
 .feed-me-rows span { opacity: 0.8; }

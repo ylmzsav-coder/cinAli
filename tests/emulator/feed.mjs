@@ -70,6 +70,13 @@ await resetRate(B.uid);
 const pb = await B.call("feedPost", { kind: "text", text: "Bora'nın paylaşımı" });
 const onlyA = await C.call("feedList", { uid: A.uid });
 check("oyuncunun sayfasında yalnızca onun paylaşımları", onlyA.list.length === 2 && onlyA.list.every((x) => x.author.uid === A.uid));
+check("oyuncu sayfasında takipçi sayısı (arkadaş yok: 0)", onlyA.followers === 0);
+await A.call("sendFriendRequest", { targetUid: B.uid });
+await A.call("sendFriendRequest", { targetUid: C.uid });
+check("takipçi sayısı arkadaş listesindeki kişi sayısı", (await C.call("feedList", { uid: A.uid })).followers === 2);
+check("genel akışta takipçi sayısı gönderilmez", (await C.call("feedList", {})).followers == null);
+await A.call("removeFriend", { friendUid: B.uid }).catch(() => {});
+await A.call("removeFriend", { friendUid: C.uid }).catch(() => {});
 
 // Silme yetkileri
 check("başkasının paylaşımı silinemez", (await errCode(C.call("feedDelete", { id: p1.id }))) === "badRequest");

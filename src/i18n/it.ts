@@ -987,6 +987,7 @@ const it: Messages = {
   feedLevel: "Livello",
   feedFavorite: "Più giocato",
   feedSince: "Iscritto",
+  feedFollowers: "Follower",
   feedKindText: "Testo",
   feedKindDuel: "Sfida",
   feedKindMoment: "Momento di gioco",

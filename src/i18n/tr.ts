@@ -994,6 +994,7 @@ const tr = {
   feedLevel: "Seviye",
   feedFavorite: "En çok oynadığı",
   feedSince: "Katılma",
+  feedFollowers: "Takipçiler",
   feedKindText: "Yazı",
   feedKindDuel: "Düello çağrısı",
   feedKindMoment: "Oyun anı",

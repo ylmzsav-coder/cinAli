@@ -121,7 +121,12 @@ export const feedList = onCall(async (req) => {
   if (only) q = q.where("uid", "==", only);
   q = q.orderBy("at", "desc");
   if (before > 0) q = q.startAfter(Timestamp.fromMillis(before));
-  const [snap, admin] = await Promise.all([q.limit(PAGE).get(), isAdmin(uid, req)]);
+  // Oyuncu sayfasında takipçi sayısı: arkadaş listesindeki kişi sayısı
+  const [snap, admin, followers] = await Promise.all([
+    q.limit(PAGE).get(),
+    isAdmin(uid, req),
+    only && !before ? db.collection("users").doc(only).collection("friends").count().get().then((c) => c.data().count) : Promise.resolve(undefined),
+  ]);
   const loaded = await Promise.all(snap.docs.map(async (d) => {
     const [liked, cs] = await Promise.all([
       d.ref.collection("likes").doc(uid).get(),
@@ -149,7 +154,7 @@ export const feedList = onCall(async (req) => {
       }),
     };
   });
-  return { list, admin, more: snap.size === PAGE, next: snap.size ? ms(snap.docs[snap.size - 1].data().at) : 0 };
+  return { list, admin, followers, more: snap.size === PAGE, next: snap.size ? ms(snap.docs[snap.size - 1].data().at) : 0 };
 });
 
 /** Yazarların profil fotoğrafları (users/{uid}.photo; oyuncu "Profil fotoğrafını göster"i kapatınca silinir). */

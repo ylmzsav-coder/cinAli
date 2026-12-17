@@ -76,8 +76,14 @@ function AuthorLine({ a, at, ctx, onDelete, onReport }: { a: FeedAuthor; at: num
   );
 }
 
+/** Takipçi sayısı (arkadaş listesindeki kişi sayısı); çevrimdışıyken gösterilmez. */
+function Followers({ n }: { n?: number }) {
+  if (n === undefined) return null;
+  return <div className="feed-followers"><b>{formatNumber(n)}</b> {t("feedFollowers")}</div>;
+}
+
 /** Paylaşımlarım: oyuncunun kendi kartı. */
-function MeHeader({ me }: { me: FeedAuthor }) {
+function MeHeader({ me, followers }: { me: FeedAuthor; followers?: number }) {
   const s = loadStats();
   const since = new Date(s.since).toLocaleDateString(uiLocale(), { month: "long", year: "numeric" });
   return (
@@ -85,6 +91,7 @@ function MeHeader({ me }: { me: FeedAuthor }) {
       <Avatar name={me.name} seat={0} size="lg" photo={me.photo} rate={me.rate} />
       <div className="feed-me-info">
         <div className="feed-me-name">{me.name}</div>
+        <Followers n={followers} />
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={me.rate} /></div>
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(me.favorite) ?? "–"}</b></div>
@@ -97,12 +104,13 @@ function MeHeader({ me }: { me: FeedAuthor }) {
 }
 
 /** Bir oyuncunun sayfası: paylaşımındaki bilgilerle kartı ve oyun isteği düğmesi. */
-function PlayerHeader({ a, ctx }: { a: FeedAuthor; ctx: Ctx }) {
+function PlayerHeader({ a, ctx, followers }: { a: FeedAuthor; ctx: Ctx; followers?: number }) {
   return (
     <div className="feed-me">
       <Avatar name={a.name} seat={1} size="lg" photo={a.photo} rate={a.rate} />
       <div className="feed-me-info">
         <div className="feed-me-name">{a.name}</div>
+        <Followers n={followers} />
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={a.rate} /></div>
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(a.favorite) ?? "–"}</b></div>
@@ -282,6 +290,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
   const [posts, setPosts] = useState<FeedPost[] | null>(null);
   const [more, setMore] = useState<{ more: boolean; next: number }>({ more: false, next: 0 });
   const [loadErr, setLoadErr] = useState<string | null>(null);
+  const [followers, setFollowers] = useState<number | undefined>(undefined);
   const [ver, setVer] = useState(0);
   const [myUid, setMyUid] = useState<string | null>(null);
   useEffect(() => { if (CLOUD) void currentUser().then((u) => setMyUid(u.uid)).catch(() => {}); }, []);
@@ -296,13 +305,14 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
       const page = await api.list(scope, before);
       setPosts((cur) => (before && cur ? [...cur, ...page.list] : page.list));
       setMore({ more: page.more, next: page.next });
+      if (!before) setFollowers(page.followers ?? undefined);
       setLoadErr(null);
     } catch (e) {
       setLoadErr(errorText(e));
       setPosts((cur) => cur ?? []);
     }
   }, [scopeKey]); // eslint-disable-line react-hooks/exhaustive-deps
-  useEffect(() => { setPosts(null); void load(); scrollRef.current?.scrollTo(0, 0); }, [load]);
+  useEffect(() => { setPosts(null); setFollowers(undefined); void load(); scrollRef.current?.scrollTo(0, 0); }, [load]);
   useEffect(() => { if (ver) void load(); }, [ver]); // eslint-disable-line react-hooks/exhaustive-deps
   // Cihazdaki akış başka bir pencereden (oyun sonu) değişince yenilenir
   useEffect(() => {
@@ -346,10 +356,10 @@ export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose:
           {view.tab === "player" && (
             <>
               <button type="button" className="link feed-back" onClick={() => setView({ tab: view.back })}>← {t(view.back === "all" ? "feedTabAll" : "feedTabMine")}</button>
-              <PlayerHeader a={view.a} ctx={ctx} />
+              <PlayerHeader a={view.a} ctx={ctx} followers={followers} />
             </>
           )}
-          {view.tab === "mine" && <MeHeader me={me} />}
+          {view.tab === "mine" && <MeHeader me={me} followers={followers} />}
           {!CLOUD && view.tab !== "player" && <p className="feed-offline muted small">🔒 {t(view.tab === "all" ? "feedOfflineAll" : "feedOffline")}</p>}
           {view.tab !== "player" && <Composer ctx={ctx} draft={draft} />}
           {loadErr && <p className="feed-err">{loadErr} <button type="button" className="link" onClick={() => void load()}>{t("retry")}</button></p>}

@@ -49,6 +49,8 @@ async function player(browser, name, photo) {
   check("B: yorum görünür", await until(async () => (await B.locator(".feed-c").count()) === 1));
   await B.locator(".feed-post .feed-author-name").first().tap();
   check("B: A'nın sayfası açılır, paylaşımı orada", await until(async () => (await B.locator(".feed-me-name").innerText()) === "Ayse" && (await B.locator(".feed-post").count()) === 1));
+  check("B: A'nın sayfasında takipçi sayısı", await until(async () => /^0\s/.test(await B.locator(".feed-followers").innerText())));
+  await B.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/feed-player.png` : "/dev/null" }).catch(() => {});
   await B.locator(".feed-player-req").tap();
   check("B: oyuncu sayfasında fotoğrafı şikâyet düğmesi", (await B.locator(".feed-photo-report").count()) === 1);
   check("B: oyun isteği penceresi açılır (oyun seçimi)", await until(async () => (await B.locator(".game-req-modal").count()) === 1));
