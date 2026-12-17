@@ -38,6 +38,8 @@ export interface PlayerStats {
   chipsWon: number;
   /** İlk kayıt tarihi (ms). */
   since: number;
+  /** Oyun türüne göre biten oyun sayısı (uzay, cifte); geri kalan oyunlar Word Okey masalarıdır. */
+  byGame?: Record<string, number>;
 }
 
 const KEY = "wordokey.stats";
@@ -194,6 +196,9 @@ export function recordMatch(key: string, won: boolean, payout = 0) {
   if (won) s.gamesWon++;
   else s.gamesLost++;
   if (won && payout > 0) s.chipsWon += payout;
+  // "uzay:seed" → uzay: Akış'taki "en çok oynadığı oyun" için oyun türü ayrıca sayılır
+  const game = key.split(":")[0];
+  s.byGame = { ...(s.byGame ?? {}), [game]: (s.byGame?.[game] ?? 0) + 1 };
   write(KEY, s);
   write(DONE_KEY, [...done].slice(-400));
 }

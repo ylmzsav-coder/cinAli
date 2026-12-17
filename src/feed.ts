@@ -7,6 +7,7 @@
  */
 import { containsLink, containsProfanity } from "../functions/src/profanity";
 import { loadDuelStats, loadStats, myRate } from "./stats";
+import { t } from "./i18n";
 
 export type PostKind = "text" | "duel" | "moment";
 
@@ -74,12 +75,23 @@ function saveFeed(list: FeedPost[]): boolean {
   return false;
 }
 
-/** En çok oynanan oyun: masalardaki Word Okey ya da Word 101 düellosu. */
+/**
+ * En çok oynanan oyun: Word Okey masaları, Word 101, Uzay ya da Çiftetelli.
+ * Uzay ve Çiftetelli de masa istatistiğine sayıldığı için Word Okey sayısından düşülür.
+ * Eşitlikte listede önce gelen seçilir.
+ */
 export function favoriteGame(): string | null {
-  const okey = loadStats().gamesPlayed;
-  const duel = loadDuelStats().played;
-  if (!okey && !duel) return null;
-  return duel > okey ? "Word 101" : "Word Okey";
+  const s = loadStats();
+  const uzay = s.byGame?.uzay ?? 0;
+  const cifte = s.byGame?.cifte ?? 0;
+  const counts: [string, number][] = [
+    ["Word Okey", Math.max(0, s.gamesPlayed - uzay - cifte)],
+    ["Word 101", loadDuelStats().played],
+    [t("spaceTitle"), uzay],
+    [t("ciftetelliButton"), cifte],
+  ];
+  const best = counts.reduce((a, b) => (b[1] > a[1] ? b : a));
+  return best[1] > 0 ? best[0] : null;
 }
 
 export function myAuthor(name: string, photo: string | null): FeedAuthor {
