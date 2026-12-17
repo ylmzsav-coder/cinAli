@@ -76,6 +76,18 @@ function AuthorLine({ a, at, ctx, onDelete, onReport }: { a: FeedAuthor; at: num
   );
 }
 
+/** Oyuncu kartındaki fotoğraf: 2 cm × 3 cm dikdörtgen; fotoğraf yoksa baş harf. Altında başarı oranı. */
+function CardPhoto({ name, photo, rate }: { name: string; photo: string | null; rate: number }) {
+  const letter = ([...name.trim()][0] ?? "?").toLocaleUpperCase();
+  const tier = rateTier(rate).tier;
+  return (
+    <div className={`feed-card-photo ${photo ? "has-photo" : ""}`} style={photo ? { backgroundImage: `url(${photo})` } : { background: tier.color, color: tier.table === "carli" ? "#3b2500" : "#fff" }} aria-hidden>
+      {photo ? "" : letter}
+      <span className="feed-card-rate" style={{ background: tier.color, color: tier.table === "usta" ? "#fff" : "#111" }} title={t("stWinRate")}>%{rate}</span>
+    </div>
+  );
+}
+
 type Follow = { followers: number; following: number };
 
 /** Takipçi (onu arkadaş listesine ekleyenler) ve takip (kendi listesindekiler); çevrimdışıyken gösterilmez. */
@@ -95,7 +107,7 @@ function MeHeader({ me, followers }: { me: FeedAuthor; followers?: Follow }) {
   const since = new Date(s.since).toLocaleDateString(uiLocale(), { month: "long", year: "numeric" });
   return (
     <div className="feed-me">
-      <Avatar name={me.name} seat={0} size="lg" photo={me.photo} rate={me.rate} />
+      <CardPhoto name={me.name} photo={me.photo} rate={me.rate} />
       <div className="feed-me-info">
         <div className="feed-me-name">{me.name}</div>
         <Followers n={followers} />
@@ -114,7 +126,7 @@ function MeHeader({ me, followers }: { me: FeedAuthor; followers?: Follow }) {
 function PlayerHeader({ a, ctx, followers }: { a: FeedAuthor; ctx: Ctx; followers?: Follow }) {
   return (
     <div className="feed-me">
-      <Avatar name={a.name} seat={1} size="lg" photo={a.photo} rate={a.rate} />
+      <CardPhoto name={a.name} photo={a.photo} rate={a.rate} />
       <div className="feed-me-info">
         <div className="feed-me-name">{a.name}</div>
         <Followers n={followers} />
