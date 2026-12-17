@@ -3224,3 +3224,12 @@ button.feed-author-name { background: none; border: none; box-shadow: none; padd
 .feed-video-dur { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.8rem; font-weight: 700; padding: 1px 7px; border-radius: 6px; }
 .feed-video-missing { position: absolute; left: 8px; right: 8px; bottom: 36px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.85rem; padding: 4px; border-radius: 6px; text-align: center; }
 .feed-compose-video { position: relative; }
+
+/* Videoyu kırp (photo-crop ekranının düzeni) */
+.video-trim-preview { max-width: 100%; max-height: 100%; border-radius: 8px; background: #000; }
+.video-trim-bar { padding: 6px 18px 2px; display: flex; flex-direction: column; gap: 6px; }
+.video-trim-track { position: relative; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.18); }
+.video-trim-window { position: absolute; top: -3px; bottom: -3px; border-radius: 5px; background: #f8c537; border: 2px solid #fff; }
+.video-trim-range { width: 100%; }
+.video-trim-times { display: flex; justify-content: center; gap: 8px; font-weight: 700; }
+.video-trim-sel { color: #f8c537; }

@@ -13,6 +13,8 @@ export const VIDEO_PER_DAY = 1;
 export const VIDEO_INPUT_MAX_BYTES = 300 * 1024 * 1024;
 /** Küçültme: uzun kenar en çok 854 px (480p), yaklaşık 1 Mbit/sn → 15 sn ≈ 2 MB. */
 export const SHRINK_LONG_SIDE = 854;
+/** Kırpılmak üzere seçilebilecek en uzun video. */
+export const VIDEO_INPUT_MAX_SEC = 10 * 60;
 const SHRINK_VIDEO_BPS = 900_000, SHRINK_AUDIO_BPS = 64_000;
 /** Bundan küçük ve zaten 480p olan video olduğu gibi kalır. */
 const SHRINK_SKIP_BYTES = 3 * 1024 * 1024;
@@ -88,13 +90,14 @@ function recorderType(): string | null {
  * kareleri küçük bir tuvale çizilir ve yeniden kaydedilir; süre videonun kendi süresi kadardır.
  * Tarayıcı desteklemezse null (özgün dosya kullanılır).
  */
-async function shrinkVideo(url: string, duration: number, onProgress?: (pct: number) => void): Promise<Blob | null> {
+async function shrinkVideo(url: string, start: number, end: number, onProgress?: (pct: number) => void): Promise<Blob | null> {
   const mime = recorderType();
   const canvasStream = typeof HTMLCanvasElement !== "undefined" && "captureStream" in HTMLCanvasElement.prototype;
   if (!mime || !canvasStream) return null;
   const v = document.createElement("video");
   v.playsInline = true; v.preload = "auto"; v.src = url;
   await new Promise<void>((ok, bad) => { v.onloadeddata = () => ok(); v.onerror = () => bad(new Error("load")); });
+  if (start > 0) await seek(v, start);
   const { w, h } = shrinkSize(v.videoWidth, v.videoHeight);
   const c = document.createElement("canvas");
   c.width = w; c.height = h;
@@ -115,21 +118,26 @@ async function shrinkVideo(url: string, duration: number, onProgress?: (pct: num
   rec.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
   const stopped = new Promise<void>((ok) => { rec.onstop = () => ok(); });
   let live = true;
+  let finish = () => {};
   const rvfc = (v as HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => number }).requestVideoFrameCallback?.bind(v);
   const draw = () => {
     if (!live) return;
     x.drawImage(v, 0, 0, w, h);
-    onProgress?.(Math.min(99, Math.round((v.currentTime / Math.max(0.1, duration)) * 100)));
+    onProgress?.(Math.min(99, Math.max(0, Math.round(((v.currentTime - start) / Math.max(0.1, end - start)) * 100))));
+    if (v.currentTime >= end) { finish(); return; }
     if (rvfc) rvfc(draw); else requestAnimationFrame(draw);
   };
   try {
     rec.start(500);
     try { await v.play(); } catch { v.muted = true; await v.play(); }
-    draw();
+    // Seçilen bölümün sonunda (ya da video bitince) kayıt durur
     await new Promise<void>((ok) => {
-      const timer = setTimeout(ok, duration * 1000 + 8000);
-      v.onended = () => { clearTimeout(timer); ok(); };
-      v.onerror = () => { clearTimeout(timer); ok(); };
+      const timer = setTimeout(() => finish(), (end - start) * 1000 + 8000);
+      finish = () => { clearTimeout(timer); v.pause(); ok(); };
+      v.onended = () => finish();
+      v.onerror = () => finish();
+      v.ontimeupdate = () => { if (v.currentTime >= end) finish(); };
+      draw();
     });
   } finally {
     live = false;
@@ -144,11 +152,40 @@ async function shrinkVideo(url: string, duration: number, onProgress?: (pct: num
   return out.size > 0 ? out : null;
 }
 
+/** Seçilen dosyanın türü, boyutu ve süresi (kırpma gerekip gerekmediğini anlamak için). */
+export async function probeVideo(file: File): Promise<{ ok: true; duration: number } | { ok: false; reason: "type" | "big" | "long" | "error" }> {
+  const type = file.type || "video/mp4";
+  if (!VIDEO_TYPES.includes(type)) return { ok: false, reason: "type" };
+  if (file.size > VIDEO_INPUT_MAX_BYTES) return { ok: false, reason: "big" };
+  const url = URL.createObjectURL(file);
+  const v = document.createElement("video");
+  v.muted = true; v.preload = "metadata";
+  try {
+    await new Promise<void>((ok, bad) => { v.onloadedmetadata = () => ok(); v.onerror = () => bad(new Error("load")); v.src = url; });
+    const duration = await realDuration(v);
+    if (!Number.isFinite(duration) || duration <= 0) return { ok: false, reason: "error" };
+    if (duration > VIDEO_INPUT_MAX_SEC) return { ok: false, reason: "long" };
+    return { ok: true, duration };
+  } catch {
+    return { ok: false, reason: "error" };
+  } finally {
+    v.removeAttribute("src"); v.load();
+    URL.revokeObjectURL(url);
+  }
+}
+
+/** Kırpma: başlangıç, videonun içinde kalacak ve bölüm en çok 15 sn olacak şekilde. */
+export function trimRange(duration: number, start: number): { start: number; end: number } {
+  const len = Math.min(VIDEO_MAX_SEC, duration);
+  const s = Math.min(Math.max(0, start), Math.max(0, duration - len));
+  return { start: Math.round(s * 10) / 10, end: Math.round((s + len) * 10) / 10 };
+}
+
 /**
- * Seçilen videoyu hazırlar: tür, süre (15 sn), küçültme (480p) ve uygunsuz içerik (kare kare).
- * Küçültülmüş video en çok 10 MB olmalıdır. onProgress(aşama, yüzde).
+ * Seçilen videoyu hazırlar: tür, süre (15 sn; uzun video için kırpılan bölüm), küçültme (480p) ve
+ * uygunsuz içerik (kare kare). Küçültülmüş video en çok 10 MB olmalıdır. onProgress(aşama, yüzde).
  */
-export async function inspectVideo(file: File, onProgress?: (phase: VideoPhase, pct: number) => void): Promise<VideoCheck> {
+export async function inspectVideo(file: File, onProgress?: (phase: VideoPhase, pct: number) => void, range?: { start: number; end: number }): Promise<VideoCheck> {
   const type = file.type || "video/mp4";
   if (!VIDEO_TYPES.includes(type)) return { ok: false, reason: "type" };
   if (file.size > VIDEO_INPUT_MAX_BYTES) return { ok: false, reason: "big" };
@@ -161,20 +198,26 @@ export async function inspectVideo(file: File, onProgress?: (phase: VideoPhase, 
       v.onerror = () => bad(new Error("load"));
       v.src = url;
     });
-    const duration = await realDuration(v);
-    if (!Number.isFinite(duration) || duration <= 0) return { ok: false, reason: "error" };
+    const full = await realDuration(v);
+    if (!Number.isFinite(full) || full <= 0) return { ok: false, reason: "error" };
+    const start = range ? Math.max(0, range.start) : 0, end = range ? Math.min(full, range.end) : full;
+    const duration = end - start;
+    if (duration <= 0) return { ok: false, reason: "error" };
     if (duration > VIDEO_MAX_SEC + 0.5) return { ok: false, reason: "long" };
-    // Önce küçült (seçimden hemen sonra: sesli oynatmaya izin varken), sonra denetle
+    const trimmed = start > 0.05 || end < full - 0.05;
+    // Önce küçült (seçimden hemen sonra: sesli oynatmaya izin varken), sonra denetle.
+    // Kırpılan video mutlaka yeniden kaydedilir (yalnızca seçilen bölüm).
     let out: Blob = file, outType = type;
     const big = Math.max(v.videoWidth, v.videoHeight) > SHRINK_LONG_SIDE;
-    if (file.size > SHRINK_SKIP_BYTES || big) {
+    if (trimmed || file.size > SHRINK_SKIP_BYTES || big) {
       onProgress?.("shrink", 0);
-      const small = await shrinkVideo(url, duration, (p) => onProgress?.("shrink", p)).catch(() => null);
-      if (small && small.size < file.size) { out = small; outType = small.type; }
+      const small = await shrinkVideo(url, start, end, (p) => onProgress?.("shrink", p)).catch(() => null);
+      if (small && (trimmed || small.size < file.size)) { out = small; outType = small.type; }
+      else if (trimmed) return { ok: false, reason: "error" };
     }
     if (out.size > VIDEO_MAX_BYTES) return { ok: false, reason: "big" };
     const { isInappropriate } = await import("./photocheck");
-    const times = sampleTimes(duration);
+    const times = sampleTimes(duration).map((x) => x + start);
     let poster = "";
     for (let i = 0; i < times.length; i++) {
       onProgress?.("check", Math.round((i / times.length) * 100));

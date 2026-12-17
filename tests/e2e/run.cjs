@@ -453,6 +453,24 @@ for (const tb of TABLES) {
     await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 400);
     check("aynı gün ikinci video paylaşılmaz", /Günde en fazla 1 video/.test(await p.locator(".feed-compose .feed-err").innerText().catch(() => "")) && (await p.locator(".feed-post").count()) === 3);
     await p.locator(".feed-compose .feed-img-x").tap();
+    // Uzun video (17 sn): önce "Videoyu kırp" ekranı; son 15 saniye seçilir, yalnızca o bölüm hazırlanır
+    const long = Buffer.from(await p.evaluate(async () => {
+      const c = document.createElement("canvas"); c.width = 160; c.height = 120;
+      const g = c.getContext("2d"); const rec = new MediaRecorder(c.captureStream(10), { mimeType: "video/webm" });
+      const parts = []; rec.ondataavailable = (e) => parts.push(e.data);
+      let i = 0; const tick = setInterval(() => { g.fillStyle = `hsl(${(i++ * 7) % 360} 70% 50%)`; g.fillRect(0, 0, 160, 120); }, 100);
+      rec.start(); await new Promise((r) => setTimeout(r, 17000)); rec.stop(); await new Promise((r) => (rec.onstop = r)); clearInterval(tick);
+      const b = new Uint8Array(await new Blob(parts).arrayBuffer()); let s = ""; for (const x of b) s += String.fromCharCode(x); return btoa(s);
+    }), "base64");
+    await p.locator(".feed-compose input[type=file][accept^=video]").setInputFiles({ name: "uzun.webm", mimeType: "video/webm", buffer: long });
+    await p.locator(".video-trim-bg").waitFor({ timeout: 10000 }).catch(() => {});
+    check("15 sn'den uzun video seçilince Videoyu kırp ekranı açılır (0:00 – 0:15 / 0:17)", (await p.locator(".video-trim-bg").count()) === 1 && /0:00\s*–\s*0:15/.test(await p.locator(".video-trim-sel").innerText().catch(() => "")) && /0:17/.test(await p.locator(".video-trim-times").innerText().catch(() => "")));
+    await p.locator(".video-trim-range").fill(await p.locator(".video-trim-range").getAttribute("max")); await W(p, 200);
+    check("çubukla bölüm kaydırılır (0:02 – 0:17)", /0:02\s*–\s*0:17/.test(await p.locator(".video-trim-sel").innerText().catch(() => "")));
+    await p.locator(".video-trim-apply").tap();
+    await p.locator(".feed-compose-video").waitFor({ timeout: 60000 }).catch(() => {});
+    check("kırpılan bölüm (15 sn) hazırlanır", (await p.locator(".video-trim-bg").count()) === 0 && /^▶ 0:15$/.test((await p.locator(".feed-compose-video .feed-video-dur").innerText().catch(() => "")).trim()), await p.locator(".feed-compose .feed-err").innerText().catch(() => ""));
+    await p.locator(".feed-compose .feed-img-x").tap();
     await p.locator(".feed-close").tap(); await W(p, 300);
     await p.locator(".leader-feed-all").tap(); await W(p, 300);
     check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-tabs button[aria-selected=true]").innerText()).includes("Ana akış") && (await p.locator(".feed-post").count()) === 3);

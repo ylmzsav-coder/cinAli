@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatDuration, sampleTimes, shrinkSize, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY } from "../src/video";
+import { formatDuration, sampleTimes, shrinkSize, trimRange, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY } from "../src/video";
 
 describe("kısa video", () => {
   it("sınırlar (ücretsiz pay için): 15 sn, 10 MB, günde 1", () => {
@@ -23,6 +23,13 @@ describe("kısa video", () => {
     expect(shrinkSize(3840, 2160)).toEqual({ w: 854, h: 480 });
     expect(shrinkSize(640, 360)).toEqual({ w: 640, h: 360 });
     expect(shrinkSize(1000, 1000)).toEqual({ w: 854, h: 854 });
+  });
+  it("kırpma: bölüm en çok 15 sn ve videonun içinde", () => {
+    expect(trimRange(60, 0)).toEqual({ start: 0, end: 15 });
+    expect(trimRange(60, 20)).toEqual({ start: 20, end: 35 });
+    expect(trimRange(60, 58)).toEqual({ start: 45, end: 60 });
+    expect(trimRange(60, -3)).toEqual({ start: 0, end: 15 });
+    expect(trimRange(10, 4)).toEqual({ start: 0, end: 10 });
   });
   it("süre biçimi", () => {
     expect(formatDuration(0)).toBe("0:00");

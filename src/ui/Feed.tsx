@@ -18,6 +18,7 @@ import { Avatar, checkPhoto, loadPhoto } from "./Profile";
 import { gameLabel } from "./Friends";
 import { CLOUD, currentUser } from "../online/cloud";
 import { setPortraitPage } from "../display";
+import { VideoTrim } from "./VideoTrim";
 import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type VideoDraft } from "../video";
 import type { FriendStatus } from "../online/social";
 import { tierName } from "./RateRing";
@@ -206,17 +207,28 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
   const [vCheck, setVCheck] = useState<string | null>(null);
   const [upload, setUpload] = useState<number | null>(null);
   const vRef = useRef<HTMLInputElement>(null);
+  // 15 saniyeden uzun video: önce "Videoyu kırp" ekranı (paylaşılacak 15 saniyelik bölüm seçilir)
+  const [trim, setTrim] = useState<{ file: File; duration: number } | null>(null);
+  const videoErr = (reason: string) => setErr(t(reason === "big" ? "videoTooBig" : reason === "long" ? "videoTooLong" : reason === "bad" ? "videoBad" : reason === "type" ? "videoType" : "videoFailed"));
+  const prepareVideo = async (f: File, range?: { start: number; end: number }) => {
+    setVCheck(t("videoChecking", { n: 0 }));
+    const { inspectVideo } = await import("../video");
+    const r = await inspectVideo(f, (phase, n) => setVCheck(t(phase === "shrink" ? "videoShrinking" : "videoChecking", { n })), range);
+    setVCheck(null);
+    if (r.ok) { setVideo(r.draft); setImage(undefined); return; }
+    videoErr(r.reason);
+  };
   const pickVideo = async (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     e.target.value = "";
     if (!f) return;
     setErr(null);
     setVCheck(t("videoChecking", { n: 0 }));
-    const { inspectVideo } = await import("../video");
-    const r = await inspectVideo(f, (phase, n) => setVCheck(t(phase === "shrink" ? "videoShrinking" : "videoChecking", { n })));
-    setVCheck(null);
-    if (r.ok) { setVideo(r.draft); setImage(undefined); return; }
-    setErr(t(r.reason === "big" ? "videoTooBig" : r.reason === "long" ? "videoTooLong" : r.reason === "bad" ? "videoBad" : r.reason === "type" ? "videoType" : "videoFailed"));
+    const { probeVideo, VIDEO_MAX_SEC: max } = await import("../video");
+    const pr = await probeVideo(f);
+    if (!pr.ok) { setVCheck(null); videoErr(pr.reason); return; }
+    if (pr.duration > max + 0.5) { setVCheck(null); setTrim({ file: f, duration: pr.duration }); return; }
+    await prepareVideo(f);
   };
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -284,6 +296,7 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
         </div>
       )}
       {kind === "moment" && !image && !video && <p className="muted small feed-hint">{t("feedMomentHint")}</p>}
+      {trim && <VideoTrim file={trim.file} duration={trim.duration} onCancel={() => setTrim(null)} onApply={(range) => { const f = trim.file; setTrim(null); void prepareVideo(f, range); }} />}
       {video && <p className="muted small feed-hint feed-video-rule">🎬 {t("videoRule", { n: VIDEO_PER_DAY, s: VIDEO_MAX_SEC, mb: VIDEO_MAX_BYTES / 1024 / 1024 })}</p>}
       {kind === "personal" && <p className="muted small feed-hint feed-rules">🔞 {t("feedPersonalRules")}</p>}
       {checking && <p className="muted small feed-hint">⏳ {t("photoChecking")}</p>}
