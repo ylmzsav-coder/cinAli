@@ -3349,3 +3349,8 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 
 /* Akış: kart fotoğrafına dokununca tam ekran */
 .feed-card-photo.has-photo { cursor: zoom-in; }
+
+/* Liderlik listeleri: profil resmi belirgin görünsün (kullanıcının isteği); oran rozeti resmin altına iner, yüzü kapatmaz */
+.leader-row .avatar-sm { width: 52px; height: 52px; font-size: 1.4rem; flex: none; margin: 2px 0 10px; border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 2px 4px rgba(0,0,0,0.35); }
+.leader-row .avatar-sm .avatar-rate { font-size: 0.42em; bottom: -0.75em; }
+@media (max-height: 430px) { .leader-row .avatar-sm { width: 46px; height: 46px; font-size: 1.25rem; } }
