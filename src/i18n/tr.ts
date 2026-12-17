@@ -1068,6 +1068,7 @@ const tr = {
   feedImage: "Paylaşılan resim",
   feedShare: "Paylaş",
   feedShareProfile: "Profilini paylaş",
+  feedShareCard: "Kart paylaş",
   feedShareProfileText: "Word Uzay Okey profilime bak! Sen de gel, birlikte oynayalım:",
   feedShareProfileSaved: "Profil kartı resmi kaydedildi, yazı panoya kopyalandı.",
   feedFollow: "Takip et",

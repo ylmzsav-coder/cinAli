@@ -435,13 +435,14 @@ for (const tb of TABLES) {
     const blocked = await p.locator(".feed-compose .feed-err").count();
     await p.locator(".feed-post .feed-actions button").nth(1).tap(); await p.locator(".feed-c-form input").fill("Ben varım"); await p.locator(".feed-c-form button").tap(); await W(p, 200);
     check("Akış: paylaşım ve yorum görünür, küfürlü yazı paylaşılmaz", (await p.locator(".feed-post").count()) === 1 && blocked === 1 && (await p.locator(".feed-c").count()) === 1);
-    // Özel paylaşım: kurallar yazılı; +18 yazı paylaşılmaz, bir söz paylaşılır
-    await p.locator(".feed-compose button[role=tab]").nth(1).tap(); await W(p, 100);
-    check("Özel paylaşım sekmesinde +18 kuralı yazılı", /\+18/.test(await p.locator(".feed-compose .feed-rules").innerText()));
+    // +18 yazı paylaşılmaz; "Kart paylaş" (eski Özel düğmesinin yerinde) başarı tablosunun resmini paylaşır
+    check("Özel düğmesinin yerinde Kart paylaş", (await p.locator(".feed-compose .feed-kinds button").nth(1).innerText()).includes("Kart paylaş") && (await p.locator(".feed-compose button[role=tab]").count()) === 3);
     await p.locator(".feed-compose textarea").fill("+18 sohbet isteyen yazsın"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
     check("+18 yazı paylaşılmaz", /\+18/.test(await p.locator(".feed-compose .feed-err").innerText()) && (await p.locator(".feed-post").count()) === 1);
-    await p.locator(".feed-compose textarea").fill("En tehlikeli insan tipi az anlayan, çok inanandır. Anton Çehov"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 300);
-    check("Özel paylaşım (söz) yayımlanır, etiketi Özel", (await p.locator(".feed-post").count()) === 2 && (await p.locator(".feed-post .feed-kind-tag").first().innerText()).includes("Özel"));
+    await p.locator(".feed-compose textarea").fill("Başarı tablom"); await p.locator(".feed-compose .feed-card-btn").tap();
+    await p.waitForFunction(() => document.querySelectorAll(".feed-post").length === 2, null, { timeout: 8000 }).catch(() => {});
+    const card = await p.locator(".feed-post").first().locator("img.feed-img").evaluate((i) => new Promise((ok) => (i.complete ? ok([i.naturalWidth, i.naturalHeight]) : (i.onload = () => ok([i.naturalWidth, i.naturalHeight]))))).catch(() => [0, 0]);
+    check("Kart paylaş: başarı tablosunun resmi yazıyla birlikte paylaşılır", (await p.locator(".feed-post").count()) === 2 && card[0] > 500 && card[1] > card[0] && (await p.locator(".feed-post").first().innerText()).includes("Başarı tablom"), JSON.stringify(card));
     await p.locator(".feed-post .feed-req").first().tap(); await W(p, 200);
     check("Akış: kendi paylaşımına oyun isteği atılmaz (bilgi notu çıkar)", (await p.locator(".feed-note").count()) === 1 && (await p.locator(".game-req-modal").count()) === 0);
     await p.locator(".feed-note button").tap(); await W(p, 200);

@@ -171,3 +171,199 @@ export async function shareProfileCard(d: ProfileCardData, text: string, dialogT
   const canvas = await drawProfileCard(d);
   return shareCanvas(canvas, "word-uzay-okey-profil.png", text, dialogTitle);
 }
+
+/** Başarı tablosu kartı (profildeki özet ekranı): oran halkası, seviye, çip, galibiyet / yenilgi, oynanan oyun. */
+export interface StatsCardData {
+  name: string;
+  photo: string | null;
+  rate: number;
+  tierLabel: string;
+  /** "Başarı oranı" */
+  rateTitle: string;
+  /** "2 oyunda 1 galibiyet" */
+  games: string;
+  /** Bir üst seviyeye ne kadar kaldığı */
+  hint: string;
+  chipsLabel: string;
+  chips: string;
+  winsLabel: string;
+  wins: number;
+  lossesLabel: string;
+  losses: number;
+  playedLabel: string;
+  played: number;
+  footer: string;
+}
+
+const SH = 1440;
+
+/** Metni genişliğe göre satırlara böler. */
+function lines(g: CanvasRenderingContext2D, text: string, max: number): string[] {
+  const out: string[] = [];
+  let cur = "";
+  for (const w of text.split(" ")) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (cur && g.measureText(next).width > max) { out.push(cur); cur = w; } else cur = next;
+  }
+  if (cur) out.push(cur);
+  return out;
+}
+
+/** Başarı tablosunu resim olarak çizer (Akış'ta "Kart paylaş"). */
+export async function drawStatsCard(d: StatsCardData): Promise<HTMLCanvasElement> {
+  const font = getComputedStyle(document.body).fontFamily || "sans-serif";
+  const c = document.createElement("canvas");
+  c.width = W;
+  c.height = SH;
+  const g = c.getContext("2d")!;
+  const tier = rateTier(d.rate).tier;
+  const bg = g.createLinearGradient(0, 0, 0, SH);
+  bg.addColorStop(0, "#1b6b43");
+  bg.addColorStop(1, "#0b3d24");
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, SH);
+  roundRect(g, 24, 24, W - 48, SH - 48, 36);
+  g.lineWidth = 5;
+  g.strokeStyle = "rgba(255, 193, 7, 0.7)";
+  g.stroke();
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  drawLogo(g, 60, font);
+
+  // Fotoğraf (yuvarlak) ve ad
+  const pr = 70, pcx = W / 2, pcy = 260;
+  g.save();
+  g.beginPath();
+  g.arc(pcx, pcy, pr, 0, Math.PI * 2);
+  g.fillStyle = tier.color;
+  g.fill();
+  g.clip();
+  const img = d.photo ? await loadImage(d.photo) : null;
+  if (img) {
+    const s = Math.max((2 * pr) / img.width, (2 * pr) / img.height);
+    g.drawImage(img, pcx - (img.width * s) / 2, pcy - (img.height * s) / 2, img.width * s, img.height * s);
+  } else {
+    g.fillStyle = "#fff";
+    g.font = `800 90px ${font}`;
+    g.fillText(([...d.name.trim()][0] ?? "?").toLocaleUpperCase(), pcx, pcy + 4);
+  }
+  g.restore();
+  g.beginPath();
+  g.arc(pcx, pcy, pr, 0, Math.PI * 2);
+  g.lineWidth = 6;
+  g.strokeStyle = "#fff";
+  g.stroke();
+  g.fillStyle = "#fff";
+  fit(g, d.name, 800, 56, W - 200, font);
+  g.fillText(d.name, W / 2, pcy + pr + 50);
+
+  // Başarı oranı kutusu (koyu, seviye renginde çerçeve)
+  const bx = 70, by = 420, bw = W - 140, bh = 490;
+  roundRect(g, bx, by, bw, bh, 28);
+  g.fillStyle = "#10241a";
+  g.fill();
+  g.lineWidth = 6;
+  g.strokeStyle = tier.color;
+  g.stroke();
+  g.fillStyle = "#fff";
+  g.font = `800 40px ${font}`;
+  g.fillText(d.rateTitle, W / 2, by + 50);
+  // Halka
+  const rr = 95, rcx = W / 2, rcy = by + 175;
+  g.lineWidth = 22;
+  g.lineCap = "round";
+  g.beginPath();
+  g.arc(rcx, rcy, rr, 0, Math.PI * 2);
+  g.strokeStyle = "rgba(255,255,255,0.22)";
+  g.stroke();
+  const p = Math.max(0, Math.min(100, d.rate)) / 100;
+  if (p > 0) {
+    g.beginPath();
+    g.arc(rcx, rcy, rr, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2);
+    g.strokeStyle = tier.color;
+    g.stroke();
+  }
+  g.lineCap = "butt";
+  g.fillStyle = tier.color;
+  g.font = `900 64px ${font}`;
+  g.fillText(`%${d.rate}`, rcx, rcy + 2);
+  g.font = `800 46px ${font}`;
+  g.fillText(d.tierLabel, W / 2, by + 322);
+  g.fillStyle = "#fff";
+  g.font = `500 36px ${font}`;
+  g.fillText(d.games, W / 2, by + 378);
+  g.font = `700 28px ${font}`;
+  const hint = lines(g, d.hint, bw - 60).slice(0, 2);
+  hint.forEach((ln, i) => g.fillText(ln, W / 2, by + 442 + i * 34 - (hint.length - 1) * 17));
+
+  // Toplam kazanılan çip
+  let y = by + bh + 30;
+  roundRect(g, bx, y, bw, 100, 22);
+  g.fillStyle = "rgba(255,255,255,0.14)";
+  g.fill();
+  g.textAlign = "left";
+  g.fillStyle = "#fff";
+  g.font = `700 38px ${font}`;
+  g.fillText(d.chipsLabel, bx + 30, y + 50);
+  g.textAlign = "right";
+  g.fillStyle = "#ffc107";
+  g.font = `900 52px ${font}`;
+  g.fillText(d.chips, bx + bw - 30, y + 52);
+  g.textAlign = "center";
+
+  // Galibiyet / Yenilgi
+  y += 125;
+  const half = (bw - 24) / 2;
+  ([[d.winsLabel, d.wins], [d.lossesLabel, d.losses]] as [string, number][]).forEach(([label, val], i) => {
+    const x = bx + i * (half + 24);
+    roundRect(g, x, y, half, 130, 22);
+    g.fillStyle = "rgba(0,0,0,0.22)";
+    g.fill();
+    g.fillStyle = "#fff";
+    g.font = `700 34px ${font}`;
+    g.fillText(label, x + half / 2, y + 38);
+    g.fillStyle = "#ffc107";
+    g.font = `900 56px ${font}`;
+    g.fillText(val.toLocaleString(), x + half / 2, y + 92);
+  });
+
+  // Oynanan oyun: yeşil / kırmızı çubuk
+  y += 155;
+  roundRect(g, bx, y, bw, 120, 22);
+  g.fillStyle = "rgba(0,0,0,0.22)";
+  g.fill();
+  g.textAlign = "left";
+  g.fillStyle = "#fff";
+  g.font = `800 36px ${font}`;
+  g.fillText(d.playedLabel, bx + 30, y + 34);
+  g.textAlign = "right";
+  g.fillStyle = "#ffc107";
+  g.font = `900 44px ${font}`;
+  g.fillText(d.played.toLocaleString(), bx + bw - 30, y + 34);
+  g.textAlign = "center";
+  const barX = bx + 30, barY = y + 66, barW = bw - 60, barH = 38;
+  const total = d.wins + d.losses;
+  g.save();
+  roundRect(g, barX, barY, barW, barH, barH / 2);
+  g.clip();
+  g.fillStyle = "rgba(255,255,255,0.2)";
+  g.fillRect(barX, barY, barW, barH);
+  if (total > 0) {
+    const ww = (barW * d.wins) / total;
+    g.fillStyle = "#2e9e57";
+    g.fillRect(barX, barY, ww, barH);
+    g.fillStyle = "#d04437";
+    g.fillRect(barX + ww, barY, barW - ww, barH);
+    g.fillStyle = "#fff";
+    g.font = `800 28px ${font}`;
+    if (d.wins) g.fillText(String(d.wins), barX + ww / 2, barY + barH / 2 + 1);
+    if (d.losses) g.fillText(String(d.losses), barX + ww + (barW - ww) / 2, barY + barH / 2 + 1);
+  }
+  g.restore();
+
+  // Alt yazı: oyunun adresi
+  g.fillStyle = "#ffc107";
+  fit(g, d.footer, 800, 40, W - 120, font);
+  g.fillText(d.footer, W / 2, SH - 62);
+  return c;
+}

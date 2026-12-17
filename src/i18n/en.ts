@@ -1061,6 +1061,7 @@ const en: Messages = {
   feedImage: "Shared image",
   feedShare: "Post",
   feedShareProfile: "Share profile",
+  feedShareCard: "Share card",
   feedShareProfileText: "Check out my Word Uzay Okey profile! Come and play with me:",
   feedShareProfileSaved: "Profile card saved; the text was copied.",
   feedFollow: "Follow",

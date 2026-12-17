@@ -1061,6 +1061,7 @@ const pt: Messages = {
   feedImage: "Imagem compartilhada",
   feedShare: "Publicar",
   feedShareProfile: "Compartilhar perfil",
+  feedShareCard: "Partilhar cartão",
   feedShareProfileText: "Veja meu perfil no Word Uzay Okey! Venha jogar comigo:",
   feedShareProfileSaved: "Cartão de perfil salvo; o texto foi copiado.",
   feedFollow: "Seguir",

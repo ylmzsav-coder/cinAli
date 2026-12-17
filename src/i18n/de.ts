@@ -1061,6 +1061,7 @@ const de: Messages = {
   feedImage: "Geteiltes Bild",
   feedShare: "Teilen",
   feedShareProfile: "Profil teilen",
+  feedShareCard: "Karte teilen",
   feedShareProfileText: "Sieh dir mein Word-Uzay-Okey-Profil an! Komm, lass uns zusammen spielen:",
   feedShareProfileSaved: "Profilkarte gespeichert; der Text wurde kopiert.",
   feedFollow: "Folgen",
