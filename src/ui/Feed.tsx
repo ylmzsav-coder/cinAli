@@ -251,17 +251,18 @@ function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; fol
       <CardPhoto name={me.name} photo={me.photo} rate={me.rate} />
       <div className="feed-me-info">
         <Followers n={followers} onOpen={(k) => ctx.follows(me, k)} />
-        {/* Profiline bakanlar: kimin baktığı gizli; çiple açılır */}
-        <button type="button" className="feed-views-btn" onClick={() => setViewsOpen(true)}>
-          👁️ {t("feedViews")} <b>{views !== undefined ? formatNumber(views) : CLOUD ? "–" : "0"}</b>
-        </button>
-        {viewsOpen && <ViewsSheet ctx={ctx} onClose={() => setViewsOpen(false)} />}
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={me.rate} /></div>
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(me.favorite) ?? "–"}</b></div>
           <div><span>🏆 {t("stWins")} / {t("stLosses")}</span><b>{formatNumber(s.gamesWon)} / {formatNumber(s.gamesLost)}</b></div>
           <div><span>📅 {t("feedSince")}</span><b>{since}</b></div>
         </div>
+        {/* Profiline bakanlar: katılma tarihinin altında; kimin baktığı gizli, çiple açılır */}
+        <button type="button" className="feed-views-btn" onClick={() => setViewsOpen(true)}>
+          👁️ {t("feedViews")} <b>{views !== undefined ? formatNumber(views) : CLOUD ? "–" : "0"}</b>
+        </button>
+        {viewsOpen && <ViewsSheet ctx={ctx} onClose={() => setViewsOpen(false)} />}
+
       </div>
       </div>
     </div>
