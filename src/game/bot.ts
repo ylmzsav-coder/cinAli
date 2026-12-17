@@ -71,10 +71,10 @@ export function vocabularyFor(dict: Dictionary, level: BotLevel, minWord = 0): D
   let v = m.get(key);
   if (!v) {
     const pr = BOT_PROFILES[level];
-    // Aynı harf (KKK) ve alfabe (ABC) per'lerini bilir ama öncelik vermez: listenin sonunda durur
-    // (kullanıcının isteğiyle; başta dururken bilgisayar kelime yerine hep bunları koyuyordu)
+    // Bilgisayar kendi sistemiyle, yalnızca kelimelerle oynar: aynı harf (KKK) ve alfabe (ABC) per'lerini
+    // kendisi kurmaz (kullanıcının isteğiyle; oyuncular kurabilir, bilgisayar yerdekini geçerli sayar)
     const n = dict.sameCount;
-    const list = [...dict.entries.slice(n, n + pr.vocabulary), ...dict.entries.slice(0, n)];
+    const list = dict.entries.slice(n, n + pr.vocabulary);
     m.set(key, (v = list.filter((w) => w.len <= pr.maxWordLen && w.len >= minWord)));
   }
   return v;
@@ -367,6 +367,8 @@ export function findExtension(dict: Dictionary, state: GameState, rack: Tile[], 
   let best: { wordId: number; side: "start" | "end"; tileIds: number[]; score: number } | null = null;
   const consider = (wordId: number, side: "start" | "end", tiles: Tile[], word: string) => {
     if (rack.length - tiles.length < keep || word.length > maxLen || !dict.has(word)) return;
+    // Bilgisayar KKK / ABC per'lerini uzatmaz (yalnızca kelimelerle oynar)
+    if (dict.isSameLetter(word) || dict.isAlphaRun(word)) return;
     const tw = state.table.find((x) => x.id === wordId)!;
     if (sameLetterProblem(word, [...tw.tiles.map((x) => x.tile), ...tiles])) return;
     const score = tiles.length * 100 + tiles.reduce((n, t) => n + letterValue(t.letter!), 0);
