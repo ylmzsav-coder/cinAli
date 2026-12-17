@@ -1015,6 +1015,9 @@ const es: Messages = {
   feedErrLink: "No se permiten enlaces.",
   feedErrImage: "No se pudo abrir la imagen.",
   feedErrFull: "Sin espacio; elimina publicaciones antiguas.",
+  feedGameReq: "Invitar a jugar",
+  feedReqSelf: "Es tu publicación. Puedes invitar a jugar desde publicaciones y comentarios de otros jugadores.",
+  feedReqOffline: "Las invitaciones funcionarán cuando se abra el muro en línea.",
 };
 
 export default es;

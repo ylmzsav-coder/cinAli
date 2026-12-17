@@ -7,7 +7,7 @@ import { GAME_REQUEST_GAMES, ONLINE_GAMES, type GameRequestGame, rateTier, sameT
 import { tierName } from "./RateRing";
 
 /** Oyun isteği penceresindeki oyun adları. */
-const gameLabel = (g: GameRequestGame) => (g === "okey" ? "🔤 Word Okey" : g === "w101" ? "🎯 Word 101" : g === "uzay" ? `🪐 ${t("spaceTitle")}` : `🌙 ${t("ciftetelliButton")}`);
+export const gameLabel = (g: GameRequestGame) => (g === "okey" ? "🔤 Word Okey" : g === "w101" ? "🎯 Word 101" : g === "uzay" ? `🪐 ${t("spaceTitle")}` : `🌙 ${t("ciftetelliButton")}`);
 
 /**
  * Profildeki arkadaş listesi: bekleyen istekler, çevrimiçi durum ve masada

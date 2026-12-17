@@ -1015,6 +1015,9 @@ const pt: Messages = {
   feedErrLink: "Links não são permitidos.",
   feedErrImage: "Não foi possível abrir a imagem.",
   feedErrFull: "Sem espaço; exclua publicações antigas.",
+  feedGameReq: "Convidar para jogar",
+  feedReqSelf: "Esta é a sua publicação. Você pode convidar para jogar nas publicações e comentários de outros jogadores.",
+  feedReqOffline: "Os convites funcionarão quando o feed online abrir.",
 };
 
 export default pt;

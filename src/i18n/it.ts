@@ -1015,6 +1015,9 @@ const it: Messages = {
   feedErrLink: "I link non sono consentiti.",
   feedErrImage: "Impossibile aprire l'immagine.",
   feedErrFull: "Spazio esaurito; elimina vecchi post.",
+  feedGameReq: "Invita a giocare",
+  feedReqSelf: "È il tuo post. Puoi invitare a giocare dai post e commenti degli altri giocatori.",
+  feedReqOffline: "Gli inviti funzioneranno all'apertura della bacheca online.",
 };
 
 export default it;

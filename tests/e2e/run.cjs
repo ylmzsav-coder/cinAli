@@ -410,6 +410,9 @@ for (const tb of TABLES) {
     const blocked = await p.locator(".feed-compose .feed-err").count();
     await p.locator(".feed-post .feed-actions button").nth(1).tap(); await p.locator(".feed-c-form input").fill("Ben varım"); await p.locator(".feed-c-form button").tap(); await W(p, 200);
     check("Akış: paylaşım ve yorum görünür, küfürlü yazı paylaşılmaz", (await p.locator(".feed-post").count()) === 1 && blocked === 1 && (await p.locator(".feed-c").count()) === 1);
+    await p.locator(".feed-post .feed-req").tap(); await W(p, 200);
+    check("Akış: kendi paylaşımına oyun isteği atılmaz (bilgi notu çıkar)", (await p.locator(".feed-note").count()) === 1 && (await p.locator(".game-req-modal").count()) === 0);
+    await p.locator(".feed-note button").tap(); await W(p, 200);
     await p.locator(".feed-close").tap(); await W(p, 300);
     await p.locator(".profile-close").tap(); await W(p, 300);
     await p.evaluate(() => window.dispatchEvent(new CustomEvent("wordokey:back"))); await W(p, 200);

@@ -13,6 +13,8 @@ export type PostKind = "text" | "duel" | "moment";
 
 /** Paylaşımı yapan oyuncunun paylaşım anındaki kimliği (kişisel bilgi yok: takma ad ve oyun bilgileri). */
 export interface FeedAuthor {
+  /** Sunucudaki oyuncu kimliği (oyun isteği için); cihazdaki paylaşımlarda yok. */
+  uid?: string;
   name: string;
   photo: string | null;
   rate: number;

@@ -219,7 +219,7 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
   const [tab, setTab] = useState<"summary" | "detail" | "friends" | "gifts" | "settings">("summary");
   const fitRef = useFitToScreen<HTMLDivElement>();
   const [feedOpen, setFeedOpen] = useState(false);
-  if (feedOpen) return <FeedModal onClose={() => setFeedOpen(false)} />;
+  if (feedOpen) return <FeedModal onClose={() => setFeedOpen(false)} onGame={onFriendGame && ((f, g) => { onClose(); onFriendGame(f, g); })} />;
   return (
     <div className="modal-bg" onClick={onClose}>
       <div ref={fitRef} className={`modal profile-modal${tab === "detail" || tab === "settings" ? " profile-detail" : ""}`} onClick={(e) => e.stopPropagation()}>

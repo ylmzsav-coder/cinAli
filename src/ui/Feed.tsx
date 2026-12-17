@@ -13,6 +13,14 @@ import { loadStats } from "../stats";
 import { rateTier } from "../economy/tables";
 import { loadSettings } from "../storage";
 import { Avatar, loadPhoto } from "./Profile";
+import { gameLabel } from "./Friends";
+import { CLOUD, currentUser } from "../online/cloud";
+import type { FriendStatus } from "../online/social";
+import { GAME_REQUEST_GAMES, ONLINE_GAMES, type GameRequestGame } from "../economy/tables";
+
+type OnGame = (f: FriendStatus, game: GameRequestGame) => void;
+/** Oyun isteği: kime (paylaşımın ya da yorumun sahibi) ve sonuç notu. */
+type AskGame = (a: FeedAuthor) => void;
 import { tierName } from "./RateRing";
 
 const KIND_ICON: Record<PostKind, string> = { text: "✍️", duel: "⚔️", moment: "🏆" };
@@ -128,7 +136,7 @@ function Composer({ me, draft, onPosted }: { me: FeedAuthor; draft?: { kind: Pos
   );
 }
 
-function PostCard({ p, me }: { p: FeedPost; me: FeedAuthor }) {
+function PostCard({ p, me, ask, mine }: { p: FeedPost; me: FeedAuthor; ask: AskGame; mine: (a: FeedAuthor) => boolean }) {
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [err, setErr] = useState<string | null>(null);
@@ -140,13 +148,14 @@ function PostCard({ p, me }: { p: FeedPost; me: FeedAuthor }) {
   };
   return (
     <article className={`feed-post feed-${p.kind}`}>
-      <AuthorLine a={p.author} at={p.at} onDelete={() => { if (confirm(t("feedDeleteAsk"))) deletePost(p.id); }} />
+      <AuthorLine a={p.author} at={p.at} onDelete={mine(p.author) ? () => { if (confirm(t("feedDeleteAsk"))) deletePost(p.id); } : undefined} />
       {p.kind !== "text" && <div className="feed-kind-tag">{KIND_ICON[p.kind]} {t(p.kind === "duel" ? "feedKindDuel" : "feedKindMoment")}</div>}
       {p.text && <p className="feed-text">{p.text}</p>}
       {p.image && <img className="feed-img" src={p.image} alt={t("feedImage")} loading="lazy" />}
       <div className="feed-actions">
         <button type="button" className={p.liked ? "feed-liked" : ""} onClick={() => toggleLike(p.id)}>👍 {t("feedLike")}{p.likes ? ` · ${p.likes}` : ""}</button>
         <button type="button" onClick={() => setOpen(!open)}>💬 {t("feedComment")}{p.comments.length ? ` · ${p.comments.length}` : ""}</button>
+        <button type="button" className="feed-req" onClick={() => ask(p.author)}>🎮 {t("feedGameReq")}</button>
       </div>
       {(open || p.comments.length > 0) && (
         <div className="feed-comments">
@@ -158,7 +167,10 @@ function PostCard({ p, me }: { p: FeedPost; me: FeedAuthor }) {
                 <p>{c.text}</p>
                 <span className="feed-time">{timeAgo(c.at)}</span>
               </div>
-              <button type="button" className="feed-del" onClick={() => deleteComment(p.id, c.id)} aria-label={t("feedDelete")}>✕</button>
+              <div className="feed-c-tools">
+                <button type="button" className="feed-c-req" onClick={() => ask(c.author)} title={t("feedGameReq")} aria-label={t("feedGameReq")}>🎮</button>
+                {(mine(c.author) || mine(p.author)) && <button type="button" className="feed-del" onClick={() => deleteComment(p.id, c.id)} aria-label={t("feedDelete")}>✕</button>}
+              </div>
             </div>
           ))}
           {open && (
@@ -176,13 +188,25 @@ function PostCard({ p, me }: { p: FeedPost; me: FeedAuthor }) {
 }
 
 /** Akış penceresi. draft: oyun sonundan gelen ekran görüntüsü (oyun anı). */
-export function FeedModal({ onClose, draft }: { onClose: () => void; draft?: { kind: PostKind; image?: string } | null }) {
+export function FeedModal({ onClose, draft, onGame }: { onClose: () => void; draft?: { kind: PostKind; image?: string } | null; onGame?: OnGame }) {
   const [posts, setPosts] = useState<FeedPost[]>(() => loadFeed());
   useEffect(() => {
     const on = () => setPosts(loadFeed());
     window.addEventListener(FEED_EVENT, on);
     return () => window.removeEventListener(FEED_EVENT, on);
   }, []);
+  // Kendi kimliğim (çevrimiçiyken): kendi paylaşımıma ve yorumuma istek atılmaz
+  const [myUid, setMyUid] = useState<string | null>(null);
+  useEffect(() => { if (CLOUD) void currentUser().then((u) => setMyUid(u.uid)).catch(() => {}); }, []);
+  const [pick, setPick] = useState<FeedAuthor | null>(null);
+  const [note, setNote] = useState<string | null>(null);
+  // Cihazdaki paylaşımlar (kimliksiz) ve kendi kimliğim: benim paylaşımım
+  const mine = (a: FeedAuthor) => !a.uid || a.uid === myUid;
+  const ask: AskGame = (a) => {
+    if (mine(a)) return setNote(t("feedReqSelf"));
+    if (!CLOUD || !onGame) return setNote(t("feedReqOffline"));
+    setPick(a);
+  };
   const settings = loadSettings();
   const me = myAuthor(settings.name || t("defaultName"), loadPhoto());
   return (
@@ -196,9 +220,35 @@ export function FeedModal({ onClose, draft }: { onClose: () => void; draft?: { k
           <MeHeader me={me} />
           <p className="feed-offline muted small">🔒 {t("feedOffline")}</p>
           <Composer me={me} draft={draft} onPosted={() => setPosts(loadFeed())} />
-          {posts.length === 0 ? <p className="feed-empty muted">{t("feedEmpty")}</p> : posts.map((p) => <PostCard key={p.id} p={p} me={me} />)}
+          {posts.length === 0 ? <p className="feed-empty muted">{t("feedEmpty")}</p> : posts.map((p) => <PostCard key={p.id} p={p} me={me} ask={ask} mine={mine} />)}
         </div>
+        {note && (
+          <div className="feed-note" role="status" onClick={() => setNote(null)}>
+            <span>{note}</span>
+            <button type="button" className="primary" onClick={() => setNote(null)}>{t("close")}</button>
+          </div>
+        )}
       </div>
+      {pick && onGame && (
+        <div className="modal-bg game-req-bg feed-req-bg" onClick={(e) => { e.stopPropagation(); setPick(null); }}>
+          <div className="modal game-req-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("gameRequestTitle", { name: pick.name })}>
+            <h3>{t("gameRequestTitle", { name: pick.name })}</h3>
+            <div className="game-req-list">
+              {GAME_REQUEST_GAMES.map((g) => {
+                const live = ONLINE_GAMES.includes(g);
+                return (
+                  <button key={g} type="button" className={`big game-req-${g} ${live ? "primary" : ""}`} disabled={!live}
+                    onClick={() => { const a = pick; setPick(null); onClose(); onGame({ uid: a.uid!, name: a.name, online: true, tableStatus: null, rate: a.rate }, g); }}>
+                    <span>{gameLabel(g)}</span>
+                    {!live && <small className="game-req-soon">{t("gameRequestSoon")}</small>}
+                  </button>
+                );
+              })}
+            </div>
+            <button type="button" className="link" onClick={() => setPick(null)}>{t("cancel")}</button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

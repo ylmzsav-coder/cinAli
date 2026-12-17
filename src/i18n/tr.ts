@@ -1022,6 +1022,9 @@ const tr = {
   feedErrLink: "Paylaşımlarda bağlantı (link) yazılamaz.",
   feedErrImage: "Resim açılamadı.",
   feedErrFull: "Cihazda yer kalmadı; eski paylaşımları sil.",
+  feedGameReq: "Oyun isteği at",
+  feedReqSelf: "Bu senin paylaşımın. Oyun isteğini başka oyuncuların paylaşımlarına ve yorumlarına atabilirsin.",
+  feedReqOffline: "Oyun istekleri çevrimiçi akış açılınca gönderilebilecek.",
 };
 
 export default tr;

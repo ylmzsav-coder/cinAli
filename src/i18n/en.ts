@@ -1015,6 +1015,9 @@ const en: Messages = {
   feedErrLink: "Links are not allowed in posts.",
   feedErrImage: "Couldn't open the image.",
   feedErrFull: "No space left on device; delete old posts.",
+  feedGameReq: "Game request",
+  feedReqSelf: "This is your own post. You can send game requests on other players' posts and comments.",
+  feedReqOffline: "Game requests will work once the online feed opens.",
 };
 
 export default en;

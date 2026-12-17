@@ -1015,6 +1015,9 @@ const de: Messages = {
   feedErrLink: "Links sind in Beiträgen nicht erlaubt.",
   feedErrImage: "Bild konnte nicht geöffnet werden.",
   feedErrFull: "Kein Speicher mehr; lösche alte Beiträge.",
+  feedGameReq: "Spielanfrage",
+  feedReqSelf: "Das ist dein eigener Beitrag. Spielanfragen kannst du bei Beiträgen und Kommentaren anderer Spieler senden.",
+  feedReqOffline: "Spielanfragen funktionieren, sobald der Online-Feed startet.",
 };
 
 export default de;
