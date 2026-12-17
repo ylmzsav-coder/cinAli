@@ -408,7 +408,7 @@ for (const tb of TABLES) {
     // Akış: ana ekranda yan yana Akış (Paylaşımlarım) ve Ana akış; yazı paylaşılır, küfürlü yazı paylaşılmaz, yorum yapılır
     await p.locator(".leader-feed-mine").tap(); await W(p, 300);
     check("Akış düğmesi Paylaşımlarım'ı açar", (await p.locator(".feed-me").count()) === 1);
-    check("kendi kartımda ad yerine renkli WORD UZAY OKEY logosu (karta sığar)", (await p.locator(".feed-me .feed-me-name").count()) === 0 && (await p.locator(".feed-me .brand-line .brand-tile").count()) === 8 && await p.evaluate(() => { const c = document.querySelector(".feed-me").getBoundingClientRect(), l = document.querySelector(".brand-line").getBoundingClientRect(); return l.left >= c.left && l.right <= c.right; }));
+    check("kendi kartımda ad yerine logo: tek satır WORD UZAY, altında OKEY (karta sığar)", (await p.locator(".feed-me .feed-me-name").count()) === 0 && (await p.locator(".feed-me .brand-md .brand-row .brand-tile").count()) === 8 && (await p.locator(".feed-me .brand-md .brand-sub").innerText()) === "OKEY" && await p.evaluate(() => { const c = document.querySelector(".feed-me").getBoundingClientRect(), l = document.querySelector(".feed-me .brand-row").getBoundingClientRect(), o = document.querySelector(".feed-me .brand-sub").getBoundingClientRect(); return l.left >= c.left && l.right <= c.right && o.top >= l.bottom - 2; }));
     {
       // Profilini paylaş: Paylaş'ın altında tam genişlik; paylaşım menüsü yoksa kart resmi (PNG) indirilir
       const sp = p.locator(".feed-share-profile");

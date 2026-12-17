@@ -3258,6 +3258,11 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .brand-line .brand-word { gap: 0.9cqi; }
 .brand-line .brand-tile { --s: min(7.4cqi, 40px); border-radius: 5px; box-shadow: 0 2px 0 var(--tile-shadow), 0 3px 6px rgba(0,0,0,0.35); }
 .brand-line .brand-sub { font-size: min(9cqi, 48px); margin: 0 0 0 0.5cqi; letter-spacing: 0.04em; }
+/* Akış'taki kendi kartımda açılış ekranı logosu: kartın genişliğine göre büyür */
+.feed-me-brand .brand-md .brand-tile { --s: min(9.6cqi, 58px); border-radius: 6px; }
+.feed-me-brand .brand-md .brand-word { gap: min(1cqi, 6px); }
+.feed-me-brand .brand-md .brand-gap { width: min(3cqi, 18px); }
+.feed-me-brand .brand-md .brand-sub { font-size: min(11cqi, 62px); margin-top: min(1.6cqi, 10px); }
 
 /* Ana menü: "… seni takip etmeye başladı" bildirimi */
 .follow-notice { max-width: 360px; text-align: center; }
