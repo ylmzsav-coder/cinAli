@@ -29,6 +29,7 @@ jobs:
           VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
       - run: npx cap sync android
       # Kalıcı imza anahtarı (GitHub secrets: DEBUG_KEYSTORE_B64). Her APK aynı anahtarla
       # imzalanır, böylece yeni sürüm eskisinin üzerine silmeden kurulur.

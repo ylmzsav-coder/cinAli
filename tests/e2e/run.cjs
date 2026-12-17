@@ -428,9 +428,26 @@ for (const tb of TABLES) {
     await p.locator(".feed-post .feed-req").first().tap(); await W(p, 200);
     check("Akış: kendi paylaşımına oyun isteği atılmaz (bilgi notu çıkar)", (await p.locator(".feed-note").count()) === 1 && (await p.locator(".game-req-modal").count()) === 0);
     await p.locator(".feed-note button").tap(); await W(p, 200);
+    // Kısa video: tarayıcıda üretilen 2 sn'lik WebM seçilir, cihazda denetlenir, kapakla paylaşılır, dokununca oynar
+    const webm = Buffer.from(await p.evaluate(async () => {
+      const c = document.createElement("canvas"); c.width = 160; c.height = 120;
+      const g = c.getContext("2d"); const rec = new MediaRecorder(c.captureStream(15), { mimeType: "video/webm" });
+      const parts = []; rec.ondataavailable = (e) => parts.push(e.data);
+      let i = 0; const tick = setInterval(() => { g.fillStyle = `hsl(${(i++ * 20) % 360} 70% 50%)`; g.fillRect(0, 0, 160, 120); }, 60);
+      rec.start(); await new Promise((r) => setTimeout(r, 2000)); rec.stop(); await new Promise((r) => (rec.onstop = r)); clearInterval(tick);
+      const b = new Uint8Array(await new Blob(parts).arrayBuffer()); let s = ""; for (const x of b) s += String.fromCharCode(x); return btoa(s);
+    }), "base64");
+    await p.locator(".feed-compose input[type=file][accept^=video]").setInputFiles({ name: "kisa.webm", mimeType: "video/webm", buffer: webm });
+    await p.locator(".feed-compose-video").waitFor({ timeout: 30000 }).catch(() => {});
+    check("video seçilince denetlenir, kapak ve süre görünür", (await p.locator(".feed-compose-video img").count()) === 1 && /^▶ 0:0[12]$/.test((await p.locator(".feed-compose-video .feed-video-dur").innerText().catch(() => "")).trim()), await p.locator(".feed-compose .feed-err").innerText().catch(() => ""));
+    await p.locator(".feed-compose textarea").fill("Kısa bir video"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 500);
+    check("videolu paylaşım yayımlanır (kapak ve ▶)", (await p.locator(".feed-post").count()) === 3 && (await p.locator(".feed-post").first().locator(".feed-video-cover .feed-video-play").count()) === 1);
+    await p.locator(".feed-post").first().locator(".feed-video-cover").tap();
+    await p.locator(".feed-post video.feed-video").waitFor({ timeout: 5000 }).catch(() => {});
+    check("dokununca video cihazdan (IndexedDB) oynatılır", /^blob:/.test((await p.locator(".feed-post video.feed-video").getAttribute("src").catch(() => "")) || ""));
     await p.locator(".feed-close").tap(); await W(p, 300);
     await p.locator(".leader-feed-all").tap(); await W(p, 300);
-    check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-tabs button[aria-selected=true]").innerText()).includes("Ana akış") && (await p.locator(".feed-post").count()) === 2);
+    check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-tabs button[aria-selected=true]").innerText()).includes("Ana akış") && (await p.locator(".feed-post").count()) === 3);
     check("Ana akışta paylaşım alanı yok (paylaşım yalnızca Akış sayfasında)", (await p.locator(".feed-compose").count()) === 0);
     await p.locator(".feed-mine-tab").tap(); await W(p, 300);
     check("Ana akıştan soldaki Akış düğmesiyle kendi sayfama dönülür", (await p.locator(".feed-me").count()) === 1 && (await p.locator(".feed-mine-tab").getAttribute("aria-selected")) === "true");

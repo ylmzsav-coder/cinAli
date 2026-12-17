@@ -3194,6 +3194,8 @@ button.feed-author-name { background: none; border: none; box-shadow: none; padd
   .portrait-page .feed-exit { padding: 5px 10px; font-size: 0.85rem; }
   .portrait-page .feed-kinds { grid-template-columns: repeat(2, 1fr); }
   .portrait-page .feed-follow-modal { width: 94vw; }
+  .portrait-page .feed-compose-bar { flex-wrap: wrap; gap: 6px; }
+  .portrait-page .feed-compose-bar > button:not(.primary) { padding: 6px 10px; font-size: 0.85rem; }
 }
 
 /* Fotoğrafı ayarla: 2:3 çerçeve, içinde yuvarlak profil resmi dairesi */
@@ -3213,3 +3215,12 @@ button.feed-author-name { background: none; border: none; box-shadow: none; padd
 .photo-crop-bar input[type=range] { flex: 1; max-width: 340px; }
 .photo-crop-rotate { padding: 6px 12px; font-weight: 700; }
 .photo-crop-hint { margin: 0 0 8px; padding: 0 14px; text-align: center; font-size: 0.8rem; opacity: 0.75; }
+
+/* Akış videoları: kapak resmi, oynat düğmesi, süre */
+.feed-video, .feed-video-cover { display: block; width: 100%; max-height: 70vh; border-radius: 12px; background: #000; }
+.feed-video-cover { position: relative; padding: 0; border: none; overflow: hidden; cursor: pointer; box-shadow: none; min-height: 0; }
+.feed-video-cover img { display: block; width: 100%; max-height: 70vh; object-fit: contain; }
+.feed-video-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; background: rgba(0,0,0,0.55); color: #fff; font-size: 1.8rem; display: flex; align-items: center; justify-content: center; border: 2px solid rgba(255,255,255,0.85); }
+.feed-video-dur { position: absolute; right: 8px; bottom: 8px; background: rgba(0,0,0,0.65); color: #fff; font-size: 0.8rem; font-weight: 700; padding: 1px 7px; border-radius: 6px; }
+.feed-video-missing { position: absolute; left: 8px; right: 8px; bottom: 36px; background: rgba(0,0,0,0.7); color: #fff; font-size: 0.85rem; padding: 4px; border-radius: 6px; text-align: center; }
+.feed-compose-video { position: relative; }

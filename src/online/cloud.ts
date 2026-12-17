@@ -2,7 +2,8 @@
  * Firebase bağlantısı.
  *
  * Yapılandırma derleme anında ortam değişkenlerinden gelir (.env):
- *   VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_APP_ID
+ *   VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_APP_ID,
+ *   VITE_FIREBASE_STORAGE_BUCKET (Akış videoları; ör. proje-adi.firebasestorage.app)
  * Yerel geliştirmede emülatör için: VITE_FIREBASE_EMULATOR=1 (proje "demo-cinali").
  * Hiçbiri yoksa CLOUD = false: çipler cihazda tutulur, çipli masalar botlarla cihazda oynanır.
  */
@@ -27,12 +28,13 @@ import { Functions, connectFunctionsEmulator, getFunctions, httpsCallable } from
 const env = import.meta.env;
 const EMULATOR = env.VITE_FIREBASE_EMULATOR === "1";
 const config = EMULATOR
-  ? { projectId: "demo-cinali", apiKey: "demo-key", authDomain: "demo-cinali.firebaseapp.com" }
+  ? { projectId: "demo-cinali", apiKey: "demo-key", authDomain: "demo-cinali.firebaseapp.com", storageBucket: "demo-cinali.appspot.com" }
   : {
       apiKey: env.VITE_FIREBASE_API_KEY as string | undefined,
       authDomain: env.VITE_FIREBASE_AUTH_DOMAIN as string | undefined,
       projectId: env.VITE_FIREBASE_PROJECT_ID as string | undefined,
       appId: env.VITE_FIREBASE_APP_ID as string | undefined,
+      storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET as string | undefined,
     };
 
 /** Sunucu (Firebase) kullanılabilir mi. */
@@ -62,6 +64,13 @@ export function firestore(): Firestore {
   init();
   return db;
 }
+
+/** Firebase uygulaması (Akış videoları için Storage modülü ayrı yüklenir: online/feedvideo.ts). */
+export function firebaseApp(): FirebaseApp {
+  init();
+  return app!;
+}
+export const STORAGE_EMULATOR = EMULATOR;
 
 let userPromise: Promise<User> | null = null;
 /** Oturum açar (ilk seferde anonim hesap oluşturur); kullanıcıyı döndürür. */

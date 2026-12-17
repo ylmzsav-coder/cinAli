@@ -18,6 +18,7 @@ import { Avatar, checkPhoto, loadPhoto } from "./Profile";
 import { gameLabel } from "./Friends";
 import { CLOUD, currentUser } from "../online/cloud";
 import { setPortraitPage } from "../display";
+import { formatDuration, type VideoDraft } from "../video";
 import type { FriendStatus } from "../online/social";
 import { tierName } from "./RateRing";
 
@@ -200,6 +201,23 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
   const [kind, setKind] = useState<PostKind>(draft?.kind ?? "text");
   const [text, setText] = useState("");
   const [image, setImage] = useState<string | undefined>(draft?.image);
+  // Kısa video: seçilince cihazda denetlenir (süre, boyut, kare kare uygunsuz içerik)
+  const [video, setVideo] = useState<VideoDraft | null>(null);
+  const [vCheck, setVCheck] = useState<string | null>(null);
+  const [upload, setUpload] = useState<number | null>(null);
+  const vRef = useRef<HTMLInputElement>(null);
+  const pickVideo = async (e: ChangeEvent<HTMLInputElement>) => {
+    const f = e.target.files?.[0];
+    e.target.value = "";
+    if (!f) return;
+    setErr(null);
+    setVCheck(t("videoChecking", { n: 0 }));
+    const { inspectVideo } = await import("../video");
+    const r = await inspectVideo(f, (i, n) => setVCheck(t("videoChecking", { n: Math.round((i / n) * 100) })));
+    setVCheck(null);
+    if (r.ok) { setVideo(r.draft); setImage(undefined); return; }
+    setErr(t(r.reason === "big" ? "videoTooBig" : r.reason === "long" ? "videoTooLong" : r.reason === "bad" ? "videoBad" : r.reason === "type" ? "videoType" : "videoFailed"));
+  };
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [checking, setChecking] = useState(false);
@@ -219,7 +237,7 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
       const img = await new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = small; });
       const v = await checkPhoto(img);
       setChecking(false);
-      if (v === "ok") { setImage(small); setErr(null); } else setErr(t(v === "bad" ? "photoInappropriate" : "photoCheckFailed"));
+      if (v === "ok") { setImage(small); setVideo(null); setErr(null); } else setErr(t(v === "bad" ? "photoInappropriate" : "photoCheckFailed"));
     } catch {
       setChecking(false);
       setErr(t("feedErrImage"));
@@ -227,12 +245,12 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
   };
 
   const submit = async () => {
-    const e = errText(checkText(text, MAX_POST_TEXT, !!image));
+    const e = errText(checkText(text, MAX_POST_TEXT, !!image || !!video));
     if (e) return setErr(e);
     setBusy(true);
     try {
-      await ctx.api.post(kind, ctx.me, text, image);
-      setText(""); setImage(undefined); setErr(null); setKind("text");
+      await ctx.api.post(kind, ctx.me, text, video ? { video } : { image }, (pct) => setUpload(pct));
+      setText(""); setImage(undefined); setVideo(null); setErr(null); setKind("text");
       ctx.reload();
     } catch (x) {
       setErr(failText(x));
@@ -258,17 +276,49 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
           <button type="button" className="feed-img-x" onClick={() => setImage(undefined)} aria-label={t("feedRemoveImage")}>✕</button>
         </div>
       )}
-      {kind === "moment" && !image && <p className="muted small feed-hint">{t("feedMomentHint")}</p>}
+      {video && (
+        <div className="feed-compose-img feed-compose-video">
+          <img src={video.poster} alt={t("feedVideo")} />
+          <span className="feed-video-dur">▶ {formatDuration(video.duration)}</span>
+          <button type="button" className="feed-img-x" onClick={() => setVideo(null)} aria-label={t("feedRemoveVideo")}>✕</button>
+        </div>
+      )}
+      {kind === "moment" && !image && !video && <p className="muted small feed-hint">{t("feedMomentHint")}</p>}
       {kind === "personal" && <p className="muted small feed-hint feed-rules">🔞 {t("feedPersonalRules")}</p>}
       {checking && <p className="muted small feed-hint">⏳ {t("photoChecking")}</p>}
+      {vCheck && <p className="muted small feed-hint feed-vcheck">⏳ {vCheck}</p>}
+      {busy && upload !== null && video && <p className="muted small feed-hint">⬆️ {t("videoUploading", { n: upload })}</p>}
       {err && <p className="feed-err">{err}</p>}
       <div className="feed-compose-bar">
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={pick} />
         <button type="button" onClick={() => fileRef.current?.click()}>🖼️ {t("feedAddImage")}</button>
+        <input ref={vRef} type="file" accept="video/mp4,video/webm,video/quicktime,video/*" hidden onChange={pickVideo} />
+        <button type="button" className="feed-add-video" disabled={!!vCheck || busy} onClick={() => vRef.current?.click()}>🎬 {t("feedAddVideo")}</button>
         <span className="feed-count muted small">{text.length}/{MAX_POST_TEXT}</span>
-        <button type="button" className="primary" disabled={busy || checking} onClick={submit}>📤 {t("feedShare")}</button>
+        <button type="button" className="primary" disabled={busy || checking || !!vCheck} onClick={submit}>📤 {t("feedShare")}</button>
       </div>
     </div>
+  );
+}
+
+/** Paylaşımdaki video: önce kapak resmi; dokununca adres alınıp oynatılır (önceden indirilmez). */
+function PostVideo({ p, ctx }: { p: FeedPost; ctx: Ctx }) {
+  const [src, setSrc] = useState<string | null>(null);
+  const [state, setState] = useState<"idle" | "loading" | "missing">("idle");
+  useEffect(() => () => { if (src?.startsWith("blob:")) URL.revokeObjectURL(src); }, [src]);
+  const play = async () => {
+    setState("loading");
+    const u = await ctx.api.videoUrl(p);
+    if (u) setSrc(u); else setState("missing");
+  };
+  if (src) return <video className="feed-video" src={src} poster={p.video!.poster} controls autoPlay playsInline preload="metadata" />;
+  return (
+    <button type="button" className="feed-video-cover" onClick={() => void play()} disabled={state === "loading"} aria-label={t("feedPlayVideo")}>
+      <img src={p.video!.poster} alt={t("feedVideo")} loading="lazy" />
+      <span className="feed-video-play" aria-hidden>{state === "loading" ? "⏳" : "▶"}</span>
+      <span className="feed-video-dur">{formatDuration(p.video!.duration)}</span>
+      {state === "missing" && <span className="feed-video-missing">{t("videoMissing")}</span>}
+    </button>
   );
 }
 
@@ -309,6 +359,7 @@ function PostCard({ p: initial, ctx }: { p: FeedPost; ctx: Ctx }) {
       {p.kind !== "text" && <div className="feed-kind-tag">{KIND_ICON[p.kind]} {t(p.kind === "duel" ? "feedKindDuel" : p.kind === "personal" ? "feedKindPersonal" : "feedKindMoment")}</div>}
       {p.text && <p className="feed-text">{p.text}</p>}
       {p.image && <img className="feed-img" src={p.image} alt={t("feedImage")} loading="lazy" />}
+      {p.video && <PostVideo p={p} ctx={ctx} />}
       <div className="feed-actions">
         <button type="button" className={p.liked ? "feed-liked" : ""} onClick={like}>👍 {t("feedLike")}{p.likes ? ` · ${p.likes}` : ""}</button>
         <button type="button" onClick={() => setOpen(!open)}>💬 {t("feedComment")}{count ? ` · ${count}` : ""}</button>

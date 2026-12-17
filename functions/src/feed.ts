@@ -23,6 +23,7 @@
  *    açık tuttuğu sürece akışta görünür; 3 farklı oyuncu şikâyet edince kaldırılır ve denetime düşer.
  */
 import { FieldValue, Timestamp, type DocumentReference } from "firebase-admin/firestore";
+import { getStorage } from "firebase-admin/storage";
 import { onCall } from "firebase-functions/v2/https";
 import { LANGS } from "../../src/game/lang";
 import { ratePercent } from "../../src/economy/tables";
@@ -147,6 +148,7 @@ export const feedList = onCall(async (req) => {
       author: authorOf(p, photos),
       text: (p.text as string) ?? "",
       image: (p.image as string | null) ?? undefined,
+      video: (p.video as { path: string; poster: string; duration: number } | null) ?? undefined,
       at: ms(p.at),
       likes: Number(p.likes ?? 0),
       liked: liked.exists,
@@ -218,7 +220,9 @@ export const feedPost = onCall(async (req) => {
   const rawImg = req.data?.image;
   const image = typeof rawImg === "string" && rawImg ? rawImg : null;
   if (image && (image.length > FEED_IMAGE_MAX || !/^data:image\/(jpeg|png);base64,[A-Za-z0-9+/=]+$/.test(image))) fail("badImage", {}, "invalid-argument");
-  if (!text && !image) fail("badRequest", {}, "invalid-argument");
+  const video = await checkVideo(uid, req.data?.video);
+  if (image && video) fail("badRequest", {}, "invalid-argument");
+  if (!text && !image && !video) fail("badRequest", {}, "invalid-argument");
   const fav = str(req.data?.favorite, 20);
   const user = await userOf(uid);
   const ip = req.rawRequest?.ip ?? null;
@@ -228,13 +232,41 @@ export const feedPost = onCall(async (req) => {
     await takeRate(t, uid, "post");
     const ref = posts().doc();
     t.create(ref, {
-      uid, name: (user.name as string) || "?", kind, text, image,
+      uid, name: (user.name as string) || "?", kind, text, image, video,
       rate: ratePercent(won, played), played, won, favorite: FAVORITES.includes(fav) ? fav : null,
       at: FieldValue.serverTimestamp(), hidden: false, reports: 0, likes: 0, comments: 0, ip,
     });
     return { ok: true, id: ref.id };
   });
 });
+
+// ---- Kısa video (Firebase Storage: feedVideos/{uid}/{ad}) ----
+export const VIDEO_MAX_BYTES = 20 * 1024 * 1024;
+export const VIDEO_MAX_SEC = 30;
+const VIDEO_POSTER_MAX = 80_000;
+
+/**
+ * Paylaşıma eklenen video: yol oyuncunun kendi klasöründe olmalı, dosya Storage'da bulunmalı
+ * (en çok 20 MB, video türü), süre en çok 30 sn, kapak resmi küçük bir JPEG. Uygunsuz içerik
+ * denetimi cihazda yapılır; şikâyet (3 kişi) paylaşımı gizler.
+ */
+async function checkVideo(uid: string, raw: unknown): Promise<{ path: string; poster: string; duration: number } | null> {
+  if (raw == null) return null;
+  const v = raw as Record<string, unknown>;
+  const path = str(v.path, 200), poster = typeof v.poster === "string" ? v.poster : "";
+  const duration = Number(v.duration);
+  const okPath = new RegExp(`^feedVideos/${uid.replace(/[^A-Za-z0-9_-]/g, "")}/[A-Za-z0-9_-]{4,40}\\.(mp4|webm|mov)$`).test(path);
+  const okPoster = poster.length <= VIDEO_POSTER_MAX && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(poster);
+  if (!okPath || !okPoster || !(duration > 0 && duration <= VIDEO_MAX_SEC + 0.5)) fail("badVideo", {}, "invalid-argument");
+  const [meta] = await getStorage().bucket().file(path).getMetadata().catch(() => [null]);
+  const size = Number(meta?.size ?? 0);
+  if (!meta || size <= 0 || size > VIDEO_MAX_BYTES || !String(meta.contentType ?? "").startsWith("video/")) fail("badVideo", {}, "invalid-argument");
+  return { path, poster, duration: Math.round(duration * 10) / 10 };
+}
+
+async function deleteVideoFile(path: string) {
+  await getStorage().bucket().file(path).delete({ ignoreNotFound: true }).catch(() => {});
+}
 
 /** Beğen / beğeniyi geri al. */
 export const feedLike = onCall(async (req) => {
@@ -289,6 +321,7 @@ export const feedDelete = onCall(async (req) => {
   if (!p) return { ok: true };
   if (p.uid !== uid && !(await isAdmin(uid, req))) fail("badRequest", {}, "permission-denied");
   await db.recursiveDelete(ref);
+  if (p.video?.path) await deleteVideoFile(p.video.path as string);
   return { ok: true };
 });
 
@@ -340,6 +373,8 @@ export const feedReport = onCall(async (req) => {
 export async function deleteFeedOf(uid: string) {
   const mine = await posts().where("uid", "==", uid).get();
   for (const d of mine.docs) await db.recursiveDelete(d.ref);
+  // Oyuncunun bütün videoları (paylaşıma bağlanamamış yüklemeler de)
+  await getStorage().bucket().deleteFiles({ prefix: `feedVideos/${uid}/` }).catch(() => {});
   const cs = await db.collectionGroup("comments").where("uid", "==", uid).get().catch(() => null);
   for (const c of cs?.docs ?? []) {
     if (c.ref.parent.parent?.parent.id !== "feedPosts") continue;

@@ -1,9 +1,9 @@
 name: Firebase'e yayınla
 
-# Web sürümü (Hosting), sunucu fonksiyonları (Functions) ve güvenlik kuralları (Firestore).
+# Web sürümü (Hosting), sunucu fonksiyonları (Functions) ve güvenlik kuralları (Firestore, Storage).
 # Çalışması için depoda şunlar tanımlı olmalı (Settings > Secrets and variables > Actions):
 #   Secret:    FIREBASE_SERVICE_ACCOUNT  (Firebase hizmet hesabı JSON anahtarı)
-#   Variables: VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_APP_ID
+#   Variables: VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_APP_ID, VITE_FIREBASE_STORAGE_BUCKET (Akış videoları)
 # Tanımlı değilse iş atlanır (hata vermez).
 
 on:
@@ -49,13 +49,17 @@ jobs:
           VITE_FIREBASE_AUTH_DOMAIN: ${{ vars.VITE_FIREBASE_AUTH_DOMAIN }}
           VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
+          VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
       - name: Yayınla
         if: env.HAS_FIREBASE == 'true'
         env:
           SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
+          BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
         run: |
           printf '%s' "$SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
-          npx firebase deploy --project "$PROJECT_ID" --only hosting,functions,firestore --non-interactive --force
+          # Storage kuralları yalnızca Storage açıldıysa (değişken tanımlıysa) yayınlanır
+          ONLY="hosting,functions,firestore"; [ -n "$BUCKET" ] && ONLY="$ONLY,storage"
+          npx firebase deploy --project "$PROJECT_ID" --only "$ONLY" --non-interactive --force
           rm -f "$RUNNER_TEMP/sa.json"

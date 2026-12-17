@@ -8,8 +8,25 @@ export const cloudFeed: FeedApi = {
     const uid = scope.kind === "player" ? scope.uid : scope.kind === "mine" ? (await currentUser()).uid : undefined;
     return call<FeedPage>("feedList", { uid, before });
   },
-  async post(kind, author, text, image) {
-    await call("feedPost", { kind, text, image, favorite: author.favorite, uiLang: uiLang() });
+  async post(kind, author, text, media, onUpload) {
+    const v = media?.video;
+    if (!v) {
+      await call("feedPost", { kind, text, image: media?.image, favorite: author.favorite, uiLang: uiLang() });
+      return;
+    }
+    // Video önce Storage'a yüklenir; paylaşım kaydedilemezse yüklenen dosya silinir
+    const fv = await import("./feedvideo");
+    const path = await fv.uploadVideo((await currentUser()).uid, v.file, v.type, onUpload);
+    try {
+      await call("feedPost", { kind, text, video: { path, poster: v.poster, duration: v.duration }, favorite: author.favorite, uiLang: uiLang() });
+    } catch (e) {
+      await fv.removeVideo(path);
+      throw e;
+    }
+  },
+  async videoUrl(p) {
+    if (!p.video?.path) return null;
+    try { return await (await import("./feedvideo")).videoUrl(p.video.path); } catch { return null; }
   },
   async like(id, on) { await call("feedLike", { id, on }); },
   async comment(id, _author, text) { await call("feedComment", { id, text, uiLang: uiLang() }); },

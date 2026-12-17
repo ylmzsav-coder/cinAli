@@ -9,6 +9,7 @@ import { containsLink, containsProfanity } from "../functions/src/profanity";
 import { containsAdult } from "../functions/src/adult";
 import { loadDuelStats, loadStats, myRate } from "./stats";
 import { t } from "./i18n";
+import { deleteLocalVideo, pruneLocalVideos, putLocalVideo, type VideoDraft } from "./video";
 
 export type PostKind = "text" | "duel" | "moment" | "personal";
 
@@ -25,6 +26,19 @@ export interface FeedAuthor {
   favorite: string | null;
 }
 
+export interface FeedVideo {
+  poster: string;
+  duration: number;
+  /** Sunucudaki dosya (Firebase Storage); yoksa video bu cihazdadır. */
+  path?: string;
+}
+
+/** Paylaşıma eklenen resim ya da video (ikisi birden olmaz). */
+export interface FeedMedia {
+  image?: string;
+  video?: VideoDraft;
+}
+
 export interface FeedComment {
   id: string;
   author: FeedAuthor;
@@ -39,6 +53,8 @@ export interface FeedPost {
   text: string;
   /** Oyun anının ekran görüntüsü ya da eklenen resim (küçültülmüş JPEG). */
   image?: string;
+  /** Kısa video (en çok 30 sn): kapak resmi ve süre; sunucuda dosya yolu, cihazda IndexedDB'de. */
+  video?: FeedVideo;
   at: number;
   likes: number;
   liked: boolean;
@@ -71,6 +87,7 @@ function saveFeed(list: FeedPost[]): boolean {
   while (l.length) {
     try {
       localStorage.setItem(KEY, JSON.stringify(l));
+      if (list.length > l.length || list.some((p) => p.video)) void pruneLocalVideos(new Set(l.filter((p) => p.video).map((p) => p.id)));
       window.dispatchEvent(new CustomEvent(FEED_EVENT));
       return true;
     } catch {
@@ -128,13 +145,14 @@ export function checkText(text: string, max: number, allowEmpty = false): CheckR
 
 const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 
-export function addPost(kind: PostKind, author: FeedAuthor, text: string, image?: string): FeedPost | null {
-  const post: FeedPost = { id: newId(), kind, author, text: text.trim(), image, at: Date.now(), likes: 0, liked: false, comments: [] };
+export function addPost(kind: PostKind, author: FeedAuthor, text: string, image?: string, video?: FeedVideo, id = newId()): FeedPost | null {
+  const post: FeedPost = { id, kind, author, text: text.trim(), image, video, at: Date.now(), likes: 0, liked: false, comments: [] };
   return saveFeed([post, ...loadFeed()]) ? post : null;
 }
 
 export function deletePost(id: string) {
   saveFeed(loadFeed().filter((p) => p.id !== id));
+  void deleteLocalVideo(id);
 }
 
 export function toggleLike(id: string) {
@@ -194,7 +212,9 @@ export type FollowKind = "followers" | "following";
 
 export interface FeedApi {
   list(scope: FeedScope, before?: number): Promise<FeedPage>;
-  post(kind: PostKind, author: FeedAuthor, text: string, image?: string): Promise<void>;
+  post(kind: PostKind, author: FeedAuthor, text: string, media?: FeedMedia, onUpload?: (pct: number) => void): Promise<void>;
+  /** Videonun oynatılabilir adresi (cihazda blob, sunucuda indirme adresi); yoksa null. */
+  videoUrl(p: FeedPost): Promise<string | null>;
   like(id: string, on: boolean): Promise<void>;
   comment(id: string, author: FeedAuthor, text: string): Promise<void>;
   remove(id: string): Promise<void>;
@@ -211,8 +231,20 @@ export const localFeed: FeedApi = {
     const list = scope.kind === "player" ? all.filter((p) => p.author.uid === scope.uid) : scope.kind === "mine" ? all.filter((p) => !p.author.uid) : all;
     return { list, more: false, next: 0 };
   },
-  async post(kind, author, text, image) {
-    if (!addPost(kind, author, text, image)) throw new Error("full");
+  async post(kind, author, text, media) {
+    const v = media?.video;
+    if (v) {
+      const id = newId();
+      try { await putLocalVideo(id, v.file); } catch { throw new Error("full"); }
+      if (!addPost(kind, author, text, undefined, { poster: v.poster, duration: v.duration }, id)) { void deleteLocalVideo(id); throw new Error("full"); }
+      return;
+    }
+    if (!addPost(kind, author, text, media?.image)) throw new Error("full");
+  },
+  async videoUrl(p) {
+    const { getLocalVideo } = await import("./video");
+    const b = await getLocalVideo(p.id);
+    return b ? URL.createObjectURL(b) : null;
   },
   async like(id, on) {
     const p = loadFeed().find((x) => x.id === id);
