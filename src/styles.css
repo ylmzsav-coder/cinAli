@@ -3244,3 +3244,10 @@ button.feed-author-name { background: none; border: none; box-shadow: none; padd
 .feed-hero-brand { font-weight: 900; font-size: 1.45rem; letter-spacing: 0.08em; color: #f8c537;
   text-shadow: 0 2px 0 #7a4f00, 0 3px 8px rgba(0,0,0,0.45); }
 .feed-hero-title { margin-top: 4px; font-weight: 800; font-size: 0.95rem; letter-spacing: 0.12em; color: #fff; opacity: 0.95; }
+
+/* Akış: kendi kartımın üstünde tek satır renkli logo (WORD UZAY taşları + altın OKEY), karta sığacak büyüklükte */
+.feed-me-brand { display: flex; justify-content: center; margin: 0 0 10px; container-type: inline-size; }
+.brand-line { flex-direction: row; align-items: center; gap: 1.6cqi; }
+.brand-line .brand-word { gap: 0.9cqi; }
+.brand-line .brand-tile { --s: min(7.4cqi, 40px); border-radius: 5px; box-shadow: 0 2px 0 var(--tile-shadow), 0 3px 6px rgba(0,0,0,0.35); }
+.brand-line .brand-sub { font-size: min(9cqi, 48px); margin: 0 0 0 0.5cqi; letter-spacing: 0.04em; }

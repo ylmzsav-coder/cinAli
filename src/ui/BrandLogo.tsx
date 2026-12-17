@@ -43,6 +43,21 @@ export function BrandLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   );
 }
 
+/** Tek satırlık logo: renkli taşlarda "WORD UZAY", yanında altın sarısı "OKEY" (Akış'taki kendi kartım). */
+export function BrandLine() {
+  return (
+    <div className="brand brand-line" role="img" aria-label={BRAND}>
+      <div className="brand-word">
+        {LETTERS.map(([l, c], i) => <span key={i} className="brand-tile" style={{ color: c }}>{l}</span>)}
+      </div>
+      <div className="brand-word">
+        {UZAY.map(([l, c], i) => <span key={i} className="brand-tile" style={{ color: c }}>{l}</span>)}
+      </div>
+      <div className="brand-sub">OKEY</div>
+    </div>
+  );
+}
+
 /** Word 101 simgesi: logodaki kırmızı W, küçük okey taşında (eski düello kılıçlarının yerine). */
 export function W101Icon() {
   return <span className="brand-tile w101-ico" style={{ color: "#c62828" }} aria-hidden="true">W</span>;

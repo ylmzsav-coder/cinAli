@@ -408,6 +408,7 @@ for (const tb of TABLES) {
     // Akış: ana ekranda yan yana Akış (Paylaşımlarım) ve Ana akış; yazı paylaşılır, küfürlü yazı paylaşılmaz, yorum yapılır
     await p.locator(".leader-feed-mine").tap(); await W(p, 300);
     check("Akış düğmesi Paylaşımlarım'ı açar", (await p.locator(".feed-me").count()) === 1);
+    check("kendi kartımda ad yerine renkli WORD UZAY OKEY logosu (karta sığar)", (await p.locator(".feed-me .feed-me-name").count()) === 0 && (await p.locator(".feed-me .brand-line .brand-tile").count()) === 8 && await p.evaluate(() => { const c = document.querySelector(".feed-me").getBoundingClientRect(), l = document.querySelector(".brand-line").getBoundingClientRect(); return l.left >= c.left && l.right <= c.right; }));
     check("çevrimdışıyken de Takipçiler / Takip görünür (0 / 0)", /^0\s*Takipçiler\s*0\s*Takip$/.test((await p.locator(".feed-followers").innerText()).trim()));
     await p.locator(".feed-follow-followers").tap();
     await p.locator(".feed-follow-modal .feed-empty").waitFor({ timeout: 5000 }).catch(() => {});

@@ -20,6 +20,7 @@ import { gameLabel } from "./Friends";
 import { CLOUD, currentUser } from "../online/cloud";
 import { setPortraitPage } from "../display";
 import { VideoTrim } from "./VideoTrim";
+import { BrandLine } from "./BrandLogo";
 import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "../economy/tables";
 import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type VideoDraft } from "../video";
 import type { FriendStatus } from "../online/social";
@@ -158,7 +159,8 @@ function MeHeader({ me, ctx, followers }: { me: FeedAuthor; ctx: Ctx; followers?
   return (
     <div className="feed-me">
       {/* Ad en üstte, fotoğraf ve bilgiler altında */}
-      <div className="feed-me-name">{me.name}</div>
+      {/* Kendi kartımın çatısı: adım yerine oyunun renkli logosu */}
+      <div className="feed-me-brand"><BrandLine /></div>
       <div className="feed-me-body">
       <CardPhoto name={me.name} photo={me.photo} rate={me.rate} />
       <div className="feed-me-info">
