@@ -421,7 +421,7 @@ for (const tb of TABLES) {
       if (png && process.env.PROFILE_CARD_OUT) require("fs").writeFileSync(process.env.PROFILE_CARD_OUT, png);
       await p.locator(".feed-note").waitFor({ timeout: 3000 }).catch(() => {});
       const noted = await p.locator(".feed-note").count();
-      check("Profilini paylaş düğmesi tam genişlik; kart resmi oluşur (1080×1350 PNG) ve bilgi notu çıkar", (await sp.count()) === 1 && full && !!png && png.readUInt32BE(16) === 1080 && png.readUInt32BE(20) === 1350 && noted === 1, d ? d.suggestedFilename() : "indirme yok");
+      check("Profilini paylaş düğmesi tam genişlik; kart resmi oluşur (1080×1460 PNG) ve bilgi notu çıkar", (await sp.count()) === 1 && full && !!png && png.readUInt32BE(16) === 1080 && png.readUInt32BE(20) === 1460 && noted === 1, d ? d.suggestedFilename() : "indirme yok");
       if (noted) await p.locator(".feed-note button.primary").tap();
       await W(p, 200);
     }
