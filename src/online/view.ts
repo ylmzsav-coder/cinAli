@@ -32,6 +32,10 @@ export interface SeatInfo {
   auto?: number;
   /** Arka arkaya süre dolumuyla otomatik oynanan sıra sayısı (elle hamlede sıfırlanır). */
   autoStreak?: number;
+  /** Bekleyen oyunda süresi dolup yerine bilgisayar geçen oyuncunun hesabı (Bitenler listesi için). */
+  was?: string;
+  /** Süre dolmadan masadan kalktı (yenilgiyi kabul). */
+  left?: boolean;
 }
 
 export interface PublicView extends Omit<GameState, "players" | "deck"> {

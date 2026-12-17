@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { errorText, t } from "../i18n";
 import { call } from "../online/cloud";
-import { type AsyncGame, asyncGames } from "../online/social";
-import { gameOf, tableById } from "../economy/tables";
+import { type AsyncDone, type AsyncGame, asyncGames } from "../online/social";
+import { type GameRequestGame, gameOf, tableById } from "../economy/tables";
 import { gameLabel } from "./Friends";
 import { shortLeft } from "./timeLeft";
 
@@ -10,12 +10,14 @@ import { shortLeft } from "./timeLeft";
  * Profilim → Aktif oyunlarım: arkadaşla bekleyen oyunlar (hamle 36 saat).
  * "Sıra sende" olanlar üstte; dokununca masaya dönülür. Kabul edilmemiş davetten vazgeçilebilir.
  */
-export function AsyncGamesModal({ onClose, onOpen }: { onClose: () => void; onOpen: (tableId: string) => void }) {
+export function AsyncGamesModal({ onClose, onOpen, onRematch }: { onClose: () => void; onOpen: (tableId: string) => void; onRematch?: (uid: string, name: string, game: GameRequestGame) => void }) {
+  const [tab, setTab] = useState<"active" | "done">("active");
   const [list, setList] = useState<AsyncGame[] | null>(null);
+  const [done, setDone] = useState<AsyncDone[]>([]);
   const [max, setMax] = useState(10);
   const [err, setErr] = useState<string | null>(null);
   const [now, setNow] = useState(() => Date.now());
-  const load = () => void asyncGames().then((r) => { setList(r.list); setMax(r.max); }, (e) => setErr(errorText(e)));
+  const load = () => void asyncGames().then((r) => { setList(r.list); setDone(r.done ?? []); setMax(r.max); }, (e) => setErr(errorText(e)));
   useEffect(() => {
     load();
     const iv = setInterval(() => setNow(Date.now()), 30_000);
@@ -30,8 +32,41 @@ export function AsyncGamesModal({ onClose, onOpen }: { onClose: () => void; onOp
       <div className="modal async-games-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("asyncGamesTitle")}>
         <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
         <h3>{t("asyncGamesTitle")}</h3>
+        <div className="async-tabs" role="tablist">
+          <button type="button" role="tab" aria-selected={tab === "active"} className={`async-tab-active ${tab === "active" ? "primary" : ""}`} onClick={() => setTab("active")}>
+            {t("asyncTabActive")}{list?.length ? ` · ${list.length}` : ""}
+          </button>
+          <button type="button" role="tab" aria-selected={tab === "done"} className={`async-tab-done ${tab === "done" ? "primary" : ""}`} onClick={() => setTab("done")}>
+            {t("asyncTabDone")}{done.length ? ` · ${done.length}` : ""}
+          </button>
+        </div>
         {err && <p className="toast error-toast">{err}</p>}
-        {list === null ? (
+        {tab === "done" ? (
+          list === null ? <p className="muted">{t("connecting")}</p>
+          : done.length === 0 ? <p className="muted async-empty">{t("asyncDoneEmpty")}</p>
+          : (
+            <div className="async-list">
+              {done.map((g) => {
+                const game = gameOf(tableById(g.type));
+                return (
+                  <div key={g.id} className={`async-row done ${g.result}`}>
+                    <div className="async-open">
+                      <span className="async-game">{gameLabel(game)}</span>
+                      <span className="async-opp">{g.opponent ?? "—"} · {new Date(g.at).toLocaleDateString()}</span>
+                      <span className="async-state">
+                        <b className={`async-result ${g.result}`}>{t(g.result === "won" ? "asyncWon" : g.result === "lost" ? "asyncLost" : "asyncDraw")}</b>
+                        {g.reason && <small>{t(`asyncReason_${g.reason}` as "asyncReason_timeout")}</small>}
+                      </span>
+                    </div>
+                    {onRematch && g.oppUid && (
+                      <button type="button" className="small-btn primary async-rematch" onClick={() => { onClose(); onRematch(g.oppUid!, g.opponent ?? "?", game); }}>{t("asyncRematch")}</button>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )
+        ) : list === null ? (
           <p className="muted">{t("connecting")}</p>
         ) : list.length === 0 ? (
           <p className="muted async-empty">{t("asyncGamesEmpty")}</p>

@@ -69,6 +69,15 @@ const lateSeat = t.seats.find((x) => x.name === other.name);
 check("süre dolunca geç kalanın yerine bilgisayar", r.forfeit === true && lateSeat.bot === true && !lateSeat.uid && !t.uids.includes(other.uid), JSON.stringify(r));
 check("geç kalanın listesinden oyun düşer, kalanınkinde rakip bilgisayar", (await other.call("asyncGames", {})).list.length === 0 && (await turn.call("asyncGames", {})).list[0]?.oppBot === true);
 check("geç kalan kaybetmiş sayılır (oynanan oyun +1)", Number((await raw(`users/${other.uid}`)).gamesPlayed?.integerValue ?? 0) === 1);
+{
+  const d = (await other.call("asyncGames", {})).done ?? [];
+  check("Bitenler: geç kalanda kaybetti (süre doldu), rakip adı ve hesabı", d.length === 1 && d[0].result === "lost" && d[0].reason === "timeout" && d[0].opponent === turn.name && d[0].oppUid === turn.uid, JSON.stringify(d));
+  check("Bitenler: oyun sürerken kalanın listesi boş", ((await turn.call("asyncGames", {})).done ?? []).length === 0);
+  // Kalan oyuncu bilgisayara karşı oyunu bitirir: Bitenler'e "rakip süresinde oynamadı" ile düşer
+  await turn.call("testRunTimeouts", { tableId: res.tableId });
+  const e = (await turn.call("asyncGames", {}));
+  check("Bitenler: oyun bitince kalanın listesinde (rakibin süresi doldu), aktiflerden düşer", e.list.length === 0 && e.done.length === 1 && e.done[0].reason === "oppTimeout" && e.done[0].oppUid === other.uid && ["won", "lost", "draw"].includes(e.done[0].result), JSON.stringify(e.done));
+}
 check("A'nın canlı masası hâlâ yerinde", (await raw(`users/${A.uid}`)).activeTable?.stringValue === live.tableId);
 
 // En çok 10 bekleyen oyun

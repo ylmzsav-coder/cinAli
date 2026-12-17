@@ -70,6 +70,20 @@ const tableRef = (id: string) => db.collection("tables").doc(id);
 const stateRef = (id: string) => tableRef(id).collection("server").doc("state");
 const handRef = (id: string, uid: string) => tableRef(id).collection("hands").doc(uid);
 const userRef = (uid: string) => db.collection("users").doc(uid);
+/** Profilim → Aktif oyunlarım → Bitenler: biten bekleyen oyunun oyuncu başına kaydı. */
+const asyncDoneRef = (uid: string, id: string) => userRef(uid).collection("asyncDone").doc(id);
+const ASYNC_DONE_MAX = 30;
+type AsyncResult = "won" | "lost" | "draw";
+/** Biten bekleyen oyunu oyuncunun Bitenler listesine yazar (reason: süre doldu / masadan kalktı). */
+function recordAsyncDone(t: Transaction, uid: string, id: string, table: TableDoc, seat: number, result: AsyncResult, reason: "timeout" | "left" | "oppTimeout" | "oppLeft" | null, payout = 0) {
+  const opp = table.seats.find((_, i) => i !== seat);
+  t.set(asyncDoneRef(uid, id), {
+    type: table.type,
+    opponent: opp?.name ?? null,
+    oppUid: opp?.uid ?? opp?.was ?? null,
+    result, reason, payout, at: Date.now(),
+  });
+}
 
 /** Masa ayarı (sürmekte olan eski masa türleri dahil). */
 function configFor(type: unknown): TableConfig {
@@ -192,6 +206,11 @@ async function persist(t: Transaction, id: string, table: TableDoc, state: GameS
         ...(outcome ? { gamesPlayed: FieldValue.increment(1), ...(outcome === "won" ? { gamesWon: FieldValue.increment(1) } : {}) } : {}),
         ...(won > 0 ? { chipsWon: FieldValue.increment(won) } : {}),
       }, { merge: true });
+      if (table.async && seat >= 0) {
+        const opp = table.seats.find((_, i) => i !== seat);
+        const result: AsyncResult = G.noWinner(state) ? "draw" : outcome ?? ((next.payouts?.[uid] ?? 0) > cfg.entry ? "won" : "lost");
+        recordAsyncDone(t, uid, id, table, seat, result, opp?.was ? (opp.left ? "oppLeft" : "oppTimeout") : null, next.payouts?.[uid] ?? 0);
+      }
     }
   }
   next.view = JSON.stringify(G.view(state, next.seats));
@@ -285,7 +304,15 @@ export const asyncGames = onCall(async (req) => {
     };
   });
   list.sort((a, b) => Number(b.myTurn) - Number(a.myTurn) || Number(a.status === "waiting") - Number(b.status === "waiting") || (a.deadline ?? Infinity) - (b.deadline ?? Infinity));
-  return { list, max: ASYNC_MAX };
+  // Bitenler: en yeni 30 oyun (fazlası silinir)
+  const doneSnap = await userRef(uid).collection("asyncDone").orderBy("at", "desc").limit(ASYNC_DONE_MAX + 10).get();
+  const extra = doneSnap.docs.slice(ASYNC_DONE_MAX);
+  if (extra.length) { const b = db.batch(); extra.forEach((d) => b.delete(d.ref)); await b.commit().catch(() => {}); }
+  const done = doneSnap.docs.slice(0, ASYNC_DONE_MAX).map((d) => {
+    const x = d.data();
+    return { id: d.id, type: x.type as string, opponent: (x.opponent as string) ?? null, oppUid: (x.oppUid as string) ?? null, result: x.result as AsyncResult, reason: (x.reason as string) ?? null, payout: Number(x.payout ?? 0), at: Number(x.at ?? 0) };
+  });
+  return { list, done, max: ASYNC_MAX };
 });
 
 /** Arkadaşlarla oynamak için özel masa kurar; giriş ücretini alır, davet kodu döndürür. */
@@ -507,8 +534,9 @@ export const claimTimeout = onCall(async (req) => {
     if (table.async && late?.uid && !late.bot) {
       const uids = table.uids.filter((u) => u !== late.uid);
       const others = await walletsOf(t, uids);
-      const seats = table.seats.map((x, i) => (i === seatNo ? { uid: null, name: x.name, bot: true } : x));
+      const seats = table.seats.map((x, i) => (i === seatNo ? { uid: null, name: x.name, bot: true, was: late.uid! } : x));
       if (G.rated) t.set(userRef(late.uid), { gamesPlayed: FieldValue.increment(1) }, { merge: true });
+      recordAsyncDone(t, late.uid, id, table, seatNo, "lost", "timeout");
       if (!uids.length) {
         t.set(tableRef(id), { ...table, seats, uids, status: "abandoned", deadline: null, turnUid: null, version: table.version + 1 });
         return { ok: true, forfeit: true };
@@ -600,7 +628,8 @@ export const leaveTable = onCall(async (req) => {
     const others = table.status === "playing" ? await walletsOf(t, uids) : new Map<string, WalletDoc>();
     if (!table.async) t.set(userRef(uid), { activeTable: null }, { merge: true });
     if (seat < 0) return { ok: true };
-    const seats = table.seats.map((s, i) => (i === seat ? { uid: null, name: s.name, bot: true } : s));
+    const seats = table.seats.map((s, i) => (i === seat ? { uid: null, name: s.name, bot: true, ...(table.async ? { was: uid, left: true } : {}) } : s));
+    if (table.async && table.status === "playing" && state && !gameFor(configFor(table.type)).over(state)) recordAsyncDone(t, uid, id, table, seat, "lost", "left");
     // Oyun sürerken masadan kalkan oyuncu yenilmiş sayılır (başarı oranına işlenir)
     if (table.status === "playing" && state && gameFor(configFor(table.type)).rated && !gameFor(configFor(table.type)).over(state)) t.set(userRef(uid), { gamesPlayed: FieldValue.increment(1) }, { merge: true });
     if (table.status === "waiting") {

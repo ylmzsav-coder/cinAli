@@ -143,6 +143,8 @@ async function player(browser, name, photo) {
   await A.locator(".profile-async").tap();
   check("A: Aktif oyunlarım: Word 101, Davet bekleniyor", await until(async () => /Word 101[\s\S]*Davet bekleniyor/.test(await A.locator(".async-list").innerText())));
   await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/async-list.png` : "/dev/null" }).catch(() => {});
+  await A.locator(".async-tab-done").tap();
+  check("A: Bitenler sekmesi (henüz boş)", await until(async () => (await A.locator(".async-tab-done.primary").count()) === 1 && /Henüz biten/.test(await A.locator(".async-empty").innerText())));
 
   check("tarayıcı hatası yok", !A.errors.length && !B.errors.length, [...A.errors, ...B.errors].join(" | "));
   console.log(ok ? "HEPSİ GEÇTİ" : "HATA VAR");

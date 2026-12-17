@@ -3310,3 +3310,10 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 /* Oyun isteği / Aktif oyunlarım: oyun simgeleri (renkli ABC, Dünya, kırmızı güneş) */
 .game-ico { width: 1.35em; height: 1.35em; vertical-align: -0.28em; margin-right: 0.15em; }
 .game-abc { display: inline-flex; padding: 0 0.18em; margin-right: 0.15em; border-radius: 0.25em; background: #fff8e1; box-shadow: 0 0 0 1.5px rgba(0,0,0,0.25); font-weight: 900; font-size: 0.85em; letter-spacing: 0.02em; vertical-align: 0.05em; }
+.async-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 6px 0 4px; }
+.async-tabs button { padding: 7px 10px; font-weight: 800; }
+.async-row.done .async-open { cursor: default; }
+.async-result.won { color: #8bd36a; }
+.async-result.lost { color: #ff7a6e; }
+.async-result.draw { color: #ffd54f; }
+.async-rematch { white-space: nowrap; }

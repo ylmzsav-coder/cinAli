@@ -30,7 +30,9 @@ export interface TableInvite {
 }
 /** Profilim → Aktif oyunlarım: arkadaşla bekleyen (hamle 36 saat) oyunlar. */
 export interface AsyncGame { id: string; type: string; status: "waiting" | "playing"; opponent: string | null; oppBot: boolean; myTurn: boolean; deadline: number | null; host: boolean; code: string | null }
-export const asyncGames = () => call<{ list: AsyncGame[]; max: number }>("asyncGames");
+/** Bitenler: biten bekleyen oyun (reason: timeout = süren doldu, left = masadan kalktın, oppTimeout / oppLeft = rakip). */
+export interface AsyncDone { id: string; type: string; opponent: string | null; oppUid: string | null; result: "won" | "lost" | "draw"; reason: "timeout" | "left" | "oppTimeout" | "oppLeft" | null; payout: number; at: number }
+export const asyncGames = () => call<{ list: AsyncGame[]; done?: AsyncDone[]; max: number }>("asyncGames");
 /** "… seni takip etmeye başladı" bildirimi. */
 export interface FollowNotice { id: string; kind: string; uid: string; name: string; photo: string | null; rate: number; played: number; won: number; at: number }
 export const friendsStatus = () => call<{ myRate?: number; friends: FriendStatus[]; requests: FriendRequest[]; invites: TableInvite[]; notices?: FollowNotice[]; asyncTurns?: number }>("friendsStatus");

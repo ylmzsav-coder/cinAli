@@ -282,7 +282,8 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
   const [asyncOpen, setAsyncOpen] = useState(false);
   return (
     <div className="modal-bg" onClick={onClose}>
-      {asyncOpen && onAsyncGame && <AsyncGamesModal onClose={() => setAsyncOpen(false)} onOpen={(id) => { onClose(); onAsyncGame(id); }} />}
+      {asyncOpen && onAsyncGame && <AsyncGamesModal onClose={() => setAsyncOpen(false)} onOpen={(id) => { onClose(); onAsyncGame(id); }}
+        onRematch={onFriendGame && ((uid, nm, g) => { onClose(); onFriendGame({ uid, name: nm, online: false, tableStatus: null }, g, true); })} />}
       <div ref={fitRef} className={`modal profile-modal${tab === "detail" || tab === "settings" ? " profile-detail" : ""}`} onClick={(e) => e.stopPropagation()}>
         <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
         <div className="profile-banner">
