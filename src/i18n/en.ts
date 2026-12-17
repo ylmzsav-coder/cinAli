@@ -1058,7 +1058,7 @@ const en: Messages = {
   photoApply: "Apply",
   photoRotate: "Rotate",
   photoZoom: "Zoom",
-  photoAdjustHint: "Drag the photo with your finger; zoom with two fingers or the slider. The circle shows what round profile pictures display.",
+  photoAdjustHint: "Drag the photo with your finger; zoom in or out with two fingers or the slider. The circle shows what round profile pictures display.",
   photoInappropriate: "This photo may contain inappropriate content and can't be used. Choose another photo.",
   photoCheckFailed: "The photo couldn't be checked. Check your connection and try again.",
 };

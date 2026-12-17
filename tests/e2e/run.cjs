@@ -773,21 +773,23 @@ for (const tb of TABLES) {
       await h.locator(".hub-rate").tap(); await W(h, 400);
       await h.locator(".photo-edit-btn").tap(); await W(h, 300);
       const items = await h.locator(".photo-sheet-item").allInnerTexts();
-      const png = Buffer.from(await h.evaluate(() => { const c = document.createElement("canvas"); c.width = 400; c.height = 300; const x = c.getContext("2d"); x.fillStyle = "#c00"; x.fillRect(0, 0, 400, 300); return c.toDataURL("image/png").split(",")[1]; }), "base64");
+      const png = Buffer.from(await h.evaluate(() => { const c = document.createElement("canvas"); c.width = 300; c.height = 450; const x = c.getContext("2d"); x.fillStyle = "#c00"; x.fillRect(0, 0, 300, 450); return c.toDataURL("image/png").split(",")[1]; }), "base64");
       await h.locator(".photo-sheet-item input:not([capture])").setInputFiles({ name: "ben.png", mimeType: "image/png", buffer: png }); await W(h, 800);
       // Önce "Fotoğrafı ayarla": 2:3 çerçeve; sürükle, yakınlaştır, Uygula
       const crop = h.locator(".photo-crop-frame");
       const cb = await crop.boundingBox().catch(() => null);
       check("fotoğraf yüklenmeden önce Fotoğrafı ayarla ekranı açılır (2:3 çerçeve, daire)", !!cb && Math.abs(cb.height / cb.width - 1.5) < 0.05 && (await h.locator(".photo-crop-circle").count()) === 1, JSON.stringify(cb));
       if (cb) {
-        await h.locator(".photo-crop-bar input[type=range]").fill("2"); await W(h, 100);
-        await h.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2); await h.mouse.down(); await h.mouse.move(cb.x + cb.width / 2 + 40, cb.y + cb.height / 2, { steps: 5 }); await h.mouse.up();
+        // Çerçeveyle aynı oranda (dik) fotoğraf da küçültülüp aşağı kaydırılabilir (yüz daireye sığsın)
+        await h.locator(".photo-crop-bar input[type=range]").fill("0.5"); await W(h, 100);
+        await h.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2); await h.mouse.down(); await h.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2 + cb.height / 8, { steps: 5 }); await h.mouse.up();
       }
       await h.locator(".photo-crop-apply").tap();
       await h.waitForFunction(() => !!localStorage.getItem("wordokey.avatarUpload"), null, { timeout: 30000 }).catch(() => {});
       await W(h, 400);
-      const up = await h.evaluate(async () => { const a = document.querySelector(".profile-banner .avatar"); const v = localStorage.getItem("wordokey.avatarUpload") || ""; const i = new Image(); i.src = v; await i.decode().catch(() => {}); return { photo: a.classList.contains("avatar-photo"), jpeg: v.startsWith("data:image/jpeg"), sheet: !!document.querySelector(".photo-sheet"), w: i.naturalWidth, h: i.naturalHeight }; });
+      const up = await h.evaluate(async () => { const a = document.querySelector(".profile-banner .avatar"); const v = localStorage.getItem("wordokey.avatarUpload") || ""; const i = new Image(); i.src = v; await i.decode().catch(() => {}); const c = document.createElement("canvas"); c.width = i.naturalWidth; c.height = i.naturalHeight; const x = c.getContext("2d"); x.drawImage(i, 0, 0); const px = (a, b) => x.getImageData(a, b, 1, 1).data[0]; return { photo: a.classList.contains("avatar-photo"), jpeg: v.startsWith("data:image/jpeg"), sheet: !!document.querySelector(".photo-sheet"), w: i.naturalWidth, h: i.naturalHeight, top: px(128, 6), mid: px(128, 260) }; });
       check("ayarlanan fotoğraf 256 × 384 (2:3) kaydedilir", up.w === 256 && up.h === 384, JSON.stringify(up));
+      check("küçültülüp aşağı kaydırılan fotoğraf: üstte bulanık koyu dolgu, resim aşağıda", up.top < 175 && up.mid > 185, JSON.stringify(up));
       check("profil fotoğrafı: Düzenle → Fotoğraf çek / Galeriden seç; seçilen resim profil resmi oldu", items.length === 2 && /Fotoğraf çek/.test(items[0]) && /Galeriden seç/.test(items[1]) && up.photo && up.jpeg && !up.sheet, JSON.stringify({ items, up }));
       await h.locator(".photo-edit-btn").tap(); await W(h, 300);
       await h.locator(".photo-sheet-item.danger").tap(); await W(h, 400);

@@ -2,7 +2,8 @@
  * Fotoğrafı ayarla: yüklemeden önce oyuncu fotoğrafı çerçeveye yerleştirir.
  * Çerçeve 2:3 dik dörtgendir (Akış kartındaki 2 × 3 cm fotoğraf); içindeki daire yuvarlak
  * profil resimlerinde görünen bölümdür. Tek parmakla sürükle, iki parmakla (ya da çubukla)
- * yakınlaştır, gerekirse döndür. Sonuç 256 × 384 JPEG tuvalidir.
+ * yakınlaştır ya da küçült, gerekirse döndür. Sonuç 256 × 384 JPEG tuvalidir.
+ * Resim küçültülünce ya da kaydırılınca kalan boşluk, resmin bulanık hâliyle doldurulur.
  */
 import { useEffect, useRef, useState } from "react";
 import { t } from "../i18n";
@@ -10,6 +11,21 @@ import { t } from "../i18n";
 export const CROP_W = 256;
 export const CROP_H = 384;
 const MAX_ZOOM = 4;
+/** 1'in altı: resim çerçeveden küçülür (yüz daireye sığsın diye). */
+export const MIN_ZOOM = 0.4;
+
+/** Çerçeveyi resmin bulanık, biraz karartılmış hâliyle doldurur; sonra resmi yerine çizer. */
+function paint(x: CanvasRenderingContext2D, s: HTMLCanvasElement, w: number, h: number, dx: number, dy: number, dw: number, dh: number) {
+  const cover = Math.max(w / s.width, h / s.height);
+  const cw = s.width * cover, ch = s.height * cover;
+  x.save();
+  x.fillStyle = "#1c1c1c";
+  x.fillRect(0, 0, w, h);
+  x.filter = `blur(${Math.round(w / 18)}px) brightness(0.7)`;
+  x.drawImage(s, (w - cw) / 2, (h - ch) / 2, cw, ch);
+  x.restore();
+  x.drawImage(s, dx, dy, dw, dh);
+}
 
 /** Resmi 90° döndürülmüş bir tuvale çizer (q: çeyrek tur sayısı). */
 function rotated(img: CanvasImageSource & { width: number; height: number }, q: number): HTMLCanvasElement {
@@ -50,14 +66,14 @@ export function PhotoCrop({ img, onApply, onCancel }: { img: HTMLImageElement; o
   const fh = (fw * 3) / 2;
 
   const base = () => (src.current ? Math.max(fw / src.current.width, fh / src.current.height) : 1);
-  /** Resim çerçeveyi her zaman tümüyle kaplar. */
+  /** Resim serbestçe kaydırılır; yalnızca ortası çerçevenin dışına çıkamaz. */
   const clamp = (p: Pos): Pos => {
     const s = src.current;
     if (!s) return p;
-    const zoom = Math.min(MAX_ZOOM, Math.max(1, p.zoom));
+    const zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, p.zoom));
     const sc = base() * zoom;
     const dw = s.width * sc, dh = s.height * sc;
-    return { zoom, ox: Math.min(0, Math.max(fw - dw, p.ox)), oy: Math.min(0, Math.max(fh - dh, p.oy)) };
+    return { zoom, ox: Math.min(fw - dw / 2, Math.max(-dw / 2, p.ox)), oy: Math.min(fh - dh / 2, Math.max(-dh / 2, p.oy)) };
   };
 
   // Döndürünce (ya da açılışta) resim ortalanır
@@ -77,12 +93,12 @@ export function PhotoCrop({ img, onApply, onCancel }: { img: HTMLImageElement; o
     x.setTransform(dpr, 0, 0, dpr, 0, 0);
     x.imageSmoothingQuality = "high";
     const sc = base() * pos.zoom;
-    x.drawImage(s, pos.ox, pos.oy, s.width * sc, s.height * sc);
+    paint(x, s, fw, fh, pos.ox, pos.oy, s.width * sc, s.height * sc);
   }, [pos, fw]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** Bir noktanın (çerçeve içi) yerinde kalarak yakınlaştır. */
   const zoomAt = (p: Pos, zoom: number, cx: number, cy: number): Pos => {
-    const z = Math.min(MAX_ZOOM, Math.max(1, zoom));
+    const z = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, zoom));
     const k = z / p.zoom;
     return clamp({ zoom: z, ox: cx - (cx - p.ox) * k, oy: cy - (cy - p.oy) * k });
   };
@@ -123,7 +139,7 @@ export function PhotoCrop({ img, onApply, onCancel }: { img: HTMLImageElement; o
     const x = out.getContext("2d")!;
     x.imageSmoothingQuality = "high";
     const k = CROP_W / fw, sc = base() * pos.zoom;
-    x.drawImage(s, pos.ox * k, pos.oy * k, s.width * sc * k, s.height * sc * k);
+    paint(x, s, CROP_W, CROP_H, pos.ox * k, pos.oy * k, s.width * sc * k, s.height * sc * k);
     onApply(out);
   };
 
@@ -145,7 +161,7 @@ export function PhotoCrop({ img, onApply, onCancel }: { img: HTMLImageElement; o
       </div>
       <div className="photo-crop-bar">
         <span aria-hidden>➖</span>
-        <input type="range" min={1} max={MAX_ZOOM} step={0.01} value={pos.zoom} aria-label={t("photoZoom")}
+        <input type="range" min={MIN_ZOOM} max={MAX_ZOOM} step={0.01} value={pos.zoom} aria-label={t("photoZoom")}
           onChange={(e) => setPos((p) => zoomAt(p, Number(e.target.value), fw / 2, fh / 2))} />
         <span aria-hidden>➕</span>
         <button type="button" className="photo-crop-rotate" onClick={() => setTurn((q) => q + 1)}>↻ {t("photoRotate")}</button>

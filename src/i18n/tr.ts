@@ -1065,7 +1065,7 @@ const tr = {
   photoApply: "Uygula",
   photoRotate: "Döndür",
   photoZoom: "Yakınlaştır",
-  photoAdjustHint: "Fotoğrafı parmağınla kaydır, iki parmakla ya da çubukla yakınlaştır. Daire, yuvarlak profil resminde görünen bölümdür.",
+  photoAdjustHint: "Fotoğrafı parmağınla kaydır, iki parmakla ya da çubukla büyüt ya da küçült. Daire, yuvarlak profil resminde görünen bölümdür.",
   photoInappropriate: "Bu fotoğraf uygunsuz içerik barındırabilir, kullanılamaz. Başka bir fotoğraf seç.",
   photoCheckFailed: "Fotoğraf denetlenemedi. İnternet bağlantını kontrol edip tekrar dene.",
 };
