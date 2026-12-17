@@ -3337,3 +3337,6 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .chip-rain-card { position: relative; max-width: min(88vw, 460px); padding: 16px 22px; border-radius: 18px; text-align: center; font-weight: 800; font-size: 1.15rem; line-height: 1.35;
   color: #3b2500; background: linear-gradient(#ffe082, #ffb300); border: 3px solid #fff3c4; box-shadow: 0 8px 24px rgba(0,0,0,0.45); animation: rain-pop 0.45s ease-out; }
 @keyframes rain-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* Akış: kart fotoğrafına dokununca tam ekran */
+.feed-card-photo.has-photo { cursor: zoom-in; }

@@ -96,11 +96,17 @@ function AuthorLine({ a, at, ctx, onDelete, onReport }: { a: FeedAuthor; at: num
 function CardPhoto({ name, photo, rate }: { name: string; photo: string | null; rate: number }) {
   const letter = ([...name.trim()][0] ?? "?").toLocaleUpperCase();
   const tier = rateTier(rate).tier;
+  // Fotoğrafa dokununca tam ekran açılır (iki parmakla büyütme, kaydırma)
+  const [zoom, setZoom] = useState(false);
   return (
-    <div className={`feed-card-photo ${photo ? "has-photo" : ""}`} style={photo ? { backgroundImage: `url(${photo})` } : { background: tier.color, color: tier.table === "carli" ? "#3b2500" : "#fff" }} aria-hidden>
-      {photo ? "" : letter}
-      <span className="feed-card-rate" style={{ background: tier.color, color: tier.table === "usta" ? "#fff" : "#111" }} title={t("stWinRate")}>%{rate}</span>
-    </div>
+    <>
+      <div className={`feed-card-photo ${photo ? "has-photo" : ""}`} style={photo ? { backgroundImage: `url(${photo})` } : { background: tier.color, color: tier.table === "carli" ? "#3b2500" : "#fff" }}
+        aria-hidden={!photo} role={photo ? "button" : undefined} aria-label={photo ? name : undefined} onClick={photo ? () => setZoom(true) : undefined}>
+        {photo ? "" : letter}
+        <span className="feed-card-rate" style={{ background: tier.color, color: tier.table === "usta" ? "#fff" : "#111" }} title={t("stWinRate")}>%{rate}</span>
+      </div>
+      {zoom && photo && <ImageViewer src={photo} alt={name} onClose={() => setZoom(false)} />}
+    </>
   );
 }
 
