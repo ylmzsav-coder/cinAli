@@ -213,7 +213,7 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
     setErr(null);
     setVCheck(t("videoChecking", { n: 0 }));
     const { inspectVideo } = await import("../video");
-    const r = await inspectVideo(f, (i, n) => setVCheck(t("videoChecking", { n: Math.round((i / n) * 100) })));
+    const r = await inspectVideo(f, (phase, n) => setVCheck(t(phase === "shrink" ? "videoShrinking" : "videoChecking", { n })));
     setVCheck(null);
     if (r.ok) { setVideo(r.draft); setImage(undefined); return; }
     setErr(t(r.reason === "big" ? "videoTooBig" : r.reason === "long" ? "videoTooLong" : r.reason === "bad" ? "videoBad" : r.reason === "type" ? "videoType" : "videoFailed"));

@@ -428,12 +428,12 @@ for (const tb of TABLES) {
     await p.locator(".feed-post .feed-req").first().tap(); await W(p, 200);
     check("Akış: kendi paylaşımına oyun isteği atılmaz (bilgi notu çıkar)", (await p.locator(".feed-note").count()) === 1 && (await p.locator(".game-req-modal").count()) === 0);
     await p.locator(".feed-note button").tap(); await W(p, 200);
-    // Kısa video: tarayıcıda üretilen 2 sn'lik WebM seçilir, cihazda denetlenir, kapakla paylaşılır, dokununca oynar
+    // Kısa video: tarayıcıda üretilen 2 sn'lik 720p WebM seçilir, cihazda 480p'ye küçültülüp denetlenir, kapakla paylaşılır, dokununca oynar
     const webm = Buffer.from(await p.evaluate(async () => {
-      const c = document.createElement("canvas"); c.width = 160; c.height = 120;
-      const g = c.getContext("2d"); const rec = new MediaRecorder(c.captureStream(15), { mimeType: "video/webm" });
+      const c = document.createElement("canvas"); c.width = 1280; c.height = 720;
+      const g = c.getContext("2d"); const rec = new MediaRecorder(c.captureStream(15), { mimeType: "video/webm", videoBitsPerSecond: 8_000_000 });
       const parts = []; rec.ondataavailable = (e) => parts.push(e.data);
-      let i = 0; const tick = setInterval(() => { g.fillStyle = `hsl(${(i++ * 20) % 360} 70% 50%)`; g.fillRect(0, 0, 160, 120); }, 60);
+      let i = 0; const tick = setInterval(() => { g.fillStyle = `hsl(${(i++ * 20) % 360} 70% 50%)`; g.fillRect(0, 0, 1280, 720); for (let k = 0; k < 4000; k++) { g.fillStyle = `hsl(${Math.random() * 360} 80% 50%)`; g.fillRect(Math.random() * 1280, Math.random() * 720, 12, 12); } }, 60);
       rec.start(); await new Promise((r) => setTimeout(r, 2000)); rec.stop(); await new Promise((r) => (rec.onstop = r)); clearInterval(tick);
       const b = new Uint8Array(await new Blob(parts).arrayBuffer()); let s = ""; for (const x of b) s += String.fromCharCode(x); return btoa(s);
     }), "base64");
@@ -445,6 +445,8 @@ for (const tb of TABLES) {
     await p.locator(".feed-post").first().locator(".feed-video-cover").tap();
     await p.locator(".feed-post video.feed-video").waitFor({ timeout: 5000 }).catch(() => {});
     check("dokununca video cihazdan (IndexedDB) oynatılır", /^blob:/.test((await p.locator(".feed-post video.feed-video").getAttribute("src").catch(() => "")) || ""));
+    const vw = await p.locator(".feed-post video.feed-video").evaluate((v) => new Promise((ok) => (v.videoWidth ? ok([v.videoWidth, v.videoHeight]) : v.addEventListener("loadedmetadata", () => ok([v.videoWidth, v.videoHeight]))))).catch(() => [0, 0]);
+    check("720p video telefonda 480p'ye küçültülür (854 × 480)", vw[0] === 854 && vw[1] === 480, JSON.stringify(vw));
     await p.locator(".feed-compose input[type=file][accept^=video]").setInputFiles({ name: "iki.webm", mimeType: "video/webm", buffer: webm });
     await p.locator(".feed-compose-video").waitFor({ timeout: 30000 }).catch(() => {});
     check("video seçilince kural yazılı (günde 1, 15 sn, 10 MB)", /Günde 1 video.*15 sn.*10 MB/.test(await p.locator(".feed-video-rule").innerText().catch(() => "")));
