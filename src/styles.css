@@ -3195,3 +3195,21 @@ button.feed-author-name { background: none; border: none; box-shadow: none; padd
   .portrait-page .feed-me { align-items: flex-start; }
   .portrait-page .feed-follow-modal { width: 94vw; }
 }
+
+/* Fotoğrafı ayarla: 2:3 çerçeve, içinde yuvarlak profil resmi dairesi */
+.photo-crop-bg { position: fixed; inset: 0; z-index: 1100; background: #0b0b0b; color: #fff; display: flex; flex-direction: column; touch-action: none; }
+.photo-crop-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; }
+.photo-crop-back { background: none; border: none; color: #fff; font-size: 1.6rem; padding: 4px 10px; box-shadow: none; }
+.photo-crop-title { font-weight: 800; font-size: 1.1rem; }
+.photo-crop-apply { padding: 6px 16px; font-weight: 800; }
+.photo-crop-box { flex: 1; min-height: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 4px 12px; }
+.photo-crop-frame { position: relative; overflow: hidden; border: 2px solid #fff; border-radius: 6px; box-shadow: 0 0 0 9999px rgba(0,0,0,0.55); }
+.photo-crop-frame canvas { display: block; touch-action: none; cursor: grab; }
+.photo-crop-grid { position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.35) 1px, transparent 1px);
+  background-size: 33.333% 33.333%; background-position: -1px -1px; }
+.photo-crop-circle { position: absolute; left: 0; border-radius: 50%; border: 2px dashed rgba(255,255,255,0.85); pointer-events: none; box-sizing: border-box; }
+.photo-crop-bar { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 6px 14px; }
+.photo-crop-bar input[type=range] { flex: 1; max-width: 340px; }
+.photo-crop-rotate { padding: 6px 12px; font-weight: 700; }
+.photo-crop-hint { margin: 0 0 8px; padding: 0 14px; text-align: center; font-size: 0.8rem; opacity: 0.75; }

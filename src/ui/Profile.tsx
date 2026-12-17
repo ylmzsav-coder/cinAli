@@ -1,4 +1,5 @@
 import { W101Icon } from "./BrandLogo";
+import { PhotoCrop } from "./PhotoCrop";
 import { CartIcon } from "./CartIcon";
 import { appStoreUrl, openStoreReview, playUrl } from "../rate";
 import { loadSettings, saveSettings, type Settings } from "../storage";
@@ -67,22 +68,29 @@ export async function checkPhoto(img: HTMLCanvasElement | HTMLImageElement): Pro
   }
 }
 
-/**
- * Seçilen resmi kare kırpıp küçültür (256 × 256 JPEG), uygunsuz içerik denetiminden geçirir ve
- * cihazda saklar. Uygunsuz ya da denetlenemeyen resim kaydedilmez.
- */
-export async function saveUploadedPhoto(file: File): Promise<PhotoResult> {
+/** Seçilen dosyayı resim olarak açar (fotoğrafı ayarla ekranı için). */
+export async function loadPhotoFile(file: File): Promise<HTMLImageElement | null> {
+  const url = URL.createObjectURL(file);
   try {
-    const url = URL.createObjectURL(file);
-    const img = await new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
-    const side = Math.min(img.naturalWidth, img.naturalHeight);
-    const c = document.createElement("canvas");
-    c.width = c.height = 256;
-    c.getContext("2d")!.drawImage(img, (img.naturalWidth - side) / 2, (img.naturalHeight - side) / 2, side, side, 0, 0, 256, 256);
-    URL.revokeObjectURL(url);
+    return await new Promise<HTMLImageElement>((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Ayarlanmış fotoğrafı (256 × 384 tuval) uygunsuz içerik denetiminden geçirip cihazda saklar.
+ * Uygunsuz ya da denetlenemeyen resim kaydedilmez. Sunucu sınırına (80 KB) sığana dek kalite düşürülür.
+ */
+export async function savePhotoCanvas(c: HTMLCanvasElement): Promise<PhotoResult> {
+  try {
     const verdict = await checkPhoto(c);
     if (verdict !== "ok") return verdict;
-    const data = c.toDataURL("image/jpeg", 0.85);
+    let data = "";
+    for (const q of [0.85, 0.75, 0.65, 0.55, 0.45]) {
+      data = c.toDataURL("image/jpeg", q);
+      if (data.length <= 75_000) break;
+    }
     localStorage.setItem(UPLOAD_KEY, data);
     markPhotoChecked(data);
     return "ok";
@@ -123,12 +131,20 @@ function PhotoEdit({ onChange }: { onChange: () => void }) {
   const [open, setOpen] = useState(false);
   const [err, setErr] = useState<PhotoResult | null>(null);
   const [busy, setBusy] = useState(false);
+  // Seçilen fotoğraf önce "Fotoğrafı ayarla" ekranında çerçeveye yerleştirilir
+  const [crop, setCrop] = useState<HTMLImageElement | null>(null);
   const pick = async (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
     e.target.value = "";
     if (!f) return;
+    setErr(null);
+    const img = await loadPhotoFile(f);
+    if (img) setCrop(img); else setErr("error");
+  };
+  const apply = async (c: HTMLCanvasElement) => {
+    setCrop(null);
     setBusy(true); setErr(null);
-    const r = await saveUploadedPhoto(f);
+    const r = await savePhotoCanvas(c);
     setBusy(false);
     if (r === "ok") { setOpen(false); onChange(); } else setErr(r);
   };
@@ -162,6 +178,7 @@ function PhotoEdit({ onChange }: { onChange: () => void }) {
             {err && <p className="photo-sheet-err">{t(err === "bad" ? "photoInappropriate" : "photoCheckFailed")}</p>}
             <button type="button" className="photo-sheet-cancel" onClick={() => setOpen(false)}>{t("cancel")}</button>
           </div>
+          {crop && <PhotoCrop img={crop} onApply={(c) => void apply(c)} onCancel={() => setCrop(null)} />}
         </div>
       )}
     </>

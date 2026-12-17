@@ -1048,6 +1048,11 @@ const tr = {
   feedReportPhotoAsk: "Bu oyuncunun profil fotoğrafı uygunsuz mu? Şikâyet edilsin mi?",
   "err.photoBlocked": "Fotoğrafın şikâyetler üzerine kaldırıldı; 24 saat yeni fotoğraf koyamazsın.",
   photoChecking: "Fotoğraf denetleniyor…",
+  photoAdjust: "Fotoğrafı ayarla",
+  photoApply: "Uygula",
+  photoRotate: "Döndür",
+  photoZoom: "Yakınlaştır",
+  photoAdjustHint: "Fotoğrafı parmağınla kaydır, iki parmakla ya da çubukla yakınlaştır. Daire, yuvarlak profil resminde görünen bölümdür.",
   photoInappropriate: "Bu fotoğraf uygunsuz içerik barındırabilir, kullanılamaz. Başka bir fotoğraf seç.",
   photoCheckFailed: "Fotoğraf denetlenemedi. İnternet bağlantını kontrol edip tekrar dene.",
 };

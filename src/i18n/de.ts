@@ -1041,6 +1041,11 @@ const de: Messages = {
   feedReportPhotoAsk: "Ist das Profilfoto dieses Spielers unangemessen? Melden?",
   "err.photoBlocked": "Dein Foto wurde nach Meldungen entfernt; 24 Stunden lang kannst du kein neues setzen.",
   photoChecking: "Foto wird geprüft…",
+  photoAdjust: "Foto anpassen",
+  photoApply: "Übernehmen",
+  photoRotate: "Drehen",
+  photoZoom: "Zoom",
+  photoAdjustHint: "Foto mit dem Finger verschieben; mit zwei Fingern oder dem Regler zoomen. Der Kreis zeigt den Ausschnitt runder Profilbilder.",
   photoInappropriate: "Dieses Foto kann unangemessene Inhalte enthalten und ist nicht erlaubt. Wähle ein anderes.",
   photoCheckFailed: "Das Foto konnte nicht geprüft werden. Prüfe deine Verbindung und versuche es erneut.",
 };

@@ -1041,6 +1041,11 @@ const it: Messages = {
   feedReportPhotoAsk: "La foto profilo di questo giocatore è inappropriata? Segnalare?",
   "err.photoBlocked": "La tua foto è stata rimossa dopo le segnalazioni; per 24 ore non puoi metterne un'altra.",
   photoChecking: "Verifica della foto…",
+  photoAdjust: "Regola foto",
+  photoApply: "Applica",
+  photoRotate: "Ruota",
+  photoZoom: "Zoom",
+  photoAdjustHint: "Trascina la foto con il dito; ingrandisci con due dita o con il cursore. Il cerchio mostra la parte visibile nelle foto profilo rotonde.",
   photoInappropriate: "Questa foto può contenere contenuti inappropriati e non può essere usata. Scegline un'altra.",
   photoCheckFailed: "Impossibile verificare la foto. Controlla la connessione e riprova.",
 };

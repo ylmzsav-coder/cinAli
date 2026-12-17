@@ -1041,6 +1041,11 @@ const en: Messages = {
   feedReportPhotoAsk: "Is this player's profile photo inappropriate? Report it?",
   "err.photoBlocked": "Your photo was removed after reports; you can't set a new one for 24 hours.",
   photoChecking: "Checking photo…",
+  photoAdjust: "Adjust photo",
+  photoApply: "Apply",
+  photoRotate: "Rotate",
+  photoZoom: "Zoom",
+  photoAdjustHint: "Drag the photo with your finger; zoom with two fingers or the slider. The circle shows what round profile pictures display.",
   photoInappropriate: "This photo may contain inappropriate content and can't be used. Choose another photo.",
   photoCheckFailed: "The photo couldn't be checked. Check your connection and try again.",
 };
