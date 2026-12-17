@@ -40,6 +40,11 @@ export const cloudFeed: FeedApi = {
   async follow(uid, on) { await call(on ? "sendFriendRequest" : "removeFriend", on ? { targetUid: uid } : { friendUid: uid }); },
 };
 
+/** Profiline bakanlar: gizli kayıtta yalnızca anahtar, sayı ve zaman; açılınca oyuncu bilgisi. */
+export interface ProfileView { key: string; count: number; last: number; revealed: boolean; author?: FeedAuthor }
+export const profileViews = (sort: "recent" | "most") => call<{ list: ProfileView[]; total: number; price: number }>("profileViews", { sort });
+export const revealView = (key: string) => call<{ author: FeedAuthor }>("revealView", { key });
+
 const PHOTO_SENT_KEY = "wordokey.photoSent";
 /**
  * Profil fotoğrafını sunucuya bildirir (akışta görünsün): "Profil fotoğrafını göster" kapalıysa ya da

@@ -88,7 +88,10 @@ export const nextBrokeSince = (balance: number, prev: number | null | undefined,
 export const AD_REWARD = 50;
 export const AD_DAILY_LIMIT = 5;
 
-export type TxReason = "hosgeldin" | "gunluk" | "reklam" | "satin-alma" | "masa-giris" | "masa-odul" | "iade" | "destek" | "el-bonus" | "hediye-gonder" | "hediye-cip" | "davet";
+export type TxReason = "hosgeldin" | "gunluk" | "reklam" | "satin-alma" | "masa-giris" | "masa-odul" | "iade" | "destek" | "el-bonus" | "hediye-gonder" | "hediye-cip" | "davet" | "profil-bakan";
+
+/** Profiline bakanlar: gizli bir ziyaretçinin adını ve fotoğrafını açmanın bedeli (çip). */
+export const PROFILE_VIEW_PRICE = 100;
 
 /**
  * Arkadaşını davet et (19 düzeni): davet linkini paylaşan oyuncuya günde bir kez 190 çip (19 × 10),

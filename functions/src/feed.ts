@@ -34,7 +34,8 @@ import { getStorage } from "firebase-admin/storage";
 import { onCall } from "firebase-functions/v2/https";
 import { LANGS } from "../../src/game/lang";
 import { canPostVideo, ratePercent, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "../../src/economy/tables";
-import { db, fail, uidOf } from "./common";
+import { PROFILE_VIEW_PRICE } from "../../src/economy/config";
+import { type WalletDoc, applyTx, db, fail, uidOf, walletRef } from "./common";
 import { containsInsult, containsLink, containsProfanity } from "./profanity";
 import { containsAdult } from "./adult";
 import { illegalCategory } from "./illegal";
@@ -137,12 +138,16 @@ export const feedList = onCall(async (req) => {
   q = q.orderBy("at", "desc");
   if (before > 0) q = q.startAfter(Timestamp.fromMillis(before));
   // Oyuncu sayfasında takipçi sayısı
-  const [snap, admin, follow, iFollow] = await Promise.all([
+  // Başkasının sayfasını açmak "profiline bakanlar" listesine yazılır (yalnızca ilk sayfa)
+  if (only && !before && only !== uid) await recordView(only, uid);
+  const [snap, admin, follow, iFollow, views] = await Promise.all([
     q.limit(PAGE).get(),
     isAdmin(uid, req),
     only && !before ? followCounts(only) : Promise.resolve(undefined),
     // Oyuncu sayfasındaki "Takip et" düğmesi: izleyen bu oyuncuyu takip ediyor mu?
     only && !before && only !== uid ? db.collection("users").doc(uid).collection("friends").doc(only).get().then((d) => d.exists) : Promise.resolve(undefined),
+    // Kendi sayfamda: profilime toplam bakış sayısı
+    only && !before && only === uid ? db.collection("users").doc(uid).get().then((d) => Number(d.data()?.viewsTotal ?? 0)) : Promise.resolve(undefined),
   ]);
   const loaded = await Promise.all(snap.docs.map(async (d) => {
     const [liked, cs] = await Promise.all([
@@ -172,7 +177,7 @@ export const feedList = onCall(async (req) => {
       }),
     };
   });
-  return { list, admin, ...follow, ...(iFollow === undefined ? {} : { iFollow }), more: snap.size === PAGE, next: snap.size ? ms(snap.docs[snap.size - 1].data().at) : 0 };
+  return { list, admin, ...follow, ...(iFollow === undefined ? {} : { iFollow }), ...(views === undefined ? {} : { views }), more: snap.size === PAGE, next: snap.size ? ms(snap.docs[snap.size - 1].data().at) : 0 };
 });
 
 /**
@@ -211,6 +216,76 @@ export const followList = onCall(async (req) => {
   });
   list.sort((a, b) => a.name.localeCompare(b.name, "tr"));
   return { list };
+});
+
+/**
+ * Profiline bakanlar: users/{sahip}/views/{bakan} { vid, key, count, first, last, revealed }.
+ * Sahibe bakanın kimliği gönderilmez; yalnızca rastgele anahtar (key), sayı ve zaman. Adı ve fotoğrafı
+ * 100 çip karşılığında açılır (revealed). Toplam bakış users/{sahip}.viewsTotal.
+ */
+const viewsOf = (uid: string) => db.collection("users").doc(uid).collection("views");
+export const VIEWS_SHOWN = 100;
+
+async function recordView(owner: string, viewer: string) {
+  const ownerRef = db.collection("users").doc(owner);
+  const ref = viewsOf(owner).doc(viewer);
+  try {
+    await db.runTransaction(async (t) => {
+      const [o, v] = await Promise.all([t.get(ownerRef), t.get(ref)]);
+      if (!o.exists) return;
+      const now = Date.now();
+      if (v.exists) t.update(ref, { count: FieldValue.increment(1), last: now });
+      else t.set(ref, { vid: viewer, key: randomUUID().replace(/-/g, "").slice(0, 16), count: 1, first: now, last: now, revealed: false });
+      t.update(ownerRef, { viewsTotal: FieldValue.increment(1) });
+    });
+  } catch { /* bakış kaydı sayfayı engellemez */ }
+}
+
+/** Profilime bakanlar listesi: sort "recent" (en son) ya da "most" (en çok bakan). */
+export const profileViews = onCall(async (req) => {
+  const uid = uidOf(req);
+  const sort = req.data?.sort === "most" ? "count" : "last";
+  const [snap, me] = await Promise.all([
+    viewsOf(uid).orderBy(sort, "desc").limit(VIEWS_SHOWN).get(),
+    db.collection("users").doc(uid).get(),
+  ]);
+  const ids = snap.docs.map((d) => d.id);
+  const hide = await hiddenUids(uid, ids);
+  const docs = snap.docs.filter((d) => !hide.has(d.id));
+  const open = docs.filter((d) => d.data().revealed === true);
+  const users = open.length ? await db.getAll(...open.map((d) => db.collection("users").doc(d.id))) : [];
+  const byId = new Map(users.map((u) => [u.id, u.data()]));
+  const list = docs.map((d) => {
+    const v = d.data();
+    const base = { key: v.key as string, count: Number(v.count ?? 0), last: Number(v.last ?? 0), revealed: v.revealed === true };
+    if (!base.revealed) return base;
+    const u = byId.get(d.id) ?? {};
+    const played = Number(u.gamesPlayed ?? 0), won = Number(u.gamesWon ?? 0);
+    return { ...base, author: { uid: d.id, name: (u.name as string) || "?", photo: (u.photo as string | undefined) ?? null, rate: ratePercent(won, played), played, won, favorite: null } };
+  });
+  return { list, total: Number(me.data()?.viewsTotal ?? 0), price: PROFILE_VIEW_PRICE };
+});
+
+/** Gizli bir bakanın adını ve fotoğrafını aç: 100 çip. */
+export const revealView = onCall(async (req) => {
+  const uid = uidOf(req);
+  const key = str(req.data?.key, 32);
+  if (!key) fail("badRequest", {}, "invalid-argument");
+  const vid = await db.runTransaction(async (t) => {
+    const [q, w] = await Promise.all([t.get(viewsOf(uid).where("key", "==", key).limit(1)), t.get(walletRef(uid))]);
+    const doc = q.docs[0];
+    if (!doc) return fail("badRequest", {}, "not-found");
+    if (doc.data().revealed === true) return doc.id;
+    const wallet = w.data() as WalletDoc | undefined;
+    if (!wallet) return fail("noWallet");
+    if (wallet.balance < PROFILE_VIEW_PRICE) fail("notEnoughChips", { need: PROFILE_VIEW_PRICE, have: wallet.balance });
+    applyTx(t, uid, wallet, -PROFILE_VIEW_PRICE, "profil-bakan");
+    t.update(doc.ref, { revealed: true });
+    return doc.id;
+  });
+  const u = (await db.collection("users").doc(vid).get()).data() ?? {};
+  const played = Number(u.gamesPlayed ?? 0), won = Number(u.gamesWon ?? 0);
+  return { author: { uid: vid, name: (u.name as string) || "?", photo: (u.photo as string | undefined) ?? null, rate: ratePercent(won, played), played, won, favorite: null } };
 });
 
 /** Yazarların profil fotoğrafları (users/{uid}.photo; oyuncu "Profil fotoğrafını göster"i kapatınca silinir). */
@@ -496,6 +571,13 @@ export async function deleteFeedOf(uid: string) {
   // Oyuncunun bütün videoları (paylaşıma bağlanamamış yüklemeler de)
   await getStorage().bucket().deleteFiles({ prefix: `feedVideos/${uid}/` }).catch(() => {});
   await slotRef(uid).delete().catch(() => {});
+  // Başkalarının "profiline bakanlar" listesindeki ziyaretleri de silinir
+  const seen = await db.collectionGroup("views").where("vid", "==", uid).get();
+  for (let i = 0; i < seen.docs.length; i += 400) {
+    const batch = db.batch();
+    for (const d of seen.docs.slice(i, i + 400)) batch.delete(d.ref);
+    await batch.commit();
+  }
   const cs = await db.collectionGroup("comments").where("uid", "==", uid).get().catch(() => null);
   for (const c of cs?.docs ?? []) {
     if (c.ref.parent.parent?.parent.id !== "feedPosts") continue;
