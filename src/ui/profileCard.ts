@@ -22,7 +22,8 @@ export interface ProfileCardData {
 }
 
 const W = 1080;
-const H = 1350;
+/** Profil kartı yüksekliği (iki satırlı logo için 110 px uzatıldı). */
+const H = 1460;
 
 function loadImage(src: string): Promise<HTMLImageElement | null> {
   return new Promise((ok) => {
@@ -92,40 +93,6 @@ function drawStackedLogo(g: CanvasRenderingContext2D, y: number, font: string) {
   g.textAlign = "center";
 }
 
-function drawLogo(g: CanvasRenderingContext2D, y: number, font: string) {
-  const tile = 78, th = 96, gap = 8, wordGap = 26;
-  g.font = `900 70px ${font}`;
-  const okeyW = g.measureText("OKEY").width;
-  const total = 8 * tile + 6 * gap + wordGap + wordGap + okeyW;
-  let x = (W - total) / 2;
-  const word = (ls: [string, string][]) => {
-    for (const [l, c] of ls) {
-      g.save();
-      g.shadowColor = "rgba(0,0,0,0.35)";
-      g.shadowOffsetY = 4;
-      const tg = g.createLinearGradient(0, y, 0, y + th);
-      tg.addColorStop(0, "#fffdf5");
-      tg.addColorStop(1, "#efe6cc");
-      g.fillStyle = tg;
-      roundRect(g, x, y, tile, th, 12);
-      g.fill();
-      g.restore();
-      g.fillStyle = c;
-      g.font = `900 58px ${font}`;
-      g.fillText(l, x + tile / 2, y + th / 2 + 2);
-      x += tile + gap;
-    }
-    x += wordGap - gap;
-  };
-  word(LETTERS);
-  word(UZAY);
-  g.fillStyle = "#ffc107";
-  g.font = `900 70px ${font}`;
-  g.textAlign = "left";
-  g.fillText("OKEY", x, y + th / 2 + 2);
-  g.textAlign = "center";
-}
-
 /** Profil kartını çizer. */
 export async function drawProfileCard(d: ProfileCardData): Promise<HTMLCanvasElement> {
   const font = getComputedStyle(document.body).fontFamily || "sans-serif";
@@ -146,10 +113,10 @@ export async function drawProfileCard(d: ProfileCardData): Promise<HTMLCanvasEle
   g.stroke();
   g.textAlign = "center";
   g.textBaseline = "middle";
-  drawLogo(g, 70, font);
+  drawStackedLogo(g, 56, font);
 
-  // Fotoğraf: 2:3 dikdörtgen (yoksa seviye renginde baş harf)
-  const pw = 400, ph = 600, px = (W - pw) / 2, py = 210;
+  // Fotoğraf: 2:3 dikdörtgen (yoksa seviye renginde baş harf), logonun altında
+  const pw = 400, ph = 600, px = (W - pw) / 2, py = 210 + (STACKED_LOGO_H - 130);
   g.save();
   g.shadowColor = "rgba(0,0,0,0.45)";
   g.shadowOffsetY = 8;
