@@ -83,7 +83,7 @@ export function postedSound() {
   if (postedBuf) {
     const src = a.createBufferSource();
     const g = a.createGain();
-    g.gain.value = 0.25; // kullanıcının isteğiyle açılış müziği seviyesinin yarısı (0,5 → 0,25)
+    g.gain.value = 0.08; // kullanıcının isteğiyle hafif bir "tin" (0,5 → 0,25 → 0,08)
     src.buffer = postedBuf;
     src.connect(g).connect(a.destination);
     src.start();
@@ -107,7 +107,7 @@ function synthPosted(a: AudioContext) {
     const t = t0 + i * 0.065;
     const last = i === notes.length - 1;
     const dur = last ? 0.45 : 0.14;
-    for (const [type, mul, vol] of [["triangle", 1, 0.1], ["sine", 2, 0.02], ["sine", 0.5, 0.03]] as const) {
+    for (const [type, mul, vol] of [["triangle", 1, 0.035], ["sine", 2, 0.007], ["sine", 0.5, 0.01]] as const) {
       const osc = a.createOscillator();
       const gain = a.createGain();
       osc.type = type;
