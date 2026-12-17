@@ -21,7 +21,7 @@ Bu dosya her yeni oturumun başında okunur.
 - **Word 101 destesinde C vardır (2 taş):** kullanıcının isteğiyle eklendi (Aralık 2026); 29 harfin hepsi destede.
   Karşılığında V, Ş, Z birer azaltıldı ve F 2'ye çıktı (alfabe per'i ABCÇDEF için A–F'den en az 2'şer taş).
 - **Alfabe per'i:** yalnızca A ile başlayan sıralı harfler (ABC … ABCÇDEF), en az 3, en çok 7 taş; ortadan başlayan
-  dizi (EFGĞHIİ) per değildir. Word Okey destesinde F 1 → 3, K 8 → 6 yapıldı (FFF per'i için; toplam 104).
+  dizi (EFGĞHIİ) per değildir. Word Okey destesinde F 1 → 4, K 8 → 5 yapıldı (FFF/FFFF per'i için; toplam 104).
 - **Hediye çip (kullanıcının kararı, Aralık 2026):** 10 oyundan önce eski destek (bakiye 25'in altına düşünce 12 saat
   sonra 100 çip); 10 oyundan sonra yalnızca günlük çip yağmuru (bakiye 100'ün altında, günde bir kez: Sosyete 400,
   Fifty Cent 300, Çarli 200, Çayhane 100). İkisi birlikte verilmez.

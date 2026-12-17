@@ -58,9 +58,9 @@ describe("taş seti", () => {
       expect(new Set(tilesOf.map((x) => x.color)).size).toBe(4);
     }
     const count = (l: string) => set.filter((x) => x.letter === l).length;
-    expect([count("İ"), count("K"), count("O"), count("T")]).toEqual([6, 6, 3, 6]);
-    expect(count("F")).toBe(3); // alfabe per'i ABCÇDEF ve FFF (3 ayrı renk)
-    expect(new Set(set.filter((x) => x.letter === "F").map((x) => x.color)).size).toBe(3);
+    expect([count("İ"), count("K"), count("O"), count("T")]).toEqual([6, 5, 3, 6]);
+    expect(count("F")).toBe(4); // alfabe per'i ABCÇDEF, FFF ve FFFF (4 ayrı renk)
+    expect(new Set(set.filter((x) => x.letter === "F").map((x) => x.color)).size).toBe(4);
     expect(count("I")).toBe(4);
     const vowels = [..."AEIİOÖUÜ"].reduce((n, l) => n + count(l), 0);
     expect(vowels).toBe(31); // A 7, E 5, I 4, İ 6, O 3, Ö 1, U 3, Ü 2
