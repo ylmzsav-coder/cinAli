@@ -13,7 +13,7 @@ import { BACK_EVENT } from "../backButton";
 import { CState, CTile, drawTile, prevOf, takeDiscard } from "../match/engine";
 import { dealStyle, useDealAnimation } from "./deal";
 import type { ReactNode } from "react";
-import { MATCH_STAKES, MATCH_TURN_SECONDS } from "../economy/config";
+import { MATCH_TURN_SECONDS, matchStakes } from "../economy/config";
 import { wallet } from "../economy/wallet";
 import { myRate, recordMatch } from "../stats";
 import { botNames, t, tk, type StringKey } from "../i18n";
@@ -218,7 +218,9 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   const saved: Saved | null = online
     ? online.state ? { state: online.state, entry: online.entry, prize: online.prize, settled: online.state.phase === "over", payout: online.payout } : null
     : localSaved;
-  const [entry, setEntry] = useState(() => read<number>(V.stakeKey) ?? MATCH_STAKES[0].entry);
+  // Oyunun masa ücretleri (Çiftetelli 50/100/250, Uzay 100/250/500); kayıtlı ücret listede yoksa ilki
+  const STAKES = matchStakes(V.id);
+  const [entry, setEntry] = useState(() => { const r = read<number>(V.stakeKey); return STAKES.some((x) => x.entry === r) ? r! : STAKES[0].entry; });
   const [intro, setIntro] = useState(() => read<string>(V.introKey) !== "1");
   const [introHide, setIntroHide] = useState(false);
   const [friendWait, setFriendWait] = useState(false);
@@ -279,7 +281,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
     // Çevrimiçi: masa sunucuda açılır (gerçek oyuncularla eşleşme; boş koltuklara bilgisayar oturur)
     const tb = onOnline ? matchTable(V.id, e, friend) : undefined;
     if (onOnline && tb) { onOnline(friend ? "create" : "public", tb); return; }
-    const stake = MATCH_STAKES.find((x) => x.entry === e) ?? MATCH_STAKES[0];
+    const stake = STAKES.find((x) => x.entry === e) ?? STAKES[0];
     if (!wallet.spend(stake.entry, "masa-giris", V.id)) { setMsg(t("ctNeedChips", { need: stake.entry.toLocaleString() })); return; }
     const pool = botNames().slice().sort(() => Math.random() - 0.5);
     const two = players === 2;
@@ -442,7 +444,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   if (online && (!saved || !state)) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
   if ((!saved || !state) && sitWait) {
     // Otur: önce bekleme masası; süre dolunca (ya da "Şimdi başlat") boş koltuklara bilgisayar oturur
-    const stake = MATCH_STAKES.find((x) => x.entry === entry) ?? MATCH_STAKES[0];
+    const stake = STAKES.find((x) => x.entry === entry) ?? STAKES[0];
     return <TableLobby name={name} entry={entry} prize={V.seats === 2 ? entry * 2 : stake.prize} className={`${V.id}-lobby`} players={V.seats ?? 4} friends={false} onStart={() => { setSitWait(false); start(entry); }} onLeave={() => setSitWait(false)} />;
   }
   if ((!saved || !state) && friendWait) {
@@ -458,7 +460,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
           <div className="lobby-panel">
             <div className="lobby-info">
               <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
-                {MATCH_STAKES.map((x) => (
+                {STAKES.map((x) => (
                   <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => { setEntry(x.entry); write(V.stakeKey, x.entry); }}>
                     <span><Chips amount={x.entry} /></span>
                     <span className="room-stake-arrow">→ <Chips amount={V.seats === 2 ? x.entry * 2 : x.prize} /></span>

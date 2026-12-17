@@ -1,5 +1,5 @@
 import type { BotLevel } from "../game/bot";
-import { CAYHANE_KUCUK_ENTRY, CAYHANE_KUCUK_PRIZE, CAYHANE_ORTA_ENTRY, CAYHANE_ORTA_PRIZE, CARLI_ENTRY, CARLI_PRIZE, CARLI_ORTA_ENTRY, CARLI_ORTA_PRIZE, CARLI_BUYUK_ENTRY, CARLI_BUYUK_PRIZE, TABLE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, USTA_ENTRY, USTA_PRIZE, SOSYETE_ORTA_ENTRY, SOSYETE_ORTA_PRIZE, SOSYETE_BUYUK_ENTRY, SOSYETE_BUYUK_PRIZE, OZEL_ENTRY, OZEL_PRIZE, OZEL_USTA_ENTRY, OZEL_USTA_PRIZE, OZEL_BUYUK_ENTRY, OZEL_BUYUK_PRIZE, MATCH_STAKES, MATCH_TURN_SECONDS, DUEL_STAKES, DUEL2_STAKES, DUEL2_MIN_RATE, DUEL_TURN_SECONDS, SOSYETE_TURN_SECONDS, RAIN_CHIPS } from "./config";
+import { CAYHANE_KUCUK_ENTRY, CAYHANE_KUCUK_PRIZE, CAYHANE_ORTA_ENTRY, CAYHANE_ORTA_PRIZE, CARLI_ENTRY, CARLI_PRIZE, CARLI_ORTA_ENTRY, CARLI_ORTA_PRIZE, CARLI_BUYUK_ENTRY, CARLI_BUYUK_PRIZE, TABLE_TURN_SECONDS, TABLE_ENTRY, TABLE_PRIZE, USTA_ENTRY, USTA_PRIZE, SOSYETE_ORTA_ENTRY, SOSYETE_ORTA_PRIZE, SOSYETE_BUYUK_ENTRY, SOSYETE_BUYUK_PRIZE, OZEL_ENTRY, OZEL_PRIZE, OZEL_USTA_ENTRY, OZEL_USTA_PRIZE, OZEL_BUYUK_ENTRY, OZEL_BUYUK_PRIZE, MATCH_TURN_SECONDS, matchStakes, DUEL_STAKES, DUEL2_STAKES, DUEL2_MIN_RATE, DUEL_TURN_SECONDS, SOSYETE_TURN_SECONDS, RAIN_CHIPS } from "./config";
 
 /** Sosyete masalarında eli açmak için gereken puan (diğer Word Okey masalarında sınır yok: bir kelime yeter). */
 export const SOSYETE_OPEN_NEED = 101;
@@ -245,12 +245,12 @@ export const isTextChatType = (type: string | undefined) => !!tableById(type)?.c
 export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb && (tb.id.startsWith("usta") || tb.id.startsWith("w101b_") || tb.game === "cifte" || tb.game === "uzay"); };
 
 /**
- * Uzay ve Çiftetelli masaları: oyunun masası (uzay100 … 4 kişilik; cifte100 … 2 kişilik, ödül giriş × 2) ve
+ * Uzay ve Çiftetelli masaları: oyunun masası (uzay100/250/500 … 4 kişilik; cifte50/100/250 … 2 kişilik, ödül giriş × 2) ve
  * arkadaşla oynanan 2 kişilik özel oda (uzayozel100 …, ödül giriş × 2). Başarı oranı şartı yok.
  */
 export const MATCH_SEATS = { uzay: 4, cifte: 2 } as const;
 export const MATCH_TABLES: TableConfig[] = (["uzay", "cifte"] as const).flatMap((g) =>
-  MATCH_STAKES.flatMap((x): TableConfig[] => [
+  matchStakes(g).flatMap((x): TableConfig[] => [
     { id: `${g}${x.entry}`, name: `${g} ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: MATCH_SEATS[g] === 2 ? x.entry * 2 : x.prize, players: MATCH_SEATS[g], game: g, turnSeconds: MATCH_TURN_SECONDS, chat: true },
     { id: `${g}ozel${x.entry}`, name: `${g} özel ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.entry * 2, players: 2, game: g, turnSeconds: MATCH_TURN_SECONDS, chat: true },
   ]),

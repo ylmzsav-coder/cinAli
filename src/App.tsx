@@ -4,7 +4,7 @@ import { BACK_EVENT, setupBackButton } from "./backButton";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { doc, getDoc, onSnapshot } from "firebase/firestore";
 import { PLAYERS_PER_TABLE, TableConfig, duelTable, friendTableForRate, matchTable, noWinnerGame, payout, rateAllows, topScorerBonus, tableById, turnSecondsFor, winnerPrize } from "./economy/tables";
-import { DUEL_TURN_SECONDS, MATCH_STAKES, TABLE_TURN_SECONDS } from "./economy/config";
+import { DUEL_TURN_SECONDS, TABLE_TURN_SECONDS, matchStakes } from "./economy/config";
 import { isOwner, wallet } from "./economy/wallet";
 import { Dictionary } from "./game/dictionary";
 import { GAME_HANDS, GameState, colorWinsOf, newGame, gameWinners } from "./game/engine";
@@ -663,7 +663,7 @@ export function App() {
       onAsyncGame={CLOUD ? (tableId) => { setOnline({ kind: "resume", tableId }); setScreen("online"); } : undefined}
       onFriendGame={CLOUD ? (f, game, async) => {
         // Arkadaşa oyun isteği: kendi seviyesinin iki kişilik özel odası açılır, arkadaşa davet gider.
-        const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" ? matchTable(game, MATCH_STAKES[0].entry, true) : duelTable(DUEL_STAKES[0].entry);
+        const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" ? matchTable(game, matchStakes(game)[0].entry, true) : duelTable(DUEL_STAKES[0].entry);
         if (!table) return;
         // async: bekleyen oyun (hamle 36 saat; masa sunucuda bekler)
         setOnline({ kind: "create", table, inviteUid: f.uid, async });

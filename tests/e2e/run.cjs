@@ -261,6 +261,8 @@ for (const tb of TABLES) {
       await p.locator(".duel-intro-ok").waitFor({ timeout: 2000 }).catch(() => {});
       if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
       const note = await p.locator(".sosyete-friend-note").innerText();
+      const stakes = (await p.locator(".room-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim());
+      check(`${nm} masa ücretleri ${nm === "Uzay" ? "100 / 250 / 500" : "50 / 100 / 250"}`, JSON.stringify(stakes.map((x) => x.replace(/[^0-9.→ ]/g, "").trim().split(" ")[0])) === JSON.stringify(nm === "Uzay" ? ["100", "250", "500"] : ["50", "100", "250"]), stakes.join(" | "));
       await p.locator(".room-stake button").first().tap();
       await p.locator(".sosyete-friend").tap(); await W(p, 500);
       const room = await p.evaluate(() => ({ invite: document.querySelectorAll(".invite-seat:not(.empty-seat)").length, empty: document.querySelectorAll(".empty-seat").length }));

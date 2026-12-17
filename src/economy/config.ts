@@ -9,6 +9,14 @@ export const MATCH_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 250, prize: 1000 },
   { entry: 500, prize: 2000 },
 ];
+/** Çiftetelli masaları (2 kişilik): giriş → ödül (giriş × 2). Kullanıcının isteğiyle 50 / 100 / 250. */
+export const CIFTE_STAKES: readonly { entry: number; prize: number }[] = [
+  { entry: 50, prize: 100 },
+  { entry: 100, prize: 200 },
+  { entry: 250, prize: 500 },
+];
+/** Oyunun masa ücretleri: Uzay (MATCH_STAKES) ya da Çiftetelli (CIFTE_STAKES). */
+export const matchStakes = (game: "uzay" | "cifte") => (game === "cifte" ? CIFTE_STAKES : MATCH_STAKES);
 /** Word 101 masaları: giriş → birinciye ödül. */
 export const DUEL_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 100, prize: 200 },
