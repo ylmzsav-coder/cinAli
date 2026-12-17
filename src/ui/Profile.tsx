@@ -8,7 +8,8 @@ import { loadSettings, saveSettings, type Settings } from "../storage";
 export const SETTINGS_EVENT = "wordokey:settings";
 import { blockedList, deleteAccount, unblockPlayer } from "../online/social";
 import { CLOUD } from "../online/cloud";
-import { useEffect, useState, type ChangeEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { chatBlockNote } from "../chatFilter";
 import type { GameState } from "../game/engine";
 import { handWinsOf, totals } from "../game/engine";
 import { COLORS, type Tile } from "../game/tiles";
@@ -274,6 +275,15 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
   const onSettings = onSettingsProp ?? (standalone ? (s: Settings) => { setLocalSettings(s); saveSettings(s); window.dispatchEvent(new CustomEvent(SETTINGS_EVENT)); } : undefined);
   const s = loadStats();
   const [editName, setEditName] = useState(false);
+  const nameBefore = useRef("");
+  const [nameNote, setNameNote] = useState<string | null>(null);
+  // Ad kutusu kapanınca: telefon, sosyal medya hesabı, e-posta ya da bağlantı içeren ad kaydedilmez
+  const finishName = () => {
+    setEditName(false);
+    if (!settings || !onSettings) return;
+    const note = chatBlockNote(settings.name);
+    if (note) { onSettings({ ...settings, name: nameBefore.current }); setNameNote(note); }
+  };
   const shown = (settings?.name ?? name) || t("defaultName");
   const [, setPhotoV] = useState(0);
   const photo = settings?.showPhoto === false ? null : loadPhoto();
@@ -292,16 +302,17 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
             {settings && onSettings && <PhotoEdit onChange={() => { setPhotoV((v) => v + 1); window.dispatchEvent(new CustomEvent(SETTINGS_EVENT)); }} />}
           </div>
           {editName && settings && onSettings ? (
-            <form className="name-edit" onSubmit={(e) => { e.preventDefault(); setEditName(false); }}>
+            <form className="name-edit" onSubmit={(e) => { e.preventDefault(); finishName(); }}>
               <input autoFocus value={settings.name} maxLength={12} placeholder={t("defaultName")} aria-label={t("yourName")}
-                onChange={(e) => onSettings({ ...settings, name: e.target.value })} onBlur={() => setEditName(false)} />
+                onChange={(e) => onSettings({ ...settings, name: e.target.value })} onBlur={finishName} />
               <button type="submit" className="primary">✓</button>
             </form>
           ) : (
-            <button type="button" className="profile-name name-btn" disabled={!settings || !onSettings} onClick={() => setEditName(true)} title={t("changeName")}>
+            <button type="button" className="profile-name name-btn" disabled={!settings || !onSettings} onClick={() => { nameBefore.current = settings?.name ?? ""; setNameNote(null); setEditName(true); }} title={t("changeName")}>
               {shown}{settings && onSettings && <span className="name-pen" aria-hidden> ✏️</span>}
             </button>
           )}
+          {nameNote && <div className="name-note" role="alert">{nameNote}</div>}
         </div>
         {tab === "settings" && settings && onSettings ? (
           <SettingsPanel settings={settings} onSettings={onSettings} />

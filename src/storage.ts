@@ -1,4 +1,6 @@
 import type { BotLevel } from "./game/bot";
+import { containsLink } from "../functions/src/profanity";
+import { containsContact } from "../functions/src/contact";
 import type { GameState } from "./game/engine";
 import { LANGS, LangCode, detectLang } from "./game/lang";
 
@@ -77,6 +79,8 @@ export const loadSettings = (): Settings => {
   if (!LANGS[s.gameLang]?.playable) s.gameLang = "en";
   // Eski sürümlerin varsayılan adı
   if (s.name === "Sen") s.name = "";
+  // Telefon numarası, sosyal medya hesabı ya da bağlantı içeren ad kullanılmaz
+  if (s.name && (containsLink(s.name) || containsContact(s.name))) s.name = "";
   // Hamle süresi bütün masalarda 60 sn (ayardan değiştirilemez)
   if (s.timerV !== 3 || s.turnSeconds !== 60) {
     s.turnSeconds = 60;

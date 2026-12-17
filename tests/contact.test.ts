@@ -39,3 +39,12 @@ describe("Masa sohbeti: bağlantı ve iletişim bilgisi engeli", () => {
     expect(chatBlockNote("İyi oyunlar, 500 çip kazandım")).toBeNull();
   });
 });
+
+describe("Oyuncu adı: telefon ve sosyal medya olamaz", () => {
+  it("sunucu Misafir adı verir, normal ad kalır", async () => {
+    const { cleanName } = await import("../functions/src/profanity");
+    for (const n of ["05321234567", "@aliveli", "insta ali", "ig: ali", "whatsapp"]) expect(cleanName(n, "abc123", "tr"), n).toMatch(/^Misafir \d{4}$/);
+    expect(cleanName("Yılmaz", "abc123", "tr")).toBe("Yılmaz");
+    expect(cleanName("Ali 34", "abc123", "tr")).toBe("Ali 34");
+  });
+});

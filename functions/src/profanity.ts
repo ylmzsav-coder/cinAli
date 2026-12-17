@@ -8,6 +8,7 @@
  *  - araya konan boşluk/nokta: "a.m.k", "s i k" -> amk, sik
  *  - Türkçe olmayan şapkalar: ö/ü/ş/ç/ğ -> o/u/s/c/g ikinci bir varyant olarak (ı/i dokunulmaz)
  */
+import { containsContact } from "./contact";
 import LISTS from "./profanity_lists.json";
 
 type Lang = keyof typeof LISTS;
@@ -173,11 +174,12 @@ const ALL_LANGS = Object.keys(LISTS);
 
 /**
  * Masada herkesin göreceği oyuncu adını temizler: en fazla 12 karakter;
- * boşsa, küfür ya da bağlantı içeriyorsa masanın dilinde "Misafir 1234" gibi bir ad verilir.
+ * boşsa, küfür, bağlantı, telefon numarası ya da sosyal medya hesabı içeriyorsa masanın dilinde "Misafir 1234" gibi bir ad verilir.
  */
 export function cleanName(raw: unknown, uid: string, lang: string): string {
   const name = String(raw ?? "").replace(/\s+/g, " ").trim().slice(0, 12);
-  if (name && !containsProfanity(name, ALL_LANGS) && !containsLink(name)) return name;
+  // Telefon numarası, sosyal medya / mesajlaşma hesabı ve e-posta da ad olamaz
+  if (name && !containsProfanity(name, ALL_LANGS) && !containsLink(name) && !containsContact(name)) return name;
   const n = String(parseInt(uid.slice(0, 6), 36) % 10000).padStart(4, "0");
   return `${GUEST[lang] ?? GUEST.en} ${n}`;
 }

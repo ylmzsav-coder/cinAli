@@ -400,6 +400,9 @@ for (const tb of TABLES) {
     await p.locator(".profile-chip").tap(); await W(p, 300);
     await p.locator(".name-btn").tap(); await p.locator(".name-edit input").fill("Deneme"); await p.locator(".name-edit button").tap(); await W(p, 200);
     check("profilde ad değişir ve kaydedilir", JSON.parse(await p.evaluate(() => localStorage.getItem("cinali.settings"))).name === "Deneme");
+    await p.locator(".name-btn").tap(); await p.locator(".name-edit input").fill("0532123456"); await p.locator(".name-edit button").tap(); await W(p, 200);
+    const nn = (await p.locator(".name-note").textContent().catch(() => "")) || "";
+    check("telefon numarası ad olamaz: eski ad geri gelir, uyarı çıkar", JSON.parse(await p.evaluate(() => localStorage.getItem("cinali.settings"))).name === "Deneme" && /Telefon/.test(nn), nn);
     await p.locator(".profile-actions button").nth(1).tap(); await W(p, 200);
     await p.locator(".settings-list .switch").nth(2).tap(); await W(p, 200);
     check("ayar anahtarı kaydedilir (oyun sesleri); bildirimler var, sohbet anahtarları yok", (await p.locator(".settings-list .switch").count()) === 4 && JSON.parse(await p.evaluate(() => localStorage.getItem("cinali.settings"))).sound === true);

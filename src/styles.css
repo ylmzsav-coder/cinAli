@@ -1588,6 +1588,7 @@ button.daily-top { background: linear-gradient(180deg, #42a5f5, #1565c0) !import
 .profile-name.name-btn { border: none; font: inherit; cursor: pointer; }
 .profile-name.name-btn:disabled { cursor: default; }
 .name-pen { font-size: 0.8em; }
+.name-note { color: #fff; background: #c62828; border-radius: 8px; padding: 4px 10px; font-size: 0.85rem; font-weight: 700; max-width: 320px; text-align: center; }
 .name-edit { display: flex; gap: 6px; justify-content: center; }
 .name-edit input { font-size: 1.1rem; font-weight: 800; padding: 6px 10px; border-radius: 10px; width: 170px; text-align: center; }
 /* Oyuncunun kendi düğmesi (Yılmaz): Ayşe gibi etrafında dönen sarı şerit */
