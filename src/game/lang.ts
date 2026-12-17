@@ -130,7 +130,8 @@ export const LANGS: Record<LangCode, LangPack> = {
     code: "tr", name: "Türkçe", locale: "tr-TR", playable: true,
     alphabet: split("ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ"),
     //               A B C Ç D E F G Ğ H I İ J K L M N O Ö P R S Ş T U Ü V Y Z
-    counts: counts("ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ", [7, 4, 2, 2, 5, 5, 1, 2, 1, 2, 4, 6, 1, 8, 6, 5, 5, 3, 1, 2, 6, 5, 2, 6, 3, 2, 2, 4, 2]),
+    // Alfabe per'i (ABCÇDEF) için F 1 → 2, karşılığında K 8 → 7 (toplam 104 kaldı)
+    counts: counts("ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ", [7, 4, 2, 2, 5, 5, 2, 2, 1, 2, 4, 6, 1, 7, 6, 5, 5, 3, 1, 2, 6, 5, 2, 6, 3, 2, 2, 4, 2]),
   },
   en: {
     code: "en", name: "English", locale: "en-US", playable: true,

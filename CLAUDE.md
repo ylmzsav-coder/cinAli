@@ -18,8 +18,10 @@ Bu dosya her yeni oturumun başında okunur.
   dağıtılır (19 × 1), dağıtımdan sonra destede 38 taş (19 × 2; ilk başlayan da oyuna taş çekerek başlar),
   hamle süresi 38 saniye (19 × 2; kullanıcının isteğiyle tüm masalarda 57 → 38). Bu sayılar ve destedeki harf adetleri kullanıcının onayı olmadan değiştirilmez;
   deste önerilerinde taş eklemek yerine harf değiştirme (toplam 76 kalacak şekilde) önerilir.
-- **Word 101 destesinde C yoktur:** 29 harfli alfabeden yalnızca C çıkarılmıştır, destede 28 harf çeşidi kullanılır.
-  Bu bilinçli bir tasarım kararıdır; C'li kelimeler jokerle oynanır. Kullanıcının onayı olmadan C eklenmez.
+- **Word 101 destesinde C vardır (2 taş):** kullanıcının isteğiyle eklendi (Aralık 2026); 29 harfin hepsi destede.
+  Karşılığında V, Ş, Z birer azaltıldı ve F 2'ye çıktı (alfabe per'i ABCÇDEF için A–F'den en az 2'şer taş).
+- **Alfabe per'i:** yalnızca A ile başlayan sıralı harfler (ABC … ABCÇDEF), en az 3, en çok 7 taş; ortadan başlayan
+  dizi (EFGĞHIİ) per değildir. Word Okey destesinde de F 1 → 2, K 8 → 7 yapıldı (toplam 104).
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
 
 ## Cin Ali Ders Defteri

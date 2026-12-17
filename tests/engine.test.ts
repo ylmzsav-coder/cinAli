@@ -58,7 +58,8 @@ describe("taş seti", () => {
       expect(new Set(tilesOf.map((x) => x.color)).size).toBe(4);
     }
     const count = (l: string) => set.filter((x) => x.letter === l).length;
-    expect([count("İ"), count("K"), count("O"), count("T")]).toEqual([6, 8, 3, 6]);
+    expect([count("İ"), count("K"), count("O"), count("T")]).toEqual([6, 7, 3, 6]);
+    expect(count("F")).toBe(2); // alfabe per'i ABCÇDEF için
     expect(count("I")).toBe(4);
     const vowels = [..."AEIİOÖUÜ"].reduce((n, l) => n + count(l), 0);
     expect(vowels).toBe(31); // A 7, E 5, I 4, İ 6, O 3, Ö 1, U 3, Ü 2
@@ -951,5 +952,25 @@ describe("Sesli sohbet masaları", () => {
   it("Sosyete, Word 101 Masa 2 ve Çiftetelli'de sesli sohbet var; Masa 1'de, Çayhane'de, Uzay'da yok", () => {
     for (const id of ["usta", "usta2", "usta5", "ustaozel", "w101b_100", "w101b_1000", "w101b_10000", "cifte100", "cifteozel100", "uzay100", "uzayozel100"]) expect(isVoiceType(id), id).toBe(true);
     for (const id of ["w101_100", "caylak", "fifty"]) expect(isVoiceType(id), id).toBe(false);
+  });
+});
+
+describe("alfabe per'i (A'dan başlayan sıralı harfler)", () => {
+  const d = new Dictionary(["KALEM"]);
+  it("A ile başlayan sıralı diziler geçerli", () => {
+    for (const w of ["ABC", "ABCÇ", "ABCÇD", "ABCÇDE", "ABCÇDEF"]) expect(d.has(w), w).toBe(true);
+  });
+  it("en çok 7 taş: ABCÇDEFG geçersiz", () => {
+    expect(d.has("ABCÇDEFG")).toBe(false);
+  });
+  it("ortadan başlayan, sırası bozuk ya da kısa diziler geçersiz", () => {
+    for (const w of ["EFGĞHIİ", "BCÇ", "ACB", "ABÇ", "AB"]) expect(d.isAlphaRun(w), w).toBe(false);
+    expect(d.has("EFGĞHIİ")).toBe(false);
+  });
+  it("bilgisayarın dağarcığında da var", () => {
+    const words = d.entries.slice(0, d.sameCount).map((e) => e.word);
+    expect(words).toContain("ABC");
+    expect(words).toContain("ABCÇDEF");
+    expect(words).not.toContain("ABCÇDEFG");
   });
 });

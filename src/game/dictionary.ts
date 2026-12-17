@@ -10,6 +10,13 @@ export const MIN_PLAY_LENGTH = 2;
  */
 export const SAME_LETTER_MIN = 3;
 export const SAME_LETTER_MAX = 4;
+/**
+ * Alfabe per'i: alfabenin ilk harfinden (A) başlayıp sırayla giden harfler (ABC, ABCÇ, ABCÇDEF…).
+ * Yalnızca A ile başlar; alfabenin ortasından başlayan dizi (EFGĞHIİ) per değildir. En az 3, en çok 7 taş
+ * (Türkçe ABCÇDEF; diğer dillerde ABCDEFG).
+ */
+export const ALPHA_RUN_MIN = 3;
+export const ALPHA_RUN_MAX = 7;
 /** Bilgisayarın yere açabileceği aynı harf per'i uzunlukları. */
 const SAME_LENGTHS = [3, 4];
 
@@ -66,7 +73,19 @@ export class Dictionary {
       counts[idx] = len;
       out.push({ word: l.repeat(len), value: (idx + 1) * len, counts, len });
     }
+    // Alfabe per'leri (ABC, ABCÇ…): bilgisayar da A'dan başlayan sıralı dizileri bilir
+    for (let len = ALPHA_RUN_MIN; len <= Math.min(ALPHA_RUN_MAX, this.alphabetList.length); len++) {
+      const counts = new Uint8Array(size);
+      let value = 0;
+      for (const l of this.alphabetList.slice(0, len)) {
+        const idx = index[l.charCodeAt(0)];
+        counts[idx]++;
+        value += idx + 1;
+      }
+      out.push({ word: this.alphabetList.slice(0, len).join(""), value, counts, len });
+    }
     for (const w of this.words) {
+      if (this.isAlphaRun(w)) continue;
       const counts = new Uint8Array(size);
       let value = 0;
       for (let k = 0; k < w.length; k++) {
@@ -79,14 +98,20 @@ export class Dictionary {
     return (this.entryCache = out);
   }
 
-  /** Listenin başındaki aynı harf per'i sayısı (bilgisayarın dağarcığına ayrıca eklenir). */
+  /** Listenin başındaki aynı harf ve alfabe per'i sayısı (bilgisayarın dağarcığına ayrıca eklenir). */
   get sameCount(): number {
-    return SAME_LENGTHS.length * this.alphabetList.length;
+    return SAME_LENGTHS.length * this.alphabetList.length + Math.max(0, Math.min(ALPHA_RUN_MAX, this.alphabetList.length) - ALPHA_RUN_MIN + 1);
   }
 
-  /** Geçerli kelime mi: sözlükte olan (3+ harf), iki harfli kural ya da aynı harf per'i (III, JJJ…). */
+  /** Geçerli kelime mi: sözlükte olan (3+ harf), iki harfli kural, aynı harf per'i (III, JJJ…) ya da alfabe per'i (ABC…). */
   has(word: string): boolean {
-    return this.words.has(word) || this.isTwoLetter(word) || this.isSameLetter(word);
+    return this.words.has(word) || this.isTwoLetter(word) || this.isSameLetter(word) || this.isAlphaRun(word);
+  }
+
+  /** Alfabe per'i: A'dan başlayıp alfabe sırasıyla giden en az 3, en çok 7 harf (ABC … ABCÇDEF); ortadan başlayan geçmez. */
+  isAlphaRun(word: string): boolean {
+    const ch = [...word];
+    return ch.length >= ALPHA_RUN_MIN && ch.length <= ALPHA_RUN_MAX && ch.every((c, i) => c === this.alphabetList[i]);
   }
 
   /** Aynı harf per'i: aynı harften 3 ya da 4 taş yan yana (renkler ayrıca taşlarla denetlenir). */

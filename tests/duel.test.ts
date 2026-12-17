@@ -35,11 +35,13 @@ function withRack(s: GameState, letters: string[], size = DUEL_DEAL): GameState 
 }
 
 describe("Word 101", () => {
-  it("düello destesi: 74 harf + 2 joker = 76, C yok; herkese 19, destede 38; ilk başlayan da taş çekerek başlar", () => {
+  it("düello destesi: 74 harf + 2 joker = 76, C var (2 taş); herkese 19, destede 38; ilk başlayan da taş çekerek başlar", () => {
     const set = createDuelTileSet();
     expect(set.length).toBe(TOTAL);
     expect(set.filter((t) => t.letter === null).length).toBe(2);
-    expect(set.some((t) => t.letter === "C")).toBe(false);
+    expect(set.filter((t) => t.letter === "C").length).toBe(2);
+    // Alfabe per'i ABCÇDEF için A–F harflerinden en az 2'şer taş
+    for (const L of "ABCÇDEF") expect(set.filter((t) => t.letter === L).length, L).toBeGreaterThanOrEqual(2);
     for (const [L, n] of Object.entries(DUEL_TILE_COUNTS_TR)) expect(set.filter((t) => t.letter === L).length, L).toBe(n);
     expect(new Set(set.map((t) => t.id)).size).toBe(TOTAL);
     const s = newDuel(["A", "B"], [false, true], 5);

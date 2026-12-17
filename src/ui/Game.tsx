@@ -877,13 +877,15 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const [surrenderAsk, setSurrenderAsk] = useState(false);
   // Düello hamle süresi (36 saat): kalan süre her dakika güncellenir; dolarsa sırası gelen kaybeder
   // ---- Kelime anlamı: yerdeki kelimeye dokununca Vikisözlük'ten ----
-  const [meaning, setMeaning] = useState<{ word: string; status: "loading" | "ok" | "none" | "error" | "same"; data?: Meaning } | null>(null);
+  const [meaning, setMeaning] = useState<{ word: string; status: "loading" | "ok" | "none" | "error" | "same" | "run"; data?: Meaning } | null>(null);
   const meaningReq = useRef(0);
   const showMeaning = (word: string) => {
     if (suppressClickRef.current) return;
     const req = ++meaningReq.current;
     // Aynı harf per'i (III, JJJ…) sözlük kelimesi değildir: anlam aranmaz, kural açıklaması gösterilir
     if (dict.isSameLetter(word)) { setMeaning({ word, status: "same" }); return; }
+    // Alfabe per'i (ABC, ABCÇ…) de sözlük kelimesi değildir
+    if (dict.isAlphaRun(word)) { setMeaning({ word, status: "run" }); return; }
     setMeaning({ word, status: "loading" });
     lookupMeaning(word, state.lang)
       .then((data) => req === meaningReq.current && setMeaning({ word, status: data ? "ok" : "none", data: data ?? undefined }))
@@ -1561,6 +1563,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             {meaning.status === "loading" && <p className="muted">{t("meaningLoading")}</p>}
             {meaning.status === "none" && <p className="muted">{t("meaningNone")}</p>}
             {meaning.status === "same" && <p className="muted">{t("meaningSame", { n: [...meaning.word].length })}</p>}
+            {meaning.status === "run" && <p className="muted">{t("meaningRun", { n: [...meaning.word].length })}</p>}
             {meaning.status === "error" && <p className="error">{t("meaningError")}</p>}
             {meaning.status === "ok" && meaning.data && (
               <>

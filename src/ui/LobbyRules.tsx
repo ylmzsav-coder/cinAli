@@ -30,6 +30,7 @@ export function wordOkeyRules(): string[] {
     t("rule_turn"),
     t("rule_word"),
     t("rule_same", { example: `KKK = ${letterValue("K")} + ${letterValue("K")} + ${letterValue("K")} = ${3 * letterValue("K")}` }),
+    t("rule_run", { example: `ABC = ${letterValue("A")} + ${letterValue("B")} + ${letterValue("C")} = ${letterValue("A") + letterValue("B") + letterValue("C")}` }),
     t("rule_open", { need: RULES.openThreshold, sosyete: SOSYETE_OPEN_NEED }),
     t("rule_after"),
     t("rule_joker"),
