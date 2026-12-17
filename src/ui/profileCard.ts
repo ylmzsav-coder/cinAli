@@ -41,6 +41,57 @@ function fit(g: CanvasRenderingContext2D, text: string, weight: number, size: nu
   while (s > 20 && g.measureText(text).width > max) { s -= 2; g.font = `${weight} ${s}px ${font}`; }
 }
 
+/**
+ * İki satırlık logo (Akış'taki gibi): üstte renkli taşlarda "WORD UZAY", altta büyük, aralıklı altın sarısı "OKEY".
+ * Yüksekliği STACKED_LOGO_H.
+ */
+const STACKED_LOGO_H = 240;
+function drawStackedLogo(g: CanvasRenderingContext2D, y: number, font: string) {
+  const tile = 88, th = 106, gap = 10, wordGap = 30;
+  const total = 8 * tile + 6 * gap + wordGap;
+  let x = (W - total) / 2;
+  const word = (ls: [string, string][]) => {
+    for (const [l, c] of ls) {
+      g.save();
+      g.shadowColor = "rgba(0,0,0,0.35)";
+      g.shadowOffsetY = 5;
+      const tg = g.createLinearGradient(0, y, 0, y + th);
+      tg.addColorStop(0, "#fffdf5");
+      tg.addColorStop(1, "#efe6cc");
+      g.fillStyle = tg;
+      roundRect(g, x, y, tile, th, 14);
+      g.fill();
+      g.restore();
+      g.fillStyle = c;
+      g.font = `900 64px ${font}`;
+      g.fillText(l, x + tile / 2, y + th / 2 + 2);
+      x += tile + gap;
+    }
+    x += wordGap - gap;
+  };
+  word(LETTERS);
+  word(UZAY);
+  // OKEY: harfler aralıklı, altın sarısı, gölgeli
+  const oy = y + th + 70;
+  g.font = `900 120px ${font}`;
+  const spacing = 34;
+  const letters = [..."OKEY"];
+  const widths = letters.map((l) => g.measureText(l).width);
+  let ox = (W - (widths.reduce((a, b) => a + b, 0) + spacing * (letters.length - 1))) / 2;
+  const gold = g.createLinearGradient(0, oy - 55, 0, oy + 55);
+  gold.addColorStop(0, "#ffd54f");
+  gold.addColorStop(1, "#f5a623");
+  g.save();
+  g.shadowColor = "rgba(0,0,0,0.45)";
+  g.shadowOffsetY = 6;
+  g.shadowBlur = 6;
+  g.fillStyle = gold;
+  g.textAlign = "left";
+  letters.forEach((l, i) => { g.fillText(l, ox, oy); ox += widths[i] + spacing; });
+  g.restore();
+  g.textAlign = "center";
+}
+
 function drawLogo(g: CanvasRenderingContext2D, y: number, font: string) {
   const tile = 78, th = 96, gap = 8, wordGap = 26;
   g.font = `900 70px ${font}`;
@@ -195,7 +246,7 @@ export interface StatsCardData {
   footer: string;
 }
 
-const SH = 1440;
+const SH = 1550;
 
 /** Metni genişliğe göre satırlara böler. */
 function lines(g: CanvasRenderingContext2D, text: string, max: number): string[] {
@@ -228,10 +279,11 @@ export async function drawStatsCard(d: StatsCardData): Promise<HTMLCanvasElement
   g.stroke();
   g.textAlign = "center";
   g.textBaseline = "middle";
-  drawLogo(g, 60, font);
+  drawStackedLogo(g, 56, font);
 
-  // Fotoğraf (yuvarlak) ve ad
-  const pr = 70, pcx = W / 2, pcy = 260;
+  // Fotoğraf (yuvarlak) ve ad (logonun altında)
+  const L = STACKED_LOGO_H - 130;
+  const pr = 70, pcx = W / 2, pcy = 260 + L;
   g.save();
   g.beginPath();
   g.arc(pcx, pcy, pr, 0, Math.PI * 2);
@@ -258,7 +310,7 @@ export async function drawStatsCard(d: StatsCardData): Promise<HTMLCanvasElement
   g.fillText(d.name, W / 2, pcy + pr + 50);
 
   // Başarı oranı kutusu (koyu, seviye renginde çerçeve)
-  const bx = 70, by = 420, bw = W - 140, bh = 490;
+  const bx = 70, by = 420 + L, bw = W - 140, bh = 490;
   roundRect(g, bx, by, bw, bh, 28);
   g.fillStyle = "#10241a";
   g.fill();
