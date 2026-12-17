@@ -25,6 +25,15 @@ import { gameFor } from "./games";
 export const WAIT_MS = 38_000;
 /** İki kişilik masada rastgele eşleşme: çevrimiçi rakip için bekleme süresi (38 sn). */
 export const TWO_WAIT_MS = 38_000;
+/**
+ * Bekleyen oyun (arkadaşla, iki kişilik): hamle başına 36 saat. Masa sunucuda durur; oyuncu çıkıp
+ * başka oyun oynayabilir. Süresinde hamle yapmayanın yerine bilgisayar geçer (oyunu kaybetmiş sayılır).
+ */
+export const ASYNC_MOVE_MS = 36 * 3600_000;
+/** Bir oyuncunun aynı anda en çok bekleyen oyunu. */
+export const ASYNC_MAX = 10;
+/** Bekleyen oyun daveti: arkadaşın katılması için süre (3 gün). */
+export const ASYNC_INVITE_MS = 3 * 24 * 3600_000;
 /** Ağ gecikmesi için ek süre. */
 const GRACE_MS = 1_500;
 /** Boşalan koltuğun izleyicilere açık kaldığı süre. */
@@ -50,6 +59,10 @@ export interface TableDoc {
   /** PublicView JSON. */
   view: string | null;
   payouts?: Record<string, number>;
+  /** Bekleyen oyun: hamle 36 saat; oyuncunun aktif masası (activeTable) sayılmaz. */
+  async?: boolean;
+  /** Sırası gelen insan oyuncu (bekleyen oyunlarda "Sıra sende" için); el arasında ya da bitince null. */
+  turnUid?: string | null;
   /** Masayı izleyenler (arkadaşlar). */
 }
 
@@ -157,7 +170,13 @@ async function settle(t: Transaction, table: TableDoc, state: GameState, wallets
 async function persist(t: Transaction, id: string, table: TableDoc, state: GameState, wallets: Map<string, WalletDoc>) {
   const now = Date.now();
   const G = gameFor(configFor(table.type));
-  const next: TableDoc = { ...table, version: table.version + 1, deadline: deadlineFor(state, now, configFor(table.type)) };
+  const cfg = configFor(table.type);
+  const cur = !G.over(state) && G.awaiting(state) ? table.seats[G.current(state)] : undefined;
+  const human = !!cur?.uid && !cur.bot;
+  let deadline = deadlineFor(state, now, cfg);
+  // Bekleyen oyunda insan oyuncunun hamle süresi 36 saat (el arası kısa kalır)
+  if (table.async && deadline !== null && human) deadline = now + ASYNC_MOVE_MS;
+  const next: TableDoc = { ...table, version: table.version + 1, deadline, turnUid: human ? cur!.uid : null };
   if (G.over(state) && table.status === "playing") {
     next.status = "finished";
     next.payouts = await settle(t, table, state, wallets);
@@ -168,7 +187,8 @@ async function persist(t: Transaction, id: string, table: TableDoc, state: GameS
       // Toplam kazanılan çip: masadan kazanılan ödül (kimse bitiremeyince yapılan iade sayılmaz)
       const won = !G.noWinner(state) ? next.payouts?.[uid] ?? 0 : 0;
       t.set(userRef(uid), {
-        activeTable: null,
+        // Bekleyen oyun aktif masa sayılmaz: oyuncunun o an oturduğu canlı masa silinmesin
+        ...(table.async ? {} : { activeTable: null }),
         ...(outcome ? { gamesPlayed: FieldValue.increment(1), ...(outcome === "won" ? { gamesWon: FieldValue.increment(1) } : {}) } : {}),
         ...(won > 0 ? { chipsWon: FieldValue.increment(won) } : {}),
       }, { merge: true });
@@ -232,6 +252,42 @@ async function activeTableOf(t: Transaction, uid: string): Promise<string | null
   return st === "waiting" || st === "playing" ? user.activeTable : null;
 }
 
+/** Oyuncunun sürmekte olan bekleyen oyunları (bekleyen davetler dahil). */
+const myAsyncTables = (uid: string) => db.collection("tables").where("uids", "array-contains", uid).where("async", "==", true).limit(50);
+const liveStatus = (s: unknown) => s === "waiting" || s === "playing";
+
+/** Aynı anda en çok 10 bekleyen oyun (işlem içinde, yazmalardan önce). */
+async function assertAsyncRoom(t: Transaction, uid: string) {
+  const mine = await t.get(myAsyncTables(uid));
+  if (mine.docs.filter((d) => liveStatus(d.data().status)).length >= ASYNC_MAX) fail("asyncLimit", { n: ASYNC_MAX });
+}
+
+/**
+ * Aktif oyunlarım (bekleyen oyunlar): rakip, oyun türü, sıra kimde, kalan süre.
+ * Sırası gelenler üstte; davet bekleyenler en altta.
+ */
+export const asyncGames = onCall(async (req) => {
+  const uid = uidOf(req);
+  const snap = await myAsyncTables(uid).get();
+  const list = snap.docs.filter((d) => liveStatus(d.data().status)).map((d) => {
+    const tb = d.data() as TableDoc & { invited?: Record<string, string> };
+    const opp = tb.seats.find((x) => x.uid !== uid);
+    return {
+      id: d.id,
+      type: tb.type,
+      status: tb.status,
+      opponent: opp?.name ?? Object.values(tb.invited ?? {})[0] ?? null,
+      oppBot: !!opp?.bot,
+      myTurn: tb.status === "playing" && (tb.turnUid === uid || !tb.turnUid),
+      deadline: tb.status === "playing" ? tb.deadline : null,
+      host: tb.seats[0]?.uid === uid,
+      code: tb.status === "waiting" ? tb.code : null,
+    };
+  });
+  list.sort((a, b) => Number(b.myTurn) - Number(a.myTurn) || Number(a.status === "waiting") - Number(b.status === "waiting") || (a.deadline ?? Infinity) - (b.deadline ?? Infinity));
+  return { list, max: ASYNC_MAX };
+});
+
 /** Arkadaşlarla oynamak için özel masa kurar; giriş ücretini alır, davet kodu döndürür. */
 export const createPrivateTable = onCall(async (req) => {
   const uid = uidOf(req);
@@ -239,13 +295,16 @@ export const createPrivateTable = onCall(async (req) => {
   const cfg = privateConfig(req.data?.type);
   const lang = langOf(req.data?.lang);
   const name = cleanName(req.data?.name, uid, lang);
+  // Bekleyen oyun: yalnızca iki kişilik arkadaş masaları
+  const asyncMode = req.data?.async === true && (cfg.players ?? 4) === 2;
   // Kod çakışmasını önlemek için birkaç deneme
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = newCode();
     const taken = await db.collection("tables").where("code", "==", code).where("status", "==", "waiting").limit(1).get();
     if (!taken.empty) continue;
     return db.runTransaction(async (t) => {
-      const active = await activeTableOf(t, uid);
+      if (asyncMode) await assertAsyncRoom(t, uid);
+      const active = asyncMode ? null : await activeTableOf(t, uid);
       if (active) return { tableId: active, resumed: true, code: null };
       const w = (await t.get(walletRef(uid))).data() as WalletDoc | undefined;
       if (!w) return fail("noWallet");
@@ -258,10 +317,11 @@ export const createPrivateTable = onCall(async (req) => {
       const table: TableDoc = {
         type: cfg.id, private: true, code, lang, status: "waiting",
         seats: [{ uid, name, bot: false, rate: rateOfUser(me), chipsWon: Number(me.chipsWon ?? 0) }], uids: [uid],
-        createdAt: now, startAt: now + 24 * 3600_000, deadline: null, version: 0, view: null,
+        createdAt: now, startAt: now + (asyncMode ? ASYNC_INVITE_MS : 24 * 3600_000), deadline: null, version: 0, view: null,
+        ...(asyncMode ? { async: true, turnUid: null } : {}),
       };
       t.set(tableRef(id), table);
-      t.set(userRef(uid), { activeTable: id }, { merge: true });
+      if (!asyncMode) t.set(userRef(uid), { activeTable: id }, { merge: true });
       return { tableId: id, resumed: false, code };
     });
   }
@@ -276,14 +336,20 @@ export const joinPrivateTable = onCall(async (req) => {
   const rawName = req.data?.name;
   if (code.length !== 6) fail("codeNotFound", {}, "not-found");
   return db.runTransaction(async (t) => {
-    const active = await activeTableOf(t, uid);
     const found = await t.get(
       db.collection("tables").where("code", "==", code).where("status", "==", "waiting").limit(1),
     );
-    if (active) return { tableId: active, resumed: true };
     const snap = found.docs[0];
+    const isAsync = (snap?.data() as TableDoc | undefined)?.async === true;
+    // Bekleyen oyuna katılmak oturduğu canlı masayı etkilemez
+    const active = isAsync ? null : await activeTableOf(t, uid);
+    if (active) return { tableId: active, resumed: true };
     if (!snap) return fail("codeNotFound", {}, "not-found");
     const table = snap.data() as TableDoc;
+    if (isAsync) {
+      if (table.uids.includes(uid)) return { tableId: snap.id, resumed: true };
+      await assertAsyncRoom(t, uid);
+    }
     const cfg = configFor(table.type);
     if (table.seats.length >= (cfg.players ?? 4)) fail("tableFull");
     const w = (await t.get(walletRef(uid))).data() as WalletDoc | undefined;
@@ -307,7 +373,7 @@ export const joinPrivateTable = onCall(async (req) => {
     } else {
       t.set(tableRef(snap.id), next);
     }
-    t.set(userRef(uid), { activeTable: snap.id }, { merge: true });
+    if (!isAsync) t.set(userRef(uid), { activeTable: snap.id }, { merge: true });
     return { tableId: snap.id, resumed: false };
   });
 });
@@ -435,6 +501,23 @@ export const claimTimeout = onCall(async (req) => {
     const now = Date.now();
     if (!table.deadline) return { ok: false };
     if (now + 250 < table.deadline + GRACE_MS) return { ok: false };
+    // Bekleyen oyun: 36 saatte hamle yapmayanın yerine bilgisayar geçer, o oyuncu kaybetmiş sayılır
+    const seatNo = G.awaiting(state) ? G.current(state) : -1;
+    const late = seatNo >= 0 ? table.seats[seatNo] : undefined;
+    if (table.async && late?.uid && !late.bot) {
+      const uids = table.uids.filter((u) => u !== late.uid);
+      const others = await walletsOf(t, uids);
+      const seats = table.seats.map((x, i) => (i === seatNo ? { uid: null, name: x.name, bot: true } : x));
+      if (G.rated) t.set(userRef(late.uid), { gamesPlayed: FieldValue.increment(1) }, { merge: true });
+      if (!uids.length) {
+        t.set(tableRef(id), { ...table, seats, uids, status: "abandoned", deadline: null, turnUid: null, version: table.version + 1 });
+        return { ok: true, forfeit: true };
+      }
+      G.setBot(state, seatNo);
+      const after = runBots(state, cfg);
+      await persist(t, id, { ...table, seats, uids }, after, others);
+      return { ok: true, forfeit: true };
+    }
     const done = G.timeout(state);
     if (!done) return { ok: false };
     if (done.auto) countAuto(table, state);
@@ -515,7 +598,7 @@ export const leaveTable = onCall(async (req) => {
     const uids = table.uids.filter((u) => u !== uid);
     const w = (await t.get(walletRef(uid))).data() as WalletDoc | undefined;
     const others = table.status === "playing" ? await walletsOf(t, uids) : new Map<string, WalletDoc>();
-    t.set(userRef(uid), { activeTable: null }, { merge: true });
+    if (!table.async) t.set(userRef(uid), { activeTable: null }, { merge: true });
     if (seat < 0) return { ok: true };
     const seats = table.seats.map((s, i) => (i === seat ? { uid: null, name: s.name, bot: true } : s));
     // Oyun sürerken masadan kalkan oyuncu yenilmiş sayılır (başarı oranına işlenir)

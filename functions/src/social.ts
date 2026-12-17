@@ -152,12 +152,14 @@ export interface FriendStatus {
  */
 export const friendsStatus = onCall(async (req) => {
   const uid = uidOf(req);
-  const [friends, requests, invites, meSnap, notices] = await Promise.all([
+  const [friends, requests, invites, meSnap, notices, turns] = await Promise.all([
     userRef(uid).collection("friends").limit(200).get(),
     userRef(uid).collection("requests").orderBy("at", "desc").limit(50).get(),
     userRef(uid).collection("invites").orderBy("at", "desc").limit(10).get(),
     userRef(uid).get(),
     userRef(uid).collection("notices").orderBy("at", "desc").limit(NOTICES_MAX).get(),
+    // Bekleyen oyunlarda sırası gelen masalar
+    db.collection("tables").where("turnUid", "==", uid).limit(20).get(),
   ]);
   const now = Date.now();
   // Bildirimi gönderenlerin güncel adı, fotoğrafı ve seviyesi (bildirime dokununca sayfası açılır)
@@ -196,12 +198,15 @@ export const friendsStatus = onCall(async (req) => {
     // Geçerli masa davetleri: davet eden masa hâlâ açık (bekliyor) ve süre dolmadı.
     // Oyundaki arkadaşın daveti bekler; oyunu bitip menüye dönünce görür.
     invites: invites.docs
-      .filter((d) => now - (d.data().at as number) < INVITE_MS && inviteTables.get(d.id) === "waiting")
-      .map((d) => ({ tableId: d.id, name: d.data().name as string, code: d.data().code as string, type: d.data().type as string, fromUid: d.data().fromUid as string, accepted: d.data().accepted === true })),
+      .filter((d) => now - (d.data().at as number) < (d.data().async ? ASYNC_INVITE_MS : INVITE_MS) && inviteTables.get(d.id) === "waiting")
+      .map((d) => ({ tableId: d.id, name: d.data().name as string, code: d.data().code as string, type: d.data().type as string, fromUid: d.data().fromUid as string, accepted: d.data().accepted === true, async: d.data().async === true })),
+    asyncTurns: turns.docs.filter((d) => d.data().async === true && d.data().status === "playing").length,
   };
 });
 
 
+/** Bekleyen oyun daveti: 3 gün (masalar.ts ASYNC_INVITE_MS ile aynı). */
+const ASYNC_INVITE_MS = 3 * 24 * 3600_000;
 /** Masa daveti en fazla bu kadar geçerli (masa kapanınca daha önce düşer). */
 export const INVITE_MS = 60 * 60_000;
 const inviteRef = (uid: string, tableId: string) => userRef(uid).collection("invites").doc(tableId);
@@ -231,6 +236,8 @@ export const inviteFriend = onCall(async (req) => {
       code: table.code,
       type: table.type,
       at: Date.now(),
+      // Bekleyen oyun daveti 3 gün geçerli
+      ...(table.async === true ? { async: true } : {}),
     });
     // Davet eden, bekleme ekranında davetin durumunu görür (gönderildi / reddetti)
     t.update(tableRef(id), { [`invited.${fid}`]: (target.data()?.name as string) || "?", [`declined.${fid}`]: FieldValue.delete(), [`accepted.${fid}`]: FieldValue.delete() });

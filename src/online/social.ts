@@ -25,10 +25,15 @@ export interface TableInvite {
   fromUid?: string;
   /** Oyundaki oyuncu "oyunum bitince gelirim" dedi. */
   accepted?: boolean;
+  /** Bekleyen oyun daveti (hamle 36 saat). */
+  async?: boolean;
 }
+/** Profilim → Aktif oyunlarım: arkadaşla bekleyen (hamle 36 saat) oyunlar. */
+export interface AsyncGame { id: string; type: string; status: "waiting" | "playing"; opponent: string | null; oppBot: boolean; myTurn: boolean; deadline: number | null; host: boolean; code: string | null }
+export const asyncGames = () => call<{ list: AsyncGame[]; max: number }>("asyncGames");
 /** "… seni takip etmeye başladı" bildirimi. */
 export interface FollowNotice { id: string; kind: string; uid: string; name: string; photo: string | null; rate: number; played: number; won: number; at: number }
-export const friendsStatus = () => call<{ myRate?: number; friends: FriendStatus[]; requests: FriendRequest[]; invites: TableInvite[]; notices?: FollowNotice[] }>("friendsStatus");
+export const friendsStatus = () => call<{ myRate?: number; friends: FriendStatus[]; requests: FriendRequest[]; invites: TableInvite[]; notices?: FollowNotice[]; asyncTurns?: number }>("friendsStatus");
 export const clearNotices = (ids: string[]) => call("clearNotices", { ids });
 export const inviteFriend = (tableId: string, friendUid: string) => call("inviteFriend", { tableId, friendUid });
 export const acceptInvite = (tableId: string) => call<{ ok: boolean; code: string }>("acceptInvite", { tableId });

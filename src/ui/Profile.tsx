@@ -20,9 +20,8 @@ import { loadAccount } from "../account";
 import { rateTier } from "../economy/tables";
 import { TileView } from "./TileView";
 import { FeedbackDialog } from "./Menu";
-import { FriendsPanel } from "./Friends";
-import type { FriendStatus } from "../online/social";
-import type { GameRequestGame } from "../economy/tables";
+import { FriendsPanel, type OnGame } from "./Friends";
+import { AsyncGamesModal } from "./AsyncGames";
 import { MyGiftsPanel, ProfileGifts, SeatGifts } from "./Gifts";
 import { useFitToScreen } from "./fit";
 
@@ -268,7 +267,7 @@ function StatsDetail({ s }: { s: PlayerStats }) {
 }
 
 /** Sizin profil kartınız: fotoğraf, başarı yüzdesi, özet ve ayrıntılı istatistikler. */
-export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onShop, onInvite }: { name: string; onClose: () => void; onJoin?: (code: string) => void; onFriendGame?: (f: FriendStatus, game: GameRequestGame) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void; onInvite?: () => void }) {
+export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onShop, onInvite, onAsyncGame }: { name: string; onClose: () => void; onJoin?: (code: string) => void; onFriendGame?: OnGame; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void; onInvite?: () => void; onAsyncGame?: (tableId: string) => void }) {
   // Oyun masasından açılınca ayarlar doğrudan kaydedilir ve uygulamaya olayla bildirilir
   const [localSettings, setLocalSettings] = useState<Settings>(() => settingsProp ?? loadSettings());
   const settings = settingsProp ?? (standalone ? localSettings : undefined);
@@ -280,8 +279,10 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
   const photo = settings?.showPhoto === false ? null : loadPhoto();
   const [tab, setTab] = useState<"summary" | "detail" | "friends" | "gifts" | "settings">("summary");
   const fitRef = useFitToScreen<HTMLDivElement>();
+  const [asyncOpen, setAsyncOpen] = useState(false);
   return (
     <div className="modal-bg" onClick={onClose}>
+      {asyncOpen && onAsyncGame && <AsyncGamesModal onClose={() => setAsyncOpen(false)} onOpen={(id) => { onClose(); onAsyncGame(id); }} />}
       <div ref={fitRef} className={`modal profile-modal${tab === "detail" || tab === "settings" ? " profile-detail" : ""}`} onClick={(e) => e.stopPropagation()}>
         <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
         <div className="profile-banner">
@@ -306,7 +307,7 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
         ) : tab === "gifts" ? (
           <MyGiftsPanel />
         ) : tab === "friends" ? (
-          <FriendsPanel onJoin={onJoin && ((c) => { onClose(); onJoin(c); })} onGame={onFriendGame && ((f, g) => { onClose(); onFriendGame(f, g); })} />
+          <FriendsPanel onJoin={onJoin && ((c) => { onClose(); onJoin(c); })} onGame={onFriendGame && ((f, g, a) => { onClose(); onFriendGame(f, g, a); })} />
         ) : tab === "detail" ? (
           <StatsDetail s={s} />
         ) : (
@@ -315,6 +316,7 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
             <div className="profile-left">
               {(() => { const me = myRate(); return <RateCard rate={me.rate} won={me.won} played={me.played} />; })()}
               {onInvite && <button type="button" className="leader-btn leader-invite profile-invite" onClick={() => { onClose(); onInvite(); }}>🎁 {t("refBtn")}</button>}
+              {CLOUD && onAsyncGame && <button type="button" className="leader-btn profile-async" onClick={() => setAsyncOpen(true)}>{t("asyncGamesBtn")}</button>}
             </div>
             <TotalChips value={myChipsWon()} />
             <ProfileGifts />

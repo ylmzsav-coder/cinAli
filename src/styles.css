@@ -3287,3 +3287,23 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .feed-views-count.hidden { color: #ff6b8a; }
 .feed-views-eye { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 5px 9px; font-size: 1rem; border-radius: 999px; background: #e91e63; color: #fff; border: none; }
 .feed-views-go { font-size: 1.6rem; opacity: 0.6; padding: 0 4px; }
+
+/* Bekleyen oyun (hamle 36 saat): oyun isteğinde biçim seçimi, Profilim → Aktif oyunlarım */
+.game-req-mode { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 4px; }
+.game-req-mode button { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 6px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.25); background: rgba(0,0,0,0.25); color: inherit; }
+.game-req-mode button small { font-size: 0.72rem; opacity: 0.85; }
+.game-req-mode button.on { border-color: #d7eba0; background: linear-gradient(#5e7d2f, #2c4212); color: #fff; }
+.game-req-mode button:disabled { opacity: 0.45; }
+.profile-left .profile-async { width: 100%; min-height: 44px; margin-top: 8px; border: 2px solid rgba(215, 235, 160, 0.45); border-radius: 14px; font-weight: 900; font-size: 1.05rem; background: linear-gradient(#5e7d2f, #2c4212); /* nefti yeşili */ color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,0.35); box-shadow: inset 0 2px 0 rgba(255,255,255,0.35), 0 2px 6px rgba(0,0,0,0.35); }
+.async-games-bg { z-index: 80; }
+.async-games-modal { max-width: 440px; position: relative; }
+.async-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; max-height: 60vh; overflow-y: auto; }
+.async-row { display: flex; align-items: center; gap: 6px; }
+.async-open { flex: 1; display: grid; grid-template-columns: 1fr auto; grid-template-areas: "game state" "opp state"; text-align: left; gap: 2px 8px; padding: 8px 10px; border-radius: 12px; border: 2px solid rgba(255,255,255,0.18); background: rgba(0,0,0,0.25); color: inherit; }
+.async-open:disabled { opacity: 0.8; }
+.async-row.my-turn .async-open { border-color: #d7eba0; background: linear-gradient(#5e7d2f, #2c4212); color: #fff; }
+.async-game { grid-area: game; font-weight: 800; }
+.async-opp { grid-area: opp; font-size: 0.85rem; opacity: 0.9; }
+.async-state { grid-area: state; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
+.async-state small { font-size: 0.75rem; opacity: 0.85; }
+.async-note { font-weight: 800; color: #d7eba0; }

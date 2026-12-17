@@ -660,11 +660,13 @@ export function App() {
   return (
     <Hub
       onJoinInvite={CLOUD ? (code) => { setOnline({ kind: "join", code }); setScreen("online"); } : undefined}
-      onFriendGame={CLOUD ? (f, game) => {
+      onAsyncGame={CLOUD ? (tableId) => { setOnline({ kind: "resume", tableId }); setScreen("online"); } : undefined}
+      onFriendGame={CLOUD ? (f, game, async) => {
         // Arkadaşa oyun isteği: kendi seviyesinin iki kişilik özel odası açılır, arkadaşa davet gider.
         const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" ? matchTable(game, MATCH_STAKES[0].entry, true) : duelTable(DUEL_STAKES[0].entry);
         if (!table) return;
-        setOnline({ kind: "create", table, inviteUid: f.uid });
+        // async: bekleyen oyun (hamle 36 saat; masa sunucuda bekler)
+        setOnline({ kind: "create", table, inviteUid: f.uid, async });
         setScreen("online");
       } : undefined}
       settings={settings}
@@ -672,7 +674,7 @@ export function App() {
       canResume={!!saved || !!online}
       resumeLabel={
         online
-          ? online.kind === "join"
+          ? online.kind === "join" || online.kind === "resume"
             ? t("privateTable")
             : t("resumeTable", { name: t(`table_${online.table.id}` as "table_caylak") })
           : inProgress

@@ -45,3 +45,23 @@ export async function notifyFollows(list: FollowNotice[], enabled: boolean): Pro
     /* izin ya da eklenti yoksa sessizce geç */
   }
 }
+
+const TURN_KEY = "wordokey.asyncTurns";
+/**
+ * Bekleyen oyunlarda "sıra sende" sayısı arttıysa telefona bildirim (uygulama açıkken).
+ * Son görülen sayı saklanır; azalınca yalnızca kayıt güncellenir.
+ */
+export async function notifyAsyncTurns(n: number, enabled: boolean): Promise<void> {
+  const before = Number(localStorage.getItem(TURN_KEY) ?? 0) || 0;
+  localStorage.setItem(TURN_KEY, String(n));
+  if (n <= before || !enabled || !Capacitor.isNativePlatform()) return;
+  try {
+    const perm = await LocalNotifications.checkPermissions();
+    if (perm.display !== "granted") return;
+    await LocalNotifications.schedule({
+      notifications: [{ id: ID_BASE + 950, title: t("asyncTurnNotifyTitle"), body: t("asyncTurnNotifyBody"), smallIcon: "ic_stat_notify", iconColor: "#6b8e3f" }],
+    });
+  } catch {
+    /* izin ya da eklenti yoksa sessizce geç */
+  }
+}

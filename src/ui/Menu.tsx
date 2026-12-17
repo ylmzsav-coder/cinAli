@@ -24,7 +24,7 @@ import { chatTermsAccepted } from "../terms";
 import { KumbaraIcon } from "./Kumbara";
 import { DiceIcon } from "./Dice";
 import { Chips } from "./Chips";
-import { type GameRequestGame, type TableConfig, duelTable, privateOf, rateTier, tableById, winnerPrize } from "../economy/tables";
+import { type TableConfig, duelTable, privateOf, rateTier, tableById, winnerPrize } from "../economy/tables";
 import { RateRing, tierName } from "./RateRing";
 import { TeapotIcon } from "./Teapot";
 import { UzayIcon } from "../uzay/art";
@@ -32,9 +32,10 @@ import { myRate } from "../stats";
 import { duelRate, loadDuelStats } from "../stats";
 import { CLOUD } from "../online/cloud";
 import { duelsMyTurnCount } from "../duelNotify";
-import { type FollowNotice, type FriendStatus, type TableInvite, blockPlayer, clearNotices, declineInvite, friendsStatus } from "../online/social";
-import { notifyFollows } from "../followNotify";
+import { type FollowNotice, type TableInvite, blockPlayer, clearNotices, declineInvite, friendsStatus } from "../online/social";
+import { notifyAsyncTurns, notifyFollows } from "../followNotify";
 import { Avatar, MyStatsModal } from "./Profile";
+import type { OnGame } from "./Friends";
 import { tableLabel } from "./tableLabel";
 import { TopHatIcon } from "./TopHat";
 import { MicIcon } from "./MicIcon";
@@ -76,10 +77,12 @@ interface HubProps {
   /** Gelen masa davetine katıl (davet kodu). */
   onJoinInvite?: (code: string) => void;
   /** Profildeki arkadaş listesinden oyun isteği (aynı seviyedeki çevrimiçi arkadaşa). */
-  onFriendGame?: (f: FriendStatus, game: GameRequestGame) => void;
+  onFriendGame?: OnGame;
+  /** Profilim → Aktif oyunlarım: bekleyen oyuna dön. */
+  onAsyncGame?: (tableId: string) => void;
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onPractice, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onPractice, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame, onAsyncGame }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -100,7 +103,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
     return () => clearInterval(id);
   }, []);
   void turnTick;
-  const myTurns = settings.notify === false ? 0 : duelsMyTurnCount(activeDuels ?? []);
+  // Bekleyen çevrimiçi oyunlarda sıra sende olanlar (sunucudan, arkadaş durumu sorgusuyla)
+  const [asyncTurns, setAsyncTurns] = useState(0);
+  const myTurns = settings.notify === false ? 0 : duelsMyTurnCount(activeDuels ?? []) + asyncTurns;
   const [ozelOpen, setOzelOpen] = useState(false);
   const [sosyeteOpen, setSosyeteOpen] = useState(false);
   const [carliOpen, setCarliOpen] = useState(false);
@@ -137,6 +142,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
       const list = (r.notices ?? []).filter((n) => !noticeDone.current.has(`${n.id}@${n.at}`));
       void notifyFollows(list, settings.notify !== false);
       setNotice((cur) => cur ?? list[0] ?? null);
+      setAsyncTurns(r.asyncTurns ?? 0);
+      void notifyAsyncTurns(r.asyncTurns ?? 0, settings.notify !== false);
     }, () => {});
     check();
     const id = setInterval(check, wantInvites ? 10_000 : 30_000);
@@ -317,7 +324,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {duel2Terms && <ChatTermsModal room="duel2" onAccept={() => { setDuel2Terms(false); onDuel2(); }} onClose={() => setDuel2Terms(false)} onRead={() => { setDuel2Terms(false); onTerms(); }} onPrivacy={() => { setDuel2Terms(false); onPrivacy(); }} onCommunity={() => { setDuel2Terms(false); onCommunity(); }} />}
           {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onInvite={() => setInviteOpen(true)} onJoin={onJoinInvite} onFriendGame={onFriendGame}
-            settings={settings} onSettings={onSettings} onShop={onShop} />}
+            onAsyncGame={onAsyncGame} settings={settings} onSettings={onSettings} onShop={onShop} />}
         </div>
         <div className="hub-right">
           {/* Ses / müzik / titreşim: sağ sütunun en üstünde, sağ köşede (menü düğmeleri bunun altında) */}
@@ -363,6 +370,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                     <small>{t("entry")} <Chips amount={tableById(invite.type)!.entry} /> → {t("toWinner")} <Chips amount={winnerPrize(tableById(invite.type)!)} /></small>
                   )}
                 </div>
+                {invite.async && <p className="async-note invite-async">{t("asyncBadge")}</p>}
                 <p className="invite-text">{t("inviteWaiting", { name: invite.name, table: invite.type.startsWith("ozel") ? t("ozelShort") : tableLabel(invite.type) })}</p>
                 <div className="modal-actions">
                   <button type="button" className="primary" onClick={() => { const c = invite.code; setInvite(null); onJoinInvite(c); }}>✅ {t("inviteAccept")}</button>

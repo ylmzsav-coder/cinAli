@@ -1,3 +1,4 @@
+import { shortLeft } from "./timeLeft";
 import { W101Icon } from "./BrandLogo";
 import { ExitIcon } from "./ExitIcon";
 import { BACK_EVENT } from "../backButton";
@@ -1451,7 +1452,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
             </span>
             {timerStyle(ME) && (
               <span className={`timer-badge ${secondsLeft <= WARN_SECONDS ? "urgent" : ""}`} style={{ background: timerColor }} role="timer" aria-label={t("timeLeft", { n: secondsLeft })}>
-                ⏱ {secondsLeft}
+                ⏱ {shortLeft(secondsLeft)}
               </span>
             )}
             {slots.map((id, i) => {

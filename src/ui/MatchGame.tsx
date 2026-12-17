@@ -3,6 +3,7 @@
  * Sunucu açıkken (CLOUD) masa çevrimiçidir: gerçek oyuncularla eşleşilir, boş koltuklara bilgisayar oturur;
  * değilse cihazda bilgisayarlara karşı oynanır. Oyun bitmeden masadan çıkılırsa yenilgi sayılır.
  */
+import { shortLeft } from "./timeLeft";
 import { ExitIcon } from "./ExitIcon";
 import { MatchChat } from "./MatchChat";
 import type { ChatChannel } from "./Game";
@@ -706,7 +707,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
       <div className={`ct-rack-row ${timeFrac !== null ? "timed" : ""}`}
         style={timeFrac !== null ? ({ "--p": `${(timeFrac * 100).toFixed(1)}%`, "--tc": timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)" } as CSSProperties) : undefined}>
         {secondsLeft !== null && timeFrac !== null && (
-          <span className={`timer-badge ct-timer-badge ${secondsLeft <= 10 ? "urgent" : ""}`} style={{ background: timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)" }} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {secondsLeft}</span>
+          <span className={`timer-badge ct-timer-badge ${secondsLeft <= 10 ? "urgent" : ""}`} style={{ background: timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)" }} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {shortLeft(secondsLeft)}</span>
         )}
         <div className={`ct-rack ${dragging?.target === "rack" ? "drop-over" : ""} ${dealing ? "dealing" : ""}`} role="list" style={V.cols ? { gridTemplateColumns: `repeat(${V.cols}, minmax(0, 1fr))` } : undefined}>
           {layout.map((id, i) => {

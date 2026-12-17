@@ -60,14 +60,18 @@ interface TableDoc {
   deadline: number | null;
   view: string | null;
   payouts?: Record<string, number>;
+  /** Bekleyen oyun: hamle 36 saat, oyuncu masadan çıkıp sonra döner. */
+  async?: boolean;
 }
 
 /** Masaya nasıl girildiği. */
 export type OnlineEntry =
   | { kind: "public"; table: TableConfig; bot?: boolean; again?: number }
   /** inviteUid: profildeki arkadaş listesinden oyun isteği; masa açılınca o arkadaşa davet gider. */
-  | { kind: "create"; table: TableConfig; inviteUid?: string }
-  | { kind: "join"; code: string };
+  | { kind: "create"; table: TableConfig; inviteUid?: string; async?: boolean }
+  | { kind: "join"; code: string }
+  /** Profilim → Aktif oyunlarım: oturulan bekleyen oyuna dönüş. */
+  | { kind: "resume"; tableId: string };
 
 interface Props {
   entry: OnlineEntry;
@@ -137,12 +141,15 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
         // masaya katılmadan önce hesabın hazır olduğundan emin ol (tekrar çağrılabilir).
         await call("bootstrap", { name: settings.name });
         const res =
-          entry.kind === "join"
+          entry.kind === "resume"
+            ? { tableId: entry.tableId }
+            : entry.kind === "join"
             ? await call<{ tableId: string }>("joinPrivateTable", { code: entry.code, name })
             : await call<{ tableId: string }>(entry.kind === "create" ? "createPrivateTable" : "joinTable", {
                 type: entry.table.id,
                 lang: settings.gameLang,
                 name,
+                ...(entry.kind === "create" && entry.async ? { async: true } : {}),
               });
         if (alive) setTableId(res.tableId);
         // "Bilgisayara karşı oyna": masa açılır açılmaz bilgisayarla başlar
@@ -344,7 +351,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
     );
 
   if (!doc_ || !uid) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
-  const cfg = tableById(doc_.type) ?? (entry.kind !== "join" ? entry.table : undefined);
+  const cfg = tableById(doc_.type) ?? (entry.kind !== "join" && entry.kind !== "resume" ? entry.table : undefined);
   if (!cfg) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
 
   if (doc_.status === "waiting" && !doc_.private) {
@@ -382,11 +389,18 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
         {doc_.private ? (
           <PrivateLobby code={doc_.code ?? ""} isHost={doc_.seats[0]?.uid === uid} onStart={() => call("startTable", { tableId })}
             tableId={tableId!} seatedUids={doc_.uids} invitedMap={doc_.invited ?? {}} declinedMap={doc_.declined ?? {}} acceptedMap={doc_.accepted ?? {}}
-            autoInvite={entry.kind === "create" ? entry.inviteUid : undefined} />
+            autoInvite={entry.kind === "create" ? entry.inviteUid : undefined} async={doc_.async} />
         ) : (
           <>
             <p className="muted">{t("waitingDesc", { n: left })}</p>
             <button type="button" className="primary big" onClick={() => void call("startTable", { tableId }).catch(() => {})}>{t("startNow")}</button>
+          </>
+        )}
+        {doc_.async && (
+          <>
+            <p className="async-note">{t("asyncBadge")}</p>
+            <p className="muted small">{t("asyncWaitingNote")}</p>
+            <button type="button" className="primary big async-to-menu" onClick={onExit}>{t("asyncToMenu")}</button>
           </>
         )}
         <button type="button" className="big" onClick={leave}>{t("leaveTable")}</button>
@@ -478,7 +492,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
 }
 
 /** Özel masa bekleme alanı: davet kodu, paylaş, (kurucu için) başlat. */
-function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, declinedMap, acceptedMap, autoInvite }: { code: string; isHost: boolean; onStart: () => Promise<unknown>; tableId: string; seatedUids: string[]; invitedMap: Record<string, string>; declinedMap: Record<string, string>; acceptedMap: Record<string, string>; autoInvite?: string }) {
+function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, declinedMap, acceptedMap, autoInvite, async: asyncTable }: { async?: boolean; code: string; isHost: boolean; onStart: () => Promise<unknown>; tableId: string; seatedUids: string[]; invitedMap: Record<string, string>; declinedMap: Record<string, string>; acceptedMap: Record<string, string>; autoInvite?: string }) {
   // Arkadaş listesinden doğrudan davet.
   // Liste 10 sn'de bir yenilenir: çevrimiçi / oyunda / çevrimdışı durumu canlı görünür.
   const [friends, setFriends] = useState<FriendStatus[] | null>(null);
@@ -542,7 +556,7 @@ function PrivateLobby({ code, isHost, onStart, tableId, seatedUids, invitedMap, 
                 <div key={f.uid} className={`friend-row ${f.online ? "" : "is-offline"}`}>
                   <span className="friend-ava"><Avatar name={f.name} seat={1} size="sm" /><i className={`presence ${f.online ? "on" : ""}`} aria-hidden /></span>
                   <span className="friend-name">{f.name}<small className="muted">{declined ? `✖ ${t("inviteDeclined")}` : acceptedMap[f.uid] ? `✓ ${t("inviteAcceptedBy")}` : done ? `✓ ${f.tableStatus === "playing" ? t("inviteWaitsGame") : t("inviteSent")}` : status}</small></span>
-                  <button type="button" className="primary small-btn" disabled={!f.online || done} title={!f.online ? t("offline") : undefined} onClick={() => void inviteOne(f)}>
+                  <button type="button" className="primary small-btn" disabled={(!f.online && !asyncTable) || done} title={!f.online && !asyncTable ? t("offline") : undefined} onClick={() => void inviteOne(f)}>
                     {done ? "✓" : declined ? t("inviteAgain") : t("inviteSeat")}
                   </button>
                 </div>

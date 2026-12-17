@@ -14,10 +14,10 @@ import {
 import { cloudFeed, profileViews, reportPhoto, revealView, type ProfileView } from "../online/feed";
 import { PROFILE_VIEW_PRICE } from "../economy/config";
 import { loadStats } from "../stats";
-import { GAME_REQUEST_GAMES, ONLINE_GAMES, rateTier, type GameRequestGame } from "../economy/tables";
+import { rateTier } from "../economy/tables";
 import { loadSettings } from "../storage";
 import { Avatar, checkPhoto, loadPhoto } from "./Profile";
-import { gameLabel } from "./Friends";
+import { GameRequestModal, type OnGame } from "./Friends";
 import { CLOUD, currentUser } from "../online/cloud";
 import { setPortraitPage } from "../display";
 import { VideoTrim } from "./VideoTrim";
@@ -26,10 +26,8 @@ import { BrandLogo } from "./BrandLogo";
 import { GAME_LINK, shareProfileCard } from "./profileCard";
 import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "../economy/tables";
 import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type VideoDraft } from "../video";
-import type { FriendStatus } from "../online/social";
 import { tierName } from "./RateRing";
 
-type OnGame = (f: FriendStatus, game: GameRequestGame) => void;
 /** Paylaşım ve yorum sahibine yapılan işler: oyun isteği, sayfasını açma, sahiplik. */
 interface Ctx {
   api: FeedApi;
@@ -686,24 +684,8 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
       </div>
       {follow && <FollowSheet who={follow.who} kind={follow.kind} ctx={ctx} onClose={() => setFollow(null)} />}
       {pick && onGame && (
-        <div className="modal-bg game-req-bg feed-req-bg" onClick={(e) => { e.stopPropagation(); setPick(null); }}>
-          <div className="modal game-req-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("gameRequestTitle", { name: pick.name })}>
-            <h3>{t("gameRequestTitle", { name: pick.name })}</h3>
-            <div className="game-req-list">
-              {GAME_REQUEST_GAMES.map((g) => {
-                const live = ONLINE_GAMES.includes(g);
-                return (
-                  <button key={g} type="button" className={`big game-req-${g} ${live ? "primary" : ""}`} disabled={!live}
-                    onClick={() => { const a = pick; setPick(null); onClose(); onGame({ uid: a.uid!, name: a.name, online: true, tableStatus: null, rate: a.rate }, g); }}>
-                    <span>{gameLabel(g)}</span>
-                    {!live && <small className="game-req-soon">{t("gameRequestSoon")}</small>}
-                  </button>
-                );
-              })}
-            </div>
-            <button type="button" className="link" onClick={() => setPick(null)}>{t("cancel")}</button>
-          </div>
-        </div>
+        <GameRequestModal name={pick.name} className="feed-req-bg" onClose={() => setPick(null)}
+          onPick={(g, w) => { const a = pick; onClose(); onGame({ uid: a.uid!, name: a.name, online: true, tableStatus: null, rate: a.rate }, g, w); }} />
       )}
     </div>
   );

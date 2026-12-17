@@ -2,6 +2,7 @@
 export { bootstrap, claimDaily, claimRefill, rewardAd, testPurchase, testSetStats, testSetWallet } from "./wallet";
 export {
   act,
+  asyncGames,
   claimTimeout,
   createPrivateTable,
   joinPrivateTable,

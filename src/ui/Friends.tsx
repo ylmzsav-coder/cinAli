@@ -9,11 +9,51 @@ import { tierName } from "./RateRing";
 /** Oyun isteği penceresindeki oyun adları. */
 export const gameLabel = (g: GameRequestGame) => (g === "okey" ? "🔤 Word Okey" : g === "w101" ? "🎯 Word 101" : g === "uzay" ? `🪐 ${t("spaceTitle")}` : `🌙 ${t("ciftetelliButton")}`);
 
+/** Oyun isteği: oyun seçilir; async = bekleyen oyun (hamle 36 saat). */
+export type OnGame = (f: FriendStatus, game: GameRequestGame, async?: boolean) => void;
+
+/**
+ * Oyun isteği penceresi: önce oyun biçimi (canlı / bekleyen), sonra oyun seçilir.
+ * Arkadaş çevrimdışıysa yalnızca bekleyen oyun gönderilebilir (online === false).
+ */
+export function GameRequestModal({ name, online, onPick, onClose, className = "" }: { name: string; online?: boolean; onPick: (g: GameRequestGame, async: boolean) => void; onClose: () => void; className?: string }) {
+  const [wait, setWait] = useState(online === false);
+  return (
+    <div className={`modal-bg game-req-bg ${className}`} onClick={(e) => { e.stopPropagation(); onClose(); }}>
+      <div className="modal game-req-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("gameRequestTitle", { name })}>
+        <h3>{t("gameRequestTitle", { name })}</h3>
+        <div className="game-req-mode" role="radiogroup">
+          <button type="button" role="radio" aria-checked={!wait} className={`game-req-live ${!wait ? "on" : ""}`} disabled={online === false} onClick={() => setWait(false)}>
+            <b>{t("asyncModeLive")}</b><small>{t("asyncModeLiveHint")}</small>
+          </button>
+          <button type="button" role="radio" aria-checked={wait} className={`game-req-wait ${wait ? "on" : ""}`} onClick={() => setWait(true)}>
+            <b>{t("asyncModeWait")}</b><small>{t("asyncModeWaitHint")}</small>
+          </button>
+        </div>
+        {online === false && <p className="muted small">{t("asyncLiveNeedsOnline")}</p>}
+        <div className="game-req-list">
+          {GAME_REQUEST_GAMES.map((g) => {
+            const live = ONLINE_GAMES.includes(g);
+            return (
+              <button key={g} type="button" className={`big game-req-${g} ${live ? "primary" : ""}`} disabled={!live}
+                onClick={() => { onClose(); onPick(g, wait); }}>
+                <span>{gameLabel(g)}</span>
+                {!live && <small className="game-req-soon">{t("gameRequestSoon")}</small>}
+              </button>
+            );
+          })}
+        </div>
+        <button type="button" className="link" onClick={onClose}>{t("cancel")}</button>
+      </div>
+    </div>
+  );
+}
+
 /**
  * Profildeki arkadaş listesi: bekleyen istekler, çevrimiçi durum ve masada
  * oynayan arkadaşın masasını izleme.
  */
-export function FriendsPanel({ onJoin, onGame }: { onJoin?: (code: string) => void; onGame?: (f: FriendStatus, game: GameRequestGame) => void }) {
+export function FriendsPanel({ onJoin, onGame }: { onJoin?: (code: string) => void; onGame?: OnGame }) {
   const [friends, setFriends] = useState<FriendStatus[] | null>(null);
   const [myRate, setMyRate] = useState<number | null>(null);
   // Oyun isteği: seçilen arkadaş için 4 oyundan biri seçilir
@@ -71,7 +111,7 @@ export function FriendsPanel({ onJoin, onGame }: { onJoin?: (code: string) => vo
             <div key={v.tableId} className="friend-row invite-row">
               <span className="friend-name">
                 {v.name}
-                <small className="muted">{t("inviteTable")}</small>
+                <small className="muted">{v.async ? t("asyncBadge") : t("inviteTable")}</small>
               </span>
               {onJoin && <button type="button" className="primary small-btn" onClick={() => onJoin(v.code)}>{t("joinFree")}</button>}
               <button type="button" className="small-btn" onClick={() => void declineInvite(v.tableId).then(load)}>{t("decline")}</button>
@@ -117,7 +157,7 @@ export function FriendsPanel({ onJoin, onGame }: { onJoin?: (code: string) => vo
               {onGame && myRate != null && f.rate != null && (() => {
                 const same = sameTier(myRate, f.rate);
                 // Oyundaki arkadaşa da gider: "oyunun bitince benimle oynar mısın?" diye sorulur
-                const ok = same && f.online;
+                const ok = same;
                 return (
                   <button type="button" className={`small-btn game-req-btn ${ok ? "primary" : ""}`} disabled={!ok}
                     title={!same ? t("gameRequestOtherTier") : !f.online ? t("offline") : f.tableStatus ? t("friendInGameReq") : undefined}
@@ -133,24 +173,7 @@ export function FriendsPanel({ onJoin, onGame }: { onJoin?: (code: string) => vo
       {onGame && myRate != null && <p className="muted small game-req-hint">{t("gameRequestHint", { tier: tierName(myRate) })}</p>}
       <p className="muted small">{t("friendsHint")}</p>
       {pick && onGame && (
-        <div className="modal-bg game-req-bg" onClick={() => setPick(null)}>
-          <div className="modal game-req-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("gameRequestTitle", { name: pick.name })}>
-            <h3>{t("gameRequestTitle", { name: pick.name })}</h3>
-            <div className="game-req-list">
-              {GAME_REQUEST_GAMES.map((g) => {
-                const live = ONLINE_GAMES.includes(g);
-                return (
-                  <button key={g} type="button" className={`big game-req-${g} ${live ? "primary" : ""}`} disabled={!live}
-                    onClick={() => { const f = pick; setPick(null); onGame(f, g); }}>
-                    <span>{gameLabel(g)}</span>
-                    {!live && <small className="game-req-soon">{t("gameRequestSoon")}</small>}
-                  </button>
-                );
-              })}
-            </div>
-            <button type="button" className="link" onClick={() => setPick(null)}>{t("cancel")}</button>
-          </div>
-        </div>
+        <GameRequestModal name={pick.name} online={pick.online} onClose={() => setPick(null)} onPick={(g, w) => onGame(pick, g, w)} />
       )}
     </div>
   );

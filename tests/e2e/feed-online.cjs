@@ -82,6 +82,11 @@ async function player(browser, name, photo) {
   await B.locator(".feed-player-req").tap();
   check("B: oyuncu sayfasında fotoğrafı şikâyet düğmesi", (await B.locator(".feed-photo-report").count()) === 1);
   check("B: oyun isteği penceresi açılır (oyun seçimi)", await until(async () => (await B.locator(".game-req-modal").count()) === 1));
+  // Oyun biçimi: Canlı (seçili) / Bekleyen oyun (hamle 36 saat)
+  check("B: oyun isteğinde Canlı / Bekleyen oyun seçimi", (await B.locator(".game-req-live.on").count()) === 1 && (await B.locator(".game-req-wait").count()) === 1);
+  await B.locator(".game-req-wait").tap();
+  check("B: Bekleyen oyun seçilir", (await B.locator(".game-req-wait.on").count()) === 1 && /36/.test(await B.locator(".game-req-wait").innerText()));
+  await B.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/game-req-async.png` : "/dev/null" }).catch(() => {});
   await B.locator(".game-req-modal .link").tap();
   // Takip et: düğme "Takip ediliyor" olur, takipçi sayısı artar; A'ya bildirim gider
   check("B: oyuncu sayfasında Takip et düğmesi", (await B.locator(".feed-follow-toggle").innerText()).includes("Takip et"));
@@ -124,6 +129,20 @@ async function player(browser, name, photo) {
   await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/views-open.png` : "/dev/null" }).catch(() => {});
   await A.locator(".feed-views-row:not(.is-hidden)").tap();
   check("A: açılan kişiye basınca Bora'nın akış sayfası", await until(async () => (await A.locator(".feed-me-name").innerText()) === "Bora" && (await A.locator(".feed-views-modal").count()) === 0));
+
+  // Bekleyen oyun: Bora'ya Word 101 isteği (hamle 36 saat) → bekleme odası, Profilim → Aktif oyunlarım
+  await A.locator(".feed-player-req").tap();
+  await until(async () => (await A.locator(".game-req-modal").count()) === 1);
+  await A.locator(".game-req-wait").tap();
+  await A.locator(".game-req-modal .game-req-w101").tap();
+  check("A: bekleyen oyun masası açılır (davet bekler notu)", await until(async () => (await A.locator(".async-to-menu").count()) === 1 && /36/.test(await A.locator(".async-note").innerText())));
+  await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/async-waiting.png` : "/dev/null" }).catch(() => {});
+  await A.locator(".async-to-menu").tap();
+  await until(async () => (await A.locator(".hub-rate").count()) === 1);
+  await A.locator(".hub-rate").tap();
+  await A.locator(".profile-async").tap();
+  check("A: Aktif oyunlarım: Word 101, Davet bekleniyor", await until(async () => /Word 101[\s\S]*Davet bekleniyor/.test(await A.locator(".async-list").innerText())));
+  await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/async-list.png` : "/dev/null" }).catch(() => {});
 
   check("tarayıcı hatası yok", !A.errors.length && !B.errors.length, [...A.errors, ...B.errors].join(" | "));
   console.log(ok ? "HEPSİ GEÇTİ" : "HATA VAR");
