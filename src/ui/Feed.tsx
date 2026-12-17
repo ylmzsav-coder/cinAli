@@ -90,13 +90,16 @@ function CardPhoto({ name, photo, rate }: { name: string; photo: string | null; 
 
 type Follow = { followers: number; following: number };
 
-/** Takipçi (onu arkadaş listesine ekleyenler) ve takip (kendi listesindekiler); çevrimdışıyken gösterilmez. */
+/**
+ * Takipçi (onu arkadaş listesine ekleyenler) ve takip (kendi listesindekiler). Her zaman görünür:
+ * çevrimdışıyken arkadaş listesi olmadığından 0; çevrimiçi sayılar sunucudan gelene dek "–".
+ */
 function Followers({ n }: { n?: Follow }) {
-  if (!n) return null;
+  const show = (v: number | undefined) => (v !== undefined ? formatNumber(v) : CLOUD ? "–" : "0");
   return (
     <div className="feed-followers">
-      <span><b>{formatNumber(n.followers)}</b> {t("feedFollowers")}</span>
-      <span><b>{formatNumber(n.following)}</b> {t("feedFollowing")}</span>
+      <span><b>{show(n?.followers)}</b> {t("feedFollowers")}</span>
+      <span><b>{show(n?.following)}</b> {t("feedFollowing")}</span>
     </div>
   );
 }

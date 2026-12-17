@@ -408,7 +408,7 @@ for (const tb of TABLES) {
     // Akış: ana ekranda yan yana Akış (Paylaşımlarım) ve Ana akış; yazı paylaşılır, küfürlü yazı paylaşılmaz, yorum yapılır
     await p.locator(".leader-feed-mine").tap(); await W(p, 300);
     check("Akış düğmesi Paylaşımlarım'ı açar", (await p.locator(".feed-me").count()) === 1);
-    check("çevrimdışıyken takipçi/takip sayısı gösterilmez", (await p.locator(".feed-followers").count()) === 0);
+    check("çevrimdışıyken de Takipçiler / Takip görünür (0 / 0)", /^0\s*Takipçiler\s*0\s*Takip$/.test((await p.locator(".feed-followers").innerText()).trim()));
     await p.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
     await p.locator(".feed-compose textarea").fill("amk"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
     const blocked = await p.locator(".feed-compose .feed-err").count();
