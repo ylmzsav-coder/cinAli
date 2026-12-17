@@ -177,9 +177,23 @@ export function addPost(kind: PostKind, author: FeedAuthor, text: string, image?
   return saveFeed([post, ...loadFeed()]) ? post : null;
 }
 
-export function deletePost(id: string) {
-  saveFeed(loadFeed().filter((p) => p.id !== id));
+/** Paylaşımı siler; gerçekten silindiyse true (bazı telefonlarda büyük kayıt yerinde yazılamaz: önce eskisi kaldırılır). */
+export function deletePost(id: string): boolean {
+  const list = loadFeed();
+  if (!list.some((p) => p.id === id)) return true;
+  const rest = list.filter((p) => p.id !== id);
+  if (!saveFeed(rest)) {
+    try {
+      localStorage.removeItem(KEY);
+      localStorage.setItem(KEY, JSON.stringify(rest));
+      window.dispatchEvent(new CustomEvent(FEED_EVENT));
+    } catch {
+      // Hiç yazılamadıysa eski liste geri konur (paylaşımlar kaybolmasın)
+      try { localStorage.setItem(KEY, JSON.stringify(list)); } catch { /* yer yok */ }
+    }
+  }
   void deleteLocalVideo(id);
+  return !loadFeed().some((p) => p.id === id);
 }
 
 export function toggleLike(id: string) {
@@ -290,7 +304,7 @@ export const localFeed: FeedApi = {
     if (p && p.liked !== on) toggleLike(id);
   },
   async comment(id, author, text) { addComment(id, author, text); },
-  async remove(id) { deletePost(id); },
+  async remove(id) { if (!deletePost(id)) throw new Error("deleteFailed"); },
   async removeComment(id, cid) { deleteComment(id, cid); },
   async report() { /* cihazda başka oyuncu yok */ },
   async follows() { return []; /* arkadaş listesi çevrimiçi */ },

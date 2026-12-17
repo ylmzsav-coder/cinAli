@@ -1093,6 +1093,8 @@ const fr: Messages = {
   feedPhDuelReply: "Je suis partant ! …",
   feedDelete: "Supprimer",
   feedDeleteAsk: "Supprimer cette publication ?",
+  feedDeleted: "🗑️ Publication supprimée.",
+  feedDeleteFailed: "Impossible de supprimer la publication. Fermez et rouvrez l'application, puis réessayez.",
   feedEmpty: "Aucune publication. Sois le premier !",
   feedNow: "maintenant",
   feedMinAgo: "il y a {n} min",

@@ -1093,6 +1093,8 @@ const de: Messages = {
   feedPhDuelReply: "Ich bin dabei! …",
   feedDelete: "Löschen",
   feedDeleteAsk: "Diesen Beitrag löschen?",
+  feedDeleted: "🗑️ Beitrag gelöscht.",
+  feedDeleteFailed: "Der Beitrag konnte nicht gelöscht werden. Schließe die App, öffne sie erneut und versuche es noch einmal.",
   feedEmpty: "Noch keine Beiträge. Sei der Erste!",
   feedNow: "jetzt",
   feedMinAgo: "vor {n} Min.",

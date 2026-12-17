@@ -1100,6 +1100,8 @@ const tr = {
   feedPhDuelReply: "Ben varım! …",
   feedDelete: "Sil",
   feedDeleteAsk: "Bu paylaşım silinsin mi?",
+  feedDeleted: "🗑️ Paylaşım silindi.",
+  feedDeleteFailed: "Paylaşım silinemedi. Uygulamayı kapatıp açın, yeniden deneyin.",
   feedEmpty: "Henüz paylaşım yok. İlk paylaşımı sen yap!",
   feedNow: "şimdi",
   feedMinAgo: "{n} dk önce",

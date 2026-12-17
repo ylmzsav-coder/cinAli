@@ -1093,6 +1093,8 @@ const pt: Messages = {
   feedPhDuelReply: "Tô dentro! …",
   feedDelete: "Excluir",
   feedDeleteAsk: "Excluir esta publicação?",
+  feedDeleted: "🗑️ Publicação excluída.",
+  feedDeleteFailed: "Não foi possível excluir a publicação. Feche e abra o app de novo e tente outra vez.",
   feedEmpty: "Nenhuma publicação ainda. Seja o primeiro!",
   feedNow: "agora",
   feedMinAgo: "há {n} min",

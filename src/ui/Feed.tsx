@@ -41,6 +41,8 @@ interface Ctx {
   follows: (a: FeedAuthor, kind: FollowKind) => void;
   note: (s: string) => void;
   reload: () => void;
+  /** Silinen paylaşımı listeden hemen kaldırır */
+  drop: (id: string) => void;
   /** Paylaşım yapıldı: ses, "Paylaşıldı" bildirimi, akış yenilenir ve yeni paylaşıma kaydırılır. */
   posted: () => void;
 }
@@ -52,7 +54,7 @@ function errText(r: CheckResult): string | null {
   if (r === "ok") return null;
   return t(r === "empty" ? "feedErrEmpty" : r === "long" ? "feedErrLong" : r === "profane" ? "feedErrProfane" : r === "adult" ? "err.adultContent" : r === "contact" ? "feedErrContact" : "feedErrLink");
 }
-const failText = (e: unknown) => ((e as Error)?.message === "full" ? t("feedErrFull") : errorText(e));
+const failText = (e: unknown) => ((e as Error)?.message === "full" ? t("feedErrFull") : (e as Error)?.message === "deleteFailed" ? t("feedDeleteFailed") : errorText(e));
 
 /** Paylaşım zamanı: dakikada bir kendiliğinden güncellenir; dokununca tam tarih ve saat. */
 function TimeAgo({ at }: { at: number }) {
@@ -553,7 +555,11 @@ function PostCard({ p: initial, ctx, isNew = false }: { p: FeedPost; ctx: Ctx; i
   return (
     <article ref={artRef} className={`feed-post feed-${p.kind}${isNew ? " feed-post-new" : ""}`}>
       <AuthorLine a={fresh(p.author, ctx)} at={p.at} ctx={ctx}
-        onDelete={mine ? () => { if (confirm(t("feedDeleteAsk"))) void run(() => ctx.api.remove(p.id)); } : undefined}
+        onDelete={mine ? () => {
+          if (!confirm(t("feedDeleteAsk"))) return;
+          // Silinen paylaşım hemen kaybolur ve "Paylaşım silindi" yazar (kullanıcı silindiğini görsün)
+          void ctx.api.remove(p.id).then(() => { ctx.drop(p.id); ctx.note(t("feedDeleted")); ctx.reload(); }, (x) => ctx.note(failText(x)));
+        } : undefined}
         onReport={!mine ? () => { if (confirm(t("feedReportAsk"))) void run(() => ctx.api.report(p.id), t("feedReported")); } : undefined} />
       {p.kind !== "text" && <div className="feed-kind-tag">{KIND_ICON[p.kind]} {t(p.kind === "duel" ? "feedKindDuel" : p.kind === "personal" ? "feedKindPersonal" : "feedKindMoment")}</div>}
       {p.text && <p className="feed-text">{p.text}</p>}
@@ -674,6 +680,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
     api, me, mine,
     note: setNote,
     reload: () => setVer((v) => v + 1),
+    drop: (id) => setPosts((cur) => (cur ? cur.filter((x) => x.id !== id) : cur)),
     posted: () => {
       if (settings.sound !== false) postedSound();
       const msg = t("feedPosted");

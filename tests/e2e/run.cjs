@@ -484,6 +484,20 @@ for (const tb of TABLES) {
     await p.locator(".feed-post .feed-req").first().tap(); await W(p, 200);
     check("Akış: kendi paylaşımına oyun isteği atılmaz (bilgi notu çıkar)", (await p.locator(".feed-note").count()) === 1 && (await p.locator(".game-req-modal").count()) === 0);
     await p.locator(".feed-note button").tap(); await W(p, 200);
+    {
+      // İki kart paylaşımından önce eskisi, sonra yenisi silinir; silinince "Paylaşım silindi" yazar
+      const q = await fresh(browser, "Pixel 7 landscape");
+      await q.locator(".leader-feed-mine").tap(); await W(q, 300);
+      for (let k = 0; k < 2; k++) { await q.locator(".feed-compose .feed-card-btn").tap(); await q.waitForFunction((n) => document.querySelectorAll(".feed-post").length === n, k + 1, { timeout: 8000 }).catch(() => {}); await W(q, 300); }
+      q.on("dialog", (d) => d.accept());
+      const stored = () => q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.feed") || "[]").length);
+      await q.locator(".feed-post").last().locator(".feed-del").tap(); await W(q, 400);
+      const one = { ui: await q.locator(".feed-post").count(), db: await stored(), note: await q.locator(".feed-note").innerText().catch(() => "") };
+      await q.locator(".feed-post").first().locator(".feed-del").tap(); await W(q, 400);
+      const zero = { ui: await q.locator(".feed-post").count(), db: await stored() };
+      check("Akış: iki paylaşımdan önce eskisi, sonra yenisi silinir; 'Paylaşım silindi' yazar", one.ui === 1 && one.db === 1 && /silindi/.test(one.note) && zero.ui === 0 && zero.db === 0, JSON.stringify({ one, zero }));
+      await q.context().close();
+    }
     // Kısa video: tarayıcıda üretilen 2 sn'lik 720p WebM seçilir, cihazda 480p'ye küçültülüp denetlenir, kapakla paylaşılır, dokununca oynar
     const webm = Buffer.from(await p.evaluate(async () => {
       const c = document.createElement("canvas"); c.width = 1280; c.height = 720;
