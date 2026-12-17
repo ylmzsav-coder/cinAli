@@ -1018,6 +1018,17 @@ const en: Messages = {
   feedGameReq: "Game request",
   feedReqSelf: "This is your own post. You can send game requests on other players' posts and comments.",
   feedReqOffline: "Game requests will work once the online feed opens.",
+  feedTabAll: "Everyone",
+  feedTabMine: "My posts",
+  feedOfflineAll: "Other players' posts will appear here once the online feed opens; for now only yours are shown.",
+  feedEmptyPlayer: "This player has no posts.",
+  feedMore: "Show more",
+  feedReport: "Report",
+  feedReportAsk: "Does this break the rules? Report it?",
+  feedReported: "Thanks, your report was received. Content is hidden and reviewed after several reports.",
+  retry: "Retry",
+  "err.badImage": "The image couldn't be posted (too large or invalid).",
+  "err.feedDailyLimit": "You can post at most {n} times a day.",
 };
 
 export default en;

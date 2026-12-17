@@ -1,8 +1,8 @@
 /**
  * Akış: oyuncuların paylaşımları (yazı, düello çağrısı, oyun anı), beğeniler ve yorumlar.
  *
- * Sunucu (Firebase) ayarları girilene kadar akış yalnızca bu cihazda tutulur; sunucu
- * açıldığında aynı kayıt biçimi herkese açık akışa taşınır. Sahte (bot) paylaşım yoktur.
+ * Sunucu (Firebase) varsa akış herkese açıktır (functions/src/feed.ts); yoksa paylaşımlar yalnızca
+ * bu cihazda tutulur. İkisi aynı arayüzden (feedApi) kullanılır. Sahte (bot) paylaşım yoktur.
  * Küfür ve bağlantı süzgeci sunucudaki sohbet süzgeciyle aynıdır.
  */
 import { containsLink, containsProfanity } from "../functions/src/profanity";
@@ -42,6 +42,8 @@ export interface FeedPost {
   likes: number;
   liked: boolean;
   comments: FeedComment[];
+  /** Toplam yorum (sunucuda yalnızca son yorumlar gelir). */
+  commentCount?: number;
 }
 
 const KEY = "wordokey.feed";
@@ -77,23 +79,32 @@ function saveFeed(list: FeedPost[]): boolean {
   return false;
 }
 
+/** Akıştaki oyun kodları ("en çok oynadığı oyun"); sunucu da yalnızca bunları kabul eder. */
+export type FavGame = "okey" | "w101" | "uzay" | "cifte";
+
 /**
  * En çok oynanan oyun: Word Okey masaları, Word 101, Uzay ya da Çiftetelli.
  * Uzay ve Çiftetelli de masa istatistiğine sayıldığı için Word Okey sayısından düşülür.
  * Eşitlikte listede önce gelen seçilir.
  */
-export function favoriteGame(): string | null {
+export function favoriteGame(): FavGame | null {
   const s = loadStats();
   const uzay = s.byGame?.uzay ?? 0;
   const cifte = s.byGame?.cifte ?? 0;
-  const counts: [string, number][] = [
-    ["Word Okey", Math.max(0, s.gamesPlayed - uzay - cifte)],
-    ["Word 101", loadDuelStats().played],
-    [t("spaceTitle"), uzay],
-    [t("ciftetelliButton"), cifte],
+  const counts: [FavGame, number][] = [
+    ["okey", Math.max(0, s.gamesPlayed - uzay - cifte)],
+    ["w101", loadDuelStats().played],
+    ["uzay", uzay],
+    ["cifte", cifte],
   ];
   const best = counts.reduce((a, b) => (b[1] > a[1] ? b : a));
   return best[1] > 0 ? best[0] : null;
+}
+
+/** Oyun kodunun görünen adı (eski cihaz kayıtlarında ad doğrudan yazılıydı). */
+export function favoriteLabel(f: string | null | undefined): string | null {
+  if (!f) return null;
+  return f === "okey" ? "Word Okey" : f === "w101" ? "Word 101" : f === "uzay" ? t("spaceTitle") : f === "cifte" ? t("ciftetelliButton") : f;
 }
 
 export function myAuthor(name: string, photo: string | null): FeedAuthor {
@@ -169,3 +180,40 @@ export async function captureElement(el: HTMLElement): Promise<string | null> {
     return null;
   }
 }
+
+// ---- Ortak arayüz: sunucu varsa herkese açık akış, yoksa bu cihaz ----
+
+export interface FeedPage { list: FeedPost[]; more: boolean; next: number }
+
+/** Akışın ne gösterdiği: genel akış, kendi paylaşımlarım ya da bir oyuncunun sayfası. */
+export type FeedScope = { kind: "all" } | { kind: "mine" } | { kind: "player"; uid: string };
+
+export interface FeedApi {
+  list(scope: FeedScope, before?: number): Promise<FeedPage>;
+  post(kind: PostKind, author: FeedAuthor, text: string, image?: string): Promise<void>;
+  like(id: string, on: boolean): Promise<void>;
+  comment(id: string, author: FeedAuthor, text: string): Promise<void>;
+  remove(id: string): Promise<void>;
+  removeComment(id: string, cid: string): Promise<void>;
+  report(id: string, cid?: string): Promise<void>;
+}
+
+/** Cihazdaki akış (sunucu yokken): bütün paylaşımlar bu oyuncunundur. */
+export const localFeed: FeedApi = {
+  async list(scope) {
+    const all = loadFeed();
+    const list = scope.kind === "player" ? all.filter((p) => p.author.uid === scope.uid) : scope.kind === "mine" ? all.filter((p) => !p.author.uid) : all;
+    return { list, more: false, next: 0 };
+  },
+  async post(kind, author, text, image) {
+    if (!addPost(kind, author, text, image)) throw new Error("full");
+  },
+  async like(id, on) {
+    const p = loadFeed().find((x) => x.id === id);
+    if (p && p.liked !== on) toggleLike(id);
+  },
+  async comment(id, author, text) { addComment(id, author, text); },
+  async remove(id) { deletePost(id); },
+  async removeComment(id, cid) { deleteComment(id, cid); },
+  async report() { /* cihazda başka oyuncu yok */ },
+};

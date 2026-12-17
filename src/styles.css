@@ -3136,3 +3136,17 @@ button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: no
 .feed-note { position: absolute; left: 12px; right: 12px; bottom: 12px; background: #fffdf5; color: #1b1b1b; border-radius: 12px; padding: 10px 12px; display: flex; gap: 10px; align-items: center; box-shadow: 0 6px 24px rgba(0,0,0,0.45); }
 .feed-note span { flex: 1; font-weight: 600; }
 .feed-req-bg { z-index: 45; }
+/* Ana ekran: liderlik düğmelerinin altında Akış (genel akış) */
+.hub-leaders .leader-feed { background: linear-gradient(#66bb6a, #2e7d32); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,0.35); }
+/* Akış sekmeleri, oyuncu sayfası, yazar adına basma, daha fazla */
+.feed-top { gap: 10px; }
+.feed-tabs { display: flex; gap: 6px; margin-left: auto; }
+.feed-tabs button { padding: 6px 12px; font-size: 0.92rem; }
+.feed-author-hit { background: none; border: none; box-shadow: none; padding: 0; min-width: 0; border-radius: 50%; }
+button.feed-author-name { background: none; border: none; box-shadow: none; padding: 0; min-width: 0; font-weight: 800; color: inherit; font-size: 1.02rem; text-align: left; }
+.feed-c-body button.feed-author-name { font-size: 0.95rem; }
+.feed-back { justify-self: start; }
+.feed-player-req { margin-top: 8px; }
+.feed-more { justify-self: center; }
+.feed-report { font-size: 0.95rem; }
+@media (max-height: 430px) { .feed-top { padding: 6px 12px; } .feed-top h3 { font-size: 1.05rem; } .feed-tabs button { padding: 4px 10px; font-size: 0.82rem; } }

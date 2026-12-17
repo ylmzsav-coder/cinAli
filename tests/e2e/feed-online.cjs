@@ -1,0 +1,62 @@
+// Çevrimiçi Akış: iki oyuncu (emülatör). Önce: VITE_FIREBASE_EMULATOR=1 npx vite build --outDir dist-online,
+// npx vite preview --outDir dist-online --host 127.0.0.1 --port 4174 &, sonra
+// npx firebase emulators:exec --project demo-cinali --only auth,firestore,functions "node tests/e2e/feed-online.cjs"
+const { chromium, devices } = require("playwright");
+const BASE = "http://127.0.0.1:4174/";
+const W = (p, ms) => p.waitForTimeout(ms);
+let ok = true; const check = (l, c, x = "") => { console.log(`${c ? "✓" : "✗"} ${l}${x ? " — " + x : ""}`); if (!c) ok = false; };
+async function until(fn, ms = 15000) { const end = Date.now() + ms; while (Date.now() < end) { if (await fn().catch(() => false)) return true; await new Promise((r) => setTimeout(r, 250)); } return false; }
+async function player(browser, name) {
+  const p = await (await browser.newContext({ ...devices["Pixel 7 landscape"] })).newPage();
+  p.setDefaultTimeout(15000); p.errors = []; p.on("pageerror", (e) => p.errors.push(e.message));
+  await p.goto(BASE);
+  await p.evaluate((name) => {
+    localStorage.clear();
+    localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980");
+    localStorage.setItem("wordokey.welcomeSeen", "1"); localStorage.setItem("wordokey.news.words3", "1");
+    localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-12-09" }));
+    localStorage.setItem("cinali.settings", JSON.stringify({ name, uiLang: "tr", gameLang: "tr", music: false, sound: false, vibration: false }));
+  }, name);
+  await p.reload(); await W(p, 800);
+  if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap();
+  await until(async () => /\d/.test(await p.locator(".kumbara-balance").innerText()), 20000);
+  const welcome = p.locator(".modal .primary").first();
+  if (await welcome.count()) await welcome.tap().catch(() => {});
+  await W(p, 500);
+  return p;
+}
+(async () => {
+  const b = await chromium.launch();
+  const A = await player(b, "Ayse"), B = await player(b, "Bora");
+  await A.locator(".leader-feed").tap();
+  await A.locator(".feed-compose button[role=tab]").nth(1).tap();
+  await A.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın!");
+  await A.locator(".feed-compose-bar button.primary").tap();
+  check("A: paylaşım sunucuya gitti ve akışta", await until(async () => (await A.locator(".feed-post").count()) === 1));
+  await A.locator(".feed-compose textarea").fill("ikinci");
+  await A.locator(".feed-compose-bar button.primary").tap();
+  check("A: 60 sn dolmadan ikinci paylaşım: sunucu uyarısı", await until(async () => /hızlı/i.test(await A.locator(".feed-compose .feed-err").innerText())));
+  await B.locator(".leader-feed").tap();
+  check("B: A'nın paylaşımını genel akışta görür", await until(async () => (await B.locator(".feed-post .feed-author-name").first().innerText()) === "Ayse"));
+  check("B: başkasının paylaşımında şikâyet var, silme yok", (await B.locator(".feed-post .feed-report").count()) === 1 && (await B.locator(".feed-post .feed-del:not(.feed-report)").count()) === 0);
+  await B.locator(".feed-post .feed-actions button").nth(0).tap();
+  await B.locator(".feed-post .feed-actions button").nth(1).tap();
+  await B.locator(".feed-c-form input").fill("Ben varım!"); await B.locator(".feed-c-form button").tap();
+  check("B: yorum görünür", await until(async () => (await B.locator(".feed-c").count()) === 1));
+  await B.locator(".feed-post .feed-author-name").first().tap();
+  check("B: A'nın sayfası açılır, paylaşımı orada", await until(async () => (await B.locator(".feed-me-name").innerText()) === "Ayse" && (await B.locator(".feed-post").count()) === 1));
+  await B.locator(".feed-player-req").tap();
+  check("B: oyun isteği penceresi açılır (oyun seçimi)", await until(async () => (await B.locator(".game-req-modal").count()) === 1));
+  await B.locator(".game-req-modal .link").tap();
+  // A tarafında yenile: beğeni ve yorum görünür, yorumcuya istek düğmesi
+  await A.locator(".feed-close").tap(); await A.locator(".leader-feed").tap();
+  check("A: beğeni 1 ve Bora'nın yorumu görünür", await until(async () => /· 1/.test(await A.locator(".feed-post .feed-actions button").nth(0).innerText()) && (await A.locator(".feed-c").count()) === 1));
+  await A.locator(".feed-c .feed-c-req").tap();
+  check("A: yorumcuya oyun isteği penceresi", await until(async () => (await A.locator(".game-req-modal").count()) === 1));
+  await A.locator(".game-req-modal .link").tap();
+  await A.locator(".feed-tabs button").nth(1).tap();
+  check("A: Paylaşımlarım sekmesinde kendi paylaşımı", await until(async () => (await A.locator(".feed-me").count()) === 1 && (await A.locator(".feed-post").count()) === 1));
+  check("tarayıcı hatası yok", !A.errors.length && !B.errors.length, [...A.errors, ...B.errors].join(" | "));
+  console.log(ok ? "HEPSİ GEÇTİ" : "HATA VAR");
+  await b.close(); process.exit(ok ? 0 : 1);
+})().catch((e) => { console.error(e.message.split("\n")[0]); process.exit(1); });

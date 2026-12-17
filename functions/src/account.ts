@@ -11,6 +11,7 @@ import { getAuth } from "firebase-admin/auth";
 import { FieldValue } from "firebase-admin/firestore";
 import { onCall } from "firebase-functions/v2/https";
 import { IS_EMULATOR, db, fail, uidOf } from "./common";
+import { deleteFeedOf } from "./feed";
 
 export const deleteAccount = onCall(async (req) => {
   const uid = uidOf(req);
@@ -25,6 +26,8 @@ export const deleteAccount = onCall(async (req) => {
   const batch = db.batch();
   for (const f of friends.docs) batch.delete(db.collection("users").doc(f.id).collection("friends").doc(uid));
   await batch.commit();
+  // Akıştaki paylaşımlar ve yorumlar da silinir
+  await deleteFeedOf(uid);
   await db.recursiveDelete(userRef);
   await db.recursiveDelete(db.collection("wallets").doc(uid));
   await db.collection("deletedAccounts").doc(uid).set({ at: FieldValue.serverTimestamp() });

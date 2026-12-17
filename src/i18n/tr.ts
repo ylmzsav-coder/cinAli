@@ -1025,6 +1025,17 @@ const tr = {
   feedGameReq: "Oyun isteği at",
   feedReqSelf: "Bu senin paylaşımın. Oyun isteğini başka oyuncuların paylaşımlarına ve yorumlarına atabilirsin.",
   feedReqOffline: "Oyun istekleri çevrimiçi akış açılınca gönderilebilecek.",
+  feedTabAll: "Genel akış",
+  feedTabMine: "Paylaşımlarım",
+  feedOfflineAll: "Diğer oyuncuların paylaşımları çevrimiçi akış açılınca burada görünecek; şimdilik yalnızca seninkiler var.",
+  feedEmptyPlayer: "Bu oyuncunun paylaşımı yok.",
+  feedMore: "Daha fazla göster",
+  feedReport: "Şikâyet et",
+  feedReportAsk: "Bu içerik kurallara aykırı mı? Şikâyet edilsin mi?",
+  feedReported: "Teşekkürler, şikâyetin alındı. Birkaç oyuncu şikâyet edince içerik gizlenir ve incelenir.",
+  retry: "Tekrar dene",
+  "err.badImage": "Resim paylaşılamadı (çok büyük ya da geçersiz).",
+  "err.feedDailyLimit": "Günde en fazla {n} paylaşım yapabilirsin.",
 };
 
 export default tr;

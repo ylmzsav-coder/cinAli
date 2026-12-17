@@ -19,11 +19,13 @@ export type LeaderKind = "chips" | "rate";
 const MEDALS = ["🏆", "🥇", "🥈"];
 
 /** Ana menüdeki iki liste düğmesi (Profilim ve Kumbara'nın altında, alt alta). */
-export function LeaderButtons({ onOpen, onInvite }: { onOpen: (k: LeaderKind) => void; onInvite?: () => void }) {
+export function LeaderButtons({ onOpen, onInvite, onFeed }: { onOpen: (k: LeaderKind) => void; onInvite?: () => void; onFeed?: () => void }) {
   return (
     <div className="hub-leaders">
       <button type="button" className="leader-btn leader-chips" onClick={() => onOpen("chips")}>🏆 {t("leadersChips")}</button>
       <button type="button" className="leader-btn leader-rate" onClick={() => onOpen("rate")}>⭐ {t("leadersRate")}</button>
+      {/* Akış (genel akış): liderlik düğmelerinin altında */}
+      {onFeed && <button type="button" className="leader-btn leader-feed" onClick={onFeed}>📰 {t("feedTitle")}</button>}
       {/* Arkadaşını davet et: liderlik düğmelerinin altında, yeşil */}
       {onInvite && <button type="button" className="leader-btn leader-invite" onClick={onInvite}>🎁 {t("refBtn")}</button>}
     </div>

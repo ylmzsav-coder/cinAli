@@ -20,6 +20,13 @@ service cloud.firestore {
         allow write: if false;
       }
     }
+    // Akış (paylaşımlar, beğeniler, yorumlar, şikâyetler, hız sınırı): her şey sunucu fonksiyonlarından geçer.
+    match /feedPosts/{id=**} {
+      allow read, write: if false;
+    }
+    match /feedRate/{uid} {
+      allow read, write: if false;
+    }
     // Şikâyet kayıtları yalnızca sunucu ve yöneticiler içindir.
     match /reports/{id} {
       allow read, write: if false;

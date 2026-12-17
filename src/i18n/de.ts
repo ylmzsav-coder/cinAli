@@ -1018,6 +1018,17 @@ const de: Messages = {
   feedGameReq: "Spielanfrage",
   feedReqSelf: "Das ist dein eigener Beitrag. Spielanfragen kannst du bei Beiträgen und Kommentaren anderer Spieler senden.",
   feedReqOffline: "Spielanfragen funktionieren, sobald der Online-Feed startet.",
+  feedTabAll: "Alle",
+  feedTabMine: "Meine Beiträge",
+  feedOfflineAll: "Beiträge anderer Spieler erscheinen hier, sobald der Online-Feed startet; vorerst nur deine.",
+  feedEmptyPlayer: "Dieser Spieler hat keine Beiträge.",
+  feedMore: "Mehr anzeigen",
+  feedReport: "Melden",
+  feedReportAsk: "Verstößt das gegen die Regeln? Melden?",
+  feedReported: "Danke, deine Meldung ist eingegangen. Nach mehreren Meldungen wird der Inhalt ausgeblendet und geprüft.",
+  retry: "Erneut versuchen",
+  "err.badImage": "Das Bild konnte nicht geteilt werden (zu groß oder ungültig).",
+  "err.feedDailyLimit": "Du kannst höchstens {n} Beiträge am Tag teilen.",
 };
 
 export default de;

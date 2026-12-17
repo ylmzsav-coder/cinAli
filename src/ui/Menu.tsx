@@ -38,6 +38,7 @@ import { tableLabel } from "./tableLabel";
 import { TopHatIcon } from "./TopHat";
 import { MicIcon } from "./MicIcon";
 import { LeaderButtons, type LeaderKind, LeadersModal } from "./Leaders";
+import { FeedModal } from "./Feed";
 import { InviteModal, InviteBonusModal } from "./Invite";
 import { dismissInviteBonus, pendingInviteBonus } from "../invite";
 
@@ -158,6 +159,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   // Liderlik tabloları (Profilim ve Kumbara'nın altındaki iki düğme)
   const [leaders, setLeaders] = useState<LeaderKind | null>(null);
+  const [feedOpen, setFeedOpen] = useState(false);
   // Yeni oyuncuya hoş geldin hediyesi (bir kez gösterilir)
   const [welcomeSeen, setWelcomeSeen] = useState(() => {
     try {
@@ -234,7 +236,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="plus-chip">+</span>
             </button>
           </div>
-          <LeaderButtons onOpen={setLeaders} />
+          <LeaderButtons onOpen={setLeaders} onFeed={() => setFeedOpen(true)} />
           {/* Çip bitince: yükleme süresi "Başarı oranı en yüksekler" düğmesinin altında */}
           <div className="refill-slot">
               {refillAt !== null && (refillAt <= now ? (refillFailed && (
@@ -255,6 +257,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               ))}
           </div>
           {inviteOpen && <InviteModal onClose={() => setInviteOpen(false)} onToast={setToast} />}
+          {feedOpen && <FeedModal start="all" onClose={() => setFeedOpen(false)} onGame={onFriendGame} />}
           {leaders && <LeadersModal kind={leaders} name={settings.name || t("defaultName")} onClose={() => setLeaders(null)} />}
           {sosyeteOpen && (
             <SosyeteLobby name={settings.name || t("defaultName")} onClose={() => setSosyeteOpen(false)}

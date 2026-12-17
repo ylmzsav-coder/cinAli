@@ -18,10 +18,10 @@ describe("Akış: en çok oynanan oyun", () => {
   it("hiç oyun yoksa boş", () => expect(favoriteGame()).toBeNull());
   it("Uzay ve Çiftetelli ayrı sayılır, Word Okey'den düşülür", () => {
     store.set("wordokey.stats", JSON.stringify({ gamesPlayed: 2, gamesWon: 1, gamesLost: 1 }));
-    expect(favoriteGame()).toBe("Word Okey");
+    expect(favoriteGame()).toBe("okey");
     for (let i = 0; i < 3; i++) recordMatch(`uzay:${i}`, true, 10);
-    expect(favoriteGame()).toBe("Uzay");
+    expect(favoriteGame()).toBe("uzay");
     for (let i = 0; i < 4; i++) recordMatch(`cifte:${i}`, false);
-    expect(favoriteGame()).toBe("Çiftetelli");
+    expect(favoriteGame()).toBe("cifte");
   });
 });

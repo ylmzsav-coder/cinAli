@@ -1018,6 +1018,17 @@ const fr: Messages = {
   feedGameReq: "Inviter à jouer",
   feedReqSelf: "C'est ta publication. Tu peux inviter à jouer depuis les publications et commentaires des autres joueurs.",
   feedReqOffline: "Les invitations fonctionneront à l'ouverture du fil en ligne.",
+  feedTabAll: "Tous",
+  feedTabMine: "Mes publications",
+  feedOfflineAll: "Les publications des autres joueurs apparaîtront ici à l'ouverture du fil en ligne ; pour l'instant seulement les tiennes.",
+  feedEmptyPlayer: "Ce joueur n'a aucune publication.",
+  feedMore: "Afficher plus",
+  feedReport: "Signaler",
+  feedReportAsk: "Est-ce contraire aux règles ? Signaler ?",
+  feedReported: "Merci, ton signalement a été reçu. Après plusieurs signalements, le contenu est masqué et examiné.",
+  retry: "Réessayer",
+  "err.badImage": "Impossible de publier l'image (trop grande ou invalide).",
+  "err.feedDailyLimit": "Tu peux publier au plus {n} fois par jour.",
 };
 
 export default fr;

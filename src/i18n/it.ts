@@ -1018,6 +1018,17 @@ const it: Messages = {
   feedGameReq: "Invita a giocare",
   feedReqSelf: "È il tuo post. Puoi invitare a giocare dai post e commenti degli altri giocatori.",
   feedReqOffline: "Gli inviti funzioneranno all'apertura della bacheca online.",
+  feedTabAll: "Tutti",
+  feedTabMine: "I miei post",
+  feedOfflineAll: "I post degli altri giocatori appariranno qui all'apertura della bacheca online; per ora solo i tuoi.",
+  feedEmptyPlayer: "Questo giocatore non ha post.",
+  feedMore: "Mostra altri",
+  feedReport: "Segnala",
+  feedReportAsk: "Viola le regole? Segnalare?",
+  feedReported: "Grazie, la segnalazione è stata ricevuta. Dopo più segnalazioni il contenuto viene nascosto e verificato.",
+  retry: "Riprova",
+  "err.badImage": "Impossibile pubblicare l'immagine (troppo grande o non valida).",
+  "err.feedDailyLimit": "Puoi pubblicare al massimo {n} volte al giorno.",
 };
 
 export default it;

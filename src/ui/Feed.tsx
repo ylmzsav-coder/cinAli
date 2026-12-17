@@ -1,34 +1,45 @@
 /**
- * Akış sayfası: oyuncunun başlığı (fotoğraf, seviye, oran, favori oyun), paylaşım kutusu
- * (yazı, düello çağrısı, oyun anı) ve paylaşımlar (beğeni, yorum).
- * Sunucu açılana kadar paylaşımlar yalnızca bu cihazda görünür (feed.ts).
+ * Akış: 🌍 Genel akış (bütün oyuncular), 👤 Paylaşımlarım (oyuncu kartı ve kendi paylaşımları) ve
+ * bir oyuncunun sayfası (adına/fotoğrafına basınca). Paylaşım kutusu (yazı, düello çağrısı, oyun anı),
+ * beğeni, yorum, oyun isteği ve şikâyet.
+ * Sunucu varsa akış herkese açıktır; yoksa paylaşımlar yalnızca bu cihazda görünür (feed.ts).
  */
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
-import { formatNumber, t, uiLocale } from "../i18n";
+import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
+import { errorText, formatNumber, t, uiLocale } from "../i18n";
 import {
-  FEED_EVENT, MAX_COMMENT_TEXT, MAX_POST_TEXT, addComment, addPost, checkText, deleteComment, deletePost,
-  loadFeed, myAuthor, shrinkImage, toggleLike, type CheckResult, type FeedAuthor, type FeedPost, type PostKind,
+  FEED_EVENT, MAX_COMMENT_TEXT, MAX_POST_TEXT, checkText, favoriteLabel, localFeed, myAuthor, shrinkImage,
+  type CheckResult, type FeedApi, type FeedAuthor, type FeedPost, type FeedScope, type PostKind,
 } from "../feed";
+import { cloudFeed } from "../online/feed";
 import { loadStats } from "../stats";
-import { rateTier } from "../economy/tables";
+import { GAME_REQUEST_GAMES, ONLINE_GAMES, rateTier, type GameRequestGame } from "../economy/tables";
 import { loadSettings } from "../storage";
 import { Avatar, loadPhoto } from "./Profile";
 import { gameLabel } from "./Friends";
 import { CLOUD, currentUser } from "../online/cloud";
 import type { FriendStatus } from "../online/social";
-import { GAME_REQUEST_GAMES, ONLINE_GAMES, type GameRequestGame } from "../economy/tables";
-
-type OnGame = (f: FriendStatus, game: GameRequestGame) => void;
-/** Oyun isteği: kime (paylaşımın ya da yorumun sahibi) ve sonuç notu. */
-type AskGame = (a: FeedAuthor) => void;
 import { tierName } from "./RateRing";
 
+type OnGame = (f: FriendStatus, game: GameRequestGame) => void;
+/** Paylaşım ve yorum sahibine yapılan işler: oyun isteği, sayfasını açma, sahiplik. */
+interface Ctx {
+  api: FeedApi;
+  me: FeedAuthor;
+  mine: (a: FeedAuthor) => boolean;
+  ask: (a: FeedAuthor) => void;
+  open: (a: FeedAuthor) => void;
+  note: (s: string) => void;
+  reload: () => void;
+}
+
 const KIND_ICON: Record<PostKind, string> = { text: "✍️", duel: "⚔️", moment: "🏆" };
+const api: FeedApi = CLOUD ? cloudFeed : localFeed;
 
 function errText(r: CheckResult): string | null {
   if (r === "ok") return null;
   return t(r === "empty" ? "feedErrEmpty" : r === "long" ? "feedErrLong" : r === "profane" ? "feedErrProfane" : "feedErrLink");
 }
+const failText = (e: unknown) => ((e as Error)?.message === "full" ? t("feedErrFull") : errorText(e));
 
 function timeAgo(at: number): string {
   const m = Math.floor((Date.now() - at) / 60000);
@@ -45,24 +56,27 @@ function TierBadge({ rate }: { rate: number }) {
   return <span className="feed-tier" style={{ background: tier.color, color: tier.table === "usta" ? "#fff" : "#111" }}>{tierName(rate)} %{rate}</span>;
 }
 
-function AuthorLine({ a, at, onDelete }: { a: FeedAuthor; at: number; onDelete?: () => void }) {
+function AuthorLine({ a, at, ctx, onDelete, onReport }: { a: FeedAuthor; at: number; ctx: Ctx; onDelete?: () => void; onReport?: () => void }) {
   return (
     <div className="feed-author">
-      <Avatar name={a.name} seat={0} size="sm" photo={a.photo} />
+      <button type="button" className="feed-author-hit" onClick={() => ctx.open(a)} aria-label={t("profileOf", { name: a.name })}>
+        <Avatar name={a.name} seat={0} size="sm" photo={a.photo} />
+      </button>
       <div className="feed-author-info">
-        <b className="feed-author-name">{a.name}</b>
+        <button type="button" className="feed-author-name" onClick={() => ctx.open(a)}>{a.name}</button>
         <div className="feed-author-meta">
           <TierBadge rate={a.rate} />
-          {a.favorite && <span className="feed-fav">🎮 {a.favorite}</span>}
+          {a.favorite && <span className="feed-fav">🎮 {favoriteLabel(a.favorite)}</span>}
           <span className="feed-time">{timeAgo(at)}</span>
         </div>
       </div>
       {onDelete && <button type="button" className="feed-del" onClick={onDelete} aria-label={t("feedDelete")} title={t("feedDelete")}>🗑️</button>}
+      {onReport && <button type="button" className="feed-del feed-report" onClick={onReport} aria-label={t("feedReport")} title={t("feedReport")}>🚩</button>}
     </div>
   );
 }
 
-/** Akışın üstü: oyuncunun kendi kartı. */
+/** Paylaşımlarım: oyuncunun kendi kartı. */
 function MeHeader({ me }: { me: FeedAuthor }) {
   const s = loadStats();
   const since = new Date(s.since).toLocaleDateString(uiLocale(), { month: "long", year: "numeric" });
@@ -73,7 +87,7 @@ function MeHeader({ me }: { me: FeedAuthor }) {
         <div className="feed-me-name">{me.name}</div>
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={me.rate} /></div>
-          <div><span>🎮 {t("feedFavorite")}</span><b>{me.favorite ?? "–"}</b></div>
+          <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(me.favorite) ?? "–"}</b></div>
           <div><span>🏆 {t("stWins")} / {t("stLosses")}</span><b>{formatNumber(s.gamesWon)} / {formatNumber(s.gamesLost)}</b></div>
           <div><span>📅 {t("feedSince")}</span><b>{since}</b></div>
         </div>
@@ -82,13 +96,32 @@ function MeHeader({ me }: { me: FeedAuthor }) {
   );
 }
 
-function Composer({ me, draft, onPosted }: { me: FeedAuthor; draft?: { kind: PostKind; image?: string } | null; onPosted: () => void }) {
+/** Bir oyuncunun sayfası: paylaşımındaki bilgilerle kartı ve oyun isteği düğmesi. */
+function PlayerHeader({ a, ctx }: { a: FeedAuthor; ctx: Ctx }) {
+  return (
+    <div className="feed-me">
+      <Avatar name={a.name} seat={1} size="lg" photo={a.photo} rate={a.rate} />
+      <div className="feed-me-info">
+        <div className="feed-me-name">{a.name}</div>
+        <div className="feed-me-rows">
+          <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={a.rate} /></div>
+          <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(a.favorite) ?? "–"}</b></div>
+          <div><span>🏆 {t("stWins")} / {t("stLosses")}</span><b>{formatNumber(a.won)} / {formatNumber(Math.max(0, a.played - a.won))}</b></div>
+        </div>
+        <button type="button" className="primary feed-player-req" onClick={() => ctx.ask(a)}>🎮 {t("feedGameReq")}</button>
+      </div>
+    </div>
+  );
+}
+
+function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: string } | null }) {
   const [kind, setKind] = useState<PostKind>(draft?.kind ?? "text");
   const [text, setText] = useState("");
   const [image, setImage] = useState<string | undefined>(draft?.image);
   const [err, setErr] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
   const fileRef = useRef<HTMLInputElement>(null);
-  const placeholder = t(kind === "duel" ? "feedPhDuel" : kind === "moment" ? "feedPhMoment" : "feedPhText", { name: me.name });
+  const placeholder = t(kind === "duel" ? "feedPhDuel" : kind === "moment" ? "feedPhMoment" : "feedPhText", { name: ctx.me.name });
 
   const pick = async (e: ChangeEvent<HTMLInputElement>) => {
     const f = e.target.files?.[0];
@@ -99,12 +132,19 @@ function Composer({ me, draft, onPosted }: { me: FeedAuthor; draft?: { kind: Pos
     try { setImage(await shrinkImage(url)); } catch { setErr(t("feedErrImage")); }
   };
 
-  const submit = () => {
+  const submit = async () => {
     const e = errText(checkText(text, MAX_POST_TEXT, !!image));
     if (e) return setErr(e);
-    if (!addPost(kind, me, text, image)) return setErr(t("feedErrFull"));
-    setText(""); setImage(undefined); setErr(null); setKind("text");
-    onPosted();
+    setBusy(true);
+    try {
+      await ctx.api.post(kind, ctx.me, text, image);
+      setText(""); setImage(undefined); setErr(null); setKind("text");
+      ctx.reload();
+    } catch (x) {
+      setErr(failText(x));
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -130,54 +170,76 @@ function Composer({ me, draft, onPosted }: { me: FeedAuthor; draft?: { kind: Pos
         <input ref={fileRef} type="file" accept="image/*" hidden onChange={pick} />
         <button type="button" onClick={() => fileRef.current?.click()}>🖼️ {t("feedAddImage")}</button>
         <span className="feed-count muted small">{text.length}/{MAX_POST_TEXT}</span>
-        <button type="button" className="primary" onClick={submit}>📤 {t("feedShare")}</button>
+        <button type="button" className="primary" disabled={busy} onClick={submit}>📤 {t("feedShare")}</button>
       </div>
     </div>
   );
 }
 
-function PostCard({ p, me, ask, mine }: { p: FeedPost; me: FeedAuthor; ask: AskGame; mine: (a: FeedAuthor) => boolean }) {
+function PostCard({ p: initial, ctx }: { p: FeedPost; ctx: Ctx }) {
+  const [p, setP] = useState(initial);
+  useEffect(() => setP(initial), [initial]);
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [err, setErr] = useState<string | null>(null);
-  const send = () => {
+  const [busy, setBusy] = useState(false);
+  const mine = ctx.mine(p.author);
+  const run = async (f: () => Promise<void>, done?: string) => {
+    try { await f(); if (done) ctx.note(done); ctx.reload(); } catch (x) { ctx.note(failText(x)); }
+  };
+  const like = () => {
+    const on = !p.liked;
+    // Hemen görünsün; sunucu reddederse eski haline döner
+    setP({ ...p, liked: on, likes: Math.max(0, p.likes + (on ? 1 : -1)) });
+    void ctx.api.like(p.id, on).catch((x) => { setP(p); ctx.note(failText(x)); });
+  };
+  const send = async () => {
     const e = errText(checkText(text, MAX_COMMENT_TEXT));
     if (e) return setErr(e);
-    addComment(p.id, me, text);
-    setText(""); setErr(null);
+    setBusy(true);
+    try { await ctx.api.comment(p.id, ctx.me, text); setText(""); setErr(null); ctx.reload(); } catch (x) { setErr(failText(x)); } finally { setBusy(false); }
   };
+  const count = p.commentCount ?? p.comments.length;
   return (
     <article className={`feed-post feed-${p.kind}`}>
-      <AuthorLine a={p.author} at={p.at} onDelete={mine(p.author) ? () => { if (confirm(t("feedDeleteAsk"))) deletePost(p.id); } : undefined} />
+      <AuthorLine a={p.author} at={p.at} ctx={ctx}
+        onDelete={mine ? () => { if (confirm(t("feedDeleteAsk"))) void run(() => ctx.api.remove(p.id)); } : undefined}
+        onReport={!mine ? () => { if (confirm(t("feedReportAsk"))) void run(() => ctx.api.report(p.id), t("feedReported")); } : undefined} />
       {p.kind !== "text" && <div className="feed-kind-tag">{KIND_ICON[p.kind]} {t(p.kind === "duel" ? "feedKindDuel" : "feedKindMoment")}</div>}
       {p.text && <p className="feed-text">{p.text}</p>}
       {p.image && <img className="feed-img" src={p.image} alt={t("feedImage")} loading="lazy" />}
       <div className="feed-actions">
-        <button type="button" className={p.liked ? "feed-liked" : ""} onClick={() => toggleLike(p.id)}>👍 {t("feedLike")}{p.likes ? ` · ${p.likes}` : ""}</button>
-        <button type="button" onClick={() => setOpen(!open)}>💬 {t("feedComment")}{p.comments.length ? ` · ${p.comments.length}` : ""}</button>
-        <button type="button" className="feed-req" onClick={() => ask(p.author)}>🎮 {t("feedGameReq")}</button>
+        <button type="button" className={p.liked ? "feed-liked" : ""} onClick={like}>👍 {t("feedLike")}{p.likes ? ` · ${p.likes}` : ""}</button>
+        <button type="button" onClick={() => setOpen(!open)}>💬 {t("feedComment")}{count ? ` · ${count}` : ""}</button>
+        <button type="button" className="feed-req" onClick={() => ctx.ask(p.author)}>🎮 {t("feedGameReq")}</button>
       </div>
       {(open || p.comments.length > 0) && (
         <div className="feed-comments">
-          {p.comments.map((c) => (
-            <div key={c.id} className="feed-c">
-              <Avatar name={c.author.name} seat={0} size="sm" photo={c.author.photo} />
-              <div className="feed-c-body">
-                <b>{c.author.name}</b> <TierBadge rate={c.author.rate} />
-                <p>{c.text}</p>
-                <span className="feed-time">{timeAgo(c.at)}</span>
+          {p.comments.map((c) => {
+            const cMine = ctx.mine(c.author);
+            return (
+              <div key={c.id} className="feed-c">
+                <button type="button" className="feed-author-hit" onClick={() => ctx.open(c.author)} aria-label={t("profileOf", { name: c.author.name })}>
+                  <Avatar name={c.author.name} seat={cMine ? 0 : 1} size="sm" photo={c.author.photo} />
+                </button>
+                <div className="feed-c-body">
+                  <button type="button" className="feed-author-name" onClick={() => ctx.open(c.author)}>{c.author.name}</button> <TierBadge rate={c.author.rate} />
+                  <p>{c.text}</p>
+                  <span className="feed-time">{timeAgo(c.at)}</span>
+                </div>
+                <div className="feed-c-tools">
+                  <button type="button" className="feed-c-req" onClick={() => ctx.ask(c.author)} title={t("feedGameReq")} aria-label={t("feedGameReq")}>🎮</button>
+                  {(cMine || mine) && <button type="button" className="feed-del" onClick={() => void run(() => ctx.api.removeComment(p.id, c.id))} aria-label={t("feedDelete")}>✕</button>}
+                  {!cMine && <button type="button" className="feed-del feed-report" onClick={() => { if (confirm(t("feedReportAsk"))) void run(() => ctx.api.report(p.id, c.id), t("feedReported")); }} aria-label={t("feedReport")} title={t("feedReport")}>🚩</button>}
+                </div>
               </div>
-              <div className="feed-c-tools">
-                <button type="button" className="feed-c-req" onClick={() => ask(c.author)} title={t("feedGameReq")} aria-label={t("feedGameReq")}>🎮</button>
-                {(mine(c.author) || mine(p.author)) && <button type="button" className="feed-del" onClick={() => deleteComment(p.id, c.id)} aria-label={t("feedDelete")}>✕</button>}
-              </div>
-            </div>
-          ))}
+            );
+          })}
           {open && (
-            <form className="feed-c-form" onSubmit={(e) => { e.preventDefault(); send(); }}>
+            <form className="feed-c-form" onSubmit={(e) => { e.preventDefault(); void send(); }}>
               <input value={text} maxLength={MAX_COMMENT_TEXT} placeholder={t(p.kind === "duel" ? "feedPhDuelReply" : "feedPhComment")} aria-label={t("feedComment")}
                 onChange={(e) => { setText(e.target.value); setErr(null); }} />
-              <button type="submit" className="primary">➤</button>
+              <button type="submit" className="primary" disabled={busy}>➤</button>
             </form>
           )}
           {err && <p className="feed-err">{err}</p>}
@@ -187,40 +249,92 @@ function PostCard({ p, me, ask, mine }: { p: FeedPost; me: FeedAuthor; ask: AskG
   );
 }
 
-/** Akış penceresi. draft: oyun sonundan gelen ekran görüntüsü (oyun anı). */
-export function FeedModal({ onClose, draft, onGame }: { onClose: () => void; draft?: { kind: PostKind; image?: string } | null; onGame?: OnGame }) {
-  const [posts, setPosts] = useState<FeedPost[]>(() => loadFeed());
-  useEffect(() => {
-    const on = () => setPosts(loadFeed());
-    window.addEventListener(FEED_EVENT, on);
-    return () => window.removeEventListener(FEED_EVENT, on);
-  }, []);
-  // Kendi kimliğim (çevrimiçiyken): kendi paylaşımıma ve yorumuma istek atılmaz
+type View = { tab: "all" } | { tab: "mine" } | { tab: "player"; a: FeedAuthor; back: "all" | "mine" };
+
+/**
+ * Akış penceresi. start: açılış sekmesi (ana ekrandan Genel akış, profilden Paylaşımlarım).
+ * draft: oyun sonundan gelen ekran görüntüsü (oyun anı).
+ */
+export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose: () => void; draft?: { kind: PostKind; image?: string } | null; onGame?: OnGame; start?: "all" | "mine" }) {
+  const [view, setView] = useState<View>({ tab: start });
+  const [posts, setPosts] = useState<FeedPost[] | null>(null);
+  const [more, setMore] = useState<{ more: boolean; next: number }>({ more: false, next: 0 });
+  const [loadErr, setLoadErr] = useState<string | null>(null);
+  const [ver, setVer] = useState(0);
   const [myUid, setMyUid] = useState<string | null>(null);
   useEffect(() => { if (CLOUD) void currentUser().then((u) => setMyUid(u.uid)).catch(() => {}); }, []);
   const [pick, setPick] = useState<FeedAuthor | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const scope: FeedScope = view.tab === "player" ? { kind: "player", uid: view.a.uid ?? "" } : { kind: view.tab };
+  const scopeKey = view.tab === "player" ? `p:${view.a.uid}` : view.tab;
+  const load = useCallback(async (before?: number) => {
+    try {
+      const page = await api.list(scope, before);
+      setPosts((cur) => (before && cur ? [...cur, ...page.list] : page.list));
+      setMore({ more: page.more, next: page.next });
+      setLoadErr(null);
+    } catch (e) {
+      setLoadErr(errorText(e));
+      setPosts((cur) => cur ?? []);
+    }
+  }, [scopeKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { setPosts(null); void load(); scrollRef.current?.scrollTo(0, 0); }, [load]);
+  useEffect(() => { if (ver) void load(); }, [ver]); // eslint-disable-line react-hooks/exhaustive-deps
+  // Cihazdaki akış başka bir pencereden (oyun sonu) değişince yenilenir
+  useEffect(() => {
+    if (CLOUD) return;
+    const on = () => setVer((v) => v + 1);
+    window.addEventListener(FEED_EVENT, on);
+    return () => window.removeEventListener(FEED_EVENT, on);
+  }, []);
+
+  const settings = loadSettings();
+  const me = { ...myAuthor(settings.name || t("defaultName"), loadPhoto()), uid: myUid ?? undefined };
   // Cihazdaki paylaşımlar (kimliksiz) ve kendi kimliğim: benim paylaşımım
   const mine = (a: FeedAuthor) => !a.uid || a.uid === myUid;
-  const ask: AskGame = (a) => {
-    if (mine(a)) return setNote(t("feedReqSelf"));
-    if (!CLOUD || !onGame) return setNote(t("feedReqOffline"));
-    setPick(a);
+  const ctx: Ctx = {
+    api, me, mine,
+    note: setNote,
+    reload: () => setVer((v) => v + 1),
+    ask: (a) => {
+      if (mine(a)) return setNote(t("feedReqSelf"));
+      if (!CLOUD || !onGame) return setNote(t("feedReqOffline"));
+      setPick(a);
+    },
+    open: (a) => {
+      if (mine(a)) return setView({ tab: "mine" });
+      setView({ tab: "player", a, back: view.tab === "player" ? view.back : view.tab });
+    },
   };
-  const settings = loadSettings();
-  const me = myAuthor(settings.name || t("defaultName"), loadPhoto());
+
   return (
     <div className="modal-bg feed-bg" onClick={onClose}>
       <div className="modal feed-modal" onClick={(e) => e.stopPropagation()}>
         <div className="feed-top">
           <h3>📰 {t("feedTitle")}</h3>
+          <div className="feed-tabs" role="tablist">
+            <button type="button" role="tab" aria-selected={view.tab === "all"} className={view.tab === "all" ? "primary" : ""} onClick={() => setView({ tab: "all" })}>🌍 {t("feedTabAll")}</button>
+            <button type="button" role="tab" aria-selected={view.tab === "mine"} className={view.tab === "mine" ? "primary" : ""} onClick={() => setView({ tab: "mine" })}>👤 {t("feedTabMine")}</button>
+          </div>
           <button type="button" className="profile-close feed-close" onClick={onClose} aria-label={t("close")}>✕</button>
         </div>
-        <div className="feed-scroll">
-          <MeHeader me={me} />
-          <p className="feed-offline muted small">🔒 {t("feedOffline")}</p>
-          <Composer me={me} draft={draft} onPosted={() => setPosts(loadFeed())} />
-          {posts.length === 0 ? <p className="feed-empty muted">{t("feedEmpty")}</p> : posts.map((p) => <PostCard key={p.id} p={p} me={me} ask={ask} mine={mine} />)}
+        <div className="feed-scroll" ref={scrollRef}>
+          {view.tab === "player" && (
+            <>
+              <button type="button" className="link feed-back" onClick={() => setView({ tab: view.back })}>← {t(view.back === "all" ? "feedTabAll" : "feedTabMine")}</button>
+              <PlayerHeader a={view.a} ctx={ctx} />
+            </>
+          )}
+          {view.tab === "mine" && <MeHeader me={me} />}
+          {!CLOUD && view.tab !== "player" && <p className="feed-offline muted small">🔒 {t(view.tab === "all" ? "feedOfflineAll" : "feedOffline")}</p>}
+          {view.tab !== "player" && <Composer ctx={ctx} draft={draft} />}
+          {loadErr && <p className="feed-err">{loadErr} <button type="button" className="link" onClick={() => void load()}>{t("retry")}</button></p>}
+          {posts === null ? <p className="feed-empty muted">…</p>
+            : posts.length === 0 ? <p className="feed-empty muted">{t(view.tab === "player" ? "feedEmptyPlayer" : "feedEmpty")}</p>
+            : posts.map((p) => <PostCard key={p.id} p={p} ctx={ctx} />)}
+          {posts && more.more && <button type="button" className="feed-more" onClick={() => void load(more.next)}>{t("feedMore")}</button>}
         </div>
         {note && (
           <div className="feed-note" role="status" onClick={() => setNote(null)}>
