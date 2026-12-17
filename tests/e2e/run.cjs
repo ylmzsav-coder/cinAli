@@ -443,6 +443,14 @@ for (const tb of TABLES) {
     await p.waitForFunction(() => document.querySelectorAll(".feed-post").length === 2, null, { timeout: 8000 }).catch(() => {});
     const card = await p.locator(".feed-post").first().locator("img.feed-img").evaluate((i) => new Promise((ok) => (i.complete ? ok([i.naturalWidth, i.naturalHeight]) : (i.onload = () => ok([i.naturalWidth, i.naturalHeight]))))).catch(() => [0, 0]);
     check("Kart paylaş: başarı tablosunun resmi yazıyla birlikte paylaşılır", (await p.locator(".feed-post").count()) === 2 && card[0] > 500 && card[1] > card[0] && (await p.locator(".feed-post").first().innerText()).includes("Başarı tablom"), JSON.stringify(card));
+    // Akıştaki resme dokununca tam ekran açılır; çift dokunuşla büyür, ✕ ile kapanır
+    await p.locator(".feed-post").first().locator("img.feed-img").tap(); await W(p, 200);
+    const opened = (await p.locator(".img-viewer img").count()) === 1;
+    const box = await p.locator(".img-viewer-stage").boundingBox();
+    await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); await p.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2); await W(p, 150);
+    const zoomed = /scale\(2\.5\)/.test((await p.locator(".img-viewer img").getAttribute("style")) || "");
+    await p.locator(".img-viewer-x").tap(); await W(p, 150);
+    check("Akış: resme dokununca tam ekran açılır, çift dokunuşla büyür, ✕ ile kapanır", opened && zoomed && (await p.locator(".img-viewer").count()) === 0, JSON.stringify({ opened, zoomed }));
     await p.locator(".feed-post .feed-req").first().tap(); await W(p, 200);
     check("Akış: kendi paylaşımına oyun isteği atılmaz (bilgi notu çıkar)", (await p.locator(".feed-note").count()) === 1 && (await p.locator(".game-req-modal").count()) === 0);
     await p.locator(".feed-note button").tap(); await W(p, 200);

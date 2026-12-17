@@ -27,6 +27,7 @@ import { GAME_LINK, drawStatsCard, shareProfileCard } from "./profileCard";
 import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "../economy/tables";
 import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type VideoDraft } from "../video";
 import { tierName } from "./RateRing";
+import { ImageViewer } from "./ImageViewer";
 
 /** Paylaşım ve yorum sahibine yapılan işler: oyun isteği, sayfasını açma, sahiplik. */
 interface Ctx {
@@ -514,6 +515,7 @@ function fresh(a: FeedAuthor, ctx: Ctx): FeedAuthor {
 
 function PostCard({ p: initial, ctx }: { p: FeedPost; ctx: Ctx }) {
   const [p, setP] = useState(initial);
+  const [zoom, setZoom] = useState(false);
   useEffect(() => setP(initial), [initial]);
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
@@ -543,7 +545,9 @@ function PostCard({ p: initial, ctx }: { p: FeedPost; ctx: Ctx }) {
         onReport={!mine ? () => { if (confirm(t("feedReportAsk"))) void run(() => ctx.api.report(p.id), t("feedReported")); } : undefined} />
       {p.kind !== "text" && <div className="feed-kind-tag">{KIND_ICON[p.kind]} {t(p.kind === "duel" ? "feedKindDuel" : p.kind === "personal" ? "feedKindPersonal" : "feedKindMoment")}</div>}
       {p.text && <p className="feed-text">{p.text}</p>}
-      {p.image && <img className="feed-img" src={p.image} alt={t("feedImage")} loading="lazy" />}
+      {/* Resme dokununca tam ekran açılır: iki parmakla büyütülür, kaydırılır */}
+      {p.image && <img className="feed-img feed-img-open" src={p.image} alt={t("feedImage")} loading="lazy" onClick={() => setZoom(true)} />}
+      {zoom && p.image && <ImageViewer src={p.image} alt={t("feedImage")} onClose={() => setZoom(false)} />}
       {p.video && <PostVideo p={p} ctx={ctx} />}
       <div className="feed-actions">
         <button type="button" className={p.liked ? "feed-liked" : ""} onClick={like}>👍 {t("feedLike")}{p.likes ? ` · ${p.likes}` : ""}</button>
