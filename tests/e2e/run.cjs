@@ -403,6 +403,14 @@ for (const tb of TABLES) {
     await p.locator(".profile-actions button").nth(1).tap(); await W(p, 200);
     await p.locator(".settings-list .switch").nth(2).tap(); await W(p, 200);
     check("ayar anahtarı kaydedilir (oyun sesleri); bildirimler var, sohbet anahtarları yok", (await p.locator(".settings-list .switch").count()) === 4 && JSON.parse(await p.evaluate(() => localStorage.getItem("cinali.settings"))).sound === true);
+    // Akış: profil kartının sol altındaki düğme; yazı paylaşılır, küfürlü yazı paylaşılmaz, yorum yapılır
+    await p.locator(".profile-feed-btn").tap(); await W(p, 300);
+    await p.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
+    await p.locator(".feed-compose textarea").fill("amk"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
+    const blocked = await p.locator(".feed-compose .feed-err").count();
+    await p.locator(".feed-post .feed-actions button").nth(1).tap(); await p.locator(".feed-c-form input").fill("Ben varım"); await p.locator(".feed-c-form button").tap(); await W(p, 200);
+    check("Akış: paylaşım ve yorum görünür, küfürlü yazı paylaşılmaz", (await p.locator(".feed-post").count()) === 1 && blocked === 1 && (await p.locator(".feed-c").count()) === 1);
+    await p.locator(".feed-close").tap(); await W(p, 300);
     await p.locator(".profile-close").tap(); await W(p, 300);
     await p.evaluate(() => window.dispatchEvent(new CustomEvent("wordokey:back"))); await W(p, 200);
     check("menüde geri tuşu kapatma onayı sorar", (await p.locator(".quit-modal").count()) === 1);

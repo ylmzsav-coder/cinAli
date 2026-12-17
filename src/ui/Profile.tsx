@@ -1,5 +1,5 @@
 import { W101Icon } from "./BrandLogo";
-import { CartIcon } from "./CartIcon";
+import { FeedModal } from "./Feed";
 import { appStoreUrl, openStoreReview, playUrl } from "../rate";
 import { loadSettings, saveSettings, type Settings } from "../storage";
 
@@ -206,7 +206,7 @@ function StatsDetail({ s }: { s: PlayerStats }) {
 }
 
 /** Sizin profil kartınız: fotoğraf, başarı yüzdesi, özet ve ayrıntılı istatistikler. */
-export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onShop, onInvite }: { name: string; onClose: () => void; onJoin?: (code: string) => void; onFriendGame?: (f: FriendStatus, game: GameRequestGame) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void; onInvite?: () => void }) {
+export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onInvite }: { name: string; onClose: () => void; onJoin?: (code: string) => void; onFriendGame?: (f: FriendStatus, game: GameRequestGame) => void; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onInvite?: () => void }) {
   // Oyun masasından açılınca ayarlar doğrudan kaydedilir ve uygulamaya olayla bildirilir
   const [localSettings, setLocalSettings] = useState<Settings>(() => settingsProp ?? loadSettings());
   const settings = settingsProp ?? (standalone ? localSettings : undefined);
@@ -218,6 +218,8 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
   const photo = settings?.showPhoto === false ? null : loadPhoto();
   const [tab, setTab] = useState<"summary" | "detail" | "friends" | "gifts" | "settings">("summary");
   const fitRef = useFitToScreen<HTMLDivElement>();
+  const [feedOpen, setFeedOpen] = useState(false);
+  if (feedOpen) return <FeedModal onClose={() => setFeedOpen(false)} />;
   return (
     <div className="modal-bg" onClick={onClose}>
       <div ref={fitRef} className={`modal profile-modal${tab === "detail" || tab === "settings" ? " profile-detail" : ""}`} onClick={(e) => e.stopPropagation()}>
@@ -263,9 +265,9 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
             <GamesBar s={s} />
           </div>
         )}
-        {/* Sol altta Mağaza (önceden Paylaş vardı); oyun içinde mağaza açılmaz, düğme gösterilmez */}
-        <div className={`profile-actions ${["three", "four", "five"][(onShop ? 1 : 0) + (settings && onSettings ? 1 : 0)]}`}>
-          {onShop && <button type="button" className="profile-shop-btn" onClick={() => { onClose(); onShop(); }}><CartIcon /> {t("shop")}</button>}
+        {/* Sol altta Akış (önceden Mağaza vardı; mağaza ana ekrandan açılır) */}
+        <div className={`profile-actions ${settings && onSettings ? "five" : "four"}`}>
+          <button type="button" className="profile-feed-btn" onClick={() => setFeedOpen(true)}>📰 {t("feedBtn")}</button>
           {settings && onSettings && (
             <button type="button" className={tab === "settings" ? "primary" : ""} onClick={() => setTab(tab === "settings" ? "summary" : "settings")}>
               ⚙️ {tab === "settings" ? t("summary") : t("settingsTitle")}
