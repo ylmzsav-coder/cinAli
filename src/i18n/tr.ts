@@ -729,7 +729,7 @@ const tr = {
   photoRemove: "Fotoğrafı kaldır",
   photoError: "Fotoğraf yüklenemedi. Başka bir resim deneyin.",
   setShowPhoto: "Profil fotoğrafını göster",
-  setShowPhotoHint: "Kapalıysa fotoğraf yerine adının baş harfi görünür",
+  setShowPhotoHint: "Açıksa fotoğrafın Akış'ta diğer oyunculara da görünür; kapalıysa adının baş harfi görünür",
   setInvites: "Oyun davetleri",
   setInvitesHint: "Arkadaşların seni masaya davet edebilir",
   setSound: "Oyun sesleri",
@@ -1036,6 +1036,9 @@ const tr = {
   retry: "Tekrar dene",
   "err.badImage": "Resim paylaşılamadı (çok büyük ya da geçersiz).",
   "err.feedDailyLimit": "Günde en fazla {n} paylaşım yapabilirsin.",
+  feedReportPhoto: "Fotoğrafı şikâyet et",
+  feedReportPhotoAsk: "Bu oyuncunun profil fotoğrafı uygunsuz mu? Şikâyet edilsin mi?",
+  "err.photoBlocked": "Fotoğrafın şikâyetler üzerine kaldırıldı; 24 saat yeni fotoğraf koyamazsın.",
 };
 
 export default tr;

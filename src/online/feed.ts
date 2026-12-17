@@ -17,3 +17,23 @@ export const cloudFeed: FeedApi = {
   async removeComment(id, cid) { await call("feedDeleteComment", { id, cid }); },
   async report(id, cid) { await call("feedReport", { id, cid }); },
 };
+
+const PHOTO_SENT_KEY = "wordokey.photoSent";
+/**
+ * Profil fotoğrafını sunucuya bildirir (akışta görünsün): "Profil fotoğrafını göster" kapalıysa ya da
+ * fotoğraf yoksa sunucudaki silinir. Aynı fotoğraf (aynı hesapta) tekrar gönderilmez.
+ */
+export async function syncPhoto(photo: string | null): Promise<void> {
+  try {
+    const uid = (await currentUser()).uid;
+    const sig = `${uid}:${photo ? `${photo.length}:${photo.slice(-48)}` : "none"}`;
+    if (localStorage.getItem(PHOTO_SENT_KEY) === sig) return;
+    await call("setProfilePhoto", { photo });
+    localStorage.setItem(PHOTO_SENT_KEY, sig);
+  } catch {
+    /* bağlantı yoksa bir dahaki açılışta denenir */
+  }
+}
+
+/** Bir oyuncunun profil fotoğrafını şikâyet et (3 farklı oyuncu şikâyet edince kaldırılır). */
+export const reportPhoto = (uid: string) => call<{ ok: boolean; removed: boolean }>("reportPhoto", { uid });

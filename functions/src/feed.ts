@@ -18,8 +18,9 @@
  *  - Şikâyet: 3 farklı oyuncu şikâyet edince paylaşım/yorum gizlenir ve denetime (moderation) düşer.
  *  - Engellenen (iki yönde) oyuncunun paylaşımları ve yorumları görünmez; ona yorum yapılamaz.
  *  - Silme: paylaşımı sahibi ya da yönetici; yorumu yazanı, paylaşımın sahibi ya da yönetici siler.
- *  - Seviye ve oyun sayıları sunucudaki kayıttan alınır (istemci yazamaz). Profil fotoğrafı
- *    sunucuya gönderilmez (cihazda kalır); akışta baş harf görünür.
+ *  - Seviye ve oyun sayıları sunucudaki kayıttan alınır (istemci yazamaz).
+ *  - Profil fotoğrafı (users/{uid}.photo, setProfilePhoto): oyuncu "Profil fotoğrafını göster"i
+ *    açık tuttuğu sürece akışta görünür; 3 farklı oyuncu şikâyet edince kaldırılır ve denetime düşer.
  */
 import { FieldValue, Timestamp, type DocumentReference } from "firebase-admin/firestore";
 import { onCall } from "firebase-functions/v2/https";
@@ -96,11 +97,11 @@ async function hiddenUids(uid: string, authors: Iterable<string>): Promise<Set<s
   return out;
 }
 
-function authorOf(d: Record<string, unknown>) {
+function authorOf(d: Record<string, unknown>, photos: Map<string, string | null>) {
   return {
     uid: d.uid as string,
     name: (d.name as string) || "?",
-    photo: null,
+    photo: photos.get(d.uid as string) ?? null,
     rate: Number(d.rate ?? 0),
     played: Number(d.played ?? 0),
     won: Number(d.won ?? 0),
@@ -128,13 +129,14 @@ export const feedList = onCall(async (req) => {
     ]);
     return { d, liked, cs };
   }));
-  const hide = await hiddenUids(uid, loaded.flatMap(({ d, cs }) => [d.data().uid as string, ...cs.docs.map((c) => c.data().uid as string)]));
+  const authors = loaded.flatMap(({ d, cs }) => [d.data().uid as string, ...cs.docs.map((c) => c.data().uid as string)]);
+  const [hide, photos] = await Promise.all([hiddenUids(uid, authors), photosOf(authors)]);
   const list = loaded.filter(({ d }) => !hide.has(d.data().uid as string)).map(({ d, liked, cs }) => {
     const p = d.data();
     return {
       id: d.id,
       kind: p.kind as string,
-      author: authorOf(p),
+      author: authorOf(p, photos),
       text: (p.text as string) ?? "",
       image: (p.image as string | null) ?? undefined,
       at: ms(p.at),
@@ -143,12 +145,22 @@ export const feedList = onCall(async (req) => {
       commentCount: Number(p.comments ?? 0),
       comments: cs.docs.filter((c) => !hide.has(c.data().uid as string)).reverse().map((c) => {
         const x = c.data();
-        return { id: c.id, author: authorOf(x), text: x.text as string, at: ms(x.at) };
+        return { id: c.id, author: authorOf(x, photos), text: x.text as string, at: ms(x.at) };
       }),
     };
   });
   return { list, admin, more: snap.size === PAGE, next: snap.size ? ms(snap.docs[snap.size - 1].data().at) : 0 };
 });
+
+/** Yazarların profil fotoğrafları (users/{uid}.photo; oyuncu "Profil fotoğrafını göster"i kapatınca silinir). */
+async function photosOf(uids: Iterable<string>): Promise<Map<string, string | null>> {
+  const ids = [...new Set(uids)].filter(Boolean);
+  const out = new Map<string, string | null>();
+  if (!ids.length) return out;
+  const docs = await db.getAll(...ids.map((id) => db.collection("users").doc(id)));
+  docs.forEach((d) => out.set(d.id, (d.data()?.photo as string | undefined) ?? null));
+  return out;
+}
 
 /** Paylaşım yap. Seviye ve oyun sayıları sunucudaki kayıttan alınır. */
 export const feedPost = onCall(async (req) => {
@@ -290,3 +302,59 @@ export async function deleteFeedOf(uid: string) {
   }
   await db.collection("feedRate").doc(uid).delete().catch(() => {});
 }
+
+// ---- Profil fotoğrafı (akışta görünür) ----
+
+/** Yüklenen fotoğraf: 256 × 256 JPEG data URL; en fazla bu kadar karakter. */
+export const PHOTO_MAX = 80_000;
+const FB_HOSTS = /^https:\/\/([a-z0-9-]+\.)*(facebook\.com|fbsbx\.com|fbcdn\.net)\//i;
+const REPORTS_TO_REMOVE_PHOTO = 3;
+
+/** Fotoğrafı kaydet ya da kaldır (photo: null). Şikâyetle kaldırılan oyuncu 24 saat yeni fotoğraf koyamaz. */
+export const setProfilePhoto = onCall(async (req) => {
+  const uid = uidOf(req);
+  const raw = req.data?.photo;
+  const ref = db.collection("users").doc(uid);
+  if (raw === null || raw === undefined || raw === "") {
+    await ref.set({ photo: FieldValue.delete(), photoAt: FieldValue.delete() }, { merge: true });
+    return { ok: true };
+  }
+  const photo = String(raw);
+  const okData = photo.length <= PHOTO_MAX && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(photo);
+  const okFb = photo.length <= 1000 && FB_HOSTS.test(photo);
+  if (!okData && !okFb) fail("badImage", {}, "invalid-argument");
+  const u = await userOf(uid);
+  if (Number(u.photoBlockedUntil ?? 0) > Date.now()) fail("photoBlocked", {}, "permission-denied");
+  // Yeni fotoğrafta şikâyet sayacı sıfırlanır
+  const old = await ref.collection("photoReports").get();
+  const batch = db.batch();
+  for (const d of old.docs) batch.delete(d.ref);
+  batch.set(ref, { photo, photoAt: Date.now(), photoReports: 0 }, { merge: true });
+  await batch.commit();
+  return { ok: true };
+});
+
+/** Bir oyuncunun fotoğrafını şikâyet et: 3 farklı oyuncu şikâyet edince fotoğraf kaldırılır. */
+export const reportPhoto = onCall(async (req) => {
+  const uid = uidOf(req);
+  await userOf(uid);
+  const target = str(req.data?.uid);
+  if (!target || target === uid) fail("badRequest", {}, "invalid-argument");
+  const ref = db.collection("users").doc(target);
+  const repRef = ref.collection("photoReports").doc(uid);
+  return db.runTransaction(async (t) => {
+    const [u, rep] = await Promise.all([t.get(ref), t.get(repRef)]);
+    const data = u.data();
+    if (!data?.photo) return { ok: true, removed: true };
+    if (rep.exists) return { ok: true, removed: false };
+    const n = Number(data.photoReports ?? 0) + 1;
+    t.set(repRef, { at: FieldValue.serverTimestamp() });
+    if (n >= REPORTS_TO_REMOVE_PHOTO) {
+      t.update(ref, { photo: FieldValue.delete(), photoAt: FieldValue.delete(), photoReports: 0, photoBlockedUntil: Date.now() + DAY });
+      t.create(db.collection("moderation").doc(), { uid: target, name: data.name ?? "?", tableId: "photo", text: "(profil fotoğrafı)", category: "reported", ip: null, strikes: 0, at: FieldValue.serverTimestamp(), status: "open" });
+      return { ok: true, removed: true };
+    }
+    t.update(ref, { photoReports: n });
+    return { ok: true, removed: false };
+  });
+});

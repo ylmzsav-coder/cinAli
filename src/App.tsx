@@ -1,4 +1,4 @@
-import { SETTINGS_EVENT } from "./ui/Profile";
+import { SETTINGS_EVENT, loadPhoto } from "./ui/Profile";
 import { WordNumber } from "./ui/WordNumber";
 import { BACK_EVENT, setupBackButton } from "./backButton";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -34,6 +34,7 @@ import { Admin } from "./ui/Admin";
 import { Rules } from "./ui/Rules";
 import { TableLobby } from "./ui/Lobby";
 import { startHeartbeat } from "./online/social";
+import { syncPhoto } from "./online/feed";
 import { Shop } from "./ui/Shop";
 import { Tables } from "./ui/Tables";
 
@@ -454,6 +455,10 @@ export function App() {
   useEffect(() => {
     if (started) startHeartbeat(settings.name, settings.invites !== false);
   }, [started, settings.name, settings.invites]);
+  // Profil fotoğrafı akışta görünsün: değişince (ya da "göster" kapanınca) sunucuya bildirilir
+  useEffect(() => {
+    if (started && CLOUD) void syncPhoto(loadPhoto());
+  }, [started, settings]);
 
   // Yenilemeden sonra tam ekran ve müzik ilk dokunuşta geri gelir (tarayıcı dokunuş ister)
   useEffect(() => {

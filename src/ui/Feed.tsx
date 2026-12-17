@@ -10,7 +10,7 @@ import {
   FEED_EVENT, MAX_COMMENT_TEXT, MAX_POST_TEXT, checkText, favoriteLabel, localFeed, myAuthor, shrinkImage,
   type CheckResult, type FeedApi, type FeedAuthor, type FeedPost, type FeedScope, type PostKind,
 } from "../feed";
-import { cloudFeed } from "../online/feed";
+import { cloudFeed, reportPhoto } from "../online/feed";
 import { loadStats } from "../stats";
 import { GAME_REQUEST_GAMES, ONLINE_GAMES, rateTier, type GameRequestGame } from "../economy/tables";
 import { loadSettings } from "../storage";
@@ -108,7 +108,16 @@ function PlayerHeader({ a, ctx }: { a: FeedAuthor; ctx: Ctx }) {
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(a.favorite) ?? "–"}</b></div>
           <div><span>🏆 {t("stWins")} / {t("stLosses")}</span><b>{formatNumber(a.won)} / {formatNumber(Math.max(0, a.played - a.won))}</b></div>
         </div>
-        <button type="button" className="primary feed-player-req" onClick={() => ctx.ask(a)}>🎮 {t("feedGameReq")}</button>
+        <div className="feed-player-btns">
+          <button type="button" className="primary feed-player-req" onClick={() => ctx.ask(a)}>🎮 {t("feedGameReq")}</button>
+          {/* Uygunsuz profil fotoğrafı: 3 farklı oyuncu şikâyet edince sunucu kaldırır */}
+          {CLOUD && a.photo && a.uid && (
+            <button type="button" className="feed-photo-report" onClick={() => {
+              if (!confirm(t("feedReportPhotoAsk"))) return;
+              void reportPhoto(a.uid!).then(() => ctx.note(t("feedReported")), (x) => ctx.note(failText(x)));
+            }}>🚩 {t("feedReportPhoto")}</button>
+          )}
+        </div>
       </div>
     </div>
   );

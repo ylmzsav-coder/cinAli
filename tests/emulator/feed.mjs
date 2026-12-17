@@ -96,6 +96,31 @@ check("2 şikâyette görünür (aynı kişi iki kez sayılmaz)", (await C.call(
 const rep = await E.call("feedReport", { id: pb.id });
 check("3. şikâyette gizlenir", rep.hidden === true && !(await C.call("feedList", {})).list.some((x) => x.id === pb.id));
 
+// Profil fotoğrafı: akışta paylaşımın ve yorumun yanında görünür
+const photo = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ" + "B".repeat(300);
+check("geçersiz fotoğraf reddedilir", (await errCode(C.call("setProfilePhoto", { photo: "data:text/html;base64,PGI+" }))) === "badImage");
+check("çok büyük fotoğraf reddedilir", (await errCode(C.call("setProfilePhoto", { photo: "data:image/jpeg;base64," + "A".repeat(90000) }))) === "badImage");
+await C.call("setProfilePhoto", { photo });
+await resetRate(C.uid);
+const pc = await C.call("feedPost", { kind: "text", text: "Fotoğraflı paylaşım" });
+await C.call("feedComment", { id: pc.id, text: "kendi yorumum" });
+let cp = (await A.call("feedList", {})).list.find((x) => x.id === pc.id);
+check("fotoğraf paylaşımda ve yorumda görünür", cp?.author.photo === photo && cp.comments[0]?.author.photo === photo);
+await C.call("setProfilePhoto", { photo: null });
+cp = (await A.call("feedList", {})).list.find((x) => x.id === pc.id);
+check("'göster' kapanınca fotoğraf akıştan kalkar", cp?.author.photo === null);
+check("Facebook resmi bağlantısı kabul edilir", (await C.call("setProfilePhoto", { photo: "https://platform-lookaside.fbsbx.com/platform/profilepic/?asid=1" })).ok === true);
+check("başka sitenin bağlantısı reddedilir", (await errCode(C.call("setProfilePhoto", { photo: "https://ornek.com/a.jpg" }))) === "badImage");
+await C.call("setProfilePhoto", { photo });
+check("kendi fotoğrafını şikâyet edemez", (await errCode(C.call("reportPhoto", { uid: C.uid }))) === "badRequest");
+await A.call("reportPhoto", { uid: C.uid });
+await A.call("reportPhoto", { uid: C.uid });
+await B.call("reportPhoto", { uid: C.uid });
+check("2 şikâyette fotoğraf durur", (await A.call("feedList", {})).list.find((x) => x.id === pc.id)?.author.photo === photo);
+const rp = await E.call("reportPhoto", { uid: C.uid });
+check("3. şikâyette fotoğraf kaldırılır", rp.removed === true && (await A.call("feedList", {})).list.find((x) => x.id === pc.id)?.author.photo === null);
+check("kaldırılan oyuncu 24 saat yeni fotoğraf koyamaz", (await errCode(C.call("setProfilePhoto", { photo }))) === "photoBlocked");
+
 // Sahibi kendi paylaşımını siler; hesap silinince paylaşımlar da gider
 await A.call("feedDelete", { id: p2.id });
 check("sahibi paylaşımını silebilir", !(await C.call("feedList", {})).list.some((x) => x.id === p2.id));

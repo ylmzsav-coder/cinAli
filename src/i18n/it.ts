@@ -725,7 +725,7 @@ const it: Messages = {
   photoRemove: "Rimuovi foto",
   photoError: "Impossibile caricare la foto. Prova un'altra immagine.",
   setShowPhoto: "Mostra foto profilo",
-  setShowPhotoHint: "Se disattivato, compare la tua iniziale",
+  setShowPhotoHint: "Se attivo, la tua foto è visibile anche agli altri giocatori nella bacheca; se disattivato, compare la tua iniziale",
   setInvites: "Inviti",
   setInvitesHint: "Gli amici possono invitarti a un tavolo",
   setSound: "Suoni del gioco",
@@ -1029,6 +1029,9 @@ const it: Messages = {
   retry: "Riprova",
   "err.badImage": "Impossibile pubblicare l'immagine (troppo grande o non valida).",
   "err.feedDailyLimit": "Puoi pubblicare al massimo {n} volte al giorno.",
+  feedReportPhoto: "Segnala foto",
+  feedReportPhotoAsk: "La foto profilo di questo giocatore è inappropriata? Segnalare?",
+  "err.photoBlocked": "La tua foto è stata rimossa dopo le segnalazioni; per 24 ore non puoi metterne un'altra.",
 };
 
 export default it;

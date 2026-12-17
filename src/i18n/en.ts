@@ -725,7 +725,7 @@ const en: Messages = {
   photoRemove: "Remove photo",
   photoError: "The photo could not be loaded. Try another picture.",
   setShowPhoto: "Show profile photo",
-  setShowPhotoHint: "When off, your initial is shown instead of the photo",
+  setShowPhotoHint: "When on, your photo is also shown to other players in the Feed; when off, your initial is shown",
   setInvites: "Game invitations",
   setInvitesHint: "Friends can invite you to a table",
   setSound: "Game sounds",
@@ -1029,6 +1029,9 @@ const en: Messages = {
   retry: "Retry",
   "err.badImage": "The image couldn't be posted (too large or invalid).",
   "err.feedDailyLimit": "You can post at most {n} times a day.",
+  feedReportPhoto: "Report photo",
+  feedReportPhotoAsk: "Is this player's profile photo inappropriate? Report it?",
+  "err.photoBlocked": "Your photo was removed after reports; you can't set a new one for 24 hours.",
 };
 
 export default en;

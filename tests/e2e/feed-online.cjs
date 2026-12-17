@@ -6,17 +6,20 @@ const BASE = "http://127.0.0.1:4174/";
 const W = (p, ms) => p.waitForTimeout(ms);
 let ok = true; const check = (l, c, x = "") => { console.log(`${c ? "✓" : "✗"} ${l}${x ? " — " + x : ""}`); if (!c) ok = false; };
 async function until(fn, ms = 15000) { const end = Date.now() + ms; while (Date.now() < end) { if (await fn().catch(() => false)) return true; await new Promise((r) => setTimeout(r, 250)); } return false; }
-async function player(browser, name) {
+// Ayşe'nin yüklediği profil fotoğrafı (256 × 256 JPEG yerine küçük geçerli bir JPEG)
+const PHOTO = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=";
+async function player(browser, name, photo) {
   const p = await (await browser.newContext({ ...devices["Pixel 7 landscape"] })).newPage();
   p.setDefaultTimeout(15000); p.errors = []; p.on("pageerror", (e) => p.errors.push(e.message));
   await p.goto(BASE);
-  await p.evaluate((name) => {
+  await p.evaluate(([name, photo]) => {
     localStorage.clear();
     localStorage.setItem("wordokey.account", '{"method":"guest"}'); localStorage.setItem("wordokey.birthYear", "1980");
     localStorage.setItem("wordokey.welcomeSeen", "1"); localStorage.setItem("wordokey.news.words3", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-12-09" }));
     localStorage.setItem("cinali.settings", JSON.stringify({ name, uiLang: "tr", gameLang: "tr", music: false, sound: false, vibration: false }));
-  }, name);
+    if (photo) localStorage.setItem("wordokey.avatarUpload", photo);
+  }, [name, photo]);
   await p.reload(); await W(p, 800);
   if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap();
   await until(async () => /\d/.test(await p.locator(".kumbara-balance").innerText()), 20000);
@@ -27,7 +30,7 @@ async function player(browser, name) {
 }
 (async () => {
   const b = await chromium.launch();
-  const A = await player(b, "Ayse"), B = await player(b, "Bora");
+  const A = await player(b, "Ayse", PHOTO), B = await player(b, "Bora");
   await A.locator(".leader-feed").tap();
   await A.locator(".feed-compose button[role=tab]").nth(1).tap();
   await A.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın!");
@@ -38,6 +41,7 @@ async function player(browser, name) {
   check("A: 60 sn dolmadan ikinci paylaşım: sunucu uyarısı", await until(async () => /hızlı/i.test(await A.locator(".feed-compose .feed-err").innerText())));
   await B.locator(".leader-feed").tap();
   check("B: A'nın paylaşımını genel akışta görür", await until(async () => (await B.locator(".feed-post .feed-author-name").first().innerText()) === "Ayse"));
+  check("B: Ayşe'nin profil fotoğrafını akışta görür", await until(async () => /base64/.test(await B.locator(".feed-post .avatar").first().getAttribute("style") || "")));
   check("B: başkasının paylaşımında şikâyet var, silme yok", (await B.locator(".feed-post .feed-report").count()) === 1 && (await B.locator(".feed-post .feed-del:not(.feed-report)").count()) === 0);
   await B.locator(".feed-post .feed-actions button").nth(0).tap();
   await B.locator(".feed-post .feed-actions button").nth(1).tap();
@@ -46,6 +50,7 @@ async function player(browser, name) {
   await B.locator(".feed-post .feed-author-name").first().tap();
   check("B: A'nın sayfası açılır, paylaşımı orada", await until(async () => (await B.locator(".feed-me-name").innerText()) === "Ayse" && (await B.locator(".feed-post").count()) === 1));
   await B.locator(".feed-player-req").tap();
+  check("B: oyuncu sayfasında fotoğrafı şikâyet düğmesi", (await B.locator(".feed-photo-report").count()) === 1);
   check("B: oyun isteği penceresi açılır (oyun seçimi)", await until(async () => (await B.locator(".game-req-modal").count()) === 1));
   await B.locator(".game-req-modal .link").tap();
   // A tarafında yenile: beğeni ve yorum görünür, yorumcuya istek düğmesi

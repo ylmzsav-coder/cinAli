@@ -3150,3 +3150,6 @@ button.feed-author-name { background: none; border: none; box-shadow: none; padd
 .feed-more { justify-self: center; }
 .feed-report { font-size: 0.95rem; }
 @media (max-height: 430px) { .feed-top { padding: 6px 12px; } .feed-top h3 { font-size: 1.05rem; } .feed-tabs button { padding: 4px 10px; font-size: 0.82rem; } }
+.feed-player-btns { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.feed-player-btns .feed-player-req { margin-top: 0; }
+.feed-photo-report { font-size: 0.85rem; padding: 6px 10px; }
