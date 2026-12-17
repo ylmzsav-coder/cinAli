@@ -401,7 +401,7 @@ function Composer({ ctx, draft, followers }: { ctx: Ctx; draft?: { kind: PostKin
           </button>
         ))}
       </div>
-      <textarea value={text} maxLength={MAX_POST_TEXT} rows={3} placeholder={placeholder} aria-label={placeholder}
+      <textarea value={text} maxLength={MAX_POST_TEXT} rows={4} placeholder={placeholder} aria-label={placeholder}
         onChange={(e) => { setText(e.target.value); setErr(null); }} />
       {image && (
         <div className="feed-compose-img">
