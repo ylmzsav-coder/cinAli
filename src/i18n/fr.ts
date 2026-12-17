@@ -1104,7 +1104,6 @@ const fr: Messages = {
   feedErrLong: "Texte trop long.",
   feedErrProfane: "Ton texte contient des insultes ; non publié.",
   feedErrLink: "Les liens ne sont pas autorisés.",
-  feedPosted: "✅ Publié ! Ta publication est en haut de ton fil.",
   feedErrContact: "Les numéros de téléphone, comptes de réseaux sociaux et adresses e-mail ne peuvent pas être partagés.",
   feedErrImage: "Impossible d'ouvrir l'image.",
   feedErrFull: "Plus d'espace ; supprime d'anciennes publications.",

@@ -682,10 +682,8 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
     reload: () => setVer((v) => v + 1),
     drop: (id) => setPosts((cur) => (cur ? cur.filter((x) => x.id !== id) : cur)),
     posted: () => {
+      // Kullanıcının isteğiyle "Paylaşıldı" yazısı gösterilmez: paylaşım sesi ve yeni paylaşımın parlaması yeterli
       if (settings.sound !== false) postedSound();
-      const msg = t("feedPosted");
-      setNote(msg);
-      window.setTimeout(() => setNote((n) => (n === msg ? null : n)), 3000);
       justPosted.current = true;
       setVer((v) => v + 1);
     },

@@ -1104,7 +1104,6 @@ const pt: Messages = {
   feedErrLong: "Texto longo demais.",
   feedErrProfane: "Seu texto tem palavrões ou insultos; não publicado.",
   feedErrLink: "Links não são permitidos.",
-  feedPosted: "✅ Publicado! A tua publicação está no topo do teu feed.",
   feedErrContact: "Não é possível partilhar números de telefone, contas de redes sociais ou endereços de e-mail.",
   feedErrImage: "Não foi possível abrir a imagem.",
   feedErrFull: "Sem espaço; exclua publicações antigas.",

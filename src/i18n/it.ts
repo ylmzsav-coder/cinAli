@@ -1104,7 +1104,6 @@ const it: Messages = {
   feedErrLong: "Testo troppo lungo.",
   feedErrProfane: "Il testo contiene insulti; non pubblicato.",
   feedErrLink: "I link non sono consentiti.",
-  feedPosted: "✅ Pubblicato! Il tuo post è in cima al tuo feed.",
   feedErrContact: "Non è possibile condividere numeri di telefono, account social o indirizzi e-mail.",
   feedErrImage: "Impossibile aprire l'immagine.",
   feedErrFull: "Spazio esaurito; elimina vecchi post.",

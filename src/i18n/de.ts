@@ -1104,7 +1104,6 @@ const de: Messages = {
   feedErrLong: "Text ist zu lang.",
   feedErrProfane: "Dein Text enthält Schimpfwörter oder Beleidigungen; nicht geteilt.",
   feedErrLink: "Links sind in Beiträgen nicht erlaubt.",
-  feedPosted: "✅ Geteilt! Dein Beitrag steht oben in deinem Feed.",
   feedErrContact: "Telefonnummern, Social-Media-Konten und E-Mail-Adressen dürfen nicht geteilt werden.",
   feedErrImage: "Bild konnte nicht geöffnet werden.",
   feedErrFull: "Kein Speicher mehr; lösche alte Beiträge.",

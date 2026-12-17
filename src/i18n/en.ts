@@ -1104,7 +1104,6 @@ const en: Messages = {
   feedErrLong: "Text is too long.",
   feedErrProfane: "Your text contains swearing or insults; not posted.",
   feedErrLink: "Links are not allowed in posts.",
-  feedPosted: "✅ Posted! Your post is at the top of your feed.",
   feedErrContact: "Phone numbers, social media accounts and e-mail addresses cannot be shared.",
   feedErrImage: "Couldn't open the image.",
   feedErrFull: "No space left on device; delete old posts.",

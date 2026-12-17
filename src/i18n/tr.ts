@@ -1111,7 +1111,6 @@ const tr = {
   feedErrLong: "Yazı çok uzun.",
   feedErrProfane: "Yazında küfür ya da hakaret var; paylaşılmadı.",
   feedErrLink: "Paylaşımlarda bağlantı (link) yazılamaz.",
-  feedPosted: "✅ Paylaşıldı! Paylaşımın akışında en üstte.",
   feedErrContact: "Telefon numarası, sosyal medya hesabı ve e-posta adresi paylaşılamaz.",
   feedErrImage: "Resim açılamadı.",
   feedErrFull: "Cihazda yer kalmadı; eski paylaşımları sil.",

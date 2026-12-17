@@ -462,16 +462,10 @@ for (const tb of TABLES) {
     const card = await p.locator(".feed-post").first().locator("img.feed-img").evaluate((i) => new Promise((ok) => (i.complete ? ok([i.naturalWidth, i.naturalHeight]) : (i.onload = () => ok([i.naturalWidth, i.naturalHeight]))))).catch(() => [0, 0]);
     check("Kart paylaş: başarı tablosunun resmi yazıyla birlikte paylaşılır", (await p.locator(".feed-post").count()) === 2 && card[0] > 500 && card[1] > card[0] && (await p.locator(".feed-post").first().innerText()).includes("Başarı tablom"), JSON.stringify(card));
     {
-      // Paylaşım sonrası: "Paylaşıldı" bildirimi, yeni paylaşım parlar ve ekranda görünür (oraya kaydırılır)
-      const nt = (await p.locator(".feed-note").innerText().catch(() => "")) || "";
-      const nb = await p.locator(".feed-note").evaluate((el) => { const n = el.getBoundingClientRect(), t = document.querySelector(".feed-top").getBoundingClientRect(); return { top: Math.round(n.top), barBottom: Math.round(t.bottom), h: innerHeight }; }).catch(() => null);
-      check("'Paylaşıldı' bildirimi sayfanın üstünde, sekme çubuğunun hemen altında", !!nb && nb.top >= nb.barBottom && nb.top < nb.barBottom + 40 && nb.top < nb.h / 3, JSON.stringify(nb));
-      await p.screenshot({ path: process.env.SHOT_NOTE || "/dev/null" }).catch(() => {});
+      // Paylaşım sonrası "Paylaşıldı" yazısı çıkmaz (kullanıcının isteğiyle yalnızca ses); yeni paylaşım parlar ve ekranda görünür
       await W(p, 900);
       const vis = await p.locator(".feed-post").first().evaluate((el) => { const r = el.getBoundingClientRect(); return { cls: el.classList.contains("feed-post-new"), top: Math.round(r.top), bottom: Math.round(r.bottom), h: innerHeight }; });
-      check("paylaşım sonrası 'Paylaşıldı' bildirimi; yeni paylaşım parlar ve ekranda görünür", /Paylaşıldı/.test(nt) && vis.cls && vis.top < vis.h && vis.bottom > 0, `${nt} ${JSON.stringify(vis)}`);
-      await W(p, 3200);
-      check("'Paylaşıldı' bildirimi kendiliğinden kapanır", (await p.locator(".feed-note").count()) === 0);
+      check("paylaşım sonrası 'Paylaşıldı' yazısı çıkmaz; yeni paylaşım parlar ve ekranda görünür", (await p.locator(".feed-note").count()) === 0 && vis.cls && vis.top < vis.h && vis.bottom > 0, JSON.stringify(vis));
     }
     // Akıştaki resme dokununca tam ekran açılır; çift dokunuşla büyür, ✕ ile kapanır
     await p.locator(".feed-post").first().locator("img.feed-img").tap(); await W(p, 200);
