@@ -483,6 +483,7 @@ const it: Messages = {
   nextHand: "Mano successiva",
   profileOf: "Profilo di {name}",
   myProfile: "Il mio profilo",
+  profileChip: "Profilo",
   statsSince: "Dal {date}",
   stGames: "Partite",
   stGamesWon: "Partite vinte",

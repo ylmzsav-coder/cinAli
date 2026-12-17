@@ -257,10 +257,10 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               // Profil düğmesi: başarı oranı halkası ve seviye adı (seviyenin renginde)
               const me = myRate();
               return (
-                <button type="button" className="profile-chip hub-rate" onClick={() => setStatsOpen(true)} aria-label={t("myProfile")}>
+                <button type="button" className="profile-chip hub-rate" onClick={() => setStatsOpen(true)} aria-label={t("profileChip")}>
                   <Avatar name={settings.name || t("defaultName")} seat={0} size="md" />
                   <span className="hub-rate-text">
-                    <span>{t("myProfile")}</span>
+                    <span>{t("profileChip")}</span>
                     <b style={{ color: rateTier(me.rate).tier.color }}>{tierName(me.rate)}</b>
                   </span>
                   <RateRing rate={me.rate} size={34} />

@@ -694,7 +694,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
       <div className="modal feed-modal" onClick={(e) => e.stopPropagation()}>
         <div className="feed-top">
           {/* Akış düğmesi: kendi sayfam (paylaşımlarım); Ana akış: herkesin paylaşımları */}
-          <button type="button" role="tab" aria-selected={view.tab === "mine"} className={`feed-mine-tab ${view.tab === "mine" ? "primary" : ""}`} onClick={() => setView({ tab: "mine" })}>📰 {t("feedTitle")}</button>
+          <button type="button" role="tab" aria-selected={view.tab === "mine"} className={`feed-mine-tab ${view.tab === "mine" ? "primary" : ""}`} onClick={() => setView({ tab: "mine" })}>📰 {t("myProfile")}</button>
           <div className="feed-tabs" role="tablist">
             <button type="button" role="tab" aria-selected={view.tab === "all"} className={view.tab === "all" ? "primary" : ""} onClick={() => setView({ tab: "all" })}>🌍 {t("feedTabAll")}</button>
           </div>

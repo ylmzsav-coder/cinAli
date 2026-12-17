@@ -487,6 +487,7 @@ const tr = {
   nextHand: "Sonraki El",
   profileOf: "{name} profili",
   myProfile: "Profilim",
+  profileChip: "Profil",
   statsSince: "{date} tarihinden beri",
   stGames: "Oyun",
   stGamesWon: "Kazanılan oyun",

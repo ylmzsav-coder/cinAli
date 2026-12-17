@@ -483,6 +483,7 @@ const de: Messages = {
   nextHand: "Nächste Runde",
   profileOf: "Profil von {name}",
   myProfile: "Mein Profil",
+  profileChip: "Profil",
   statsSince: "Seit {date}",
   stGames: "Spiele",
   stGamesWon: "Gewonnene Spiele",

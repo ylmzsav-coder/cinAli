@@ -27,7 +27,7 @@ export function LeaderButtons({ onOpen, onInvite, onFeed }: { onOpen: (k: Leader
       {/* Liderlik düğmelerinin altında yan yana: Akış (kendi paylaşımların) ve Ana akış (bütün oyuncular) */}
       {onFeed && (
         <div className="hub-feed-row">
-          <button type="button" className="leader-btn leader-feed leader-feed-mine" onClick={() => onFeed("mine")}>📰 {t("feedTitle")}</button>
+          <button type="button" className="leader-btn leader-feed leader-feed-mine" onClick={() => onFeed("mine")}>📰 {t("myProfile")}</button>
           <button type="button" className="leader-btn leader-feed leader-feed-all" onClick={() => onFeed("all")}>🌍 {t("feedTabAll")}</button>
         </div>
       )}
