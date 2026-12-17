@@ -48,6 +48,7 @@ import { BOT_REPLIES, BUBBLE_MS, CHAT_COOLDOWN_MS, CHAT_MESSAGES, EMOJIS, HELLO_
 import { HelloFace } from "./HelloFace";
 import type { Action } from "../online/view";
 import { errorText, formatNumber, t, tk } from "../i18n";
+import { chatBlockNote } from "../chatFilter";
 import { TileView } from "./TileView";
 import { Tutorial, shouldShowTutorial } from "./Tutorial";
 import { Avatar, SeatStatsModal } from "./Profile";
@@ -359,6 +360,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const sendText = async () => {
     const text = draft.trim();
     if (!text || !chatRoom) return;
+    const blockedNote = chatBlockNote(text);
+    if (blockedNote) { setChatNote(blockedNote); return; }
     if (!chat?.sendText) {
       // Cihazda (bilgisayara karşı) sohbetli oda: mesaj yerel, bilgisayar bazen emojiyle cevap verir
       const to = chatTarget ?? undefined;

@@ -1255,6 +1255,11 @@ for (const tb of TABLES) {
       await TABLES.find((x) => x.name === "Fifty Cent 100").open(q); await W(q, 1500);
       await q.locator(".chat-room-btn").first().tap().catch(() => {}); await W(q, 400);
       check("Fifty Cent: serbest yazı kutusu var (yetişkin)", (await q.locator(".chat-input input").count()) === 1);
+      // Telefon numarası ve sosyal medya hesabı gönderilmez; uyarı çıkar
+      await q.locator(".chat-input input").fill("0532 123 45 67 ara beni");
+      await q.locator(".chat-input input").press("Enter"); await W(q, 300);
+      const note = (await q.locator(".chat-note").textContent().catch(() => "")) || "";
+      check("Fifty Cent: telefon numarası gönderilmez, uyarı çıkar", /Telefon/.test(note) && (await q.locator(".chat-input input").inputValue()) !== "", note);
       await q.context().close();
     }
     // Çayhane'de serbest yazı yok (yalnızca hazır mesaj ve emoji)

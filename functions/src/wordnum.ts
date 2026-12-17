@@ -14,6 +14,7 @@ import { onCall } from "firebase-functions/v2/https";
 import { LANGS } from "../../src/game/lang";
 import { db, fail, uidOf } from "./common";
 import { containsInsult, containsLink, containsProfanity } from "./profanity";
+import { containsContact } from "./contact";
 import { illegalCategory } from "./illegal";
 import { isAdmin } from "./admin";
 
@@ -88,6 +89,7 @@ export const wordNumComment = onCall(async (req) => {
   if (bannedUntil > Date.now()) fail("chatBanned", { h: Math.max(1, Math.ceil((bannedUntil - Date.now()) / 3_600_000)) }, "permission-denied");
   const langs = ["tr", ...(uiLang in LANGS && uiLang !== "tr" ? [uiLang] : [])];
   if (containsLink(text)) fail("noLinks", {}, "invalid-argument");
+  if (containsContact(text)) fail("noContact", {}, "invalid-argument");
   const category = illegalCategory(text);
   if (category) {
     await db.collection("moderation").add({ uid, name: (user.name as string) || "?", tableId: "wordnum", text, category, ip: req.rawRequest?.ip ?? null, strikes: 0, at: FieldValue.serverTimestamp(), status: "open" });

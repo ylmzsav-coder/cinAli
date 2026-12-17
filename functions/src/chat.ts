@@ -24,6 +24,7 @@ import { LANGS } from "../../src/game/lang";
 import { isTextChatType } from "../../src/economy/tables";
 import { db, fail, uidOf } from "./common";
 import { containsInsult, containsLink, containsProfanity } from "./profanity";
+import { containsContact } from "./contact";
 import { illegalCategory } from "./illegal";
 
 export const MAX_TEXT = 120;
@@ -94,6 +95,9 @@ export const sendText = onCall(async (req) => {
     if (table && (table.uids as string[]).includes(uid)) await flagIllegal(uid, tableId, text, category, ip);
     fail("notAtTable", {}, "permission-denied");
   }
+  // Bağlantı, telefon numarası, sosyal medya / mesajlaşma hesabı ve e-posta gönderilemez (Topluluk Kuralları 5)
+  if (containsLink(text)) fail("noLinks", {}, "invalid-argument");
+  if (containsContact(text)) fail("noContact", {}, "invalid-argument");
   // Engelleyen ya da engellenen oyuncuya özel mesaj gönderilemez
   if (to && (await blockedEither(uid, to))) fail("blocked", {}, "permission-denied");
   return db.runTransaction(async (t) => {

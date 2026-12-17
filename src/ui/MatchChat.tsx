@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { BOT_REPLIES, BUBBLE_MS, CHAT_COOLDOWN_MS, CHAT_MESSAGES, EMOJIS, HELLO_MESSAGES, MAX_TEXT, type ChatEvent, type ChatMessageId } from "../online/chat";
 import type { VoiceControl } from "../online/voice";
 import { errorText, t } from "../i18n";
+import { chatBlockNote } from "../chatFilter";
 import { pop } from "../feedback";
 import { isAdult } from "../age";
 import { chatTermsAccepted } from "../terms";
@@ -77,6 +78,8 @@ export function MatchChat({ room = "cifte", chat, voice, names, sound, onNote }:
   const sendText = async () => {
     const text = draft.trim();
     if (!text || !textOk) return;
+    const blockedNote = chatBlockNote(text);
+    if (blockedNote) { setNote(blockedNote); return; }
     if (!chat?.sendText) {
       const ev: ChatEvent = { seat: ME, kind: "text", id: "", text, at: Date.now() };
       setLocal((p) => [...p.slice(-20), ev]);

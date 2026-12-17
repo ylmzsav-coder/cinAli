@@ -29,3 +29,13 @@ describe("Akış: iletişim bilgisi engeli", () => {
     expect(checkText("İyi oyunlar!", 280)).toBe("ok");
   });
 });
+
+describe("Masa sohbeti: bağlantı ve iletişim bilgisi engeli", () => {
+  it("uyarı döner, oyun mesajlarına dokunmaz", async () => {
+    const { chatBlockNote } = await import("../src/chatFilter");
+    expect(chatBlockNote("0532 123 45 67 ara")).toBeTruthy();
+    expect(chatBlockNote("instagram: ali")).toBeTruthy();
+    expect(chatBlockNote("www.site.com")).toBeTruthy();
+    expect(chatBlockNote("İyi oyunlar, 500 çip kazandım")).toBeNull();
+  });
+});
