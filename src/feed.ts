@@ -7,6 +7,7 @@
  */
 import { containsLink, containsProfanity } from "../functions/src/profanity";
 import { containsAdult } from "../functions/src/adult";
+import { containsContact } from "../functions/src/contact";
 import { loadDuelStats, loadStats, myRate } from "./stats";
 import { t, uiLocale } from "./i18n";
 import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "./economy/tables";
@@ -153,13 +154,16 @@ export function myAuthor(name: string, photo: string | null): FeedAuthor {
   return { name, photo, rate: r.rate, played: r.played, won: r.won, favorite: favoriteGame() };
 }
 
-export type CheckResult = "ok" | "empty" | "long" | "profane" | "link" | "adult";
+export type CheckResult = "ok" | "empty" | "long" | "profane" | "link" | "contact" | "adult";
 
-/** Yazının paylaşılabilir olup olmadığı (boş, uzun, küfür, bağlantı). */
+/** Yazının paylaşılabilir olup olmadığı (boş, uzun, küfür, bağlantı, iletişim bilgisi). */
 export function checkText(text: string, max: number, allowEmpty = false): CheckResult {
   const s = text.trim();
   if (!s) return allowEmpty ? "ok" : "empty";
   if (s.length > max) return "long";
+  // Telefon numarası, sosyal medya / mesajlaşma hesabı ve e-posta paylaşılamaz (küfür süzgecinden önce:
+  // rakamlar küfür sanılabilir, doğru uyarı görünsün)
+  if (containsContact(s)) return "contact";
   if (containsProfanity(s, ["tr", "en"])) return "profane";
   if (containsLink(s)) return "link";
   if (containsAdult(s)) return "adult";

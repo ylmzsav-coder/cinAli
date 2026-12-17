@@ -39,6 +39,7 @@ import { PROFILE_VIEW_PRICE } from "../../src/economy/config";
 import { type WalletDoc, applyTx, db, fail, uidOf, walletRef } from "./common";
 import { containsInsult, containsLink, containsProfanity } from "./profanity";
 import { containsAdult } from "./adult";
+import { containsContact } from "./contact";
 import { illegalCategory } from "./illegal";
 import { isAdmin } from "./admin";
 import { blockRef } from "./blocks";
@@ -74,6 +75,8 @@ async function checkText(uid: string, user: Record<string, unknown>, text: strin
   if (!text) return;
   const langs = ["tr", ...(uiLang in LANGS && uiLang !== "tr" ? [uiLang] : [])];
   if (containsLink(text)) fail("noLinks", {}, "invalid-argument");
+  // Telefon numarası, sosyal medya / mesajlaşma hesabı ve e-posta paylaşılamaz
+  if (containsContact(text)) fail("noContact", {}, "invalid-argument");
   const category = illegalCategory(text);
   if (category) {
     await db.collection("moderation").add({ uid, name: (user.name as string) || "?", tableId: where, text, category, ip, strikes: 0, at: FieldValue.serverTimestamp(), status: "open" });

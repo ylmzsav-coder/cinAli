@@ -47,7 +47,7 @@ const api: FeedApi = CLOUD ? cloudFeed : localFeed;
 
 function errText(r: CheckResult): string | null {
   if (r === "ok") return null;
-  return t(r === "empty" ? "feedErrEmpty" : r === "long" ? "feedErrLong" : r === "profane" ? "feedErrProfane" : r === "adult" ? "err.adultContent" : "feedErrLink");
+  return t(r === "empty" ? "feedErrEmpty" : r === "long" ? "feedErrLong" : r === "profane" ? "feedErrProfane" : r === "adult" ? "err.adultContent" : r === "contact" ? "feedErrContact" : "feedErrLink");
 }
 const failText = (e: unknown) => ((e as Error)?.message === "full" ? t("feedErrFull") : errorText(e));
 
