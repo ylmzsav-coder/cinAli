@@ -191,8 +191,11 @@ export function deleteComment(postId: string, commentId: string) {
   saveFeed(loadFeed().map((p) => (p.id === postId ? { ...p, comments: p.comments.filter((c) => c.id !== commentId) } : p)));
 }
 
-/** Resmi en çok 720 px genişliğe küçültüp JPEG'e çevirir (cihazda az yer kaplasın). */
-export function shrinkImage(src: string, max = 720): Promise<string> {
+/**
+ * Resmin en uzun kenarını en çok 1080 px'e küçültüp JPEG'e çevirir (cihazda az yer kaplasın; kullanıcının
+ * isteğiyle 720 → 1080: tam ekranda büyütünce daha net). Depolama dolarsa en eski paylaşımlar silinir (saveFeed).
+ */
+export function shrinkImage(src: string, max = 1080): Promise<string> {
   return new Promise((resolve, reject) => {
     const img = new Image();
     img.onload = () => {
