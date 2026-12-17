@@ -147,9 +147,11 @@ function MeHeader({ me, ctx, followers }: { me: FeedAuthor; ctx: Ctx; followers?
   const since = new Date(s.since).toLocaleDateString(uiLocale(), { month: "long", year: "numeric" });
   return (
     <div className="feed-me">
+      {/* Ad en üstte, fotoğraf ve bilgiler altında */}
+      <div className="feed-me-name">{me.name}</div>
+      <div className="feed-me-body">
       <CardPhoto name={me.name} photo={me.photo} rate={me.rate} />
       <div className="feed-me-info">
-        <div className="feed-me-name">{me.name}</div>
         <Followers n={followers} onOpen={(k) => ctx.follows(me, k)} />
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={me.rate} /></div>
@@ -157,6 +159,7 @@ function MeHeader({ me, ctx, followers }: { me: FeedAuthor; ctx: Ctx; followers?
           <div><span>🏆 {t("stWins")} / {t("stLosses")}</span><b>{formatNumber(s.gamesWon)} / {formatNumber(s.gamesLost)}</b></div>
           <div><span>📅 {t("feedSince")}</span><b>{since}</b></div>
         </div>
+      </div>
       </div>
     </div>
   );
@@ -166,9 +169,11 @@ function MeHeader({ me, ctx, followers }: { me: FeedAuthor; ctx: Ctx; followers?
 function PlayerHeader({ a, ctx, followers }: { a: FeedAuthor; ctx: Ctx; followers?: Follow }) {
   return (
     <div className="feed-me">
+      {/* Ad en üstte, fotoğraf ve bilgiler altında */}
+      <div className="feed-me-name">{a.name}</div>
+      <div className="feed-me-body">
       <CardPhoto name={a.name} photo={a.photo} rate={a.rate} />
       <div className="feed-me-info">
-        <div className="feed-me-name">{a.name}</div>
         <Followers n={followers} onOpen={(k) => ctx.follows(a, k)} />
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={a.rate} /></div>
@@ -185,6 +190,7 @@ function PlayerHeader({ a, ctx, followers }: { a: FeedAuthor; ctx: Ctx; follower
             }}>🚩 {t("feedReportPhoto")}</button>
           )}
         </div>
+      </div>
       </div>
     </div>
   );
