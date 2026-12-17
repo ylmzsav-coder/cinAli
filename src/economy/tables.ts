@@ -167,7 +167,7 @@ export const TABLES: TableConfig[] = [
   // Özel oda: herkese açık iki kişilik masa (rastgele oyuncu / arkadaş / bilgisayar).
   // İki harfli kelime Çayhane ve Çarli masalarında geçerli; Fifty Cent ve Sosyete masalarında en az 3 harf.
   { id: "ozel2", name: "Fifty Cent", entry: OZEL_ENTRY, hands: 1, level: "orta", prize: OZEL_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
-  { id: "ozel2u", name: "Fifty Cent 1000", entry: OZEL_USTA_ENTRY, hands: 1, level: "zor", prize: OZEL_USTA_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
+  { id: "ozel2u", name: "Fifty Cent 500", entry: OZEL_USTA_ENTRY, hands: 1, level: "zor", prize: OZEL_USTA_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
   { id: "ozel2b", name: "Fifty Cent 5000", entry: OZEL_BUYUK_ENTRY, hands: 1, level: "zor", prize: OZEL_BUYUK_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
 ];
 

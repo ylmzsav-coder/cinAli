@@ -299,7 +299,7 @@ describe("çip ödemesi (ıstakayı ilk bitiren kazanır)", () => {
   const t = tableById("caylak")!; // Çayhane 100: giriş 100, birinciye 400
   it("giriş 100, birinci 300 çip alır", () => {
     expect(TABLES.map((x) => x.id)).toEqual(["caylak25", "caylak50", "caylak", "carli", "carli2", "carli3", "usta", "usta2", "usta5", "ozel2", "ozel2u", "ozel2b"]);
-    // Bilgisayar seviyeleri: Çayhane 25 kolay; Çayhane 50/100 ve Çarli orta; Sosyete 100 ve Fifty Cent 100 orta; Fifty Cent 1000/5000 zor; Sosyete 1000/10000 usta
+    // Bilgisayar seviyeleri: Çayhane 25 kolay; Çayhane 50/100 ve Çarli orta; Sosyete 100 ve Fifty Cent 100 orta; Fifty Cent 500/5000 zor; Sosyete 1000/10000 usta
     expect(TABLES.map((x) => x.level)).toEqual(["kolay", "orta", "orta", "orta", "orta", "orta", "orta", "usta", "usta", "orta", "zor", "zor"]);
     const ozel = TABLES.find((x) => x.id === "ozel2")!;
     expect([ozel.players, ozel.entry, winnerPrize(ozel)]).toEqual([2, 100, 200]);
@@ -739,7 +739,7 @@ describe("bütün masaların giriş ve ödülleri", () => {
   it("Teke Tek, Sosyete, Çarli, Çayhane: giriş, bitirene ödül, kaybedene 0", () => {
     const want: Record<string, [number, number, number]> = {
       caylak25: [25, 100, 4], caylak50: [50, 200, 4], caylak: [100, 400, 4], carli: [100, 400, 4], carli2: [250, 1000, 4], carli3: [500, 2000, 4], usta: [100, 400, 4], usta2: [1000, 4000, 4], usta5: [10000, 40000, 4],
-      ozel2: [100, 200, 2], ozel2u: [1000, 2000, 2], ozel2b: [5000, 10000, 2],
+      ozel2: [100, 200, 2], ozel2u: [500, 1000, 2], ozel2b: [5000, 10000, 2],
     };
     expect(TABLES.map((x) => x.id).sort()).toEqual(Object.keys(want).sort());
     for (const tb of TABLES) {
