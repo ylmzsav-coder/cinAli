@@ -49,7 +49,21 @@ async function player(browser, name, photo) {
   check("B: yorum görünür", await until(async () => (await B.locator(".feed-c").count()) === 1));
   await B.locator(".feed-post .feed-author-name").first().tap();
   check("B: A'nın sayfası açılır, paylaşımı orada", await until(async () => (await B.locator(".feed-me-name").innerText()) === "Ayse" && (await B.locator(".feed-post").count()) === 1));
-  check("B: A'nın sayfasında takipçi sayısı", await until(async () => /^0\s/.test(await B.locator(".feed-followers").innerText())));
+  check("B: A'nın sayfasında 0 Takipçiler 0 Takip", await until(async () => /^0\s*Takipçiler\s*0\s*Takip$/.test((await B.locator(".feed-followers").innerText()).trim())));
+  // Ayşe'yi 1.250 kişi listesine eklemiş, Ayşe 2 kişiyi eklemiş gibi kayıt yazılır (binlik ayracı da denenir)
+  {
+    const DB = "http://127.0.0.1:8080/v1/projects/demo-cinali/databases/(default)/documents";
+    const H = { Authorization: "Bearer owner", "Content-Type": "application/json" };
+    const posts = await (await fetch(`${DB}/feedPosts`, { headers: H })).json();
+    const aUid = posts.documents.find((d) => d.fields.name?.stringValue === "Ayse").fields.uid.stringValue;
+    const writes = [];
+    for (let i = 0; i < 1250; i++) writes.push({ update: { name: `projects/demo-cinali/databases/(default)/documents/users/fan${i}/friends/${aUid}`, fields: { name: { stringValue: "Ayse" }, fid: { stringValue: aUid } } } });
+    for (let i = 0; i < 2; i++) writes.push({ update: { name: `projects/demo-cinali/databases/(default)/documents/users/${aUid}/friends/pal${i}`, fields: { name: { stringValue: "Pal" }, fid: { stringValue: `pal${i}` } } } });
+    for (let i = 0; i < writes.length; i += 400) await fetch(`${DB}:commit`, { method: "POST", headers: H, body: JSON.stringify({ writes: writes.slice(i, i + 400) }) });
+  }
+  await B.locator(".feed-back").tap();
+  await B.locator(".feed-post .feed-author-name").first().tap();
+  check("B: kayıtlardan sonra 1.250 Takipçiler 2 Takip", await until(async () => /^1\.250\s*Takipçiler\s*2\s*Takip$/.test((await B.locator(".feed-followers").innerText()).trim())));
   await B.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/feed-player.png` : "/dev/null" }).catch(() => {});
   await B.locator(".feed-player-req").tap();
   check("B: oyuncu sayfasında fotoğrafı şikâyet düğmesi", (await B.locator(".feed-photo-report").count()) === 1);
@@ -63,6 +77,8 @@ async function player(browser, name, photo) {
   await A.locator(".game-req-modal .link").tap();
   await A.locator(".feed-tabs button").nth(1).tap();
   check("A: Paylaşımlarım sekmesinde kendi paylaşımı", await until(async () => (await A.locator(".feed-me").count()) === 1 && (await A.locator(".feed-post").count()) === 1));
+  check("A: kendi kartında da 1.250 Takipçiler 2 Takip", await until(async () => /^1\.250\s*Takipçiler\s*2\s*Takip$/.test((await A.locator(".feed-followers").innerText()).trim())));
+  await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/feed-mine.png` : "/dev/null" }).catch(() => {});
   check("tarayıcı hatası yok", !A.errors.length && !B.errors.length, [...A.errors, ...B.errors].join(" | "));
   console.log(ok ? "HEPSİ GEÇTİ" : "HATA VAR");
   await b.close(); process.exit(ok ? 0 : 1);
