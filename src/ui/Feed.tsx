@@ -17,6 +17,7 @@ import { loadSettings } from "../storage";
 import { Avatar, checkPhoto, loadPhoto } from "./Profile";
 import { gameLabel } from "./Friends";
 import { CLOUD, currentUser } from "../online/cloud";
+import { setPortraitPage } from "../display";
 import type { FriendStatus } from "../online/social";
 import { tierName } from "./RateRing";
 
@@ -346,6 +347,8 @@ type View = { tab: "all" } | { tab: "mine" } | { tab: "player"; a: FeedAuthor; b
  */
 export function FeedModal({ onClose, draft, onGame, start = "mine" }: { onClose: () => void; draft?: { kind: PostKind; image?: string } | null; onGame?: OnGame; start?: "all" | "mine" }) {
   const [view, setView] = useState<View>({ tab: start });
+  // Akış dikey açılır; kapanınca oyun yeniden yatay
+  useEffect(() => { void setPortraitPage(true); return () => { void setPortraitPage(false); }; }, []);
   const [posts, setPosts] = useState<FeedPost[] | null>(null);
   const [more, setMore] = useState<{ more: boolean; next: number }>({ more: false, next: 0 });
   const [loadErr, setLoadErr] = useState<string | null>(null);

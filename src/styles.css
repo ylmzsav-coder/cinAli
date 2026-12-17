@@ -3177,3 +3177,18 @@ button.feed-author-name { background: none; border: none; box-shadow: none; padd
 .hub-feed-row { display: grid; grid-template-columns: 1fr 1fr; gap: inherit; }
 .hub-leaders .leader-feed-all { background: linear-gradient(#26a69a, #00796b); }
 .photo-sheet-busy { margin: 4px 0; text-align: center; font-weight: 700; }
+
+/* Akış dikey: telefon dikeyken pencere tüm ekranı kaplar, "yatay çevirin" uyarısı gösterilmez */
+.portrait-page .rotate-hint { display: none !important; }
+@media (orientation: portrait) {
+  .portrait-page .feed-bg { padding: 0; align-items: stretch; }
+  .portrait-page .modal.feed-modal { width: 100vw; max-width: none; height: 100dvh; max-height: 100dvh; border-radius: 0; border: none; }
+  .portrait-page .feed-top { flex-wrap: nowrap; gap: 6px; padding: 8px 10px; }
+  .portrait-page .feed-top h3 { font-size: 1.05rem; white-space: nowrap; }
+  .portrait-page .feed-tabs { gap: 4px; min-width: 0; }
+  .portrait-page .feed-tabs button { padding: 5px 8px; font-size: 0.8rem; white-space: nowrap; }
+  .portrait-page .feed-top .feed-close { width: 34px; height: 34px; min-width: 34px; font-size: 1rem; flex: none; }
+  .portrait-page .feed-kinds { grid-template-columns: repeat(2, 1fr); }
+  .portrait-page .feed-me { align-items: flex-start; }
+  .portrait-page .feed-follow-modal { width: 94vw; }
+}

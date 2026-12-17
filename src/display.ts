@@ -6,7 +6,7 @@
  *   destekleyen tarayıcılarda (Android Chrome) yatay kilitlenir, desteklemeyende
  *   (iPhone Safari) ekranda "telefonu yatay çevirin" uyarısı gösterilir.
  */
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, registerPlugin } from "@capacitor/core";
 
 export async function enterFullscreenLandscape() {
   if (Capacitor.isNativePlatform()) {
@@ -32,5 +32,27 @@ export async function enterFullscreenLandscape() {
     await o.lock?.("landscape");
   } catch {
     /* desteklenmiyor (ör. iPhone Safari, masaüstü) */
+  }
+}
+
+/**
+ * Akış sayfaları dikey açılır, oyun yatay kalır. Android uygulamasında yerel "Orientation" eklentisi
+ * yönü değiştirir; web'de tarayıcı izin verirse (tam ekran Android Chrome) yön kilitlenir, vermezse
+ * telefon elle çevrilebilir ("yatay çevirin" uyarısı bu sırada gösterilmez).
+ */
+const Orientation = registerPlugin<{ set(o: { portrait: boolean }): Promise<void> }>("Orientation");
+
+export async function setPortraitPage(on: boolean) {
+  document.documentElement.classList.toggle("portrait-page", on);
+  if (Capacitor.getPlatform() === "android") {
+    try { await Orientation.set({ portrait: on }); } catch { /* eski sürüm: yön değişmez */ }
+    return;
+  }
+  if (Capacitor.isNativePlatform()) return;
+  try {
+    const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
+    await o.lock?.(on ? "portrait" : "landscape");
+  } catch {
+    /* desteklenmiyor */
   }
 }
