@@ -257,6 +257,8 @@ function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; fol
       {/* Kendi kartımın çatısı: adım yerine oyunun renkli logosu (açılış ekranındaki gibi:
           tek satırda WORD UZAY, altında OKEY) */}
       <div className="feed-me-brand"><BrandLogo /></div>
+      {/* Profil sahibinin adı: logonun altında, fotoğrafın üstünde (eski yerinde; kullanıcının isteğiyle geri geldi) */}
+      <div className="feed-me-name">{me.name}</div>
       <div className="feed-me-body">
       <CardPhoto name={me.name} photo={me.photo} rate={me.rate} />
       <div className="feed-me-info">
