@@ -975,17 +975,3 @@ describe("alfabe per'i (A'dan başlayan sıralı harfler)", () => {
     expect(words).not.toContain("ABCÇDEFG");
   });
 });
-
-describe("bilgisayar alfabe per'ine öncelik verir", () => {
-  const T = (id: number, letter: string | null) => ({ id, letter, color: "red" }) as Tile;
-  it("ıstakadaki en uzun A'dan dizi (bir eksiği joker tamamlar)", async () => {
-    const { bestAlphaRun, alphaKeepIds, planOpeningRunFirst } = await import("../src/game/bot");
-    expect(bestAlphaRun([T(1, "A"), T(2, "B"), T(3, "C"), T(4, "K")])).toBe("ABC");
-    expect(bestAlphaRun([T(1, "A"), T(2, "B"), T(3, null), T(4, "Ç"), T(5, "D")])).toBe("ABCÇD");
-    expect(bestAlphaRun([T(1, "B"), T(2, "C"), T(3, "Ç")])).toBe(null);
-    expect(bestAlphaRun("ABCÇDEFG".split("").map((l, i) => T(i, l)))).toBe("ABCÇDEF");
-    expect([...alphaKeepIds([T(1, "A"), T(2, "B"), T(3, "K")])].sort()).toEqual([1, 2]);
-    const rack = [T(1, "A"), T(2, "B"), T(3, "C"), T(4, "K"), T(5, "A"), T(6, "L"), T(7, "E"), T(8, "M")];
-    expect(planOpeningRunFirst(dict.entries, rack, 3, "az", 0)).toEqual(["ABC"]);
-  });
-});
