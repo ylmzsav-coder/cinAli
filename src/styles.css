@@ -3285,8 +3285,9 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 
 /* Profiline bakanlar: kartta düğme; listede gizli kişiler bulanık ve "?", 👁️ ile çiple açılır */
 /* Renk: ana menüdeki Pratik (çipsiz) masa düğmesiyle aynı yeşil */
-.feed-views-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 8px 0 2px; padding: 7px 10px; font-size: 0.95rem; font-weight: 800; background: linear-gradient(#2e7d32, #1b5e20 55%, #0d3d12); color: #fff; border: 2px solid rgba(165, 214, 167, 0.5); border-radius: 10px; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.25), 0 2px 6px rgba(0, 0, 0, 0.35); }
-.feed-views-btn b { background: rgba(255,255,255,0.2); border-radius: 999px; padding: 0 8px; }
+/* Profiline bakanlar: profil kartının zemin rengi; yazı üstteki satırlarla aynı boy ve kalınlıkta (kullanıcının isteğiyle) */
+.feed-views-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 8px 0 2px; padding: 6px 10px; font: inherit; font-size: 0.9rem; font-weight: 400; background: #133f2a; color: inherit; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; text-shadow: none; box-shadow: none; }
+.feed-views-btn b { background: rgba(255,255,255,0.12); border-radius: 999px; padding: 0 8px; }
 .feed-views-total { margin-top: 2px; }
 .feed-views-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 4px; }
 .feed-views-tabs button { justify-content: center; padding: 6px 8px; }
