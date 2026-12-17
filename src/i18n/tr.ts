@@ -1025,7 +1025,7 @@ const tr = {
   feedGameReq: "Oyun isteği at",
   feedReqSelf: "Bu senin paylaşımın. Oyun isteğini başka oyuncuların paylaşımlarına ve yorumlarına atabilirsin.",
   feedReqOffline: "Oyun istekleri çevrimiçi akış açılınca gönderilebilecek.",
-  feedTabAll: "Genel akış",
+  feedTabAll: "Ana akış",
   feedTabMine: "Paylaşımlarım",
   feedOfflineAll: "Diğer oyuncuların paylaşımları çevrimiçi akış açılınca burada görünecek; şimdilik yalnızca seninkiler var.",
   feedEmptyPlayer: "Bu oyuncunun paylaşımı yok.",

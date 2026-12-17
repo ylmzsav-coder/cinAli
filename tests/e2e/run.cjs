@@ -403,8 +403,11 @@ for (const tb of TABLES) {
     await p.locator(".profile-actions button").nth(1).tap(); await W(p, 200);
     await p.locator(".settings-list .switch").nth(2).tap(); await W(p, 200);
     check("ayar anahtarı kaydedilir (oyun sesleri); bildirimler var, sohbet anahtarları yok", (await p.locator(".settings-list .switch").count()) === 4 && JSON.parse(await p.evaluate(() => localStorage.getItem("cinali.settings"))).sound === true);
-    // Akış: profil kartının sol altındaki düğme; yazı paylaşılır, küfürlü yazı paylaşılmaz, yorum yapılır
-    await p.locator(".profile-feed-btn").tap(); await W(p, 300);
+    check("profil kartının sol altında Mağaza", (await p.locator(".profile-actions .profile-shop-btn").count()) === 1);
+    await p.locator(".profile-close").tap(); await W(p, 300);
+    // Akış: ana ekranda yan yana Akış (Paylaşımlarım) ve Ana akış; yazı paylaşılır, küfürlü yazı paylaşılmaz, yorum yapılır
+    await p.locator(".leader-feed-mine").tap(); await W(p, 300);
+    check("Akış düğmesi Paylaşımlarım'ı açar", (await p.locator(".feed-me").count()) === 1);
     await p.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
     await p.locator(".feed-compose textarea").fill("amk"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
     const blocked = await p.locator(".feed-compose .feed-err").count();
@@ -414,7 +417,9 @@ for (const tb of TABLES) {
     check("Akış: kendi paylaşımına oyun isteği atılmaz (bilgi notu çıkar)", (await p.locator(".feed-note").count()) === 1 && (await p.locator(".game-req-modal").count()) === 0);
     await p.locator(".feed-note button").tap(); await W(p, 200);
     await p.locator(".feed-close").tap(); await W(p, 300);
-    await p.locator(".profile-close").tap(); await W(p, 300);
+    await p.locator(".leader-feed-all").tap(); await W(p, 300);
+    check("Ana akış düğmesi genel akışı açar, paylaşım orada", (await p.locator(".feed-tabs button[aria-selected=true]").innerText()).includes("Ana akış") && (await p.locator(".feed-post").count()) === 1);
+    await p.locator(".feed-close").tap(); await W(p, 300);
     await p.evaluate(() => window.dispatchEvent(new CustomEvent("wordokey:back"))); await W(p, 200);
     check("menüde geri tuşu kapatma onayı sorar", (await p.locator(".quit-modal").count()) === 1);
     await p.locator(".quit-modal button:not(.danger)").tap();

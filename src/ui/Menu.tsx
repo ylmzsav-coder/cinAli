@@ -159,7 +159,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   // Liderlik tabloları (Profilim ve Kumbara'nın altındaki iki düğme)
   const [leaders, setLeaders] = useState<LeaderKind | null>(null);
-  const [feedOpen, setFeedOpen] = useState(false);
+  const [feedOpen, setFeedOpen] = useState<"all" | "mine" | null>(null);
   // Yeni oyuncuya hoş geldin hediyesi (bir kez gösterilir)
   const [welcomeSeen, setWelcomeSeen] = useState(() => {
     try {
@@ -236,7 +236,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="plus-chip">+</span>
             </button>
           </div>
-          <LeaderButtons onOpen={setLeaders} onFeed={() => setFeedOpen(true)} />
+          <LeaderButtons onOpen={setLeaders} onFeed={setFeedOpen} />
           {/* Çip bitince: yükleme süresi "Başarı oranı en yüksekler" düğmesinin altında */}
           <div className="refill-slot">
               {refillAt !== null && (refillAt <= now ? (refillFailed && (
@@ -257,7 +257,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               ))}
           </div>
           {inviteOpen && <InviteModal onClose={() => setInviteOpen(false)} onToast={setToast} />}
-          {feedOpen && <FeedModal start="all" onClose={() => setFeedOpen(false)} onGame={onFriendGame} />}
+          {feedOpen && <FeedModal start={feedOpen} onClose={() => setFeedOpen(null)} onGame={onFriendGame} />}
           {leaders && <LeadersModal kind={leaders} name={settings.name || t("defaultName")} onClose={() => setLeaders(null)} />}
           {sosyeteOpen && (
             <SosyeteLobby name={settings.name || t("defaultName")} onClose={() => setSosyeteOpen(false)}
@@ -280,7 +280,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {duel2Terms && <ChatTermsModal room="duel2" onAccept={() => { setDuel2Terms(false); onDuel2(); }} onClose={() => setDuel2Terms(false)} onRead={() => { setDuel2Terms(false); onTerms(); }} onPrivacy={() => { setDuel2Terms(false); onPrivacy(); }} onCommunity={() => { setDuel2Terms(false); onCommunity(); }} />}
           {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onInvite={() => setInviteOpen(true)} onJoin={onJoinInvite} onFriendGame={onFriendGame}
-            settings={settings} onSettings={onSettings} />}
+            settings={settings} onSettings={onSettings} onShop={onShop} />}
         </div>
         <div className="hub-right">
           {/* Ses / müzik / titreşim: sağ sütunun en üstünde, sağ köşede (menü düğmeleri bunun altında) */}

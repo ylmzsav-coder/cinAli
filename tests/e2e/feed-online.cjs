@@ -31,7 +31,7 @@ async function player(browser, name, photo) {
 (async () => {
   const b = await chromium.launch();
   const A = await player(b, "Ayse", PHOTO), B = await player(b, "Bora");
-  await A.locator(".leader-feed").tap();
+  await A.locator(".leader-feed-all").tap();
   await A.locator(".feed-compose button[role=tab]").nth(1).tap();
   await A.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın!");
   await A.locator(".feed-compose-bar button.primary").tap();
@@ -39,7 +39,7 @@ async function player(browser, name, photo) {
   await A.locator(".feed-compose textarea").fill("ikinci");
   await A.locator(".feed-compose-bar button.primary").tap();
   check("A: 60 sn dolmadan ikinci paylaşım: sunucu uyarısı", await until(async () => /hızlı/i.test(await A.locator(".feed-compose .feed-err").innerText())));
-  await B.locator(".leader-feed").tap();
+  await B.locator(".leader-feed-all").tap();
   check("B: A'nın paylaşımını genel akışta görür", await until(async () => (await B.locator(".feed-post .feed-author-name").first().innerText()) === "Ayse"));
   check("B: Ayşe'nin profil fotoğrafını akışta görür", await until(async () => /base64/.test(await B.locator(".feed-post .avatar").first().getAttribute("style") || "")));
   check("B: başkasının paylaşımında şikâyet var, silme yok", (await B.locator(".feed-post .feed-report").count()) === 1 && (await B.locator(".feed-post .feed-del:not(.feed-report)").count()) === 0);
@@ -54,7 +54,7 @@ async function player(browser, name, photo) {
   check("B: oyun isteği penceresi açılır (oyun seçimi)", await until(async () => (await B.locator(".game-req-modal").count()) === 1));
   await B.locator(".game-req-modal .link").tap();
   // A tarafında yenile: beğeni ve yorum görünür, yorumcuya istek düğmesi
-  await A.locator(".feed-close").tap(); await A.locator(".leader-feed").tap();
+  await A.locator(".feed-close").tap(); await A.locator(".leader-feed-all").tap();
   check("A: beğeni 1 ve Bora'nın yorumu görünür", await until(async () => /· 1/.test(await A.locator(".feed-post .feed-actions button").nth(0).innerText()) && (await A.locator(".feed-c").count()) === 1));
   await A.locator(".feed-c .feed-c-req").tap();
   check("A: yorumcuya oyun isteği penceresi", await until(async () => (await A.locator(".game-req-modal").count()) === 1));
