@@ -14,7 +14,8 @@
  * Kurallar:
  *  - Yazı en fazla 280, yorum 200 karakter; bağlantı yok; küfür, hakaret ve yasa dışı içerik
  *    filtresi (Türkçe + gönderenin arayüz dili). Takılan yazı HİÇ yayımlanmaz.
- *  - Resim (oyun anının ekran görüntüsü): yalnızca JPEG/PNG data URL, en fazla 300 KB.
+ *  - Resim (oyun anı, kart, galeriden resim; telefonda en uzun kenar 1080 px): yalnızca JPEG/PNG data URL,
+ *    en fazla 800 KB (Firestore belgesi 1 MB sınırının altında kalır).
  *  - Hız sınırı: paylaşım en az 60 sn arayla ve günde en fazla 10; yorum 15 sn arayla, günde 60.
  *  - Kısa video (Firebase Storage): şimdilik yalnızca Sosyete seviyesi (%76+, en az 10 oyun);
  *    en çok 15 sn ve 10 MB, oyuncu başına günde 1. Ücretsiz payın
@@ -44,7 +45,7 @@ import { blockRef } from "./blocks";
 
 export const FEED_POST_MAX = 280;
 export const FEED_COMMENT_MAX = 200;
-export const FEED_IMAGE_MAX = 300_000;
+export const FEED_IMAGE_MAX = 800_000;
 const PAGE = 15;
 const COMMENTS_SHOWN = 30;
 const REPORTS_TO_HIDE = 3;
