@@ -445,6 +445,12 @@ for (const tb of TABLES) {
     await p.locator(".feed-post").first().locator(".feed-video-cover").tap();
     await p.locator(".feed-post video.feed-video").waitFor({ timeout: 5000 }).catch(() => {});
     check("dokununca video cihazdan (IndexedDB) oynatılır", /^blob:/.test((await p.locator(".feed-post video.feed-video").getAttribute("src").catch(() => "")) || ""));
+    await p.locator(".feed-compose input[type=file][accept^=video]").setInputFiles({ name: "iki.webm", mimeType: "video/webm", buffer: webm });
+    await p.locator(".feed-compose-video").waitFor({ timeout: 30000 }).catch(() => {});
+    check("video seçilince kural yazılı (günde 1, 15 sn, 10 MB)", /Günde 1 video.*15 sn.*10 MB/.test(await p.locator(".feed-video-rule").innerText().catch(() => "")));
+    await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 400);
+    check("aynı gün ikinci video paylaşılmaz", /Günde en fazla 1 video/.test(await p.locator(".feed-compose .feed-err").innerText().catch(() => "")) && (await p.locator(".feed-post").count()) === 3);
+    await p.locator(".feed-compose .feed-img-x").tap();
     await p.locator(".feed-close").tap(); await W(p, 300);
     await p.locator(".leader-feed-all").tap(); await W(p, 300);
     check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-tabs button[aria-selected=true]").innerText()).includes("Ana akış") && (await p.locator(".feed-post").count()) === 3);

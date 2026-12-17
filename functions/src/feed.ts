@@ -7,13 +7,18 @@
  *  feedPosts/{id}/comments/{cid}        { uid, name, rate, text, at, hidden, reports, ip }
  *  feedPosts/{id}/reports/{uid}         { at }                 (paylaşım şikâyeti)
  *  feedPosts/{id}/comments/{cid}/reports/{uid}                 (yorum şikâyeti)
- *  feedRate/{uid}                       { post: {last, dayStart, count}, comment: {…} }
+ *  feedRate/{uid}                       { post: {last, dayStart, count}, comment: {…}, video: {…} }
+ *  feedVideoStats/store                 { bytes }                (sunucudaki videoların toplamı)
+ *  feedVideoStats/views                 { day, bytes }           (bugün izlenen video baytı)
  *
  * Kurallar:
  *  - Yazı en fazla 280, yorum 200 karakter; bağlantı yok; küfür, hakaret ve yasa dışı içerik
  *    filtresi (Türkçe + gönderenin arayüz dili). Takılan yazı HİÇ yayımlanmaz.
  *  - Resim (oyun anının ekran görüntüsü): yalnızca JPEG/PNG data URL, en fazla 300 KB.
  *  - Hız sınırı: paylaşım en az 60 sn arayla ve günde en fazla 10; yorum 15 sn arayla, günde 60.
+ *  - Kısa video (Firebase Storage): en çok 15 sn ve 10 MB, oyuncu başına günde 1. Ücretsiz payın
+ *    aşılmaması için toplam depolama 4 GB'ı geçmez (dolunca en eski videolar kaldırılır, paylaşım ve
+ *    kapak resmi kalır) ve bütün oyuncular günde en çok 900 MB video izleyebilir (dolunca ertesi gün).
  *  - Sohbet yasağı ya da hesap yasağı olan paylaşım/yorum yapamaz.
  *  - Şikâyet: 3 farklı oyuncu şikâyet edince paylaşım/yorum gizlenir ve denetime (moderation) düşer.
  *  - Engellenen (iki yönde) oyuncunun paylaşımları ve yorumları görünmez; ona yorum yapılamaz.
@@ -23,6 +28,7 @@
  *    açık tuttuğu sürece akışta görünür; 3 farklı oyuncu şikâyet edince kaldırılır ve denetime düşer.
  */
 import { FieldValue, Timestamp, type DocumentReference } from "firebase-admin/firestore";
+import { randomUUID } from "node:crypto";
 import { getStorage } from "firebase-admin/storage";
 import { onCall } from "firebase-functions/v2/https";
 import { LANGS } from "../../src/game/lang";
@@ -41,7 +47,7 @@ const PAGE = 15;
 const COMMENTS_SHOWN = 30;
 const REPORTS_TO_HIDE = 3;
 const DAY = 24 * 60 * 60_000;
-const LIMITS = { post: { gap: 60_000, perDay: 10 }, comment: { gap: 15_000, perDay: 60 } } as const;
+const LIMITS = { post: { gap: 60_000, perDay: 10 }, comment: { gap: 15_000, perDay: 60 }, video: { gap: 0, perDay: 1 } } as const;
 const KINDS = ["text", "duel", "moment", "personal"] as const;
 /** "En çok oynadığı oyun": istemcinin gönderebileceği oyun kodları (her oyuncu kendi dilinde görür). */
 const FAVORITES = ["okey", "w101", "uzay", "cifte"];
@@ -76,16 +82,20 @@ async function checkText(uid: string, user: Record<string, unknown>, text: strin
 }
 
 /** Hız sınırı (işlem içinde). */
-async function takeRate(t: FirebaseFirestore.Transaction, uid: string, kind: keyof typeof LIMITS) {
+async function takeRate(t: FirebaseFirestore.Transaction, uid: string, ...kinds: (keyof typeof LIMITS)[]) {
   const ref = db.collection("feedRate").doc(uid);
   const now = Date.now();
   const all = (await t.get(ref)).data() ?? {};
-  const r = (all[kind] as { last: number; dayStart: number; count: number } | undefined) ?? { last: 0, dayStart: now, count: 0 };
-  if (now - r.last < LIMITS[kind].gap) fail("tooFast", {}, "resource-exhausted");
-  let { dayStart, count } = r;
-  if (now - dayStart > DAY) { dayStart = now; count = 0; }
-  if (count >= LIMITS[kind].perDay) fail(kind === "post" ? "feedDailyLimit" : "commentDailyLimit", { n: LIMITS[kind].perDay }, "resource-exhausted");
-  t.set(ref, { [kind]: { last: now, dayStart, count: count + 1 } }, { merge: true });
+  const out: Record<string, unknown> = {};
+  for (const kind of kinds) {
+    const r = (all[kind] as { last: number; dayStart: number; count: number } | undefined) ?? { last: 0, dayStart: now, count: 0 };
+    if (now - r.last < LIMITS[kind].gap) fail("tooFast", {}, "resource-exhausted");
+    let { dayStart, count } = r;
+    if (now - dayStart > DAY) { dayStart = now; count = 0; }
+    if (count >= LIMITS[kind].perDay) fail(kind === "post" ? "feedDailyLimit" : kind === "video" ? "videoDailyLimit" : "commentDailyLimit", { n: LIMITS[kind].perDay }, "resource-exhausted");
+    out[kind] = { last: now, dayStart, count: count + 1 };
+  }
+  t.set(ref, out, { merge: true });
 }
 
 /**
@@ -148,7 +158,7 @@ export const feedList = onCall(async (req) => {
       author: authorOf(p, photos),
       text: (p.text as string) ?? "",
       image: (p.image as string | null) ?? undefined,
-      video: (p.video as { path: string; poster: string; duration: number } | null) ?? undefined,
+      video: publicVideo(p.video),
       at: ms(p.at),
       likes: Number(p.likes ?? 0),
       liked: liked.exists,
@@ -228,11 +238,19 @@ export const feedPost = onCall(async (req) => {
   const ip = req.rawRequest?.ip ?? null;
   await checkText(uid, user, text, str(req.data?.uiLang, 5), ip, "feed");
   const played = Number(user.gamesPlayed ?? 0), won = Number(user.gamesWon ?? 0);
+  if (video) await makeRoom(video.size);
   return db.runTransaction(async (t) => {
+    // Yükleme izni bu video için verilmiş olmalı; izin kullanılınca silinir (okumalar yazmalardan önce)
+    const slot = video ? (await t.get(slotRef(uid))).data() : null;
+    if (video && slot?.path !== video.path) fail("badVideo", {}, "invalid-argument");
     await takeRate(t, uid, "post");
+    if (video) {
+      t.delete(slotRef(uid));
+      t.set(statsRef("store"), { bytes: FieldValue.increment(video.size) }, { merge: true });
+    }
     const ref = posts().doc();
     t.create(ref, {
-      uid, name: (user.name as string) || "?", kind, text, image, video,
+      uid, name: (user.name as string) || "?", kind, text, image, video: video ? { ...video, removed: false } : null,
       rate: ratePercent(won, played), played, won, favorite: FAVORITES.includes(fav) ? fav : null,
       at: FieldValue.serverTimestamp(), hidden: false, reports: 0, likes: 0, comments: 0, ip,
     });
@@ -241,8 +259,8 @@ export const feedPost = onCall(async (req) => {
 });
 
 // ---- Kısa video (Firebase Storage: feedVideos/{uid}/{ad}) ----
-export const VIDEO_MAX_BYTES = 20 * 1024 * 1024;
-export const VIDEO_MAX_SEC = 30;
+export const VIDEO_MAX_BYTES = 10 * 1024 * 1024;
+export const VIDEO_MAX_SEC = 15;
 const VIDEO_POSTER_MAX = 80_000;
 
 /**
@@ -250,7 +268,7 @@ const VIDEO_POSTER_MAX = 80_000;
  * (en çok 20 MB, video türü), süre en çok 30 sn, kapak resmi küçük bir JPEG. Uygunsuz içerik
  * denetimi cihazda yapılır; şikâyet (3 kişi) paylaşımı gizler.
  */
-async function checkVideo(uid: string, raw: unknown): Promise<{ path: string; poster: string; duration: number } | null> {
+async function checkVideo(uid: string, raw: unknown): Promise<{ path: string; poster: string; duration: number; size: number } | null> {
   if (raw == null) return null;
   const v = raw as Record<string, unknown>;
   const path = str(v.path, 200), poster = typeof v.poster === "string" ? v.poster : "";
@@ -261,7 +279,103 @@ async function checkVideo(uid: string, raw: unknown): Promise<{ path: string; po
   const [meta] = await getStorage().bucket().file(path).getMetadata().catch(() => [null]);
   const size = Number(meta?.size ?? 0);
   if (!meta || size <= 0 || size > VIDEO_MAX_BYTES || !String(meta.contentType ?? "").startsWith("video/")) fail("badVideo", {}, "invalid-argument");
-  return { path, poster, duration: Math.round(duration * 10) / 10 };
+  return { path, poster, duration: Math.round(duration * 10) / 10, size };
+}
+
+/** İstemciye giden video bilgisi (dosya yolu ve boyutu gönderilmez; adres feedVideoUrl ile alınır). */
+function publicVideo(raw: unknown) {
+  const v = raw as { poster?: string; duration?: number; removed?: boolean } | null | undefined;
+  if (!v?.poster) return undefined;
+  return { poster: v.poster, duration: Number(v.duration ?? 0), ...(v.removed ? { removed: true } : {}) };
+}
+
+/** Ücretsiz payın altında kalmak için tavanlar (Storage ücretsiz payı: 5 GB saklama, günde 1 GB indirme). */
+export const VIDEO_STORE_MAX = 4 * 1024 ** 3;
+export const VIDEO_VIEW_DAY_MAX = 900 * 1024 ** 2;
+const statsRef = (id: "store" | "views") => db.collection("feedVideoStats").doc(id);
+const today = () => new Date().toISOString().slice(0, 10);
+
+/** Yeni video sığmazsa en eski videolar kaldırılır (paylaşım, yazı ve kapak resmi kalır). */
+async function makeRoom(size: number) {
+  for (let round = 0; round < 10; round++) {
+    const used = Number((await statsRef("store").get()).data()?.bytes ?? 0);
+    if (used + size <= VIDEO_STORE_MAX) return;
+    const old = await posts().where("video.removed", "==", false).orderBy("at").limit(5).get();
+    if (old.empty) return;
+    for (const d of old.docs) await dropVideo(d.ref);
+  }
+}
+
+/** Paylaşımın videosunu kaldırır (dosya silinir, toplamdan düşülür); paylaşım kalır. */
+async function dropVideo(ref: DocumentReference) {
+  const v = await db.runTransaction(async (t) => {
+    const cur = (await t.get(ref)).data()?.video as { path?: string; size?: number; removed?: boolean } | undefined;
+    if (!cur?.path || cur.removed) return null;
+    t.update(ref, { "video.removed": true });
+    t.set(statsRef("store"), { bytes: FieldValue.increment(-Number(cur.size ?? 0)) }, { merge: true });
+    return cur;
+  });
+  if (v?.path) await deleteVideoFile(v.path);
+}
+
+const slotRef = (uid: string) => db.collection("feedVideoSlots").doc(uid);
+const VIDEO_EXT: Record<string, string> = { "video/mp4": "mp4", "video/webm": "webm", "video/quicktime": "mov" };
+
+/**
+ * Video yükleme izni: oyuncu başına günde 1 (hak burada düşer). Storage kuralı yalnızca bu ada,
+ * 30 dakika içinde yüklemeye izin verir. Kullanılmamış izin varsa aynısı verilir (hak düşmez);
+ * süresi geçmiş, kullanılmamış iznin dosyası (yüklenip paylaşılmamışsa) silinir.
+ */
+export const feedVideoSlot = onCall(async (req) => {
+  const uid = uidOf(req);
+  const user = await userOf(uid);
+  const bannedUntil = (user.chatBannedUntil as number | undefined) ?? 0;
+  if (bannedUntil > Date.now()) fail("chatBanned", { h: Math.max(1, Math.ceil((bannedUntil - Date.now()) / 3_600_000)) }, "permission-denied");
+  const ext = VIDEO_EXT[str(req.data?.type, 30)] ?? "mp4";
+  let stale: string | null = null;
+  const path = await db.runTransaction(async (t) => {
+    const cur = (await t.get(slotRef(uid))).data();
+    if (cur && (cur.until as Timestamp).toMillis() > Date.now() + 5 * 60_000 && String(cur.path).endsWith("." + ext)) return cur.path as string;
+    stale = (cur?.path as string | undefined) ?? null;
+    await takeRate(t, uid, "video");
+    const p = `feedVideos/${uid}/${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    t.set(slotRef(uid), { path: p, name: p.split("/").pop(), until: Timestamp.fromMillis(Date.now() + 30 * 60_000) });
+    return p;
+  });
+  if (stale && stale !== path) await deleteVideoFile(stale);
+  return { path };
+});
+
+/** Videonun izleme adresi: günlük toplam izlenme tavanı dolmadıysa verilir. */
+export const feedVideoUrl = onCall(async (req) => {
+  const uid = uidOf(req);
+  await userOf(uid);
+  const ref = postRef(str(req.data?.id));
+  const p = (await ref.get()).data();
+  const v = p?.video as { path?: string; size?: number; removed?: boolean } | undefined;
+  if (!p || (p.hidden && p.uid !== uid) || !v?.path || v.removed) return { url: null };
+  const size = Number(v.size ?? VIDEO_MAX_BYTES);
+  await db.runTransaction(async (t) => {
+    const d = (await t.get(statsRef("views"))).data();
+    const used = d?.day === today() ? Number(d.bytes ?? 0) : 0;
+    if (used + size > VIDEO_VIEW_DAY_MAX) fail("videoViewLimit", {}, "resource-exhausted");
+    t.set(statsRef("views"), { day: today(), bytes: used + size });
+  });
+  const url = await downloadUrl(v.path).catch(() => null);
+  return { url };
+});
+
+/** Firebase indirme adresi (dosyanın indirme anahtarıyla; anahtar yoksa bir tane eklenir). */
+async function downloadUrl(path: string): Promise<string> {
+  const file = getStorage().bucket().file(path);
+  const [meta] = await file.getMetadata();
+  let token = String((meta.metadata as Record<string, unknown> | undefined)?.firebaseStorageDownloadTokens ?? "").split(",")[0];
+  if (!token) {
+    token = randomUUID();
+    await file.setMetadata({ metadata: { firebaseStorageDownloadTokens: token } });
+  }
+  const host = process.env.FIREBASE_STORAGE_EMULATOR_HOST ? `http://${process.env.FIREBASE_STORAGE_EMULATOR_HOST}` : "https://firebasestorage.googleapis.com";
+  return `${host}/v0/b/${file.bucket.name}/o/${encodeURIComponent(path)}?alt=media&token=${token}`;
 }
 
 async function deleteVideoFile(path: string) {
@@ -320,8 +434,8 @@ export const feedDelete = onCall(async (req) => {
   const p = (await ref.get()).data();
   if (!p) return { ok: true };
   if (p.uid !== uid && !(await isAdmin(uid, req))) fail("badRequest", {}, "permission-denied");
+  await dropVideo(ref);
   await db.recursiveDelete(ref);
-  if (p.video?.path) await deleteVideoFile(p.video.path as string);
   return { ok: true };
 });
 
@@ -372,9 +486,10 @@ export const feedReport = onCall(async (req) => {
 /** Hesap silinince oyuncunun bütün paylaşımları silinir (account.ts). Yorumları anonimleşmez, silinir. */
 export async function deleteFeedOf(uid: string) {
   const mine = await posts().where("uid", "==", uid).get();
-  for (const d of mine.docs) await db.recursiveDelete(d.ref);
+  for (const d of mine.docs) { await dropVideo(d.ref); await db.recursiveDelete(d.ref); }
   // Oyuncunun bütün videoları (paylaşıma bağlanamamış yüklemeler de)
   await getStorage().bucket().deleteFiles({ prefix: `feedVideos/${uid}/` }).catch(() => {});
+  await slotRef(uid).delete().catch(() => {});
   const cs = await db.collectionGroup("comments").where("uid", "==", uid).get().catch(() => null);
   for (const c of cs?.docs ?? []) {
     if (c.ref.parent.parent?.parent.id !== "feedPosts") continue;

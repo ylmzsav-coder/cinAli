@@ -14,9 +14,10 @@ export const cloudFeed: FeedApi = {
       await call("feedPost", { kind, text, image: media?.image, favorite: author.favorite, uiLang: uiLang() });
       return;
     }
-    // Video önce Storage'a yüklenir; paylaşım kaydedilemezse yüklenen dosya silinir
+    // Önce sunucudan yükleme izni (günde 1), sonra Storage'a yükleme; paylaşım kaydedilemezse dosya silinir
+    const { path } = await call<{ path: string }>("feedVideoSlot", { type: v.type });
     const fv = await import("./feedvideo");
-    const path = await fv.uploadVideo((await currentUser()).uid, v.file, v.type, onUpload);
+    await fv.uploadVideo(path, v.file, v.type, onUpload);
     try {
       await call("feedPost", { kind, text, video: { path, poster: v.poster, duration: v.duration }, favorite: author.favorite, uiLang: uiLang() });
     } catch (e) {
@@ -25,8 +26,9 @@ export const cloudFeed: FeedApi = {
     }
   },
   async videoUrl(p) {
-    if (!p.video?.path) return null;
-    try { return await (await import("./feedvideo")).videoUrl(p.video.path); } catch { return null; }
+    // Adresi sunucu verir (günlük toplam izlenme tavanı dolduysa hata: videoViewLimit)
+    if (!p.video || p.video.removed) return null;
+    return (await call<{ url: string | null }>("feedVideoUrl", { id: p.id })).url;
   },
   async like(id, on) { await call("feedLike", { id, on }); },
   async comment(id, _author, text) { await call("feedComment", { id, text, uiLang: uiLang() }); },

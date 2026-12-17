@@ -1,12 +1,17 @@
 rules_version = '2';
-// Akış videoları: oyuncu yalnızca kendi klasörüne, en çok 20 MB video yükleyebilir.
+// Akış videoları: oyuncu yalnızca kendi klasörüne, en çok 10 MB video yükleyebilir.
 // Paylaşımı sunucu (feedPost) doğrular; paylaşım ya da hesap silinince video da silinir.
 service firebase.storage {
   match /b/{bucket}/o {
     match /feedVideos/{uid}/{name} {
-      allow read: if request.auth != null;
+      // Okuma yalnızca sunucunun verdiği adresle (feedVideoUrl: günlük izlenme tavanı)
+      allow read: if false;
+      // Yükleme yalnızca sunucunun verdiği izinle (feedVideoSlot: oyuncu başına günde 1, 30 dk geçerli)
       allow create: if request.auth != null && request.auth.uid == uid
-        && request.resource.size <= 20 * 1024 * 1024
+        && firestore.exists(/databases/(default)/documents/feedVideoSlots/$(uid))
+        && firestore.get(/databases/(default)/documents/feedVideoSlots/$(uid)).data.name == name
+        && firestore.get(/databases/(default)/documents/feedVideoSlots/$(uid)).data.until > request.time
+        && request.resource.size <= 10 * 1024 * 1024
         && request.resource.contentType.matches('video/(mp4|webm|quicktime)')
         && name.matches('[A-Za-z0-9_-]{4,40}[.](mp4|webm|mov)');
       allow delete: if request.auth != null && request.auth.uid == uid;

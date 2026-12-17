@@ -20,5 +20,5 @@ export { leaderboards } from "./leaders";
 export { blockPlayer, blockedList, unblockPlayer } from "./blocks";
 export { wordNumComment, wordNumDelete, wordNumFeed, wordNumLike, wordNumReport } from "./wordnum";
 export { adminChatLog, adminOverview, adminResolve, adminSetBan, adminTableReport, adminWhoAmI } from "./admin";
-export { feedComment, feedDelete, feedDeleteComment, feedLike, feedList, feedPost, feedReport,
+export { feedComment, feedDelete, feedDeleteComment, feedLike, feedList, feedPost, feedReport, feedVideoSlot, feedVideoUrl,
   followList, reportPhoto, setProfilePhoto } from "./feed";

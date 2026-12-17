@@ -5,8 +5,10 @@
  * tek bir uygunsuz kare bile videoyu reddeder. Video denetim için hiçbir yere gönderilmez.
  * Sunucu yokken videolar cihazda (IndexedDB) saklanır; localStorage videoya yetmez.
  */
-export const VIDEO_MAX_SEC = 30;
-export const VIDEO_MAX_BYTES = 20 * 1024 * 1024;
+/** Ücretsiz sunucu payında kalmak için kısa ve küçük: en çok 15 sn, 10 MB; oyuncu başına günde 1 video. */
+export const VIDEO_MAX_SEC = 15;
+export const VIDEO_MAX_BYTES = 10 * 1024 * 1024;
+export const VIDEO_PER_DAY = 1;
 export const VIDEO_TYPES = ["video/mp4", "video/webm", "video/quicktime"];
 
 export interface VideoDraft {

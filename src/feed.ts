@@ -29,8 +29,8 @@ export interface FeedAuthor {
 export interface FeedVideo {
   poster: string;
   duration: number;
-  /** Sunucudaki dosya (Firebase Storage); yoksa video bu cihazdadır. */
-  path?: string;
+  /** Video yer açmak için kaldırıldı (kapak ve paylaşım kalır). */
+  removed?: boolean;
 }
 
 /** Paylaşıma eklenen resim ya da video (ikisi birden olmaz). */
@@ -224,6 +224,8 @@ export interface FeedApi {
   follows(uid: string, kind: FollowKind): Promise<FeedAuthor[]>;
 }
 
+const VIDEO_DAY_KEY = "wordokey.feedVideoAt";
+
 /** Cihazdaki akış (sunucu yokken): bütün paylaşımlar bu oyuncunundur. */
 export const localFeed: FeedApi = {
   async list(scope) {
@@ -234,9 +236,13 @@ export const localFeed: FeedApi = {
   async post(kind, author, text, media) {
     const v = media?.video;
     if (v) {
+      // Cihazda da günde 1 video (sunucudaki kuralla aynı)
+      const last = Number(localStorage.getItem(VIDEO_DAY_KEY) ?? 0);
+      if (Date.now() - last < 24 * 3600_000) throw Object.assign(new Error("videoDailyLimit"), { code: "videoDailyLimit", params: { n: 1 } });
       const id = newId();
       try { await putLocalVideo(id, v.file); } catch { throw new Error("full"); }
       if (!addPost(kind, author, text, undefined, { poster: v.poster, duration: v.duration }, id)) { void deleteLocalVideo(id); throw new Error("full"); }
+      localStorage.setItem(VIDEO_DAY_KEY, String(Date.now()));
       return;
     }
     if (!addPost(kind, author, text, media?.image)) throw new Error("full");

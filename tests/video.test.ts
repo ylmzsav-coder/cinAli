@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { formatDuration, sampleTimes, VIDEO_MAX_BYTES, VIDEO_MAX_SEC } from "../src/video";
+import { formatDuration, sampleTimes, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY } from "../src/video";
 
 describe("kısa video", () => {
-  it("sınırlar: 30 sn, 20 MB", () => {
-    expect(VIDEO_MAX_SEC).toBe(30);
-    expect(VIDEO_MAX_BYTES).toBe(20 * 1024 * 1024);
+  it("sınırlar (ücretsiz pay için): 15 sn, 10 MB, günde 1", () => {
+    expect(VIDEO_MAX_SEC).toBe(15);
+    expect(VIDEO_MAX_BYTES).toBe(10 * 1024 * 1024);
+    expect(VIDEO_PER_DAY).toBe(1);
   });
   it("denetlenen kareler: en az 3, en çok 20, videonun içinde ve sıralı", () => {
     expect(sampleTimes(1)).toHaveLength(3);

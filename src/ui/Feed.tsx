@@ -18,7 +18,7 @@ import { Avatar, checkPhoto, loadPhoto } from "./Profile";
 import { gameLabel } from "./Friends";
 import { CLOUD, currentUser } from "../online/cloud";
 import { setPortraitPage } from "../display";
-import { formatDuration, type VideoDraft } from "../video";
+import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type VideoDraft } from "../video";
 import type { FriendStatus } from "../online/social";
 import { tierName } from "./RateRing";
 
@@ -284,6 +284,7 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
         </div>
       )}
       {kind === "moment" && !image && !video && <p className="muted small feed-hint">{t("feedMomentHint")}</p>}
+      {video && <p className="muted small feed-hint feed-video-rule">🎬 {t("videoRule", { n: VIDEO_PER_DAY, s: VIDEO_MAX_SEC, mb: VIDEO_MAX_BYTES / 1024 / 1024 })}</p>}
       {kind === "personal" && <p className="muted small feed-hint feed-rules">🔞 {t("feedPersonalRules")}</p>}
       {checking && <p className="muted small feed-hint">⏳ {t("photoChecking")}</p>}
       {vCheck && <p className="muted small feed-hint feed-vcheck">⏳ {vCheck}</p>}
@@ -305,19 +306,25 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
 function PostVideo({ p, ctx }: { p: FeedPost; ctx: Ctx }) {
   const [src, setSrc] = useState<string | null>(null);
   const [state, setState] = useState<"idle" | "loading" | "missing">("idle");
+  const [note, setNote] = useState<string | null>(null);
   useEffect(() => () => { if (src?.startsWith("blob:")) URL.revokeObjectURL(src); }, [src]);
+  const removed = !!p.video!.removed;
   const play = async () => {
-    setState("loading");
-    const u = await ctx.api.videoUrl(p);
-    if (u) setSrc(u); else setState("missing");
+    setState("loading"); setNote(null);
+    try {
+      const u = await ctx.api.videoUrl(p);
+      if (u) setSrc(u); else setState("missing");
+    } catch (e) {
+      setState("idle"); setNote(errorText(e));
+    }
   };
   if (src) return <video className="feed-video" src={src} poster={p.video!.poster} controls autoPlay playsInline preload="metadata" />;
   return (
-    <button type="button" className="feed-video-cover" onClick={() => void play()} disabled={state === "loading"} aria-label={t("feedPlayVideo")}>
+    <button type="button" className="feed-video-cover" onClick={() => void play()} disabled={state === "loading" || removed} aria-label={t("feedPlayVideo")}>
       <img src={p.video!.poster} alt={t("feedVideo")} loading="lazy" />
-      <span className="feed-video-play" aria-hidden>{state === "loading" ? "⏳" : "▶"}</span>
+      {!removed && <span className="feed-video-play" aria-hidden>{state === "loading" ? "⏳" : "▶"}</span>}
       <span className="feed-video-dur">{formatDuration(p.video!.duration)}</span>
-      {state === "missing" && <span className="feed-video-missing">{t("videoMissing")}</span>}
+      {(removed || state === "missing" || note) && <span className="feed-video-missing">{removed ? t("videoRemoved") : note ?? t("videoMissing")}</span>}
     </button>
   );
 }
