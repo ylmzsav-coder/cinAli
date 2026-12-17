@@ -1028,7 +1028,7 @@ const es: Messages = {
   feedNow: "ahora",
   feedMinAgo: "hace {n} min",
   feedHourAgo: "hace {n} h",
-  feedErrEmpty: "Escribe algo o añade una imagen.",
+  feedErrEmpty: "Escribe algo o añade una imagen o un vídeo.",
   feedErrLong: "Texto demasiado largo.",
   feedErrProfane: "Tu texto contiene insultos; no se publicó.",
   feedErrLink: "No se permiten enlaces.",
