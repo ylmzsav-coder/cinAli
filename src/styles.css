@@ -3307,3 +3307,6 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .async-state { grid-area: state; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; }
 .async-state small { font-size: 0.75rem; opacity: 0.85; }
 .async-note { font-weight: 800; color: #d7eba0; }
+/* Oyun isteği / Aktif oyunlarım: oyun simgeleri (renkli ABC, Dünya, kırmızı güneş) */
+.game-ico { width: 1.35em; height: 1.35em; vertical-align: -0.28em; margin-right: 0.15em; }
+.game-abc { display: inline-flex; padding: 0 0.18em; margin-right: 0.15em; border-radius: 0.25em; background: #fff8e1; box-shadow: 0 0 0 1.5px rgba(0,0,0,0.25); font-weight: 900; font-size: 0.85em; letter-spacing: 0.02em; vertical-align: 0.05em; }

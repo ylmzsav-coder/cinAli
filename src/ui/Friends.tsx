@@ -6,8 +6,38 @@ import { Avatar } from "./Profile";
 import { GAME_REQUEST_GAMES, ONLINE_GAMES, type GameRequestGame, rateTier, sameTier } from "../economy/tables";
 import { tierName } from "./RateRing";
 
-/** Oyun isteği penceresindeki oyun adları. */
-export const gameLabel = (g: GameRequestGame) => (g === "okey" ? "🔤 Word Okey" : g === "w101" ? "🎯 Word 101" : g === "uzay" ? `🪐 ${t("spaceTitle")}` : `🌙 ${t("ciftetelliButton")}`);
+/** Kırmızı güneş (Çiftetelli): özgün SVG. */
+const RedSun = () => (
+  <svg className="game-ico" viewBox="0 0 32 32" aria-hidden="true">
+    <g stroke="#e53935" strokeWidth="2.6" strokeLinecap="round">
+      {Array.from({ length: 8 }, (_, i) => {
+        const a = (i * Math.PI) / 4;
+        return <line key={i} x1={16 + Math.cos(a) * 10.5} y1={16 + Math.sin(a) * 10.5} x2={16 + Math.cos(a) * 14.5} y2={16 + Math.sin(a) * 14.5} />;
+      })}
+    </g>
+    <circle cx="16" cy="16" r="8" fill="#e53935" stroke="#b71c1c" strokeWidth="1.2" />
+  </svg>
+);
+/** Dünya (Uzay): özgün SVG. */
+const Earth = () => (
+  <svg className="game-ico" viewBox="0 0 32 32" aria-hidden="true">
+    <circle cx="16" cy="16" r="14" fill="#1e88e5" stroke="#0d47a1" strokeWidth="1.2" />
+    <path d="M8 9c3-2 6-1 7 1s-1 4 1 5 3 3 1 5-5 1-6-1-3-2-4-4 0-4 1-6z" fill="#43a047" />
+    <path d="M20 6c3 1 6 4 7 7-2 0-3-1-4 0s0 3-2 3-3-2-2-4-2-4 1-6z" fill="#43a047" />
+    <path d="M21 21c2-1 4 0 4 1s-2 3-4 3-2-3 0-4z" fill="#43a047" />
+  </svg>
+);
+/** Word Okey: renkli ABC (yeşil, mavi, kırmızı). */
+const Abc = () => (
+  <span className="game-abc" aria-hidden="true"><b style={{ color: "#2e9d3a" }}>A</b><b style={{ color: "#1e6fd9" }}>B</b><b style={{ color: "#e53935" }}>C</b></span>
+);
+
+/** Oyun isteği penceresindeki oyun adları (simge + ad). */
+export const gameLabel = (g: GameRequestGame) =>
+  g === "okey" ? <><Abc /> Word Okey</>
+  : g === "w101" ? <>🎯 Word 101</>
+  : g === "uzay" ? <><Earth /> {t("spaceTitle")}</>
+  : <><RedSun /> {t("ciftetelliButton")}</>;
 
 /** Oyun isteği: oyun seçilir; async = bekleyen oyun (hamle 36 saat). */
 export type OnGame = (f: FriendStatus, game: GameRequestGame, async?: boolean) => void;
