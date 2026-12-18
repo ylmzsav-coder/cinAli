@@ -3354,3 +3354,10 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .leader-row .avatar-sm { width: 52px; height: 52px; font-size: 1.4rem; flex: none; margin: 2px 0 10px; border: 2px solid rgba(255,255,255,0.85); box-shadow: 0 2px 4px rgba(0,0,0,0.35); }
 .leader-row .avatar-sm .avatar-rate { font-size: 0.42em; bottom: -0.75em; }
 @media (max-height: 430px) { .leader-row .avatar-sm { width: 46px; height: 46px; font-size: 1.25rem; } }
+
+/* Rakibin oyuncu kartı (yan ekran): solda başarı oranı sütunu yok, boş kalmasın diye tek sütun ve dar pencere */
+@media (orientation: landscape) and (max-height: 600px) {
+  .modal.profile-modal.seat-profile:not(.profile-detail) { max-width: 560px; width: min(94vw, 560px); }
+  .modal.profile-modal.seat-profile:not(.profile-detail) > .profile-summary { grid-template-columns: minmax(0, 1fr); }
+  .modal.profile-modal.seat-profile:not(.profile-detail) > .profile-summary > * { grid-column: 1; }
+}

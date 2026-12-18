@@ -523,7 +523,7 @@ export function SeatStatsModal({ state, seat, onClose, onFeed, onGift, rate, chi
   const fitRef = useFitToScreen<HTMLDivElement>();
   return (
     <div className="modal-bg" onClick={onClose}>
-      <div ref={fitRef} className="modal profile-modal" onClick={(e) => e.stopPropagation()}>
+      <div ref={fitRef} className="modal profile-modal seat-profile" onClick={(e) => e.stopPropagation()}>
         <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
         <div className="profile-banner">
           <Avatar name={p.name} seat={seat} size="lg" rate={rate} />
