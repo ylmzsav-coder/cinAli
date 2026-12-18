@@ -30,8 +30,8 @@ for (const game of ["uzay", "cifte"]) {
   const a0 = await A.balance();
   const ja = await A.call("joinTable", { type, lang: "tr", name: A.name });
   const jb = await B.call("joinTable", { type, lang: "tr", name: B.name });
-  // Uzay 4 kişilik (boş koltuklara bilgisayar), Çiftetelli 2 kişilik (dolunca kendiliğinden başlar, bilgisayar yok)
-  const seats = game === "cifte" ? 2 : 4, prize = game === "cifte" ? 200 : 400;
+  // Uzay ve Çiftetelli 2 kişilik (dolunca kendiliğinden başlar, bilgisayar yok)
+  const seats = 2, prize = 200;
   check(`${game}: iki oyuncu aynı ${seats} kişilik masada, giriş 100`, ja.tableId === jb.tableId && (await A.balance()) === a0 - 100, `${a0} → ${await A.balance()}`);
   const id = ja.tableId;
   if (seats === 4) await A.call("startTable", { tableId: id });
@@ -42,6 +42,7 @@ for (const game of ["uzay", "cifte"]) {
   };
   let { t, view, hand } = await read(A);
   check(`${game}: masa başladı, ${seats} koltuk (${seats - 2} bot)`, t.status === "playing" && t.seats.length === seats && t.seats.filter((s) => s.bot).length === seats - 2);
+  if (game === "uzay") check("uzay: herkese 14 taş, destede 74 − 28 − 1 (ilk başlayan çekti) ya da 46", [45, 46].includes(view.deckCount) && view.players.every((p) => p.rackCount === 14 || p.rackCount === 15), `deste ${view.deckCount}`);
   if (game === "cifte") check("cifte: herkese 10 taş, destede 76 − 20 − 1 (ilk başlayan çekti) ya da 56", [55, 56].includes(view.deckCount) && view.players.every((p) => p.rackCount === 10 || p.rackCount === 11), `deste ${view.deckCount}`);
   check(`${game}: görünümde deste, ıstaka ve tohum yok`, !("deck" in view) && !("seed" in view) && view.players.every((p) => !("rack" in p) && p.rackCount > 0) && view.deckCount > 0, `deste ${view.deckCount}`);
   check(`${game}: başkasının ıstakası okunamaz`, (await getDoc(doc(A.db, "tables", id, "hands", B.uid)).then(() => "EVET", (e) => e.code)) === "permission-denied");
@@ -68,7 +69,7 @@ for (const game of ["uzay", "cifte"]) {
   }
   ({ t, view } = await read(A));
   check(`${game}: insanlar hamle yaptı, botlar sunucuda oynadı`, moves >= 4 && view.turns >= moves, `hamle ${moves}, tur ${view.turns}`);
-  // A kazanmış gibi bitir: ödül (Uzay 400, Çiftetelli 200), başarı sayıları
+  // A kazanmış gibi bitir: ödül (Uzay ve Çiftetelli 200), başarı sayıları
   const [pa, wa] = await A.stats(), [pb] = await B.stats();
   const before = await A.balance();
   await A.call("testRunTimeouts", { tableId: id, winnerUid: A.uid });

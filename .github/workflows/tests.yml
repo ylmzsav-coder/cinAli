@@ -112,7 +112,7 @@ jobs:
           npx vite preview --outDir dist-online --host 127.0.0.1 --port 4174 --strictPort &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:4174/ >/dev/null && break; sleep 1; done
           ONLINE_PART=${{ matrix.part }} npx firebase emulators:exec --project demo-cinali --only auth,firestore,functions "node tests/e2e/online.cjs"
-      - name: Akış (iki oyuncu): paylaşım, hız sınırı, beğeni, yorum, oyuncu sayfası, oyun isteği
+      - name: "Akış (iki oyuncu): paylaşım, hız sınırı, beğeni, yorum, oyuncu sayfası, oyun isteği"
         if: matrix.part == '3'
         run: npx firebase emulators:exec --project demo-cinali --only auth,firestore,functions "node tests/e2e/feed-online.cjs"
 
