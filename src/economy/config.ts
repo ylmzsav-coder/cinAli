@@ -3,11 +3,11 @@
 /** Word 101: giriş ücreti, birinciye ödül ve hamle süresi (saat). */
 export const DUEL_ENTRY = 100;
 export const DUEL_PRIZE = 200;
-/** Uzay masaları (4 kişilik): giriş → birinciye ödül. */
+/** Uzay masaları (2 kişilik; Aralık 2026'da 4 → 2 kişi): giriş → kazanana ödül (giriş × 2). */
 export const MATCH_STAKES: readonly { entry: number; prize: number }[] = [
-  { entry: 100, prize: 400 },
-  { entry: 250, prize: 1000 },
-  { entry: 500, prize: 2000 },
+  { entry: 100, prize: 200 },
+  { entry: 250, prize: 500 },
+  { entry: 500, prize: 1000 },
 ];
 /** Çiftetelli masaları (2 kişilik): giriş → ödül (giriş × 2). Kullanıcının isteğiyle 50 / 100 / 250. */
 export const CIFTE_STAKES: readonly { entry: number; prize: number }[] = [

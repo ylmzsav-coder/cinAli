@@ -1,5 +1,5 @@
 import { MATCH_TURN_SECONDS, matchStakes } from "../economy/config";
-import { SOSYETE_OPEN_NEED, TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
+import { MATCH_SEATS, SOSYETE_OPEN_NEED, TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
 import { gameLang } from "../game/lang";
 import { t } from "../i18n";
 import { COPYRIGHT_YEAR } from "./Menu";
@@ -34,11 +34,11 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
                 </tr>
               );
             })}
-            {/* Uzay (4 kişilik) ve Çiftetelli (2 kişilik) masaları; kelime yok, en kısa kelime "–" */}
+            {/* Uzay ve Çiftetelli masaları (ikisi de 2 kişilik); kelime yok, en kısa kelime "–" */}
             {(["uzay", "cifte"] as const).flatMap((g) => matchStakes(g).map((x) => (
               <tr key={`${g}-${x.entry}`}>
                 <td>{t(g === "uzay" ? "spaceTitle" : "ciftetelliButton")}</td>
-                <td>{g === "uzay" ? 4 : 2}</td>
+                <td>{MATCH_SEATS[g]}</td>
                 <td><Chips amount={x.entry} /></td>
                 <td><Chips amount={x.prize} /></td>
                 <td>{t("feeSec", { n: MATCH_TURN_SECONDS })}</td>

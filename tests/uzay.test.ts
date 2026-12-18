@@ -5,25 +5,25 @@ import { COUNT, HAND, SETS, SYMBOLS, SYM_NAME, symName, botStep, createSet, disc
 const tiles = (syms: (typeof SYMBOLS)[number][]): UTile[] => syms.map((fig, id) => ({ id, fig }));
 
 describe("Uzay", () => {
-  it("100 taş: 14 figürden 7'şer ve 2 joker (yıldırım); herkese 14; ilk başlayan önce taş çeker", () => {
+  it("74 taş: 14 figürden 5'er ve 4 joker (yıldırım); 2 kişi, herkese 14; ilk başlayan önce taş çeker", () => {
     const set = createSet();
-    expect(set.length).toBe(100);
+    expect(set.length).toBe(74);
     expect(SYMBOLS.length).toBe(15);
-    for (const f of SETS) expect(set.filter((t) => t.fig === f).length).toBe(7);
-    expect(set.filter((t) => t.fig === "bulb").length).toBe(2);
-    expect(Object.values(COUNT).reduce((a, b) => a + b, 0)).toBe(100);
-    const g = newUzay(["a", "b", "c", "d"], [false, true, true, true], 42);
-    expect(g.players.map((p) => p.rack.length)).toEqual([14, 14, 14, 14]);
+    for (const f of SETS) expect(set.filter((t) => t.fig === f).length).toBe(5);
+    expect(set.filter((t) => t.fig === "bulb").length).toBe(4);
+    expect(Object.values(COUNT).reduce((a, b) => a + b, 0)).toBe(74);
+    const g = newUzay(["a", "b"], [false, true], 42);
+    expect(g.players.map((p) => p.rack.length)).toEqual([14, 14]);
     expect(g.phase).toBe("draw");
-    expect(g.deck.length).toBe(100 - 56);
+    expect(g.deck.length).toBe(74 - 28);
   });
 
   it("dağıtılan elde en çok 8 farklı taş (her joker ayrı sayılır); deste ve el sayıları doğru, taş kaybolmaz", () => {
     for (let seed = 1; seed <= 200; seed++) {
-      const g = newUzay(["a", "b", "c", "d"], [true, true, true, true], seed);
+      const g = newUzay(["a", "b"], [true, true], seed);
       for (const p of g.players) expect(new Set(p.rack.map((t) => (t.fig === "bulb" ? `j${t.id}` : t.fig))).size).toBeLessThanOrEqual(8);
-      expect(g.deck.length + 56).toBe(100);
-      expect(new Set([...g.deck, ...g.players.flatMap((p) => p.rack)].map((t) => t.id)).size).toBe(100);
+      expect(g.deck.length + 28).toBe(74);
+      expect(new Set([...g.deck, ...g.players.flatMap((p) => p.rack)].map((t) => t.id)).size).toBe(74);
     }
   });
 
@@ -78,11 +78,11 @@ describe("Uzay", () => {
 
   it("bilgisayarlar kendi kendine oyunu bitirir (kazanan ya da berabere); taş sayısı korunur", () => {
     for (let seed = 1; seed <= 20; seed++) {
-      let g: UState = newUzay(["a", "b", "c", "d"], [true, true, true, true], seed);
+      let g: UState = newUzay(["a", "b"], [true, true], seed);
       for (let k = 0; k < 8000 && g.phase !== "over"; k++) g = botStep(g, () => 0.5);
       expect(g.phase).toBe("over");
       const total = g.deck.length + g.players.reduce((a, p) => a + p.rack.length, 0) + g.discards.reduce((a, d) => a + d.length, 0);
-      expect(total).toBe(100);
+      expect(total).toBe(74);
       if (g.winner !== null && g.winner !== undefined) expect(isComplete(g.players[g.winner].rack)).toBe(true);
       // Bilgisayar ilk 4 tur dolmadan bitiremez
       if (g.winner !== null && g.winner !== undefined) expect(g.turns).toBeGreaterThanOrEqual(BOT_MIN_TURNS);

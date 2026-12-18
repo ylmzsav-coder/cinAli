@@ -76,6 +76,7 @@ type S = Variant["newGame"] extends (...a: never[]) => infer R ? R : never;
 export const UZAY: Variant = {
   id: "uzay", saveKey: "wordokey.uzay", stakeKey: "wordokey.uzayStake", introKey: "wordokey.uzayIntroHide", version: VERSION,
   Icon: UzayIcon,
+  seats: 2,
   keys: { title: "spaceTitle", introTitle: "uzIntroTitle", introText: "uzIntroText", progress: "uzProgress", hintFirst: "uzHintFirst", forfeited: "uzForfeited", win: "uzWin", lost: "uzLost" },
   newGame: (n, b, seed) => newUzay(n, b, seed) as unknown as S,
   botStep: (s) => botStep(s as unknown as UState) as unknown as S,

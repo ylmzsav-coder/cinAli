@@ -245,10 +245,10 @@ export const isTextChatType = (type: string | undefined) => !!tableById(type)?.c
 export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb && (tb.id.startsWith("usta") || tb.id.startsWith("w101b_") || tb.game === "cifte" || tb.game === "uzay"); };
 
 /**
- * Uzay ve Çiftetelli masaları: oyunun masası (uzay100/250/500 … 4 kişilik; cifte50/100/250 … 2 kişilik, ödül giriş × 2) ve
+ * Uzay ve Çiftetelli masaları: oyunun masası (uzay100/250/500 … ve cifte50/100/250 …, ikisi de 2 kişilik, ödül giriş × 2) ve
  * arkadaşla oynanan 2 kişilik özel oda (uzayozel100 …, ödül giriş × 2). Başarı oranı şartı yok.
  */
-export const MATCH_SEATS = { uzay: 4, cifte: 2 } as const;
+export const MATCH_SEATS = { uzay: 2, cifte: 2 } as const;
 export const MATCH_TABLES: TableConfig[] = (["uzay", "cifte"] as const).flatMap((g) =>
   matchStakes(g).flatMap((x): TableConfig[] => [
     { id: `${g}${x.entry}`, name: `${g} ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: MATCH_SEATS[g] === 2 ? x.entry * 2 : x.prize, players: MATCH_SEATS[g], game: g, turnSeconds: MATCH_TURN_SECONDS, chat: true },

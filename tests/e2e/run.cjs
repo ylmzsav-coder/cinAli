@@ -285,7 +285,7 @@ for (const tb of TABLES) {
       await p.locator(".sosyete-sit").tap(); await W(p, 800);
       {
         const lb = await p.evaluate(() => ({ seats: document.querySelectorAll(".lobby-felt .empty-seat").length, text: document.querySelector(".lobby-panel")?.textContent ?? "" }));
-        check(`${nm} Otur: önce bekleme masası (${nm === "Uzay" ? 3 : 1} boş koltuk, 38 sn sonra bilgisayar oturur)`, lb.seats === (nm === "Uzay" ? 3 : 1) && /3[78] saniye/.test(lb.text), JSON.stringify(lb).slice(0, 160));
+        check(`${nm} Otur: önce bekleme masası (1 boş koltuk, 38 sn sonra bilgisayar oturur)`, lb.seats === 1 && /3[78] saniye/.test(lb.text), JSON.stringify(lb).slice(0, 160));
       }
       await p.locator(".lobby-panel .primary").tap(); await W(p, 600);
       const realKey = await p.evaluate((k) => Object.keys(localStorage).find((x) => x === k) || Object.keys(localStorage).find((x) => /uzay|cift/i.test(x) && !/Stake|Intro/i.test(x) && localStorage.getItem(x)?.includes('"state"')), key);

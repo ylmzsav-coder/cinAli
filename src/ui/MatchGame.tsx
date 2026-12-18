@@ -274,7 +274,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
     save(null);
     onBack();
   };
-  /** friend: arkadaşla oynanan 2 kişilik özel oda; değilse oyunun masası (Uzay 4, Çiftetelli 2 kişilik). */
+  /** friend: arkadaşla oynanan 2 kişilik özel oda; değilse oyunun masası (Uzay ve Çiftetelli 2 kişilik). */
   const start = (e = entry, friend = false) => {
     if (online) { online.again?.(); return; }
     const players = friend ? 2 : V.seats ?? 4;

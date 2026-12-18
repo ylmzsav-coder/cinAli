@@ -530,8 +530,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     check(`${nm}: özel odada 'Tekrar oyna' sayacı yok, Menü var`, (await U.locator(".ct-over .ct-menu").count()) === 1 && (await U.locator(".ct-over .next-auto").count()) === 0);
     await U.locator(".ct-over .ct-menu").tap();
     check(`${nm}: Menü ile ana ekrana dönüldü`, await until(async () => (await U.locator(hub).count()) > 0, 8000));
-    // Oyunun masası (Uzay 4, Çiftetelli 2 kişilik): Otur → bekleme odası → bilgisayarlarla başlar
-    const seatsN = code0 === "cifte" ? 2 : 4;
+    // Oyunun masası (Uzay ve Çiftetelli 2 kişilik): Otur → bekleme odası → bilgisayarlarla başlar
+    const seatsN = 2;
     await V.locator(".ct-over .ct-menu").tap();
     await until(async () => (await V.locator(hub).count()) > 0, 8000);
     await openGame(V);
@@ -619,7 +619,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     const P = await player(browser, "Pelin"), R = await player(browser, "Rıza");
     const rUid = await R.evaluate(() => window.__woTest.uid());
     await R.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 5 }));
-    // Rıza Uzay'da 4 kişilik masada oynuyor
+    // Rıza Uzay masasında oynuyor
     await R.locator(".uzay-duel-row").tap(); await W(R, 400);
     await R.locator(".duel-intro-ok").waitFor({ timeout: 3000 }).catch(() => {});
     if (await R.locator(".duel-intro-ok").count()) await R.locator(".duel-intro-ok").tap();
