@@ -511,7 +511,7 @@ function GamesBar({ s }: { s: PlayerStats }) {
 }
 
 /** Masadaki bir oyuncunun bu oyundaki istatistikleri. */
-export function SeatStatsModal({ state, seat, onClose, onFeed, onGift, rate, chipsWon, loadGifts, actions }: { state: GameState; seat: number; onClose: () => void; onFeed?: () => void; onGift?: () => void; rate?: number | null; chipsWon?: number | null; loadGifts?: () => Promise<{ giftId: string; count: number }[]>; actions?: { key: string; label: string; danger?: boolean; onClick: () => void }[] }) {
+export function SeatStatsModal({ state, seat, onClose, onFeed, onFollow, following, onGift, rate, chipsWon, loadGifts, actions }: { state: GameState; seat: number; onClose: () => void; onFeed?: () => void; onFollow?: () => void; following?: boolean; onGift?: () => void; rate?: number | null; chipsWon?: number | null; loadGifts?: () => Promise<{ giftId: string; count: number }[]>; actions?: { key: string; label: string; danger?: boolean; onClick: () => void }[] }) {
   if (seat === 0) return <MyStatsModal name={state.players[0].name} onClose={onClose} standalone />;
   const p = state.players[seat];
   const sums = totals(state);
@@ -551,8 +551,11 @@ export function SeatStatsModal({ state, seat, onClose, onFeed, onGift, rate, chi
           <button type="button" className="gift-btn add-friend-btn" onClick={() => { onClose(); onGift(); }}>🎁 {t("giftSendShort")}</button>
         )}
         {/* "Arkadaş ekle" yerine: oyuncunun Akış profili; takip isteği oradan gönderilir */}
-        {onFeed && (
-          <button type="button" className="primary add-friend-btn seat-feed-btn" onClick={() => { onClose(); onFeed(); }}>📰 {t("feedSeeProfile")}</button>
+        {(onFeed || onFollow) && (
+          <div className="seat-feed-row">
+            {onFeed && <button type="button" className="primary add-friend-btn seat-feed-btn" onClick={() => { onClose(); onFeed(); }}>📰 {t("feedSeeProfile")}</button>}
+            {onFollow && <button type="button" className={`add-friend-btn seat-follow-btn${following ? " is-on" : ""}`} aria-pressed={!!following} onClick={() => { onClose(); onFollow(); }}>{following ? `✓ ${t("feedFollowingBtn")}` : `➕ ${t("feedFollow")}`}</button>}
+          </div>
         )}
         {/* Oyuncu işlemleri (adına ya da avatarına dokununca açılan kartta) */}
         {actions && actions.length > 0 && (

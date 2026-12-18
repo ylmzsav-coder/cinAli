@@ -1069,6 +1069,7 @@ const de: Messages = {
   feedFollow: "Folgen",
   feedFollowingBtn: "Gefolgt",
   feedUnfollowAsk: "{name} nicht mehr folgen?",
+  feedUnfollowDone: "Du folgst {name} nicht mehr.",
   feedFollowDone: "Du folgst jetzt {name}. Eine Benachrichtigung wurde gesendet.",
   feedFollowNeedsOnline: "Folgen ist möglich, sobald der Online-Feed startet.",
   noticeFollow: "{name} folgt dir jetzt",

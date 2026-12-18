@@ -1076,6 +1076,7 @@ const tr = {
   feedFollow: "Takip et",
   feedFollowingBtn: "Takip ediliyor",
   feedUnfollowAsk: "{name} adlı oyuncuyu takip etmeyi bırakmak istiyor musun?",
+  feedUnfollowDone: "Artık {name} oyuncusunu takip etmiyorsun.",
   feedFollowDone: "Artık {name} oyuncusunu takip ediyorsun. Ona bildirim gitti.",
   feedFollowNeedsOnline: "Takip, çevrimiçi akış açılınca kullanılabilecek.",
   noticeFollow: "{name} seni takip etmeye başladı",

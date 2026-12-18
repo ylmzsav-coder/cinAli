@@ -1,5 +1,6 @@
 import { addDoc, collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, where } from "firebase/firestore";
 import { EmptySeat, InviteSeat, TableLobby, WAIT_SECONDS, shareInvite } from "./Lobby";
+import { cloudFeed as feedApi } from "../online/feed";
 import { type FriendStatus, type TableInvite, acceptInvite, declineInvite, friendsStatus, inviteFriend, blockPlayer, blockedList, unblockPlayer } from "../online/social";
 import { Avatar } from "./Profile";
 import { sendGiftTo, tableGifts } from "../online/gifts";
@@ -107,12 +108,14 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
 
   // Oyun sırasında gelen arkadaş davetleri (10 sn'de bir). Kabul edilen davet oyun bitince açılır.
   const [invites, setInvites] = useState<TableInvite[]>([]);
+  // Takip ettiklerim (arkadaş listesi): oyuncu kartındaki "Takip et" düğmesi için
+  const [following, setFollowing] = useState<Set<string>>(new Set());
   const status = doc_?.status;
   const inGame = status === "playing" || status === "finished";
   useEffect(() => {
     if (!inGame) return;
     let alive = true;
-    const load = () => void friendsStatus().then((r) => { if (alive) setInvites(r.invites ?? []); }, () => {});
+    const load = () => void friendsStatus().then((r) => { if (alive) { setInvites(r.invites ?? []); setFollowing(new Set((r.friends ?? []).map((f) => f.uid))); } }, () => {});
     load();
     const iv = setInterval(load, 10_000);
     return () => { alive = false; clearInterval(iv); };
@@ -302,6 +305,15 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
         if (!u) return [];
         return (await tableGifts(tableId, u)).gifts;
       },
+      isFollowing: (seat) => following.has(uidAt(seat) ?? ""),
+      toggleFollow: async (seat) => {
+        const u = uidAt(seat);
+        if (!u) throw new Error("userNotFound");
+        const on = !following.has(u);
+        await feedApi.follow(u, on);
+        setFollowing((cur) => { const next = new Set(cur); if (on) next.add(u); else next.delete(u); return next; });
+        return on;
+      },
       feedAuthor: (seat) => {
         const s = doc_.seats[(seat + rack.seat) % doc_.seats.length];
         if (!s?.uid || s.bot) return null;
@@ -324,7 +336,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
         setBlocked(next);
       },
     };
-  }, [doc_, rack, tableId, muted, blocked]);
+  }, [doc_, rack, tableId, muted, blocked, following]);
 
   // Sesli sohbet (Sosyete, 18+): masadaki diğer gerçek oyuncularla; mikrofonunu açan herkes
   // mikrofonunu açan herkesle konuşur. Susturulan ya da engellenen oyuncunun sesi çalınmaz

@@ -134,6 +134,9 @@ export interface PlayerMenu {
   report(seat: number): Promise<unknown>;
   /** Masadaki oyuncunun Akış profili (oradan takip isteği gönderilir); yoksa null. */
   feedAuthor?(seat: number): FeedAuthor | null;
+  /** Oyuncuyu takip ediyor muyum / takip et-bırak (takip listesi = arkadaş listesi). true: artık takip ediliyor. */
+  isFollowing?(seat: number): boolean;
+  toggleFollow?(seat: number): Promise<boolean>;
   /** Masadaki oyuncuya hediye gönder. */
   sendGift?(seat: number, giftId: string): Promise<unknown>;
   /** Oyuncu engelli mi / engelle-kaldır. */
@@ -1246,6 +1249,15 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
       {feedPlayer && <FeedModal player={feedPlayer} start="all" onClose={() => setFeedPlayer(null)} />}
       {profileSeat !== null && (
         <SeatStatsModal loadGifts={playerMenu?.loadGifts && playerMenu.available(profileSeat) ? () => playerMenu.loadGifts!(profileSeat) : undefined} state={state} seat={profileSeat} rate={rates[profileSeat]} chipsWon={chipsTotals[profileSeat]} onClose={() => setProfileSeat(null)}
+          following={playerMenu?.isFollowing?.(profileSeat)}
+          onFollow={playerMenu?.toggleFollow && playerMenu.available(profileSeat) ? () => {
+            const name = state.players[profileSeat].name;
+            if (playerMenu.isFollowing?.(profileSeat) && !confirm(t("feedUnfollowAsk", { name }))) return;
+            playerMenu.toggleFollow!(profileSeat).then(
+              (on) => setMessage({ text: on ? t("feedFollowDone", { name }) : t("feedUnfollowDone", { name }) }),
+              (e) => setMessage({ text: errorText(e), error: true }),
+            );
+          } : undefined}
           onFeed={(() => { const a = playerMenu?.available(profileSeat) ? playerMenu.feedAuthor?.(profileSeat) : null; return a ? () => setFeedPlayer(a) : undefined; })()}
           onGift={canGift(profileSeat) ? () => setGiftSeat(profileSeat) : undefined}
           actions={playerMenu && playerMenu.available(profileSeat) ? (() => {

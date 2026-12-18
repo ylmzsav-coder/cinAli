@@ -1069,6 +1069,7 @@ const it: Messages = {
   feedFollow: "Segui",
   feedFollowingBtn: "Segui già",
   feedUnfollowAsk: "Smettere di seguire {name}?",
+  feedUnfollowDone: "Non segui più {name}.",
   feedFollowDone: "Ora segui {name}. Gli è stata inviata una notifica.",
   feedFollowNeedsOnline: "Potrai seguire i giocatori quando si aprirà il feed online.",
   noticeFollow: "{name} ha iniziato a seguirti",
