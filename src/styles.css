@@ -3295,6 +3295,7 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .feed-views-btn, .feed-share-profile, .feed-games-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 0; padding: 6px 10px; font: inherit; font-size: 0.9rem; font-weight: 400; background: #133f2a; color: inherit; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; text-shadow: none; box-shadow: none; }
 .feed-games-row { display: flex; gap: 8px; }
 .feed-games-row > button { flex: 1 1 0; min-width: 0; }
+.feed-reqs-modal { max-width: 420px; display: grid; gap: 8px; }
 .feed-views-btn b, .feed-share-profile b { background: rgba(255,255,255,0.12); border-radius: 999px; padding: 0 8px; }
 .feed-views-total { margin-top: 2px; }
 .feed-views-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 4px; }

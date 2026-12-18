@@ -20,6 +20,7 @@ import { loadSettings } from "../storage";
 import { Avatar, checkPhoto, loadPhoto } from "./Profile";
 import { GameRequestModal, type OnGame } from "./Friends";
 import { AsyncGamesModal } from "./AsyncGames";
+import { declineInvite, friendsStatus, type TableInvite } from "../online/social";
 import { CLOUD, currentUser } from "../online/cloud";
 import { setPortraitPage } from "../display";
 import { VideoTrim } from "./VideoTrim";
@@ -49,6 +50,8 @@ interface Ctx {
   posted: () => void;
   /** Profilim → Aktif / Biten oyunlarım */
   games: (tab: "active" | "done") => void;
+  /** Profilim → Oyun istekleri (bana gelen davetler) */
+  requests: () => void;
 }
 
 const KIND_ICON: Record<PostKind, string> = { text: "✍️", duel: "⚔️", moment: "🏆", personal: "💬" };
@@ -292,7 +295,38 @@ function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; fol
         <button type="button" className="feed-games-btn feed-games-active" onClick={() => ctx.games("active")}>{t("asyncGamesBtn")}</button>
         <button type="button" className="feed-games-btn feed-games-done" onClick={() => ctx.games("done")}>{t("feedGamesDone")}</button>
       </div>
+      {/* Altında tam genişlik: Oyun istekleri (kullanıcının isteği) */}
+      <button type="button" className="feed-games-btn feed-reqs-btn" onClick={ctx.requests}>{t("feedReqsBtn")}</button>
       {viewsOpen && <ViewsSheet ctx={ctx} onClose={() => setViewsOpen(false)} />}
+    </div>
+  );
+}
+
+/** Profilim → Oyun istekleri: bana gelen oyun / masa davetleri (Kabul et → masaya geç, Reddet). */
+function GameRequestsSheet({ onClose, onJoin }: { onClose: () => void; onJoin: (code: string) => void }) {
+  const [list, setList] = useState<TableInvite[] | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const load = () => void friendsStatus().then((r) => setList(r.invites ?? []), (e) => { setErr(errorText(e)); setList([]); });
+  useEffect(load, []);
+  return (
+    <div className="modal-bg" onClick={onClose}>
+      <div className="modal feed-reqs-modal" role="dialog" aria-label={t("feedReqsBtn")} onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
+        <h3>{t("feedReqsBtn")}</h3>
+        {err && <p className="toast error-toast">{err}</p>}
+        {list === null ? <p className="muted">{t("connecting")}</p>
+          : list.length === 0 ? <p className="muted">{t("feedReqsEmpty")}</p>
+          : list.map((v) => (
+            <div key={v.tableId} className="friend-row invite-row">
+              <span className="friend-name">
+                {v.name}
+                <small className="muted">{v.async ? t("asyncBadge") : t("inviteTable")}</small>
+              </span>
+              <button type="button" className="primary small-btn" onClick={() => onJoin(v.code)}>{t("inviteAccept")}</button>
+              <button type="button" className="small-btn" onClick={() => void declineInvite(v.tableId).then(load)}>{t("decline")}</button>
+            </div>
+          ))}
+      </div>
     </div>
   );
 }
@@ -602,8 +636,9 @@ export const momentShareError = failText;
  * Akış penceresi. start: açılış sekmesi (ana ekrandan Genel akış, profilden Paylaşımlarım).
  * draft: oyun sonundan gelen ekran görüntüsü (oyun anı).
  */
-export function FeedModal({ onClose, draft, onGame, onAsyncGame, start = "mine", player }: { onClose: () => void; draft?: { kind: PostKind; image?: string } | null; onGame?: OnGame; onAsyncGame?: (tableId: string) => void; start?: "all" | "mine"; player?: FeedAuthor }) {
+export function FeedModal({ onClose, draft, onGame, onAsyncGame, onJoin, start = "mine", player }: { onClose: () => void; draft?: { kind: PostKind; image?: string } | null; onGame?: OnGame; onAsyncGame?: (tableId: string) => void; onJoin?: (code: string) => void; start?: "all" | "mine"; player?: FeedAuthor }) {
   const [games, setGames] = useState<"active" | "done" | null>(null);
+  const [reqsOpen, setReqsOpen] = useState(false);
   // player: bildirimden gelince doğrudan o oyuncunun sayfası açılır
   const [view, setView] = useState<View>(player ? { tab: "player", a: player, back: "all" } : { tab: start });
   // Akış dikey açılır; kapanınca oyun yeniden yatay
@@ -690,6 +725,7 @@ export function FeedModal({ onClose, draft, onGame, onAsyncGame, start = "mine",
     },
     follows: (who, kind) => setFollow({ who, kind }),
     games: (tab) => (CLOUD && onAsyncGame ? setGames(tab) : setNote(t("feedGamesOffline"))),
+    requests: () => (CLOUD && onJoin ? setReqsOpen(true) : setNote(t("feedReqsOffline"))),
     open: (a) => {
       if (mine(a)) return setView({ tab: "mine" });
       setView({ tab: "player", a, back: view.tab === "player" ? view.back : view.tab });
@@ -762,6 +798,7 @@ export function FeedModal({ onClose, draft, onGame, onAsyncGame, start = "mine",
         <AsyncGamesModal start={games} onClose={() => setGames(null)} onOpen={(id) => { onClose(); onAsyncGame(id); }}
           onRematch={onGame && ((uid, nm, g) => { onClose(); onGame({ uid, name: nm, online: false, tableStatus: null }, g, true); })} />
       )}
+      {reqsOpen && onJoin && <GameRequestsSheet onClose={() => setReqsOpen(false)} onJoin={(code) => { onClose(); onJoin(code); }} />}
       {follow && <FollowSheet who={follow.who} kind={follow.kind} ctx={ctx} onClose={() => setFollow(null)} />}
       {pick && onGame && (
         <GameRequestModal name={pick.name} className="feed-req-bg" onClose={() => setPick(null)}

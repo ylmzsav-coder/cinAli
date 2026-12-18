@@ -311,7 +311,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               ))}
           </div>
           {inviteOpen && <InviteModal onClose={() => setInviteOpen(false)} onToast={setToast} />}
-          {feedOpen && <FeedModal start={feedOpen} onClose={() => setFeedOpen(null)} onGame={onFriendGame} onAsyncGame={onAsyncGame} />}
+          {feedOpen && <FeedModal start={feedOpen} onClose={() => setFeedOpen(null)} onGame={onFriendGame} onAsyncGame={onAsyncGame} onJoin={onJoinInvite} />}
           {feedPlayer && (
             <FeedModal onClose={() => setFeedPlayer(null)} onGame={onFriendGame}
               player={{ uid: feedPlayer.uid, name: feedPlayer.name, photo: feedPlayer.photo, rate: feedPlayer.rate, played: feedPlayer.played, won: feedPlayer.won, favorite: null }} />
