@@ -480,6 +480,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const [shower, setShower] = useState(false);
   const [shownPayout, setShownPayout] = useState<number | null>(null);
   const showeredRef = useRef<number | null>(null);
+  const countRaf = useRef(0);
   useEffect(() => {
     if (state.phase !== "gameOver" || !payout || payout <= 0 || !iWon) return;
     if (showeredRef.current === state.seed) return;
@@ -491,15 +492,14 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     const total = payout;
     const start = performance.now() + 700;
     const dur = 1900;
-    let raf = 0;
     const step = (now: number) => {
       const k = Math.max(0, Math.min(1, (now - start) / dur));
       setShownPayout(Math.round(total * (1 - Math.pow(1 - k, 3))));
-      if (k < 1) raf = requestAnimationFrame(step);
+      if (k < 1) countRaf.current = requestAnimationFrame(step);
     };
     setShownPayout(0);
-    raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    countRaf.current = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(countRaf.current);
   }, [state.phase, payout]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ---- Hamle süresi ----
@@ -1666,7 +1666,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   {onContinue && <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("duelRematch")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>}
                   <button type="button" className="next-leave" onClick={onNewGame}>{t("menu")}</button>
                 </div>
-                {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}
+                {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto no-shot">{t("autoNextIn", { n: autoLeft })}</p>}
               </>
             ) : state.phase === "gameOver" ? (
               <>
@@ -1677,7 +1677,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                       <button type="button" className="primary next-continue" onClick={carry.onReplay}>🔁 {t("noWinnerReplay")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>
                       <button type="button" className="next-leave" onClick={carry.onLeave}>🚪 {t("noWinnerLeave", { n: carry.entry })}</button>
                     </div>
-                    {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}
+                    {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto no-shot">{t("autoNextIn", { n: autoLeft })}</p>}
                   </>
                 ) : (
                   <>
@@ -1697,7 +1697,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                           <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("continueGame")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>
                           <button type="button" className="next-leave" onClick={onNewGame}>🚪 {t("leaveTableEnd")}</button>
                         </div>
-                        {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}
+                        {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto no-shot">{t("autoNextIn", { n: autoLeft })}</p>}
                       </>
                     ) : (
                       <button type="button" className="primary next-leave" onClick={onNewGame}>🚪 {t("leaveTableEnd")}</button>
@@ -1724,6 +1724,10 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   const el = endFitRef.current;
                   const seed = state.seed;
                   setShooting(true);
+                  // Ödül yazısı hâlâ sayıyorsa (59.881 gibi ara değer) sayım bitirilir: resimde tam ödül görünsün
+                  cancelAnimationFrame(countRaf.current);
+                  if (payout) setShownPayout(payout);
+                  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
                   try {
                     const image = el ? await captureElement(el) : null;
                     if (!image) throw new Error("capture");

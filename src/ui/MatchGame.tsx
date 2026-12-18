@@ -24,7 +24,7 @@ import { Chips } from "./Chips";
 import { KumbaraIcon } from "./Kumbara";
 import { useWallet } from "../economy/useWallet";
 import { formatChips, kumbaraBorder } from "../economy/tables";
-import { WinKumbara } from "./WinKumbara";
+import { WinKumbara, WIN_COUNT_FINISH } from "./WinKumbara";
 import { RocketLaunch } from "./RocketLaunch";
 import { LobbyRulesLink } from "./LobbyRules";
 import { stopJingle } from "../jingles";
@@ -773,7 +773,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
               {(!online || online.again) && <button type="button" className="primary ct-again" onClick={() => start(saved.entry, saved.state.players.length < (V.seats ?? 4))}>{t("ctAgain")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>}
               <button type="button" className="ct-menu" onClick={exit}>{t("ctMenu")}</button>
             </div>
-            {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: autoLeft })}</p>}
+            {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto no-shot">{t("autoNextIn", { n: autoLeft })}</p>}
             {msg && <p className="duel-soon">{msg}</p>}
             {/* Kazanılan oyunun anı: pencerenin ekran görüntüsü Akış'ta paylaşılabilir (oyuncu isterse) */}
             {w === ME && (
@@ -781,6 +781,8 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
                 <button type="button" className="feed-moment-btn no-shot" disabled={shooting || (moment?.seed === saved.state.seed && moment.done)} onClick={async () => {
                   const seed = saved.state.seed;
                   setShooting(true);
+                  window.dispatchEvent(new Event(WIN_COUNT_FINISH));
+                  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
                   try {
                     const image = overRef.current ? await captureElement(overRef.current) : null;
                     if (!image) throw new Error("capture");

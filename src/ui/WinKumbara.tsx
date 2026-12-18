@@ -11,6 +11,9 @@ import { KumbaraIcon } from "./Kumbara";
  * Kumbara'nın para deliğine düşer, bakiye ve kazanılan çip sayarak artar.
  * Ödül cüzdana eklendikten sonra gösterilir (taban = şimdiki bakiye − ödül).
  */
+/** Bu olay gelince ödül sayımı anında biter (oyun anı görüntüsü alınmadan önce). */
+export const WIN_COUNT_FINISH = "winkumbara-finish";
+
 export function WinKumbara({ prize, from, sound, vibration }: { prize: number; from?: string; sound?: boolean; vibration?: boolean }) {
   const base = useRef(Math.max(0, wallet.snapshot.balance - prize)).current;
   const [shown, setShown] = useState(0);
@@ -26,7 +29,10 @@ export function WinKumbara({ prize, from, sound, vibration }: { prize: number; f
       if (k < 1) raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
-    return () => cancelAnimationFrame(raf);
+    // Oyun anı paylaşılırken sayım hemen bitirilir: resimde ara değer (59.881 gibi) değil tam ödül görünsün
+    const finish = () => { cancelAnimationFrame(raf); setShown(prize); };
+    window.addEventListener(WIN_COUNT_FINISH, finish);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener(WIN_COUNT_FINISH, finish); };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div className="win-kumbara">
