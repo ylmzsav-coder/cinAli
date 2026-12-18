@@ -400,6 +400,30 @@ function knows(vocab: DictWord[], w: string): boolean {
 }
 
 /**
+ * TAŞ DİZ önceliği (kullanıcının isteği, Aralık 2026): per yapması zor harfler (İ, L, O, Ö) önce,
+ * sonra A ve E. Yalnızca ıstakada gerçekten bulunan harfler sayılır (jokerle yazılan harf sayılmaz).
+ * Kelimenin önceliği: zor harf başına 10, A/E başına 1.
+ */
+export const ARRANGE_HARD = ["İ", "L", "O", "Ö"];
+export const ARRANGE_NEXT = ["A", "E"];
+export function hardLettersFirst(rack: Tile[]): (w: DictWord) => number {
+  const have = new Map<string, number>();
+  for (const t of rack) if (t.letter !== null) have.set(t.letter, (have.get(t.letter) ?? 0) + 1);
+  return (w) => {
+    const seen = new Map<string, number>();
+    let p = 0;
+    for (const ch of w.word) {
+      const n = (seen.get(ch) ?? 0) + 1;
+      seen.set(ch, n);
+      if (n > (have.get(ch) ?? 0)) continue;
+      if (ARRANGE_HARD.includes(ch)) p += 10;
+      else if (ARRANGE_NEXT.includes(ch)) p += 1;
+    }
+    return p;
+  };
+}
+
+/**
  * Otomatik per: ıstakadaki taşlarla kurulabilecek, birbiriyle çakışmayan ve
  * toplam değeri en yüksek kelime setini bulur (tüm sözlük). Eşit değerde daha
  * çok taş kullanan tercih edilir. Kelimeler ve joker harfleri döner.
@@ -410,10 +434,13 @@ export function bestArrangement(
   maxWords = 5,
   /** Kelime uzunluğu sınırı (ör. Çayhane TAŞ DİZ: 3–5 harf) */
   lens: { min?: number; max?: number } = {},
+  /** Öncelik puanı (ör. zor harfli kelimeler önce): toplam önceliği yüksek set seçilir, eşitse değer */
+  prefer?: (w: DictWord) => number,
 ): { word: string; spec: WordSpec }[] {
+  const score = (w: DictWord) => (prefer ? prefer(w) * 1000 : 0) + w.value;
   const list = candidateWords(dict.entries, rack)
     .filter((w) => w.len >= (lens.min ?? 0) && w.len <= (lens.max ?? Infinity))
-    .sort((a, b) => b.value - a.value || b.len - a.len)
+    .sort((a, b) => score(b) - score(a) || b.len - a.len)
     .slice(0, 400);
   const pool = poolOf(rack);
   let best: { words: DictWord[]; value: number; used: number } = { words: [], value: 0, used: 0 };
@@ -431,7 +458,7 @@ export function bestArrangement(
       const next = counts.slice();
       for (let k = 0; k < next.length; k++) next[k] = Math.max(0, next[k] - w.counts[k]);
       chosen.push(w);
-      rec(i + 1, next, jokers - need, used + w.len, value + w.value);
+      rec(i + 1, next, jokers - need, used + w.len, value + score(w));
       chosen.pop();
       if (budget < 0) return;
     }

@@ -7,7 +7,7 @@ import { VoiceButton } from "./Voice";
 import { TeaGlass } from "./GiftIcon";
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
 import { CartIcon } from "./CartIcon";
-import { BOT_PROFILES, BotLevel, bestArrangement, botStep } from "../game/bot";
+import { BOT_PROFILES, BotLevel, bestArrangement, botStep, hardLettersFirst } from "../game/bot";
 import { Dictionary } from "../game/dictionary";
 import { duelHasMove, duelBotStep, duelCanExtend, duelNeedOf, duelEndTurn, duelExtend, duelOpen, duelPass, duelDraw, duelDiscard, duelAutoMove, duelTake } from "../game/duel";
 import { openNeedOf,
@@ -903,8 +903,10 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const ARRANGE_LEN = 3;
   /** TAŞ DİZ olan masalar: Çayhane 25/50/100 (100 kullanıcının isteğiyle eklendi), Çarli (100/250/500) ve Fifty Cent (100/500/5000), arkadaş odaları dahil; ayrıca Pratik (çipsiz) masa */
   const ARRANGE_TABLES = /^(caylak(ozel)?(25|50)?|carli(ozel)?\d*|ozel2[ub]?(ozel)?)$/;
-  /** En çok per sayısı: bütün masalarda 3 (9 taş), Word 101 Masa 1 dahil */
-  const ARRANGE_MAX_WORDS = 3;
+  /** En çok per sayısı: Word 101'de ve Pratik masada 3 (9 taş); Çayhane, Çarli ve Fifty Cent'te 2 (6 taş) ve
+   *  önce per yapması zor harfli kelimeler (İ, L, O, Ö), sonra A/E'li kelimeler (kullanıcının isteği, Aralık 2026) */
+  const hardFirst = !duel && ARRANGE_TABLES.test(tableId ?? "");
+  const ARRANGE_MAX_WORDS = hardFirst ? 2 : 3;
   const arrangeKey = `wordokey.arranged:${tableId ?? "off"}:${state.seed}:${state.handNo}`;
   const [arranged, setArranged] = useState(false);
   useEffect(() => {
@@ -918,7 +920,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     const min = state.minWord ?? 2;
     // TAŞ DİZ yalnızca 3 harfli kelimeleri dizer
     // Bütün taşlar dizilmesin: Word 101 Masa 1'de en çok 4 per (12 taş), Çayhane'de en çok 3 per (9 taş)
-    const res = bestArrangement(dict, me.rack, ARRANGE_MAX_WORDS, { min: ARRANGE_LEN, max: ARRANGE_LEN }).filter((r) => [...r.word].length >= min);
+    const res = bestArrangement(dict, me.rack, ARRANGE_MAX_WORDS, { min: ARRANGE_LEN, max: ARRANGE_LEN }, hardFirst ? hardLettersFirst(me.rack) : undefined).filter((r) => [...r.word].length >= min);
     if (!res.length) {
       setMessage({ text: t("autoNone"), error: true });
       return;
