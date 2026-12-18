@@ -441,7 +441,9 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
     }
   };
 
-  // "Özel" düğmesinin yerinde "Kart paylaş" (eski Özel paylaşımlar akışta yine görünür)
+  // "Özel" düğmesinin yerinde "Kart paylaş" (eski Özel paylaşımlar akışta yine görünür).
+  // Kullanıcının isteğiyle "Düello çağrısı" ve "Oyun anı" düğmeleri kaldırıldı; eski paylaşımlar yine görünür,
+  // oyun anı oyun sonundaki "Akışta paylaş" düğmesiyle paylaşılır.
   const tab = (k: PostKind) => (
     <button key={k} type="button" role="tab" aria-selected={kind === k} className={kind === k ? "primary" : ""} onClick={() => setKind(k)}>
       {KIND_ICON[k]} {t(k === "text" ? "feedKindText" : k === "duel" ? "feedKindDuel" : k === "personal" ? "feedKindPersonal" : "feedKindMoment")}
@@ -452,8 +454,6 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
       <div className="feed-kinds" role="tablist">
         {tab("text")}
         <button type="button" className="feed-card-btn" disabled={busy} onClick={() => void shareCard()}>🪪 {t("feedShareCard")}</button>
-        {tab("duel")}
-        {tab("moment")}
       </div>
       <textarea value={text} maxLength={MAX_POST_TEXT} rows={4} placeholder={placeholder} aria-label={placeholder}
         onChange={(e) => { setText(e.target.value); setErr(null); }} />

@@ -3118,7 +3118,7 @@ button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: no
 .feed-tier { display: inline-block; border-radius: 6px; padding: 1px 7px; font-weight: 800; font-size: 0.8rem; white-space: nowrap; }
 .feed-offline { margin: 0; text-align: center; }
 .feed-compose { background: #133f2a; border: 1px solid rgba(255,255,255,0.12); border-radius: 14px; padding: 10px; display: grid; gap: 8px; }
-.feed-kinds { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.feed-kinds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
 .feed-kinds button { padding: 6px 4px; font-size: 0.85rem; }
 /* Yazı kutusu geniş: klavye açılıp ekran daralınca da ezilmez (en az ~4 satır) */
 .feed-compose { flex-shrink: 0; }
