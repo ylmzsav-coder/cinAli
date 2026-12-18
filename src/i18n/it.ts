@@ -1087,6 +1087,7 @@ const it: Messages = {
   feedViewsOffline: "I visitatori appariranno qui quando si aprirà il feed online.",
   feedViewsHint: "Nomi e foto sono nascosti; tocca 👁️ per vederne uno per {n} fiches. Tocca una persona svelata per aprire il suo feed.",
   feedShareMoment: "Condividi",
+  feedSeeProfile: "Vedi profilo",
   feedMomentShared: "Condiviso",
   feedLike: "Mi piace",
   feedComment: "Commenta",

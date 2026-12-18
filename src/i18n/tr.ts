@@ -1094,6 +1094,7 @@ const tr = {
   feedViewsOffline: "Profiline bakanlar çevrimiçi akış açılınca burada görünür.",
   feedViewsHint: "Bakanların adı ve fotoğrafı gizlidir; 👁️ düğmesiyle {n} çip karşılığında görebilirsin. Açılan kişiye dokununca akış sayfasına gidersin.",
   feedShareMoment: "Akışta paylaş",
+  feedSeeProfile: "Akış profilini gör",
   feedMomentShared: "Akışta paylaşıldı",
   feedLike: "Beğen",
   feedComment: "Yorum",

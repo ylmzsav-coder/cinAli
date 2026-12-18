@@ -1087,6 +1087,7 @@ const en: Messages = {
   feedViewsOffline: "Profile viewers will appear here once the online feed opens.",
   feedViewsHint: "Viewers' names and photos are hidden; tap 👁️ to see one for {n} chips. Tap a revealed person to open their feed.",
   feedShareMoment: "Share to feed",
+  feedSeeProfile: "See feed profile",
   feedMomentShared: "Shared to feed",
   feedLike: "Like",
   feedComment: "Comment",

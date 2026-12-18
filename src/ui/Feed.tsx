@@ -660,6 +660,11 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
       const page = await api.list(scope, before);
       setPosts((cur) => (before && cur ? [...cur, ...page.list] : page.list));
       setMore({ more: page.more, next: page.next });
+      // Masadan açılan oyuncu sayfası: eksik bilgiler (fotoğraf, oyun sayısı) son paylaşımından tamamlanır
+      if (!before && scope.kind === "player") {
+        const fresh = page.list.find((x) => x.author.uid === scope.uid)?.author;
+        if (fresh) setView((v) => (v.tab === "player" && v.a.uid === fresh.uid ? { ...v, a: { ...v.a, ...fresh } } : v));
+      }
       if (!before) {
         setFollowers(page.followers != null ? { followers: page.followers, following: page.following ?? 0 } : undefined);
         setIFollow(page.iFollow);

@@ -1087,6 +1087,7 @@ const de: Messages = {
   feedViewsOffline: "Profilbesucher erscheinen hier, sobald der Online-Feed startet.",
   feedViewsHint: "Namen und Fotos der Besucher sind verborgen; mit 👁️ siehst du sie für {n} Chips. Tippe auf eine Person, um ihren Feed zu öffnen.",
   feedShareMoment: "Im Feed teilen",
+  feedSeeProfile: "Feed-Profil ansehen",
   feedMomentShared: "Im Feed geteilt",
   feedLike: "Gefällt mir",
   feedComment: "Kommentar",

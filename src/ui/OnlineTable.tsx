@@ -1,6 +1,6 @@
 import { addDoc, collection, doc, limit, onSnapshot, orderBy, query, serverTimestamp, where } from "firebase/firestore";
 import { EmptySeat, InviteSeat, TableLobby, WAIT_SECONDS, shareInvite } from "./Lobby";
-import { type FriendStatus, type TableInvite, acceptInvite, declineInvite, friendsStatus, inviteFriend, sendFriendRequest, blockPlayer, blockedList, unblockPlayer } from "../online/social";
+import { type FriendStatus, type TableInvite, acceptInvite, declineInvite, friendsStatus, inviteFriend, blockPlayer, blockedList, unblockPlayer } from "../online/social";
 import { Avatar } from "./Profile";
 import { sendGiftTo, tableGifts } from "../online/gifts";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -302,10 +302,11 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
         if (!u) return [];
         return (await tableGifts(tableId, u)).gifts;
       },
-      addFriend: async (seat) => {
-        const u = uidAt(seat);
-        if (!u) throw new Error("userNotFound");
-        return (await sendFriendRequest(u)).status;
+      feedAuthor: (seat) => {
+        const s = doc_.seats[(seat + rack.seat) % doc_.seats.length];
+        if (!s?.uid || s.bot) return null;
+        // Fotoğraf, oyun sayısı ve en çok oynadığı oyun Akış'taki paylaşımlarından tamamlanır
+        return { uid: s.uid, name: s.name, photo: null, rate: s.rate ?? 0, played: 0, won: 0, favorite: null };
       },
       isBlocked: (seat) => blocked.has(uidAt(seat) ?? ""),
       toggleBlock: async (seat) => {

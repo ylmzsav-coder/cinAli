@@ -511,7 +511,7 @@ function GamesBar({ s }: { s: PlayerStats }) {
 }
 
 /** Masadaki bir oyuncunun bu oyundaki istatistikleri. */
-export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, rate, chipsWon, loadGifts, actions }: { state: GameState; seat: number; onClose: () => void; onAddFriend?: () => void; onGift?: () => void; rate?: number | null; chipsWon?: number | null; loadGifts?: () => Promise<{ giftId: string; count: number }[]>; actions?: { key: string; label: string; danger?: boolean; onClick: () => void }[] }) {
+export function SeatStatsModal({ state, seat, onClose, onFeed, onGift, rate, chipsWon, loadGifts, actions }: { state: GameState; seat: number; onClose: () => void; onFeed?: () => void; onGift?: () => void; rate?: number | null; chipsWon?: number | null; loadGifts?: () => Promise<{ giftId: string; count: number }[]>; actions?: { key: string; label: string; danger?: boolean; onClick: () => void }[] }) {
   if (seat === 0) return <MyStatsModal name={state.players[0].name} onClose={onClose} standalone />;
   const p = state.players[seat];
   const sums = totals(state);
@@ -550,8 +550,9 @@ export function SeatStatsModal({ state, seat, onClose, onAddFriend, onGift, rate
         {onGift && (
           <button type="button" className="gift-btn add-friend-btn" onClick={() => { onClose(); onGift(); }}>🎁 {t("giftSendShort")}</button>
         )}
-        {onAddFriend && (
-          <button type="button" className="primary add-friend-btn" onClick={() => { onAddFriend(); onClose(); }}>👥 {t("addFriend")}</button>
+        {/* "Arkadaş ekle" yerine: oyuncunun Akış profili; takip isteği oradan gönderilir */}
+        {onFeed && (
+          <button type="button" className="primary add-friend-btn" onClick={() => { onClose(); onFeed(); }}>📰 {t("feedSeeProfile")}</button>
         )}
         {/* Oyuncu işlemleri (adına ya da avatarına dokununca açılan kartta) */}
         {actions && actions.length > 0 && (

@@ -61,7 +61,8 @@ import { wallet } from "../economy/wallet";
 import { Slots, arrangeWords, groupsOf, initialSlots, moveGroup, moveTile, syncSlots } from "./rack";
 import { TopHatIcon } from "./TopHat";
 import { dealStyle, useDealAnimation } from "./deal";
-import { momentShareError, shareMomentNow } from "./Feed";
+import { FeedModal, momentShareError, shareMomentNow } from "./Feed";
+import type { FeedAuthor } from "../feed";
 import { captureElement } from "../feed";
 
 const ME = 0;
@@ -131,8 +132,8 @@ export interface PlayerMenu {
   isMuted(seat: number): boolean;
   toggleMute(seat: number): void;
   report(seat: number): Promise<unknown>;
-  /** Masadaki oyuncuya arkadaşlık isteği gönder. */
-  addFriend?(seat: number): Promise<"sent" | "friends">;
+  /** Masadaki oyuncunun Akış profili (oradan takip isteği gönderilir); yoksa null. */
+  feedAuthor?(seat: number): FeedAuthor | null;
   /** Masadaki oyuncuya hediye gönder. */
   sendGift?(seat: number, giftId: string): Promise<unknown>;
   /** Oyuncu engelli mi / engelle-kaldır. */
@@ -309,13 +310,8 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     setTimeout(() => setLocalChat((prev) => [...prev.slice(-20), { seat, kind: "msg", id: "thanks", at: Date.now() }]), 1500);
   };
 
-  /** Masadaki oyuncuya arkadaşlık isteği. */
-  const addFriendAt = (seat: number) => {
-    playerMenu?.addFriend?.(seat).then(
-      (r) => setMessage({ text: r === "friends" ? t("friendAdded") : t("friendRequestSent") }),
-      (e) => setMessage({ text: errorText(e), error: true }),
-    );
-  };
+  /** Oyuncu kartından açılan Akış profili (kullanıcının isteği: "Arkadaş ekle" yerine; takip isteği oradan) */
+  const [feedPlayer, setFeedPlayer] = useState<FeedAuthor | null>(null);
   /** Profil kartı açık olan koltuk. */
   const [profileSeat, setProfileSeat] = useState<number | null>(null);
   const [localChat, setLocalChat] = useState<ChatEvent[]>([]);
@@ -1247,9 +1243,10 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           )}
         </div>
       </header>
+      {feedPlayer && <FeedModal player={feedPlayer} start="all" onClose={() => setFeedPlayer(null)} />}
       {profileSeat !== null && (
         <SeatStatsModal loadGifts={playerMenu?.loadGifts && playerMenu.available(profileSeat) ? () => playerMenu.loadGifts!(profileSeat) : undefined} state={state} seat={profileSeat} rate={rates[profileSeat]} chipsWon={chipsTotals[profileSeat]} onClose={() => setProfileSeat(null)}
-          onAddFriend={playerMenu?.addFriend && playerMenu.available(profileSeat) ? () => addFriendAt(profileSeat) : undefined}
+          onFeed={(() => { const a = playerMenu?.available(profileSeat) ? playerMenu.feedAuthor?.(profileSeat) : null; return a ? () => setFeedPlayer(a) : undefined; })()}
           onGift={canGift(profileSeat) ? () => setGiftSeat(profileSeat) : undefined}
           actions={playerMenu && playerMenu.available(profileSeat) ? (() => {
             const i = profileSeat;
