@@ -214,6 +214,12 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const [selected, setSelected] = useState<number[]>([]);
   const [jokerPick, setJokerPick] = useState<Record<number, Letter[]>>({});
   const [message, setMessage] = useState<{ text: string; error?: boolean } | null>(null);
+  // Masanın üstündeki mesaj birkaç saniye sonra kendiliğinden kalkar (kelimelerin üstünü kapatmasın)
+  useEffect(() => {
+    if (!message) return;
+    const id = setTimeout(() => setMessage((m) => (m === message ? null : m)), message.error ? 4500 : 3500);
+    return () => clearTimeout(id);
+  }, [message]);
   // Deste bitip yerdeki taşlar yeniden deste olunca kısa bir uyarı
   const reshuffles = state.reshuffles ?? 0;
   const reshufflesRef = useRef(reshuffles);
@@ -1297,7 +1303,12 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         </aside>
 
         <main className="felt">
-          <div className={`hint ${message?.error ? "error" : ""}${!message && duelDeckOut && canPlay ? " wrap" : ""}`} role="status">{message?.text ?? hint}</div>
+          {/* Kullanıcının isteğiyle masanın üstündeki sürekli yönerge satırı ("Sıra sizde…") kaldırıldı: yer açılan
+              kelimeler o alanı da kullanır. Yalnızca uyarı ve bilgi mesajları masanın üstünde kısa süre belirir
+              (Word 101'de deste bitince yapılacak hamle notu da). */}
+          {(message || (duelDeckOut && canPlay)) && (
+            <div className={`hint felt-toast ${message?.error ? "error" : ""}${!message && duelDeckOut && canPlay ? " wrap" : ""}`} role="status">{message?.text ?? hint}</div>
+          )}
           <section className="table" aria-label={t("tableAria")}>
             {state.table.length === 0 && <div className="empty">{t("noWordsYet")}</div>}
             {state.table.map((w) => {

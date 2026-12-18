@@ -3383,3 +3383,14 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 @media (max-height: 370px) { .hub-left > .hub-leaders .hub-feed-row .leader-btn { min-height: 44px; font-size: 0.92rem; } }
 @media (max-height: 345px), (max-width: 700px) { .hub-left > .hub-leaders .hub-feed-row .leader-btn { min-height: 40px; font-size: 0.88rem; } }
 .web-push-btn { flex: none; min-height: 0; padding: 6px 14px; } /* Ayarlar: tarayıcı bildirim izni */
+/* Masanın üstündeki yönerge satırı kaldırıldı (kullanıcının isteği): mesajlar masanın üstünde kısa süreli belirir,
+   yer kaplamaz; kelimeler masanın tamamını kullanır */
+.okey .felt { position: relative; }
+.okey .felt > .felt-toast {
+  position: absolute; top: 6px; left: 50%; transform: translateX(-50%); z-index: 6; max-width: calc(100% - 20px);
+  white-space: normal; overflow: visible; text-overflow: clip; pointer-events: none; text-align: center;
+  background: rgba(8, 40, 24, 0.94); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.18);
+  animation: felt-toast-in 0.18s ease-out;
+}
+.okey .felt > .felt-toast.error { background: rgba(200, 60, 50, 0.96); }
+@keyframes felt-toast-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
