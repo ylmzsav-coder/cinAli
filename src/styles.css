@@ -3372,3 +3372,5 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 
 /* Resim ekle / Video ekle: satırı ikiye bölüp kaplar (Yazıyor / Kart paylaş gibi); karakter sayacı kaldırıldı */
 .feed-compose-bar > button:not(.primary) { flex: 1 1 0; justify-content: center; padding: 6px 4px; font-size: 0.85rem; }
+/* Akış: Paylaş düğmesi mavi (kullanıcının isteği) */
+.feed-compose-bar > button.primary.feed-share-btn { background: linear-gradient(#64b5f6, #1e88e5); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,0.35); border: 0; }
