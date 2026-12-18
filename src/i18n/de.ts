@@ -583,6 +583,8 @@ const de: Messages = {
   asyncWaitingNote: "Einladung gesendet. Dein Freund kann innerhalb von 3 Tagen annehmen; verfolge das Spiel unter Mein Profil → Aktive Spiele.",
   asyncToMenu: "Zum Menü (Einladung bleibt offen)",
   asyncGamesBtn: "⏳ Aktive Spiele",
+  feedGamesDone: "🏁 Beendete Spiele",
+  feedGamesOffline: "Deine Spiele erscheinen hier, sobald das Online-Spiel startet.",
   asyncGamesTitle: "Aktive Spiele",
   asyncTabActive: "Aktiv",
   asyncTabDone: "Beendet",

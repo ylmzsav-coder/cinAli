@@ -3130,7 +3130,7 @@ button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: no
 .feed-kinds button { padding: 6px 4px; font-size: 0.85rem; }
 /* Yazı kutusu geniş: klavye açılıp ekran daralınca da ezilmez (en az ~4 satır) */
 .feed-compose { flex-shrink: 0; }
-.feed-compose textarea { min-height: 7.5em; line-height: 1.35; width: 100%; box-sizing: border-box; resize: vertical; border-radius: 10px; padding: 10px; font: inherit; border: 1px solid rgba(255,255,255,0.25); background: #fffdf5; color: #1b1b1b; }
+.feed-compose textarea { min-height: 4.8em; line-height: 1.35; width: 100%; box-sizing: border-box; resize: vertical; border-radius: 10px; padding: 10px; font: inherit; border: 1px solid rgba(255,255,255,0.25); background: #fffdf5; color: #1b1b1b; }
 .feed-compose-bar { display: flex; align-items: center; gap: 8px; }
 .feed-compose-bar .feed-count { margin-left: auto; }
 /* Profilini paylaş: Paylaş'ın altında, soldan sağa tam genişlik (mavi; oyuna davet) */
@@ -3292,7 +3292,9 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 /* Profiline bakanlar: kartta düğme; listede gizli kişiler bulanık ve "?", 👁️ ile çiple açılır */
 /* Renk: ana menüdeki Pratik (çipsiz) masa düğmesiyle aynı yeşil */
 /* Profiline bakanlar: profil kartının zemin rengi; yazı üstteki satırlarla aynı boy ve kalınlıkta (kullanıcının isteğiyle) */
-.feed-views-btn, .feed-share-profile { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 0; padding: 6px 10px; font: inherit; font-size: 0.9rem; font-weight: 400; background: #133f2a; color: inherit; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; text-shadow: none; box-shadow: none; }
+.feed-views-btn, .feed-share-profile, .feed-games-btn { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; margin: 0; padding: 6px 10px; font: inherit; font-size: 0.9rem; font-weight: 400; background: #133f2a; color: inherit; border: 1px solid rgba(255,255,255,0.18); border-radius: 10px; text-shadow: none; box-shadow: none; }
+.feed-games-row { display: flex; gap: 8px; }
+.feed-games-row > button { flex: 1 1 0; min-width: 0; }
 .feed-views-btn b, .feed-share-profile b { background: rgba(255,255,255,0.12); border-radius: 999px; padding: 0 8px; }
 .feed-views-total { margin-top: 2px; }
 .feed-views-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 4px; }

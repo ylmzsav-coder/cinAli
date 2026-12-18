@@ -19,6 +19,7 @@ import { rateTier } from "../economy/tables";
 import { loadSettings } from "../storage";
 import { Avatar, checkPhoto, loadPhoto } from "./Profile";
 import { GameRequestModal, type OnGame } from "./Friends";
+import { AsyncGamesModal } from "./AsyncGames";
 import { CLOUD, currentUser } from "../online/cloud";
 import { setPortraitPage } from "../display";
 import { VideoTrim } from "./VideoTrim";
@@ -46,6 +47,8 @@ interface Ctx {
   drop: (id: string) => void;
   /** Paylaşım yapıldı: ses, "Paylaşıldı" bildirimi, akış yenilenir ve yeni paylaşıma kaydırılır. */
   posted: () => void;
+  /** Profilim → Aktif / Biten oyunlarım */
+  games: (tab: "active" | "done") => void;
 }
 
 const KIND_ICON: Record<PostKind, string> = { text: "✍️", duel: "⚔️", moment: "🏆", personal: "💬" };
@@ -284,6 +287,11 @@ function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; fol
         👁️ {t("feedViews")} <b>{views !== undefined ? formatNumber(views) : CLOUD ? "–" : "0"}</b>
       </button>
       <button type="button" className="feed-share-profile" onClick={() => void shareMyProfile(me, followers, ctx.note)}>🔗 {t("feedShareProfile")}</button>
+      {/* Profilini paylaş'ın altında yan yana: Aktif oyunlarım ve Biten oyunlarım (kullanıcının isteği) */}
+      <div className="feed-games-row">
+        <button type="button" className="feed-games-btn feed-games-active" onClick={() => ctx.games("active")}>{t("asyncGamesBtn")}</button>
+        <button type="button" className="feed-games-btn feed-games-done" onClick={() => ctx.games("done")}>{t("feedGamesDone")}</button>
+      </div>
       {viewsOpen && <ViewsSheet ctx={ctx} onClose={() => setViewsOpen(false)} />}
     </div>
   );
@@ -422,7 +430,7 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
   // (istenirse resim ya da video eklenir). Eski kart ve özel paylaşımlar akışta yine görünür.
   return (
     <div className="feed-compose">
-      <textarea value={text} maxLength={MAX_POST_TEXT} rows={4} placeholder={placeholder} aria-label={placeholder}
+      <textarea value={text} maxLength={MAX_POST_TEXT} rows={3} placeholder={placeholder} aria-label={placeholder}
         onChange={(e) => { setText(e.target.value); setErr(null); }} />
       {image && (
         <div className="feed-compose-img">
@@ -594,7 +602,8 @@ export const momentShareError = failText;
  * Akış penceresi. start: açılış sekmesi (ana ekrandan Genel akış, profilden Paylaşımlarım).
  * draft: oyun sonundan gelen ekran görüntüsü (oyun anı).
  */
-export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { onClose: () => void; draft?: { kind: PostKind; image?: string } | null; onGame?: OnGame; start?: "all" | "mine"; player?: FeedAuthor }) {
+export function FeedModal({ onClose, draft, onGame, onAsyncGame, start = "mine", player }: { onClose: () => void; draft?: { kind: PostKind; image?: string } | null; onGame?: OnGame; onAsyncGame?: (tableId: string) => void; start?: "all" | "mine"; player?: FeedAuthor }) {
+  const [games, setGames] = useState<"active" | "done" | null>(null);
   // player: bildirimden gelince doğrudan o oyuncunun sayfası açılır
   const [view, setView] = useState<View>(player ? { tab: "player", a: player, back: "all" } : { tab: start });
   // Akış dikey açılır; kapanınca oyun yeniden yatay
@@ -680,6 +689,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
       setPick(a);
     },
     follows: (who, kind) => setFollow({ who, kind }),
+    games: (tab) => (CLOUD && onAsyncGame ? setGames(tab) : setNote(t("feedGamesOffline"))),
     open: (a) => {
       if (mine(a)) return setView({ tab: "mine" });
       setView({ tab: "player", a, back: view.tab === "player" ? view.back : view.tab });
@@ -748,6 +758,10 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
           </div>
         )}
       </div>
+      {games && onAsyncGame && (
+        <AsyncGamesModal start={games} onClose={() => setGames(null)} onOpen={(id) => { onClose(); onAsyncGame(id); }}
+          onRematch={onGame && ((uid, nm, g) => { onClose(); onGame({ uid, name: nm, online: false, tableStatus: null }, g, true); })} />
+      )}
       {follow && <FollowSheet who={follow.who} kind={follow.kind} ctx={ctx} onClose={() => setFollow(null)} />}
       {pick && onGame && (
         <GameRequestModal name={pick.name} className="feed-req-bg" onClose={() => setPick(null)}

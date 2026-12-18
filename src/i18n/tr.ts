@@ -587,6 +587,8 @@ const tr = {
   asyncWaitingNote: "Davet gönderildi. Arkadaşın 3 gün içinde kabul edebilir; oyunu Profilim → Aktif oyunlarım'dan takip edebilirsin.",
   asyncToMenu: "Menüye dön (davet bekler)",
   asyncGamesBtn: "⏳ Aktif oyunlarım",
+  feedGamesDone: "🏁 Biten oyunlarım",
+  feedGamesOffline: "Oyunların çevrimiçi oyun açılınca burada görünür.",
   asyncGamesTitle: "Aktif oyunlarım",
   asyncTabActive: "Aktif",
   asyncTabDone: "Bitenler",

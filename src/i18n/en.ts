@@ -583,6 +583,8 @@ const en: Messages = {
   asyncWaitingNote: "Invite sent. Your friend can accept within 3 days; follow the game in My profile → Active games.",
   asyncToMenu: "Back to menu (invite stays open)",
   asyncGamesBtn: "⏳ Active games",
+  feedGamesDone: "🏁 Finished games",
+  feedGamesOffline: "Your games will appear here once online play opens.",
   asyncGamesTitle: "Active games",
   asyncTabActive: "Active",
   asyncTabDone: "Finished",

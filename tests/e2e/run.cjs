@@ -442,6 +442,13 @@ for (const tb of TABLES) {
       check("Profiline bakanlar ve altında Profilini paylaş kart genişliğinde; kart resmi oluşur (1080×1460 PNG) ve bilgi notu çıkar", (await sp.count()) === 1 && full && !!png && png.readUInt32BE(16) === 1080 && png.readUInt32BE(20) === 1460 && noted === 1, d ? d.suggestedFilename() : "indirme yok");
       if (noted) await p.locator(".feed-note button.primary").tap();
       await W(p, 200);
+      // Profilini paylaş'ın altında yan yana Aktif oyunlarım ve Biten oyunlarım (çevrimdışı: bilgi notu)
+      const gr = await p.evaluate(() => { const a = document.querySelector(".feed-games-active")?.getBoundingClientRect(), d = document.querySelector(".feed-games-done")?.getBoundingClientRect(), s = document.querySelector(".feed-share-profile")?.getBoundingClientRect(); return !!a && !!d && !!s && Math.abs(a.top - d.top) < 2 && a.top >= s.bottom && d.left > a.right; });
+      await p.locator(".feed-games-done").tap();
+      await p.locator(".feed-note").waitFor({ timeout: 3000 }).catch(() => {});
+      check("Profilini paylaş'ın altında yan yana Aktif oyunlarım ve Biten oyunlarım; çevrimdışı bilgi notu çıkar", gr && /Aktif oyunlarım/.test(await p.locator(".feed-games-active").innerText()) && /Biten oyunlarım/.test(await p.locator(".feed-games-done").innerText()) && /çevrimiçi oyun açılınca/.test(await p.locator(".feed-note").innerText()));
+      if (await p.locator(".feed-note").count()) await p.locator(".feed-note button.primary").tap();
+      await W(p, 200);
     }
     check("çevrimdışıyken de Takipçiler / Takip görünür (0 / 0)", /^0\s*Takipçiler\s*0\s*Takip$/.test((await p.locator(".feed-followers").innerText()).trim()));
     await p.locator(".feed-follow-followers").tap();

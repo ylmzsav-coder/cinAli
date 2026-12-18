@@ -583,6 +583,8 @@ const it: Messages = {
   asyncWaitingNote: "Invito inviato. Il tuo amico può accettare entro 3 giorni; segui la partita in Il mio profilo → Partite attive.",
   asyncToMenu: "Torna al menu (l'invito resta aperto)",
   asyncGamesBtn: "⏳ Partite attive",
+  feedGamesDone: "🏁 Partite finite",
+  feedGamesOffline: "Le tue partite appariranno qui quando il gioco online sarà attivo.",
   asyncGamesTitle: "Partite attive",
   asyncTabActive: "Attive",
   asyncTabDone: "Finite",

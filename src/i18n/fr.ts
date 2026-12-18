@@ -583,6 +583,8 @@ const fr: Messages = {
   asyncWaitingNote: "Invitation envoyée. Ton ami peut accepter sous 3 jours ; suis la partie dans Mon profil → Parties actives.",
   asyncToMenu: "Retour au menu (l'invitation reste ouverte)",
   asyncGamesBtn: "⏳ Parties actives",
+  feedGamesDone: "🏁 Parties terminées",
+  feedGamesOffline: "Tes parties apparaîtront ici dès l'ouverture du jeu en ligne.",
   asyncGamesTitle: "Parties actives",
   asyncTabActive: "En cours",
   asyncTabDone: "Terminées",

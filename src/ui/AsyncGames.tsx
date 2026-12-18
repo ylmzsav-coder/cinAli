@@ -10,8 +10,8 @@ import { shortLeft } from "./timeLeft";
  * Profilim → Aktif oyunlarım: arkadaşla bekleyen oyunlar (hamle 36 saat).
  * "Sıra sende" olanlar üstte; dokununca masaya dönülür. Kabul edilmemiş davetten vazgeçilebilir.
  */
-export function AsyncGamesModal({ onClose, onOpen, onRematch }: { onClose: () => void; onOpen: (tableId: string) => void; onRematch?: (uid: string, name: string, game: GameRequestGame) => void }) {
-  const [tab, setTab] = useState<"active" | "done">("active");
+export function AsyncGamesModal({ onClose, onOpen, onRematch, start = "active" }: { start?: "active" | "done"; onClose: () => void; onOpen: (tableId: string) => void; onRematch?: (uid: string, name: string, game: GameRequestGame) => void }) {
+  const [tab, setTab] = useState<"active" | "done">(start);
   const [list, setList] = useState<AsyncGame[] | null>(null);
   const [done, setDone] = useState<AsyncDone[]>([]);
   const [max, setMax] = useState(10);
