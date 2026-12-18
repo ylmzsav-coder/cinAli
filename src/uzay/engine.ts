@@ -3,7 +3,8 @@
  *
  * - 14 figür: 8 gezegen (MERCURY, VENUS, WORLD, MARS, JUPITER, SATURN, URANUS, NEPTUNE),
  *   3 gök cismi (SUN, MOON, STAR) ve 3 uzay figürü (ASTRONAUT, ALIEN, SHUTTLE).
- * - Taşlar: 14 figürün her birinden COPIES taş ve 2 joker (yıldırım ⚡; iç adı "bulb"): 114 taş.
+ * - Taşlar: 14 figürün her birinden COPIES taş ve 2 joker (yıldırım ⚡; iç adı "bulb"): 100 taş
+ *   (kullanıcının isteğiyle figür başına 8 → 7, Aralık 2026).
  *   Joker eksik olan herhangi bir figürün yerine geçer.
  * - Per sayısı 14'tür. Herkese 14 taş dağıtılır (okeydeki gibi). İlk başlayan da önce desteden
  *   taş çeker, sonra atar. Dağıtılan elde en çok DEAL_DISTINCT farklı taş olur (eller tekrar içerir).
@@ -34,7 +35,7 @@ export const SYM_NAME_TR: Partial<Record<Sym, string>> = { sun: "GÜNEŞ", moon:
 export const symName = (s: Sym, lang: string) => (lang === "tr" && SYM_NAME_TR[s]) || SYM_NAME[s];
 
 /** Her figürden kaç taş. */
-export let COPIES = 8;
+export let COPIES = 7;
 /** Joker (yıldırım) sayısı. */
 export const JOKERS = 2;
 export const COUNT: Record<Sym, number> = Object.fromEntries(SYMBOLS.map((s) => [s, s === JOKER ? JOKERS : COPIES])) as Record<Sym, number>;
@@ -45,7 +46,7 @@ export function _tune(copies: number, deal: number) { COPIES = copies; DEAL_DIST
 export const SETS = [...PLANETS, ...SKY, ...CREW] as const;
 export const HAND = 14;
 export const TARGET = SETS.length; // 14 per
-export const VERSION = 6;
+export const VERSION = 7;
 
 export type UTile = CTile<Sym>;
 export type UState = CState<Sym>;
