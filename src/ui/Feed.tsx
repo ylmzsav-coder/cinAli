@@ -260,7 +260,8 @@ function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; fol
       <div className="feed-me-brand"><BrandLogo /></div>
       {/* Profil sahibinin adı: logonun altında, fotoğrafın üstünde (eski yerinde; kullanıcının isteğiyle geri geldi) */}
       <div className="feed-me-name">{me.name}</div>
-      <div className="feed-me-body">
+      {/* Fotoğrafın alt kenarı Katılma satırının alt çizgisiyle aynı hizada (kullanıcının isteği) */}
+      <div className="feed-me-body is-me">
       <CardPhoto name={me.name} photo={me.photo} rate={me.rate} />
       <div className="feed-me-info">
         <Followers n={followers} onOpen={(k) => ctx.follows(me, k)} />
