@@ -597,7 +597,7 @@ const it: Messages = {
   asyncReason_oppLeft: "L'avversario ha lasciato il tavolo",
   asyncRematch: "🔁 Gioca ancora",
   asyncGamesEmpty: "Nessuna partita a turni. Invia una richiesta di partita dal feed o dalla lista amici e scegli ⏳ Partita a turni.",
-  asyncGamesInfo: "Ogni mossa ha 36 ore; chi non muove in tempo viene sostituito dal computer e perde. Al massimo {n} partite a turni.",
+  asyncGamesInfo: "Ogni mossa ha 36 ore; chi accetta l'invito muove per primo. Se una mossa non viene fatta in tempo, la partita finisce: quel giocatore perde e l'avversario vince il premio. Al massimo {n} partite a turni.",
   asyncMyTurn: "Tocca a te",
   asyncTheirTurn: "Tocca a lui",
   asyncInviteWait: "Invito in attesa",

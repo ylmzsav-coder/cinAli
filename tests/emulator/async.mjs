@@ -1,5 +1,6 @@
 // Emülatöre karşı bekleyen oyun (arkadaşla, hamle 36 saat): canlı masayı bozmaz, davet 3 gün,
-// Aktif oyunlarım listesi, sıra sende sayısı, süre dolunca yerine bilgisayar, en çok 10 oyun.
+// Aktif oyunlarım listesi, sıra sende sayısı, ilk hamleyi daveti kabul eden yapar,
+// 36 saatte hamle yapılmazsa oyun biter (hamle yapmayan kaybeder, rakibi ödülü alır), en çok 10 oyun.
 // npx firebase emulators:exec --project demo-cinali --only auth,firestore,functions "node tests/emulator/async.mjs"
 import { initializeApp } from "firebase/app";
 import { connectAuthEmulator, getAuth, signInAnonymously } from "firebase/auth";
@@ -45,7 +46,7 @@ let t = await tbl();
 const now = Date.now();
 check("B katılınca oyun kendiliğinden başlar", t.status === "playing" && t.async === true);
 check("hamle süresi 36 saat", t.deadline > now + 35.9 * 3600_000 && t.deadline < now + 36.1 * 3600_000, String(t.deadline - now));
-check("sıra bir insanda (turnUid)", t.turnUid === A.uid || t.turnUid === B.uid);
+check("ilk hamleyi daveti kabul eden (B) yapar", t.turnUid === B.uid, t.turnUid === A.uid ? "sıra davet edende" : String(t.turnUid));
 check("B'nin activeTable'ı yazılmaz", !(await raw(`users/${B.uid}`)).activeTable?.stringValue);
 const turn = t.turnUid === A.uid ? A : B, other = turn === A ? B : A;
 const lt = (await turn.call("asyncGames", {})).list[0], lo = (await other.call("asyncGames", {})).list[0];
@@ -61,22 +62,19 @@ t = await tbl();
 check("hamleden sonra sıra rakipte, süre 36 saat", t.turnUid === other.uid && t.deadline > Date.now() + 35.9 * 3600_000, `${t.turnUid === other.uid}`);
 check("erken süre talebi işe yaramaz", (await turn.call("claimTimeout", { tableId: res.tableId })).ok === false);
 
-// 36 saat geçti (deadline geçmişe çekilir): bekleyen oyuncu süreyi talep eder, geç kalanın yerine bilgisayar geçer
+// 36 saat geçti (deadline geçmişe çekilir): bekleyen oyuncu süreyi talep eder, oyun hemen biter
 await fetch(`${BASE}/tables/${res.tableId}?updateMask.fieldPaths=deadline`, { method: "PATCH", headers: owner, body: JSON.stringify({ fields: { deadline: { integerValue: String(Date.now() - 60_000) } } }) });
+const w0 = Number((await raw(`wallets/${turn.uid}`)).balance?.integerValue ?? 0);
 const r = await turn.call("claimTimeout", { tableId: res.tableId });
 t = await tbl(turn);
-const lateSeat = t.seats.find((x) => x.name === other.name);
-check("süre dolunca geç kalanın yerine bilgisayar", r.forfeit === true && lateSeat.bot === true && !lateSeat.uid && !t.uids.includes(other.uid), JSON.stringify(r));
-check("geç kalanın listesinden oyun düşer, kalanınkinde rakip bilgisayar", (await other.call("asyncGames", {})).list.length === 0 && (await turn.call("asyncGames", {})).list[0]?.oppBot === true);
-check("geç kalan kaybetmiş sayılır (oynanan oyun +1)", Number((await raw(`users/${other.uid}`)).gamesPlayed?.integerValue ?? 0) === 1);
+check("süre dolunca oyun biter (bilgisayar geçmez)", r.forfeit === true && t.status === "finished" && t.seats.every((x) => !x.bot) && t.uids.includes(other.uid), JSON.stringify({ r, status: t.status }));
+check("hamle yapmayan kaybeder, rakibi ödülü alır (giriş × 2 = 50)", t.payouts?.[turn.uid] === 50 && t.payouts?.[other.uid] === 0 && Number((await raw(`wallets/${turn.uid}`)).balance?.integerValue ?? 0) === w0 + 50, JSON.stringify(t.payouts));
+check("başarı oranı: geç kalanda oynanan +1 (galibiyet yok), kazananda galibiyet +1", Number((await raw(`users/${other.uid}`)).gamesPlayed?.integerValue ?? 0) === 1 && Number((await raw(`users/${other.uid}`)).gamesWon?.integerValue ?? 0) === 0 && Number((await raw(`users/${turn.uid}`)).gamesWon?.integerValue ?? 0) === 1);
 {
-  const d = (await other.call("asyncGames", {})).done ?? [];
-  check("Bitenler: geç kalanda kaybetti (süre doldu), rakip adı ve hesabı", d.length === 1 && d[0].result === "lost" && d[0].reason === "timeout" && d[0].opponent === turn.name && d[0].oppUid === turn.uid, JSON.stringify(d));
-  check("Bitenler: oyun sürerken kalanın listesi boş", ((await turn.call("asyncGames", {})).done ?? []).length === 0);
-  // Kalan oyuncu bilgisayara karşı oyunu bitirir: Bitenler'e "rakip süresinde oynamadı" ile düşer
-  await turn.call("testRunTimeouts", { tableId: res.tableId });
+  const d = (await other.call("asyncGames", {}));
+  check("Bitenler: geç kalanda kaybetti (süre doldu), aktiflerden düşer", d.list.length === 0 && d.done.length === 1 && d.done[0].result === "lost" && d.done[0].reason === "timeout" && d.done[0].opponent === turn.name && d.done[0].oppUid === turn.uid, JSON.stringify(d.done));
   const e = (await turn.call("asyncGames", {}));
-  check("Bitenler: oyun bitince kalanın listesinde (rakibin süresi doldu), aktiflerden düşer", e.list.length === 0 && e.done.length === 1 && e.done[0].reason === "oppTimeout" && e.done[0].oppUid === other.uid && ["won", "lost", "draw"].includes(e.done[0].result), JSON.stringify(e.done));
+  check("Bitenler: kazananda kazandı (rakibin süresi doldu), aktiflerden düşer", e.list.length === 0 && e.done.length === 1 && e.done[0].result === "won" && e.done[0].reason === "oppTimeout" && e.done[0].oppUid === other.uid, JSON.stringify(e.done));
 }
 check("A'nın canlı masası hâlâ yerinde", (await raw(`users/${A.uid}`)).activeTable?.stringValue === live.tableId);
 

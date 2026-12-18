@@ -27,7 +27,8 @@ export const WAIT_MS = 38_000;
 export const TWO_WAIT_MS = 38_000;
 /**
  * Bekleyen oyun (arkadaşla, iki kişilik): hamle başına 36 saat. Masa sunucuda durur; oyuncu çıkıp
- * başka oyun oynayabilir. Süresinde hamle yapmayanın yerine bilgisayar geçer (oyunu kaybetmiş sayılır).
+ * başka oyun oynayabilir. İlk hamleyi daveti kabul eden yapar. Süresinde hamle yapılmazsa oyun hemen
+ * biter: hamle yapmayan kaybeder, rakibi ödülü alır (kullanıcının isteğiyle, Aralık 2026).
  */
 export const ASYNC_MOVE_MS = 36 * 3600_000;
 /** Bir oyuncunun aynı anda en çok bekleyen oyunu. */
@@ -209,7 +210,8 @@ async function persist(t: Transaction, id: string, table: TableDoc, state: GameS
       if (table.async && seat >= 0) {
         const opp = table.seats.find((_, i) => i !== seat);
         const result: AsyncResult = G.noWinner(state) ? "draw" : outcome ?? ((next.payouts?.[uid] ?? 0) > cfg.entry ? "won" : "lost");
-        recordAsyncDone(t, uid, id, table, seat, result, opp?.was ? (opp.left ? "oppLeft" : "oppTimeout") : null, next.payouts?.[uid] ?? 0);
+        const reason = table.seats[seat].timedOut ? "timeout" : opp?.timedOut ? "oppTimeout" : opp?.was ? (opp.left ? "oppLeft" : "oppTimeout") : null;
+        recordAsyncDone(t, uid, id, table, seat, result, reason, next.payouts?.[uid] ?? 0);
       }
     }
   }
@@ -237,14 +239,19 @@ async function walletsOf(t: Transaction, uids: string[]) {
   return m;
 }
 
-/** Bekleyen masayı botlarla doldurup başlatır. */
-function startGame(table: TableDoc, seed: number): { table: TableDoc; state: GameState } {
+/**
+ * Bekleyen masayı botlarla doldurup başlatır. starter verilirse ilk hamleyi o koltuk yapar
+ * (bekleyen oyunda daveti kabul eden): başlayanı o koltuk olan ilk tohum seçilir.
+ */
+function startGame(table: TableDoc, seed: number, starter?: number): { table: TableDoc; state: GameState } {
   const seats = table.seats.slice();
   let b = seed % BOT_NAMES.length;
   const cfg = configFor(table.type);
   const size = cfg.players ?? 4;
   while (seats.length < size) seats.push({ uid: null, name: BOT_NAMES[b++ % BOT_NAMES.length], bot: true });
-  let state = gameFor(cfg).create(seats, cfg, seed, table.lang);
+  const G = gameFor(cfg);
+  let state = G.create(seats, cfg, seed, table.lang);
+  for (let k = 1; starter !== undefined && G.current(state) !== starter && k < 64; k++) state = G.create(seats, cfg, (seed + k) % 1_000_000, table.lang);
   state = runBots(state, cfg);
   return { table: { ...table, seats, status: "playing" }, state };
 }
@@ -395,7 +402,8 @@ export const joinPrivateTable = onCall(async (req) => {
     };
     // İki kişilik özel oda dolunca oyun kendiliğinden başlar (kurucunun "Şimdi başlat"a basması gerekmez)
     if (next.seats.length >= (cfg.players ?? 4) && (cfg.players ?? 4) === 2) {
-      const started = startGame(next, Date.now() % 1_000_000);
+      // Bekleyen oyunda ilk hamleyi daveti kabul eden (son oturan) yapar
+      const started = startGame(next, Date.now() % 1_000_000, next.async ? next.seats.length - 1 : undefined);
       await persist(t, snap.id, started.table, started.state, new Map());
     } else {
       t.set(tableRef(snap.id), next);
@@ -528,9 +536,17 @@ export const claimTimeout = onCall(async (req) => {
     const now = Date.now();
     if (!table.deadline) return { ok: false };
     if (now + 250 < table.deadline + GRACE_MS) return { ok: false };
-    // Bekleyen oyun: 36 saatte hamle yapmayanın yerine bilgisayar geçer, o oyuncu kaybetmiş sayılır
+    // Bekleyen oyun: 36 saatte hamle yapılmazsa oyun biter; hamle yapmayan kaybeder, rakibi ödülü alır
     const seatNo = G.awaiting(state) ? G.current(state) : -1;
     const late = seatNo >= 0 ? table.seats[seatNo] : undefined;
+    const rival = table.seats.findIndex((x, i) => i !== seatNo && !!x.uid && !x.bot);
+    if (table.async && late?.uid && !late.bot && rival >= 0) {
+      const seats = table.seats.map((x, i) => (i === seatNo ? { ...x, timedOut: true } : x));
+      const wallets = await walletsOf(t, table.uids);
+      await persist(t, id, { ...table, seats }, G.winFor(state, rival), wallets);
+      return { ok: true, forfeit: true };
+    }
+    // Rakip daha önce masadan kalkmışsa (yerinde bilgisayar): süresi dolan da kaybeder, masa kapanır
     if (table.async && late?.uid && !late.bot) {
       const uids = table.uids.filter((u) => u !== late.uid);
       const others = await walletsOf(t, uids);
@@ -589,7 +605,7 @@ export const testRunTimeouts = onCall(async (req) => {
     }
     // İsteğe bağlı: oyunu bu oyuncu ıstakasını bitirmiş gibi kazanır (ödeme ve kayıt testleri)
     const winSeat = table.seats.findIndex((x) => x.uid === String(req.data?.winnerUid ?? "-"));
-    if (winSeat >= 0 && !G.over(next)) next = G.testWin(next, winSeat);
+    if (winSeat >= 0 && !G.over(next)) next = G.winFor(next, winSeat);
     const wallets = await walletsOf(t, table.uids);
     await persist(t, id, table, next, wallets);
     return { ok: true, reason: next.lastResult?.reason ?? (G.over(next) && G.noWinner(next) ? "deckEmpty" : null) };

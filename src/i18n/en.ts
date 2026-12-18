@@ -597,7 +597,7 @@ const en: Messages = {
   asyncReason_oppLeft: "Opponent left the table",
   asyncRematch: "🔁 Play again",
   asyncGamesEmpty: "No turn-based games. Send a game request from the feed or your friends list and choose ⏳ Turn-based game.",
-  asyncGamesInfo: "Each move has 36 hours; if a player doesn't move in time, the computer takes their seat and they lose. Up to {n} turn-based games.",
+  asyncGamesInfo: "Each move has 36 hours; whoever accepts the invite moves first. If a move isn't made in time, the game ends: that player loses and the opponent takes the prize. Up to {n} turn-based games.",
   asyncMyTurn: "Your turn",
   asyncTheirTurn: "Their turn",
   asyncInviteWait: "Waiting for invite",

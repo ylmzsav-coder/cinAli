@@ -601,7 +601,7 @@ const tr = {
   asyncReason_oppLeft: "Rakip masadan kalktı",
   asyncRematch: "🔁 Tekrar oyna",
   asyncGamesEmpty: "Bekleyen oyunun yok. Akışta ya da arkadaş listesinde bir oyuncuya oyun isteği atıp ⏳ Bekleyen oyun'u seç.",
-  asyncGamesInfo: "Her hamle için 36 saat süre var; süresinde hamle yapmayanın yerine bilgisayar geçer ve oyunu kaybetmiş sayılır. En çok {n} bekleyen oyun.",
+  asyncGamesInfo: "Her hamle için 36 saat süre var; ilk hamleyi daveti kabul eden yapar. Süresinde hamle yapılmazsa oyun biter: hamle yapmayan kaybeder, rakibi ödülü alır. En çok {n} bekleyen oyun.",
   asyncMyTurn: "Sıra sende",
   asyncTheirTurn: "Sıra onda",
   asyncInviteWait: "Davet bekleniyor",

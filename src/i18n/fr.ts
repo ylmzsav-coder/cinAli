@@ -597,7 +597,7 @@ const fr: Messages = {
   asyncReason_oppLeft: "L'adversaire a quitté la table",
   asyncRematch: "🔁 Rejouer",
   asyncGamesEmpty: "Aucune partie différée. Envoie une demande de partie depuis le fil ou ta liste d'amis et choisis ⏳ Partie différée.",
-  asyncGamesInfo: "Chaque coup dispose de 36 heures ; qui ne joue pas à temps est remplacé par l'ordinateur et perd. Au plus {n} parties différées.",
+  asyncGamesInfo: "Chaque coup dispose de 36 heures ; celui qui accepte l'invitation joue en premier. Si un coup n'est pas joué à temps, la partie se termine : ce joueur perd et l'adversaire remporte le gain. Au plus {n} parties différées.",
   asyncMyTurn: "À toi",
   asyncTheirTurn: "À lui",
   asyncInviteWait: "Invitation en attente",

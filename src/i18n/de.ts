@@ -597,7 +597,7 @@ const de: Messages = {
   asyncReason_oppLeft: "Gegner hat den Tisch verlassen",
   asyncRematch: "🔁 Nochmal spielen",
   asyncGamesEmpty: "Keine Rundenspiele. Sende eine Spielanfrage aus dem Feed oder der Freundesliste und wähle ⏳ Rundenspiel.",
-  asyncGamesInfo: "Jeder Zug hat 36 Stunden; wer nicht rechtzeitig zieht, wird vom Computer ersetzt und verliert. Höchstens {n} Rundenspiele.",
+  asyncGamesInfo: "Jeder Zug hat 36 Stunden; wer die Einladung annimmt, zieht zuerst. Wird nicht rechtzeitig gezogen, endet das Spiel: dieser Spieler verliert, der Gegner erhält den Gewinn. Höchstens {n} Rundenspiele.",
   asyncMyTurn: "Du bist dran",
   asyncTheirTurn: "Gegner ist dran",
   asyncInviteWait: "Einladung offen",

@@ -36,6 +36,8 @@ export interface SeatInfo {
   was?: string;
   /** Süre dolmadan masadan kalktı (yenilgiyi kabul). */
   left?: boolean;
+  /** Bekleyen oyunda 36 saatte hamle yapmadı: oyun bitti, hükmen kaybetti. */
+  timedOut?: boolean;
 }
 
 export interface PublicView extends Omit<GameState, "players" | "deck"> {

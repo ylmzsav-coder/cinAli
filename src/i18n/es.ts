@@ -597,7 +597,7 @@ const es: Messages = {
   asyncReason_oppLeft: "El rival dejó la mesa",
   asyncRematch: "🔁 Jugar otra vez",
   asyncGamesEmpty: "No tienes partidas por turnos. Envía una solicitud de partida desde el muro o tu lista de amigos y elige ⏳ Partida por turnos.",
-  asyncGamesInfo: "Cada jugada tiene 36 horas; quien no juega a tiempo es sustituido por el ordenador y pierde. Como máximo {n} partidas por turnos.",
+  asyncGamesInfo: "Cada jugada tiene 36 horas; quien acepta la invitación juega primero. Si no se juega a tiempo, la partida termina: ese jugador pierde y el rival se lleva el premio. Como máximo {n} partidas por turnos.",
   asyncMyTurn: "Te toca",
   asyncTheirTurn: "Le toca",
   asyncInviteWait: "Invitación pendiente",

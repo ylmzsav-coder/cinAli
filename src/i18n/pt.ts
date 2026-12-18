@@ -597,7 +597,7 @@ const pt: Messages = {
   asyncReason_oppLeft: "O adversário saiu da mesa",
   asyncRematch: "🔁 Jogar de novo",
   asyncGamesEmpty: "Sem partidas por turnos. Envia um pedido de partida a partir do feed ou da lista de amigos e escolhe ⏳ Partida por turnos.",
-  asyncGamesInfo: "Cada jogada tem 36 horas; quem não joga a tempo é substituído pelo computador e perde. No máximo {n} partidas por turnos.",
+  asyncGamesInfo: "Cada jogada tem 36 horas; quem aceita o convite joga primeiro. Se a jogada não for feita a tempo, a partida termina: esse jogador perde e o adversário leva o prêmio. No máximo {n} partidas por turnos.",
   asyncMyTurn: "É a tua vez",
   asyncTheirTurn: "É a vez dele",
   asyncInviteWait: "Convite pendente",

@@ -58,8 +58,8 @@ export interface OnlineGame {
   setBot(s: AnyState, seat: number): void;
   /** Tek insanlı masada el sonucunu beklemeden sonraki el (yalnızca Word Okey). */
   nextHand?(s: AnyState): AnyState | null;
-  /** Yalnızca emülatör testleri: bu koltuk kazanmış gibi bitirir. */
-  testWin(s: AnyState, seat: number): AnyState;
+  /** Bu koltuk kazanmış gibi bitirir: bekleyen oyunda rakip 36 saatte hamle yapmayınca (hükmen) ve emülatör testleri. */
+  winFor(s: AnyState, seat: number): AnyState;
   /** Sonuç başarı oranına (masalar) işlenir mi; Word 101'in kendi çetelesi var. */
   rated: boolean;
 }
@@ -129,7 +129,7 @@ const okey: OnlineGame = {
   rack: (s: GameState, i) => s.players[i].rack,
   setBot: (s: GameState, i) => { s.players[i].isBot = true; },
   nextHand: (s: GameState) => (s.phase === "handOver" ? (setGameLang(s.lang), dealHand(s)) : null),
-  testWin(next: GameState, winSeat) {
+  winFor(next: GameState, winSeat) {
     const scores = next.players.map((_, i) => (i === winSeat ? 100 : 0));
     const result = { winner: winSeat, colorWin: null, scores, reason: "finished" as const };
     return { ...next, phase: "gameOver", lastResult: result, results: [...(next.results ?? []), result], history: [...next.history, scores] };
@@ -195,7 +195,7 @@ const w101: OnlineGame = {
   view: (s: GameState, seats) => publicView(s, seats),
   rack: (s: GameState, i) => s.players[i].rack,
   setBot: (s: GameState, i) => { s.players[i].isBot = true; },
-  testWin(s: GameState, seat) {
+  winFor(s: GameState, seat) {
     const scores = s.players.map((_, i) => (i === seat ? 150 : 0));
     const result = { winner: seat, colorWin: null, scores, laidPoints: scores, rackPoints: s.players.map(() => 0), bonus: 0, reason: "finished" as const };
     return { ...s, phase: "gameOver", lastResult: result, results: [...(s.results ?? []), { winner: seat, colorWin: null }], history: [...s.history, scores] };
@@ -243,7 +243,7 @@ function matchGame(id: MatchGameId): OnlineGame {
     view: (s: S) => matchView(s),
     rack: (s: S, i) => s.players[i].rack,
     setBot: (s: S, i) => { s.players[i].bot = true; },
-    testWin: (s: S, seat) => ({ ...s, phase: "over", winner: seat }),
+    winFor: (s: S, seat) => ({ ...s, phase: "over", winner: seat }),
     rated: true,
   };
 }
