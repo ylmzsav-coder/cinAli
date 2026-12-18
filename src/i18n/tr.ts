@@ -305,6 +305,7 @@ const tr = {
   chat_almost: "Az kaldı!",
   chat_oops: "Eyvah!",
   chat_thanks: "Teşekkürler!",
+  chat_thanksFollow: "Takip için teşekkürler!",
   chat_gg: "Tebrikler!",
   chat_helloCayhane: "Hello Çayhane",
   chat_helloCarli: "Hello Çarli",
