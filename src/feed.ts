@@ -235,13 +235,19 @@ export function shrinkImage(src: string, max = 1080): Promise<string> {
 
 /** Ekrandaki bir öğenin (ör. oyun sonu penceresi) görüntüsünü alır. */
 export async function captureElement(el: HTMLElement): Promise<string | null> {
+  // Pencere ekrana sığsın diye küçültülmüşse (zoom) görüntü alınırken kaldırılır: yoksa resim boşluklu ve küçük çıkar
+  const zoom = el.style.zoom, maxH = el.style.maxHeight;
   try {
+    el.style.zoom = ""; el.style.maxHeight = "none";
     const { toJpeg } = await import("html-to-image");
-    const shot = await toJpeg(el, { quality: 0.8, pixelRatio: 1, backgroundColor: "#0f5132", cacheBust: true,
+    const shot = await toJpeg(el, { quality: 0.85, pixelRatio: 2, backgroundColor: "#0f5132", cacheBust: true,
+      width: el.offsetWidth, height: el.scrollHeight,
       filter: (n) => !(n instanceof HTMLElement && n.classList.contains("no-shot")) });
     return await shrinkImage(shot);
   } catch {
     return null;
+  } finally {
+    el.style.zoom = zoom; el.style.maxHeight = maxH;
   }
 }
 
