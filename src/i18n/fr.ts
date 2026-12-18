@@ -1025,6 +1025,7 @@ const fr: Messages = {
   feedOffline: "Fil en ligne bientôt : pour l'instant tes publications ne sont visibles que sur cet appareil.",
   feedLevel: "Niveau",
   feedFavorite: "Le plus joué",
+  feedChipsWon: "Jetons gagnés",
   feedSince: "Inscrit",
   feedFollowers: "Abonnés",
   feedFollowing: "Abonnements",

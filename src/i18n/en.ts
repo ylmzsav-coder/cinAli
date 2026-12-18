@@ -1025,6 +1025,7 @@ const en: Messages = {
   feedOffline: "Online feed coming soon: for now your posts are only visible on this device.",
   feedLevel: "Level",
   feedFavorite: "Most played",
+  feedChipsWon: "Chips won",
   feedSince: "Joined",
   feedFollowers: "Followers",
   feedFollowing: "Following",

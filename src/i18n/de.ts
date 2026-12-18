@@ -1025,6 +1025,7 @@ const de: Messages = {
   feedOffline: "Online-Feed kommt bald: Deine Beiträge sind vorerst nur auf diesem Gerät sichtbar.",
   feedLevel: "Stufe",
   feedFavorite: "Meistgespielt",
+  feedChipsWon: "Gewonnene Chips",
   feedSince: "Dabei seit",
   feedFollowers: "Follower",
   feedFollowing: "Folgt",

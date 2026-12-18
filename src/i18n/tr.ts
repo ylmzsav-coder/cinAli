@@ -1032,6 +1032,7 @@ const tr = {
   feedOffline: "Çevrimiçi akış yakında: şimdilik paylaşımların yalnızca bu cihazda görünür.",
   feedLevel: "Seviye",
   feedFavorite: "En çok oynadığı",
+  feedChipsWon: "Kazanılan çip",
   feedSince: "Katılma",
   feedFollowers: "Takipçiler",
   feedFollowing: "Takip",

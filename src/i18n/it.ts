@@ -1025,6 +1025,7 @@ const it: Messages = {
   feedOffline: "Bacheca online in arrivo: per ora i tuoi post sono visibili solo su questo dispositivo.",
   feedLevel: "Livello",
   feedFavorite: "Più giocato",
+  feedChipsWon: "Fiches vinte",
   feedSince: "Iscritto",
   feedFollowers: "Follower",
   feedFollowing: "Seguiti",

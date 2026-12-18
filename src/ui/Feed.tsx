@@ -267,6 +267,8 @@ function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; fol
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={me.rate} /></div>
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(me.favorite) ?? "–"}</b></div>
           <div><span>🏆 {t("stWins")} / {t("stLosses")}</span><b>{formatNumber(s.gamesWon)} / {formatNumber(s.gamesLost)}</b></div>
+          {/* Bugüne kadar masalardan kazandığı çip (kullanıcının isteği: Katılma'nın üstünde) */}
+          <div><span>💰 {t("feedChipsWon")}</span><b><Chips amount={myChipsWon()} /></b></div>
           <div><span>📅 {t("feedSince")}</span><b>{since}</b></div>
         </div>
       </div>
@@ -283,7 +285,7 @@ function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; fol
 }
 
 /** Bir oyuncunun sayfası: paylaşımındaki bilgilerle kartı ve oyun isteği düğmesi. */
-function PlayerHeader({ a, ctx, followers, iFollow, onFollow }: { a: FeedAuthor; ctx: Ctx; followers?: Follow; iFollow?: boolean; onFollow: () => void }) {
+function PlayerHeader({ a, ctx, followers, iFollow, onFollow, chipsWon }: { a: FeedAuthor; ctx: Ctx; followers?: Follow; iFollow?: boolean; onFollow: () => void; chipsWon?: number }) {
   return (
     <div className="feed-me">
       {/* Ad en üstte, fotoğraf ve bilgiler altında */}
@@ -296,6 +298,7 @@ function PlayerHeader({ a, ctx, followers, iFollow, onFollow }: { a: FeedAuthor;
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={a.rate} /></div>
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(a.favorite) ?? "–"}</b></div>
           <div><span>🏆 {t("stWins")} / {t("stLosses")}</span><b>{formatNumber(a.won)} / {formatNumber(Math.max(0, a.played - a.won))}</b></div>
+          {chipsWon !== undefined && <div><span>💰 {t("feedChipsWon")}</span><b><Chips amount={chipsWon} /></b></div>}
         </div>
         <div className="feed-player-btns">
           {/* Takip et: takip edilene "… seni takip etmeye başladı" bildirimi gider */}
@@ -639,6 +642,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
   const [followers, setFollowers] = useState<Follow | undefined>(undefined);
   const [iFollow, setIFollow] = useState<boolean | undefined>(undefined);
   const [views, setViews] = useState<number | undefined>(undefined);
+  const [chipsWon, setChipsWon] = useState<number | undefined>(undefined);
   const followBusy = useRef(false);
   const [ver, setVer] = useState(0);
   const [myUid, setMyUid] = useState<string | null>(null);
@@ -669,6 +673,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
         setFollowers(page.followers != null ? { followers: page.followers, following: page.following ?? 0 } : undefined);
         setIFollow(page.iFollow);
         setViews(page.views);
+        setChipsWon(page.chipsWon);
       }
       setLoadErr(null);
       if (!before && justPosted.current && page.list[0]) {
@@ -753,7 +758,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
           {view.tab === "player" && (
             <>
               <button type="button" className="link feed-back" onClick={() => setView({ tab: view.back })}>← {t(view.back === "all" ? "feedTabAll" : "feedTabMine")}</button>
-              <PlayerHeader a={view.a} ctx={ctx} followers={followers} iFollow={iFollow} onFollow={() => void toggleFollow(view.a)} />
+              <PlayerHeader a={view.a} ctx={ctx} followers={followers} iFollow={iFollow} chipsWon={chipsWon} onFollow={() => void toggleFollow(view.a)} />
             </>
           )}
           {view.tab === "all" && (

@@ -1025,6 +1025,7 @@ const es: Messages = {
   feedOffline: "Muro en línea pronto: por ahora tus publicaciones solo se ven en este dispositivo.",
   feedLevel: "Nivel",
   feedFavorite: "Más jugado",
+  feedChipsWon: "Fichas ganadas",
   feedSince: "Se unió",
   feedFollowers: "Seguidores",
   feedFollowing: "Siguiendo",

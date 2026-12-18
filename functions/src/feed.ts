@@ -144,7 +144,7 @@ export const feedList = onCall(async (req) => {
   // Oyuncu sayfasında takipçi sayısı
   // Başkasının sayfasını açmak "profiline bakanlar" listesine yazılır (yalnızca ilk sayfa)
   if (only && !before && only !== uid) await recordView(only, uid);
-  const [snap, admin, follow, iFollow, views] = await Promise.all([
+  const [snap, admin, follow, iFollow, views, chipsWon] = await Promise.all([
     q.limit(PAGE).get(),
     isAdmin(uid, req),
     only && !before ? followCounts(only) : Promise.resolve(undefined),
@@ -152,6 +152,8 @@ export const feedList = onCall(async (req) => {
     only && !before && only !== uid ? db.collection("users").doc(uid).collection("friends").doc(only).get().then((d) => d.exists) : Promise.resolve(undefined),
     // Kendi sayfamda: profilime toplam bakış sayısı
     only && !before && only === uid ? db.collection("users").doc(uid).get().then((d) => Number(d.data()?.viewsTotal ?? 0)) : Promise.resolve(undefined),
+    // Oyuncu sayfasında: bugüne kadar masalardan kazandığı toplam çip ("Kazanılan çip")
+    only && !before ? db.collection("users").doc(only).get().then((d) => Number(d.data()?.chipsWon ?? 0)) : Promise.resolve(undefined),
   ]);
   const loaded = await Promise.all(snap.docs.map(async (d) => {
     const [liked, cs] = await Promise.all([
@@ -181,7 +183,7 @@ export const feedList = onCall(async (req) => {
       }),
     };
   });
-  return { list, admin, ...follow, ...(iFollow === undefined ? {} : { iFollow }), ...(views === undefined ? {} : { views }), more: snap.size === PAGE, next: snap.size ? ms(snap.docs[snap.size - 1].data().at) : 0 };
+  return { list, admin, ...follow, ...(iFollow === undefined ? {} : { iFollow }), ...(views === undefined ? {} : { views }), ...(chipsWon === undefined ? {} : { chipsWon }), more: snap.size === PAGE, next: snap.size ? ms(snap.docs[snap.size - 1].data().at) : 0 };
 });
 
 /**

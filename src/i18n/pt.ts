@@ -1025,6 +1025,7 @@ const pt: Messages = {
   feedOffline: "Feed online em breve: por enquanto suas publicações só aparecem neste dispositivo.",
   feedLevel: "Nível",
   feedFavorite: "Mais jogado",
+  feedChipsWon: "Fichas ganhas",
   feedSince: "Entrou",
   feedFollowers: "Seguidores",
   feedFollowing: "Seguindo",
