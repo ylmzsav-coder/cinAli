@@ -400,11 +400,11 @@ function knows(vocab: DictWord[], w: string): boolean {
 }
 
 /**
- * TAŞ DİZ önceliği (kullanıcının isteği, Aralık 2026): per yapması zor harfler (İ, L, O, Ö) önce,
+ * TAŞ DİZ önceliği (kullanıcının isteği, Aralık 2026): per yapması zor sesli harfler (I, İ, O, Ö, U, Ü) önce,
  * sonra A ve E. Yalnızca ıstakada gerçekten bulunan harfler sayılır (jokerle yazılan harf sayılmaz).
  * Kelimenin önceliği: zor harf başına 10, A/E başına 1.
  */
-export const ARRANGE_HARD = ["İ", "L", "O", "Ö"];
+export const ARRANGE_HARD = ["I", "İ", "O", "Ö", "U", "Ü"];
 export const ARRANGE_NEXT = ["A", "E"];
 export function hardLettersFirst(rack: Tile[]): (w: DictWord) => number {
   const have = new Map<string, number>();

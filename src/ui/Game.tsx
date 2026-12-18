@@ -904,7 +904,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   /** TAŞ DİZ olan masalar: Çayhane 25/50/100 (100 kullanıcının isteğiyle eklendi), Çarli (100/250/500) ve Fifty Cent (100/500/5000), arkadaş odaları dahil; ayrıca Pratik (çipsiz) masa */
   const ARRANGE_TABLES = /^(caylak(ozel)?(25|50)?|carli(ozel)?\d*|ozel2[ub]?(ozel)?)$/;
   /** En çok per sayısı: Word 101'de ve Pratik masada 3 (9 taş); Çayhane, Çarli ve Fifty Cent'te 2 (6 taş) ve
-   *  önce per yapması zor harfli kelimeler (İ, L, O, Ö), sonra A/E'li kelimeler (kullanıcının isteği, Aralık 2026) */
+   *  önce per yapması zor sesli harfli kelimeler (I, İ, O, Ö, U, Ü), sonra A/E'li kelimeler (kullanıcının isteği, Aralık 2026) */
   const hardFirst = !duel && ARRANGE_TABLES.test(tableId ?? "");
   const ARRANGE_MAX_WORDS = hardFirst ? 2 : 3;
   const arrangeKey = `wordokey.arranged:${tableId ?? "off"}:${state.seed}:${state.handNo}`;

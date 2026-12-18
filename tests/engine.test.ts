@@ -356,15 +356,16 @@ describe("otomatik per", () => {
     for (const r of res) expect(dict.has(r.word)).toBe(true);
     const total = res.reduce((s, r) => s + wordValue(r.word), 0);
     expect(total).toBeGreaterThanOrEqual(163); // en az KALEM+ÇAY+TUZ kadar
-  });  it("TAŞ DİZ (Çayhane, Çarli, Fifty Cent): 3 harfli 2 per, önce zor harfli (İ, L, O, Ö) kelimeler, sonra A/E'li", () => {
-    const d = new Dictionary(["ZÜT", "ÇUŞ", "LOT", "ÖDÜ", "KAS", "SÜT"]);
-    const rack = tiles("ZÜTÇUŞLOTÖDÜKAS");
+  });  it("TAŞ DİZ (Çayhane, Çarli, Fifty Cent): 3 harfli 2 per, önce zor sesli harfli (I, İ, O, Ö, U, Ü) kelimeler, sonra A/E'li", () => {
+    const d = new Dictionary(["ZEN", "ŞEF", "KOL", "ÖDÜ", "KAS", "TUZ", "KIR"]);
+    const rack = tiles("ZENŞEFKOLÖDÜKASTUZ");
     const res = bestArrangement(d, rack, 2, { min: 3, max: 3 }, hardLettersFirst(rack)).map((r) => r.word).sort();
-    expect(res).toEqual(["LOT", "ÖDÜ"]); // değeri yüksek ZÜT/ÇUŞ yerine zor harfliler
-    const rack2 = tiles("ZÜTÇUŞKAS");
+    expect(res).toEqual(["TUZ", "ÖDÜ"]); // değeri yüksek ZEN/ŞEF yerine zor sesli harfliler (ÖDÜ üç, TUZ ve KOL birer; eşitte puanı yüksek TUZ)
+    const rack2 = tiles("ZENŞEFKAS");
     expect(bestArrangement(d, rack2, 2, { min: 3, max: 3 }, hardLettersFirst(rack2)).map((r) => r.word)).toContain("KAS"); // sonra A'lı kelime
     // Jokerle yazılan zor harf sayılmaz
-    expect(hardLettersFirst([t("L"), t("O")])({ word: "LOT", value: 0, counts: new Uint8Array(), len: 3 })).toBe(20);
+    expect(hardLettersFirst([t("U"), t("O")])({ word: "OKU", value: 0, counts: new Uint8Array(), len: 3 })).toBe(20);
+    expect(hardLettersFirst([t("I")])({ word: "KIR", value: 0, counts: new Uint8Array(), len: 3 })).toBe(10);
   });
 });
 
