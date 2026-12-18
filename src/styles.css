@@ -3195,7 +3195,7 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 /* Ana ekran: Akış ve Ana akış yan yana */
 .hub-feed-row { display: grid; grid-template-columns: 1fr 1fr; gap: inherit; }
 /* Ana akış: Pratik (çipsiz) masanın rengi (koyu yeşil) */
-.hub-leaders .leader-feed-all { background: linear-gradient(#2e7d32, #1b5e20 55%, #0d3d12); border: 2px solid rgba(165, 214, 167, 0.5); }
+.hub-leaders .leader-feed-all, .hub-leaders .leader-feed-mine { background: linear-gradient(#2e7d32, #1b5e20 55%, #0d3d12); border: 2px solid rgba(165, 214, 167, 0.5); } /* Profilim de Ana akış renginde (kullanıcının isteği) */
 .photo-sheet-busy { margin: 4px 0; text-align: center; font-weight: 700; }
 
 /* Akış dikey: telefon dikeyken pencere tüm ekranı kaplar, "yatay çevirin" uyarısı gösterilmez */
