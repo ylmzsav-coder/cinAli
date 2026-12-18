@@ -3361,3 +3361,5 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
   .modal.profile-modal.seat-profile:not(.profile-detail) > .profile-summary { grid-template-columns: minmax(0, 1fr); }
   .modal.profile-modal.seat-profile:not(.profile-detail) > .profile-summary > * { grid-column: 1; }
 }
+/* Oyuncu kartı: "Profilini gör" mavi (kullanıcının isteği) */
+.modal.profile-modal .seat-feed-btn, .modal.profile-modal .seat-feed-btn.primary { background: linear-gradient(#64b5f6, #1e88e5); color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,0.35); border: 0; }

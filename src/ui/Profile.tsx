@@ -552,7 +552,7 @@ export function SeatStatsModal({ state, seat, onClose, onFeed, onGift, rate, chi
         )}
         {/* "Arkadaş ekle" yerine: oyuncunun Akış profili; takip isteği oradan gönderilir */}
         {onFeed && (
-          <button type="button" className="primary add-friend-btn" onClick={() => { onClose(); onFeed(); }}>📰 {t("feedSeeProfile")}</button>
+          <button type="button" className="primary add-friend-btn seat-feed-btn" onClick={() => { onClose(); onFeed(); }}>📰 {t("feedSeeProfile")}</button>
         )}
         {/* Oyuncu işlemleri (adına ya da avatarına dokununca açılan kartta) */}
         {actions && actions.length > 0 && (
