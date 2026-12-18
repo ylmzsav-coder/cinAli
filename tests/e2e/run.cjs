@@ -454,13 +454,18 @@ for (const tb of TABLES) {
     await p.locator(".feed-post .feed-actions button").nth(1).tap(); await p.locator(".feed-c-form input").fill("Ben varım"); await p.locator(".feed-c-form button").tap(); await W(p, 200);
     check("Akış: paylaşım ve yorum görünür, küfürlü yazı paylaşılmaz", (await p.locator(".feed-post").count()) === 1 && blocked === 1 && (await p.locator(".feed-c").count()) === 1);
     // +18 yazı paylaşılmaz; "Kart paylaş" (eski Özel düğmesinin yerinde) başarı tablosunun resmini paylaşır
-    check("Özel düğmesinin yerinde Kart paylaş", (await p.locator(".feed-compose .feed-kinds button").nth(1).innerText()).includes("Kart paylaş") && (await p.locator(".feed-compose button[role=tab]").count()) === 1);
+    check("paylaşım kutusunda Yazıyor ve Kart paylaş düğmeleri yok (kullanıcının isteği)", (await p.locator(".feed-compose .feed-kinds, .feed-compose .feed-card-btn, .feed-compose button[role=tab]").count()) === 0);
     await p.locator(".feed-compose textarea").fill("+18 sohbet isteyen yazsın"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
     check("+18 yazı paylaşılmaz", /\+18/.test(await p.locator(".feed-compose .feed-err").innerText()) && (await p.locator(".feed-post").count()) === 1);
-    await p.locator(".feed-compose textarea").fill("Başarı tablom"); await p.locator(".feed-compose .feed-card-btn").tap();
-    await p.waitForFunction(() => document.querySelectorAll(".feed-post").length === 2, null, { timeout: 8000 }).catch(() => {});
+    // Resim ekle: resim yazıyla birlikte paylaşılır
+    const pic = Buffer.from(await p.evaluate(() => { const c = document.createElement("canvas"); c.width = 600; c.height = 800; const x = c.getContext("2d"); x.fillStyle = "#2e7d32"; x.fillRect(0, 0, 600, 800); x.fillStyle = "#fff"; x.fillRect(100, 100, 400, 200); return c.toDataURL("image/png").split(",")[1]; }), "base64");
+    await p.locator(".feed-compose textarea").fill("Başarı tablom");
+    await p.locator(".feed-compose input[type=file][accept^=image]").setInputFiles({ name: "resim.png", mimeType: "image/png", buffer: pic });
+    await p.locator(".feed-compose-img img").waitFor({ timeout: 60000 }).catch(() => {});
+    await p.locator(".feed-compose-bar button.primary").tap();
+    await p.waitForFunction(() => document.querySelectorAll(".feed-post").length === 2, null, { timeout: 60000 }).catch(() => {});
     const card = await p.locator(".feed-post").first().locator("img.feed-img").evaluate((i) => new Promise((ok) => (i.complete ? ok([i.naturalWidth, i.naturalHeight]) : (i.onload = () => ok([i.naturalWidth, i.naturalHeight]))))).catch(() => [0, 0]);
-    check("Kart paylaş: başarı tablosunun resmi yazıyla birlikte paylaşılır", (await p.locator(".feed-post").count()) === 2 && card[0] > 500 && card[1] > card[0] && (await p.locator(".feed-post").first().innerText()).includes("Başarı tablom"), JSON.stringify(card));
+    check("Resim ekle: resim yazıyla birlikte paylaşılır", (await p.locator(".feed-post").count()) === 2 && card[0] > 0 && (await p.locator(".feed-post").first().innerText()).includes("Başarı tablom"), JSON.stringify(card));
     {
       // Paylaşım sonrası "Paylaşıldı" yazısı çıkmaz (kullanıcının isteğiyle yalnızca ses); yeni paylaşım parlar ve ekranda görünür
       await W(p, 900);
@@ -479,10 +484,10 @@ for (const tb of TABLES) {
     check("Akış: kendi paylaşımına oyun isteği atılmaz (bilgi notu çıkar)", (await p.locator(".feed-note").count()) === 1 && (await p.locator(".game-req-modal").count()) === 0);
     await p.locator(".feed-note button").tap(); await W(p, 200);
     {
-      // İki kart paylaşımından önce eskisi, sonra yenisi silinir; silinince "Paylaşım silindi" yazar
+      // İki paylaşımdan önce eskisi, sonra yenisi silinir; silinince "Paylaşım silindi" yazar
       const q = await fresh(browser, "Pixel 7 landscape");
       await q.locator(".leader-feed-mine").tap(); await W(q, 300);
-      for (let k = 0; k < 2; k++) { await q.locator(".feed-compose .feed-card-btn").tap(); await q.waitForFunction((n) => document.querySelectorAll(".feed-post").length === n, k + 1, { timeout: 8000 }).catch(() => {}); await W(q, 300); }
+      for (let k = 0; k < 2; k++) { await q.locator(".feed-compose textarea").fill(`Paylaşım ${k + 1}`); await q.locator(".feed-compose-bar button.primary").tap(); await q.waitForFunction((n) => document.querySelectorAll(".feed-post").length === n, k + 1, { timeout: 8000 }).catch(() => {}); await W(q, 300); }
       q.on("dialog", (d) => d.accept());
       const stored = () => q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.feed") || "[]").length);
       await q.locator(".feed-post").last().locator(".feed-del").tap(); await W(q, 400);

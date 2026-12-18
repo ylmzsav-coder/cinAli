@@ -24,7 +24,7 @@ import { setPortraitPage } from "../display";
 import { VideoTrim } from "./VideoTrim";
 import { Chips } from "./Chips";
 import { BrandLogo } from "./BrandLogo";
-import { GAME_LINK, drawStatsCard, shareProfileCard } from "./profileCard";
+import { GAME_LINK, shareProfileCard } from "./profileCard";
 import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "../economy/tables";
 import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type VideoDraft } from "../video";
 import { tierName } from "./RateRing";
@@ -336,22 +336,6 @@ async function shareMyProfile(me: FeedAuthor, followers: Follow | undefined, not
   if (r === "saved") note(t("feedShareProfileSaved"));
 }
 
-/** Başarı tablosunun (profildeki özet ekranı) resmi: Akış'ta "Kart paylaş". */
-async function statsCardImage(me: FeedAuthor): Promise<string> {
-  const s = loadStats();
-  const { next } = rateTier(me.rate);
-  const canvas = await drawStatsCard({
-    name: me.name, photo: me.photo, rate: me.rate, tierLabel: tierName(me.rate),
-    rateTitle: t("stWinRate"),
-    games: t("tierGames", { won: me.won, played: me.played }),
-    hint: next ? t("tierNext", { room: t(`table_${next.table}` as "table_caylak"), need: next.min, left: next.min - me.rate }) : t("tierTop"),
-    chipsLabel: t("stTotalChipsWon"), chips: formatNumber(myChipsWon()),
-    winsLabel: t("stWins"), wins: s.gamesWon, lossesLabel: t("stLosses"), losses: s.gamesLost,
-    playedLabel: t("stPlayedGames"), played: s.gamesPlayed,
-    footer: "🎮 ylmzsav-coder.github.io/cinAli",
-  });
-  return shrinkImage(canvas.toDataURL("image/jpeg", 0.9), 1080);
-}
 
 function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: string } | null }) {
   const [kind, setKind] = useState<PostKind>(draft?.kind ?? "text");
@@ -428,37 +412,10 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
     }
   };
 
-  // Kart paylaş: başarı tablosunun resmi çizilir ve hemen paylaşılır (yazı kutusundaki yazı da eklenir)
-  const shareCard = async () => {
-    const e = errText(checkText(text, MAX_POST_TEXT, true));
-    if (e) return setErr(e);
-    setBusy(true);
-    try {
-      const card = await statsCardImage(ctx.me);
-      await ctx.api.post("text", ctx.me, text, { image: card });
-      setText(""); setImage(undefined); setVideo(null); setErr(null); setKind("text");
-      ctx.posted();
-    } catch (x) {
-      setErr(failText(x));
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  // "Özel" düğmesinin yerinde "Kart paylaş" (eski Özel paylaşımlar akışta yine görünür).
-  // Kullanıcının isteğiyle "Düello çağrısı" ve "Oyun anı" düğmeleri kaldırıldı; eski paylaşımlar yine görünür,
-  // oyun anı oyun sonundaki "Akışta paylaş" düğmesiyle paylaşılır.
-  const tab = (k: PostKind) => (
-    <button key={k} type="button" role="tab" aria-selected={kind === k} className={kind === k ? "primary" : ""} onClick={() => setKind(k)}>
-      {KIND_ICON[k]} {t(k === "text" ? "feedKindText" : k === "duel" ? "feedKindDuel" : k === "personal" ? "feedKindPersonal" : "feedKindMoment")}
-    </button>
-  );
+  // Kullanıcının isteğiyle "Yazıyor" ve "Kart paylaş" düğmeleri kaldırıldı (Aralık 2026): paylaşım her zaman yazı
+  // (istenirse resim ya da video eklenir). Eski kart ve özel paylaşımlar akışta yine görünür.
   return (
     <div className="feed-compose">
-      <div className="feed-kinds" role="tablist">
-        {tab("text")}
-        <button type="button" className="feed-card-btn" disabled={busy} onClick={() => void shareCard()}>🪪 {t("feedShareCard")}</button>
-      </div>
       <textarea value={text} maxLength={MAX_POST_TEXT} rows={4} placeholder={placeholder} aria-label={placeholder}
         onChange={(e) => { setText(e.target.value); setErr(null); }} />
       {image && (
