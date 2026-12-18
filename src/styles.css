@@ -3394,9 +3394,12 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 }
 .okey .felt > .felt-toast.error { background: rgba(200, 60, 50, 0.96); }
 @keyframes felt-toast-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translate(-50%, 0); } }
-/* Nasıl oynanır: KKK üç ayrı renkte (kırmızı, mavi, siyah); alfabe per'i tek renk (siyah) */
+/* Nasıl oynanır: KKK üç ayrı renkte (kırmızı, mavi, siyah); alfabe per'inde renk şartı yok: karışık renkler */
 .tut-ex-same i:nth-child(1) { color: var(--c-kirmizi); }
 .tut-ex-same i:nth-child(2) { color: var(--c-mavi, #1565c0); }
 .tut-ex-same i:nth-child(3) { color: #111; }
-.tut-ex-run i { color: #111 !important; }
+.tut-ex-run i:nth-child(4n+1) { color: var(--c-mavi); }
+.tut-ex-run i:nth-child(4n+2) { color: var(--c-sari); }
+.tut-ex-run i:nth-child(4n+3) { color: var(--c-kirmizi); }
+.tut-ex-run i:nth-child(4n) { color: #111; }
 .tutorial-card { max-height: calc(100dvh - 16px); overflow-y: auto; } /* küçük ekranda kart taşmasın */

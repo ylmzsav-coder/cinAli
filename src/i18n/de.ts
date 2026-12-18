@@ -261,7 +261,7 @@ const de: Messages = {
   tutDiscard: "Dann halte einen Stein auf deinem Brett fest und zieh ihn rechts auf „Ablegen“.",
   tutWord: "Bilde mit deinen Buchstaben ein Wort wie HAUS, MAUS, LAUS: lege die Steine nebeneinander auf die Ablage und tippe auf Auslegen. Wer zuerst alle Steine los ist, gewinnt.",
   tutWordEx: "HAUS · MAUS · LAUS",
-  tutPer: "Drei gleiche Buchstaben in verschiedenen Farben (KKK) oder Buchstaben in Alphabetfolge ab A (ABCDEFG) zählen auch.",
+  tutPer: "Drei gleiche Buchstaben in verschiedenen Farben (KKK) oder Buchstaben in Alphabetfolge ab A (ABCDEFG, beliebige Farben) zählen auch.",
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Verstanden, los geht’s",
   evCardText: "EV heißt auf Türkisch „Haus“. Kippt man das E nach links, wird es Boden und Wände; dreht man das V um, wird es das Dach. Keine Linie kommt hinzu oder fällt weg: ein Haus aus 4 + 2 = 6 Linien.",

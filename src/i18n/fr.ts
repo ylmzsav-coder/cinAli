@@ -261,7 +261,7 @@ const fr: Messages = {
   tutDiscard: "Puis maintiens une tuile de ton chevalet et fais-la glisser sur « Jeter » à droite.",
   tutWord: "Forme un mot avec tes lettres, comme AMI, AMIE, MAIN : aligne les tuiles côte à côte sur le chevalet et appuie sur Ouvrir pour le poser. Le premier à vider son chevalet gagne.",
   tutWordEx: "AMI · AMIE · MAIN",
-  tutPer: "Trois lettres identiques de couleurs différentes (KKK) ou des lettres dans l'ordre alphabétique depuis A (ABCDEFG) comptent aussi.",
+  tutPer: "Trois lettres identiques de couleurs différentes (KKK) ou des lettres dans l'ordre alphabétique depuis A (ABCDEFG, couleurs au choix) comptent aussi.",
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Compris, on joue",
   evCardText: "EV veut dire « maison » en turc. Couchez le E : il devient le sol et les murs ; retournez le V : il devient le toit. Aucun trait ajouté ni retiré : une maison en 4 + 2 = 6 traits.",

@@ -261,7 +261,7 @@ const it: Messages = {
   tutDiscard: "Poi tieni premuta una tessera del leggio e trascinala su «Scarta», a destra.",
   tutWord: "Forma una parola con le tue lettere, come CASA, MANO, PANE: metti le tessere vicine sul leggio e premi Apri per calarla. Vince chi svuota per primo il leggio.",
   tutWordEx: "CASA · MANO · PANE",
-  tutPer: "Valgono anche tre lettere uguali di colori diversi (KKK) o lettere in ordine alfabetico dalla A (ABCDEFG).",
+  tutPer: "Valgono anche tre lettere uguali di colori diversi (KKK) o lettere in ordine alfabetico dalla A (ABCDEFG, di qualsiasi colore).",
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Capito, si gioca",
   evCardText: "EV in turco significa “casa”. Se la E si corica diventa pavimento e pareti; se la V si capovolge diventa il tetto. Nessun tratto aggiunto o tolto: una casa con 4 + 2 = 6 tratti.",

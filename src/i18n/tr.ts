@@ -262,7 +262,7 @@ const tr = {
   tutDiscard: "Sonra ıstakandan bir taşı tutup sağdaki “At” yerine sürükle ve bırak.",
   tutWord: "Istakandaki harflerle ARA, KARA, YARA gibi bir kelime oluştur; taşları ıstakada yan yana diz ve Eli Aç'a bas: kelime yere açılır. Taşlarını ilk bitiren kazanır.",
   tutWordEx: "ARA · KARA · YARA",
-  tutPer: "Aynı harften 3 farklı renkte taş (KKK) ya da A'dan başlayan sıralı harfler (ABCÇDEF) de per olur.",
+  tutPer: "Aynı harften 3 farklı renkte taş (KKK) ya da A'dan başlayan sıralı harfler (ABCÇDEF, renkler karışık olabilir) de per olur.",
   tutPerEx: "KKK · ABCÇDEF",
   tutOk: "Anladım, oyuna başla",
   evCardText: "E sola yatınca zemin ve duvarlar, V takla atınca çatı olur. Hiçbir çizgi eklenmez ya da silinmez: 4 + 2 = 6 çizgiyle bir ev.",

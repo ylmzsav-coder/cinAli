@@ -261,7 +261,7 @@ const en: Messages = {
   tutDiscard: "Then hold a tile on your rack and drag it to the “Discard” spot on the right.",
   tutWord: "Make a word with your letters, like CAR, CARE, CARD: line the tiles up side by side on your rack and press Open to lay it down. The first to empty the rack wins.",
   tutWordEx: "CAR · CARE · CARD",
-  tutPer: "Three of the same letter in different colours (KKK) or letters in alphabet order from A (ABCDEFG) also count as a set.",
+  tutPer: "Three of the same letter in different colours (KKK) or letters in alphabet order from A (ABCDEFG, any colours) also count as a set.",
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Got it, start playing",
   evCardText: "EV is Turkish for “house”. Tip the E onto its back and it becomes the floor and walls; flip the V and it becomes the roof. No line is added or removed: a house from 4 + 2 = 6 lines.",

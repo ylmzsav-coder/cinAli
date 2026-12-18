@@ -261,7 +261,7 @@ const pt: Messages = {
   tutDiscard: "Depois segure uma peça do suporte e arraste-a até “Descartar”, à direita.",
   tutWord: "Forme uma palavra com as suas letras, como CASA, MESA, PATO: junte as peças lado a lado no suporte e toque em Abrir para baixá-la. Vence quem esvaziar o suporte primeiro.",
   tutWordEx: "CASA · MESA · PATO",
-  tutPer: "Também valem três letras iguais de cores diferentes (KKK) ou letras em ordem alfabética a partir do A (ABCDEFG).",
+  tutPer: "Também valem três letras iguais de cores diferentes (KKK) ou letras em ordem alfabética a partir do A (ABCDEFG, de qualquer cor).",
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Entendi, vamos jogar",
   evCardText: "EV significa “casa” em turco. Deitando o E, ele vira o chão e as paredes; virando o V, ele vira o telhado. Nenhum traço é acrescentado ou retirado: uma casa com 4 + 2 = 6 traços.",
