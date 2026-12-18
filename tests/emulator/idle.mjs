@@ -116,7 +116,7 @@ async function pair(type, a, b) {
 
 // 4) Fifty Cent artık sohbetli masa: hiç oynamayan iki oyuncuya kimse bitiremeyince iade yok (Sosyete gibi)
 {
-  const { A, B, a0, b0, tableId, table } = await pair("ozel2", "Gül", "Hakan");
+  const { A, B, a0, b0, tableId, table } = await pair("ozel2ozel", "Gül", "Hakan");
   await A.call("testRunTimeouts", { tableId });
   const t = await table();
   check("Fifty Cent (sohbetli): hiç oynamayan iki oyuncuya iade yok", t.payouts[A.uid] === 0 && t.payouts[B.uid] === 0 && (await A.balance()) === a0 - 100 && (await B.balance()) === b0 - 100, JSON.stringify(t.payouts));
@@ -133,13 +133,13 @@ async function pair(type, a, b) {
     await A.call("testRunTimeouts", { tableId, ...(winner ? { winnerUid: winner.uid } : {}) });
     return tableId;
   };
-  await play("ozel2", A);
+  await play("ozel2ozel", A);
   check("Fifty Cent 100'ü kazanan Nermin: toplam kazanılan çip 200; kaybeden Orhan 0", (await won(A)) === 200 && (await won(B)) === 0, `${await won(A)} / ${await won(B)}`);
-  await play("ozel2", null);
+  await play("ozel2ozel", null);
   check("kimse bitiremeyince yapılan iade toplam kazanılan çipe sayılmaz", (await won(A)) === 200 && (await won(B)) === 0, `${await won(A)} / ${await won(B)}`);
-  await play("ozel2", B);
+  await play("ozel2ozel", B);
   check("Orhan kazanınca onun toplamı da artar (200)", (await won(B)) === 200 && (await won(A)) === 200);
-  const { tableId, code } = await A.call("createPrivateTable", { type: "ozel2", lang, name: A.name });
+  const { tableId, code } = await A.call("createPrivateTable", { type: "ozel2ozel", lang, name: A.name });
   await B.call("joinPrivateTable", { code, name: B.name });
   const seats = (await getDoc(doc(A.db, "tables", tableId))).data().seats;
   check("koltuklarda oyuncuların toplam kazanılan çipi var (rakip kartında görünür)", seats.every((x) => x.chipsWon === 200), JSON.stringify(seats.map((x) => x.chipsWon)));

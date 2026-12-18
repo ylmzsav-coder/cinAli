@@ -26,7 +26,7 @@ const check = (label, cond, extra = "") => { console.log(`${cond ? "✓" : "✗"
 
 const A = await client("Ali"), B = await client("Bea"), C = await client("Can"), D = await client("Dio");
 // Arkadaşla oyun yalnızca Fifty Cent ve Sosyete Özel'de (Fifty Cent: başarı oranı %50+)
-const lang = "tr", type = "ozel2";
+const lang = "tr", type = "ozel2ozel";
 for (const c of [A, B]) await c.call("testSetStats", { played: 10, won: 9 });
 
 // Ali özel masa kurar, Bea katılır, Ali başlatır

@@ -41,7 +41,8 @@ check("bağlantılı paylaşım yayımlanmaz", (await errCode(A.call("feedPost",
 await resetRate(A.uid);
 check("boş paylaşım reddedilir", (await errCode(A.call("feedPost", { kind: "text", text: "  " }))) === "badRequest");
 check("geçersiz resim reddedilir", (await errCode(A.call("feedPost", { kind: "moment", text: "", image: "data:text/html;base64,PGI+" }))) === "badImage");
-check("çok büyük resim reddedilir", (await errCode(A.call("feedPost", { kind: "moment", text: "", image: "data:image/jpeg;base64," + "A".repeat(310000) }))) === "badImage");
+await resetRate(A.uid);
+check("çok büyük resim reddedilir", (await errCode(A.call("feedPost", { kind: "moment", text: "", image: "data:image/jpeg;base64," + "A".repeat(810000) }))) === "badImage");
 const img = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAP" + "A".repeat(200);
 const p2 = await A.call("feedPost", { kind: "moment", text: "Kazandım!", image: img });
 check("resimli oyun anı paylaşılır", (await B.call("feedList", {})).list.find((x) => x.id === p2.id)?.image === img);

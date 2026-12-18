@@ -454,7 +454,7 @@ for (const tb of TABLES) {
     await p.locator(".feed-post .feed-actions button").nth(1).tap(); await p.locator(".feed-c-form input").fill("Ben varım"); await p.locator(".feed-c-form button").tap(); await W(p, 200);
     check("Akış: paylaşım ve yorum görünür, küfürlü yazı paylaşılmaz", (await p.locator(".feed-post").count()) === 1 && blocked === 1 && (await p.locator(".feed-c").count()) === 1);
     // +18 yazı paylaşılmaz; "Kart paylaş" (eski Özel düğmesinin yerinde) başarı tablosunun resmini paylaşır
-    check("Özel düğmesinin yerinde Kart paylaş", (await p.locator(".feed-compose .feed-kinds button").nth(1).innerText()).includes("Kart paylaş") && (await p.locator(".feed-compose button[role=tab]").count()) === 3);
+    check("Özel düğmesinin yerinde Kart paylaş", (await p.locator(".feed-compose .feed-kinds button").nth(1).innerText()).includes("Kart paylaş") && (await p.locator(".feed-compose button[role=tab]").count()) === 1);
     await p.locator(".feed-compose textarea").fill("+18 sohbet isteyen yazsın"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
     check("+18 yazı paylaşılmaz", /\+18/.test(await p.locator(".feed-compose .feed-err").innerText()) && (await p.locator(".feed-post").count()) === 1);
     await p.locator(".feed-compose textarea").fill("Başarı tablom"); await p.locator(".feed-compose .feed-card-btn").tap();
@@ -642,7 +642,7 @@ for (const tb of TABLES) {
     const kb = await p.evaluate(() => { const el = document.querySelector(".kumbara-balance"); return { icon: !!el?.querySelector(".kumbara-icon"), label: el?.querySelector(".kumbara-label")?.textContent ?? "" }; });
     const KB = { tr: "Kumbara", en: "Money box", de: "Spardose", fr: "Tirelire", es: "Hucha", it: "Salvadanaio", pt: "Cofrinho" };
     check(`Menü (${lang}): çipler kumbarada — resim ve "${KB[lang]}" yazısı`, kb.icon && kb.label === KB[lang], JSON.stringify(kb));
-    check(`Kurallar (${lang}): 30 madde (aynı harf per'i, alfabe per'i, en çok puan bonusu, Word 101 Masa 1, Word 101 Masa 2, Uzay ve Çiftetelli maddeleri dahil; Kürtçe/İngilizce kelime maddesi yok), 12 satırlık masa tablosu, taşma yok`, r.rows === 12 && r.items === 30 && !r.hscroll && !r.raw, JSON.stringify(r));
+    check(`Kurallar (${lang}): 30 madde (aynı harf per'i, alfabe per'i, en çok puan bonusu, Word 101 Masa 1, Word 101 Masa 2, Uzay ve Çiftetelli maddeleri dahil; Kürtçe/İngilizce kelime maddesi yok), 18 satırlık masa tablosu (12 Word Okey + 3 Uzay + 3 Çiftetelli), taşma yok`, r.rows === 18 && r.items === 30 && !r.hscroll && !r.raw, JSON.stringify(r));
     await p.context().close();
   }
   }
@@ -1131,7 +1131,8 @@ for (const tb of TABLES) {
           // Sol sütun (liderlik düğmeleri dahil) sağdaki masa düğmelerinden uzun olmamalı: menünün boyunu düğmeler belirler
           leftFits: g(".hub-left").bottom <= g(".hub-right").bottom + 2 || document.documentElement.scrollHeight - innerHeight <= 1 };
       });
-      check(`Liderlik düğmeleri (${d}): Profilim ve Kumbara'nın hemen altında, alt alta; menüyü uzatmıyor`, r.ok && r.below >= 0 && r.below < 20 && r.stacked && r.leftFits && /En çok çip kazananlar/.test(r.texts[0]) && /Başarı oranı en yüksekler/.test(r.texts[1]), JSON.stringify(r));
+      // Profilim ve Ana akış düğmeleri Kumbara ile liderlik düğmeleri arasında (kullanıcının isteğiyle)
+      check(`Liderlik düğmeleri (${d}): Profilim / Ana akış'ın hemen altında, alt alta; menüyü uzatmıyor`, r.ok && r.below >= 0 && r.below < 80 && r.stacked && r.leftFits && /Profilim/.test(r.texts[0]) && /Ana akış/.test(r.texts[1]) && /En çok çip kazananlar/.test(r.texts[2]) && /Başarı oranı en yüksekler/.test(r.texts[3]), JSON.stringify(r));
       if (d === "Pixel 7 landscape") {
         await h.locator(".leader-rate").tap(); await W(h, 300);
         const m = await h.locator(".leaders-modal").innerText();

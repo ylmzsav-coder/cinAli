@@ -35,7 +35,7 @@ await A.call("testSetStats", { played: 10, won: 9 });
 for (const type of ["caylak", "carli", "usta"]) {
   check(`${type} masasında arkadaşla özel masa açılamaz`, (await errCode(A.call("createPrivateTable", { type, lang: "tr", name: "Ali" }))) === "badRequest");
 }
-const pt = await A.call("createPrivateTable", { type: "ozel2", lang: "tr", name: "Ali" });
+const pt = await A.call("createPrivateTable", { type: "ozel2ozel", lang: "tr", name: "Ali" });
 
 // Oyun daveti yalnızca aynı seviyedeki (başarı oranı kategorisi) arkadaşa: Ali Sosyete (%90), Bea Çayhane (%0)
 check("farklı seviyedeki arkadaşa davet gitmez", (await errCode(A.call("inviteFriend", { tableId: pt.tableId, friendUid: B.uid }))) === "tierMismatch");

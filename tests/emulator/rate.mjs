@@ -177,7 +177,7 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
   await H2.call("testSetStats", { played: 100, won: 31 });
   const hb2 = await H2.balance();
   const hj2 = await H2.call("joinTable", { type: "carli2", lang: "pt", name: "Hilal" });
-  check("%31 oyuncu Çarli 500'e oturur, 500 giriş alınır", !!hj2.tableId && (await H2.balance()) === hb2 - 500);
+  check("%31 oyuncu Çarli 250'ye oturur, 250 giriş alınır", !!hj2.tableId && (await H2.balance()) === hb2 - 250);
 }
 // Seviye sınırı (üst sınır): oyuncu yalnızca kendi seviyesinin masasında ve bir alt grupta oynar; Çarli oyuncusu Çayhane'ye oturamaz
 {

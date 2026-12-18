@@ -34,7 +34,7 @@ const fl = (await A.call("friendsStatus")).friends.find((f) => f.uid === B.uid);
 check("Ali, Bea'yı oyunda görür", fl && fl.online && fl.tableStatus === "playing", JSON.stringify(fl));
 
 // Ali Teke Tek'te "Arkadaşla oyna": özel masa açar, Bea'yı davet eder
-const pt = await A.call("createPrivateTable", { type: "ozel2", lang: "tr", name: "Ali" });
+const pt = await A.call("createPrivateTable", { type: "ozel2ozel", lang: "tr", name: "Ali" });
 check("davet gider (Bea oyunda olsa da)", (await A.call("inviteFriend", { tableId: pt.tableId, friendUid: B.uid })).ok === true);
 const read = async () => (await getDoc(doc(A.db, "tables", pt.tableId))).data();
 check("masada davet edildi bilgisi", (await read()).invited?.[B.uid] === "Bea", JSON.stringify((await read()).invited));
@@ -63,7 +63,7 @@ check("2 kişilik özel oda dolunca kendiliğinden başladı", (await read()).st
 // Masa kapanınca davet düşer
 const C = await client("Can");
 await C.call("sendFriendRequest", { targetUid: A.uid });
-const pt2 = await C.call("createPrivateTable", { type: "ozel2", lang: "tr", name: "Can" }).catch((e) => ({ err: e.details?.code }));
+const pt2 = await C.call("createPrivateTable", { type: "ozel2ozel", lang: "tr", name: "Can" }).catch((e) => ({ err: e.details?.code }));
 await C.call("sendFriendRequest", { targetUid: B.uid });
 await C.call("inviteFriend", { tableId: pt2.tableId, friendUid: B.uid });
 await C.call("leaveTable", { tableId: pt2.tableId });
@@ -72,7 +72,7 @@ check("kapanan masanın daveti görünmez", !(await B.call("friendsStatus")).inv
 // Davet gelen oyuncu daveti göndereni engelleyebilir: davet düşer, bir daha davet edemez
 const D = await client("Deniz");
 await D.call("sendFriendRequest", { targetUid: B.uid });
-const pt3 = await D.call("createPrivateTable", { type: "ozel2", lang: "tr", name: "Deniz" });
+const pt3 = await D.call("createPrivateTable", { type: "ozel2ozel", lang: "tr", name: "Deniz" });
 check("Deniz, Bea'yı davet eder", (await D.call("inviteFriend", { tableId: pt3.tableId, friendUid: B.uid })).ok === true);
 const inv3 = (await B.call("friendsStatus")).invites.find((i) => i.tableId === pt3.tableId);
 check("davette gönderenin kimliği var (engellemek için)", inv3?.fromUid === D.uid && inv3?.name === "Deniz", JSON.stringify(inv3));

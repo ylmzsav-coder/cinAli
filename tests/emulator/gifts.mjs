@@ -44,7 +44,7 @@ check("yeni hediyeler: büyüteç 200, dolma kalem 300 gönderilir", await (asyn
 check("yetersiz çip", (await errCode(A.call("sendGift", { toUid: B.uid, giftId: "araba" }).then(() => A.call("sendGift", { toUid: B.uid, giftId: "araba" })))) === "notEnoughChips");
 // Masadaki oyuncuya (arkadaş değil) hediye
 await C.call("testSetStats", { played: 10, won: 9 });
-const room = await C.call("createPrivateTable", { type: "ozel2", lang: "tr", name: "Can" });
+const room = await C.call("createPrivateTable", { type: "ozel2ozel", lang: "tr", name: "Can" });
 const D = await client("Dio");
 await D.call("testSetStats", { played: 10, won: 9 });
 await D.call("joinPrivateTable", { code: room.code, name: "Dio" });

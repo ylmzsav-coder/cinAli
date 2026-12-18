@@ -413,7 +413,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   console.log("\n== Çevrimiçi: Kök Değeri sayfası — beğeni ve herkese açık yorumlar");
   {
     const A = await player(browser, "Yazar"), B = await player(browser, "Okur");
-    for (const p of [A, B]) { await p.locator(".wordnum-hub").tap(); await W(p, 400); }
+    for (const p of [A, B]) { await p.locator(".wordnum-hub:not(.practice-hub)").tap(); await W(p, 400); }
     await until(async () => /Beğen/.test(await A.locator(".wordnum-like-btn").innerText()), 10000);
     await A.locator(".wordnum-like-btn").tap();
     await until(async () => /Beğendin/.test(await A.locator(".wordnum-like-btn").innerText()), 10000);
@@ -429,8 +429,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     // Diğer oyuncu: sayfayı yeniden açınca beğeni sayısını ve yorumu görür
     await B.reload(); await W(B, 800);
     if (await B.locator(".splash-hit").count()) await B.locator(".splash-hit").tap();
-    await until(async () => (await B.locator(".wordnum-hub").count()) > 0, 15000);
-    await B.locator(".wordnum-hub").tap();
+    await until(async () => (await B.locator(".wordnum-hub:not(.practice-hub)").count()) > 0, 15000);
+    await B.locator(".wordnum-hub:not(.practice-hub)").tap();
     await until(async () => (await B.locator(".wordnum-like-btn .wordnum-count-badge").count()) > 0, 15000);
     const likeTxt = await B.locator(".wordnum-like-btn").innerText(), comTxt = await B.locator(".wordnum-comment-btn").innerText();
     check("diğer oyuncu beğeni ve yorum sayısını görür", /🤍 Beğen\s*[1-9]/.test(likeTxt) && /Yorum\s*[1-9]/.test(comTxt), `${likeTxt} | ${comTxt}`);
@@ -471,7 +471,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     check(`${nm}: Vildan davet koduyla oturdu, oda dolunca oyun kendiliğinden başladı`, started);
     const oppName = async (p) => (await p.locator(".ct-top .ct-seat-name").innerText().catch(() => ""));
     check(`${nm}: rakip karşıda (bilgisayar yok)`, /Vildan/.test(await oppName(U)) && /Umut/.test(await oppName(V)), `${await oppName(U)} / ${await oppName(V)}`);
-    if (code0 !== "cifte") check(`${nm}: masada sohbet düğmesi yok`, (await U.locator(".ct-chat-btn, .voice-btn").count()) === 0);
+    // Uzay da Çiftetelli gibi sohbetli (yazılı ve sesli); sohbet akışı Çiftetelli bölümünde ayrıntılı denetlenir
+    if (code0 !== "cifte") check(`${nm}: masada 💬 sohbet düğmesi var`, (await U.locator(".ct-chat-btn").count()) === 1);
     else {
       // Çiftetelli: yazılı sohbet (sunucu filtreli) ve sesli sohbet
       for (const p of [U, V]) {
@@ -501,7 +502,12 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       const turnOf = async () => ((await U.locator(".ct-deck.ready").count()) ? U : (await V.locator(".ct-deck.ready").count()) ? V : null);
       let me = null;
       await until(async () => !!(me = await turnOf()), 10000);
-      if (!me) break;
+      if (!me) {
+        // Tanı: sıra kimsede görünmüyorsa iki ekranın durumu yazılsın
+        const st = async (p) => p.evaluate(() => ({ hint: document.querySelector(".ct-hint")?.textContent, deck: document.querySelector(".ct-deck")?.className, discard: document.querySelector(".ct-discard")?.className + (document.querySelector(".ct-discard")?.disabled ? " [disabled]" : ""), over: !!document.querySelector(".ct-over"), modal: [...document.querySelectorAll(".modal, [role=dialog]")].map((x) => x.className).join(",") }));
+        console.log(`  (tanı) ${nm} hamle ${moves}: U ${JSON.stringify(await st(U))} · V ${JSON.stringify(await st(V))}`);
+        break;
+      }
       const other = me === U ? V : U;
       const deck0 = Number((await me.locator(".ct-deck-n").innerText()).trim());
       // Sırası gelen oyuncunun destesi nabız gibi atar (animasyon): dokunuş beklemeden yapılır
@@ -515,6 +521,9 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
         await me.locator(".ct-rack .ct-tile:not(.ghost)").first().tap({ force: true });
         await W(me, 150);
         await me.locator(".ct-discard").tap({ force: true });
+        // Çiftin taşı atılırken oyun önce sorar ("Emin misin?"): onaylanır
+        await W(me, 200);
+        if (await me.locator(".risky-modal button.danger").count()) await me.locator(".risky-modal button.danger").tap();
         await until(async () => (await me.locator(".ct-discard[disabled]").count()) > 0, 8000);
       }
       moves++;
