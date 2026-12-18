@@ -1,9 +1,9 @@
 /**
- * Okey ıstakası: 2 sıra × 16 yuva. Taşlar yuvalara istenildiği gibi yerleşir;
+ * Okey ıstakası: 2 sıra × 13 yuva (kullanıcının isteğiyle 16'dan 13'e: taşlar daha büyük). Taşlar yuvalara istenildiği gibi yerleşir;
  * aynı sırada yan yana duran taşlar bir grup (kelime adayı) oluşturur, boş
  * yuvalar grupları ayırır. Saf fonksiyonlar (test edilebilir).
  */
-export const RACK_COLS = 16;
+export const RACK_COLS = 13;
 export const RACK_ROWS = 2;
 export const RACK_SLOTS = RACK_COLS * RACK_ROWS;
 
@@ -40,7 +40,7 @@ export function syncSlots(slots: Slots, rackIds: number[], preferred: number | n
         }
       }
     }
-    if (at < 0) break; // yer yok (olmamalı: 32 yuva > en fazla 16 taş)
+    if (at < 0) break; // yer yok (olmamalı: 26 yuva > elde en fazla 21 taş)
     next[at] = id;
     placed.add(id);
   }
