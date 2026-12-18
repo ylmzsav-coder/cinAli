@@ -259,12 +259,15 @@ function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; fol
           tek satırda WORD UZAY, altında OKEY) */}
       <div className="feed-me-brand"><BrandLogo /></div>
       {/* Profil sahibinin adı: logonun altında, fotoğrafın üstünde (eski yerinde; kullanıcının isteğiyle geri geldi) */}
-      <div className="feed-me-name">{me.name}</div>
+      {/* Ad solda, Takipçiler / Takip aynı satırda en sağda (kullanıcının isteği) */}
+      <div className="feed-me-top">
+        <div className="feed-me-name">{me.name}</div>
+        <Followers n={followers} onOpen={(k) => ctx.follows(me, k)} />
+      </div>
       {/* Fotoğrafın alt kenarı Katılma satırının alt çizgisiyle aynı hizada (kullanıcının isteği) */}
       <div className="feed-me-body is-me">
       <CardPhoto name={me.name} photo={me.photo} rate={me.rate} />
       <div className="feed-me-info">
-        <Followers n={followers} onOpen={(k) => ctx.follows(me, k)} />
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={me.rate} /></div>
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(me.favorite) ?? "–"}</b></div>
@@ -291,11 +294,13 @@ function PlayerHeader({ a, ctx, followers, iFollow, onFollow, chipsWon }: { a: F
   return (
     <div className="feed-me">
       {/* Ad en üstte, fotoğraf ve bilgiler altında */}
-      <div className="feed-me-name">{a.name}</div>
+      <div className="feed-me-top">
+        <div className="feed-me-name">{a.name}</div>
+        <Followers n={followers} onOpen={(k) => ctx.follows(a, k)} />
+      </div>
       <div className="feed-me-body">
       <CardPhoto name={a.name} photo={a.photo} rate={a.rate} />
       <div className="feed-me-info">
-        <Followers n={followers} onOpen={(k) => ctx.follows(a, k)} />
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={a.rate} /></div>
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(a.favorite) ?? "–"}</b></div>
