@@ -134,6 +134,14 @@ export function Tutorial({ onDone }: { onDone: () => void }) {
             ))}
           </span>
         </p>
+        {/* Aynı harf per'i (3 farklı renk) ve alfabe per'i örnekleri */}
+        <p className="tut-word tut-per">4. {t("tutPer")}
+          <span className="tut-examples" aria-hidden>
+            {t("tutPerEx").split(" · ").map((w, k) => (
+              <span key={w} className={`tut-ex-word ${k === 0 ? "tut-ex-same" : "tut-ex-run"}`}>{[...w].map((ch, i) => <i key={i}>{ch}</i>)}</span>
+            ))}
+          </span>
+        </p>
         <button type="button" className="primary" onClick={done}>{t("tutOk")}</button>
       </div>
     </div>
