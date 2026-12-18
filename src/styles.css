@@ -3052,8 +3052,8 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .ct-take-tag.helpful { background: #43d16b; color: #06280f; }
 @media (prefers-reduced-motion: reduce) { .ct-pile.helpful .ct-tile { animation: none; box-shadow: 0 0 20px 4px rgba(67, 209, 107, 0.85); } }
 @media (prefers-reduced-motion: reduce) { .ct-take-box.ready.helpful { animation: none; box-shadow: 0 0 20px 4px rgba(67, 209, 107, 0.85); } }
-/* Çayhane TAŞ DİZ daha büyük (kullanıcı isteği) */
-.okey-rack .rack-arrange { padding: 12px 11px; border-radius: 14px; font-size: clamp(0.85rem, 3.4vh, 1.35rem); gap: 3px; }
+/* Çayhane TAŞ DİZ daha büyük (kullanıcı isteği); ıstakanın sol ucuna yakın, kenar çıtasına binmesin */
+.okey-rack .rack-arrange { left: 3px; padding: 12px 9px; border-radius: 14px; font-size: clamp(0.85rem, 3.4vh, 1.35rem); gap: 3px; }
 /* Word 101 Masa 1: "101 PUAN AÇAR" üst çubukta, kumbaranın yanında (TAŞ DİZ ıstakanın solunda) */
 .okey .topbar > .title > .top-need {
   flex: none; display: inline-flex; align-items: center; gap: 5px; height: 46px; padding: 0 10px; margin-left: 4px;
