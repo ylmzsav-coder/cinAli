@@ -4,6 +4,7 @@
  * beğeni, yorum, oyun isteği ve şikâyet.
  * Sunucu varsa akış herkese açıktır; yoksa paylaşımlar yalnızca bu cihazda görünür (feed.ts).
  */
+import { ExitIcon } from "./ExitIcon";
 import { useCallback, useEffect, useRef, useState, type ChangeEvent } from "react";
 import { errorText, formatNumber, t, uiLocale } from "../i18n";
 import {
@@ -751,7 +752,7 @@ export function FeedModal({ onClose, draft, onGame, start = "mine", player }: { 
             <button type="button" role="tab" aria-selected={view.tab === "all"} className={view.tab === "all" ? "primary" : ""} onClick={() => setView({ tab: "all" })}>🌍 {t("feedTabAll")}</button>
           </div>
           {/* Çıkış: Akış kapanır, ana menüye (ya da oyun sonu ekranına) dönülür */}
-          <button type="button" className="feed-close feed-exit" onClick={onClose}>🚪 {t("exitShort")}</button>
+          <button type="button" className="feed-close feed-exit exit-square" onClick={onClose} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
         </div>
         <div className="feed-scroll" ref={scrollRef}>
           {view.tab === "player" && (

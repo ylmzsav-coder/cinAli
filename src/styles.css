@@ -3403,3 +3403,9 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .tut-ex-run i:nth-child(4n+3) { color: var(--c-kirmizi); }
 .tut-ex-run i:nth-child(4n) { color: #111; }
 .tutorial-card { max-height: calc(100dvh - 16px); overflow-y: auto; } /* küçük ekranda kart taşmasın */
+/* Profilim / Ana akış: Çıkış, oyundaki kare Çıkış simgesiyle aynı (kullanıcının isteği) */
+.feed-exit.exit-square, .portrait-page .feed-exit.exit-square {
+  background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important;
+  display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 0;
+}
+.feed-exit.exit-square .exit-ico { width: 46px; height: 46px; }
