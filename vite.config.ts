@@ -44,6 +44,8 @@ export default defineConfig({
         globPatterns: ["**/*.{js,css,html,svg,png,m4a}"],
         // Resim denetimi modeli (~5 MB) önceden indirilmez: yalnızca profil resmi seçilince yüklenir
         globIgnores: ["**/photocheck-*.js", "**/group1-shard*.js", "**/model.min-*.js"],
+        // Web bildirimleri: bildirimi gösterir, tıklanınca oyunu açar (public/push-sw.js)
+        importScripts: ["push-sw.js"],
         runtimeCaching: [
           {
             urlPattern: /\/dict\/[a-z]{2}\.txt(\?.*)?$/,

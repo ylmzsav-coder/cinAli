@@ -34,6 +34,8 @@ const config = EMULATOR
       authDomain: env.VITE_FIREBASE_AUTH_DOMAIN as string | undefined,
       projectId: env.VITE_FIREBASE_PROJECT_ID as string | undefined,
       appId: env.VITE_FIREBASE_APP_ID as string | undefined,
+      // Web bildirimleri için gönderici numarası: uygulama kimliğinin ikinci parçası (1:<numara>:web:…)
+      messagingSenderId: (env.VITE_FIREBASE_APP_ID as string | undefined)?.split(":")[1],
       storageBucket: env.VITE_FIREBASE_STORAGE_BUCKET as string | undefined,
     };
 

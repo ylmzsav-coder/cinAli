@@ -1,5 +1,5 @@
 /**
- * Telefon bildirimleri (Firebase Cloud Messaging): uygulama kapalıyken de gelir.
+ * Telefon ve web bildirimleri (Firebase Cloud Messaging): uygulama ya da sayfa kapalıyken de gelir.
  *
  * Firestore (yalnızca sunucu; istemci kurallarda kapalı):
  *  pushTokens/{token}   { uid, lang, at }   (bir hesabın en çok 5 cihazı)
@@ -86,6 +86,8 @@ export async function sendPush(uid: string, kind: PushKind, compose: Compose, da
           notification: { title, body },
           data: { kind, ...data },
           android: { priority: "high", notification: { icon: "ic_stat_notify", color: "#6b8e3f", tag: `${kind}${data.tableId ?? data.from ?? ""}` } },
+          // Web: bildirimi servis worker gösterir (public/push-sw.js); hemen iletilsin
+          webpush: { headers: { Urgency: "high", TTL: String(36 * 3600) } },
         });
       } catch (e) {
         const code = (e as { code?: string }).code ?? "";

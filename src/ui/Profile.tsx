@@ -1,4 +1,4 @@
-import { PUSH_ON } from "../push";
+import { PUSH_ON, WEB_PUSH_ON, askWebPush, webPushPermission } from "../push";
 import { W101Icon } from "./BrandLogo";
 import { PhotoCrop } from "./PhotoCrop";
 import { CartIcon } from "./CartIcon";
@@ -369,6 +369,7 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [webPerm, setWebPerm] = useState(() => webPushPermission());
   const rows: { key: keyof Settings; label: string; hint: string; on: boolean }[] = [
     { key: "showPhoto", label: t("setShowPhoto"), hint: t("setShowPhotoHint"), on: settings.showPhoto !== false },
     { key: "invites", label: t("setInvites"), hint: t("setInvitesHint"), on: settings.invites !== false },
@@ -419,6 +420,13 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
               onClick={() => onSettings({ ...settings, [r.key]: !r.on })}><i /></button>
           </li>
         ))}
+        {/* Web: tarayıcı bildirim izni yalnızca oyuncu dokununca istenir */}
+        {WEB_PUSH_ON && settings.notify !== false && webPerm !== "granted" && (
+          <li className="web-push-row">
+            <span className="settings-label">🔔 {t("webPushAsk")}<small>{webPerm === "denied" ? t("webPushDenied") : t("pushSetHint")}</small></span>
+            {webPerm !== "denied" && <button type="button" className="primary web-push-btn" onClick={() => void askWebPush().then((p) => setWebPerm(p))}>{t("webPushAllow")}</button>}
+          </li>
+        )}
       </ul>
       <BlockedList />
       <p className="muted small app-version">Word Uzay Okey · v {typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : ""}</p>

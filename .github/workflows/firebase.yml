@@ -3,7 +3,7 @@ name: Firebase'e yayınla
 # Web sürümü (Hosting), sunucu fonksiyonları (Functions) ve güvenlik kuralları (Firestore, Storage).
 # Çalışması için depoda şunlar tanımlı olmalı (Settings > Secrets and variables > Actions):
 #   Secret:    FIREBASE_SERVICE_ACCOUNT  (Firebase hizmet hesabı JSON anahtarı)
-#   Variables: VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_APP_ID, VITE_FIREBASE_STORAGE_BUCKET (Akış videoları)
+#   Variables: VITE_FIREBASE_VAPID_KEY (web bildirimleri, isteğe bağlı), VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_APP_ID, VITE_FIREBASE_STORAGE_BUCKET (Akış videoları)
 # Tanımlı değilse iş atlanır (hata vermez).
 
 on:
@@ -50,6 +50,8 @@ jobs:
           VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
           VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          # Web bildirimleri: Firebase konsolu > Proje ayarları > Cloud Messaging > Web Push sertifikaları (anahtar çifti)
+          VITE_FIREBASE_VAPID_KEY: ${{ vars.VITE_FIREBASE_VAPID_KEY }}
       - name: Yayınla
         if: env.HAS_FIREBASE == 'true'
         env:

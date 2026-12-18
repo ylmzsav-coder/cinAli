@@ -459,11 +459,15 @@ export function App() {
   // "Sıra sende" bildirimine dokununca o bekleyen oyun açılır (ana menüdeyken)
   const screenRef = useRef(screen);
   screenRef.current = screen;
-  useEffect(() => onPushTap((tableId) => {
+  const [pushTable, setPushTable] = useState<string | null>(null);
+  useEffect(() => onPushTap((tableId) => setPushTable(tableId)), []);
+  useEffect(() => {
+    if (!pushTable || !started) return;
+    setPushTable(null);
     if (screenRef.current !== "hub") return;
-    setOnline({ kind: "resume", tableId });
+    setOnline({ kind: "resume", tableId: pushTable });
     setScreen("online");
-  }), []);
+  }, [pushTable, started]);
   // Çevrimiçi durumu (arkadaş listesindeki yeşil nokta)
   useEffect(() => {
     if (started) startHeartbeat(settings.name, settings.invites !== false);

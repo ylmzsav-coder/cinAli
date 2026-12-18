@@ -3379,3 +3379,4 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 @media (max-height: 430px) { .hub-left > .hub-leaders .hub-feed-row .leader-btn { min-height: 50px; font-size: 1.02rem; } }
 @media (max-height: 370px) { .hub-left > .hub-leaders .hub-feed-row .leader-btn { min-height: 44px; font-size: 0.92rem; } }
 @media (max-height: 345px), (max-width: 700px) { .hub-left > .hub-leaders .hub-feed-row .leader-btn { min-height: 40px; font-size: 0.88rem; } }
+.web-push-btn { flex: none; min-height: 0; padding: 6px 14px; } /* Ayarlar: tarayıcı bildirim izni */
