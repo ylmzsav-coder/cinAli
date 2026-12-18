@@ -304,7 +304,6 @@ const es: Messages = {
   chat_almost: "¡Casi!",
   chat_oops: "¡Ups!",
   chat_thanks: "¡Gracias!",
-  chat_thanksFollow: "¡Gracias por seguirme!",
   chat_gg: "¡Felicidades!",
   chat_helloCayhane: "Hello Casa de té",
   chat_helloCarli: "Hello Çarli",

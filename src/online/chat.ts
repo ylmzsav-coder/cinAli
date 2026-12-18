@@ -5,7 +5,7 @@
  */
 export const CHAT_MESSAGES = [
   // "Teşekkürler" başta: panelde kaydırmadan görünsün
-  "hello", "thanks", "thanksFollow", "goodLuck", "niceWord", "wellPlayed", "thinking",
+  "hello", "thanks", "goodLuck", "niceWord", "wellPlayed", "thinking",
   "hurry", "almost", "oops", "gg",
   // Masaya selam: her masada yalnızca o masanınki görünür (sonunda el sallayan yüz)
   "helloCayhane", "helloCarli", "helloFifty", "helloSosyete",
@@ -54,7 +54,6 @@ export const BOT_REPLIES: Partial<Record<ChatMessageId, ChatMessageId[]>> = {
   wellPlayed: ["thanks"],
   hurry: ["thinking"],
   thanks: [],
-  thanksFollow: [],
   gg: ["thanks", "wellPlayed"],
   helloCayhane: ["helloCayhane", "hello"],
   helloCarli: ["helloCarli", "hello"],
