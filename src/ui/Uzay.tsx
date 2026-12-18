@@ -2,7 +2,7 @@
  * Uzay: 8 gezegen + Güneş, Ay, Yıldız + Astronot, Uzaylı, Mekik (14 per) + Yıldırım (joker); 14 peri ilk dizen kazanır.
  * Masa, ıstaka, sürükle-bırak, süre ve ödeme ortak çek-at ekranındadır (MatchGame).
  */
-import { MatchGame, RACK_SLOTS, type Home, type TileProps, type Variant } from "./MatchGame";
+import { MatchGame, type Home, type TileProps, type Variant } from "./MatchGame";
 import { SYMBOLS, symName, TARGET, type Sym, type UState, type UTile, autoStep, botStep, discardUzay, distinctCount, helps, newUzay, VERSION } from "../uzay/engine";
 import { SymArt, UzayIcon } from "../uzay/art";
 import { t, uiLang } from "../i18n";
@@ -55,20 +55,22 @@ function highlighted(rack: UTile[]): Set<number> {
 }
 
 /**
- * Gölgeli ıstaka (10 sütun × 2 sıra): solda 8 gezegen 4 üstte 4 altta; hemen yanlarında üstte Güneş, Ay, Yıldız;
- * altta Astronot, Uzaylı, Mekik. Sağdaki 6 boş yuva fazla taşlar ve joker (yıldırım) içindir;
- * jokerin gölgesi yoktur, ilk boş yuvaya oturur.
+ * Gölgeli ıstaka (Çiftetelli gibi 12 sütun × 2 sıra = 24 yuva): solda 8 gezegen 4 üstte 4 altta; hemen yanlarında
+ * üstte Güneş, Ay, Yıldız; altta Astronot, Uzaylı, Mekik. Sağdaki 10 boş yuva ("TAŞ / KOY" yazılı) fazla taşlar
+ * ve joker (yıldırım) içindir; jokerin gölgesi yoktur, ilk boş yuvaya oturur.
  */
+export const COLS = 12;
 const HOME_SLOTS: Record<string, number[]> = {
   mercury: [0], venus: [1], world: [2], mars: [3],
-  jupiter: [10], saturn: [11], uranus: [12], neptune: [13],
+  jupiter: [COLS], saturn: [COLS + 1], uranus: [COLS + 2], neptune: [COLS + 3],
   sun: [4], moon: [5], star: [6],
-  astronaut: [14], alien: [15], shuttle: [16],
+  astronaut: [COLS + 4], alien: [COLS + 5], shuttle: [COLS + 6],
 };
+const DROP_SLOTS = [7, 8, 9, 10, 11].flatMap((c) => [c, COLS + c]);
 export const UZAY_HOME: Home = {
-  ghosts: Array.from({ length: RACK_SLOTS }, (_, i) => Object.keys(HOME_SLOTS).find((k) => HOME_SLOTS[k][0] === i) ?? null),
+  ghosts: Array.from({ length: COLS * 2 }, (_, i) => Object.keys(HOME_SLOTS).find((k) => HOME_SLOTS[k][0] === i) ?? null),
   slotsFor: (fig) => HOME_SLOTS[fig] ?? [],
-  markLines: Object.fromEntries([7, 8, 9, 17, 18, 19].map((i) => [i, ["cfDropTop", "cfDropBottom"]])),
+  markLines: Object.fromEntries(DROP_SLOTS.map((i) => [i, ["cfDropTop", "cfDropBottom"]])),
 };
 
 type S = Variant["newGame"] extends (...a: never[]) => infer R ? R : never;
@@ -77,6 +79,7 @@ export const UZAY: Variant = {
   id: "uzay", saveKey: "wordokey.uzay", stakeKey: "wordokey.uzayStake", introKey: "wordokey.uzayIntroHide", version: VERSION,
   Icon: UzayIcon,
   seats: 2,
+  cols: COLS,
   keys: { title: "spaceTitle", introTitle: "uzIntroTitle", introText: "uzIntroText", progress: "uzProgress", hintFirst: "uzHintFirst", forfeited: "uzForfeited", win: "uzWin", lost: "uzLost" },
   newGame: (n, b, seed) => newUzay(n, b, seed) as unknown as S,
   botStep: (s) => botStep(s as unknown as UState) as unknown as S,

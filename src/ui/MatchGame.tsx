@@ -667,7 +667,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   const w = state.winner ?? null;
 
   return (
-    <div className={`ct-game ${V.id}-game`}>
+    <div className={`ct-game ${V.id}-game${n === 2 ? " ct-duo" : ""}`}>
       <div className="ct-top seat-up">
         <span className="ct-title"><Icon /> <span className="ct-title-text">{t(K.title)}</span><span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(topSeat, "top")}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
