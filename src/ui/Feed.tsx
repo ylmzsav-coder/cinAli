@@ -489,7 +489,6 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
           onClick={() => (videoOk ? vRef.current?.click() : setErr(t("err.videoSosyeteOnly", { need: VIDEO_MIN_RATE, games: VIDEO_MIN_GAMES, rate: ctx.me.rate, played: ctx.me.played })))}>
           {videoOk ? "🎬" : "🔒"} {t("feedAddVideo")}
         </button>
-        <span className="feed-count muted small">{text.length}/{MAX_POST_TEXT}</span>
         <button type="button" className="primary" disabled={busy || checking || !!vCheck} onClick={submit}>📤 {t("feedShare")}</button>
       </div>
     </div>

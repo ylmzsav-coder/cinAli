@@ -3214,7 +3214,7 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
   .portrait-page .feed-compose-bar { flex-wrap: wrap; gap: 6px; }
   /* Paylaş düğmesi alt satırda soldan sağa tam genişlik */
   .portrait-page .feed-compose-bar > button.primary { flex: 1 1 100%; justify-content: center; padding: 10px 14px; font-size: 1.05rem; }
-  .portrait-page .feed-compose-bar > button:not(.primary) { padding: 6px 10px; font-size: 0.85rem; }
+  .portrait-page .feed-compose-bar > button:not(.primary) { flex: 1 1 calc(50% - 3px); justify-content: center; padding: 6px 4px; font-size: 0.85rem; }
 }
 
 /* Fotoğrafı ayarla: 2:3 çerçeve, içinde yuvarlak profil resmi dairesi */
@@ -3369,3 +3369,6 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .modal.profile-modal .seat-follow-btn { background: linear-gradient(#ffe082, #ffb300); color: #3b2500; border: 0; font-weight: 800; }
 .modal.profile-modal .seat-follow-btn.is-on { background: rgba(255,255,255,0.9); color: #1b5e20; }
 .follow-notice-btns .follow-thanks-btn { background: linear-gradient(#64b5f6, #1e88e5); color: #fff; border: 0; font-weight: 800; text-shadow: 0 1px 0 rgba(0,0,0,0.35); }
+
+/* Resim ekle / Video ekle: satırı ikiye bölüp kaplar (Yazıyor / Kart paylaş gibi); karakter sayacı kaldırıldı */
+.feed-compose-bar > button:not(.primary) { flex: 1 1 0; justify-content: center; padding: 6px 4px; font-size: 0.85rem; }
