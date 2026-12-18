@@ -563,6 +563,9 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     const X = await player(browser, "Yusuf"), Y = await player(browser, "Zeynep");
     const opp = async (p) => (await p.locator(".opp .name-btn, .topbar-center .name-btn").allInnerTexts()).join(" ");
     await X.locator(".duel-hub:not(.duel2-hub)").first().tap(); await W(X, 400);
+    // Word 101 Masa 1 sohbetli: yetişkin oyuncu ilk girişte sohbet kurallarını onaylar
+    if (await X.locator(".chat-terms .primary").count()) { await X.locator(".chat-terms .primary").tap(); await W(X, 400); }
+    await X.locator(".duel-intro-ok, .room-stake").first().waitFor({ timeout: 5000 }).catch(() => {});
     if (await X.locator(".duel-intro-ok").count()) { await X.locator(".duel-intro-ok").tap(); await W(X, 200); }
     await X.locator(".room-stake button").first().tap();
     await X.locator(".sosyete-friend").tap();
