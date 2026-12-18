@@ -1037,7 +1037,7 @@ const tr = {
   feedFollowing: "Takip",
   feedFollowEmpty: "Listede kimse yok.",
   feedFollowOffline: "Takip listesi çevrimiçi oyun açılınca burada görünür.",
-  feedKindText: "Yazı",
+  feedKindText: "Yazıyor",
   feedKindDuel: "Düello çağrısı",
   feedKindMoment: "Oyun anı",
   feedKindPersonal: "Özel",
