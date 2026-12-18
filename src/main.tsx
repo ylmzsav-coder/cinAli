@@ -11,27 +11,53 @@ if (Capacitor.isNativePlatform()) {
     .then(({ StatusBar, Style }) => StatusBar.setStyle({ style: Style.Dark }))
     .catch(() => {});
 } else {
-  // Web: çevrimdışı çalışma ve "Ana ekrana ekle" için servis worker
-  // Yeni sürüm oyunun ortasında sayfayı yenilemez: uygulama arka plana geçince
-  // (ya da hâlâ açılış ekranındaysa hemen) sessizce güncellenir.
+  // Web: çevrimdışı çalışma ve "Ana ekrana ekle" için servis worker.
+  // Yeni sürüm oyunun ortasında sayfayı yenilemez: açılış ekranında, menüdeyken ya da
+  // uygulama arka plana geçince sessizce güncellenir. Telefonda sekme/uygulama günlerce
+  // kapanmadan açık kalabildiği için yeni sürüm, uygulamaya her dönüldüğünde ve yarım
+  // saatte bir ayrıca denetlenir (yoksa telefon haftalarca eski sürümde kalıyordu).
   import("virtual:pwa-register").then(({ registerSW }) => {
+    let pending = false;
+    const idle = () =>
+      sessionStorage.getItem("wordokey.started") !== "1" ||
+      (document.documentElement.dataset.screen === "hub" &&
+        !document.querySelector('.modal, [role="dialog"], .photo-sheet, .legal-overlay, .lang-modal')) ||
+      document.visibilityState === "hidden";
+    const tryUpdate = () => {
+      if (pending && idle()) {
+        pending = false;
+        void update(true);
+      }
+    };
     const update = registerSW({
       immediate: true,
       onNeedRefresh() {
-        const onSplash = sessionStorage.getItem("wordokey.started") !== "1";
-        if (onSplash) {
-          void update(true);
-          return;
-        }
-        const later = () => {
-          if (document.visibilityState === "hidden") {
-            document.removeEventListener("visibilitychange", later);
-            void update(true);
-          }
+        pending = true;
+        tryUpdate();
+        // Menüde bir pencere (profil, akış…) açıksa kapanınca güncellensin
+        if (pending) setInterval(tryUpdate, 10_000);
+      },
+      onRegisteredSW(_url, reg) {
+        if (!reg) return;
+        let last = Date.now();
+        const check = () => {
+          if (Date.now() - last < 60_000 || !navigator.onLine) return;
+          last = Date.now();
+          void reg.update().catch(() => {});
         };
-        document.addEventListener("visibilitychange", later);
+        setInterval(() => {
+          last = 0;
+          check();
+        }, 30 * 60_000);
+        document.addEventListener("visibilitychange", () => {
+          if (document.visibilityState === "visible") check();
+        });
+        window.addEventListener("pageshow", (e) => {
+          if (e.persisted) check();
+        });
       },
     });
+    document.addEventListener("visibilitychange", tryUpdate);
   });
 }
 

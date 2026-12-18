@@ -146,6 +146,10 @@ export function App() {
     return g ? settle(g) : null;
   });
   const [dict, setDict] = useState<Dictionary | null>(null);
+  // Yeni sürüm yalnızca menüdeyken (oyun dışında) yenilenerek yüklenir (main.tsx)
+  useEffect(() => {
+    document.documentElement.dataset.screen = started ? screen : "splash";
+  }, [screen, started]);
   const [loadError, setLoadError] = useState(false);
   /** Çevrimiçi modda oturulan masa (menüden dönülebilir). */
   const [online, setOnline] = useState<OnlineEntry | null>(null);
