@@ -17,6 +17,7 @@ export { sendFeedback } from "./feedback";
 export { acceptInvite, clearNotices, declineInvite, friendsStatus, heartbeat, inviteFriend, onlineCount, removeFriend, respondFriendRequest, sendFriendRequest, thankFollow } from "./social";
 export { convertAllGifts, convertGift, sendGift, tableGifts } from "./gifts";
 export { deleteAccount } from "./account";
+export { setPushToken } from "./push";
 export { leaderboards } from "./leaders";
 export { blockPlayer, blockedList, unblockPlayer } from "./blocks";
 export { wordNumComment, wordNumDelete, wordNumFeed, wordNumLike, wordNumReport } from "./wordnum";

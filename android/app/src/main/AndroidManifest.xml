@@ -21,6 +21,10 @@
             </intent-filter>
         </activity>
 
+        <!-- Telefon bildirimleri (Firebase Cloud Messaging): uygulama kapalıyken gelen bildirimin simgesi ve rengi -->
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat_notify" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/notify_color" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -33,6 +37,7 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- VIP Oda sesli sohbeti: yalnızca oyuncu 🎤 düğmesine basınca istenir -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />

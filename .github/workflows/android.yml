@@ -21,8 +21,22 @@ jobs:
       - run: npm ci
       # Firebase yapılandırması depo değişkenlerinden (Settings > Secrets and variables > Actions > Variables).
       # Tanımlı değilse uygulama çevrimdışı modda (cihazda) derlenir.
+      # Telefon bildirimleri (Firebase Cloud Messaging): Firebase konsolundan indirilen google-services.json
+      # GitHub secret'ı GOOGLE_SERVICES_JSON olarak eklenirse APK'ya konur ve bildirimler açılır.
+      - name: Bildirim ayarı (google-services.json)
+        env:
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          if [ -n "$GOOGLE_SERVICES_JSON" ] && printf '%s' "$GOOGLE_SERVICES_JSON" | node -e 'JSON.parse(require("fs").readFileSync(0,"utf8"))'; then
+            printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
+            echo "VITE_PUSH=1" >> "$GITHUB_ENV"
+            echo "Telefon bildirimleri açık"
+          else
+            echo "::notice::GOOGLE_SERVICES_JSON yok; telefon bildirimleri kapalı derlenir."
+          fi
       - run: npm run build
         env:
+          VITE_PUSH: ${{ env.VITE_PUSH }}
           # Test yapısı: mağaza taklit edilir, gerçek ödeme alınmaz
           VITE_TEST_STORE: "1"
           VITE_FIREBASE_API_KEY: ${{ vars.VITE_FIREBASE_API_KEY }}

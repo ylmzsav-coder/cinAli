@@ -13,6 +13,7 @@ import { FieldValue } from "firebase-admin/firestore";
 import { onCall } from "firebase-functions/v2/https";
 import { db, fail, uidOf } from "./common";
 import { cleanName } from "./profanity";
+import { pushInvite, pushNotice } from "./push";
 import { ONLINE_SHOW_AT } from "../../src/economy/config";
 import { ratePercent, sameTier } from "../../src/economy/tables";
 
@@ -83,7 +84,10 @@ export const sendFriendRequest = onCall(async (req) => {
   await assertNotBanned(uid);
   const target = str(req.data?.targetUid);
   if (!target || target === uid) fail("badRequest", {}, "invalid-argument");
-  return db.runTransaction(async (t) => {
+  // Takip edilene telefon bildirimi (işlemden sonra; zaten takip ediliyorsa gitmez)
+  let notice: { kind: "follow"; from: string; name: string } | null = null;
+  const res = await db.runTransaction(async (t) => {
+    notice = null;
     const [them, already, me] = await Promise.all([t.get(userRef(target)), t.get(friendRef(uid, target)), t.get(userRef(uid))]);
     if (!them.exists) return fail("userNotFound", {}, "not-found");
     if (await blockedEither(uid, target, t)) fail("blocked", {}, "permission-denied");
@@ -91,11 +95,14 @@ export const sendFriendRequest = onCall(async (req) => {
     const now = Date.now();
     t.set(friendRef(uid, target), { name: (them.data()?.name as string) || "?", fid: target, since: now });
     t.set(followNoticeRef(target, uid), { kind: "follow", from: uid, name: (me.data()?.name as string) || "?", at: now });
+    notice = { kind: "follow", from: uid, name: (me.data()?.name as string) || "?" };
     // Eski sürümden kalan bekleyen istekler temizlenir
     t.delete(requestRef(uid, target));
     t.delete(requestRef(target, uid));
     return { status: "friends" };
   });
+  if (notice) await pushNotice(target, notice);
+  return res;
 });
 
 /**
@@ -107,13 +114,17 @@ export const thankFollow = onCall(async (req) => {
   await assertNotBanned(uid);
   const target = str(req.data?.targetUid);
   if (!target || target === uid) fail("badRequest", {}, "invalid-argument");
-  return db.runTransaction(async (t) => {
+  let name = "";
+  const res = await db.runTransaction(async (t) => {
     const [follows, me] = await Promise.all([t.get(friendRef(target, uid)), t.get(userRef(uid))]);
     if (!follows.exists) return { ok: false };
     if (await blockedEither(uid, target, t)) fail("blocked", {}, "permission-denied");
-    t.set(userRef(target).collection("notices").doc(`thanks_${uid}`), { kind: "thanks", from: uid, name: (me.data()?.name as string) || "?", at: Date.now() });
+    name = (me.data()?.name as string) || "?";
+    t.set(userRef(target).collection("notices").doc(`thanks_${uid}`), { kind: "thanks", from: uid, name, at: Date.now() });
     return { ok: true };
   });
+  if (res.ok) await pushNotice(target, { kind: "thanks", from: uid, name });
+  return res;
 });
 
 /** Gelen isteği kabul ya da reddet. */
@@ -237,7 +248,9 @@ export const inviteFriend = onCall(async (req) => {
   const id = str(req.data?.tableId);
   const fid = str(req.data?.friendUid);
   if (!id || !fid) fail("badRequest", {}, "invalid-argument");
-  return db.runTransaction(async (t) => {
+  // Davet edilene telefon bildirimi (işlemden sonra)
+  let inv = { name: "", type: "", async: false };
+  const res = await db.runTransaction(async (t) => {
     const [tSnap, fSnap, me] = await Promise.all([t.get(tableRef(id)), t.get(friendRef(uid, fid)), t.get(userRef(uid))]);
     const table = tSnap.data();
     if (!table || !(table.uids as string[]).includes(uid)) return fail("notAtTable", {}, "permission-denied");
@@ -259,8 +272,11 @@ export const inviteFriend = onCall(async (req) => {
     });
     // Davet eden, bekleme ekranında davetin durumunu görür (gönderildi / reddetti)
     t.update(tableRef(id), { [`invited.${fid}`]: (target.data()?.name as string) || "?", [`declined.${fid}`]: FieldValue.delete(), [`accepted.${fid}`]: FieldValue.delete() });
+    inv = { name: (me.data()?.name as string) || "?", type: String(table.type), async: table.async === true };
     return { ok: true };
   });
+  await pushInvite(fid, id, inv);
+  return res;
 });
 
 /**

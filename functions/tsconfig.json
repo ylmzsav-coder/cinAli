@@ -20,6 +20,7 @@
     "../src/game",
     "../src/economy/config.ts",
     "../src/economy/tables.ts",
-    "../src/online/view.ts"
+    "../src/online/view.ts",
+    "../src/i18n/*.ts"
   ]
 }

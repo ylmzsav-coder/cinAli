@@ -1,3 +1,4 @@
+import { PUSH_ON } from "../push";
 import { W101Icon } from "./BrandLogo";
 import { PhotoCrop } from "./PhotoCrop";
 import { CartIcon } from "./CartIcon";
@@ -372,7 +373,7 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
     { key: "showPhoto", label: t("setShowPhoto"), hint: t("setShowPhotoHint"), on: settings.showPhoto !== false },
     { key: "invites", label: t("setInvites"), hint: t("setInvitesHint"), on: settings.invites !== false },
     { key: "sound", label: t("setSound"), hint: t("setSoundHint"), on: settings.sound },
-    { key: "notify", label: t("setNotify"), hint: t("setNotifyHint"), on: settings.notify !== false },
+    { key: "notify", label: t("setNotify"), hint: PUSH_ON ? `${t("setNotifyHint")}. ${t("pushSetHint")}` : t("setNotifyHint"), on: settings.notify !== false },
   ];
   const remove = async () => {
     setBusy(true);

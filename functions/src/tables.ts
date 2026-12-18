@@ -20,6 +20,7 @@ import { IS_EMULATOR, WalletDoc, applyTx, db, fail, uidOf, walletRef } from "./c
 import { cleanName } from "./profanity";
 import { type PublicView, type SeatInfo } from "../../src/online/view";
 import { gameFor } from "./games";
+import { pushAfterAsync } from "./push";
 
 /** Masanın başlamadan önce oyuncu beklediği süre (19 × 2 = 38 sn). */
 export const WAIT_MS = 38_000;
@@ -501,8 +502,11 @@ export const act = onCall(async (req) => {
   const uid = uidOf(req);
   const id = String(req.data?.tableId ?? "");
   const action = req.data?.action as unknown;
-  return db.runTransaction(async (t) => {
+  // Bekleyen oyunda sıra karşı tarafa geçerse ona, oyun biterse oyunculara telefon bildirimi (işlemden sonra)
+  let before = { turnUid: null as string | null | undefined, status: "" }, wasAsync = false;
+  const res = await db.runTransaction(async (t) => {
     const { table, state } = await load(t, id);
+    before = { turnUid: table.turnUid, status: table.status }; wasAsync = table.async === true;
     if (table.status !== "playing" || !state) fail("notNow");
     const seat = table.seats.findIndex((s) => s.uid === uid);
     if (seat < 0) fail("notAtTable", {}, "permission-denied");
@@ -518,6 +522,8 @@ export const act = onCall(async (req) => {
     await persist(t, id, table, next, wallets);
     return { ok: true };
   });
+  if (wasAsync) await pushAfterAsync(id, before, uid);
+  return res;
 });
 
 /**
@@ -527,8 +533,11 @@ export const act = onCall(async (req) => {
 export const claimTimeout = onCall(async (req) => {
   const uid = uidOf(req);
   const id = String(req.data?.tableId ?? "");
-  return db.runTransaction(async (t) => {
+  // Bekleyen oyunda sıra karşı tarafa geçerse ona, oyun biterse oyunculara telefon bildirimi (işlemden sonra)
+  let before = { turnUid: null as string | null | undefined, status: "" }, wasAsync = false;
+  const res = await db.runTransaction(async (t) => {
     const { table, state } = await load(t, id);
+    before = { turnUid: table.turnUid, status: table.status }; wasAsync = table.async === true;
     if (!table.uids.includes(uid)) fail("notAtTable", {}, "permission-denied");
     if (table.status !== "playing" || !state) return { ok: false };
     const cfg = configFor(table.type);
@@ -571,6 +580,8 @@ export const claimTimeout = onCall(async (req) => {
     await persist(t, id, table, next, wallets);
     return { ok: true };
   });
+  if (wasAsync) await pushAfterAsync(id, before, null);
+  return res;
 });
 
 /**

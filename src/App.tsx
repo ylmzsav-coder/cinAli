@@ -19,6 +19,7 @@ import { Uzay } from "./ui/Uzay";
 import { Cifte } from "./ui/Cifte";
 import { newDuel } from "./game/duel";
 import { onDuelNotificationTap, syncDuelNotifications } from "./duelNotify";
+import { onPushTap, syncPush } from "./push";
 import { DUEL_STAKES, DUEL_PRIZE, DUEL2_MIN_RATE, DUEL2_STAKES } from "./economy/config";
 import { RotateHint, Splash } from "./ui/Splash";
 import type { TwoMode } from "./ui/TwoPlayer";
@@ -451,6 +452,18 @@ export function App() {
   const resumeRef = useRef(resumeDuel);
   resumeRef.current = resumeDuel;
   useEffect(() => onDuelNotificationTap((seed) => resumeRef.current(seed)), []);
+  // Telefon bildirimleri (uygulama kapalıyken de): Bildirimler açıksa cihaz sunucuya bildirilir
+  useEffect(() => {
+    if (started) void syncPush(settings.notify !== false);
+  }, [started, settings.notify, settings.uiLang]);
+  // "Sıra sende" bildirimine dokununca o bekleyen oyun açılır (ana menüdeyken)
+  const screenRef = useRef(screen);
+  screenRef.current = screen;
+  useEffect(() => onPushTap((tableId) => {
+    if (screenRef.current !== "hub") return;
+    setOnline({ kind: "resume", tableId });
+    setScreen("online");
+  }), []);
   // Çevrimiçi durumu (arkadaş listesindeki yeşil nokta)
   useEffect(() => {
     if (started) startHeartbeat(settings.name, settings.invites !== false);
