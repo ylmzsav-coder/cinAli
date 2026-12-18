@@ -14,7 +14,7 @@ export {
 } from "./tables";
 export { reportPlayer, sendText } from "./chat";
 export { sendFeedback } from "./feedback";
-export { acceptInvite, clearNotices, declineInvite, friendsStatus, heartbeat, inviteFriend, onlineCount, removeFriend, respondFriendRequest, sendFriendRequest } from "./social";
+export { acceptInvite, clearNotices, declineInvite, friendsStatus, heartbeat, inviteFriend, onlineCount, removeFriend, respondFriendRequest, sendFriendRequest, thankFollow } from "./social";
 export { convertAllGifts, convertGift, sendGift, tableGifts } from "./gifts";
 export { deleteAccount } from "./account";
 export { leaderboards } from "./leaders";

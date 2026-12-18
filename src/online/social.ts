@@ -37,6 +37,8 @@ export const asyncGames = () => call<{ list: AsyncGame[]; done?: AsyncDone[]; ma
 export interface FollowNotice { id: string; kind: string; uid: string; name: string; photo: string | null; rate: number; played: number; won: number; at: number }
 export const friendsStatus = () => call<{ myRate?: number; friends: FriendStatus[]; requests: FriendRequest[]; invites: TableInvite[]; notices?: FollowNotice[]; asyncTurns?: number }>("friendsStatus");
 export const clearNotices = (ids: string[]) => call("clearNotices", { ids });
+/** Takip bildiriminden: takip eden oyuncuya teşekkür bildirimi. */
+export const thankFollow = (targetUid: string) => call<{ ok: boolean }>("thankFollow", { targetUid });
 export const inviteFriend = (tableId: string, friendUid: string) => call("inviteFriend", { tableId, friendUid });
 export const acceptInvite = (tableId: string) => call<{ ok: boolean; code: string }>("acceptInvite", { tableId });
 export const declineInvite = (tableId: string) => call("declineInvite", { tableId });

@@ -35,8 +35,8 @@ export async function notifyFollows(list: FollowNotice[], enabled: boolean): Pro
     await LocalNotifications.schedule({
       notifications: fresh.slice(0, 5).map((n, i) => ({
         id: ID_BASE + ((n.at / 1000 + i) % 900 | 0),
-        title: t("noticeFollowTitle"),
-        body: t("noticeFollow", { name: n.name }),
+        title: t(n.kind === "thanks" ? "noticeThanksTitle" : "noticeFollowTitle"),
+        body: t(n.kind === "thanks" ? "noticeThanks" : "noticeFollow", { name: n.name }),
         smallIcon: "ic_stat_notify",
         iconColor: "#6b8e3f",
       })),

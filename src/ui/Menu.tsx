@@ -32,7 +32,7 @@ import { myRate } from "../stats";
 import { duelRate, loadDuelStats } from "../stats";
 import { CLOUD, call } from "../online/cloud";
 import { duelsMyTurnCount } from "../duelNotify";
-import { type FollowNotice, type TableInvite, blockPlayer, clearNotices, declineInvite, friendsStatus } from "../online/social";
+import { type FollowNotice, type TableInvite, blockPlayer, clearNotices, declineInvite, friendsStatus, thankFollow } from "../online/social";
 import { notifyAsyncTurns, notifyFollows } from "../followNotify";
 import { Avatar, MyStatsModal } from "./Profile";
 import type { OnGame } from "./Friends";
@@ -319,12 +319,20 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {notice && !invite && !feedOpen && !feedPlayer && (
             <div className="modal-bg" onClick={() => closeNotice(false)}>
               <div className="modal follow-notice" role="alertdialog" aria-label={t("noticeFollowTitle")} onClick={(e) => e.stopPropagation()}>
-                <h3>{t("noticeFollowTitle")}</h3>
+                <h3>{t(notice.kind === "thanks" ? "noticeThanksTitle" : "noticeFollowTitle")}</h3>
                 <div className="follow-notice-who">
                   <Avatar name={notice.name} seat={1} size="sm" photo={notice.photo} />
-                  <p>{t("noticeFollow", { name: notice.name })}</p>
+                  <p>{t(notice.kind === "thanks" ? "noticeThanks" : "noticeFollow", { name: notice.name })}</p>
                 </div>
                 <div className="follow-notice-btns">
+                  {/* Yeni takipçiye "takip için teşekkürler" bildirimi (kullanıcının isteği) */}
+                  {notice.kind !== "thanks" && (
+                    <button type="button" className="follow-thanks-btn" onClick={() => {
+                      const name = notice.name;
+                      void thankFollow(notice.uid).then((r) => { if (r.ok) setToast(t("noticeThanked", { name })); }, (e) => setToast(errorText(e)));
+                      closeNotice(false);
+                    }}>🙏 {t("noticeThankBtn")}</button>
+                  )}
                   <button type="button" className="primary" onClick={() => closeNotice(true)}>👀 {t("noticeOpenFeed")}</button>
                   <button type="button" onClick={() => closeNotice(false)}>{t("close")}</button>
                 </div>

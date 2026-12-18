@@ -98,6 +98,24 @@ export const sendFriendRequest = onCall(async (req) => {
   });
 });
 
+/**
+ * Takip bildirimindeki "Teşekkür et": takip eden oyuncuya "… takip için teşekkür etti" bildirimi gider.
+ * Yalnızca seni gerçekten takip eden oyuncuya gönderilebilir (başkasına bildirim atılamaz); her takipçiye tek bildirim.
+ */
+export const thankFollow = onCall(async (req) => {
+  const uid = uidOf(req);
+  await assertNotBanned(uid);
+  const target = str(req.data?.targetUid);
+  if (!target || target === uid) fail("badRequest", {}, "invalid-argument");
+  return db.runTransaction(async (t) => {
+    const [follows, me] = await Promise.all([t.get(friendRef(target, uid)), t.get(userRef(uid))]);
+    if (!follows.exists) return { ok: false };
+    if (await blockedEither(uid, target, t)) fail("blocked", {}, "permission-denied");
+    t.set(userRef(target).collection("notices").doc(`thanks_${uid}`), { kind: "thanks", from: uid, name: (me.data()?.name as string) || "?", at: Date.now() });
+    return { ok: true };
+  });
+});
+
 /** Gelen isteği kabul ya da reddet. */
 export const respondFriendRequest = onCall(async (req) => {
   const uid = uidOf(req);
