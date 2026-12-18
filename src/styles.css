@@ -1896,7 +1896,6 @@ button.wordnum-chip.space i { font-style: normal; font-size: 0.75rem; background
 .wordnum-card.space { border: 2px solid #ffd54f; background: linear-gradient(180deg, #4527a0, #1a0f4f); color: #fff; }
 .wordnum-card .wordnum-result { margin: 4px 0 10px; }
 /* Ünlü 7'liler */
-button.wordnum-mah-btn { display: block; width: 100%; max-width: none !important; margin: 8px 0 4px; background: linear-gradient(180deg, #26a69a, #00695c); color: #fff; border: 2px solid #b2dfdb; font-weight: 700; }
 /* Kök değeri düğmeleri: yazı solda, yanında kelime sayısı, en sağda rakamların toplamı */
 button.wordnum-all-btn, button.wordnum-all8-btn { display: flex !important; align-items: center; justify-content: flex-start; text-align: left; padding-left: 16px; padding-right: 12px; gap: 6px; flex-wrap: wrap; }
 .wordnum-btn-sum { margin-left: auto !important; font-variant-numeric: tabular-nums; }
