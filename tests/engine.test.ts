@@ -302,7 +302,7 @@ describe("çip ödemesi (ıstakayı ilk bitiren kazanır)", () => {
     // Bilgisayar seviyeleri: Çayhane 25 kolay; Çayhane 50/100 ve Çarli orta; Sosyete 100 ve Fifty Cent 100 orta; Fifty Cent 500/5000 zor; Sosyete 1000/10000 usta
     expect(TABLES.map((x) => x.level)).toEqual(["kolay", "orta", "orta", "orta", "orta", "orta", "orta", "usta", "usta", "orta", "zor", "zor"]);
     const ozel = TABLES.find((x) => x.id === "ozel2")!;
-    expect([ozel.players, ozel.entry, winnerPrize(ozel)]).toEqual([2, 100, 200]);
+    expect([ozel.players ?? 4, ozel.entry, winnerPrize(ozel)]).toEqual([4, 100, 400]);
     const usta = TABLES.find((x) => x.id === "usta")!;
     expect([usta.entry, winnerPrize(usta)]).toEqual([100, 400]);
     expect(payout(usta, [1], 1, 0)).toBe(400);
@@ -739,7 +739,7 @@ describe("bütün masaların giriş ve ödülleri", () => {
   it("Teke Tek, Sosyete, Çarli, Çayhane: giriş, bitirene ödül, kaybedene 0", () => {
     const want: Record<string, [number, number, number]> = {
       caylak25: [25, 100, 4], caylak50: [50, 200, 4], caylak: [100, 400, 4], carli: [100, 400, 4], carli2: [250, 1000, 4], carli3: [500, 2000, 4], usta: [100, 400, 4], usta2: [1000, 4000, 4], usta5: [10000, 40000, 4],
-      ozel2: [100, 200, 2], ozel2u: [500, 1000, 2], ozel2b: [5000, 10000, 2],
+      ozel2: [100, 400, 4], ozel2u: [500, 2000, 4], ozel2b: [5000, 20000, 4],
     };
     expect(TABLES.map((x) => x.id).sort()).toEqual(Object.keys(want).sort());
     for (const tb of TABLES) {
@@ -882,8 +882,8 @@ describe("başarı oranı halkası: seviye ve renk", () => {
 
 describe("Arkadaşla oyna: bütün odalarda iki kişilik özel oda", async () => {
   const { privateOf, ROOM_PRIVATE_TABLES, friendsAllowed, privateTableById } = await import("../src/economy/tables");
-  it("Çayhane ve Çarli masalarının özel odası aynı girişli, 2 kişilik, birinciye iki giriş", () => {
-    for (const id of ["caylak25", "caylak50", "caylak", "carli", "carli2", "carli3"]) {
+  it("Çayhane, Çarli ve Fifty Cent masalarının özel odası aynı girişli, 2 kişilik, birinciye iki giriş", () => {
+    for (const id of ["caylak25", "caylak50", "caylak", "carli", "carli2", "carli3", "ozel2", "ozel2u", "ozel2b"]) {
       const b = tableById(id)!, p = privateOf(b);
       expect(p.id).not.toBe(b.id);
       expect(p.entry).toBe(b.entry);
@@ -895,9 +895,11 @@ describe("Arkadaşla oyna: bütün odalarda iki kişilik özel oda", async () =>
       expect(privateTableById(p.id)?.id).toBe(p.id);
       expect(tableById(p.id)?.id).toBe(p.id);
     }
-    expect(ROOM_PRIVATE_TABLES).toHaveLength(6);
+    expect(ROOM_PRIVATE_TABLES).toHaveLength(9);
     expect(privateOf(tableById("usta2")!).id).toBe("ustaozel2");
-    expect(privateOf(tableById("ozel2")!).id).toBe("ozel2");
+    expect(privateOf(tableById("ozel2b")!).id).toBe("ozel2bozel");
+    // Fifty Cent masasının kendisi artık 4 kişilik: arkadaş daveti yalnızca özel odada
+    expect(friendsAllowed(tableById("ozel2"))).toBe(false);
   });
 });
 

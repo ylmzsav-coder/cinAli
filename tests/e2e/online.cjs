@@ -284,7 +284,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   await G.evaluate(async (h) => {
     await window.__woTest.call("testSetStats", { played: 10, won: 9 }); // Fifty Cent özel masası için oran %50+
     await window.__woTest.call("sendFriendRequest", { targetUid: h });
-    const r = await window.__woTest.call("createPrivateTable", { type: "ozel2", lang: "tr", name: "Gül" });
+    const r = await window.__woTest.call("createPrivateTable", { type: "ozel2ozel", lang: "tr", name: "Gül" });
     await window.__woTest.call("inviteFriend", { tableId: r.tableId, friendUid: h });
   }, hUid);
   const gotInvite = await until(async () => (await H.locator(".invite-modal").count()) > 0, 25000);
@@ -302,7 +302,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   const listed = await H.evaluate(async () => (await window.__woTest.call("blockedList")).blocked.map((x) => x.name));
   check("Gül, Hakan'ın engel listesinde", listed.includes("Gül"), JSON.stringify(listed));
   const again = await G.evaluate(async (h) => {
-    const r = await window.__woTest.call("createPrivateTable", { type: "ozel2", lang: "tr", name: "Gül" }).catch(() => null);
+    const r = await window.__woTest.call("createPrivateTable", { type: "ozel2ozel", lang: "tr", name: "Gül" }).catch(() => null);
     return window.__woTest.call("inviteFriend", { tableId: r?.tableId, friendUid: h }).then(() => "BAŞARI", (e) => e.details?.code ?? e.code);
   }, hUid);
   check("engellenen Gül bir daha davet gönderemez", again !== "BAŞARI", again);
@@ -346,7 +346,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       { name: "Çayhane", n: 4, sit: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 400); await p.locator(".cayhane-lobby .room-stake button").nth(2).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); } },
       { name: "Çarli", n: 4, sit: async (p) => { await p.locator(".carli-hub").tap(); await W(p, 400); await p.locator(".carli-lobby .room-stake button").nth(0).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); } },
       { name: "Sosyete", n: 4, sit: async (p) => { await p.locator(".usta-hub").tap(); await W(p, 400); await p.locator(".sosyete-lobby .room-stake button").nth(0).tap(); await p.locator(".sosyete-sit").tap(); } },
-      { name: "Fifty Cent", n: 2, sit: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 400); if (await p.locator(".chat-terms .primary").count()) { await p.locator(".chat-terms .primary").tap(); await W(p, 300); } await p.locator(".ozel-stake button").nth(0).tap(); await p.locator(".ozel-lobby .sosyete-sit").tap(); } },
+      { name: "Fifty Cent", n: 4, sit: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 400); if (await p.locator(".chat-terms .primary").count()) { await p.locator(".chat-terms .primary").tap(); await W(p, 300); } await p.locator(".ozel-stake button").nth(0).tap(); await p.locator(".ozel-lobby .sosyete-sit").tap(); } },
     ];
     const NAMES = [["Lale", "Mert"], ["Nil", "Oğuz"], ["Pelin", "Rıza"], ["Sena", "Tarık"]];
     for (const [k, room] of ROOMS.entries()) {

@@ -192,8 +192,8 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
 }
 
 /**
- * İki kişilik oda giriş ekranı (Fifty Cent): Sosyete ile aynı görünüm.
- * Ortada giriş seçimi ve Otur (rakip gelmezse bilgisayar oturur) / Arkadaşla oyna düğmeleri.
+ * Fifty Cent giriş ekranı (4 kişilik): Sosyete ile aynı görünüm.
+ * Ortada giriş seçimi ve Otur (dört kişilik masa; boş koltuklara bilgisayar oturur) / Arkadaşla oyna (2 kişilik özel oda) düğmeleri.
  */
 export function TwoLobby({ name, onClose, onPick }: {
   name: string;

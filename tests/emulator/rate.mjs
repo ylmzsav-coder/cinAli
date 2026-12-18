@@ -130,7 +130,7 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
     const e = await err(D.call("joinTable", { type, lang, name: "Derya" }));
     check(`%49 oyuncu ${type} masasına oturamaz`, e.code === "rateTooLowOzel" && e.params.rate === 49, JSON.stringify(e));
   }
-  const ep = await err(D.call("createPrivateTable", { type: "ozel2", lang, name: "Derya" }));
+  const ep = await err(D.call("createPrivateTable", { type: "ozel2ozel", lang, name: "Derya" }));
   check("%49 oyuncu Teke Tek özel masası (arkadaşla) kuramaz", ep.code === "rateTooLowOzel", JSON.stringify(ep));
   const cj = await D.call("joinTable", { type: "carli", lang: "de", name: "Derya" });
   check("%49 oyuncu Çarli'ye oturabilir", !!cj.tableId);
@@ -138,7 +138,7 @@ check("oyuncu başarı sayılarını kendisi yazamaz", w === "permission-denied"
   // Davetle katılma: %50 kurar, %49 davetli katılamaz
   const E = await client("Ece");
   await E.call("testSetStats", { played: 2, won: 1 });
-  const pt = await E.call("createPrivateTable", { type: "ozel2", lang, name: "Ece" });
+  const pt = await E.call("createPrivateTable", { type: "ozel2ozel", lang, name: "Ece" });
   check("%50 oyuncu Teke Tek özel masası kurabilir", !!pt.code, JSON.stringify(pt));
   const ej = await err(D.call("joinPrivateTable", { code: pt.code, name: "Derya" }));
   check("%49 oyuncu davet koduyla da Teke Tek'e katılamaz", ej.code === "rateTooLowOzel", JSON.stringify(ej));

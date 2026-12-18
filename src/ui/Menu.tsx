@@ -354,7 +354,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           )}
           {ozelOpen && (
             <TwoLobby name={settings.name || t("defaultName")} onClose={() => setOzelOpen(false)}
-              onPick={(tb, mode) => { setOzelOpen(false); onTwo(tb, mode); }} />
+              onPick={(tb, mode) => { setOzelOpen(false); if (mode === "friend") onTwo(privateOf(tb), "friend"); else onSitTable(tb); }} />
           )}
           {ozelTerms && <ChatTermsModal room="fifty" onAccept={() => { setOzelTerms(false); setOzelOpen(true); }} onClose={() => setOzelTerms(false)} onRead={() => { setOzelTerms(false); onTerms(); }} onPrivacy={() => { setOzelTerms(false); onPrivacy(); }} onCommunity={() => { setOzelTerms(false); onCommunity(); }} />}
           {duel1Terms && <ChatTermsModal room="duel1" onAccept={() => { setDuel1Terms(false); onDuel(); }} onClose={() => setDuel1Terms(false)} onRead={() => { setDuel1Terms(false); onTerms(); }} onPrivacy={() => { setDuel1Terms(false); onPrivacy(); }} onCommunity={() => { setDuel1Terms(false); onCommunity(); }} />}

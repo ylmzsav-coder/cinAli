@@ -902,7 +902,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   /** TAŞ DİZ (Çayhane ve Word 101 Masa 1) yalnızca 3 harfli kelimeleri dizer */
   const ARRANGE_LEN = 3;
   /** TAŞ DİZ olan masalar: Çayhane 25/50/100 (100 kullanıcının isteğiyle eklendi), Çarli (100/250/500) ve Fifty Cent (100/500/5000), arkadaş odaları dahil; ayrıca Pratik (çipsiz) masa */
-  const ARRANGE_TABLES = /^(caylak(ozel)?(25|50)?|carli(ozel)?\d*|ozel2[ub]?)$/;
+  const ARRANGE_TABLES = /^(caylak(ozel)?(25|50)?|carli(ozel)?\d*|ozel2[ub]?(ozel)?)$/;
   /** En çok per sayısı: bütün masalarda 3 (9 taş), Word 101 Masa 1 dahil */
   const ARRANGE_MAX_WORDS = 3;
   const arrangeKey = `wordokey.arranged:${tableId ?? "off"}:${state.seed}:${state.handNo}`;

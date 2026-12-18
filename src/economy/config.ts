@@ -69,15 +69,15 @@ export const SOSYETE_ORTA_ENTRY = 1_000;
 export const SOSYETE_ORTA_PRIZE = 4_000;
 export const SOSYETE_BUYUK_ENTRY = 10_000;
 export const SOSYETE_BUYUK_PRIZE = 40_000;
-/** Özel oda (2 kişi, herkese açık): giriş ve kazanana ödül. */
+/** Fifty Cent (Aralık 2026'da kullanıcının isteğiyle 2 → 4 kişilik): giriş ve birinciye ödül (giriş × 4, Sosyete gibi). */
 export const OZEL_ENTRY = 100;
-export const OZEL_PRIZE = 200;
-/** Fifty Cent orta giriş: giriş 500, kazanana 1.000 (kullanıcının isteğiyle 1.000 → 500). */
+export const OZEL_PRIZE = 400;
+/** Fifty Cent orta giriş: giriş 500, birinciye 2.000. */
 export const OZEL_USTA_ENTRY = 500;
-export const OZEL_USTA_PRIZE = 1_000;
-/** Fifty Cent en yüksek giriş: giriş 5.000, kazanana 10.000. */
+export const OZEL_USTA_PRIZE = 2_000;
+/** Fifty Cent en yüksek giriş: giriş 5.000, birinciye 20.000. */
 export const OZEL_BUYUK_ENTRY = 5_000;
-export const OZEL_BUYUK_PRIZE = 10_000;
+export const OZEL_BUYUK_PRIZE = 20_000;
 /** Yeni oyuncuya hoş geldin hediyesi: 999 çip = Çayhane'nin 25'lik masasında 39 oyun. */
 export const WELCOME_CHIPS = 999;
 export const WELCOME_GAMES = Math.floor(WELCOME_CHIPS / CAYHANE_KUCUK_ENTRY);

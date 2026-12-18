@@ -92,7 +92,7 @@ const TABLES = [
   ...[0, 1].map((i) => ({ name: `Çayhane ${[25, 50][i]}`, entry: [25, 50][i], prize: [100, 200][i], n: 4, open: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 300); await p.locator(".cayhane-lobby .room-stake button").nth(i).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
   ...[0, 1, 2].map((i) => ({ name: `Çarli ${[100, 250, 500][i]}`, entry: [100, 250, 500][i], prize: [400, 1000, 2000][i], n: 4, open: async (p) => { await p.locator(".carli-hub").tap(); await W(p, 300); await p.locator(".carli-lobby .room-stake button").nth(i).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
   ...[0, 1, 2].map((i) => ({ name: `Sosyete ${[100, 1000, 10000][i]}`, entry: [100, 1000, 10000][i], prize: [400, 4000, 40000][i], n: 4, open: async (p) => { await p.locator(".usta-hub").tap(); await W(p, 300); await p.locator(".sosyete-lobby .room-stake button").nth(i).tap(); await p.locator(".sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
-  ...[0, 1, 2].map((i) => ({ name: `Fifty Cent ${[100, 500, 5000][i]}`, entry: [100, 500, 5000][i], prize: [200, 1000, 10000][i], n: 2, open: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 300); await p.locator(".ozel-stake button").nth(i).tap(); await p.locator(".ozel-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
+  ...[0, 1, 2].map((i) => ({ name: `Fifty Cent ${[100, 500, 5000][i]}`, entry: [100, 500, 5000][i], prize: [400, 2000, 20000][i], n: 4, open: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 300); await p.locator(".ozel-stake button").nth(i).tap(); await p.locator(".ozel-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); } })),
 ];
 // Seviye sınırı: oyuncu kendi seviyesinde ve bir alt grupta oynar. Masayı açmadan önce başarı oranı o masaya uygun
 // yapılır (Çayhane %20, Çarli %40, Fifty Cent %60, Sosyete %90)
@@ -329,11 +329,11 @@ for (const tb of TABLES) {
 
   if (want("2b")) {
   console.log("\n== 2b. Fifty Cent baştan sona gerçek oyun (100, 500, 5.000)");
-  for (const [i, entry, prize] of [[0, 100, 200], [1, 500, 1000], [2, 5000, 10000]]) {
+  for (const [i, entry, prize] of [[0, 100, 400], [1, 500, 2000], [2, 5000, 20000]]) {
     const p = await fresh(browser, "Pixel 7 landscape", { balance: 25000 });
     await TABLES.find((x) => x.name === `Fifty Cent ${entry}`).open(p); await W(p, 1000);
     const b1 = await bal(p);
-    check(`Fifty Cent ${entry}: giriş ${entry} alındı, 2 kişilik, kayıtta fiyat ${entry} → ${prize}`, b1 === 25000 - entry && (await game(p))?.state.players.length === 2 && (await game(p))?.entry === entry && (await game(p))?.prize === prize);
+    check(`Fifty Cent ${entry}: giriş ${entry} alındı, 4 kişilik, kayıtta fiyat ${entry} → ${prize}`, b1 === 25000 - entry && (await game(p))?.state.players.length === 4 && (await game(p))?.entry === entry && (await game(p))?.prize === prize);
     await p.evaluate(() => { const g = JSON.parse(localStorage.getItem("cinali.game")); g.state.players[0].isBot = true; localStorage.setItem("cinali.game", JSON.stringify(g)); const _set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k !== "cinali.game") _set.call(this, k, v); }; });
     await p.reload(); await W(p, 600); if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap(); await W(p, 400);
     await p.locator(".hub-right .primary.big").first().tap();
@@ -381,7 +381,7 @@ for (const tb of TABLES) {
         await TABLES.find((x) => x.name === "Fifty Cent 100").open(p); await W(p, 1200);
         const o2 = await topbarOverlaps(p);
         await p.locator(".chat-room-btn").tap(); await W(p, 300);
-        check(`${k}: üst çubuk düzgün (4 ve 2 kişi)`, o4 === 0 && o2 === 0, `çakışma ${o4}/${o2}`);
+        check(`${k}: üst çubuk düzgün (Çayhane ve Fifty Cent)`, o4 === 0 && o2 === 0, `çakışma ${o4}/${o2}`);
       } catch (e) {
         // Hangi öğede takıldığı da yazılsın (Playwright çağrı günlüğünden)
         const where = (e.message.match(/waiting for (locator\([^\n]*\))/) || [])[1] || "";

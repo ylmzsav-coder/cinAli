@@ -15,7 +15,7 @@ describe("oyun isteği", () => {
   it("seviyenin iki kişilik özel odası açılır", () => {
     expect(friendTableForRate(10)).toMatchObject({ id: "caylakozel25", players: 2 });
     expect(friendTableForRate(40).id).toBe("carliozel");
-    expect(friendTableForRate(60).id).toBe("ozel2");
+    expect(friendTableForRate(60).id).toBe("ozel2ozel");
     expect(friendTableForRate(90).id).toBe("ustaozel");
   });
   it("4 oyun listelenir; çevrimiçi masası olanlar", () => {

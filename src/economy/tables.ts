@@ -164,11 +164,11 @@ export const TABLES: TableConfig[] = [
   { id: "usta", name: "Sosyete", entry: USTA_ENTRY, hands: 1, level: "orta", prize: USTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
   { id: "usta2", name: "Sosyete 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "usta", prize: SOSYETE_ORTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
   { id: "usta5", name: "Sosyete 10000", entry: SOSYETE_BUYUK_ENTRY, hands: 1, level: "usta", prize: SOSYETE_BUYUK_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
-  // Özel oda: herkese açık iki kişilik masa (rastgele oyuncu / arkadaş / bilgisayar).
+  // Fifty Cent: dört kişilik masalar (100 → 400, 500 → 2.000, 5.000 → 20.000); arkadaşla oyna: iki kişilik özel oda.
   // İki harfli kelime Çayhane ve Çarli masalarında geçerli; Fifty Cent ve Sosyete masalarında en az 3 harf.
-  { id: "ozel2", name: "Fifty Cent", entry: OZEL_ENTRY, hands: 1, level: "orta", prize: OZEL_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
-  { id: "ozel2u", name: "Fifty Cent 500", entry: OZEL_USTA_ENTRY, hands: 1, level: "zor", prize: OZEL_USTA_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
-  { id: "ozel2b", name: "Fifty Cent 5000", entry: OZEL_BUYUK_ENTRY, hands: 1, level: "zor", prize: OZEL_BUYUK_PRIZE, players: 2, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
+  { id: "ozel2", name: "Fifty Cent", entry: OZEL_ENTRY, hands: 1, level: "orta", prize: OZEL_PRIZE, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
+  { id: "ozel2u", name: "Fifty Cent 500", entry: OZEL_USTA_ENTRY, hands: 1, level: "zor", prize: OZEL_USTA_PRIZE, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
+  { id: "ozel2b", name: "Fifty Cent 5000", entry: OZEL_BUYUK_ENTRY, hands: 1, level: "zor", prize: OZEL_BUYUK_PRIZE, minWord: 3, minRate: TEKE_TEK_MIN_RATE, chat: true },
 ];
 
 /**
@@ -199,6 +199,9 @@ export const ROOM_PRIVATE_TABLES: TableConfig[] = [
   friendRoom("carli", "carliozel"),
   friendRoom("carli2", "carliozel2"),
   friendRoom("carli3", "carliozel3"),
+  friendRoom("ozel2", "ozel2ozel"),
+  friendRoom("ozel2u", "ozel2uozel"),
+  friendRoom("ozel2b", "ozel2bozel"),
 ];
 
 /** Sosyete masasının (usta, usta2, usta5) arkadaşlarla oynanan iki kişilik özel odası. */
@@ -206,20 +209,21 @@ export function sosyetePrivateOf(t: TableConfig): TableConfig {
   return SOSYETE_PRIVATE_TABLES.find((x) => x.entry === t.entry) ?? SOSYETE_PRIVATE_TABLES[0];
 }
 
-/** Masanın arkadaşla oynanan iki kişilik özel odası (Sosyete, Çayhane, Çarli; Fifty Cent'in kendisi). */
+/** Masanın arkadaşla oynanan iki kişilik özel odası (Sosyete, Çayhane, Çarli, Fifty Cent). */
 export function privateOf(t: TableConfig): TableConfig {
   if (t.id.startsWith("usta")) return sosyetePrivateOf(t);
   const m = /^(caylak|carli)(.*)$/.exec(t.id);
   if (m) return ROOM_PRIVATE_TABLES.find((x) => x.id === `${m[1]}ozel${m[2]}`) ?? t;
+  if (/^ozel2[ub]?$/.test(t.id)) return ROOM_PRIVATE_TABLES.find((x) => x.id === `${t.id}ozel`) ?? t;
   return t;
 }
 
 /**
- * Arkadaşla oynanabilen masalar: Fifty Cent ve Sosyete, Çayhane, Çarli'nin iki kişilik özel odaları.
+ * Arkadaşla oynanabilen masalar: Fifty Cent, Sosyete, Çayhane ve Çarli'nin iki kişilik özel odaları.
  * Arkadaş da masanın başarı oranı şartını karşılamalıdır.
  */
 export function friendsAllowed(t: TableConfig | undefined): boolean {
-  return !!t && (t.id.startsWith("ozel") || (!!t.game && t.players === 2) || [...SOSYETE_PRIVATE_TABLES, ...ROOM_PRIVATE_TABLES].some((x) => x.id === t.id));
+  return !!t && ((!!t.game && t.players === 2) || [...SOSYETE_PRIVATE_TABLES, ...ROOM_PRIVATE_TABLES].some((x) => x.id === t.id));
 }
 
 /** Özel masa (davet kodlu) kurulabilen türler: yalnızca arkadaşla oynanabilen masalar. */
