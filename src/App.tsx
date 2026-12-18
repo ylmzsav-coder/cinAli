@@ -651,7 +651,7 @@ export function App() {
             carry={saved.carry ? { entry: activeTable?.entry ?? 0, onReplay: replayCarry, onLeave: leaveCarry } : undefined}
             onLeave={finishGame}
             onShop={saved.state.duel ? undefined : () => { setShopBack("game"); setScreen("shop"); }}
-            tableName={saved.state.duel ? t(isDuel2(saved) ? "duel2Title" : "duelTitle") : activeTable ? t(`table_${activeTable.id}` as "table_caylak") : undefined} tableId={activeTable?.id} duelArrange={!!saved.state.duel && !isDuel2(saved) && (saved.entry ?? DUEL_STAKES[0].entry) === DUEL_STAKES[0].entry} prize={activeTable ? winnerPrize(activeTable) : 0}
+            tableName={saved.state.duel ? t(isDuel2(saved) ? "duel2Title" : "duelTitle") : activeTable ? t(`table_${activeTable.id}` as "table_caylak") : undefined} tableId={activeTable?.id} duelArrange={!!saved.state.duel} prize={activeTable ? winnerPrize(activeTable) : 0}
             payout={saved.payout}
           />
         );
