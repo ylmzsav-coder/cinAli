@@ -330,6 +330,7 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
             <div className="profile-left">
               {(() => { const me = myRate(); return <RateCard rate={me.rate} won={me.won} played={me.played} />; })()}
               {onInvite && <button type="button" className="leader-btn leader-invite profile-invite" onClick={() => { onClose(); onInvite(); }}>🎁 {t("refBtn")}</button>}
+              <div className="profile-rate"><RateRow /></div>
               {CLOUD && onAsyncGame && <button type="button" className="leader-btn profile-async" onClick={() => setAsyncOpen(true)}>{t("asyncGamesBtn")}</button>}
             </div>
             <TotalChips value={myChipsWon()} />
@@ -351,7 +352,6 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
             {onPrivacy && <button type="button" className="link small" onClick={() => { onClose(); onPrivacy(); }}>{t("privacyLink")}</button>}
             {onAdmin && <><span aria-hidden>·</span><button type="button" className="link small" onClick={() => { onClose(); onAdmin(); }}>🛡️ Yönetici paneli</button></>}
             {/* "Word Uzay Okey'i Değerlendir": Profil sayfasında, sağda (İstatistikler düğmesinin üstünde; kullanıcının isteği) */}
-            {tab === "summary" && <span className="profile-rate"><RateRow /></span>}
           </div>
         )}
         {/* Sol altta Mağaza (Akış ana ekranda: Akış ve Ana akış düğmeleri); oyun içinde mağaza açılmaz, düğme gösterilmez */}
