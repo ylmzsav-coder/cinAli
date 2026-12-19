@@ -14,7 +14,16 @@ const COLORS = ["#c62828", "#1565c0", "#e09100", "#2e7d32"];
 const tile = (c, col) => `<span class="t"><b style="color:${col}">${c}</b></span>`;
 const pip = (x, y) => `<circle cx="${x}" cy="${y}" r="9" fill="#222"/>`;
 const die = (pips, rot) => `<svg class="die" viewBox="0 0 100 100" style="transform:rotate(${rot}deg)"><rect x="4" y="4" width="92" height="92" rx="18" fill="#fffdf5" stroke="#cbbf9e" stroke-width="4"/>${pips.map(([x, y]) => pip(x, y)).join("")}</svg>`;
-const planet = `<svg class="planet" viewBox="0 0 100 100"><ellipse cx="50" cy="54" rx="46" ry="13" fill="none" stroke="#ffb74d" stroke-width="7" transform="rotate(-18 50 54)"/><circle cx="50" cy="50" r="27" fill="#7e57c2"/><circle cx="42" cy="42" r="8" fill="#b39ddb" opacity="0.7"/><path d="M6 64 A 46 13 -18 0 0 94 38" fill="none" stroke="#ffcc80" stroke-width="7"/></svg>`;
+// Dünya: oyundaki Uzay taşının çizimi (src/uzay/art.tsx, "world")
+const planet = `<svg class="planet" viewBox="8 8 84 84"><defs><radialGradient id="w" cx="35%" cy="32%" r="75%"><stop offset="0%" stop-color="#8fd3ff"/><stop offset="55%" stop-color="#2f7fd8"/><stop offset="100%" stop-color="#0d3b7a"/></radialGradient><clipPath id="c"><circle cx="50" cy="50" r="34"/></clipPath></defs>
+<circle cx="50" cy="50" r="34" fill="url(#w)"/><g clip-path="url(#c)">
+<path d="M26 30 C 34 22, 46 26, 44 34 C 42 40, 50 42, 48 50 C 46 58, 36 56, 32 48 C 28 42, 20 40, 26 30 Z" fill="#43a047"/>
+<path d="M56 26 C 66 24, 76 32, 72 38 C 68 42, 60 38, 58 34 Z" fill="#4caf50"/>
+<path d="M58 52 C 66 48, 78 54, 76 64 C 74 74, 62 80, 56 72 C 52 66, 52 56, 58 52 Z" fill="#388e3c"/>
+<path d="M30 66 C 34 64, 40 68, 38 74 C 34 78, 28 74, 30 66 Z" fill="#7cb342"/>
+<path d="M18 46 C 30 42, 40 48, 52 44" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75"/>
+<path d="M50 62 C 60 58, 70 62, 84 58" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity="0.7"/></g>
+<circle cx="50" cy="50" r="34" fill="none" stroke="#0004" stroke-width="1.5"/><ellipse cx="38" cy="33" rx="9" ry="5" fill="#fff" opacity="0.28" transform="rotate(-30 38 33)"/></svg>`;
 const html = `<html><head><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500;800;900&display=block" rel="stylesheet">
 <style>
 html,body{margin:0}
@@ -32,7 +41,7 @@ p{margin:30px 0 0;font:500 30px Roboto;white-space:nowrap;color:#e8f5e9}
 .card{width:52px;height:72px;border-radius:8px;background:#fff;box-shadow:0 4px 8px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;font:900 30px Roboto;color:#111}
 .card.red{color:#d32f2f;transform:rotate(-9deg)} .card.blk{transform:rotate(9deg)}
 .die{width:56px;height:56px;filter:drop-shadow(0 4px 4px rgba(0,0,0,.35))}
-.planet{width:84px;height:84px}
+.planet{width:74px;height:74px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
 </style></head><body><div class="og"><img src="${icon}"><div>
 <h1>Word Uzay Okey</h1><h2>7 oyun bir arada</h2>
 <div class="row">
