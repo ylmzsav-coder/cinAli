@@ -208,6 +208,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
   };
   const act = (f: (s: OState) => OState) => { const cur = savedRef.current; if (!cur) return; try { setState(f(cur.state)); setSel(null); } catch (e) { err(e); } };
   const doDrawDeck = () => { if (myTurn && st!.step === "draw") { if (sound) tileSound("open"); act(drawDeck); } };
+  const leftTileNow = () => { const c = savedRef.current?.state; return c ? c.players[3].discards[c.players[3].discards.length - 1] : undefined; };
   const canTakeNow = () => { const c = savedRef.current?.state; return !!c && !!takeable(c) && canTakeDiscard(c); };
   const doDrawDiscard = () => { if (myTurn && st!.step === "draw") act(drawDiscard); };
   const doDiscard = (id: number, finish = false) => { if (myTurn && st!.step === "discard") { if (sound) tileSound("discard"); act((s) => discard(s, id, finish || (s.mode === "101" && s.players[ME].hand.length === 1))); } };
@@ -222,6 +223,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
     const from = sl.indexOf(id);
     if (from < 0 || from === to) return;
     [sl[from], sl[to]] = [sl[to], sl[from]];
+    if (sound) tileSound("drop");
     save({ ...cur, slots: sl });
   };
   const startDrag = (e: React.PointerEvent, id: number) => {
@@ -231,6 +233,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
     let active = false;
     const mv = (ev: PointerEvent) => {
       if (!active && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
+      if (!active && sound) tileSound("pick");
       active = true;
       setDrag({ id, x: ev.clientX, y: ev.clientY, over: dropAt(ev.clientX, ev.clientY) });
     };
@@ -264,7 +267,8 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
   };
   const startPull = (e: React.PointerEvent, src: "deck" | "discard") => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    if (!myTurn || st!.step !== "draw" || (src === "discard" && !canTakeNow())) return;
+    if (!myTurn || st!.step !== "draw") return;
+    if (src === "discard" && !canTakeNow()) { if (leftTileNow()) setMsg(t("okCantTake")); return; }
     e.preventDefault();
     suppress.current = true;
     const sx = e.clientX, sy = e.clientY;
@@ -289,7 +293,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
     const cancel = () => end(null);
     window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", cancel);
   };
-  const tapTile = (id: number) => { if (suppress.current) return; setSel(sel === id ? null : id); };
+  const tapTile = (id: number) => { if (suppress.current) return; if (sound && sel !== id) tileSound("pick"); setSel(sel === id ? null : id); };
   const tapSlot = (i: number) => { if (suppress.current || sel === null) return; if (slots[i] === null) { moveSlot(sel, i); setSel(null); } };
 
   const arrange = (kind: "runs" | "pairs") => {
@@ -383,7 +387,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
           {/* Soldakinin attığı taş: dokununca alınır */}
           {/* Gösterge, soldakinin attığı taşın yanında; orta masa açılan perlere kalır (kullanıcının isteği) */}
           <div className="ok-side-row">
-          <button type="button" className={`ok-pick ${canTake ? "can" : ""}`} onClick={() => { if (!suppress.current) doDrawDiscard(); }} onPointerDown={(e) => startPull(e, "discard")} style={{ touchAction: "none" }} disabled={!canTake} aria-label={t("okTakeDiscard")}>
+          <button type="button" className={`ok-pick ${canTake ? "can" : ""}`} onClick={() => { if (!suppress.current) doDrawDiscard(); }} onPointerDown={(e) => startPull(e, "discard")} style={{ touchAction: "none" }} aria-disabled={!canTake} aria-label={t("okTakeDiscard")}>
             {leftTile ? <NumTile tile={leftTile} okey={st.okey} /> : <span className="nt-empty" />}
           </button>
             <div className={`ok-indicator ${mode === "okey" && myTurn && st.step === "discard" ? "finish-ready" : ""} ${drag?.over === "finish" ? "drop-over" : ""}`} {...(mode === "okey" ? { "data-drop": "finish" } : {})}>

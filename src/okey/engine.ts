@@ -290,7 +290,9 @@ export function canTakeDiscard(st: OState): boolean {
   if (st.mode === "okey") return true;
   const p = st.players[st.current];
   if (p.opened) return true;
-  return bestMelds([...p.hand, t], st.okey).points >= 101;
+  // Açmamış oyuncu yerdeki taşı ancak o taşla açabilecekse alır: 101 sayı ya da en az 5 çift
+  const h = [...p.hand, t];
+  return bestMelds(h, st.okey).points >= 101 || pairsOf(h, st.okey).filter((g) => g.length === 2).length >= 5;
 }
 
 export function drawDiscard(st: OState): OState {
