@@ -446,7 +446,7 @@ for (const tb of TABLES) {
     await p.locator(".profile-actions .profile-settings-btn").tap(); await W(p, 200);
     await p.locator(".settings-list .switch").nth(2).tap(); await W(p, 200);
     check("ayar anahtarı kaydedilir (oyun sesleri); bildirimler var, sohbet anahtarları yok", (await p.locator(".settings-list .switch").count()) === 4 && JSON.parse(await p.evaluate(() => localStorage.getItem("cinali.settings"))).sound === true);
-    check("profil kartının altında Profil (solda ilk) ve Mağaza", (await p.locator(".profile-actions button").first().getAttribute("class")).includes("profile-summary-btn") && (await p.locator(".profile-actions .profile-shop-btn").count()) === 1);
+    check("profil kartının altında Profil (solda ilk) ve Şikayet / Öneri", (await p.locator(".profile-actions button").first().getAttribute("class")).includes("profile-summary-btn") && (await p.locator(".profile-actions .profile-feedback-btn").count()) === 1);
     await p.locator(".profile-close").tap(); await W(p, 300);
     // Akış: ana ekranda yan yana Akış (Paylaşımlarım) ve Ana akış; yazı paylaşılır, küfürlü yazı paylaşılmaz, yorum yapılır
     await p.locator(".leader-feed-mine").tap(); await W(p, 300);

@@ -1,7 +1,6 @@
 import { PUSH_ON, WEB_PUSH_ON, askWebPush, webPushPermission } from "../push";
 import { W101Icon } from "./BrandLogo";
 import { PhotoCrop } from "./PhotoCrop";
-import { CartIcon } from "./CartIcon";
 import { appStoreUrl, markRated, openStoreReview, playUrl } from "../rate";
 import { loadSettings, saveSettings, type Settings } from "../storage";
 
@@ -269,13 +268,14 @@ function StatsDetail({ s }: { s: PlayerStats }) {
 }
 
 /** Sizin profil kartınız: fotoğraf, başarı yüzdesi, özet ve ayrıntılı istatistikler. */
-export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onShop, onInvite, onAsyncGame, onTerms, onPrivacy, onCommunity, onAdmin }: { name: string; /** Yönetici paneli (yalnızca sahip / sunucu yöneticisi) */ onAdmin?: () => void; onClose: () => void; /** Kullanım Koşulları, Topluluk Kuralları, Gizlilik (ana menüden profile taşındı) */ onTerms?: () => void; onPrivacy?: () => void; onCommunity?: () => void; onJoin?: (code: string) => void; onFriendGame?: OnGame; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void; onInvite?: () => void; onAsyncGame?: (tableId: string) => void }) {
+export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onInvite, onAsyncGame, onTerms, onPrivacy, onCommunity, onAdmin }: { name: string; /** Yönetici paneli (yalnızca sahip / sunucu yöneticisi) */ onAdmin?: () => void; onClose: () => void; /** Kullanım Koşulları, Topluluk Kuralları, Gizlilik (ana menüden profile taşındı) */ onTerms?: () => void; onPrivacy?: () => void; onCommunity?: () => void; onJoin?: (code: string) => void; onFriendGame?: OnGame; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void; onInvite?: () => void; onAsyncGame?: (tableId: string) => void }) {
   // Oyun masasından açılınca ayarlar doğrudan kaydedilir ve uygulamaya olayla bildirilir
   const [localSettings, setLocalSettings] = useState<Settings>(() => settingsProp ?? loadSettings());
   const settings = settingsProp ?? (standalone ? localSettings : undefined);
   const onSettings = onSettingsProp ?? (standalone ? (s: Settings) => { setLocalSettings(s); saveSettings(s); window.dispatchEvent(new CustomEvent(SETTINGS_EVENT)); } : undefined);
   const s = loadStats();
   const [editName, setEditName] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const nameBefore = useRef("");
   const [nameNote, setNameNote] = useState<string | null>(null);
   // Ad kutusu kapanınca: telefon, sosyal medya hesabı, e-posta ya da bağlantı içeren ad kaydedilmez
@@ -354,14 +354,13 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
             {/* "Word Uzay Okey'i Değerlendir": Profil sayfasında, sağda (İstatistikler düğmesinin üstünde; kullanıcının isteği) */}
           </div>
         )}
-        {/* Sol altta Mağaza (Akış ana ekranda: Akış ve Ana akış düğmeleri); oyun içinde mağaza açılmaz, düğme gösterilmez */}
         {/* Alt düğmeler (kullanıcının isteği, Aralık 2026): solda en başta Profil (özet), adlar değişmez; açık olan sarı.
-            "Takip ettiklerim" düğmesi kaldırıldı. */}
-        <div className={`profile-actions ${["three", "four", "five"][(onShop ? 1 : 0) + (settings && onSettings ? 1 : 0)]}`}>
+            "Takip ettiklerim" düğmesi kaldırıldı. Mağaza'nın yerinde "Şikayet / Öneri" (Ayarlar'dan taşındı; mağaza ana menüde). */}
+        <div className={`profile-actions ${["three", "four", "five"][1 + (settings && onSettings ? 1 : 0)]}`}>
           <button type="button" className={`profile-summary-btn${tab === "summary" ? " primary" : ""}`} onClick={() => setTab("summary")}>
             👤 {t("profileChip")}
           </button>
-          {onShop && <button type="button" className="profile-shop-btn" onClick={() => { onClose(); onShop(); }}><CartIcon /> {t("shop")}</button>}
+          <button type="button" className="profile-feedback-btn" onClick={() => setFeedbackOpen(true)}>✉️ {t("feedback")}</button>
           {settings && onSettings && (
             <button type="button" className={`profile-settings-btn${tab === "settings" ? " primary" : ""}`} onClick={() => setTab("settings")}>
               ⚙️ {t("settingsTitle")}
@@ -374,6 +373,7 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
             📈 {t("statistics")}
           </button>
         </div>
+        {feedbackOpen && <FeedbackDialog lang={settings?.uiLang ?? loadSettings().uiLang} onClose={() => setFeedbackOpen(false)} />}
       </div>
     </div>
   );
@@ -382,7 +382,6 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
 /** Profildeki ayarlar: fotoğraf, davetler, ses, bildirimler ve hesabı silme (sohbet masada açılıp kapatılır). */
 function SettingsPanel({ settings, onSettings }: { settings: Settings; onSettings: (s: Settings) => void }) {
   const [ask, setAsk] = useState(false);
-  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [webPerm, setWebPerm] = useState(() => webPushPermission());
@@ -406,15 +405,10 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
   };
   return (
     <div className="settings-panel">
-      {/* Üst sıra: solda "Hesabını sil", sağda Şikayet / Öneri ("Değerlendir" Profil sayfasına taşındı) */}
+      {/* Üst sıra: "Hesabını sil" ("Değerlendir" Profil sayfasına, Şikayet / Öneri alt düğmelere taşındı) */}
       <div className="settings-top">
         <button type="button" className="delete-account" onClick={() => setAsk(true)}>🗑️ {t("deleteAccount")}</button>
-        <button type="button" className="rate-row feedback-row" onClick={() => setFeedbackOpen(true)}>
-          <span className="rate-star" aria-hidden>✉️</span>
-          <span className="settings-label">{t("feedback")}</span>
-        </button>
       </div>
-      {feedbackOpen && <FeedbackDialog lang={settings.uiLang} onClose={() => setFeedbackOpen(false)} />}
       {ask && (
         <div className="delete-ask" role="alertdialog" aria-label={t("deleteAccount")}>
           <p><b>⚠️ {t("deleteAccountAsk")}</b></p>
