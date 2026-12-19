@@ -35,7 +35,8 @@ import { stopJingle } from "../jingles";
 
 const ME: Seat = 0;
 const SLOTS = 26; // ıstaka: 2 sıra × 13
-const COLORS = ["#e0a100", "#1565c0", "#c62828", "#222"];
+// Renkler Word Okey taşlarıyla aynı: turuncu (eski adıyla sarı), mavi, kırmızı, siyah
+const COLORS = ["var(--c-sari)", "var(--c-mavi)", "var(--c-kirmizi)", "var(--c-siyah)"];
 const botMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(800, Number(v)); } catch { /* yok */ } return 800; };
 
 interface Saved { state: OState; entry: number; prize: number; slots: (number | null)[]; settled?: boolean; payout?: number }

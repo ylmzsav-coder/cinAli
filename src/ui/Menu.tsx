@@ -12,7 +12,7 @@ import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet }
 import { LANGS, LangCode } from "../game/lang";
 import { errorText, formatNumber, t } from "../i18n";
 import { type SavedGame, Settings } from "../storage";
-import { BrandLogo, WBadge } from "./BrandLogo";
+import { BrandLogo, WBadge, WCorner } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
 import { type TwoMode } from "./TwoPlayer";
 import { SitFriendChoices, SosyeteLobby, TableLobby, TwoLobby } from "./Lobby";
@@ -450,13 +450,13 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Masalar: [Çayhane, Çarli] [Fifty Cent, Sosyete]; ardından [Mağaza, Kurallar] */}
           <div className="hub-row">
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub cayhane-hub`} onClick={() => setCayhaneOpen(true)}>
-              <WBadge n={1} />
+              <WCorner /><WBadge n={1} />
               <span className="cayhane-top"><TeapotIcon /> {t("playCaylak")}</span>
               <span className="tier-rate rookie-tag"><span aria-hidden>🪖</span> {t("cayhaneRookie")}</span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("caylak25")!.entry} /> – <Chips amount={tableById("caylak")!.entry} /></span>
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub carli-hub`} onClick={() => setCarliOpen(true)}>
-              <WBadge n={2} />
+              <WCorner /><WBadge n={2} />
               <span className="carli-top"><DiceIcon /> {t("playCarli")}</span>
               <span className="tier-rate">{t("rateTag", { n: tableById("carli")!.minRate ?? 31 })}</span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("carli")!.entry} /> – <Chips amount={tableById("carli3")!.entry} /></span>
@@ -464,7 +464,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           </div>
           <div className="hub-row">
             <button type="button" className="big ozel-hub caylak-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setOzelTerms(true) : setOzelOpen(true))}>
-              <WBadge n={3} />
+              <WCorner /><WBadge n={3} />
               {/* Yazılı sohbet var: köşede yalnızca sohbet simgesi (Çarli gibi) */}
               <span className="carli-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span>
               <span className="ozel-top"><span className="ozel-car" aria-hidden>🚘</span> {t("ozelShort")}</span>
@@ -472,7 +472,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("ozel2")!.entry} /> – <Chips amount={tableById("ozel2b")!.entry} /></span>
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub usta-hub`} onClick={() => openSosyete()}>
-              <WBadge n={4} />
+              <WCorner /><WBadge n={4} />
               {/* Sesli sohbet: sol üst köşede beyaz mikrofon (Çarli'deki sohbet simgesi boyunda) */}
               <span className="carli-chat sosyete-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
               <span className="sosyete-top"><span className="top-hat" aria-hidden><TopHatIcon size="1.25em" /></span> <span className="sosyete-name">{t("playUsta")}</span></span>

@@ -3703,3 +3703,9 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .numokey-game .ok-mid { overflow-x: hidden; overflow-y: auto; scrollbar-width: none; align-content: flex-start; }
 .numokey-game .ok-melds { max-height: none; overflow: visible; }
 .numokey-game .ok-hint { flex: none; }
+/* Word Okey masa düğmeleri: sol üst köşede "W" harf taşı (4 masada); sohbet/mikrofon simgesi sol altta */
+.hub .brand-tile.w-badge.w-corner { right: auto; left: 6px; }
+@media (max-height: 420px) { .hub .brand-tile.w-badge.w-corner { left: 3px; } }
+.hub .ozel-hub .carli-chat, .hub .usta-hub .carli-chat { top: auto; bottom: 8px; }
+.mic-emoji { display: inline-block; vertical-align: -0.1em; }
+.hub .ozel-hub .carli-chat, .hub .usta-hub .carli-chat { font-size: 1.2em; bottom: 6px; left: 8px; }

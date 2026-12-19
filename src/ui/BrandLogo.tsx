@@ -64,6 +64,11 @@ export function W101Icon() {
 }
 
 /** Word Okey masalarının köşesindeki küçük okey taşı: beyaz zemin üzerine yeşil sayı (Çayhane 1, Çarli 2, Fifty Cent 3, Sosyete 4). */
+/** Word Okey masa düğmelerinin sol üst köşesindeki "W" harf taşı (logodaki W). */
+export function WCorner() {
+  return <span className="brand-tile w-badge w-corner" style={{ color: LETTERS[0][1] }} aria-hidden="true">W</span>;
+}
+
 export function WBadge({ n }: { n: number }) {
   return <span className="brand-tile w-badge num-badge" style={{ color: "#1e8e3e" }} aria-hidden="true">{n}</span>;
 }
