@@ -289,7 +289,8 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
   const [, setPhotoV] = useState(0);
   const photo = settings?.showPhoto === false ? null : loadPhoto();
   const [tab, setTab] = useState<"summary" | "detail" | "friends" | "gifts" | "settings">("summary");
-  const fitRef = useFitToScreen<HTMLDivElement>();
+  // Özet, Ayarlar ve İstatistikler aynı boyda pencere (kullanıcının isteği): yalnızca özet ekrana sığdırılır, diğerleri içinde kayar
+  const fitRef = useFitToScreen<HTMLDivElement>(tab === "summary" ? 0.55 : 1, tab);
   const [asyncOpen, setAsyncOpen] = useState(false);
   return (
     <div className="modal-bg" onClick={onClose}>
@@ -352,7 +353,8 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
           </div>
         )}
         {/* Sol altta Mağaza (Akış ana ekranda: Akış ve Ana akış düğmeleri); oyun içinde mağaza açılmaz, düğme gösterilmez */}
-        <div className={`profile-actions ${["three", "four", "five"][(onShop ? 1 : 0) + (settings && onSettings ? 1 : 0)]}`}>
+        {/* "Takip ettiklerim" düğmesi kaldırıldı (kullanıcının isteği, Aralık 2026) */}
+        <div className={`profile-actions ${["two", "three", "four"][(onShop ? 1 : 0) + (settings && onSettings ? 1 : 0)]}`}>
           {onShop && <button type="button" className="profile-shop-btn" onClick={() => { onClose(); onShop(); }}><CartIcon /> {t("shop")}</button>}
           {settings && onSettings && (
             <button type="button" className={tab === "settings" ? "primary" : ""} onClick={() => setTab(tab === "settings" ? "summary" : "settings")}>
@@ -361,9 +363,6 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
           )}
           <button type="button" className={tab === "gifts" ? "primary" : ""} onClick={() => setTab(tab === "gifts" ? "summary" : "gifts")}>
             🎁 {tab === "gifts" ? t("summary") : t("myGifts")}
-          </button>
-          <button type="button" className={tab === "friends" ? "primary" : ""} onClick={() => setTab(tab === "friends" ? "summary" : "friends")}>
-            👥 {tab === "friends" ? t("summary") : t("friends")}
           </button>
           <button type="button" className={tab === "detail" ? "" : "primary"} onClick={() => setTab(tab === "detail" ? "summary" : "detail")}>
             📈 {tab === "detail" ? t("summary") : t("statistics")}
