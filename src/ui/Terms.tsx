@@ -55,7 +55,7 @@ export function ChatTermsModal({ onAccept, onClose, onRead, onPrivacy, onCommuni
           {onPrivacy && <button type="button" className="link" onClick={onPrivacy}>{t("privacyLink")}</button>}
         </div>
         <div className="modal-actions">
-          <button type="button" className="primary" onClick={() => { acceptChatTerms(); onAccept(); }}>{t("chatTermsAccept")}</button>
+          <button type="button" className="primary" onClick={() => { acceptChatTerms(room); onAccept(); }}>{t("chatTermsAccept")}</button>
           <button type="button" onClick={onClose}>{t("cancel")}</button>
         </div>
       </div>

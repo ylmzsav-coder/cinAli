@@ -147,7 +147,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
     return false;
   });
   const [saved, setSaved] = useState<Saved | null>(() => loadSaved());
-  const [intro, setIntro] = useState(() => read<string>(INTRO_KEY) !== "1");
+  const [intro, setIntro] = useState(false) /* sohbetli masa: ilk girişte nasıl oynanır yerine sohbet kuralları kartı (Menu) */;
   const [introHide, setIntroHide] = useState(false);
   const [sitWait, setSitWait] = useState(false);
   const [friendWait, setFriendWait] = useState(friend);

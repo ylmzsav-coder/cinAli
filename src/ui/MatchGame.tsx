@@ -221,7 +221,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   // Oyunun masa ücretleri (Çiftetelli 100/250/500, Uzay 100/250/500); kayıtlı ücret listede yoksa ilki
   const STAKES = matchStakes(V.id);
   const [entry, setEntry] = useState(() => { const r = read<number>(V.stakeKey); return STAKES.some((x) => x.entry === r) ? r! : STAKES[0].entry; });
-  const [intro, setIntro] = useState(() => read<string>(V.introKey) !== "1");
+  const [intro, setIntro] = useState(false) /* sohbetli masa: ilk girişte nasıl oynanır yerine sohbet kuralları kartı (Menu) */;
   const [introHide, setIntroHide] = useState(false);
   const [friendWait, setFriendWait] = useState(false);
   const [sitWait, setSitWait] = useState(false);

@@ -252,16 +252,19 @@ export const termsFor = (lang: string): TermsDoc => DOCS[lang] ?? EN;
 
 /** Sohbetli oda (Sosyete, Fifty Cent) kuralları kabul edildi mi. */
 const CHAT_TERMS_KEY = "wordokey.chatTerms";
-export function chatTermsAccepted(): boolean {
+/** Her sohbetli masa kendi kartını ilk girişte bir kez gösterir; Sosyete ve Fifty Cent eski ortak kaydı da sayar. */
+const roomKey = (room?: string) => (room ? `${CHAT_TERMS_KEY}.${room}` : CHAT_TERMS_KEY);
+export function chatTermsAccepted(room?: string): boolean {
   try {
-    return localStorage.getItem(CHAT_TERMS_KEY) === TERMS_VERSION;
+    if (localStorage.getItem(roomKey(room)) === TERMS_VERSION) return true;
+    return (!room || room === "sosyete" || room === "fifty") && localStorage.getItem(CHAT_TERMS_KEY) === TERMS_VERSION;
   } catch {
     return false;
   }
 }
-export function acceptChatTerms() {
+export function acceptChatTerms(room?: string) {
   try {
-    localStorage.setItem(CHAT_TERMS_KEY, TERMS_VERSION);
+    localStorage.setItem(roomKey(room), TERMS_VERSION);
   } catch {
     /* gizli sekme vb. */
   }

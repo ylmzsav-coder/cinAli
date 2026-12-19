@@ -99,7 +99,7 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
   const [localSaved, setSaved] = useState<Saved | null>(() => (online ? null : loadSaved()));
   const STAKES = matchStakes("pisti");
   const [entry, setEntry] = useState(() => { const r = read<number>(STAKE_KEY); return STAKES.some((x) => x.entry === r) ? r! : STAKES[0].entry; });
-  const [intro, setIntro] = useState(() => read<string>(INTRO_KEY) !== "1");
+  const [intro, setIntro] = useState(false) /* sohbetli masa: ilk girişte nasıl oynanır yerine sohbet kuralları kartı (Menu) */;
   const [introHide, setIntroHide] = useState(false);
   const [sitWait, setSitWait] = useState(false);
   const [friendWait, setFriendWait] = useState(false);

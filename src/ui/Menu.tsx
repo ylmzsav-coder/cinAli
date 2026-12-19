@@ -137,7 +137,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   });
   // Sosyete sohbetli masa: yetişkin oyuncu ilk girişte sohbet kurallarını onaylar (Fifty Cent ile aynı kurallar)
   const [sosyeteTerms, setSosyeteTerms] = useState(false);
-  const openSosyete = () => (isAdult() && !chatTermsAccepted() ? setSosyeteTerms(true) : setSosyeteOpen(true));
+  const openSosyete = () => (isAdult() && !chatTermsAccepted("sosyete") ? setSosyeteTerms(true) : setSosyeteOpen(true));
   const ownerTaps = useRef(0);
   // Sunucuda yönetici olarak tanımlı hesap: Yönetici paneli düğmesi sahip modu olmadan da görünür
   // (son yanıt cihazda saklanır, düğme açılışta hemen görünsün; asıl yetki kontrolü sunucuda)
@@ -221,6 +221,10 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   const [ozelTerms, setOzelTerms] = useState(false);
   const [duel2Terms, setDuel2Terms] = useState(false);
   const [duel1Terms, setDuel1Terms] = useState(false);
+  // Diğer sohbetli masalar (Okey, 101, Uzay, Çiftetelli, Pişti, Tavla): ilk girişte sohbet kuralları kartı
+  type ChatRoom = "uzay" | "cifte" | "pisti" | "tavla" | "okey";
+  const [roomTerms, setRoomTerms] = useState<{ room: ChatRoom; go: () => void } | null>(null);
+  const withTerms = (room: ChatRoom, go: () => void) => (isAdult() && !chatTermsAccepted(room) ? setRoomTerms({ room, go }) : go());
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   // Liderlik tabloları (Profilim ve Kumbara'nın altındaki iki düğme)
   const [leaders, setLeaders] = useState<LeaderKind | null>(null);
@@ -369,6 +373,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {ozelTerms && <ChatTermsModal room="fifty" onAccept={() => { setOzelTerms(false); setOzelOpen(true); }} onClose={() => setOzelTerms(false)} onRead={() => { setOzelTerms(false); onTerms(); }} onPrivacy={() => { setOzelTerms(false); onPrivacy(); }} onCommunity={() => { setOzelTerms(false); onCommunity(); }} />}
           {duel1Terms && <ChatTermsModal room="duel1" onAccept={() => { setDuel1Terms(false); onDuel(); }} onClose={() => setDuel1Terms(false)} onRead={() => { setDuel1Terms(false); onTerms(); }} onPrivacy={() => { setDuel1Terms(false); onPrivacy(); }} onCommunity={() => { setDuel1Terms(false); onCommunity(); }} />}
           {duel2Terms && <ChatTermsModal room="duel2" onAccept={() => { setDuel2Terms(false); onDuel2(); }} onClose={() => setDuel2Terms(false)} onRead={() => { setDuel2Terms(false); onTerms(); }} onPrivacy={() => { setDuel2Terms(false); onPrivacy(); }} onCommunity={() => { setDuel2Terms(false); onCommunity(); }} />}
+          {roomTerms && <ChatTermsModal room={roomTerms.room} onAccept={() => { const go = roomTerms.go; setRoomTerms(null); go(); }} onClose={() => setRoomTerms(null)} onRead={() => { setRoomTerms(null); onTerms(); }} onPrivacy={() => { setRoomTerms(null); onPrivacy(); }} onCommunity={() => { setRoomTerms(null); onCommunity(); }} />}
           {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onTerms={onTerms} onPrivacy={onPrivacy} onCommunity={onCommunity} onAdmin={isOwner() || (CLOUD && serverAdmin) ? onAdmin : undefined} onInvite={() => setInviteOpen(true)} onJoin={onJoinInvite} onFriendGame={onFriendGame}
             onAsyncGame={onAsyncGame} settings={settings} onSettings={onSettings} onShop={onShop} />}
@@ -467,7 +472,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             </button>
           </div>
           <div className="hub-row">
-            <button type="button" className="big ozel-hub caylak-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setOzelTerms(true) : setOzelOpen(true))}>
+            <button type="button" className="big ozel-hub caylak-hub" onClick={() => (isAdult() && !chatTermsAccepted("fifty") ? setOzelTerms(true) : setOzelOpen(true))}>
               <WCorner /><WBadge n={3} />
               {/* Sesli sohbet: 💬 yerine solda yalnızca 🎤 (Sosyete gibi; kullanıcının isteği) */}
               <span className="carli-chat fifty-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
@@ -487,12 +492,12 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Okey ve 101 Okey: 🎤 sol altta, 💬 ıstakanın sağ altında (kullanıcının isteği) */}
           {/* Rakamlı Okey ve 101 Okey (Word 101 Masa 1 ve Masa 2'nin yerine; masalar 100 / 1.000 / 10.000) */}
           <div className="hub-row duel-row">
-              <button type="button" className="big duel-hub caylak-hub numokey-hub" onClick={() => onNumOkey?.("okey")}>
+              <button type="button" className="big duel-hub caylak-hub numokey-hub" onClick={() => withTerms("okey", () => onNumOkey?.("okey"))}>
                 <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
                 <span className="w101-table">{t("okTitle")}</span>
                 <span className="w101-name"><OkeyRackIcon /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span>
               </button>
-              <button type="button" className="big duel-hub caylak-hub okey101-hub" onClick={() => onNumOkey?.("101")}>
+              <button type="button" className="big duel-hub caylak-hub okey101-hub" onClick={() => withTerms("okey", () => onNumOkey?.("101"))}>
                 <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
                 <span className="w101-table">101</span>
                 <span className="w101-name"><OkeyRackIcon mode="101" /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span>
@@ -501,16 +506,16 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Uzay ve Çiftetelli: 💬 yok, 🎤 sol altta (Okey ve Fifty Cent gibi; kullanıcının isteği) */}
           {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
           <div className="hub-row hub-row3">
-            <button type="button" className="big space-hub uzay-duel-row" onClick={onUzay}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-corner" aria-hidden><UzayIcon size="1em" /></span><span className="sr-title">{t("spaceTitle")}</span><span className="sr-rack"><SpaceRackIcon mode="uzay" /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span></button>
+            <button type="button" className="big space-hub uzay-duel-row" onClick={() => withTerms("uzay", onUzay)}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-corner" aria-hidden><UzayIcon size="1em" /></span><span className="sr-title">{t("spaceTitle")}</span><span className="sr-rack"><SpaceRackIcon mode="uzay" /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span></button>
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
-            <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-corner" aria-hidden>🌙</span><span className="sr-title">{t("ciftetelliButton")}</span><span className="sr-rack"><SpaceRackIcon mode="cifte" /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span></button>
+            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => withTerms("cifte", onCifte)}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-corner" aria-hidden>🌙</span><span className="sr-title">{t("ciftetelliButton")}</span><span className="sr-rack"><SpaceRackIcon mode="cifte" /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span></button>
           </div>
           {/* En alt sıra: solda Pişti, sağda Tavla (Kelimelerin Kök Değeri sol sütuna taşındı) */}
           {onPisti && (
             <div className="hub-row hub-wordnum-row hub-wordnum-split">
               {/* Pişti düğmesindeki kâğıtlar: kupa 1 (As) ve sinek 9 — toplam 19 (kullanıcının isteği) */}
-              <button type="button" className="big wordnum-hub pisti-hub" onClick={onPisti}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>9♣</span></span> {t("pistiTitle")} <span className="hub-chat-emoji" role="img" aria-label={t("chat")}>💬</span></button>
-              {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={onTavla}><TavlaHubIcon /> {t("tavlaTitle")} <span className="hub-chat-emoji" role="img" aria-label={t("chat")}>💬</span></button> : <span className="hub-slot-empty" aria-hidden />}
+              <button type="button" className="big wordnum-hub pisti-hub" onClick={() => withTerms("pisti", onPisti)}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>9♣</span></span> {t("pistiTitle")} <span className="hub-chat-emoji" role="img" aria-label={t("chat")}>💬</span></button>
+              {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={() => withTerms("tavla", onTavla)}><TavlaHubIcon /> {t("tavlaTitle")} <span className="hub-chat-emoji" role="img" aria-label={t("chat")}>💬</span></button> : <span className="hub-slot-empty" aria-hidden />}
             </div>
           )}
         </div>

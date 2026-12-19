@@ -67,7 +67,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     for (const p of P) {
       await p.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
       await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-      await p.evaluate(() => localStorage.setItem("wordokey.chatTerms", "2026-12-01"));
+      await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
       await W(p, 600);
     }
     for (const p of P) {
@@ -206,8 +206,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
     await W(p, 800);
   }
-  await C.evaluate(() => localStorage.setItem("wordokey.chatTerms", "2026-12-01"));
-  await D.evaluate(() => localStorage.setItem("wordokey.chatTerms", "2026-12-01"));
+  await C.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
+  await D.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
   for (const p of [C, D]) {
     await p.locator(".usta-hub").tap(); await W(p, 400);
     await p.locator(".sosyete-sit").tap();
@@ -244,7 +244,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   for (const p of [E, F]) {
     await p.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
     await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-    await p.evaluate(() => localStorage.setItem("wordokey.chatTerms", "2026-12-01"));
+    await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
     await W(p, 800);
   }
   await E.locator(".usta-hub").tap(); await W(E, 400);
@@ -357,7 +357,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
         // Seviye sınırı: her masaya kendi seviyesinin oranı (Çayhane %20, Çarli %40, Fifty Cent %60, Sosyete %90)
         await p.evaluate((st) => window.__woTest.call("testSetStats", st), { Çayhane: { played: 10, won: 2 }, Çarli: { played: 10, won: 4 }, "Fifty Cent": { played: 10, won: 6 }, Sosyete: { played: 10, won: 9 } }[room.name]);
         await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-        await p.evaluate(() => localStorage.setItem("wordokey.chatTerms", "2026-12-01"));
+        await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
         await W(p, 800);
       }
       for (const p of [L, M]) { await room.sit(p); await until(async () => (await p.locator(".waiting-seats, .online-lobby .lobby-felt, .okey-rack").count()) > 0, 20000); }
@@ -477,7 +477,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       // Çiftetelli: yazılı sohbet (sunucu filtreli) ve sesli sohbet
       for (const p of [U, V]) {
         await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-        await p.evaluate(() => localStorage.setItem("wordokey.chatTerms", "2026-12-01"));
+        await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
       }
       check("Çiftetelli: masada 💬 sohbet ve 🎤 sesli sohbet düğmesi var", (await U.locator(".ct-chat-btn").count()) === 1 && (await U.locator(".voice-btn").count()) === 1 && (await V.locator(".voice-btn").count()) === 1);
       await U.locator(".ct-chat-btn").tap(); await W(U, 300);

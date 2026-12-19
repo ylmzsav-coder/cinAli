@@ -98,7 +98,7 @@ export function MatchChat({ room = "cifte", chat, voice, names, sound, onNote }:
   };
 
   // 18 yaş üstü oyuncu sohbeti ilk açışta kuralları onaylar
-  const toggle = () => (open ? setOpen(false) : isAdult() && !chatTermsAccepted() ? setTerms(true) : setOpen(true));
+  const toggle = () => (open ? setOpen(false) : isAdult() && !chatTermsAccepted(room) ? setTerms(true) : setOpen(true));
 
   return (
     <>
