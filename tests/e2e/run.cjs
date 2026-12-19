@@ -443,10 +443,10 @@ for (const tb of TABLES) {
       if (noted) await p.locator(".feed-note button.primary").tap();
       await W(p, 200);
       // Profilini paylaş'ın altında yan yana Aktif oyunlarım ve Biten oyunlarım (çevrimdışı: bilgi notu)
-      const gr = await p.evaluate(() => { const a = document.querySelector(".feed-games-active")?.getBoundingClientRect(), d = document.querySelector(".feed-games-done")?.getBoundingClientRect(), s = document.querySelector(".feed-share-profile")?.getBoundingClientRect(); return !!a && !!d && !!s && Math.abs(a.top - d.top) < 2 && a.top >= s.bottom && d.left > a.right; });
+      const gr = await p.evaluate(() => { const a = document.querySelector(".feed-games-active")?.getBoundingClientRect(), d = document.querySelector(".feed-games-done")?.getBoundingClientRect(), s = document.querySelector(".feed-share-profile")?.getBoundingClientRect(); const v = document.querySelector(".feed-views-btn")?.getBoundingClientRect(), r = document.querySelector(".feed-reqs-btn")?.getBoundingClientRect(); return !!a && !!d && !!s && !!v && !!r && Math.abs(a.top - d.top) < 2 && d.left > a.right && r.top >= a.bottom && v.top >= r.bottom && s.top >= v.bottom; });
       await p.locator(".feed-games-done").tap();
       await p.locator(".feed-note").waitFor({ timeout: 3000 }).catch(() => {});
-      check("Profilini paylaş'ın altında yan yana Aktif oyunlarım ve Biten oyunlarım; çevrimdışı bilgi notu çıkar", gr && /Aktif oyunlarım/.test(await p.locator(".feed-games-active").innerText()) && /Biten oyunlarım/.test(await p.locator(".feed-games-done").innerText()) && /çevrimiçi oyun açılınca/.test(await p.locator(".feed-note").innerText()));
+      check("Sıra: en üstte yan yana Aktif / Biten oyunlarım, altında Oyun istekleri, Profiline bakanlar, Profilini paylaş; çevrimdışı bilgi notu çıkar", gr && /Aktif oyunlarım/.test(await p.locator(".feed-games-active").innerText()) && /Biten oyunlarım/.test(await p.locator(".feed-games-done").innerText()) && /çevrimiçi oyun açılınca/.test(await p.locator(".feed-note").innerText()));
       if (await p.locator(".feed-note").count()) await p.locator(".feed-note button.primary").tap();
       await W(p, 200);
       // Altında tam genişlik Oyun istekleri (çevrimdışı: bilgi notu)

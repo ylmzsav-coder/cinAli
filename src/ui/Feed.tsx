@@ -286,17 +286,17 @@ function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; fol
       </div>
       {/* Kartın altında, kart genişliğinde (kullanıcının isteğiyle): Profiline bakanlar (kimin baktığı gizli,
           çiple açılır) ve altında Profilini paylaş (kart resmi ve oyunun adresi sosyal medyada paylaşılır) */}
-      <button type="button" className="feed-views-btn" onClick={() => setViewsOpen(true)}>
-        👁️ {t("feedViews")} <b>{views !== undefined ? formatNumber(views) : CLOUD ? "–" : "0"}</b>
-      </button>
-      <button type="button" className="feed-share-profile" onClick={() => void shareMyProfile(me, followers, ctx.note)}>🔗 {t("feedShareProfile")}</button>
-      {/* Profilini paylaş'ın altında yan yana: Aktif oyunlarım ve Biten oyunlarım (kullanıcının isteği) */}
+      {/* Sıra (kullanıcının isteği): en üstte yan yana Aktif / Biten oyunlarım, altında Oyun istekleri, sonra Profiline bakanlar ve Profilini paylaş */}
       <div className="feed-games-row">
         <button type="button" className="feed-games-btn feed-games-active" onClick={() => ctx.games("active")}>{t("asyncGamesBtn")}</button>
         <button type="button" className="feed-games-btn feed-games-done" onClick={() => ctx.games("done")}>{t("feedGamesDone")}</button>
       </div>
-      {/* Altında tam genişlik: Oyun istekleri (kullanıcının isteği) */}
+      {/* Altında tam genişlik: Oyun istekleri */}
       <button type="button" className="feed-games-btn feed-reqs-btn" onClick={ctx.requests}>{t("feedReqsBtn")}</button>
+      <button type="button" className="feed-views-btn" onClick={() => setViewsOpen(true)}>
+        👁️ {t("feedViews")} <b>{views !== undefined ? formatNumber(views) : CLOUD ? "–" : "0"}</b>
+      </button>
+      <button type="button" className="feed-share-profile" onClick={() => void shareMyProfile(me, followers, ctx.note)}>🔗 {t("feedShareProfile")}</button>
       {viewsOpen && <ViewsSheet ctx={ctx} onClose={() => setViewsOpen(false)} />}
     </div>
   );
