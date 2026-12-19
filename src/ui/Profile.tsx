@@ -360,7 +360,7 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
           <button type="button" className={`profile-summary-btn${tab === "summary" ? " primary" : ""}`} onClick={() => setTab("summary")}>
             👤 {t("profileChip")}
           </button>
-          <button type="button" className="profile-feedback-btn" onClick={() => setFeedbackOpen(true)}>✉️ {t("feedback")}</button>
+          <button type="button" className="profile-feedback-btn" onClick={() => setFeedbackOpen(true)}><svg className="mail-ico" viewBox="0 0 24 18" aria-hidden><rect x="1" y="1" width="22" height="16" rx="2.5" fill="#ffca28" stroke="#c78a00" strokeWidth="1.4" /><path d="M2 2.5 12 10.5 22 2.5" fill="none" stroke="#c78a00" strokeWidth="1.6" strokeLinejoin="round" /></svg> {t("feedback")}</button>
           {settings && onSettings && (
             <button type="button" className={`profile-settings-btn${tab === "settings" ? " primary" : ""}`} onClick={() => setTab("settings")}>
               ⚙️ {t("settingsTitle")}

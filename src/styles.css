@@ -3842,3 +3842,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   .modal.profile-modal:not(.seat-profile) .profile-left .profile-invite { min-height: 32px; font-size: 0.95rem; }
   .modal.profile-modal:not(.seat-profile) .profile-left .profile-rate .rate-row { padding: 2px 12px; }
 }
+/* Profil alt düğmesi "Şikayet / Öneri": sarı zarf (özgün SVG) */
+.profile-actions .profile-feedback-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.profile-actions .profile-feedback-btn .mail-ico { width: 1.3em; height: 1em; flex: none; }
