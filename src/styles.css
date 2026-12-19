@@ -3426,12 +3426,12 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .pisti-hub-cards > span.red { color: #d32f2f; }
 .pisti-logo { font-size: 1.2em; line-height: 1; }
 
-.pisti-game { --ch: min(31dvh, 34vw, 170px); --cw: calc(var(--ch) * 0.7); }
+.pisti-game { --ch: min(31dvh, 34vw, 170px); --cw: calc(var(--ch) * 0.667); }
 .pisti-top .pisti-opp { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 2px 10px; border: 2px solid transparent; }
 .pisti-top .pisti-opp.turn { border-color: #ffd54f; background: rgba(255, 213, 79, 0.12); }
 .pisti-seat-name { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pisti-opp-hand { display: inline-flex; }
-.pisti-opp-hand .pc { --cw: 22px; width: 22px; height: 31px; margin-left: -9px; }
+.pisti-opp-hand .pc { --cw: 22px; width: 22px; height: 33px; margin-left: -9px; }
 .pisti-opp-hand .pc:first-child { margin-left: 0; }
 
 .pisti-table { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
@@ -3461,7 +3461,7 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 @keyframes pisti-banner { 0% { scale: 0.3; opacity: 0; } 15% { scale: 1.15; opacity: 1; } 25% { scale: 1; } 80% { opacity: 1; } 100% { opacity: 0; scale: 1.05; } }
 
 .pisti-deck { justify-self: end; display: grid; justify-items: center; gap: 2px; margin-right: 8px; }
-.pisti-deck .pc { --ch: calc(min(31dvh, 34vw, 170px) * 0.62); width: calc(var(--ch) * 0.7); height: var(--ch); box-shadow: 2px 2px 0 #ddd, 4px 4px 0 #bbb, 0 3px 8px rgba(0,0,0,0.4); }
+.pisti-deck .pc { --ch: calc(min(31dvh, 34vw, 170px) * 0.62); width: calc(var(--ch) * 0.667); height: var(--ch); box-shadow: 2px 2px 0 #ddd, 4px 4px 0 #bbb, 0 3px 8px rgba(0,0,0,0.4); }
 .pisti-deck b { font-size: 1.2rem; }
 .pisti-deck small { opacity: 0.75; }
 
@@ -3482,20 +3482,8 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 /* Kâğıt */
 .pc { position: relative; display: inline-block; flex: none; width: var(--cw, 70px); height: var(--ch, 100px); border-radius: calc(var(--cw, 70px) * 0.09); background: #fffdf7; border: 1px solid #c9c2b0; box-shadow: 0 3px 8px rgba(0,0,0,0.35); color: #1a1a1a; user-select: none; -webkit-user-select: none; overflow: hidden; font-family: Georgia, "Times New Roman", serif; }
 .pc.red { color: #c62828; }
-.pc-corner { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: 0.95; font-size: calc(var(--cw, 70px) * 0.2); }
-.pc-corner b { font-weight: 800; }
-.pc-corner i { font-style: normal; font-size: 0.85em; }
-.pc-corner.tl { top: 4%; left: 6%; }
-.pc-corner.br { bottom: 4%; right: 6%; transform: rotate(180deg); }
-.pc-mid { position: absolute; inset: 18% 16%; display: grid; place-items: center; }
-.pc-ace { font-style: normal; font-size: calc(var(--cw, 70px) * 0.55); line-height: 1; }
-.pc-pips { font-style: normal; display: grid; grid-template-columns: repeat(2, 1fr); place-items: center; width: 100%; height: 100%; font-size: calc(var(--cw, 70px) * 0.2); line-height: 1; }
-.pc-pips[data-n="2"], .pc-pips[data-n="3"] { grid-template-columns: 1fr; }
-.pc-pips[data-n="7"], .pc-pips[data-n="8"], .pc-pips[data-n="9"], .pc-pips[data-n="10"] { grid-template-columns: repeat(3, 1fr); font-size: calc(var(--cw, 70px) * 0.17); }
-.pc.face .pc-mid { inset: 15% 14%; border: 1.5px solid currentColor; border-radius: 6px; background: linear-gradient(160deg, rgba(255, 213, 79, 0.35), rgba(255, 255, 255, 0) 60%); grid-template-rows: auto 1fr auto; }
-.pc-crown { width: 70%; fill: #f9a825; stroke: #8d6e00; stroke-width: 1; }
-.pc-face-letter { font-size: calc(var(--cw, 70px) * 0.42); font-weight: 900; line-height: 1; }
-.pc-face-suit { font-style: normal; font-size: calc(var(--cw, 70px) * 0.2); line-height: 1; }
+/* Resimli yüz: kamu malı klasik deste (public/cards); resmin kendi kenarı ve köşeleri var */
+.pc.pc-img { background: transparent center / 100% 100% no-repeat; border: 0; border-radius: calc(var(--cw, 70px) * 0.07); }
 .pc-back { background: #0d47a1; border: 2px solid #fff; }
 .pc-back-in { position: absolute; inset: 6%; border-radius: 6px; background: repeating-linear-gradient(45deg, #1565c0 0 5px, #0d47a1 5px 10px); border: 1.5px solid #ffd54f; display: grid; place-items: center; }
 .pc-back-in b { color: #ffd54f; font-family: inherit; font-weight: 900; font-size: calc(var(--cw, 70px) * 0.3); text-shadow: 0 1px 0 #000; }

@@ -41,7 +41,7 @@ export default defineConfig({
       includeAssets: ["icon.svg"],
       workbox: {
         // Sözlükler önceden indirilmez; yalnızca seçilen dilinki ilk kullanımda önbelleğe alınır.
-        globPatterns: ["**/*.{js,css,html,svg,png,m4a}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,m4a,webp}"],
         // Resim denetimi modeli (~5 MB) önceden indirilmez: yalnızca profil resmi seçilince yüklenir
         globIgnores: ["**/photocheck-*.js", "**/group1-shard*.js", "**/model.min-*.js"],
         // Web bildirimleri: bildirimi gösterir, tıklanınca oyunu açar (public/push-sw.js)

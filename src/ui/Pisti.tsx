@@ -3,11 +3,11 @@
  * Kâğıt parmakla ortaya sürüklenir; yeterince yukarı (ortaya) taşınınca bırakıldığı yerde masaya düşer
  * (kâğıda dokunup bir daha dokunmak da atar). Sunucu açıkken (CLOUD) masa çevrimiçidir; değilse cihazda
  * bilgisayara karşı oynanır. Oyun bitmeden masadan çıkılırsa yenilgi sayılır.
- * Kâğıtların yüzleri özgün çizimdir (değer, takım simgesi ve resimli kâğıtlarda basit taç / harf).
+ * Kâğıt yüzleri kamu malı (CC0) klasik İngiliz desenli destedir (public/cards); arkası oyunun özgün çizimidir.
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
-import { botStep, newPisti, playCard, takes, JACK, VERSION, type Card, type PState } from "../pisti/engine";
+import { botStep, newPisti, playCard, takes, VERSION, type Card, type PState } from "../pisti/engine";
 import { pistiView, type PistiView } from "../pisti/view";
 import { MATCH_TURN_SECONDS, matchStakes } from "../economy/config";
 import { wallet } from "../economy/wallet";
@@ -65,31 +65,23 @@ const RANK: Record<number, string> = { 1: "A", 11: "J", 12: "Q", 13: "K" };
 const rankText = (r: number) => RANK[r] ?? String(r);
 const red = (c: Card) => c.s === "H" || c.s === "D";
 
-/** Özgün kâğıt yüzü: köşelerde değer ve takım; ortada sayı kadar simge ya da resimli kâğıtta taç ve harf. */
+/** Kâğıt yüzü resmi: public/cards/<takım><değer>.webp (CC0 kamu malı klasik deste, bkz. public/cards/LISANS.txt). */
+const cardImg = (c: Card) => `${import.meta.env.BASE_URL}cards/${c.s}${c.r}.webp`;
+/** Bütün yüzleri önceden yükler: masada kâğıt açılırken boş görünmesin. */
+let preloaded = false;
+export function preloadCards() {
+  if (preloaded || typeof Image === "undefined") return;
+  preloaded = true;
+  for (const s of ["S", "H", "D", "C"] as const) for (let r = 1; r <= 13; r++) { const i = new Image(); i.src = cardImg({ id: 0, s, r }); }
+}
+
+/** Kâğıt: yüzü klasik deste resmi, arkası oyunun özgün çizimi. */
 export function PlayingCard({ card, back, className = "", style, onPointerDown, onClick }: { card?: Card; back?: boolean; className?: string; style?: CSSProperties; onPointerDown?: (e: React.PointerEvent) => void; onClick?: () => void }) {
   if (back || !card) return <span className={`pc pc-back ${className}`} style={style} aria-hidden><span className="pc-back-in"><b>W</b></span></span>;
-  const sym = SUIT_SYM[card.s];
-  const face = card.r >= 11;
-  const label = `${rankText(card.r)}${sym}`;
+  const label = `${rankText(card.r)}${SUIT_SYM[card.s]}`;
   return (
-    <span className={`pc ${red(card) ? "red" : "black"} ${face ? "face" : ""} ${className}`} style={style} role="img" aria-label={label} data-card={card.id}
-      onPointerDown={onPointerDown} onClick={onClick}>
-      <span className="pc-corner tl"><b>{rankText(card.r)}</b><i>{sym}</i></span>
-      <span className="pc-corner br"><b>{rankText(card.r)}</b><i>{sym}</i></span>
-      <span className="pc-mid">
-        {face ? (
-          <>
-            {/* Resimli kâğıt: özgün taç çizimi ve büyük harf */}
-            <svg className="pc-crown" viewBox="0 0 40 22" aria-hidden>
-              <path d={card.r === JACK ? "M4 20h32l-3-12-7 6-6-11-6 11-7-6z" : card.r === 12 ? "M3 20h34l-2-14-8 7-7-10-7 10-8-7z" : "M2 20h36l-1-16-8 8-9-11-9 11-8-8z"} />
-              <circle cx="20" cy="4" r="2.4" /><circle cx="6" cy="7" r="1.8" /><circle cx="34" cy="7" r="1.8" />
-            </svg>
-            <b className="pc-face-letter">{rankText(card.r)}</b>
-            <i className="pc-face-suit">{sym}</i>
-          </>
-        ) : card.r === 1 ? <i className="pc-ace">{sym}</i> : <i className="pc-pips" data-n={card.r}>{Array.from({ length: card.r }, (_, k) => <span key={k}>{sym}</span>)}</i>}
-      </span>
-    </span>
+    <span className={`pc pc-img ${red(card) ? "red" : "black"} ${className}`} style={{ ...style, backgroundImage: `url(${cardImg(card)})` }} role="img" aria-label={label} data-card={card.id}
+      onPointerDown={onPointerDown} onClick={onClick} />
   );
 }
 
@@ -115,6 +107,7 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
   const [msg, setMsg] = useState<string | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const name = settings.name || t("defaultName");
+  useEffect(() => { preloadCards(); }, []);
   const sound = settings.sound !== false;
 
   // Görünüm: çevrimiçi sunucudan, cihazda durumdan
