@@ -3509,3 +3509,10 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 @media (max-height: 430px) { .hub-left > .hub-leaders .hub-leader-row .leader-btn { font-size: 0.92rem; } }
 @media (max-height: 370px) { .hub-left > .hub-leaders .hub-leader-row .leader-btn { font-size: 0.84rem; } }
 @media (max-height: 345px), (max-width: 700px) { .hub-left > .hub-leaders .hub-leader-row .leader-btn { font-size: 0.8rem; } }
+/* Kelimelerin Kök Değeri: sol sütunda, liderlik düğmelerinin altında uzun tek şerit (nefti yeşili) */
+.hub-leaders .leader-btn.leader-wordnum { background: linear-gradient(#5e7d2f, #2c4212); color: #fff; border: 2px solid rgba(215, 235, 160, 0.45); font-weight: 300; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
+.hub-left > .hub-leaders .leader-btn.leader-wordnum { font-size: 1.1rem; }
+@media (max-height: 430px) { .hub-left > .hub-leaders .leader-btn.leader-wordnum { font-size: 1rem; } }
+@media (max-height: 345px), (max-width: 700px) { .hub-left > .hub-leaders .leader-btn.leader-wordnum { font-size: 0.88rem; } }
+/* Sağ alt: Tavla için ayrılan boş yer */
+.hub-wordnum-row > .hub-slot-empty { display: block; min-width: 0; }

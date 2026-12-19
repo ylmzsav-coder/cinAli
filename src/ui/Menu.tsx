@@ -291,7 +291,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="plus-chip">+</span>
             </button>
           </div>
-          <LeaderButtons onOpen={setLeaders} onFeed={setFeedOpen} />
+          <LeaderButtons onOpen={setLeaders} onFeed={setFeedOpen} onWordNum={onWordNum} />
           {/* Çip bitince: yükleme süresi "Başarı oranı en yüksekler" düğmesinin altında */}
           <div className="refill-slot">
               {refillAt !== null && (refillAt <= now ? (refillFailed && (
@@ -495,11 +495,11 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
             <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-side cift-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="cift-over">Uzay</span><span className="cift-line"><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></span></button>
           </div>
-          {/* En alt sıra: solda Pişti (Pratik düğmesinin yerinde; kullanıcının isteği), sağda Kelimelerin Kök Değeri */}
-          {(onWordNum || onPisti) && (
-            <div className={`hub-row hub-wordnum-row${onPisti && onWordNum ? " hub-wordnum-split" : ""}`}>
-              {onPisti && <button type="button" className="big wordnum-hub pisti-hub" onClick={onPisti}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>J♠</span></span> {t("pistiTitle")}</button>}
-              {onWordNum && <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>}
+          {/* En alt sıra: solda Pişti; sağdaki yer (Kelimelerin Kök Değeri sol sütuna taşındı) yeni oyun Tavla için boş bekler */}
+          {onPisti && (
+            <div className="hub-row hub-wordnum-row hub-wordnum-split">
+              <button type="button" className="big wordnum-hub pisti-hub" onClick={onPisti}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>J♠</span></span> {t("pistiTitle")}</button>
+              <span className="hub-slot-empty" aria-hidden />
             </div>
           )}
         </div>
