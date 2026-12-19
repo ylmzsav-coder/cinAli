@@ -479,18 +479,18 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>
             </button>
           </div>
-          {/* Okey ve 101 Okey düğmelerinde 💬 yok, 🎤 solda (Fifty Cent gibi; kullanıcının isteği) */}
+          {/* Okey ve 101 Okey: 🎤 sol altta, 💬 ıstakanın sağ altında (kullanıcının isteği) */}
           {/* Rakamlı Okey ve 101 Okey (Word 101 Masa 1 ve Masa 2'nin yerine; masalar 100 / 1.000 / 10.000) */}
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub numokey-hub" onClick={() => onNumOkey?.("okey")}>
                 <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
                 <span className="w101-table">{t("okTitle")}</span>
-                <span className="w101-name"><OkeyRackIcon /></span>
+                <span className="w101-name"><OkeyRackIcon /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span>
               </button>
               <button type="button" className="big duel-hub caylak-hub okey101-hub" onClick={() => onNumOkey?.("101")}>
                 <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
                 <span className="w101-table">101</span>
-                <span className="w101-name"><OkeyRackIcon mode="101" /></span>
+                <span className="w101-name"><OkeyRackIcon mode="101" /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span>
               </button>
           </div>
           {/* Uzay ve Çiftetelli: 💬 yok, 🎤 sol altta (Okey ve Fifty Cent gibi; kullanıcının isteği) */}
