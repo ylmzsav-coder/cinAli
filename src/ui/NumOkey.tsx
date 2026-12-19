@@ -62,7 +62,7 @@ export function NumTile({ tile, okey, small = false, className = "", style, onPo
 export function NumOkeyIcon({ mode }: { mode: Mode }) {
   return (
     <span className="numokey-ico" aria-hidden>
-      {mode === "okey" ? <><span style={{ color: COLORS[2] }}>7</span><span style={{ color: COLORS[1] }}>8</span><span style={{ color: COLORS[3] }}>9</span></>
+      {mode === "okey" ? <><span style={{ color: COLORS[2] }}>4</span><span style={{ color: COLORS[1] }}>5</span><span style={{ color: COLORS[3] }}>6</span></>
         : <><span style={{ color: COLORS[2] }}>1</span><span style={{ color: COLORS[3] }}>0</span><span style={{ color: COLORS[1] }}>1</span></>}
     </span>
   );
