@@ -1137,8 +1137,8 @@ for (const tb of TABLES) {
       const pos = await h.evaluate(() => { const b = document.querySelector(".usta-hub").getBoundingClientRect(); const m = document.querySelector(".usta-hub .sosyete-mic").getBoundingClientRect(); const n = document.querySelector(".usta-hub .sosyete-name").getBoundingClientRect(); return { emoji: document.querySelector(".usta-hub .sosyete-mic").textContent.includes("🎤"), w: !!document.querySelector(".usta-hub .w-corner"), micLeft: Math.round(m.left - b.left), micTop: Math.round(m.top - b.top), micH: Math.round(m.height), name: Math.round(n.left + n.width / 2 - (b.left + b.width / 2)) }; });
       check("Sosyete düğmesi: sol üst köşede W taşı, solda 🎤 mikrofon emojisi (W'nin altında), 'Sosyete' yazısı ortaya yakın", pos.micLeft < 20 && pos.micTop > 20 && pos.micH >= 14 && pos.emoji && pos.w && Math.abs(pos.name) <= 8, JSON.stringify(pos));
       const wAll = await h.evaluate(() => [".cayhane-hub", ".carli-hub", ".ozel-hub", ".usta-hub"].map((k) => { const b = document.querySelector(k).getBoundingClientRect(); const w = document.querySelector(`${k} .w-corner`)?.getBoundingClientRect(); return !!w && w.left - b.left < 14 && w.top - b.top < 14 && document.querySelector(`${k} .w-corner`).textContent === "W"; }));
-      const fifty = await h.evaluate(() => { const b = document.querySelector(".ozel-hub").getBoundingClientRect(); const m = document.querySelector(".ozel-hub .fifty-mic"); const r = m?.getBoundingClientRect(); return { mic: !!m && m.textContent.includes("🎤"), right: !!r && b.right - r.right < 20 }; });
-      check("Fifty Cent düğmesinde sesli sohbet: sağda 🎤 (solda 💬)", fifty.mic && fifty.right, JSON.stringify(fifty));
+      const fifty = await h.evaluate(() => { const b = document.querySelector(".ozel-hub").getBoundingClientRect(); const m = document.querySelector(".ozel-hub .fifty-mic"); const r = m?.getBoundingClientRect(); return { mic: !!m && m.textContent.includes("🎤"), left: !!r && r.left - b.left < 20, chat: document.querySelector(".ozel-hub").textContent.includes("💬") }; });
+      check("Fifty Cent düğmesinde 💬 yok; onun yerinde solda 🎤", fifty.mic && fifty.left && !fifty.chat, JSON.stringify(fifty));
       check("Ana menüdeki 4 Word Okey masa düğmesinde sol üst köşede W harf taşı", wAll.every(Boolean), JSON.stringify(wAll));
       await h.context().close();
     }
@@ -1162,14 +1162,14 @@ for (const tb of TABLES) {
     // Fifty Cent: menüde "Ücretsiz sohbet" etiketi; ilk girişte sohbet kuralları
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
-      const tag = await h.locator(".ozel-hub .carli-chat:not(.fifty-mic)").innerText().catch(() => "");
+      const tag = await h.locator(".ozel-hub .carli-chat").innerText().catch(() => "");
       const oldTag = await h.locator(".ozel-hub .chat-tag").count();
       await h.evaluate(() => localStorage.removeItem("wordokey.chatTerms"));
       await h.locator(".ozel-hub").tap(); await W(h, 400);
       const rules = await h.locator(".chat-terms").innerText().catch(() => "");
       await h.locator(".chat-terms .primary").tap().catch(() => {}); await W(h, 400);
       const lobbyTag = await h.locator(".room-tag").innerText().catch(() => "");
-      check("Fifty Cent: menüde 💬 ve 🎤 simgesi (yazı yok), ilk girişte sohbet kuralları (sesli sohbet satırı), lobide '💬 🎤 Sohbetli oyun'", tag.includes("💬") && oldTag === 0 && /Fifty Cent sohbet kuralları/.test(rules) && /sesli sohbet/i.test(rules) && /Sohbetli oyun/.test(lobbyTag) && lobbyTag.includes("🎤"), JSON.stringify({ tag, rules: rules.slice(0, 300), lobbyTag }));
+      check("Fifty Cent: menüde yalnızca 🎤 simgesi (💬 yok, yazı yok), ilk girişte sohbet kuralları (sesli sohbet satırı), lobide '💬 🎤 Sohbetli oyun'", tag.includes("🎤") && !tag.includes("💬") && oldTag === 0 && /Fifty Cent sohbet kuralları/.test(rules) && /sesli sohbet/i.test(rules) && /Sohbetli oyun/.test(lobbyTag) && lobbyTag.includes("🎤"), JSON.stringify({ tag, rules: rules.slice(0, 300), lobbyTag }));
       await h.context().close();
     }
     // El açma sınırı: yalnızca Sosyete'de 101 (ıstakanın solunda yazar); diğer masalarda sınır yok, tek kelime yeter
