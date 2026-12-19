@@ -29,8 +29,11 @@ export function LeaderButtons({ onOpen, onInvite, onFeed }: { onOpen: (k: Leader
           <button type="button" className="leader-btn leader-feed leader-feed-all" onClick={() => onFeed("all")}>🌍 {t("feedTabAll")}</button>
         </div>
       )}
-      <button type="button" className="leader-btn leader-chips" onClick={() => onOpen("chips")}>🏆 {t("leadersChips")}</button>
-      <button type="button" className="leader-btn leader-rate" onClick={() => onOpen("rate")}>⭐ {t("leadersRate")}</button>
+      {/* Liderlik listeleri de tek satırda iki parça (Profilim / Ana akış gibi; kullanıcının isteği) */}
+      <div className="hub-feed-row hub-leader-row">
+        <button type="button" className="leader-btn leader-chips" onClick={() => onOpen("chips")}>🏆 {t("leadersChips")}</button>
+        <button type="button" className="leader-btn leader-rate" onClick={() => onOpen("rate")}>⭐ {t("leadersRate")}</button>
+      </div>
       {/* Arkadaşını davet et: liderlik düğmelerinin altında, yeşil */}
       {onInvite && <button type="button" className="leader-btn leader-invite" onClick={onInvite}>🎁 {t("refBtn")}</button>}
     </div>

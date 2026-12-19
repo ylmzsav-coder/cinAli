@@ -3504,3 +3504,8 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .pisti-result tr.total td { font-weight: 900; font-size: 1.05rem; }
 .pisti-intro p { margin: 0 0 6px; }
 .game-ico.pisti-ico { font-size: 1.3em; line-height: 1; }
+/* Ana ekran: En çok çip kazananlar / Başarı oranı en yüksekler tek satırda iki parça; uzun yazı iki satıra iner */
+.hub-left > .hub-leaders .hub-leader-row .leader-btn { line-height: 1.1; padding-left: 6px; padding-right: 6px; font-size: 1rem; }
+@media (max-height: 430px) { .hub-left > .hub-leaders .hub-leader-row .leader-btn { font-size: 0.92rem; } }
+@media (max-height: 370px) { .hub-left > .hub-leaders .hub-leader-row .leader-btn { font-size: 0.84rem; } }
+@media (max-height: 345px), (max-width: 700px) { .hub-left > .hub-leaders .hub-leader-row .leader-btn { font-size: 0.8rem; } }
