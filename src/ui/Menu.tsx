@@ -480,15 +480,18 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>
             </button>
           </div>
+          {/* Okey ve 101 Okey düğmelerinde 💬 yok, 🎤 solda (Fifty Cent gibi; kullanıcının isteği) */}
           {/* Rakamlı Okey ve 101 Okey (Word 101 Masa 1 ve Masa 2'nin yerine; masalar 100 / 1.000 / 10.000) */}
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub numokey-hub" onClick={() => onNumOkey?.("okey")}>
-                <span className="w101-name"><span className="duel2-chat w101-ico" role="img" aria-label={t("sosyeteChatTag")}>💬</span><NumOkeyIcon mode="okey" /><span className="duel2-mic w101-ico-r" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="0.9em" /></span></span>
+                <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
+                <span className="w101-name"><NumOkeyIcon mode="okey" /></span>
                 <span className="w101-table">{t("okTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={NUM_OKEY_STAKES[0].entry} /> – <Chips amount={NUM_OKEY_STAKES[NUM_OKEY_STAKES.length - 1].entry} /></span>
               </button>
               <button type="button" className="big duel-hub caylak-hub okey101-hub" onClick={() => onNumOkey?.("101")}>
-                <span className="w101-name"><span className="duel2-chat w101-ico" role="img" aria-label={t("sosyeteChatTag")}>💬</span><NumOkeyIcon mode="101" /><span className="duel2-mic w101-ico-r" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="0.9em" /></span></span>
+                <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
+                <span className="w101-name"><NumOkeyIcon mode="101" /></span>
                 <span className="w101-table">{t("ok101Title")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={NUM_OKEY_STAKES[0].entry} /> – <Chips amount={NUM_OKEY_STAKES[NUM_OKEY_STAKES.length - 1].entry} /></span>
               </button>
