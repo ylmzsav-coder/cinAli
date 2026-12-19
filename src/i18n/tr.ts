@@ -955,6 +955,7 @@ const tr = {
   sosyeteTerms5: "Sosyete sohbeti 18 yaşından büyükler içindir; 18 yaş altı oyuncular Sosyete'de oynayabilir ama yazışamaz.",
   fiftyTermsTitle: "Fifty Cent sohbet kuralları",
   fiftyTerms5: "Fifty Cent sohbeti 18 yaşından büyükler içindir; 18 yaş altı oyuncular Fifty Cent'te oynayabilir ama yazışamaz.",
+  fiftyTermsVoice1: "Fifty Cent'te sesli sohbet vardır; konuşmalar kaydedilmez, ses doğrudan mikrofonunu açan oyuncular arasında iletilir.",
   carliTermsTitle: "Çarli sohbet kuralları",
   carliTerms5: "Çarli sohbeti 18 yaşından büyükler içindir; 18 yaş altı oyuncular Çarli'de oynayabilir ama yazışamaz.",
   duel2TermsTitle: "Word 101 Masa 2 sohbet kuralları",

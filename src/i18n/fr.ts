@@ -951,6 +951,7 @@ const fr: Messages = {
   sosyeteTerms5: "Le chat de la Haute Société est réservé aux adultes (18+) ; les plus jeunes peuvent y jouer mais pas écrire.",
   fiftyTermsTitle: "Règles du chat Fifty Cent",
   fiftyTerms5: "Le chat Fifty Cent est réservé aux 18 ans et plus ; les moins de 18 ans peuvent jouer au Fifty Cent mais pas écrire.",
+  fiftyTermsVoice1: "Le Fifty Cent a un chat vocal ; les conversations ne sont pas enregistrées, le son passe directement entre les joueurs qui activent leur micro.",
   carliTermsTitle: "Règles du chat Çarli",
   carliTerms5: "Le chat Çarli est réservé aux 18 ans et plus ; les moins de 18 ans peuvent jouer au Çarli mais pas écrire.",
   duel2TermsTitle: "Règles du chat Word 101 Table 2",

@@ -1,4 +1,5 @@
 import { isOwner } from "../economy/wallet";
+import { MicIcon } from "./MicIcon";
 import { useEffect, useState } from "react";
 import type { TableConfig } from "../economy/tables";
 import { friendsAllowed, rateAllows, tableById, winnerPrize } from "../economy/tables";
@@ -218,7 +219,7 @@ export function TwoLobby({ name, onClose, onPick }: {
         </div>
         <div className="lobby-panel">
           <div className="lobby-info">
-            <div className="room-tag">💬 {t("sosyeteChat")}</div>
+            <div className="room-tag">💬 <MicIcon size="1em" /> {t("sosyeteChat")}</div>
             <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("stakeLabel")}>
                 {ids.map((k) => {
                   const x = tableById(k)!;

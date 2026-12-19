@@ -951,6 +951,7 @@ const de: Messages = {
   sosyeteTerms5: "Der Schickeria-Chat ist für Erwachsene (ab 18); jüngere Spieler können dort spielen, aber nicht schreiben.",
   fiftyTermsTitle: "Fifty-Cent-Chatregeln",
   fiftyTerms5: "Der Fifty-Cent-Chat ist ab 18 Jahren; Spieler unter 18 dürfen an Fifty Cent spielen, aber nicht chatten.",
+  fiftyTermsVoice1: "Fifty Cent hat Sprachchat; Gespräche werden nicht aufgezeichnet, der Ton geht direkt zwischen Spielern mit eingeschaltetem Mikrofon.",
   carliTermsTitle: "Çarli-Chatregeln",
   carliTerms5: "Der Çarli-Chat ist ab 18 Jahren; Spieler unter 18 dürfen an Çarli spielen, aber nicht chatten.",
   duel2TermsTitle: "Word-101-Tisch-2-Chatregeln",

@@ -951,6 +951,7 @@ const pt: Messages = {
   sosyeteTerms5: "O chat da Alta Sociedade é para maiores de 18; os mais jovens podem jogar, mas não escrever.",
   fiftyTermsTitle: "Regras do chat Fifty Cent",
   fiftyTerms5: "O chat Fifty Cent é para maiores de 18 anos; os menores podem jogar no Fifty Cent mas não escrever.",
+  fiftyTermsVoice1: "O Fifty Cent tem chat de voz; as conversas não são gravadas, o áudio vai diretamente entre os jogadores que ligam o microfone.",
   carliTermsTitle: "Regras do chat Çarli",
   carliTerms5: "O chat Çarli é para maiores de 18 anos; os menores podem jogar no Çarli mas não escrever.",
   duel2TermsTitle: "Regras do chat Word 101 Mesa 2",

@@ -45,6 +45,8 @@ Bu dosya her yeni oturumun başında okunur.
   Arkadaşa oyun isteği listesinde son eklenen oyunlar da var (Pişti, Tavla, Okey, 101 Okey).
   Istaka ve taş ölçüsü Word Okey masalarıyla aynı (2 × 13 = 26 yuva). Şimdilik cihazda bilgisayarlara karşı
   (`src/okey/engine.ts`, `src/ui/NumOkey.tsx`). Word 101 kodu duruyor, yalnızca menü düğmeleri kaldırıldı.
+- **Fifty Cent sesli sohbet (Aralık 2026):** Fifty Cent masaları ve özel odaları yazılı + sesli sohbetli
+  (`isVoiceType` ve `firestore.rules` listesi aynı tutulur). Sesli sohbet simgesi her yerde 🎤 emojisi (`src/ui/MicIcon.tsx`).
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
 
 ## Cin Ali Ders Defteri

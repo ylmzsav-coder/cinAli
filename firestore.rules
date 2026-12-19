@@ -82,7 +82,7 @@ service cloud.firestore {
         function seatedVoice() {
           let tb = get(/databases/$(database)/documents/tables/$(tableId)).data;
           return request.auth != null && request.auth.uid in tb.uids
-            && (tb.type in ["usta", "usta2", "usta5", "ustaozel", "ustaozel2", "ustaozel5"] || tb.type.matches("w101b_[0-9]+") || tb.type.matches("cifte(ozel)?[0-9]+") || tb.type.matches("uzay(ozel)?[0-9]+"));
+            && (tb.type in ["usta", "usta2", "usta5", "ustaozel", "ustaozel2", "ustaozel5"] || tb.type.matches("ozel2[ub]?(ozel)?") || tb.type.matches("w101b_[0-9]+") || tb.type.matches("cifte(ozel)?[0-9]+") || tb.type.matches("uzay(ozel)?[0-9]+"));
         }
         allow read: if seatedVoice();
         allow write: if seatedVoice() && request.auth.uid == vuid

@@ -951,6 +951,7 @@ const en: Messages = {
   sosyeteTerms5: "High Society chat is for adults (18+); younger players can play at High Society but can't write messages.",
   fiftyTermsTitle: "Fifty Cent chat rules",
   fiftyTerms5: "Fifty Cent chat is for people aged 18 and over; under-18 players can play at Fifty Cent but cannot chat.",
+  fiftyTermsVoice1: "Fifty Cent has voice chat; conversations are not recorded, audio goes directly between players who turn on their microphone.",
   carliTermsTitle: "Çarli chat rules",
   carliTerms5: "Çarli chat is for people aged 18 and over; under-18 players can play at Çarli but cannot chat.",
   duel2TermsTitle: "Word 101 Table 2 chat rules",

@@ -465,8 +465,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           <div className="hub-row">
             <button type="button" className="big ozel-hub caylak-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setOzelTerms(true) : setOzelOpen(true))}>
               <WCorner /><WBadge n={3} />
-              {/* Yazılı sohbet var: köşede yalnızca sohbet simgesi (Çarli gibi) */}
+              {/* Yazılı ve sesli sohbet: solda 💬, sağda 🎤 (Aralık 2026) */}
               <span className="carli-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span>
+              <span className="carli-chat fifty-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
               <span className="ozel-top"><span className="ozel-car" aria-hidden>🚘</span> {t("ozelShort")}</span>
               <span className="ozel-rate">{t("rateTag", { n: tableById("ozel2")!.minRate ?? 50 })}</span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("ozel2")!.entry} /> – <Chips amount={tableById("ozel2b")!.entry} /></span>
