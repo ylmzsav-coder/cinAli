@@ -3717,3 +3717,7 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 /* Okey ve 101 Okey: 💬 yok, 🎤 sol altta (Fifty Cent ve Sosyete gibi) */
 .hub .numokey-hub, .hub .okey101-hub { position: relative; }
 .hub .numokey-hub .nok-mic, .hub .okey101-hub .nok-mic { position: absolute; bottom: 6px; left: 8px; font-size: 1.2em; line-height: 1; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); pointer-events: none; }
+/* Ana menüdeki oyun düğmelerinin hepsi aynı boyda (kullanıcının isteği): sıralar eşit yükseklikte, düğmeler sırayı doldurur */
+.hub .hub-right { display: grid !important; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-auto-rows: 1fr; }
+.hub .hub-right > .hub-row { min-height: 0; align-items: stretch; }
+.hub .hub-right > .hub-row > button.big { height: 100% !important; min-height: 0 !important; margin: 0 !important; }
