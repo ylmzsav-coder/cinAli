@@ -500,7 +500,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* En alt sıra: solda Pişti, sağda Tavla (Kelimelerin Kök Değeri sol sütuna taşındı) */}
           {onPisti && (
             <div className="hub-row hub-wordnum-row hub-wordnum-split">
-              <button type="button" className="big wordnum-hub pisti-hub" onClick={onPisti}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>J♠</span></span> {t("pistiTitle")}</button>
+              {/* Pişti düğmesindeki kâğıtlar: kupa 1 (As) ve sinek 9 — toplam 19 (kullanıcının isteği) */}
+              <button type="button" className="big wordnum-hub pisti-hub" onClick={onPisti}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>9♣</span></span> {t("pistiTitle")}</button>
               {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={onTavla}><TavlaHubIcon /> {t("tavlaTitle")}</button> : <span className="hub-slot-empty" aria-hidden />}
             </div>
           )}

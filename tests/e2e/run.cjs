@@ -758,6 +758,7 @@ for (const tb of TABLES) {
     {
       const q = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
       check("Tavla düğmesi Pişti'nin yanında; Kelimelerin Kök Değeri sol sütunda tek şerit", (await q.locator(".hub-wordnum-split .tavla-hub").count()) === 1 && (await q.locator(".hub-leaders .leader-wordnum").count()) === 1);
+      check("Pişti düğmesinde kupa 1 (A♥) ve sinek 9 (9♣): toplam 19", /A♥/.test(await q.locator(".pisti-hub").innerText()) && /9♣/.test(await q.locator(".pisti-hub").innerText()) && !/J♠/.test(await q.locator(".pisti-hub").innerText()));
       check("Tavla düğmesi akçaağaç renginde (açık ahşap)", await q.evaluate(() => /241, 217, 171|243, 220, 174/.test(getComputedStyle(document.querySelector(".tavla-hub")).backgroundImage)));
       await q.evaluate(() => { localStorage.setItem("wordokey.botThinkMs", "60"); localStorage.setItem("wordokey.tavlaIntroHide", '"1"'); });
       await q.locator(".tavla-hub").tap(); await W(q, 400);
