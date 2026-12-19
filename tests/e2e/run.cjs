@@ -787,10 +787,10 @@ for (const tb of TABLES) {
         }
         await W(q, 400);
       }
-      check("Tavla: hamle süresi yok; sohbet düğmesi üst çubuğun ortasında; seçilebilir pulun halkası kırmızı", await q.evaluate(() => {
+      check("Tavla: hamle süresi yok; sohbet düğmesi üst çubuğun ortasında; seçilebilir pulun halkası yeşil ve kalın", await q.evaluate(() => {
         const c = document.querySelector(".tavla-game .tv-chat button")?.getBoundingClientRect();
         const can = document.querySelector(".tv-chk.can");
-        return !document.querySelector(".tavla-game .timer-badge") && !!c && Math.abs((c.left + c.right) / 2 - innerWidth / 2) < 30 && (!can || /229, 57, 53/.test(getComputedStyle(can).boxShadow));
+        return !document.querySelector(".tavla-game .timer-badge") && !!c && Math.abs((c.left + c.right) / 2 - innerWidth / 2) < 30 && (!can || /46, 125, 50\) 0px 0px 0px 5px/.test(getComputedStyle(can).boxShadow));
       }));
       check("Tavla: pul parmakla tutulunca yeşil haneler yanar, yeşil haneye sürüklenip bırakılınca oynanır (Geri al açılır)", moved);
       const st0 = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));

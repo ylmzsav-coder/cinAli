@@ -3600,9 +3600,9 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
   color: #4a2c10 !important; text-shadow: 0 1px 0 rgba(255,255,255,0.45) !important; border-color: #8a5a2b !important; }
 .tavla-game { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .hub .hub-wordnum-row .wordnum-hub.tavla-hub { font-weight: 700 !important; color: #3e2410 !important; }
-/* Tavla: seçilebilir / seçili pulların halkası kırmızı (kullanıcının isteği; sarı yerine) */
-.tv-chk.can { box-shadow: 0 0 0 3px rgba(229, 57, 53, 0.9), 0 2px 3px rgba(0,0,0,0.45); }
-.tv-chk.picked { box-shadow: 0 0 0 4px #e53935, 0 0 14px #e53935; }
+/* Tavla: seçilebilir / seçili pulların halkası yeşil ve kalın (kullanıcının isteği; kırmızı yerine) */
+.tv-chk.can { box-shadow: 0 0 0 5px #2e7d32, 0 0 0 7px rgba(255, 255, 255, 0.55), 0 2px 4px rgba(0,0,0,0.5); }
+.tv-chk.picked { box-shadow: 0 0 0 6px #00c853, 0 0 0 8px #fff, 0 0 16px 4px rgba(0, 200, 83, 0.85); }
 /* Tavla: sohbet düğmesi üst çubuğun ortasında */
 .tavla-game .ct-top { position: relative; }
 .tavla-game .tv-chat { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 2; }
