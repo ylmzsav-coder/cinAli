@@ -435,12 +435,12 @@ for (const tb of TABLES) {
       const q = await fresh(browser, "Pixel 7 landscape");
       const taps = async () => { for (let k = 0; k < 7; k++) await q.locator("p.legal").click(); await W(q, 300); };
       await taps();
-      const on1 = await q.evaluate(() => localStorage.getItem("wordokey.owner")) === "1" && (await q.locator(".admin-top").count()) === 1;
+      const on1 = await q.evaluate(() => localStorage.getItem("wordokey.owner")) === "1" && /Sahip modu/.test(await q.locator("p.legal").textContent());
       q.once("dialog", (d) => d.dismiss()); await taps();
-      const stay = await q.evaluate(() => localStorage.getItem("wordokey.owner")) === "1" && (await q.locator(".admin-top").count()) === 1;
+      const stay = await q.evaluate(() => localStorage.getItem("wordokey.owner")) === "1" && /Sahip modu/.test(await q.locator("p.legal").textContent());
       q.once("dialog", (d) => d.accept()); await taps();
-      const off = !(await q.evaluate(() => localStorage.getItem("wordokey.owner"))) && (await q.locator(".admin-top").count()) === 0;
-      check("sahip modu: 7 dokunuş açar (Yönetici paneli görünür); kapatmak onay ister, Vazgeç'te açık kalır", on1 && stay && off, JSON.stringify({ on1, stay, off }));
+      const off = !(await q.evaluate(() => localStorage.getItem("wordokey.owner"))) && !/Sahip modu/.test(await q.locator("p.legal").textContent());
+      check("sahip modu: 7 dokunuş açar (Yönetici paneli profilde); kapatmak onay ister, Vazgeç'te açık kalır", on1 && stay && off, JSON.stringify({ on1, stay, off }));
       await q.context().close();
     }
     await p.locator(".profile-actions button").nth(1).tap(); await W(p, 200);
