@@ -3709,3 +3709,8 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .hub .ozel-hub .carli-chat, .hub .usta-hub .carli-chat { top: auto; bottom: 8px; }
 .mic-emoji { display: inline-block; vertical-align: -0.1em; }
 .hub .ozel-hub .carli-chat, .hub .usta-hub .carli-chat { font-size: 1.2em; bottom: 6px; left: 8px; }
+/* Pişti ve Tavla düğmeleri sarı, yanında 💬 (yazılı sohbetli; kullanıcının isteği, Aralık 2026) */
+.hub button.tavla-hub, .hub .hub-wordnum-row button.pisti-hub {
+  background: linear-gradient(#ffe082, #ffd54f 55%, #f0b400) !important;
+  color: #3b2500 !important; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) !important; border-color: #b07d00 !important; }
+.hub .hub-chat-emoji { font-size: 1.05em; text-shadow: none; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.3)); }

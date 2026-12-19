@@ -503,8 +503,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {onPisti && (
             <div className="hub-row hub-wordnum-row hub-wordnum-split">
               {/* Pişti düğmesindeki kâğıtlar: kupa 1 (As) ve sinek 9 — toplam 19 (kullanıcının isteği) */}
-              <button type="button" className="big wordnum-hub pisti-hub" onClick={onPisti}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>9♣</span></span> {t("pistiTitle")}</button>
-              {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={onTavla}><TavlaHubIcon /> {t("tavlaTitle")}</button> : <span className="hub-slot-empty" aria-hidden />}
+              <button type="button" className="big wordnum-hub pisti-hub" onClick={onPisti}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>9♣</span></span> {t("pistiTitle")} <span className="hub-chat-emoji" role="img" aria-label={t("chat")}>💬</span></button>
+              {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={onTavla}><TavlaHubIcon /> {t("tavlaTitle")} <span className="hub-chat-emoji" role="img" aria-label={t("chat")}>💬</span></button> : <span className="hub-slot-empty" aria-hidden />}
             </div>
           )}
         </div>
