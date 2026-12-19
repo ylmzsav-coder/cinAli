@@ -19,6 +19,10 @@ export const CIFTE_STAKES: readonly { entry: number; prize: number }[] = [
 export const PISTI_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 25, prize: 50 },
 ];
+/** Tavla: tek masa, giriş 25, kazanana 50 (kullanıcının kararı, Aralık 2026; oyun skoruna işlenmez). */
+export const TAVLA_STAKES: readonly { entry: number; prize: number }[] = [
+  { entry: 25, prize: 50 },
+];
 /** Oyunun masa ücretleri: Uzay (MATCH_STAKES), Çiftetelli (CIFTE_STAKES) ya da Pişti (PISTI_STAKES). */
 export const matchStakes = (game: "uzay" | "cifte" | "pisti") => (game === "cifte" ? CIFTE_STAKES : game === "pisti" ? PISTI_STAKES : MATCH_STAKES);
 /** Word 101 masaları: giriş → birinciye ödül. */

@@ -122,7 +122,7 @@ function saveFeed(list: FeedPost[]): boolean {
 }
 
 /** Akıştaki oyun kodları ("en çok oynadığı oyun"); sunucu da yalnızca bunları kabul eder. */
-export type FavGame = "okey" | "w101" | "uzay" | "cifte" | "pisti";
+export type FavGame = "okey" | "w101" | "uzay" | "cifte" | "pisti" | "tavla";
 
 /**
  * En çok oynanan oyun: Word Okey masaları, Word 101, Uzay ya da Çiftetelli.
@@ -134,12 +134,14 @@ export function favoriteGame(): FavGame | null {
   const uzay = s.byGame?.uzay ?? 0;
   const cifte = s.byGame?.cifte ?? 0;
   const pisti = s.byGame?.pisti ?? 0;
+  const tavla = s.byGame?.tavla ?? 0;
   const counts: [FavGame, number][] = [
-    ["okey", Math.max(0, s.gamesPlayed - uzay - cifte - pisti)],
+    ["okey", Math.max(0, s.gamesPlayed - uzay - cifte - pisti - tavla)],
     ["w101", loadDuelStats().played],
     ["uzay", uzay],
     ["cifte", cifte],
     ["pisti", pisti],
+    ["tavla", tavla],
   ];
   const best = counts.reduce((a, b) => (b[1] > a[1] ? b : a));
   return best[1] > 0 ? best[0] : null;
@@ -148,7 +150,7 @@ export function favoriteGame(): FavGame | null {
 /** Oyun kodunun görünen adı (eski cihaz kayıtlarında ad doğrudan yazılıydı). */
 export function favoriteLabel(f: string | null | undefined): string | null {
   if (!f) return null;
-  return f === "okey" ? "Word Okey" : f === "w101" ? "Word 101" : f === "uzay" ? t("spaceTitle") : f === "cifte" ? t("ciftetelliButton") : f === "pisti" ? t("pistiTitle") : f;
+  return f === "okey" ? "Word Okey" : f === "w101" ? "Word 101" : f === "uzay" ? t("spaceTitle") : f === "cifte" ? t("ciftetelliButton") : f === "pisti" ? t("pistiTitle") : f === "tavla" ? t("tavlaTitle") : f;
 }
 
 export function myAuthor(name: string, photo: string | null): FeedAuthor {

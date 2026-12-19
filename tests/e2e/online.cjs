@@ -413,7 +413,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   console.log("\n== Çevrimiçi: Kök Değeri sayfası — beğeni ve herkese açık yorumlar");
   {
     const A = await player(browser, "Yazar"), B = await player(browser, "Okur");
-    for (const p of [A, B]) { await p.locator(".wordnum-hub:not(.pisti-hub)").tap(); await W(p, 400); }
+    for (const p of [A, B]) { await p.locator(".leader-wordnum").tap(); await W(p, 400); }
     await until(async () => /Beğen/.test(await A.locator(".wordnum-like-btn").innerText()), 10000);
     await A.locator(".wordnum-like-btn").tap();
     await until(async () => /Beğendin/.test(await A.locator(".wordnum-like-btn").innerText()), 10000);
@@ -429,8 +429,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     // Diğer oyuncu: sayfayı yeniden açınca beğeni sayısını ve yorumu görür
     await B.reload(); await W(B, 800);
     if (await B.locator(".splash-hit").count()) await B.locator(".splash-hit").tap();
-    await until(async () => (await B.locator(".wordnum-hub:not(.pisti-hub)").count()) > 0, 15000);
-    await B.locator(".wordnum-hub:not(.pisti-hub)").tap();
+    await until(async () => (await B.locator(".leader-wordnum").count()) > 0, 15000);
+    await B.locator(".leader-wordnum").tap();
     await until(async () => (await B.locator(".wordnum-like-btn .wordnum-count-badge").count()) > 0, 15000);
     const likeTxt = await B.locator(".wordnum-like-btn").innerText(), comTxt = await B.locator(".wordnum-comment-btn").innerText();
     check("diğer oyuncu beğeni ve yorum sayısını görür", /🤍 Beğen\s*[1-9]/.test(likeTxt) && /Yorum\s*[1-9]/.test(comTxt), `${likeTxt} | ${comTxt}`);

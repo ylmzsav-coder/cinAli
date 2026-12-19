@@ -41,6 +41,7 @@ import { TopHatIcon } from "./TopHat";
 import { ChipRain } from "./ChipRain";
 import { RAIN_MIN_GAMES } from "../economy/config";
 import { MicIcon } from "./MicIcon";
+import { TavlaHubIcon } from "./Tavla";
 import { LeaderButtons, type LeaderKind, LeadersModal } from "./Leaders";
 import { FeedModal } from "./Feed";
 import { InviteModal, InviteBonusModal } from "./Invite";
@@ -72,6 +73,7 @@ interface HubProps {
   /** Pratik (çipsiz) eğitim masası */
   /** Pişti (Pratik düğmesinin yerinde) */
   onPisti?: () => void;
+  onTavla?: () => void;
   onTerms: () => void;
   onPrivacy: () => void;
   onCommunity: () => void;
@@ -85,7 +87,7 @@ interface HubProps {
   onAsyncGame?: (tableId: string) => void;
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onPisti, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame, onAsyncGame }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onPisti, onTavla, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame, onAsyncGame }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -495,11 +497,11 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
             <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-side cift-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="cift-over">Uzay</span><span className="cift-line"><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></span></button>
           </div>
-          {/* En alt sıra: solda Pişti; sağdaki yer (Kelimelerin Kök Değeri sol sütuna taşındı) yeni oyun Tavla için boş bekler */}
+          {/* En alt sıra: solda Pişti, sağda Tavla (Kelimelerin Kök Değeri sol sütuna taşındı) */}
           {onPisti && (
             <div className="hub-row hub-wordnum-row hub-wordnum-split">
               <button type="button" className="big wordnum-hub pisti-hub" onClick={onPisti}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>J♠</span></span> {t("pistiTitle")}</button>
-              <span className="hub-slot-empty" aria-hidden />
+              {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={onTavla}><TavlaHubIcon /> {t("tavlaTitle")}</button> : <span className="hub-slot-empty" aria-hidden />}
             </div>
           )}
         </div>

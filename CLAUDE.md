@@ -33,6 +33,10 @@ Bu dosya her yeni oturumun başında okunur.
 - **Pişti oyun skoruna işlenmez (kullanıcının kararı, Aralık 2026):** tek masa (giriş 25, kazanana 50), yalnızca yazılı
   sohbet; kazanılan/kaybedilen Pişti oyunları başarı oranına, oyun sayısına ve kazanılan çip toplamına (liderlik
   listelerine) eklenmez (`unscored`, `recordUnscored`); çip ödülü yine bakiyeye eklenir.
+- **Tavla (kullanıcının kararı, Aralık 2026):** Pişti gibi tek masa (giriş 25, kazanana 50), yalnızca yazılı sohbet,
+  oyun skoruna işlenmez (`recordUnscored("tavla:…")`; başarı oranı, oyun sayısı ve liderlik listelerine girmez, yalnızca
+  "en çok oynadığı oyun" için sayılır). Ana menüde Pişti'nin yanında (Kelimelerin Kök Değeri sol sütuna, liderlik
+  düğmelerinin altına uzun şerit olarak taşındı). Şimdilik cihazda bilgisayara karşı oynanır (`src/tavla/engine.ts`).
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
 
 ## Cin Ali Ders Defteri

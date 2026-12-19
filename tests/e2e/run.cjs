@@ -754,10 +754,42 @@ for (const tb of TABLES) {
       check("Çarli %31, Sosyete %76, Fifty Cent %50 başarı oranı siyah yazıyla", r[0]?.[0] === "Başarı oranı %31" && r[1]?.[0] === "Başarı oranı %76" && r[2]?.[0] === "Başarı oranı %50" && r.every((x) => x?.[1] === "rgb(17, 17, 17)"), JSON.stringify(r));
       await h.context().close();
     }
+    // Tavla: tek masa (giriş 25, kazanana 50); zar at, yeşil haneye pul oynat; sonuç oyun skoruna işlenmez
+    {
+      const q = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
+      check("Tavla düğmesi Pişti'nin yanında; Kelimelerin Kök Değeri sol sütunda tek şerit", (await q.locator(".hub-wordnum-split .tavla-hub").count()) === 1 && (await q.locator(".hub-leaders .leader-wordnum").count()) === 1);
+      await q.evaluate(() => { localStorage.setItem("wordokey.botThinkMs", "60"); localStorage.setItem("wordokey.tavlaIntroHide", '"1"'); });
+      await q.locator(".tavla-hub").tap(); await W(q, 400);
+      await q.locator(".sosyete-sit").first().tap(); await W(q, 400);
+      const bal0 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
+      await q.locator(".lobby-info button.primary").first().tap(); await W(q, 900);
+      const bal1 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
+      check("Tavla masası: 24 hane, 30 pul; girişte 25 çip düşer", (await q.locator(".tv-pt").count()) === 24 && (await q.locator(".tv-pt .tv-chk").count()) === 30 && bal0 - bal1 === 25, `${bal0} → ${bal1}`);
+      let moved = false;
+      for (let k = 0; k < 30 && !moved; k++) {
+        if (await q.locator(".tv-roll").count()) { await q.locator(".tv-roll").tap({ force: true }); await W(q, 300); continue; }
+        const src = q.locator(".tv-pt:has(.tv-chk.can)");
+        if (await src.count()) {
+          await src.first().tap(); await W(q, 150);
+          const tg = q.locator(".tv-pt.target, .tv-tray.target");
+          if (await tg.count()) { await tg.first().tap(); await W(q, 200); moved = (await q.locator(".tv-undo:not([disabled])").count()) > 0; continue; }
+        }
+        await W(q, 400);
+      }
+      check("Tavla: pula dokununca yeşil haneler yanar, pul oynanır (Geri al açılır)", moved);
+      const st0 = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
+      await q.evaluate(() => { const s = JSON.parse(localStorage.getItem("wordokey.tavla")); s.state.phase = "over"; s.state.winner = 0; s.state.off = [15, 3]; localStorage.setItem("wordokey.tavla", JSON.stringify(s)); });
+      await q.reload(); await W(q, 1500);
+      if (!(await q.locator(".tavla-game").count()) && (await q.locator(".tavla-hub").count())) { await q.locator(".tavla-hub").tap(); await W(q, 800); }
+      const st1 = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
+      const bal2 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
+      check("Tavla kazanınca 50 çip; oyun skoruna işlenmez (en çok oynanan oyun için sayılır)", bal2 - bal1 === 50 && (st1.gamesPlayed ?? 0) === (st0.gamesPlayed ?? 0) && (st1.chipsWon ?? 0) === (st0.chipsWon ?? 0) && (st1.byGame?.tavla ?? 0) === 1, JSON.stringify({ bal1, bal2, st1 }));
+      await q.context().close();
+    }
     // Kelimelerin Kök Değeri: kalem hareketleri toplanır, rakamları tek basamağa iner; uzay tablosu altı kelime, hepsi 16 → 7
     {
       const h = await fresh(browser, "Pixel 7 landscape");
-      await h.locator(".wordnum-hub:not(.pisti-hub)").tap(); await W(h, 300);
+      await h.locator(".leader-wordnum").tap(); await W(h, 300);
       // Paylaş: uzay, ışık ve enerji listeleri (hesaplarıyla) ve oyunun bağlantısı paylaşılır
       await h.evaluate(() => { navigator.share = async (d) => { window.__shared = d.text; }; });
       await h.locator(".wordnum-share-btn").tap(); await W(h, 300);
@@ -1174,13 +1206,13 @@ for (const tb of TABLES) {
       const r = await h.evaluate(() => {
         const g = (s) => document.querySelector(s)?.getBoundingClientRect();
         const me = g(".hub-me"), a = g(".hub-leaders .leader-chips"), b = g(".hub-leaders .leader-rate");
-        return { ok: !!(me && a && b), below: a && me ? Math.round(a.top - me.bottom) : null, stacked: a && b ? b.top >= a.bottom - 1 && Math.abs(a.left - b.left) < 2 : false,
+        return { ok: !!(me && a && b), below: a && me ? Math.round(a.top - me.bottom) : null, stacked: a && b ? Math.abs(b.top - a.top) < 2 && b.left >= a.right - 1 : false, // tek satırda iki parça (kullanıcının isteği)
           texts: [...document.querySelectorAll(".hub-leaders .leader-btn")].map((x) => x.textContent.trim()),
           // Sol sütun (liderlik düğmeleri dahil) sağdaki masa düğmelerinden uzun olmamalı: menünün boyunu düğmeler belirler
           leftFits: g(".hub-left").bottom <= g(".hub-right").bottom + 2 || document.documentElement.scrollHeight - innerHeight <= 1 };
       });
       // Profilim ve Ana akış düğmeleri Kumbara ile liderlik düğmeleri arasında (kullanıcının isteğiyle)
-      check(`Liderlik düğmeleri (${d}): Profilim / Ana akış'ın hemen altında, alt alta; menüyü uzatmıyor`, r.ok && r.below >= 0 && r.below < 80 && r.stacked && r.leftFits && /Profilim/.test(r.texts[0]) && /Ana akış/.test(r.texts[1]) && /En çok çip kazananlar/.test(r.texts[2]) && /Başarı oranı en yüksekler/.test(r.texts[3]), JSON.stringify(r));
+      check(`Liderlik düğmeleri (${d}): Profilim / Ana akış'ın hemen altında, yan yana; menüyü uzatmıyor`, r.ok && r.below >= 0 && r.below < 80 && r.stacked && r.leftFits && /Profilim/.test(r.texts[0]) && /Ana akış/.test(r.texts[1]) && /En çok çip kazananlar/.test(r.texts[2]) && /Başarı oranı en yüksekler/.test(r.texts[3]), JSON.stringify(r));
       if (d === "Pixel 7 landscape") {
         await h.locator(".leader-rate").tap(); await W(h, 300);
         const m = await h.locator(".leaders-modal").innerText();

@@ -17,6 +17,7 @@ import { Game } from "./ui/Game";
 import { DuelSetup, Hub, Practice } from "./ui/Menu";
 import { Uzay } from "./ui/Uzay";
 import { Pisti } from "./ui/Pisti";
+import { Tavla } from "./ui/Tavla";
 import { Cifte } from "./ui/Cifte";
 import { newDuel } from "./game/duel";
 import { onDuelNotificationTap, syncDuelNotifications } from "./duelNotify";
@@ -40,7 +41,7 @@ import { syncPhoto } from "./online/feed";
 import { Shop } from "./ui/Shop";
 import { Tables } from "./ui/Tables";
 
-type Screen = "hub" | "practice" | "duel" | "duel2" | "uzay" | "cifte" | "pisti" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
+type Screen = "hub" | "practice" | "duel" | "duel2" | "uzay" | "cifte" | "pisti" | "tavla" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
 
 const paidGames = new Set<number>();
 
@@ -442,7 +443,7 @@ export function App() {
   }, []);
   useEffect(() => {
     const onBack = () => {
-      if (screen === "game" || screen === "online" || screen === "hub" || screen === "uzay" || screen === "cifte" || screen === "pisti") return;
+      if (screen === "game" || screen === "online" || screen === "hub" || screen === "uzay" || screen === "cifte" || screen === "pisti" || screen === "tavla") return;
       if (screen === "licenses") setScreen("rules");
       else setScreen("hub");
     };
@@ -602,6 +603,8 @@ export function App() {
     case "pisti":
       return <Pisti settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
         onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
+    case "tavla":
+      return <Tavla settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "uzay":
       return <Uzay settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
         onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
@@ -722,6 +725,7 @@ export function App() {
       onRules={() => setScreen("rules")}
       onWordNum={() => setScreen("wordnum")}
       onPisti={() => setScreen("pisti")}
+      onTavla={() => setScreen("tavla")}
       onTerms={() => setScreen("terms")}
       onPrivacy={() => setScreen("privacy")}
       onCommunity={() => setScreen("community")}
