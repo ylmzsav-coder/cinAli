@@ -3718,3 +3718,11 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .hub .hub-right { display: grid !important; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-auto-rows: 1fr; }
 .hub .hub-right > .hub-row { min-height: 0; align-items: stretch; }
 .hub .hub-right > .hub-row > button.big { height: 100% !important; min-height: 0 !important; margin: 0 !important; }
+/* Okey / 101: solda yer taşı + gösterge, sağda deste + "At"; orta masa açılan perlere kalır */
+.ok-side-row { flex: 1; min-height: 0; width: 100%; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.ok-side.left .ok-side-row { justify-content: flex-start; }
+.ok-side.right .ok-side-row { justify-content: flex-end; }
+.ok-side-row .ok-pick, .ok-side-row .ok-discard-zone { flex: none; }
+.ok-side-row .ok-indicator small { max-width: 4.5em; }
+.ok-side-row .ok-discard-zone { width: calc(var(--slot-w) * 1.05); height: calc(var(--slot-w) * 1.4); max-height: none; display: flex; align-items: center; justify-content: center; }
+.ok-side-row .ok-pick { align-self: stretch; max-height: calc(var(--slot-w) * 1.5); }

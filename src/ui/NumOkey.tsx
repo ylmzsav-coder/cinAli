@@ -376,20 +376,20 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
         <div className="ok-side left">
           {seatBox(3, "left")}
           {/* Soldakinin attığı taş: dokununca alınır */}
+          {/* Gösterge, soldakinin attığı taşın yanında; orta masa açılan perlere kalır (kullanıcının isteği) */}
+          <div className="ok-side-row">
           <button type="button" className={`ok-pick ${canTake ? "can" : ""}`} onClick={() => { if (!suppress.current) doDrawDiscard(); }} onPointerDown={(e) => startPull(e, "discard")} style={{ touchAction: "none" }} disabled={!canTake} aria-label={t("okTakeDiscard")}>
             {leftTile ? <NumTile tile={leftTile} okey={st.okey} /> : <span className="nt-empty" />}
           </button>
-        </div>
-        <div className="ok-center">
-          <div className="ok-mid">
-            <button type="button" className={`ok-deck ${myTurn && st.step === "draw" ? "can" : ""}`} onClick={() => { if (!suppress.current) doDrawDeck(); }} onPointerDown={(e) => startPull(e, "deck")} style={{ touchAction: "none" }} disabled={!(myTurn && st.step === "draw")} aria-label={`${t("okDeck")} ${st.deck.length}`}>
-              <span className="nt nt-back" /><b>{st.deck.length}</b>
-            </button>
             <div className={`ok-indicator ${mode === "okey" && myTurn && st.step === "discard" ? "finish-ready" : ""} ${drag?.over === "finish" ? "drop-over" : ""}`} {...(mode === "okey" ? { "data-drop": "finish" } : {})}>
               <NumTile tile={st.indicator} />
               <small>{mode === "okey" ? t("okFinishHere") : t("okIndicator")}</small>
             </div>
-            {mode === "101" && (
+          </div>
+        </div>
+        <div className="ok-center">
+          <div className="ok-mid">
+              {mode === "101" && (
               <div className="ok-melds" aria-label={t("okTableMelds")}>
                 {st.melds.map((m, i) => (
                   <span key={i} className={`ok-meld owner-${m.owner}`}>{m.tiles.map((x) => <NumTile key={x.id} tile={x} okey={st.okey} small />)}</span>
@@ -401,9 +401,15 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
         </div>
         <div className="ok-side right">
           {seatBox(1, "right")}
+          {/* Deste ıstakanın sağ ucunun üstünde, "At" alanının yanında */}
+          <div className="ok-side-row">
+          <button type="button" className={`ok-deck ${myTurn && st.step === "draw" ? "can" : ""}`} onClick={() => { if (!suppress.current) doDrawDeck(); }} onPointerDown={(e) => startPull(e, "deck")} style={{ touchAction: "none" }} disabled={!(myTurn && st.step === "draw")} aria-label={`${t("okDeck")} ${st.deck.length}`}>
+              <span className="nt nt-back" /><b>{st.deck.length}</b>
+            </button>
           <div className={`ok-discard-zone ${myTurn && st.step === "discard" ? "ready" : ""} ${drag?.over === "discard" ? "drop-over" : ""}`} data-drop="discard"
             onClick={() => { if (sel !== null) doDiscard(sel); }}>
             {me.discards.length ? <NumTile tile={me.discards[me.discards.length - 1]} okey={st.okey} /> : <span className="ok-discard-label">{t("okDiscardHere")}</span>}
+          </div>
           </div>
         </div>
       </div>
