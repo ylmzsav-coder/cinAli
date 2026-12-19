@@ -20,6 +20,8 @@ import { useVoice } from "../online/voice";
 import { MatchGame } from "./MatchGame";
 import { UZAY } from "./Uzay";
 import { CIFTE } from "./Cifte";
+import { Pisti } from "./Pisti";
+import { rotatedPisti, type PistiView } from "../pisti/view";
 import { rotatedMatch, type MatchView } from "../match/rules";
 import { tableLabel as labelOf } from "./tableLabel";
 const tableLabel = (cfg: TableConfig) => labelOf(cfg.id);
@@ -208,7 +210,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
     if (!doc_) return;
     // Sözlük Word Okey ve Word 101 için gerekir (Uzay ve Çiftetelli'de kelime yok)
     const g = gameOf(tableById(doc_.type));
-    if (g === "uzay" || g === "cifte") return;
+    if (g === "uzay" || g === "cifte" || g === "pisti") return;
     setGameLang(doc_.lang);
     loadDictionary(doc_.lang).then(setDict, () => setError(t("dictError")));
   }, [doc_?.lang]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -433,8 +435,33 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
         onGo={(code) => (onJoinCode ? onJoinCode(code) : onDone())} />
     : null;
 
-  // Uzay ve Çiftetelli: çek-at masası
   const game = gameOf(cfg);
+  // Pişti: kâğıt masası
+  if (game === "pisti") {
+    if (!doc_.view || !rack || !tableId) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
+    const pv = rotatedPisti(JSON.parse(doc_.view) as PistiView, rack.seat);
+    return (
+      <>
+      <Pisti settings={settings} onBack={onExit} onShop={onExit}
+        online={{
+          view: pv,
+          hand: rack.rack as never,
+          deadline: doc_.deadline,
+          entry: cfg.entry,
+          prize: winnerPrize(cfg),
+          payout: doc_.payouts?.[uid],
+          send: (cardId) => call("act", { tableId, action: { type: "play", cardId } }),
+          chat, voice,
+          timeout: () => call("claimTimeout", { tableId }),
+          leave: () => void leave(),
+          done: onDone,
+          again: onAgain && !goInvite && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined,
+        }} />
+      {strip}
+      </>
+    );
+  }
+  // Uzay ve Çiftetelli: çek-at masası
   if (game === "uzay" || game === "cifte") {
     if (!doc_.view || !rack || !tableId) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
     const mv = JSON.parse(doc_.view) as MatchView;

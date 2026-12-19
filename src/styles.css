@@ -3417,3 +3417,99 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
   display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 0;
 }
 .feed-exit.exit-square .exit-ico { width: 46px; height: 46px; }
+
+/* ---- Pişti (2 kişilik kâğıt oyunu; kâğıt yüzleri özgün çizim) ---- */
+.hub .hub-wordnum-row .pisti-hub { background: linear-gradient(#1565c0, #0d47a1 55%, #082e6b) !important; border-color: rgba(144, 202, 249, 0.6); }
+.pisti-hub-cards { display: inline-flex; gap: 2px; }
+.pisti-hub-cards > span { background: #fff; color: #111; border-radius: 4px; padding: 0 3px; font-size: 0.7em; font-weight: 900; line-height: 1.35; box-shadow: 0 1px 2px rgba(0,0,0,0.4); text-shadow: none; transform: rotate(-8deg); }
+.pisti-hub-cards > span + span { transform: rotate(8deg); }
+.pisti-hub-cards > span.red { color: #d32f2f; }
+.pisti-logo { font-size: 1.2em; line-height: 1; }
+
+.pisti-game { --ch: min(31dvh, 34vw, 170px); --cw: calc(var(--ch) * 0.7); }
+.pisti-top .pisti-opp { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; padding: 2px 10px; border: 2px solid transparent; }
+.pisti-top .pisti-opp.turn { border-color: #ffd54f; background: rgba(255, 213, 79, 0.12); }
+.pisti-seat-name { font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pisti-opp-hand { display: inline-flex; }
+.pisti-opp-hand .pc { --cw: 22px; width: 22px; height: 31px; margin-left: -9px; }
+.pisti-opp-hand .pc:first-child { margin-left: 0; }
+
+.pisti-table { flex: 1; min-height: 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; }
+.pisti-scores { justify-self: start; display: grid; gap: 8px; }
+.pisti-score { display: grid; grid-template-columns: auto auto; align-items: baseline; gap: 0 10px; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.15); border-radius: 12px; padding: 6px 12px; min-width: 140px; }
+.pisti-score span { font-weight: 700; opacity: 0.9; max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pisti-score b { font-size: 1.5rem; color: #ffd54f; justify-self: end; font-variant-numeric: tabular-nums; }
+.pisti-score small { grid-column: 1 / -1; opacity: 0.75; }
+.pisti-score.me { border-color: rgba(144, 202, 249, 0.6); }
+
+.pisti-pile { position: relative; width: calc(var(--cw) * 1.9); height: calc(var(--ch) * 1.25); display: grid; place-items: center; border-radius: 18px; border: 2px dashed rgba(255,255,255,0.18); transition: background 0.15s, border-color 0.15s; }
+.pisti-pile.ready { border-color: rgba(255, 213, 79, 0.45); }
+.pisti-pile.drop-over { background: rgba(255, 213, 79, 0.18); border-color: #ffd54f; }
+.pisti-pile > .pc { position: absolute; }
+.pisti-pile-empty { width: var(--cw); height: var(--ch); border-radius: 10px; border: 2px solid rgba(255,255,255,0.12); }
+.pisti-pile-empty.small { width: calc(var(--cw) * 0.6); height: calc(var(--ch) * 0.6); }
+.pile-card.top.from-me { animation: pisti-in-me 0.28s ease-out; }
+.pile-card.top.from-opp { animation: pisti-in-opp 0.35s ease-out; }
+@keyframes pisti-in-me { from { translate: 0 60%; scale: 1.08; } }
+@keyframes pisti-in-opp { from { translate: 0 -80%; scale: 0.8; opacity: 0.4; } }
+.pisti-sweep { position: absolute; z-index: 3; animation: pisti-sweep-me 1.1s ease-in forwards; }
+.pisti-sweep.to-opp { animation-name: pisti-sweep-opp; }
+@keyframes pisti-sweep-me { 0%, 45% { transform: none; opacity: 1; } 100% { transform: translate(-40vw, 45vh) scale(0.4) rotate(-25deg); opacity: 0; } }
+@keyframes pisti-sweep-opp { 0%, 45% { transform: none; opacity: 1; } 100% { transform: translate(5vw, -45vh) scale(0.4) rotate(20deg); opacity: 0; } }
+.pisti-banner { position: absolute; z-index: 5; top: 50%; left: 50%; transform: translate(-50%, -50%); white-space: nowrap; font-weight: 900; font-size: clamp(1.4rem, 5vw, 2.4rem); color: #ffd54f; text-shadow: 0 3px 0 #7a4a00, 0 0 18px rgba(0,0,0,0.6); animation: pisti-banner 1.9s ease-out forwards; pointer-events: none; }
+.pisti-banner.jack { color: #ff8a65; }
+@keyframes pisti-banner { 0% { scale: 0.3; opacity: 0; } 15% { scale: 1.15; opacity: 1; } 25% { scale: 1; } 80% { opacity: 1; } 100% { opacity: 0; scale: 1.05; } }
+
+.pisti-deck { justify-self: end; display: grid; justify-items: center; gap: 2px; margin-right: 8px; }
+.pisti-deck .pc { --ch: calc(min(31dvh, 34vw, 170px) * 0.62); width: calc(var(--ch) * 0.7); height: var(--ch); box-shadow: 2px 2px 0 #ddd, 4px 4px 0 #bbb, 0 3px 8px rgba(0,0,0,0.4); }
+.pisti-deck b { font-size: 1.2rem; }
+.pisti-deck small { opacity: 0.75; }
+
+.pisti-hint { text-align: center; margin: 0; min-height: 1.2em; opacity: 0.85; font-size: 0.9rem; }
+.pisti-hand-row { position: relative; flex: none; display: flex; align-items: flex-end; justify-content: center; gap: 10px; padding: 4px 10px 2px; border-radius: 16px; border: 3px solid transparent; }
+.pisti-hand-row.timed { border-color: var(--tc, transparent); }
+.pisti-me { position: absolute; left: 6px; bottom: 6px; }
+.pisti-hand { display: flex; gap: 10px; justify-content: center; }
+.pisti-hand-row .pisti-timer { top: -12px; right: 14px; bottom: auto; color: #fff; font-weight: 900; }
+.hand-card { cursor: grab; touch-action: none; transition: transform 0.12s; }
+.hand-card.selected { transform: translateY(-14px); box-shadow: 0 0 0 3px #ffd54f, 0 6px 14px rgba(0,0,0,0.45); }
+.hand-card.can-take { box-shadow: 0 0 0 3px #66bb6a, 0 4px 10px rgba(0,0,0,0.4); }
+.hand-card.dragged { opacity: 0.25; }
+.pisti-ghost { position: fixed; z-index: 60; transform: translate(-50%, -55%) rotate(-4deg); pointer-events: none; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.5)); }
+.pisti-ghost .pc { width: 100%; height: 100%; }
+.pisti-ghost.ok { transform: translate(-50%, -55%) rotate(0deg) scale(1.04); }
+
+/* Kâğıt */
+.pc { position: relative; display: inline-block; flex: none; width: var(--cw, 70px); height: var(--ch, 100px); border-radius: calc(var(--cw, 70px) * 0.09); background: #fffdf7; border: 1px solid #c9c2b0; box-shadow: 0 3px 8px rgba(0,0,0,0.35); color: #1a1a1a; user-select: none; -webkit-user-select: none; overflow: hidden; font-family: Georgia, "Times New Roman", serif; }
+.pc.red { color: #c62828; }
+.pc-corner { position: absolute; display: flex; flex-direction: column; align-items: center; line-height: 0.95; font-size: calc(var(--cw, 70px) * 0.2); }
+.pc-corner b { font-weight: 800; }
+.pc-corner i { font-style: normal; font-size: 0.85em; }
+.pc-corner.tl { top: 4%; left: 6%; }
+.pc-corner.br { bottom: 4%; right: 6%; transform: rotate(180deg); }
+.pc-mid { position: absolute; inset: 18% 16%; display: grid; place-items: center; }
+.pc-ace { font-style: normal; font-size: calc(var(--cw, 70px) * 0.55); line-height: 1; }
+.pc-pips { font-style: normal; display: grid; grid-template-columns: repeat(2, 1fr); place-items: center; width: 100%; height: 100%; font-size: calc(var(--cw, 70px) * 0.2); line-height: 1; }
+.pc-pips[data-n="2"], .pc-pips[data-n="3"] { grid-template-columns: 1fr; }
+.pc-pips[data-n="7"], .pc-pips[data-n="8"], .pc-pips[data-n="9"], .pc-pips[data-n="10"] { grid-template-columns: repeat(3, 1fr); font-size: calc(var(--cw, 70px) * 0.17); }
+.pc.face .pc-mid { inset: 15% 14%; border: 1.5px solid currentColor; border-radius: 6px; background: linear-gradient(160deg, rgba(255, 213, 79, 0.35), rgba(255, 255, 255, 0) 60%); grid-template-rows: auto 1fr auto; }
+.pc-crown { width: 70%; fill: #f9a825; stroke: #8d6e00; stroke-width: 1; }
+.pc-face-letter { font-size: calc(var(--cw, 70px) * 0.42); font-weight: 900; line-height: 1; }
+.pc-face-suit { font-style: normal; font-size: calc(var(--cw, 70px) * 0.2); line-height: 1; }
+.pc-back { background: #0d47a1; border: 2px solid #fff; }
+.pc-back-in { position: absolute; inset: 6%; border-radius: 6px; background: repeating-linear-gradient(45deg, #1565c0 0 5px, #0d47a1 5px 10px); border: 1.5px solid #ffd54f; display: grid; place-items: center; }
+.pc-back-in b { color: #ffd54f; font-family: inherit; font-weight: 900; font-size: calc(var(--cw, 70px) * 0.3); text-shadow: 0 1px 0 #000; }
+.pisti-opp-hand .pc-back-in b { display: none; }
+.pile-closed { opacity: 0.95; }
+
+/* Sonuç: yatay ekranda solda başlık / Kumbara, sağda sayı dökümü, altta düğmeler */
+.modal.ct-over.pisti-over { width: min(760px, 96vw); max-height: calc(100dvh - 16px); overflow-y: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 4px 14px; padding-top: 10px; padding-bottom: 10px; }
+.pisti-over > .modal-actions, .pisti-over > .next-auto { grid-column: 1 / -1; margin: 0; }
+.pisti-over-head h3 { margin: 4px 0; }
+@media (orientation: portrait) { .modal.ct-over.pisti-over { grid-template-columns: 1fr; } }
+.pisti-result { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 0.95rem; }
+.pisti-result th, .pisti-result td { padding: 2px 8px; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.12); }
+.pisti-result td:first-child { text-align: left; }
+.pisti-result tr.total td { font-weight: 900; font-size: 1.05rem; }
+.pisti-intro p { margin: 0 0 6px; }
+.game-ico.pisti-ico { font-size: 1.3em; line-height: 1; }

@@ -18,7 +18,7 @@ const ME = 0;
  * cihazda kalır, bilgisayar bazen cevap verir.
  */
 export function MatchChat({ room = "cifte", chat, voice, names, sound, onNote }: {
-  room?: "cifte" | "uzay";
+  room?: "cifte" | "uzay" | "pisti";
   chat?: ChatChannel;
   voice?: VoiceControl;
   /** Görünümdeki koltuk sırasıyla oyuncu adları (0 = biz) */

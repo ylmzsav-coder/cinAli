@@ -5,7 +5,7 @@ import { t } from "../i18n";
 export function tableLabel(id: string): string {
   const cfg = tableById(id);
   const g = gameOf(cfg);
-  if (cfg && (g === "uzay" || g === "cifte")) return `${t(g === "uzay" ? "spaceTitle" : "ciftetelliButton")} · ${cfg.entry.toLocaleString()}`;
+  if (cfg && (g === "uzay" || g === "cifte" || g === "pisti")) return `${t(g === "uzay" ? "spaceTitle" : g === "pisti" ? "pistiTitle" : "ciftetelliButton")} · ${cfg.entry.toLocaleString()}`;
   if (cfg && g === "w101") return `${t(id.startsWith("w101b_") ? "duel2Title" : "duelTitle")} · ${cfg.entry.toLocaleString()}`;
   return t(`table_${id}` as "table_caylak");
 }

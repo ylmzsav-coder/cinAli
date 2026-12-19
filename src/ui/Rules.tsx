@@ -34,10 +34,10 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
                 </tr>
               );
             })}
-            {/* Uzay ve Çiftetelli masaları (ikisi de 2 kişilik); kelime yok, en kısa kelime "–" */}
-            {(["uzay", "cifte"] as const).flatMap((g) => matchStakes(g).map((x) => (
+            {/* Uzay, Çiftetelli ve Pişti masaları (2 kişilik); kelime yok, en kısa kelime "–" */}
+            {(["uzay", "cifte", "pisti"] as const).flatMap((g) => matchStakes(g).map((x) => (
               <tr key={`${g}-${x.entry}`}>
-                <td>{t(g === "uzay" ? "spaceTitle" : "ciftetelliButton")}</td>
+                <td>{t(g === "uzay" ? "spaceTitle" : g === "pisti" ? "pistiTitle" : "ciftetelliButton")}</td>
                 <td>{MATCH_SEATS[g]}</td>
                 <td><Chips amount={x.entry} /></td>
                 <td><Chips amount={x.prize} /></td>

@@ -16,6 +16,7 @@ import { SavedGame, Settings, isDuel2, loadGame, loadParkedDuels, loadSettings, 
 import { Game } from "./ui/Game";
 import { DuelSetup, Hub, Practice } from "./ui/Menu";
 import { Uzay } from "./ui/Uzay";
+import { Pisti } from "./ui/Pisti";
 import { Cifte } from "./ui/Cifte";
 import { newDuel } from "./game/duel";
 import { onDuelNotificationTap, syncDuelNotifications } from "./duelNotify";
@@ -39,7 +40,7 @@ import { syncPhoto } from "./online/feed";
 import { Shop } from "./ui/Shop";
 import { Tables } from "./ui/Tables";
 
-type Screen = "hub" | "practice" | "duel" | "duel2" | "uzay" | "cifte" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
+type Screen = "hub" | "practice" | "duel" | "duel2" | "uzay" | "cifte" | "pisti" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
 
 const paidGames = new Set<number>();
 
@@ -441,7 +442,7 @@ export function App() {
   }, []);
   useEffect(() => {
     const onBack = () => {
-      if (screen === "game" || screen === "online" || screen === "hub" || screen === "uzay" || screen === "cifte") return;
+      if (screen === "game" || screen === "online" || screen === "hub" || screen === "uzay" || screen === "cifte" || screen === "pisti") return;
       if (screen === "licenses") setScreen("rules");
       else setScreen("hub");
     };
@@ -598,6 +599,9 @@ export function App() {
     case "cifte":
       return <Cifte settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
         onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
+    case "pisti":
+      return <Pisti settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
+        onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
     case "uzay":
       return <Uzay settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
         onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
@@ -684,7 +688,7 @@ export function App() {
       onAsyncGame={CLOUD ? (tableId) => { setOnline({ kind: "resume", tableId }); setScreen("online"); } : undefined}
       onFriendGame={CLOUD ? (f, game, async) => {
         // Arkadaşa oyun isteği: kendi seviyesinin iki kişilik özel odası açılır, arkadaşa davet gider.
-        const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" ? matchTable(game, matchStakes(game)[0].entry, true) : duelTable(DUEL_STAKES[0].entry);
+        const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" || game === "pisti" ? matchTable(game, matchStakes(game)[0].entry, true) : duelTable(DUEL_STAKES[0].entry);
         if (!table) return;
         // async: bekleyen oyun (hamle 36 saat; masa sunucuda bekler)
         setOnline({ kind: "create", table, inviteUid: f.uid, async });
@@ -717,7 +721,7 @@ export function App() {
       onShop={() => { setShopBack("hub"); setScreen("shop"); }}
       onRules={() => setScreen("rules")}
       onWordNum={() => setScreen("wordnum")}
-      onPractice={() => setScreen("practice")}
+      onPisti={() => setScreen("pisti")}
       onTerms={() => setScreen("terms")}
       onPrivacy={() => setScreen("privacy")}
       onCommunity={() => setScreen("community")}

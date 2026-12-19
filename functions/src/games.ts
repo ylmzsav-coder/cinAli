@@ -16,6 +16,8 @@ import { publicView, type Action, type SeatInfo } from "../../src/online/view";
 import { MATCH_RULES, matchView, type MatchAction, type MatchGameId } from "../../src/match/rules";
 import { MatchError, type CState } from "../../src/match/engine";
 import { fail } from "./common";
+import { autoStep as pistiAuto, botStep as pistiBot, newPisti, playCard, type PState } from "../../src/pisti/engine";
+import { pistiView } from "../../src/pisti/view";
 import { duelAutoMove, duelBotStep, duelDiscard, duelDraw, duelEndTurn, duelExtend, duelOpen, duelPass, duelTake, newDuel } from "../../src/game/duel";
 
 // ---- Sözlükler (sıcak örnekte bir kez yüklenir) -------------------------
@@ -248,7 +250,39 @@ function matchGame(id: MatchGameId): OnlineGame {
   };
 }
 
-const GAMES: Record<string, OnlineGame> = { okey, w101, uzay: matchGame("uzay"), cifte: matchGame("cifte") };
+// ---- Pişti (2 kişilik kâğıt oyunu) ----------------------------------------
+const pisti: OnlineGame = {
+  create: (seats, _cfg, seed) => newPisti(seats.map((s) => s.name), seats.map((s) => s.bot), seed),
+  runBots(s: PState) {
+    for (let guard = 0; s.phase !== "over" && s.players[s.current].bot && guard < 100; guard++) s = pistiBot(s);
+    return s;
+  },
+  act(s: PState, raw) {
+    const a = raw as { type?: string; cardId?: number };
+    try {
+      if (a?.type !== "play") return fail("badRequest", {}, "invalid-argument");
+      return { next: playCard(s, Number(a.cardId)), manual: true };
+    } catch (e) {
+      if (e instanceof MatchError) fail(`ct_${e.message}`);
+      throw e;
+    }
+  },
+  timeout: (s: PState) => (s.phase === "over" ? null : { next: pistiAuto(s), auto: true }),
+  awaiting: (s: PState) => s.phase !== "over",
+  current: (s: PState) => s.current,
+  over: (s: PState) => s.phase === "over",
+  noWinner: (s: PState) => s.phase === "over" && (s.winner === null || s.winner === undefined),
+  outcome: (s: PState, seat) => (s.phase !== "over" || s.winner === null || s.winner === undefined ? null : s.winner === seat ? "won" : "lost"),
+  payout: (cfg, s: PState, seat) => (s.phase === "over" && s.winner === seat ? winnerPrize(cfg) : 0),
+  deadline: (s: PState, now, cfg) => (s.phase === "over" ? null : now + turnSecondsFor(cfg) * 1000),
+  view: (s: PState) => pistiView(s),
+  rack: (s: PState, i) => s.players[i].hand,
+  setBot: (s: PState, i) => { s.players[i].bot = true; },
+  winFor: (s: PState, seat) => ({ ...s, phase: "over", winner: seat }),
+  rated: true,
+};
+
+const GAMES: Record<string, OnlineGame> = { okey, w101, uzay: matchGame("uzay"), cifte: matchGame("cifte"), pisti };
 /** Masanın oyunu. */
 export function gameFor(cfg: TableConfig): OnlineGame {
   return GAMES[gameOf(cfg)] ?? fail("badRequest", {}, "invalid-argument");

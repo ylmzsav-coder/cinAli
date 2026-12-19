@@ -54,7 +54,7 @@ const DAY = 24 * 60 * 60_000;
 const LIMITS = { post: { gap: 60_000, perDay: 10 }, comment: { gap: 15_000, perDay: 60 }, video: { gap: 0, perDay: 1 } } as const;
 const KINDS = ["text", "duel", "moment", "personal"] as const;
 /** "En çok oynadığı oyun": istemcinin gönderebileceği oyun kodları (her oyuncu kendi dilinde görür). */
-const FAVORITES = ["okey", "w101", "uzay", "cifte"];
+const FAVORITES = ["okey", "w101", "uzay", "cifte", "pisti"];
 
 const posts = () => db.collection("feedPosts");
 const postRef = (id: string) => posts().doc(id || "x");

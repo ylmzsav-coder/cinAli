@@ -70,7 +70,8 @@ interface HubProps {
   onRules: () => void;
   onWordNum?: () => void;
   /** Pratik (çipsiz) eğitim masası */
-  onPractice?: () => void;
+  /** Pişti (Pratik düğmesinin yerinde) */
+  onPisti?: () => void;
   onTerms: () => void;
   onPrivacy: () => void;
   onCommunity: () => void;
@@ -84,7 +85,7 @@ interface HubProps {
   onAsyncGame?: (tableId: string) => void;
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onPractice, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame, onAsyncGame }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onPisti, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame, onAsyncGame }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -494,10 +495,10 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
             <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-side cift-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="cift-over">Uzay</span><span className="cift-line"><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></span></button>
           </div>
-          {/* En alt sıra: solda Pratik (çipsiz eğitim masası), sağda Kelimelerin Kök Değeri */}
-          {(onWordNum || onPractice) && (
-            <div className={`hub-row hub-wordnum-row${onPractice && onWordNum ? " hub-wordnum-split" : ""}`}>
-              {onPractice && <button type="button" className="big wordnum-hub practice-hub" onClick={onPractice}><span aria-hidden>🎓</span> {t("practice")}</button>}
+          {/* En alt sıra: solda Pişti (Pratik düğmesinin yerinde; kullanıcının isteği), sağda Kelimelerin Kök Değeri */}
+          {(onWordNum || onPisti) && (
+            <div className={`hub-row hub-wordnum-row${onPisti && onWordNum ? " hub-wordnum-split" : ""}`}>
+              {onPisti && <button type="button" className="big wordnum-hub pisti-hub" onClick={onPisti}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>J♠</span></span> {t("pistiTitle")}</button>}
               {onWordNum && <button type="button" className="big wordnum-hub" onClick={onWordNum}>{t("wordNumTitle")}</button>}
             </div>
           )}

@@ -37,6 +37,7 @@ export const gameLabel = (g: GameRequestGame) =>
   g === "okey" ? <><Abc /> Word Okey</>
   : g === "w101" ? <>🎯 Word 101</>
   : g === "uzay" ? <><Earth /> {t("spaceTitle")}</>
+  : g === "pisti" ? <><span className="game-ico pisti-ico" aria-hidden>🂡</span> {t("pistiTitle")}</>
   : <><RedSun /> {t("ciftetelliButton")}</>;
 
 /** Oyun isteği: oyun seçilir; async = bekleyen oyun (hamle 36 saat). */

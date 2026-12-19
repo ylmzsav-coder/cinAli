@@ -227,7 +227,28 @@ for (const tb of TABLES) {
   {
     // Oran %90 (10 oyunda 9): masaya oturur, 1.000 çip giriş alınır
     const p = await fresh(browser, "Pixel 7 landscape", { balance: 20000 });
-    check("Pratik (çipsiz) düğmesi Kök Değeri ile aynı sırada; Word 101 Masa 2 duruyor", (await p.locator(".hub-wordnum-split .practice-hub").count()) === 1 && (await p.locator(".duel2-hub").count()) === 1);
+    check("Pratik düğmesi kalktı; yerine Pişti düğmesi Kök Değeri ile aynı sırada; Word 101 Masa 2 duruyor", (await p.locator(".practice-hub").count()) === 0 && (await p.locator(".hub-wordnum-split .pisti-hub").count()) === 1 && (await p.locator(".duel2-hub").count()) === 1);
+    {
+      const q = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
+      await q.evaluate(() => { localStorage.setItem("wordokey.botThinkMs", "60"); localStorage.setItem("wordokey.pistiIntroHide", '"1"'); });
+      await q.locator(".pisti-hub").tap(); await W(q, 400);
+      await q.locator(".sosyete-sit").first().tap(); await W(q, 400);
+      check("Pişti lobisi açılır, giriş 50 / 100 / 250", /50/.test(await q.locator("body").innerText()) && (await q.locator(".pisti-game, .lobby, .lobby-info").count()) > 0);
+      const bal0 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
+      await q.locator(".lobby-info button.primary").first().tap(); await W(q, 900);
+      check("Pişti masası: elde 4 kart, ortada yer kâğıdı", (await q.locator(".pisti-hand-row .pc").count()) === 4 && (await q.locator(".pisti-pile .pc").count()) >= 1);
+      const bal1 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
+      check("Pişti girişinde çip düşer", typeof bal0 === "number" && bal1 < bal0, `${bal0} → ${bal1}`);
+      // Kartı parmakla ortaya sürükle: yerde kalır
+      const card = q.locator(".pisti-hand-row .pc").first();
+      const cb = await card.boundingBox(); const pb = await q.locator(".pisti-pile").boundingBox();
+      await q.mouse.move(cb.x + cb.width / 2, cb.y + cb.height / 2); await q.mouse.down();
+      for (let i = 1; i <= 8; i++) await q.mouse.move(cb.x + cb.width / 2 + ((pb.x + pb.width / 2) - (cb.x + cb.width / 2)) * i / 8, cb.y + cb.height / 2 + ((pb.y + pb.height / 2) - (cb.y + cb.height / 2)) * i / 8);
+      await q.mouse.up(); await W(q, 400);
+      check("sürüklenen kart masaya bırakılır (elde 3 kart kalır)", (await q.locator(".pisti-hand-row .pc").count()) === 3);
+      check("Pişti: sayfa hatası yok", q.errors ? q.errors.length === 0 : true, (q.errors || []).join(" | "));
+      await q.context().close();
+    }
     const sub = (await p.locator(".duel2-hub").innerText()).replace(/\s+/g, " ");
     check("Word 101 Masa 2 düğmesi: üstte Word 101, altında Masa 2; mikrofon altında küçük %50 etiketi, 2 kişilik etiketi yok, giriş 100 – 10.000", /W ?O ?R ?D ?1 ?0 ?1 ?(%50 )?Masa 2/.test(sub.replace(/\s+/g, " ")) && !/Düello/.test(sub) && (await p.locator(".duel2-hub .duel2-rate").innerText()) === "%50" && !/Başarı oranı/.test(sub) && !/2 (kişilik|KİŞİLİK)/.test(sub) && /Giriş\D*100\D+10\.000/.test(sub), sub);
     await p.locator(".duel2-hub").tap(); await W(p, 400);
@@ -661,7 +682,7 @@ for (const tb of TABLES) {
     const kb = await p.evaluate(() => { const el = document.querySelector(".kumbara-balance"); return { icon: !!el?.querySelector(".kumbara-icon"), label: el?.querySelector(".kumbara-label")?.textContent ?? "" }; });
     const KB = { tr: "Kumbara", en: "Money box", de: "Spardose", fr: "Tirelire", es: "Hucha", it: "Salvadanaio", pt: "Cofrinho" };
     check(`Menü (${lang}): çipler kumbarada — resim ve "${KB[lang]}" yazısı`, kb.icon && kb.label === KB[lang], JSON.stringify(kb));
-    check(`Kurallar (${lang}): 30 madde (aynı harf per'i, alfabe per'i, en çok puan bonusu, Word 101 Masa 1, Word 101 Masa 2, Uzay ve Çiftetelli maddeleri dahil; Kürtçe/İngilizce kelime maddesi yok), 18 satırlık masa tablosu (12 Word Okey + 3 Uzay + 3 Çiftetelli), taşma yok`, r.rows === 18 && r.items === 30 && !r.hscroll && !r.raw, JSON.stringify(r));
+    check(`Kurallar (${lang}): 30 madde (aynı harf per'i, alfabe per'i, en çok puan bonusu, Word 101 Masa 1, Word 101 Masa 2, Uzay ve Çiftetelli maddeleri dahil; Kürtçe/İngilizce kelime maddesi yok), 21 satırlık masa tablosu (12 Word Okey + 3 Uzay + 3 Çiftetelli + 3 Pişti), taşma yok`, r.rows === 21 && r.items === 30 && !r.hscroll && !r.raw, JSON.stringify(r));
     await p.context().close();
   }
   }
@@ -726,7 +747,7 @@ for (const tb of TABLES) {
     // Kelimelerin Kök Değeri: kalem hareketleri toplanır, rakamları tek basamağa iner; uzay tablosu altı kelime, hepsi 16 → 7
     {
       const h = await fresh(browser, "Pixel 7 landscape");
-      await h.locator(".wordnum-hub:not(.practice-hub)").tap(); await W(h, 300);
+      await h.locator(".wordnum-hub:not(.pisti-hub)").tap(); await W(h, 300);
       // Paylaş: uzay, ışık ve enerji listeleri (hesaplarıyla) ve oyunun bağlantısı paylaşılır
       await h.evaluate(() => { navigator.share = async (d) => { window.__shared = d.text; }; });
       await h.locator(".wordnum-share-btn").tap(); await W(h, 300);

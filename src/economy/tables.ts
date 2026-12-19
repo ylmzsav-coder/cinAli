@@ -31,7 +31,7 @@ export interface TableConfig {
 }
 
 /** Çevrimiçi oynanan oyunlar: Word Okey, Uzay, Çiftetelli, Word 101. */
-export type GameKind = "okey" | "uzay" | "cifte" | "w101";
+export type GameKind = "okey" | "uzay" | "cifte" | "w101" | "pisti";
 export const gameOf = (t: TableConfig | undefined): GameKind => t?.game ?? "okey";
 
 /** Sosyete (profesyonel masa) giriş şartı: başarı oranı en az yüzde 76. */
@@ -239,28 +239,31 @@ export function turnSecondsFor(t: TableConfig): number {
 
 /** Sohbetli masa ya da Çarli: kimse bitiremezse boşta kalan oyuncunun girişi yanar. */
 // Çiftetelli ve Uzay sohbetli ama ödeme kuralı değişmez (boşta kalanın girişi yanmaz)
-export const isChatType = (type: string | undefined) => { const tb = tableById(type); return !!((tb?.chat && tb.game !== "cifte" && tb.game !== "uzay") || tb?.idleBurn); };
+export const isChatType = (type: string | undefined) => { const tb = tableById(type); return !!((tb?.chat && tb.game !== "cifte" && tb.game !== "uzay" && tb.game !== "pisti") || tb?.idleBurn); };
 /** Serbest yazılı sohbet olan masa: Sosyete, Fifty Cent (özel odaları dahil), Word 101 Masa 1-2, Çiftetelli ve Uzay. Çarli ve Çayhane'de yok. */
 export const isTextChatType = (type: string | undefined) => !!tableById(type)?.chat || !!type?.startsWith("w101_");
 /**
  * Sesli sohbet olan masa: Sosyete (4 kişilik ve 2 kişilik özel oda), Word 101 Masa 2 ve Çiftetelli.
  * firestore.rules'taki liste ile aynı: usta, usta2, usta5, ustaozel, ustaozel2, ustaozel5, w101b_*, cifte*, uzay*.
  */
-export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb && (tb.id.startsWith("usta") || tb.id.startsWith("w101b_") || tb.game === "cifte" || tb.game === "uzay"); };
+export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb && (tb.id.startsWith("usta") || tb.id.startsWith("w101b_") || tb.game === "cifte" || tb.game === "uzay" || tb.game === "pisti"); };
 
 /**
  * Uzay ve Çiftetelli masaları: oyunun masası (uzay100/250/500 … ve cifte50/100/250 …, ikisi de 2 kişilik, ödül giriş × 2) ve
  * arkadaşla oynanan 2 kişilik özel oda (uzayozel100 …, ödül giriş × 2). Başarı oranı şartı yok.
  */
-export const MATCH_SEATS = { uzay: 2, cifte: 2 } as const;
-export const MATCH_TABLES: TableConfig[] = (["uzay", "cifte"] as const).flatMap((g) =>
+export const MATCH_SEATS = { uzay: 2, cifte: 2, pisti: 2 } as const;
+/** Çipli 2 kişilik masa oyunları (Uzay, Çiftetelli, Pişti). */
+export type MatchKind = keyof typeof MATCH_SEATS;
+export const isMatchKind = (g: string | undefined): g is MatchKind => g === "uzay" || g === "cifte" || g === "pisti";
+export const MATCH_TABLES: TableConfig[] = (["uzay", "cifte", "pisti"] as const).flatMap((g) =>
   matchStakes(g).flatMap((x): TableConfig[] => [
     { id: `${g}${x.entry}`, name: `${g} ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: MATCH_SEATS[g] === 2 ? x.entry * 2 : x.prize, players: MATCH_SEATS[g], game: g, turnSeconds: MATCH_TURN_SECONDS, chat: true },
     { id: `${g}ozel${x.entry}`, name: `${g} özel ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.entry * 2, players: 2, game: g, turnSeconds: MATCH_TURN_SECONDS, chat: true },
   ]),
 );
 /** Uzay / Çiftetelli masası: giriş ve tür (friend: arkadaşla oynanan özel oda) göre. */
-export function matchTable(game: "uzay" | "cifte", entry: number, friend = false): TableConfig | undefined {
+export function matchTable(game: MatchKind, entry: number, friend = false): TableConfig | undefined {
   return MATCH_TABLES.find((x) => x.game === game && x.entry === entry && x.id.startsWith(`${game}ozel`) === friend);
 }
 /**
@@ -363,7 +366,7 @@ export function friendTableForRate(rate: number): TableConfig {
 }
 
 /** Profildeki arkadaş listesinden oyun isteği gönderilebilen oyunlar. */
-export const GAME_REQUEST_GAMES = ["okey", "w101", "uzay", "cifte"] as const;
+export const GAME_REQUEST_GAMES = ["okey", "w101", "uzay", "cifte", "pisti"] as const;
 export type GameRequestGame = (typeof GAME_REQUEST_GAMES)[number];
 /** Çevrimiçi masası olan oyunlar (diğerleri bilgisayara karşı oynanır; istek "yakında"). */
-export const ONLINE_GAMES: readonly GameRequestGame[] = ["okey", "w101", "uzay", "cifte"];
+export const ONLINE_GAMES: readonly GameRequestGame[] = ["okey", "w101", "uzay", "cifte", "pisti"];
