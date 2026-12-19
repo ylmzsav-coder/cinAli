@@ -350,6 +350,8 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
             <span aria-hidden>·</span>
             {onPrivacy && <button type="button" className="link small" onClick={() => { onClose(); onPrivacy(); }}>{t("privacyLink")}</button>}
             {onAdmin && <><span aria-hidden>·</span><button type="button" className="link small" onClick={() => { onClose(); onAdmin(); }}>🛡️ Yönetici paneli</button></>}
+            {/* "Word Uzay Okey'i Değerlendir": Profil sayfasında, sağda (İstatistikler düğmesinin üstünde; kullanıcının isteği) */}
+            {tab === "summary" && <span className="profile-rate"><RateRow /></span>}
           </div>
         )}
         {/* Sol altta Mağaza (Akış ana ekranda: Akış ve Ana akış düğmeleri); oyun içinde mağaza açılmaz, düğme gösterilmez */}
@@ -404,10 +406,9 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
   };
   return (
     <div className="settings-panel">
-      {/* Üst sıra: solda "Hesabını sil" düğmesi, sağda "Word Uzay Okey'i Değerlendir" */}
+      {/* Üst sıra: solda "Hesabını sil", sağda Şikayet / Öneri ("Değerlendir" Profil sayfasına taşındı) */}
       <div className="settings-top">
         <button type="button" className="delete-account" onClick={() => setAsk(true)}>🗑️ {t("deleteAccount")}</button>
-        <RateRow />
         <button type="button" className="rate-row feedback-row" onClick={() => setFeedbackOpen(true)}>
           <span className="rate-star" aria-hidden>✉️</span>
           <span className="settings-label">{t("feedback")}</span>

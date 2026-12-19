@@ -3825,3 +3825,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   .modal.profile-modal.profile-detail > .profile-actions .profile-shop-btn { flex-direction: row; }
   .modal.profile-modal > .profile-actions, .modal.profile-modal > .profile-legal { flex: none; }
 }
+/* Profil sayfası: "Değerlendir" yasal bağlantıların sağında, İstatistikler düğmesinin üstünde (küçük, tek satır yüksekliğinde) */
+.modal.profile-modal .profile-legal { flex-wrap: wrap; row-gap: 4px; }
+.modal.profile-modal .profile-legal .profile-rate { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.modal.profile-modal .profile-legal .profile-rate .rate-row { width: auto; margin: 0; padding: 2px 10px; gap: 6px; border-radius: 9px; min-height: 0; }
+.modal.profile-modal .profile-legal .profile-rate .rate-star { font-size: 0.95rem; }
+.modal.profile-modal .profile-legal .profile-rate .settings-label { font-size: 0.72rem; line-height: 1.1; text-decoration: none; }
+.modal.profile-modal .profile-legal .profile-rate .settings-label small { font-size: 0.62rem; line-height: 1.1; }
+.modal.profile-modal .profile-legal .profile-rate .rate-stores { margin: 0; }
