@@ -1168,19 +1168,19 @@ for (const tb of TABLES) {
         blocked ? want.test(block) && sit === 0 : !block && sit === 1, block.replace(/\n/g, " · ").slice(0, 200));
       await h.context().close();
     }
-    // Liderlik: Profilim ve Kumbara'nın hemen altında iki düğme (alt alta); oran listesinde 100 oyun şartı
+    // Liderlik: Profilim ve Kumbara'nın hemen altında iki düğme (tek satırda yan yana); oran listesinde 100 oyun şartı
     for (const d of ["Pixel 7 landscape", "iPhone SE landscape", "Galaxy S8 landscape"]) {
       const h = await fresh(browser, d, { played: 37, won: 21 });
       const r = await h.evaluate(() => {
         const g = (s) => document.querySelector(s)?.getBoundingClientRect();
         const me = g(".hub-me"), a = g(".hub-leaders .leader-chips"), b = g(".hub-leaders .leader-rate");
-        return { ok: !!(me && a && b), below: a && me ? Math.round(a.top - me.bottom) : null, stacked: a && b ? b.top >= a.bottom - 1 && Math.abs(a.left - b.left) < 2 : false,
+        return { ok: !!(me && a && b), below: a && me ? Math.round(a.top - me.bottom) : null, sideBySide: a && b ? Math.abs(a.top - b.top) < 2 && b.left >= a.right - 1 : false,
           texts: [...document.querySelectorAll(".hub-leaders .leader-btn")].map((x) => x.textContent.trim()),
           // Sol sütun (liderlik düğmeleri dahil) sağdaki masa düğmelerinden uzun olmamalı: menünün boyunu düğmeler belirler
           leftFits: g(".hub-left").bottom <= g(".hub-right").bottom + 2 || document.documentElement.scrollHeight - innerHeight <= 1 };
       });
       // Profilim ve Ana akış düğmeleri Kumbara ile liderlik düğmeleri arasında (kullanıcının isteğiyle)
-      check(`Liderlik düğmeleri (${d}): Profilim / Ana akış'ın hemen altında, alt alta; menüyü uzatmıyor`, r.ok && r.below >= 0 && r.below < 80 && r.stacked && r.leftFits && /Profilim/.test(r.texts[0]) && /Ana akış/.test(r.texts[1]) && /En çok çip kazananlar/.test(r.texts[2]) && /Başarı oranı en yüksekler/.test(r.texts[3]), JSON.stringify(r));
+      check(`Liderlik düğmeleri (${d}): Profilim / Ana akış'ın hemen altında, tek satırda iki parça; menüyü uzatmıyor`, r.ok && r.below >= 0 && r.below < 80 && r.sideBySide && r.leftFits && /Profilim/.test(r.texts[0]) && /Ana akış/.test(r.texts[1]) && /En çok çip kazananlar/.test(r.texts[2]) && /Başarı oranı en yüksekler/.test(r.texts[3]), JSON.stringify(r));
       if (d === "Pixel 7 landscape") {
         await h.locator(".leader-rate").tap(); await W(h, 300);
         const m = await h.locator(".leaders-modal").innerText();
