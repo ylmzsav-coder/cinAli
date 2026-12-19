@@ -223,11 +223,11 @@ for (const tb of TABLES) {
   }
 
   if (want("2p")) {
-  console.log("\n== 2p. Word 101 Masa 2: başarı oranı %50 şartı, giriş 100 / 1.000 / 10.000 (Sosyete ile aynı)");
+  console.log("\n== 2p. Okey ve 101 Okey (Word 101 Masa 1 ve 2'nin yerine): masalar 100 / 1.000 / 10.000; Pişti; Uzay/Çiftetelli");
   {
     // Oran %90 (10 oyunda 9): masaya oturur, 1.000 çip giriş alınır
     const p = await fresh(browser, "Pixel 7 landscape", { balance: 20000 });
-    check("Pratik düğmesi kalktı; yerine Pişti düğmesi Kök Değeri ile aynı sırada; Word 101 Masa 2 duruyor", (await p.locator(".practice-hub").count()) === 0 && (await p.locator(".hub-wordnum-split .pisti-hub").count()) === 1 && (await p.locator(".duel2-hub").count()) === 1);
+    check("Pratik düğmesi kalktı; Pişti düğmesi Kök Değeri ile aynı sırada; Word 101 Masa 1/2 yerine Okey ve 101 Okey", (await p.locator(".practice-hub").count()) === 0 && (await p.locator(".hub-wordnum-split .pisti-hub").count()) === 1 && (await p.locator(".duel2-hub").count()) === 0 && (await p.locator(".duel-row .numokey-hub").count()) === 1 && (await p.locator(".duel-row .okey101-hub").count()) === 1);
     {
       const q = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
       await q.evaluate(() => { localStorage.setItem("wordokey.botThinkMs", "60"); localStorage.setItem("wordokey.pistiIntroHide", '"1"'); });
@@ -259,31 +259,44 @@ for (const tb of TABLES) {
       check("Pişti: sayfa hatası yok", q.errors ? q.errors.length === 0 : true, (q.errors || []).join(" | "));
       await q.context().close();
     }
-    const sub = (await p.locator(".duel2-hub").innerText()).replace(/\s+/g, " ");
-    check("Word 101 Masa 2 düğmesi: üstte Word 101, altında Masa 2; mikrofon altında küçük %50 etiketi, 2 kişilik etiketi yok, giriş 100 – 10.000", /W ?O ?R ?D ?1 ?0 ?1 ?(%50 )?Masa 2/.test(sub.replace(/\s+/g, " ")) && !/Düello/.test(sub) && (await p.locator(".duel2-hub .duel2-rate").innerText()) === "%50" && !/Başarı oranı/.test(sub) && !/2 (kişilik|KİŞİLİK)/.test(sub) && /Giriş\D*100\D+10\.000/.test(sub), sub);
-    await p.locator(".duel2-hub").tap(); await W(p, 400);
-    if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
-    check("Word 101 Masa 2 girişinde Sosyete gibi \"💬 Sohbetli oyun\" etiketi var", /Sohbetli oyun/.test(await p.locator(".duel-lobby .room-tag").innerText().catch(() => "")));
-    const stakes = (await p.locator(".duel-lobby .room-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
-    check("Word 101 Masa 2 odası: giriş Sosyete ile aynı — 100 → 200, 1.000 → 2.000, 10.000 → 20.000", stakes.length === 3 && /^\D*100\D+200\b/.test(stakes[0]) && /1\.000.*2\.000/.test(stakes[1]) && /10\.000.*20\.000/.test(stakes[2]), stakes.join(" | "));
-    const b0 = await bal(p);
-    await p.locator(".duel-lobby .room-stake button").first().tap();
-    await p.locator(".duel-lobby .sosyete-sit").tap(); await W(p, 300); await p.locator(".lobby-panel .primary").tap(); await W(p, 600);
-    await W(p, 1200);
-    const g = await game(p);
-    check("Word 101 Masa 2 başladı: 100 çip giriş, kazanana 200 (Masa 1'in 100'lük masasıyla karışmaz: Masa 2 işaretli)", g?.state?.duel && g.entry === 100 && g.prize === 200 && g.duel2 === true && (await bal(p)) === b0 - 100, `giriş ${g?.entry} ödül ${g?.prize} kumbara ${b0} → ${await bal(p)}`);
-    await p.locator(".chat-room-btn").first().tap().catch(() => {}); await W(p, 400);
-    check("Word 101 Masa 2: odaya özel serbest yazı kutusu var (yetişkin)", (await p.locator(".chat-input input").count()) === 1);
-    // Oyun bitince 9 sn sayaç: menüye dönülmezse rövanş kendiliğinden başlar (yeniden giriş alınır)
-    await p.evaluate(() => { const g = JSON.parse(localStorage.getItem("cinali.game")); g.state.lastResult = { winner: 1, colorWin: null, scores: [0, 50], reason: "finished" }; g.state.phase = "gameOver"; localStorage.setItem("cinali.game", JSON.stringify(g)); const _set = Storage.prototype.setItem; Storage.prototype.setItem = function (k, v) { if (k !== "cinali.game") _set.call(this, k, v); }; });
-    await p.reload(); await W(p, 600); if (await p.locator(".splash-hit").count()) await p.locator(".splash-hit").tap(); await W(p, 600);
-    await p.getByRole("button", { name: "Sonucu gör" }).tap(); await W(p, 600);
-    const dEnd = await bal(p);
-    check("Word 101 oyun sonu: Rövanş · Menü ve 9 sn sayaç", (await p.locator(".modal .next-continue").count()) === 1 && (await p.locator(".modal .next-auto").count()) === 1, await p.locator(".modal .next-auto").innerText().catch(() => "sayaç yok"));
-    await W(p, 10000);
-    const g2 = await game(p);
-    check("Word 101: 9 sn sonra rövanş kendiliğinden başladı (giriş yeniden alındı)", g2?.state?.duel && g2.state.phase !== "gameOver" && (await p.locator(".next-auto").count()) === 0 && (await bal(p)) === dEnd - 100 && (await game(p))?.duel2 === true, `${dEnd} → ${await bal(p)}`);
-    check("Word 101 Masa 2 testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
+    // Okey ve 101 Okey: 4 kişi, masalar 100 → 400, 1.000 → 4.000, 10.000 → 40.000; ıstaka Word Okey gibi 26 yuva
+    for (const [hub, nm, key, tiles] of [[".numokey-hub", "Okey", "wordokey.numokey", [15, 14]], [".okey101-hub", "101 Okey", "wordokey.okey101", [22, 21]]]) {
+      await toHub(p);
+      check(`${nm} düğmesi: giriş 100 – 10.000`, /100.*10\.000/.test((await p.locator(hub).innerText()).replace(/\s+/g, " ")));
+      await p.locator(hub).tap(); await W(p, 400);
+      if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
+      const stakes = (await p.locator(".numokey-lobby .room-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
+      check(`${nm} masaları: 100 → 400, 1.000 → 4.000, 10.000 → 40.000`, stakes.length === 3 && /^\D*100\D+400\b/.test(stakes[0]) && /1\.000.*4\.000/.test(stakes[1]) && /10\.000.*40\.000/.test(stakes[2]), stakes.join(" | "));
+      await p.locator(".numokey-lobby .room-stake button").nth(1).tap();
+      const b0 = await bal(p);
+      await p.locator(".sosyete-sit").first().tap(); await W(p, 400);
+      await p.locator(".lobby-info button.primary, .lobby-panel .primary").first().tap(); await W(p, 900);
+      const s0 = JSON.parse(await p.evaluate((k) => localStorage.getItem(k), key) || "null");
+      const ui = await p.evaluate(() => { const r = document.querySelector(".numokey-game .okey-rack"); const t = document.querySelector(".numokey-game .okey-rack .nt"); const w = document.querySelector(".numokey-game .okey-rack .rack-slot"); return { slots: document.querySelectorAll(".numokey-game .okey-rack .rack-slot").length, cols: r && getComputedStyle(r).gridTemplateColumns.split(" ").length, tw: t?.getBoundingClientRect().width ?? 0, sw: w?.getBoundingClientRect().width ?? 0, seats: document.querySelectorAll(".ok-seat").length }; });
+      check(`${nm}: 4 oyuncu, 1.000 giriş alındı, ödül 4.000; eller ${tiles[0]}/${tiles[1]} taş, toplam 106 taş`, s0?.state.players.length === 4 && s0.entry === 1000 && s0.prize === 4000 && (await bal(p)) === b0 - 1000 && s0.state.players.every((x) => x.hand.length === tiles[0] || x.hand.length === tiles[1]) && s0.state.players.reduce((a, x) => a + x.hand.length + x.discards.length, 0) + s0.state.deck.length + 1 + (s0.state.melds ?? []).reduce((a, m) => a + m.tiles.length, 0) === 106, JSON.stringify({ n: s0?.state.players.map((x) => x.hand.length), e: s0?.entry, pr: s0?.prize }));
+      check(`${nm}: ıstaka Word Okey masaları gibi 2 × 13 = 26 yuva, taş yuvayı doldurur; 3 rakip koltuğu`, ui.slots === 26 && ui.cols === 13 && ui.tw > ui.sw - 8 && ui.seats === 3, JSON.stringify(ui));
+      // Birkaç tur: sıra bendeyken desteden çek, ilk taşı "At" alanına sürükle
+      let moved = 0;
+      for (let i = 0; i < 3; i++) {
+        await p.waitForSelector(".ok-deck.can, .ok-discard-zone.ready, .numokey-over", { timeout: 15000 }).catch(() => {});
+        if (await p.locator(".numokey-over").count()) break;
+        if (await p.locator(".ok-deck.can").count()) { await p.locator(".ok-deck").tap(); await W(p, 200); }
+        const n0 = await p.locator(".okey-rack .nt").count();
+        const tb = await p.locator(".okey-rack .rack-tile .nt").first().boundingBox(); const z = await p.locator(".ok-discard-zone").boundingBox();
+        await p.mouse.move(tb.x + tb.width / 2, tb.y + tb.height / 2); await p.mouse.down();
+        await p.mouse.move(tb.x + 30, tb.y - 30, { steps: 4 }); await p.mouse.move(z.x + z.width / 2, z.y + z.height / 2, { steps: 6 }); await p.mouse.up(); await W(p, 300);
+        if ((await p.locator(".okey-rack .nt").count()) === n0 - 1) moved++;
+      }
+      check(`${nm}: taş çekip sürükleyerek atılır (üç tur)`, moved >= 2, `${moved}`);
+      // Masadan ayrılan yenilmiş sayılır
+      const st0 = await p.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
+      await p.locator(".numokey-game .ct-leave").tap(); await W(p, 300);
+      await p.locator(".quit-modal .danger").tap(); await W(p, 500);
+      const st1 = await p.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
+      const k = key === "wordokey.numokey" ? "okeyn" : "okey101";
+      check(`${nm}: masadan ayrılınca yenilgi profile işlenir`, (st1.gamesLost ?? 0) === (st0.gamesLost ?? 0) + 1 && (st1.byGame?.[k] ?? 0) === (st0.byGame?.[k] ?? 0) + 1 && (await p.locator(".hub").count()) > 0, JSON.stringify({ st0, st1 }).slice(0, 200));
+    }
+    check("Okey testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
     // Uzay ve Çiftetelli 'Arkadaşla oyna': diğer masalardaki gibi 2 kişilik özel oda
     for (const [btn, key, nm] of [[".uzay-duel-row", "wordokey.uzay", "Uzay"], [".ciftetelli-hub", "wordokey.cifte", "Çiftetelli"]]) {
       await toHub(p);
@@ -331,29 +344,6 @@ for (const tb of TABLES) {
       check(`${nm}: 9 sn sonra aynı girişle yeni oyun kendiliğinden başladı`, !!s1 && s1.state.phase !== "over" && s1.entry === s0.entry && (await p.locator(".ct-over").count()) === 0 && (await bal(p)) === bEnd - s0.entry, `${realKey} · ${bEnd} → ${await bal(p)}`);
     }
     check("Uzay/Çiftetelli sayaç testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
-    await p.context().close();
-  }
-  {
-    // Sohbet kuralları onaylanmamış yetişkin: önce "Word 101 Masa 2 sohbet kuralları" penceresi açılır
-    const q = await fresh(browser, "Pixel 7 landscape", { balance: 20000 });
-    check("Word 101 Masa 2 düğmesinde ⚔️ yerine başlığın başında 💬 sohbet simgesi var", (await q.locator(".duel2-hub .duel2-chat").count()) === 1 && !(await q.locator(".duel2-hub").innerText()).includes("⚔"));
-    await q.evaluate(() => localStorage.removeItem("wordokey.chatTerms")); await q.reload(); await W(q, 500);
-    if (await q.locator(".splash-hit").count()) { await q.locator(".splash-hit").tap(); await W(q, 400); }
-    await q.locator(".duel2-hub").tap(); await W(q, 400);
-    const tt = (await q.locator(".modal").first().innerText().catch(() => "")).replace(/\s+/g, " ");
-    check("Word 101 Masa 2 sohbet kuralları penceresi açılır (18+ satırı)", /Word 101 Masa 2 sohbet kuralları/.test(tt) && /18/.test(tt), tt.slice(0, 160));
-    await q.context().close();
-  }
-  {
-    // Oran %20 (10 oyunda 2): oturamaz, uyarı çıkar, çip alınmaz
-    const p = await fresh(browser, "Pixel 7 landscape", { balance: 20000, played: 10, won: 2 });
-    await p.locator(".duel2-hub").tap(); await W(p, 400);
-    if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
-    const b0 = await bal(p);
-    await p.locator(".duel-lobby .sosyete-sit").tap(); await W(p, 300);
-    await W(p, 500);
-    const msg = (await p.locator(".rate-modal").count()) ? await p.locator(".rate-modal").innerText() : "";
-    check("başarı oranı %50'nin altındaysa Word 101 Masa 2'ye oturulamaz (uyarı, çip alınmaz)", /%50/.test(msg) && /%20/.test(msg) && !(await game(p))?.state?.duel && (await bal(p)) === b0, msg.replace(/\n/g, " · ").slice(0, 160));
     await p.context().close();
   }
   }
@@ -1064,11 +1054,11 @@ for (const tb of TABLES) {
       check("Çayhane 'Arkadaşla oyna': 2 kişilik özel oda, davet koltuğu var", cf.invite === 1 && cf.empty === 0, JSON.stringify(cf));
       await h.context().close();
     }
-    // Mağaza ve Kurallar: sarı, yazı siyah; Word 101 Masa 2 düello düğmesiyle aynı renk
+    // Mağaza ve Kurallar: sarı, yazı siyah; Okey ve 101 Okey düğmeleri aynı renk
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
-      const r = await h.evaluate(() => Object.fromEntries([".duel-hub:not(.duel2-hub)", ".duel2-hub", ".shop-top", ".rules-top"].map((k) => { const c = getComputedStyle(document.querySelector(k)); return [k, [c.backgroundColor, c.backgroundImage, c.color]]; })));
-      check("Mağaza ve Kurallar (üst çubukta) aynı sarı, yazı siyah; Word 101 Masa 2 düello düğmesiyle aynı renk", r[".shop-top"][0] === r[".rules-top"][0] && /^rgb\(/.test(r[".shop-top"][0]) && r[".shop-top"][1] === "none" && r[".rules-top"][1] === "none" && r[".shop-top"][2] === "rgb(17, 17, 17)" && r[".rules-top"][2] === "rgb(17, 17, 17)" && r[".duel2-hub"][1] === r[".duel-hub:not(.duel2-hub)"][1] && r[".duel2-hub"][2] === r[".duel-hub:not(.duel2-hub)"][2], JSON.stringify(r));
+      const r = await h.evaluate(() => Object.fromEntries([".numokey-hub", ".okey101-hub", ".shop-top", ".rules-top"].map((k) => { const c = getComputedStyle(document.querySelector(k)); return [k, [c.backgroundColor, c.backgroundImage, c.color]]; })));
+      check("Mağaza ve Kurallar (üst çubukta) aynı sarı, yazı siyah; Okey ve 101 Okey düğmeleri aynı renk", r[".shop-top"][0] === r[".rules-top"][0] && /^rgb\(/.test(r[".shop-top"][0]) && r[".shop-top"][1] === "none" && r[".rules-top"][1] === "none" && r[".shop-top"][2] === "rgb(17, 17, 17)" && r[".rules-top"][2] === "rgb(17, 17, 17)" && r[".okey101-hub"][1] === r[".numokey-hub"][1] && r[".okey101-hub"][2] === r[".numokey-hub"][2], JSON.stringify(r));
       await h.context().close();
     }
     // Masaya selam hazır mesajı: her masada yalnızca o masanınki, en başta, el sallayan yüzle
@@ -1150,20 +1140,6 @@ for (const tb of TABLES) {
   if (want("7n")) {
   console.log("\n== 7n. Duyuru, Fifty Cent sohbeti, sayaç, seviye sınırı, liderlik, Sosyete şartı");
   {
-    // Word 101 Masa 1: "Oyundan çık" diğer odalar gibi onay sorar; çıkınca oyun silinir, yenilgi sayılır
-    {
-      const h = await fresh(browser, "Pixel 7 landscape");
-      await h.evaluate(() => localStorage.setItem("wordokey.duelIntroHide", "1"));
-      await h.locator(".duel-hub:not(.duel2-hub)").tap(); await W(h, 400); await h.locator(".duel-lobby .sosyete-sit").tap(); await W(h, 800); await h.locator(".lobby-panel .primary").tap(); await W(h, 600);
-      while (await h.locator(".tutorial button").count()) { await h.locator(".tutorial button").first().tap(); await W(h, 150); }
-      await h.locator(".quit-btn").tap(); await W(h, 300);
-      check("Düello: Masadan ayrıl → onay penceresi", (await h.locator(".quit-modal").count()) === 1);
-      await h.locator(".quit-modal button.danger").tap(); await W(h, 600);
-      const r = await h.evaluate(() => ({ game: localStorage.getItem("cinali.game"), st: JSON.parse(localStorage.getItem("wordokey.duelStats") || "{}") }));
-      await h.locator(".duel-hub:not(.duel2-hub)").tap(); await W(h, 500);
-      check("Düello: çıkınca oyun silinir, yenilgi sayılır, yeniden girince yeni oda açılır", r.game === null && r.st.lost === 1 && (await h.locator(".duel-lobby").count()) === 1, JSON.stringify(r));
-      await h.context().close();
-    }
     // Kürtçe/İngilizce kelime duyurusu kaldırıldı: ana menüde ve Kurallar'da gösterilmez (kelimeler yine geçerli)
     {
       const h = await fresh(browser, "Pixel 7 landscape");

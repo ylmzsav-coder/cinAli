@@ -1,5 +1,6 @@
 import { BACK_EVENT } from "../backButton";
-import { DUEL_STAKES, DUEL2_STAKES, DUEL2_MIN_RATE } from "../economy/config";
+import { DUEL_STAKES, DUEL2_STAKES, NUM_OKEY_STAKES } from "../economy/config";
+import { NumOkeyIcon } from "./NumOkey";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -11,7 +12,7 @@ import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet }
 import { LANGS, LangCode } from "../game/lang";
 import { errorText, formatNumber, t } from "../i18n";
 import { type SavedGame, Settings } from "../storage";
-import { BrandLogo, WBadge, WordTiles, NumTiles } from "./BrandLogo";
+import { BrandLogo, WBadge } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
 import { type TwoMode } from "./TwoPlayer";
 import { SitFriendChoices, SosyeteLobby, TableLobby, TwoLobby } from "./Lobby";
@@ -74,6 +75,8 @@ interface HubProps {
   /** Pişti (Pratik düğmesinin yerinde) */
   onPisti?: () => void;
   onTavla?: () => void;
+  /** Rakamlı Okey / 101 Okey masası */
+  onNumOkey?: (mode: "okey" | "101") => void;
   onTerms: () => void;
   onPrivacy: () => void;
   onCommunity: () => void;
@@ -87,7 +90,7 @@ interface HubProps {
   onAsyncGame?: (tableId: string) => void;
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, duelWaiting, activeDuels, onShop, onRules, onWordNum, onPisti, onTavla, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame, onAsyncGame }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, activeDuels, onShop, onRules, onWordNum, onPisti, onTavla, onNumOkey, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame, onAsyncGame }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -477,18 +480,17 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>
             </button>
           </div>
-          {/* Word 101 Masa 1 ve Masa 2 (Masa 2: başarı oranı %50 ve üzeri): masaların altında yan yana, aynı renk */}
+          {/* Rakamlı Okey ve 101 Okey (Word 101 Masa 1 ve Masa 2'nin yerine; masalar 100 / 1.000 / 10.000) */}
           <div className="hub-row duel-row">
-              <button type="button" className="big duel-hub caylak-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setDuel1Terms(true) : onDuel())}>
-                <span className="w101-name"><span className="duel2-chat w101-ico" role="img" aria-label={t("sosyeteChatTag")}>💬</span><WordTiles /><span className="w101-num"><NumTiles /></span></span>
-                <span className="w101-table">{t("duelTable1")}</span>
-                <span className="caylak-sub">{t("entry")} <Chips amount={DUEL_STAKES[0].entry} /> – <Chips amount={DUEL_STAKES[DUEL_STAKES.length - 1].entry} /></span>
-                {duelWaiting && <span className="sosyete-tags"><small className="pro-tag duel-tag">▶ {t("duelContinue")}</small></span>}
+              <button type="button" className="big duel-hub caylak-hub numokey-hub" onClick={() => onNumOkey?.("okey")}>
+                <span className="w101-name"><span className="duel2-chat w101-ico" role="img" aria-label={t("sosyeteChatTag")}>💬</span><NumOkeyIcon mode="okey" /></span>
+                <span className="w101-table">{t("okTitle")}</span>
+                <span className="caylak-sub">{t("entry")} <Chips amount={NUM_OKEY_STAKES[0].entry} /> – <Chips amount={NUM_OKEY_STAKES[NUM_OKEY_STAKES.length - 1].entry} /></span>
               </button>
-              <button type="button" className="big duel-hub caylak-hub duel2-hub" onClick={() => (isAdult() && !chatTermsAccepted() ? setDuel2Terms(true) : onDuel2())}>
-                <span className="w101-name"><span className="duel2-chat w101-ico" role="img" aria-label={t("sosyeteChatTag")}>💬</span><WordTiles /><span className="w101-num"><NumTiles /></span><span className="duel2-mic w101-ico-r" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="0.9em" /></span><span className="duel2-rate" aria-label={t("rateTag", { n: DUEL2_MIN_RATE })}>%{DUEL2_MIN_RATE}</span></span>
-                <span className="w101-table">{t("duelTable2")}</span>
-                <span className="caylak-sub">{t("entry")} <Chips amount={DUEL2_STAKES[0].entry} /> – <Chips amount={DUEL2_STAKES[DUEL2_STAKES.length - 1].entry} /></span>
+              <button type="button" className="big duel-hub caylak-hub okey101-hub" onClick={() => onNumOkey?.("101")}>
+                <span className="w101-name"><span className="duel2-chat w101-ico" role="img" aria-label={t("sosyeteChatTag")}>💬</span><NumOkeyIcon mode="101" /></span>
+                <span className="w101-table">{t("ok101Title")}</span>
+                <span className="caylak-sub">{t("entry")} <Chips amount={NUM_OKEY_STAKES[0].entry} /> – <Chips amount={NUM_OKEY_STAKES[NUM_OKEY_STAKES.length - 1].entry} /></span>
               </button>
           </div>
           {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}

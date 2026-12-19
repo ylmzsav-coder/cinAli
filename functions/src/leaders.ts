@@ -17,7 +17,7 @@ import { chipsListAllowed, rateListAllowed, type PlayCounts } from "../../src/fa
 export function playCountsOf(u: FirebaseFirestore.DocumentData): PlayCounts {
   const g = (u.byGame ?? {}) as Record<string, unknown>;
   const n = (k: string) => Number(g[k] ?? 0);
-  return { tables: Math.max(0, Number(u.gamesPlayed ?? 0) - n("w101")), w101: n("w101"), uzay: n("uzay"), cifte: n("cifte"), pisti: n("pisti"), tavla: n("tavla") };
+  return { tables: Math.max(0, Number(u.gamesPlayed ?? 0) - n("w101")), w101: n("w101"), uzay: n("uzay"), cifte: n("cifte"), pisti: n("pisti"), tavla: n("tavla"), numokey: n("okeyn") + n("okey101") };
 }
 
 export interface Leader { uid: string; name: string; chipsWon: number; rate: number; played: number }

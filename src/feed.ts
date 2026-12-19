@@ -133,13 +133,13 @@ export function favoriteGame(): FavGame | null {
 /** Bu cihazdaki oyun sayıları. */
 export function myPlayCounts(): PlayCounts {
   const s = loadStats();
-  return { tables: s.gamesPlayed, w101: loadDuelStats().played, uzay: s.byGame?.uzay ?? 0, cifte: s.byGame?.cifte ?? 0, pisti: s.byGame?.pisti ?? 0, tavla: s.byGame?.tavla ?? 0 };
+  return { tables: s.gamesPlayed, w101: loadDuelStats().played, uzay: s.byGame?.uzay ?? 0, cifte: s.byGame?.cifte ?? 0, pisti: s.byGame?.pisti ?? 0, tavla: s.byGame?.tavla ?? 0, numokey: (s.byGame?.okeyn ?? 0) + (s.byGame?.okey101 ?? 0) };
 }
 
 /** Oyun kodunun görünen adı (eski cihaz kayıtlarında ad doğrudan yazılıydı). */
 export function favoriteLabel(f: string | null | undefined): string | null {
   if (!f) return null;
-  return f === "okey" ? "Word Okey" : f === "w101" ? "Word 101" : f === "uzay" ? t("spaceTitle") : f === "cifte" ? t("ciftetelliButton") : f === "pisti" ? t("pistiTitle") : f === "tavla" ? t("tavlaTitle") : f;
+  return f === "okey" ? "Word Okey" : f === "w101" ? "Word 101" : f === "uzay" ? t("spaceTitle") : f === "cifte" ? t("ciftetelliButton") : f === "pisti" ? t("pistiTitle") : f === "tavla" ? t("tavlaTitle") : f === "numokey" ? t("okTitle") : f;
 }
 
 export function myAuthor(name: string, photo: string | null): FeedAuthor {
