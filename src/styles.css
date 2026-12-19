@@ -3762,3 +3762,9 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 @media (max-height: 370px) { .hub-right > .hub-toggles .top-pill.shop-top, .hub-right > .hub-toggles .top-pill.rules-top { height: 32px; font-size: 0.95rem !important; padding: 0 10px !important; } }
 /* İki masalı odalar (Çayhane, Çarli, Uzay, Çiftetelli): ücret düğmeleri alttaki Otur / Arkadaşla oyna ile aynı genişlikte */
 .room-stake:has(> button:nth-child(2):last-child) { grid-template-columns: 1fr 1fr !important; column-gap: 8px; }
+/* Bütün masalarda: Otur düğmesi beyaz; giriş ücreti düğmeleri sarı (seçili olan koyu sarı, beyaz çerçeveli) */
+button.sosyete-sit, button.primary.sosyete-sit { background: #fffdf5 !important; color: #2b1d00 !important; border: 2px solid #e0d6b8 !important; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25) !important; }
+button.sosyete-sit:active { background: #f1ead6 !important; }
+.room-stake button, .ozel-stake button { background: linear-gradient(180deg, #fff3b0, #ffd54f) !important; color: #2b1d00 !important; border: 2px solid #e6b800 !important; box-shadow: none; }
+.room-stake button .chips, .room-stake button .room-stake-arrow { color: #2b1d00 !important; }
+.room-stake button.on, .ozel-stake button.on { background: linear-gradient(180deg, #ffc107, #f09000) !important; border: 3px solid #fff !important; box-shadow: 0 0 12px rgba(255, 193, 7, 0.75) !important; }
