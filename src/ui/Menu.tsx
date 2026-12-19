@@ -496,11 +496,12 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <span className="caylak-sub">{t("entry")} <Chips amount={NUM_OKEY_STAKES[0].entry} /> – <Chips amount={NUM_OKEY_STAKES[NUM_OKEY_STAKES.length - 1].entry} /></span>
               </button>
           </div>
+          {/* Uzay ve Çiftetelli: 💬 yok, 🎤 sol altta (Okey ve Fifty Cent gibi; kullanıcının isteği) */}
           {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
           <div className="hub-row hub-row3">
-            <button type="button" className="big space-hub uzay-duel-row" onClick={onUzay}><span className="cift-side cift-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="cift-over"><UzayIcon size="1.2em" /></span><span className="cift-line">{t("spaceButton")}</span></button>
+            <button type="button" className="big space-hub uzay-duel-row" onClick={onUzay}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="cift-over"><UzayIcon size="1.2em" /></span><span className="cift-line">{t("spaceButton")}</span></button>
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
-            <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-side cift-chat" role="img" aria-label={t("sosyeteChatTag")}>💬</span><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="cift-over">Uzay</span><span className="cift-line"><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></span></button>
+            <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="cift-over">Uzay</span><span className="cift-line"><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></span></button>
           </div>
           {/* En alt sıra: solda Pişti, sağda Tavla (Kelimelerin Kök Değeri sol sütuna taşındı) */}
           {onPisti && (

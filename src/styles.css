@@ -2963,7 +2963,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub .hub-row3 .uzay-duel-row, .hub .hub-row3 .ciftetelli-hub { position: relative; }
 .hub .hub-row3 .uzay-duel-row .cift-side, .hub .hub-row3 .ciftetelli-hub .cift-side { position: absolute; top: 0.3em; font-size: 0.62em; line-height: 1; display: inline-flex; align-items: center; color: #fff; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.45)); pointer-events: none; }
 .hub .hub-row3 .uzay-duel-row .cift-chat, .hub .hub-row3 .ciftetelli-hub .cift-chat { left: 0.6em; }
-.hub .hub-row3 .uzay-duel-row .cift-mic, .hub .hub-row3 .ciftetelli-hub .cift-mic { right: 0.6em; }
+.hub .hub-row3 .uzay-duel-row .cift-mic, .hub .hub-row3 .ciftetelli-hub .cift-mic { left: 0.6em; top: auto; bottom: 0.3em; }
 /* Dar ekranda Word 101 taşları küçülür: Masa 2'nin 💬 ve 🎤 simgeleri düğmenin içinde kalır */
 @media (max-width: 760px) { .hub .duel-hub .w101-name { font-size: 0.8em; } .hub .duel-hub .w101-name .duel2-rate { margin-left: 0; transform: translateX(-45%); } }
 /* Çiftetelli: At düğmesi sağ üstte, "Masadan ayrıl"ın altında ve daha büyük */
