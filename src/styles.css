@@ -3770,3 +3770,9 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .room-stake button.on, .ozel-stake button.on { background: linear-gradient(180deg, #ffc107, #f09000) !important; border: 3px solid #fff !important; box-shadow: 0 0 12px rgba(255, 193, 7, 0.75) !important; }
 /* Otur düğmesinde siyah sandalye (🪑 emojisi siyaha boyanır) */
 .sosyete-sit .sit-chair { display: inline-block; filter: brightness(0); margin-right: 6px; font-size: 1.1em; }
+/* Ana menü Tavla düğmesi: üstte ve altta mini tavla üçgenleri (kahverengi / bordo; kullanıcının isteği) */
+.hub button.wordnum-hub.tavla-hub { background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10' preserveAspectRatio='none'%3E%3Cpath d='M1 0h8L5 10z' fill='%236b3a1a'/%3E%3Cpath d='M11 0h8l-4 10z' fill='%238e2430'/%3E%3C/svg%3E") top left / 20px 30% repeat-x,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10' preserveAspectRatio='none'%3E%3Cpath d='M1 10h8L5 0z' fill='%238e2430'/%3E%3Cpath d='M11 10h8l-4-10z' fill='%236b3a1a'/%3E%3C/svg%3E") bottom left / 20px 30% repeat-x,
+    repeating-linear-gradient(92deg, rgba(160, 110, 50, 0.12) 0 2px, transparent 2px 10px),
+    linear-gradient(#f3dcae, #e2bd82 55%, #cfa466) !important; }
