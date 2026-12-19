@@ -6,8 +6,8 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
-import { BAR, OFF, VERSION, botStep, endTurn, legalSteps, move, newTavla, pips, roll, turnDone, undoTurn, type Seat, type TState } from "../tavla/engine";
-import { TAVLA_STAKES } from "../economy/config";
+import { BAR, OFF, VERSION, autoFinishTurn, botStep, endTurn, legalSteps, move, newTavla, pips, roll, turnDone, undoTurn, type Seat, type TState } from "../tavla/engine";
+import { TAVLA_STAKES, TAVLA_TURN_SECONDS } from "../economy/config";
 import { wallet } from "../economy/wallet";
 import { useWallet } from "../economy/useWallet";
 import { formatChips, kumbaraBorder } from "../economy/tables";
@@ -24,6 +24,7 @@ import { WinKumbara } from "./WinKumbara";
 import { LobbyRulesLink } from "./LobbyRules";
 import { SitFriendChoices, TableLobby } from "./Lobby";
 import { AUTO_NEXT_SECONDS } from "./Game";
+import { shortLeft } from "./timeLeft";
 import { stopJingle } from "../jingles";
 
 const ME: Seat = 0;
@@ -162,7 +163,28 @@ export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack
     else if (!myTurn) setSel(null);
   }, [myTurn, st?.bar[ME], st?.phase, done]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Tavla'da hamle süresi yoktur (kullanıcının isteği): oyuncu düşünerek oynar.
+  // Hamle süresi: 57 sn (kullanıcının isteği); dolarsa tur bilgisayarca tamamlanır
+  const turnKey = myTurn ? st!.turns : null;
+  const [deadline, setDeadline] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => { setDeadline(turnKey === null ? null : Date.now() + TAVLA_TURN_SECONDS * 1000); setNow(Date.now()); }, [turnKey]);
+  useEffect(() => {
+    if (deadline === null) return;
+    const id = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(id);
+  }, [deadline]);
+  useEffect(() => {
+    if (deadline === null || now < deadline || !saved || saved.state.current !== ME || saved.state.phase === "over") return;
+    setDeadline(null);
+    setSel(null);
+    setMsg(t("ctTimeUp"));
+    let n = autoFinishTurn(saved.state);
+    if (n.phase === "move" && n.current === ME) n = endTurn(n);
+    save({ ...saved, state: n });
+  }, [now, deadline]); // eslint-disable-line react-hooks/exhaustive-deps
+  const secondsLeft = deadline === null ? null : Math.max(0, Math.ceil((deadline - now) / 1000));
+  const timeFrac = deadline === null ? null : Math.min(1, Math.max(0, (deadline - now) / (TAVLA_TURN_SECONDS * 1000)));
+  const tc = timeFrac === null ? undefined : timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)";
 
   const steps = myTurn && st!.phase === "move" ? legalSteps(st!) : [];
   const sources = new Set(steps.map((m) => m.from));
@@ -374,10 +396,11 @@ export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack
             )}
             <p className="ct-hint tv-hint">{hint}</p>
           </div>
-          <div className={`tv-seat me ${myTurn ? "turn" : ""}`}>
+          <div className={`tv-seat me ${myTurn ? "turn" : ""} ${timeFrac !== null ? "timed" : ""}`} style={tc ? ({ "--tc": tc } as CSSProperties) : undefined}>
             <Avatar name={st.names[ME]} seat={0} size="sm" />
             <span className="tv-seat-name">{st.names[ME]}</span>
             <small>{t("tavlaPips")} {pips(st, ME)} · {t("tavlaOff")} {st.off[ME]}</small>
+            {secondsLeft !== null && <span className={`timer-badge tv-timer ${secondsLeft <= 10 ? "urgent" : ""}`} style={{ background: tc }} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {shortLeft(secondsLeft)}</span>}
           </div>
         </div>
       </div>

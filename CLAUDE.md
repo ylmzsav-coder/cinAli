@@ -38,6 +38,7 @@ Bu dosya her yeni oturumun başında okunur.
   oynadığı oyun Tavla** olan oyuncu "En çok çip kazananlar" (19'luk) listesine giremez (`src/favorite.ts`). Ana menüde
   Pişti'nin yanında (Kelimelerin Kök Değeri sol sütuna, liderlik düğmelerinin altına uzun şerit olarak taşındı).
   Şimdilik cihazda bilgisayara karşı oynanır (`src/tavla/engine.ts`).
+  Tavla hamle süresi 57 sn (19 × 3; kullanıcının isteği, `TAVLA_TURN_SECONDS`); diğer masalar 38 sn.
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
 
 ## Cin Ali Ders Defteri

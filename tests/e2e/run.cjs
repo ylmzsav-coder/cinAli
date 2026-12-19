@@ -788,10 +788,11 @@ for (const tb of TABLES) {
         }
         await W(q, 400);
       }
-      check("Tavla: hamle süresi yok; sohbet düğmesi üst çubuğun ortasında; seçilebilir pulun halkası yeşil ve kalın", await q.evaluate(() => {
+      check("Tavla: hamle süresi 57 sn; sohbet düğmesi üst çubuğun ortasında; seçilebilir pulun halkası yeşil ve kalın", await q.evaluate(() => {
         const c = document.querySelector(".tavla-game .tv-chat button")?.getBoundingClientRect();
         const can = document.querySelector(".tv-chk.can");
-        return !document.querySelector(".tavla-game .timer-badge") && !!c && Math.abs((c.left + c.right) / 2 - innerWidth / 2) < 30 && (!can || /46, 125, 50\) 0px 0px 0px 5px/.test(getComputedStyle(can).boxShadow));
+        const tm = document.querySelector(".tavla-game .tv-timer");
+        return (!tm || /5[0-7]/.test(tm.textContent)) && !!c && Math.abs((c.left + c.right) / 2 - innerWidth / 2) < 30 && (!can || /46, 125, 50\) 0px 0px 0px 5px/.test(getComputedStyle(can).boxShadow));
       }));
       check("Tavla: pul parmakla tutulunca yeşil haneler yanar, yeşil haneye sürüklenip bırakılınca oynanır (Geri al açılır)", moved);
       const st0 = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
@@ -1229,7 +1230,7 @@ for (const tb of TABLES) {
           leftFits: g(".hub-left").bottom <= g(".hub-right").bottom + 2 || document.documentElement.scrollHeight - innerHeight <= 1 };
       });
       // Profilim ve Ana akış düğmeleri Kumbara ile liderlik düğmeleri arasında (kullanıcının isteğiyle)
-      check(`Liderlik düğmeleri (${d}): Profilim / Ana akış'ın hemen altında, tek satırda iki parça; menüyü uzatmıyor`, r.ok && r.below >= 0 && r.below < 80 && r.sideBySide && r.leftFits && /Profilim/.test(r.texts[0]) && /Ana akış/.test(r.texts[1]) && /En çok çip kazananlar/.test(r.texts[2]) && /Başarı oranı en yüksekler/.test(r.texts[3]), JSON.stringify(r));
+      check(`Liderlik düğmeleri (${d}): en üstte tek satırda iki parça; altında Profilim / Ana akış, en altta Kök Değeri; menüyü uzatmıyor`, r.ok && r.below >= 0 && r.below < 80 && r.sideBySide && r.leftFits && /En çok çip kazananlar/.test(r.texts[0]) && /Başarı oranı en yüksekler/.test(r.texts[1]) && /Profilim/.test(r.texts[2]) && /Ana akış/.test(r.texts[3]) && /Kök Değeri/.test(r.texts[4]), JSON.stringify(r));
       if (d === "Pixel 7 landscape") {
         await h.locator(".leader-rate").tap(); await W(h, 300);
         const m = await h.locator(".leaders-modal").innerText();
