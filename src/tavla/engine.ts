@@ -44,6 +44,8 @@ export interface TState {
   mars: boolean;
   /** Zar atıldı ama oynanacak hamle yok */
   blocked?: boolean;
+  /** Açılış zarları: başlayan oyuncu ilk "Zar at"ta bu iki zarı atar */
+  opening?: [number, number];
 }
 
 /** Tekrarlanabilir zar (seed'li). */
@@ -70,10 +72,9 @@ export function newTavla(names: [string, string], bots: [boolean, boolean], seed
   let a = 0, b = 0, k = 0;
   do { const r = rng(seed * 31 + k++ * 977 + 5); a = 1 + Math.floor(r() * 6); b = 1 + Math.floor(r() * 6); } while (a === b);
   st.current = a > b ? 0 : 1;
-  st.rolled = [a, b];
-  st.dice = [a, b];
-  st.undo = snap(st);
-  st.blocked = legalSteps(st).length === 0;
+  // Başlayan oyuncu zarı kendisi atar (kullanıcının isteği): oyun "roll" aşamasında başlar
+  st.phase = "roll";
+  st.opening = [a, b];
   return st;
 }
 
@@ -162,7 +163,7 @@ export function legalSteps(st: TState): Step[] {
 /** Zar at (sıra bizdeyken, "roll" aşamasında). */
 export function roll(st: TState): TState {
   if (st.phase !== "roll") throw new Error("notYourTurn");
-  const a = die(st), b = die2(st);
+  const [a, b] = st.turns === 0 && st.opening ? st.opening : [die(st), die2(st)];
   const dice = a === b ? [a, a, a, a] : [a, b];
   const n: TState = { ...st, phase: "move", rolled: [a, b], dice, moved: [] };
   n.undo = snap(n);

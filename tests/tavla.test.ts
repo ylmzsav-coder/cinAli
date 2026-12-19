@@ -10,7 +10,11 @@ describe("tavla", () => {
     expect(-st.points.filter((v) => v < 0).reduce((a, b) => a + b, 0)).toBe(15);
     expect(pips(st, 0)).toBe(167);
     expect(pips(st, 1)).toBe(167);
-    expect(st.rolled[0]).not.toBe(st.rolled[1]);
+    // Başlayan oyuncu önce zarı kendisi atar; ilk atış açılış zarlarıdır (farklı iki zar)
+    expect(st.phase).toBe("roll");
+    const r = roll(st);
+    expect(r.rolled[0]).not.toBe(r.rolled[1]);
+    expect(r.rolled).toEqual(st.opening);
   });
   it("kırılan pul bar'a gider; bar'daki pul önce girer", () => {
     const st = { ...base(), dice: [3, 1] };
