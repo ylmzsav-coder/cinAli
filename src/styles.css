@@ -3811,3 +3811,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub .hub-row3 .space-hub .space-rack-row { gap: 0.15em; padding-bottom: 0.12em; border-bottom-width: 0.18em; }
 .hub .numokey-hub .nok-chat, .hub .okey101-hub .nok-chat, .hub .hub-row3 .space-hub .sr-rack .nok-chat { font-size: 30cqh; bottom: 0; margin-left: 4px; }
 .hub .hub-row3 .space-hub .sr-corner { font-size: 30cqh; top: 6cqh; }
+/* "Bizi değerlendir" penceresi */
+.rate-ask-modal { text-align: center; }
+.rate-ask-stars { font-size: 1.8rem; margin: 0; letter-spacing: 0.1em; }

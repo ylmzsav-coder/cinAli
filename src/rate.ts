@@ -44,3 +44,19 @@ export function openStoreReview(): boolean {
   }
   return false;
 }
+
+/**
+ * Değerlendirme isteği (kullanıcının isteği, Aralık 2026): davet hediyesi alan oyunculara (paylaşım ödülü ya da
+ * davet linkiyle gelen hediyesi) ana menüde günde bir kez "Bizi değerlendir" penceresi çıkar.
+ * "Değerlendir"e basan bir daha görmez.
+ */
+const RATED_KEY = "wordokey.rated";
+const ASK_DAY_KEY = "wordokey.rateAskDay";
+const lsGet = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k: string, v: string) => { try { localStorage.setItem(k, v); } catch { /* depolama yok */ } };
+const today = () => new Date().toISOString().slice(0, 10);
+export const hasRated = () => !!lsGet(RATED_KEY);
+export const markRated = () => lsSet(RATED_KEY, today());
+export const markRateAsked = () => lsSet(ASK_DAY_KEY, today());
+/** Davet hediyesi almış, henüz değerlendirmemiş ve bugün sorulmamışsa true. */
+export const shouldAskRate = (giftReceived: boolean) => giftReceived && !hasRated() && lsGet(ASK_DAY_KEY) !== today();

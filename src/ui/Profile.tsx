@@ -2,7 +2,7 @@ import { PUSH_ON, WEB_PUSH_ON, askWebPush, webPushPermission } from "../push";
 import { W101Icon } from "./BrandLogo";
 import { PhotoCrop } from "./PhotoCrop";
 import { CartIcon } from "./CartIcon";
-import { appStoreUrl, openStoreReview, playUrl } from "../rate";
+import { appStoreUrl, markRated, openStoreReview, playUrl } from "../rate";
 import { loadSettings, saveSettings, type Settings } from "../storage";
 
 /** Ayarlar oyun içinden (masadaki profil kartı) değişince uygulamaya haber verilir. */
@@ -451,6 +451,7 @@ function RateRow() {
   return (
     <>
       <button type="button" className="rate-row" onClick={() => {
+        markRated(); // değerlendiren oyuncuya "Bizi değerlendir" penceresi bir daha çıkmaz
         if (!openStoreReview()) return setChoose(true);
         // Mağaza açılmadıysa (sayfa hâlâ önde) bağlantıları da göster
         setTimeout(() => { if (document.visibilityState === "visible") setChoose(true); }, 1500);

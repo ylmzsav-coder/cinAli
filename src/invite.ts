@@ -78,6 +78,8 @@ export function pendingInviteBonus(): number {
   if (pending === null) pending = consumeInviteLink();
   return pending;
 }
+/** Oyuncu davet hediyesi aldı mı (paylaşım ödülü ya da davet linkiyle gelen hediye; değerlendirme isteği için). */
+export const inviteGiftReceived = () => !!get(DAY_KEY) || !!get(USED_KEY);
 export function dismissInviteBonus() {
   pending = 0;
 }

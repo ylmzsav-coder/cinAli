@@ -47,7 +47,9 @@ import { TavlaHubIcon } from "./Tavla";
 import { LeaderButtons, type LeaderKind, LeadersModal } from "./Leaders";
 import { FeedModal } from "./Feed";
 import { InviteModal, InviteBonusModal } from "./Invite";
-import { dismissInviteBonus, pendingInviteBonus } from "../invite";
+import { dismissInviteBonus, inviteGiftReceived, pendingInviteBonus } from "../invite";
+import { markRateAsked, shouldAskRate } from "../rate";
+import { RateAskModal } from "./RateAsk";
 
 interface HubProps {
   settings: Settings;
@@ -98,7 +100,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   /** Davet linkiyle gelen oyuncunun hediyesi (bir kez, açılışta). */
   const [inviteBonus, setInviteBonus] = useState(0);
   // Kumbara dinlenmeye başladıktan sonra (useWallet'ın etkisinden sonra) eklenir ki bakiye hemen görünsün
-  useEffect(() => { const n = pendingInviteBonus(); if (n > 0) setInviteBonus(n); }, []);
+  /** "Bizi değerlendir": davet hediyesi alan, henüz değerlendirmeyen oyuncuya günde bir kez (kullanıcının isteği). */
+  const [rateAsk, setRateAsk] = useState(false);
+  useEffect(() => { const n = pendingInviteBonus(); if (n > 0) setInviteBonus(n); setRateAsk(shouldAskRate(inviteGiftReceived())); }, []);
   useEffect(() => {
     if (!toast) return;
     const id = setTimeout(() => setToast(null), 2500);
@@ -527,6 +531,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           </div>
         </div>
       )}
+      {rateAsk && inviteBonus === 0 && !inviteOpen && (welcomeSeen || !w.welcome) && <RateAskModal onClose={() => { markRateAsked(); setRateAsk(false); }} />}
       {inviteBonus > 0 && (welcomeSeen || !w.welcome) && <InviteBonusModal chips={inviteBonus} onClose={() => { dismissInviteBonus(); setInviteBonus(0); }} />}
       {feedbackOpen && <FeedbackDialog lang={settings.uiLang} onClose={() => setFeedbackOpen(false)} />}
       {closeAsk && (
