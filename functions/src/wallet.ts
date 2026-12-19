@@ -120,6 +120,10 @@ export const testSetStats = onCall(async (req) => {
   const extra: Record<string, unknown> = {};
   if (req.data?.chipsWon !== undefined) extra.chipsWon = Math.max(0, Math.floor(Number(req.data.chipsWon) || 0));
   if (req.data?.banned !== undefined) extra.banned = !!req.data.banned;
+  // Oyun türüne göre sayılar (en çok oynadığı oyun; Pişti kuralı)
+  if (req.data?.byGame && typeof req.data.byGame === "object") {
+    extra.byGame = Object.fromEntries(Object.entries(req.data.byGame as Record<string, unknown>).filter(([k]) => /^[a-z0-9]{1,10}$/.test(k)).map(([k, v]) => [k, Math.max(0, Math.floor(Number(v) || 0))]));
+  }
   await db.collection("users").doc(uid).set({ gamesPlayed: played, gamesWon: won, ...extra }, { merge: true });
   return { ok: true };
 });

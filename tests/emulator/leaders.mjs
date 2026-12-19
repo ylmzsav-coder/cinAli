@@ -24,6 +24,8 @@ const P = {
   dila: await client("Dila"),   // 1 oyun, 1 galibiyet (%100) → giremez
   emre: await client("Emre"),   // 500 oyun, 499 galibiyet ama engelli → hiçbir listede yok
   fatma: await client("Fatma"), // 100 oyun, 100 galibiyet (%100, tam sınırda) → giriyor, 1 çip
+  gul: await client("Gül"),     // 200 oyun, 200 galibiyet ama 150'si Pişti (en çok oynadığı Pişti) → oran listesine giremez
+  hakan: await client("Hakan"), // 200 oyun, 200 galibiyet, 60'ı Pişti (en çok oynadığı Word Okey) → giriyor
 };
 await P.ayla.call("testSetStats", { played: 120, won: 110, chipsWon: 9_000_000 });
 await P.baris.call("testSetStats", { played: 300, won: 270, chipsWon: 8_000_000 });
@@ -31,6 +33,8 @@ await P.cem.call("testSetStats", { played: 99, won: 99, chipsWon: 7_000_000 });
 await P.dila.call("testSetStats", { played: 1, won: 1, chipsWon: 0 });
 await P.emre.call("testSetStats", { played: 500, won: 499, chipsWon: 99_000_000, banned: true });
 await P.fatma.call("testSetStats", { played: 100, won: 100, chipsWon: 1 });
+await P.gul.call("testSetStats", { played: 200, won: 200, chipsWon: 5, byGame: { pisti: 150 } });
+await P.hakan.call("testSetStats", { played: 200, won: 200, chipsWon: 4, byGame: { pisti: 60, uzay: 10 } });
 // Sınır denetimi: 20 oyuncu daha (%67, 1.000-20.000 çip) → listeler 19'da kesilmeli
 for (let i = 1; i <= 20; i++) {
   const x = await client(`Oyuncu${i}`);
@@ -51,6 +55,8 @@ const rn = names(r.rate);
 check("99 oyunda %100 (Cem) oran listesine giremez", !rn.includes("Cem"), rn.join(", "));
 check("1 oyunda %100 (Dila) oran listesine giremez", !rn.includes("Dila"));
 check("engelli hesap (Emre) oran listesinde yok", !rn.includes("Emre"));
+check("en çok oynadığı oyun Pişti olan (Gül, 200 oyunda %100) oran listesine giremez", !rn.includes("Gül"), rn.join(", "));
+check("Pişti de oynayan ama en çok Word Okey oynayan (Hakan, %100) oran listesinde", rn.includes("Hakan"));
 const fi = rn.indexOf("Fatma"), ai = rn.indexOf("Ayla"), bi = rn.indexOf("Barış");
 check("tam 100 oyunda %100 (Fatma) listeye girer ve Ayla'nın (%92) önünde", fi >= 0 && ai >= 0 && fi < ai, rn.join(", "));
 check("Ayla (%92) Barış'ın (%90) önünde", ai >= 0 && bi >= 0 && ai < bi);

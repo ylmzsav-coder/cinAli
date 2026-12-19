@@ -5,6 +5,7 @@
  * bu cihazda tutulur. İkisi aynı arayüzden (feedApi) kullanılır. Sahte (bot) paylaşım yoktur.
  * Küfür ve bağlantı süzgeci sunucudaki sohbet süzgeciyle aynıdır.
  */
+import { pickFavorite, type FavGame, type PlayCounts } from "./favorite";
 import { containsLink, containsProfanity } from "../functions/src/profanity";
 import { containsAdult } from "../functions/src/adult";
 import { containsContact } from "../functions/src/contact";
@@ -122,29 +123,17 @@ function saveFeed(list: FeedPost[]): boolean {
 }
 
 /** Akıştaki oyun kodları ("en çok oynadığı oyun"); sunucu da yalnızca bunları kabul eder. */
-export type FavGame = "okey" | "w101" | "uzay" | "cifte" | "pisti" | "tavla";
+export type { FavGame } from "./favorite";
 
-/**
- * En çok oynanan oyun: Word Okey masaları, Word 101, Uzay ya da Çiftetelli.
- * Uzay ve Çiftetelli de masa istatistiğine sayıldığı için Word Okey sayısından düşülür.
- * Eşitlikte listede önce gelen seçilir.
- */
+/** En çok oynanan oyun (bu cihazın sayılarıyla; hesap src/favorite.ts). */
 export function favoriteGame(): FavGame | null {
+  return pickFavorite(myPlayCounts());
+}
+
+/** Bu cihazdaki oyun sayıları. */
+export function myPlayCounts(): PlayCounts {
   const s = loadStats();
-  const uzay = s.byGame?.uzay ?? 0;
-  const cifte = s.byGame?.cifte ?? 0;
-  const pisti = s.byGame?.pisti ?? 0;
-  const tavla = s.byGame?.tavla ?? 0;
-  const counts: [FavGame, number][] = [
-    ["okey", Math.max(0, s.gamesPlayed - uzay - cifte - pisti - tavla)],
-    ["w101", loadDuelStats().played],
-    ["uzay", uzay],
-    ["cifte", cifte],
-    ["pisti", pisti],
-    ["tavla", tavla],
-  ];
-  const best = counts.reduce((a, b) => (b[1] > a[1] ? b : a));
-  return best[1] > 0 ? best[0] : null;
+  return { tables: s.gamesPlayed, w101: loadDuelStats().played, uzay: s.byGame?.uzay ?? 0, cifte: s.byGame?.cifte ?? 0, pisti: s.byGame?.pisti ?? 0, tavla: s.byGame?.tavla ?? 0 };
 }
 
 /** Oyun kodunun görünen adı (eski cihaz kayıtlarında ad doğrudan yazılıydı). */

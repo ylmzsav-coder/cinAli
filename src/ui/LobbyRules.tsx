@@ -45,7 +45,7 @@ export function wordOkeyRules(): string[] {
     t("rule_rate_ozel"),
     t("rule_rate_carli"),
     t("rule_rate_high"),
-    t("rule_leaders"),
+    `${t("rule_leaders")} ${t("leadersPistiRule")} ${t("leadersTavlaRule")}`,
     t("rule_chat"),
     t("rule_friends"),
     t("rule_free"),

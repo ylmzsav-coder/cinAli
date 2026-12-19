@@ -4,6 +4,7 @@ import { errorText, formatNumber, t } from "../i18n";
 import { CLOUD, currentUser } from "../online/cloud";
 import { type Leader, fetchLeaders } from "../online/leaders";
 import { myChipsWon, myRate } from "../stats";
+import { favoriteGame } from "../feed";
 import { Chips } from "./Chips";
 import { Avatar } from "./Profile";
 import { rateTier } from "../economy/tables";
@@ -57,12 +58,17 @@ export function LeadersModal({ kind, name, onClose }: { kind: LeaderKind; name: 
     return () => { alive = false; };
   }, [kind]);
   const me = myRate();
+  // En çok oynadığı oyun Pişti olan oyuncu başarı oranı listesine giremez
+  const pistiOut = kind === "rate" && favoriteGame() === "pisti";
+  // En çok oynadığı oyun Tavla olan oyuncu en çok çip listesine giremez
+  const tavlaOut = kind === "chips" && favoriteGame() === "tavla";
   const title = kind === "chips" ? t("leadersChips") : t("leadersRate");
   return (
     <div className="modal-bg" onClick={onClose}>
       <div className={`modal leaders-modal leaders-${kind}`} role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <h3>{kind === "chips" ? "🏆" : "⭐"} {title} <small className="muted">· {t("leadersTop", { n: LEADER_SIZE })}</small></h3>
-        {kind === "rate" && <p className="leaders-rule">ℹ️ {t("leadersMinGames", { n: LEADER_MIN_GAMES })}</p>}
+        {kind === "chips" && <p className="leaders-rule">ℹ️ {t("leadersTavlaRule")}</p>}
+        {kind === "rate" && <p className="leaders-rule">ℹ️ {t("leadersMinGames", { n: LEADER_MIN_GAMES })} {t("leadersPistiRule")}</p>}
         {!CLOUD ? (
           <p className="muted leaders-empty">{t("leadersOffline")}</p>
         ) : err ? (
@@ -91,7 +97,8 @@ export function LeadersModal({ kind, name, onClose }: { kind: LeaderKind; name: 
           <Avatar name={name} seat={0} size="sm" rate={me.rate} tierColor />
           <span className="leader-name">{name} <TierTag rate={me.rate} /> <small>· {t("leadersYou")}</small></span>
           <span className="leader-value">
-            {kind === "chips" ? <Chips amount={myChipsWon()} />
+            {kind === "chips" ? (tavlaOut ? <small className="leader-progress leader-tavla-out">🎲 {t("leadersTavlaOut")}</small> : <Chips amount={myChipsWon()} />)
+              : pistiOut ? <small className="leader-progress leader-pisti-out">🂡 {t("leadersPistiOut")}</small>
               : me.played >= LEADER_MIN_GAMES ? <><b>%{me.rate}</b><small className="muted"> · {t("leadersGames", { n: formatNumber(me.played) })}</small></>
               : <small className="leader-progress">{t("leadersProgress", { played: formatNumber(me.played), n: LEADER_MIN_GAMES })}</small>}
           </span>

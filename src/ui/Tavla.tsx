@@ -1,8 +1,8 @@
 /**
  * Tavla ekranı: masa seçimi (tek masa: giriş 25, kazanana 50), tahta ve sonuç penceresi.
  * Cihazda bilgisayara karşı oynanır. Pula dokunulur, gidebileceği haneler yeşil yanar; yeşil haneye dokununca
- * pul oraya gider. Oyun bitmeden masadan çıkılırsa yenilgi sayılır. Tavla oyun skoruna işlenmez (Pişti gibi):
- * yalnızca "en çok oynadığı oyun" için sayılır (recordUnscored). Tahta, pullar ve zarlar oyunun özgün çizimidir.
+ * pul oraya gider. Oyun bitmeden masadan çıkılırsa yenilgi sayılır. Tavla oyunları profile ve başarı oranına işlenir;
+ * en çok oynadığı oyun Tavla olan oyuncu "En çok çip kazananlar" listesine giremez (src/favorite.ts). Tahta, pullar ve zarlar oyunun özgün çizimidir.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
@@ -11,7 +11,7 @@ import { MATCH_TURN_SECONDS, TAVLA_STAKES } from "../economy/config";
 import { wallet } from "../economy/wallet";
 import { useWallet } from "../economy/useWallet";
 import { formatChips, kumbaraBorder } from "../economy/tables";
-import { myRate, recordUnscored } from "../stats";
+import { myRate, recordMatch } from "../stats";
 import { botNames, t, tk } from "../i18n";
 import { tileSound } from "../feedback";
 import type { Settings } from "../storage";
@@ -74,7 +74,7 @@ export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack
   const bank = useWallet();
   const [forfeited] = useState(() => {
     const s = loadSaved();
-    if (s && s.state.phase !== "over") { recordUnscored(`tavla:${s.state.seed}`); write(SAVE_KEY, null); return true; }
+    if (s && s.state.phase !== "over") { recordMatch(`tavla:${s.state.seed}`, false); write(SAVE_KEY, null); return true; }
     return false;
   });
   const [saved, setSaved] = useState<Saved | null>(() => loadSaved());
@@ -90,7 +90,7 @@ export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack
   const sound = settings.sound !== false;
 
   const save = (s: Saved | null) => { setSaved(s); write(SAVE_KEY, s); };
-  const forfeit = (s: Saved | null) => { if (s && s.state.phase !== "over") recordUnscored(`tavla:${s.state.seed}`); write(SAVE_KEY, null); };
+  const forfeit = (s: Saved | null) => { if (s && s.state.phase !== "over") recordMatch(`tavla:${s.state.seed}`, false); write(SAVE_KEY, null); };
   const savedRef = useRef(saved);
   savedRef.current = saved;
   useEffect(() => () => { const s = savedRef.current; if (s && s.state.phase !== "over") forfeit(s); }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -123,7 +123,7 @@ export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack
     const w = saved.state.winner;
     const amount = w === ME ? saved.prize : 0;
     if (amount > 0) wallet.add(amount, "masa-odul", "tavla");
-    recordUnscored(`tavla:${saved.state.seed}`);
+    recordMatch(`tavla:${saved.state.seed}`, w === ME, amount);
     save({ ...saved, settled: true, payout: amount });
   }, [saved]); // eslint-disable-line react-hooks/exhaustive-deps
 
