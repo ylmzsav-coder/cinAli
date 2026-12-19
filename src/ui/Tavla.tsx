@@ -1,7 +1,7 @@
 /**
  * Tavla ekranı: masa seçimi (tek masa: giriş 25, kazanana 50), tahta ve sonuç penceresi.
- * Cihazda bilgisayara karşı oynanır. Pula dokunulur, gidebileceği haneler yeşil yanar; yeşil haneye dokununca
- * pul oraya gider. Oyun bitmeden masadan çıkılırsa yenilgi sayılır. Tavla oyunları profile ve başarı oranına işlenir;
+ * Cihazda bilgisayara karşı oynanır. Pul parmakla tutulup yeşil yanan haneye sürüklenir (pula dokunup yeşil haneye
+ * dokunmak da oynatır). Oyun bitmeden masadan çıkılırsa yenilgi sayılır. Tavla oyunları profile ve başarı oranına işlenir;
  * en çok oynadığı oyun Tavla olan oyuncu "En çok çip kazananlar" listesine giremez (src/favorite.ts). Tahta, pullar ve zarlar oyunun özgün çizimidir.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
@@ -194,20 +194,62 @@ export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack
     if (sound) tileSound("open");
     save({ ...saved!, state: roll(st!) });
   };
-  const doMove = (to: number) => {
-    if (sel === null) return;
+  /** Pulu from'dan to'ya oynat (sürüklemede de en güncel durumla). */
+  const moveFrom = (from: number, to: number) => {
+    const cur = savedRef.current;
+    if (!cur) return;
     try {
-      const n = move(st!, sel, to);
-      save({ ...saved!, state: n });
+      save({ ...cur, state: move(cur.state, from, to) });
       setSel(null);
     } catch (e) { setMsg(tk(`ctErr_${(e as Error).message}`)); }
   };
+  const doMove = (to: number) => { if (sel !== null) moveFrom(sel, to); };
+
+  // Sürükleme: oyuncu pulu parmağıyla tutup yeşil haneye bırakır (dokun-dokun da çalışır)
+  const [drag, setDrag] = useState<{ from: number; x: number; y: number; over: number | null } | null>(null);
+  const suppress = useRef(false);
+  const dropAt = (x: number, y: number): number | null => {
+    const el = document.elementFromPoint(x, y)?.closest("[data-drop]") as HTMLElement | null;
+    if (!el) return null;
+    return el.dataset.drop === "off" ? OFF : Number(el.dataset.drop);
+  };
+  const startDrag = (e: React.PointerEvent, from: number) => {
+    if (!myTurn || st!.phase !== "move" || !sources.has(from) || (e.pointerType === "mouse" && e.button !== 0)) return;
+    if (sel !== null && sel !== from && targets.has(from)) return; // seçili pulun hedefine dokunma: tıklama oynatır
+    const legal = new Set(steps.filter((m) => m.from === from).map((m) => m.to));
+    e.preventDefault(); // tarayıcının metin seçme / sürükleme davranışı sürüklemeyi iptal etmesin
+    const sx = e.clientX, sy = e.clientY;
+    let active = false;
+    setSel(from);
+    const mv = (ev: PointerEvent) => {
+      if (!active && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
+      active = true;
+      const to = dropAt(ev.clientX, ev.clientY);
+      setDrag({ from, x: ev.clientX, y: ev.clientY, over: to !== null && legal.has(to) ? to : null });
+    };
+    const end = (ev: PointerEvent | null) => {
+      window.removeEventListener("pointermove", mv);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+      setDrag(null);
+      if (!active) return;
+      suppress.current = true;
+      setTimeout(() => (suppress.current = false), 150);
+      const to = ev ? dropAt(ev.clientX, ev.clientY) : null;
+      if (to !== null && legal.has(to)) moveFrom(from, to);
+    };
+    const up = (ev: PointerEvent) => end(ev);
+    const cancel = () => end(null);
+    window.addEventListener("pointermove", mv);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
+  };
   /** Haneye dokunma: hedefse oraya oynat, kendi pulumuzsa seç. */
   const tapPoint = (i: number) => {
-    if (!myTurn) return;
+    if (!myTurn || suppress.current) return;
     if (st!.phase === "roll") { doRoll(); return; }
     if (targets.has(i)) { doMove(i); return; }
-    if (sources.has(i)) setSel(sel === i ? null : i);
+    if (sources.has(i)) { if (sel !== i) setSel(i); }
     else setSel(null);
   };
 
@@ -276,7 +318,7 @@ export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack
   // Atılan zarlardan hangileri kullanıldı
   const diceShown = st.phase === "roll" ? [] : st.rolled[0] === st.rolled[1] ? [0, 1, 2, 3].map((k) => ({ n: st.rolled[0], used: k >= st.dice.length })) : st.rolled.map((n) => ({ n, used: !st.dice.includes(n) }));
 
-  const Stack = ({ i, top }: { i: number; top: boolean }) => {
+  const stack = (i: number, top: boolean) => {
     const v = st.points[i];
     const n = Math.abs(v);
     const seat: Seat = v > 0 ? 0 : 1;
@@ -284,7 +326,7 @@ export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack
     return (
       <>
         {Array.from({ length: n }, (_, k) => (
-          <span key={k} className={`tv-chk ${seat === 0 ? "white" : "black"} ${sel === i && k === n - 1 ? "picked" : ""} ${sources.has(i) && k === n - 1 && sel !== i ? "can" : ""}`}
+          <span key={k} className={`tv-chk ${seat === 0 ? "white" : "black"} ${sel === i && k === n - 1 ? "picked" : ""} ${drag?.from === i && k === n - 1 ? "lifted" : ""} ${sources.has(i) && k === n - 1 && sel !== i ? "can" : ""}`}
             style={{ width: chk, height: chk, [top ? "top" : "bottom"]: k * step } as CSSProperties}>
             {k === n - 1 && n > 5 ? <b>{n}</b> : null}
           </span>
@@ -292,25 +334,25 @@ export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack
       </>
     );
   };
-  const Point = ({ i, top, k }: { i: number; top: boolean; k: number }) => (
-    <div className={`tv-pt ${top ? "top" : "bottom"} ${(k + (top ? 0 : 1)) % 2 ? "dark" : "light"} ${targets.has(i) ? "target" : ""} ${lastTo.has(i) ? "last-to" : ""} ${lastFrom.has(i) ? "last-from" : ""}`}
-      onClick={() => tapPoint(i)} data-pt={i}>
+  const point = (i: number, top: boolean, k: number) => (
+    <div key={i} className={`tv-pt ${top ? "top" : "bottom"} ${(k + (top ? 0 : 1)) % 2 ? "dark" : "light"} ${targets.has(i) ? "target" : ""} ${drag?.over === i ? "drop-over" : ""} ${lastTo.has(i) ? "last-to" : ""} ${lastFrom.has(i) ? "last-from" : ""}`}
+      onClick={() => tapPoint(i)} onPointerDown={(e) => startDrag(e, i)} data-pt={i} data-drop={i}>
       <span className="tv-tri" aria-hidden />
-      <Stack i={i} top={top} />
+      {stack(i, top)}
     </div>
   );
   const half = (ids: number[], top: boolean) => (
     <>
-      {ids.slice(0, 6).map((i, k) => <Point key={i} i={i} top={top} k={k} />)}
-      <div className={`tv-bar ${top ? "top" : "bottom"}`} onClick={() => myTurn && st.bar[ME] > 0 && setSel(BAR)}>
+      {ids.slice(0, 6).map((i, k) => point(i, top, k))}
+      <div className={`tv-bar ${top ? "top" : "bottom"}`} onClick={() => myTurn && st.bar[ME] > 0 && setSel(BAR)} onPointerDown={(e) => !top && startDrag(e, BAR)}>
         {/* Kırık pullar: rakibinki üstte, bizimki altta */}
         {Array.from({ length: top ? st.bar[opp] : st.bar[ME] }, (_, k) => (
-          <span key={k} className={`tv-chk ${top ? "black" : "white"} ${!top && sel === BAR && k === st.bar[ME] - 1 ? "picked" : ""}`}
+          <span key={k} className={`tv-chk ${top ? "black" : "white"} ${!top && sel === BAR && k === st.bar[ME] - 1 ? "picked" : ""} ${!top && drag?.from === BAR && k === st.bar[ME] - 1 ? "lifted" : ""}`}
             style={{ width: chk, height: chk, [top ? "top" : "bottom"]: k * Math.min(chk, (dim.half - chk) / Math.max(1, (top ? st.bar[opp] : st.bar[ME]) - 1)) } as CSSProperties} />
         ))}
       </div>
-      {ids.slice(6).map((i, k) => <Point key={i} i={i} top={top} k={k + 6} />)}
-      <div className={`tv-tray ${top ? "top" : "bottom"} ${!top && targets.has(OFF) ? "target" : ""}`} onClick={() => !top && targets.has(OFF) && doMove(OFF)} aria-label={`${t("tavlaOff")} ${st.off[top ? opp : ME]}`}>
+      {ids.slice(6).map((i, k) => point(i, top, k + 6))}
+      <div className={`tv-tray ${top ? "top" : "bottom"} ${!top && targets.has(OFF) ? "target" : ""} ${!top && drag?.over === OFF ? "drop-over" : ""}`} {...(top ? {} : { "data-drop": "off" })} onClick={() => !top && targets.has(OFF) && !suppress.current && doMove(OFF)} aria-label={`${t("tavlaOff")} ${st.off[top ? opp : ME]}`}>
         {Array.from({ length: st.off[top ? opp : ME] }, (_, k) => <span key={k} className={`tv-off ${top ? "black" : "white"}`} />)}
       </div>
     </>
@@ -363,6 +405,7 @@ export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack
       </div>
 
       {msg && <div className="ct-msg" role="status" onClick={() => setMsg(null)}>{msg}</div>}
+      {drag && <span className={`tv-chk white tv-ghost ${drag.over !== null ? "ok" : ""}`} style={{ width: chk * 1.12, height: chk * 1.12, left: drag.x, top: drag.y }} aria-hidden />}
 
       {leaveAsk && (
         <div className="modal-bg" onClick={() => setLeaveAsk(false)}>

@@ -3575,3 +3575,28 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .tv-hint { font-size: 0.78rem; }
 .tv-mars { font-weight: 900; color: #ffd54f; font-size: 1.3rem; margin: 4px 0; }
 @media (max-height: 400px) { .tv-board { border-width: 4px; padding: 5px; row-gap: 10px; } .tv-seat { padding: 3px 6px; } .tv-seat .avatar-sm { width: 30px; height: 30px; font-size: 0.9rem; } }
+/* Tavla: akçaağaç tahta (kullanıcının isteği): açık sarımsı ahşap, ince damarlar; haneler ceviz ve kiremit */
+.tv-board { touch-action: none; border-color: #8a5a2b;
+  background:
+    repeating-linear-gradient(92deg, rgba(160, 110, 50, 0.10) 0 2px, transparent 2px 9px, rgba(120, 80, 30, 0.07) 9px 10px, transparent 10px 23px),
+    linear-gradient(180deg, #f1d9ab 0%, #e6c48c 45%, #ecd09f 70%, #dfb97e 100%);
+  box-shadow: inset 0 0 0 2px #5d3a17, inset 0 0 18px rgba(90, 55, 20, 0.35), 0 4px 12px rgba(0,0,0,0.45); }
+.tv-pt.light .tv-tri { background: linear-gradient(#7b4a26, #5a3216); }
+.tv-pt.dark .tv-tri { background: linear-gradient(#c0563a, #8e3420); }
+.tv-bar { background: linear-gradient(90deg, #5d3a17, #8a5a2b 50%, #5d3a17); }
+.tv-tray { background: rgba(93, 58, 23, 0.28); border-color: #8a5a2b; }
+.tv-pt.drop-over .tv-tri { background: linear-gradient(#e8ffe9, #66bb6a) !important; animation: none; }
+.tv-tray.drop-over { background: rgba(102, 187, 106, 0.6); }
+.tv-pt, .tv-bar { touch-action: none; }
+.tv-chk.lifted { opacity: 0.25; }
+.tv-ghost { position: fixed; z-index: 60; transform: translate(-50%, -60%); pointer-events: none; box-shadow: 0 8px 16px rgba(0,0,0,0.45) !important; }
+.tv-ghost.ok { box-shadow: 0 0 0 4px #66bb6a, 0 8px 16px rgba(0,0,0,0.45) !important; }
+/* Çıkış en sağda */
+.tavla-game .ct-top .ct-leave { margin-left: auto; }
+/* Ana menüdeki Tavla düğmesi de akçaağaç */
+.hub button.tavla-hub { background:
+    repeating-linear-gradient(92deg, rgba(160, 110, 50, 0.12) 0 2px, transparent 2px 10px),
+    linear-gradient(#f3dcae, #e2bd82 55%, #cfa466) !important;
+  color: #4a2c10 !important; text-shadow: 0 1px 0 rgba(255,255,255,0.45) !important; border-color: #8a5a2b !important; }
+.tavla-game { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.hub .hub-wordnum-row .wordnum-hub.tavla-hub { font-weight: 700 !important; color: #3e2410 !important; }

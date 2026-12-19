@@ -758,25 +758,36 @@ for (const tb of TABLES) {
     {
       const q = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
       check("Tavla düğmesi Pişti'nin yanında; Kelimelerin Kök Değeri sol sütunda tek şerit", (await q.locator(".hub-wordnum-split .tavla-hub").count()) === 1 && (await q.locator(".hub-leaders .leader-wordnum").count()) === 1);
+      check("Tavla düğmesi akçaağaç renginde (açık ahşap)", await q.evaluate(() => /241, 217, 171|243, 220, 174/.test(getComputedStyle(document.querySelector(".tavla-hub")).backgroundImage)));
       await q.evaluate(() => { localStorage.setItem("wordokey.botThinkMs", "60"); localStorage.setItem("wordokey.tavlaIntroHide", '"1"'); });
       await q.locator(".tavla-hub").tap(); await W(q, 400);
       await q.locator(".sosyete-sit").first().tap(); await W(q, 400);
       const bal0 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
       await q.locator(".lobby-info button.primary").first().tap(); await W(q, 900);
       const bal1 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
+      check("Tavla: tahta akçaağaç, çıkış düğmesi en sağda", await q.evaluate(() => { const b = getComputedStyle(document.querySelector(".tv-board")).backgroundImage; const x = document.querySelector(".tavla-game .ct-leave").getBoundingClientRect(); return /241, 217, 171/.test(b) && x.right > innerWidth - 60; }));
       check("Tavla masası: 24 hane, 30 pul; girişte 25 çip düşer", (await q.locator(".tv-pt").count()) === 24 && (await q.locator(".tv-pt .tv-chk").count()) === 30 && bal0 - bal1 === 25, `${bal0} → ${bal1}`);
       let moved = false;
       for (let k = 0; k < 30 && !moved; k++) {
         if (await q.locator(".tv-roll").count()) { await q.locator(".tv-roll").tap({ force: true }); await W(q, 300); continue; }
         const src = q.locator(".tv-pt:has(.tv-chk.can)");
         if (await src.count()) {
-          await src.first().tap(); await W(q, 150);
+          // Pulu parmakla tutup yeşil haneye sürükle
+          const sb = await src.first().boundingBox();
+          const sx = sb.x + sb.width / 2, sy = sb.y + sb.height / 2;
+          await q.mouse.move(sx, sy); await q.mouse.down(); await q.mouse.move(sx + 10, sy + 6, { steps: 3 }); await W(q, 100);
           const tg = q.locator(".tv-pt.target, .tv-tray.target");
-          if (await tg.count()) { await tg.first().tap(); await W(q, 200); moved = (await q.locator(".tv-undo:not([disabled])").count()) > 0; continue; }
+          if (await tg.count()) {
+            const tb = await tg.first().boundingBox();
+            await q.mouse.move(tb.x + tb.width / 2, tb.y + tb.height / 2, { steps: 8 }); await W(q, 80);
+            await q.mouse.up(); await W(q, 250);
+            moved = (await q.locator(".tv-undo:not([disabled])").count()) > 0; continue;
+          }
+          await q.mouse.up();
         }
         await W(q, 400);
       }
-      check("Tavla: pula dokununca yeşil haneler yanar, pul oynanır (Geri al açılır)", moved);
+      check("Tavla: pul parmakla tutulunca yeşil haneler yanar, yeşil haneye sürüklenip bırakılınca oynanır (Geri al açılır)", moved);
       const st0 = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
       await q.evaluate(() => { const s = JSON.parse(localStorage.getItem("wordokey.tavla")); s.state.phase = "over"; s.state.winner = 0; s.state.off = [15, 3]; localStorage.setItem("wordokey.tavla", JSON.stringify(s)); });
       await q.reload(); await W(q, 1500);
