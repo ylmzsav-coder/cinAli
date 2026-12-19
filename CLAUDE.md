@@ -62,7 +62,9 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
 3. (Claude) Davet ödülünü sunucuya taşı: davet eden her arkadaş için yalnızca bir kez, arkadaş gerçekten oyuna
    girince 380 çip alsın (şimdi paylaşınca günde bir kez alıyor). Dikkat: Firebase açılınca cihazdaki davet ödülleri
    tamamen kapanır (`inviteRewardsOn = !CLOUD`, `src/invite.ts`); sunucu sürümü yazılmadan davet ödülü verilmez.
-4. (Claude) Tavla, Okey ve 101 Okey'i çevrimiçi yap (şimdilik cihazda bilgisayara karşı).
+4. (Claude) Bütün oyunlar çevrimiçi olacak (kullanıcının kararı, Aralık 2026). Şimdilik yalnızca cihazda
+   bilgisayara karşı oynananlar (Tavla, Okey, 101 Okey) başta olmak üzere her oyunu sunucuya bağla; hangilerinin
+   eksik olduğunu kodda denetle.
 5. (Claude) Sunucu testlerini (`npm run test:server`) ve çevrimiçi E2E testlerini çalıştır, çıkan hataları düzelt.
 
 ## Cin Ali Ders Defteri
