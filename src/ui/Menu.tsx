@@ -373,9 +373,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           <div className="toggles hub-toggles">
             {/* Çevrimiçi oyuncu: İzle kazan'ın sağında, ses düğmelerinin solunda */}
             <OnlineCount />
-            {/* Mağaza ve Kurallar: ses düğmelerinin solunda, bütün ekranlarda yalnızca simge */}
-            <button type="button" className="top-pill shop-top" onClick={onShop} aria-label={t("shop")}><CartIcon /></button>
-            <button type="button" className="top-pill rules-top" onClick={onRules} aria-label={t("rules")}><span className="rules-ico">📖</span><span className="rules-script" aria-hidden>{t("rules")}</span></button>
+            {/* Mağaza ve Kurallar: ses düğmelerinin solunda; yönetici paneli profile taşınınca büyüdü, simge + yazı */}
+            <button type="button" className="top-pill shop-top" onClick={onShop} aria-label={t("shop")}><CartIcon /><span className="top-pill-label">{t("shop")}</span></button>
+            <button type="button" className="top-pill rules-top" onClick={onRules} aria-label={t("rules")}><span className="rules-ico">📖</span><span className="top-pill-label">{t("rules")}</span></button>
             {([
               ["music", "🎵", "🎵"],
               ["sound", "🔊", "🔇"],

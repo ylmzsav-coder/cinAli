@@ -3753,3 +3753,10 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
   .hub .hub-right .ciftetelli-hub { flex-wrap: nowrap !important; flex-direction: column !important; justify-content: center !important; }
 }
 .profile-legal { justify-content: center; margin: 4px 0 2px; }
+/* Mağaza ve Kurallar üstte büyük: simge + kalın yazı */
+.hub-right > .hub-toggles .top-pill.shop-top, .hub-right > .hub-toggles .top-pill.rules-top {
+  flex-direction: row !important; gap: 6px !important; height: 40px; padding: 0 16px !important; font-size: 1.15rem !important; }
+.hub-right > .hub-toggles .top-pill svg { width: 1.3em; height: 1.3em; }
+.hub-right > .hub-toggles .top-pill .top-pill-label { font-weight: 800; color: #3b2500; font-size: 0.95em; white-space: nowrap; }
+.hub-right > .hub-toggles .rules-top .rules-ico { font-size: 1.1em; }
+@media (max-height: 370px) { .hub-right > .hub-toggles .top-pill.shop-top, .hub-right > .hub-toggles .top-pill.rules-top { height: 32px; font-size: 0.95rem !important; padding: 0 10px !important; } }
