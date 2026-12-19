@@ -491,7 +491,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <button type="button" className="big duel-hub caylak-hub okey101-hub" onClick={() => onNumOkey?.("101")}>
                 <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
                 <span className="w101-name"><NumOkeyIcon mode="101" /></span>
-                <span className="w101-table">{t("ok101Title")}</span>
+                <span className="w101-table">{t("okTitle")}</span>
                 <span className="caylak-sub">{t("entry")} <Chips amount={NUM_OKEY_STAKES[0].entry} /> – <Chips amount={NUM_OKEY_STAKES[NUM_OKEY_STAKES.length - 1].entry} /></span>
               </button>
           </div>
