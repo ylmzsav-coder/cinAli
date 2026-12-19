@@ -51,7 +51,7 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
                 <td>2</td>
                 <td><Chips amount={x.entry} /></td>
                 <td><Chips amount={x.prize} /></td>
-                <td>{t("feeSec", { n: MATCH_TURN_SECONDS })}</td>
+                <td>–</td>{/* Tavla'da hamle süresi yok */}
                 <td>–</td>
               </tr>
             ))}
