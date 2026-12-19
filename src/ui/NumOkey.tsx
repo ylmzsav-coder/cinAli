@@ -59,6 +59,41 @@ export function NumTile({ tile, okey, small = false, className = "", style, onPo
 }
 
 /** Ana menü simgesi: iki rakamlı taş. */
+/** Ana menü Okey ve 101 Okey düğmeleri: akçaağaç ıstakada bitmiş el (kullanıcının isteği). Renk sırası COLORS gibi. */
+type RackRows = ([number, number] | null)[][];
+const RACK_OKEY: RackRows = [
+  [[1, 2], [2, 2], [3, 2], null, [5, 1], [5, 3], [5, 0]],
+  [[9, 3], [10, 3], [11, 3], [12, 3], null, [8, 2], [8, 1], [8, 3], [8, 0]],
+];
+const RACK_101: RackRows = [
+  [[7, 0], [8, 0], [9, 0], [10, 0], null, [11, 2], [11, 1], [11, 3]],
+  [[12, 2], [12, 1], [12, 3], [12, 0], null, [4, 1], [5, 1], [6, 1]],
+];
+export function OkeyRackIcon({ mode = "okey" }: { mode?: Mode }) {
+  const rows = mode === "okey" ? RACK_OKEY : RACK_101;
+  const W = 16, H = 21, G = 1.5;
+  return (
+    <svg className="okey-rack-ico" viewBox="0 0 170 66" aria-hidden>
+      <defs>
+        <linearGradient id="okRackMaple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f3dcae" /><stop offset="0.55" stopColor="#e2bd82" /><stop offset="1" stopColor="#cfa466" /></linearGradient>
+      </defs>
+      <rect x="1" y="2" width="168" height="63" rx="5" fill="url(#okRackMaple)" stroke="#8a5a2b" strokeWidth="1.5" />
+      <rect x="2" y="30" width="166" height="5" rx="2" fill="#c08a4e" />
+      <rect x="2" y="59" width="166" height="5" rx="2" fill="#c08a4e" />
+      {rows.map((row, r) => {
+        const w = row.length * (W + G) - G, x0 = (170 - w) / 2;
+        return row.map((tl, i) => tl && (
+          <g key={`${r}-${i}`} transform={`translate(${x0 + i * (W + G)} ${8 + r * 30})`}>
+            <rect width={W} height={H} rx="2.5" fill="#fffaf0" stroke="#b89f6a" strokeWidth="1" />
+            <text x={W / 2} y="13.5" textAnchor="middle" fontSize={tl[0] > 9 ? 10 : 12} fontWeight="900" fill={COLORS[tl[1]]}>{tl[0]}</text>
+            <circle cx={W / 2} cy="17.3" r="1.5" fill={COLORS[tl[1]]} />
+          </g>
+        ));
+      })}
+    </svg>
+  );
+}
+
 export function NumOkeyIcon({ mode }: { mode: Mode }) {
   return (
     <span className="numokey-ico" aria-hidden>

@@ -1,6 +1,6 @@
 import { BACK_EVENT } from "../backButton";
 import { DUEL_STAKES, DUEL2_STAKES } from "../economy/config";
-import { NumOkeyIcon } from "./NumOkey";
+import { OkeyRackIcon } from "./NumOkey";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -484,13 +484,13 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub numokey-hub" onClick={() => onNumOkey?.("okey")}>
                 <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
-                <span className="w101-name"><NumOkeyIcon mode="okey" /></span>
+                <span className="w101-name"><OkeyRackIcon /></span>
                 <span className="w101-table">{t("okTitle")}</span>
               </button>
               <button type="button" className="big duel-hub caylak-hub okey101-hub" onClick={() => onNumOkey?.("101")}>
                 <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
-                <span className="w101-name"><NumOkeyIcon mode="101" /></span>
-                <span className="w101-table">{t("okTitle")}</span>
+                <span className="w101-name"><OkeyRackIcon mode="101" /></span>
+                <span className="w101-table">101</span>
               </button>
           </div>
           {/* Uzay ve Çiftetelli: 💬 yok, 🎤 sol altta (Okey ve Fifty Cent gibi; kullanıcının isteği) */}
