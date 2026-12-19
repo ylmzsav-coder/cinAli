@@ -367,7 +367,12 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
         <span className="ct-title"><NumOkeyIcon mode={mode} /> <span className="ct-title-text">{title}</span>
           <span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>
         {/* Karşıdaki oyuncu üst çubukta ortada; sohbet ve mikrofon sağda, çıkışın yanında */}
-        <span className="ok-top-seat">{seatBox(2, "top")}</span>
+        <span className="ok-top-seat">
+          {/* Seri diz ve Çift diz üst çubukta, karşıdaki oyuncunun iki yanında (kullanıcının isteği) */}
+          <button type="button" className="ok-sort" onClick={() => arrange("runs")}>{t("okSortRuns")}</button>
+          {seatBox(2, "top")}
+          <button type="button" className="ok-sort" onClick={() => arrange("pairs")}>{t("okSortPairs")}</button>
+        </span>
         <span className="ok-chat"><MatchChat room="okey" voice={voice} names={st.players.map((p) => p.name)} sound={sound} onNote={setMsg} /></span>
         <button type="button" className="ct-leave exit-square" onClick={() => (over ? exit() : setLeaveAsk(true))} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
       </div>
@@ -397,7 +402,16 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
               </div>
             )}
           </div>
-          <p className="ct-hint ok-hint">{hint}</p>
+          <div className="ok-hint-row">
+            <p className="ct-hint ok-hint">{hint}</p>
+          <div className="ok-actions">
+            {mode === "101" && myTurn && st.step === "discard" && !me.opened && (
+              <button type="button" className="primary ok-open" disabled={!bm || bm.points < 101} onClick={() => act((s) => open(s, bestMelds(s.players[ME].hand, s.okey).melds))}>{t("okOpen")} {bm?.points ?? 0}</button>
+            )}
+            {mode === "101" && myTurn && st.step === "discard" && me.opened && <button type="button" className="primary ok-lay" onClick={() => act(layAll)}>{t("okLay")}</button>}
+            {mode === "101" && myTurn && st.step === "discard" && !me.opened && pairCount >= 5 && <button type="button" className="ok-open-pairs" onClick={() => act((s) => { const ps = pairsOf(s.players[ME].hand, s.okey).filter((p) => p.length === 2); return open(s, ps.slice(0, Math.min(ps.length, Math.floor((s.players[ME].hand.length - 1) / 2))), true); })}>{t("okOpenPairs")}</button>}
+            </div>
+          </div>
         </div>
         <div className="ok-side right">
           {seatBox(1, "right")}
@@ -430,15 +444,6 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
             );
           })}
         </section>
-        <div className="rack-actions ok-tools">
-          {mode === "101" && myTurn && st.step === "discard" && !me.opened && (
-            <button type="button" className="primary ok-open" disabled={!bm || bm.points < 101} onClick={() => act((s) => open(s, bestMelds(s.players[ME].hand, s.okey).melds))}>{t("okOpen")} {bm?.points ?? 0}</button>
-          )}
-          {mode === "101" && myTurn && st.step === "discard" && me.opened && <button type="button" className="primary ok-lay" onClick={() => act(layAll)}>{t("okLay")}</button>}
-          <button type="button" onClick={() => arrange("runs")}>{t("okSortRuns")}</button>
-          <button type="button" onClick={() => arrange("pairs")}>{t("okSortPairs")}</button>
-          {mode === "101" && myTurn && st.step === "discard" && !me.opened && pairCount >= 5 && <button type="button" className="ok-open-pairs" onClick={() => act((s) => { const ps = pairsOf(s.players[ME].hand, s.okey).filter((p) => p.length === 2); return open(s, ps.slice(0, Math.min(ps.length, Math.floor((s.players[ME].hand.length - 1) / 2))), true); })}>{t("okOpenPairs")}</button>}
-        </div>
       </div>
 
       {msg && <div className="ct-msg" role="status" onClick={() => setMsg(null)}>{msg}</div>}

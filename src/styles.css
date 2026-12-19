@@ -3726,3 +3726,13 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .ok-side-row .ok-indicator small { max-width: 4.5em; }
 .ok-side-row .ok-discard-zone { width: calc(var(--slot-w) * 1.05); height: calc(var(--slot-w) * 1.4); max-height: none; display: flex; align-items: center; justify-content: center; }
 .ok-side-row .ok-pick { align-self: stretch; max-height: calc(var(--slot-w) * 1.5); }
+/* Okey / 101: Seri diz ve Çift diz üst çubukta karşıdaki oyuncunun iki yanında; ıstaka boydan boya */
+.numokey-game .ok-top-seat { display: flex; align-items: center; gap: 8px; }
+.numokey-game .ok-sort { padding: 5px 10px; font-size: 0.8rem; font-weight: 800; white-space: nowrap; border-radius: 10px; }
+.numokey-game { --actions-w: 0px; }
+.numokey-game .rack-row { width: 100%; }
+.numokey-game .okey-rack { --rs: min(calc((100vw - 40px) / 13), calc(100dvh * 0.15)); grid-template-columns: repeat(13, minmax(0, 1fr)); width: 100%; }
+.numokey-game .ok-hint-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex: none; }
+.numokey-game .ok-actions { display: flex; gap: 6px; }
+.numokey-game .ok-actions:empty { display: none; }
+.numokey-game .ok-actions button { padding: 4px 10px; font-size: 0.8rem; }
