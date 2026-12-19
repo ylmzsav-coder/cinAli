@@ -85,6 +85,9 @@ jobs:
           npx vite preview --host 127.0.0.1 --port 4173 --strictPort &
           for i in $(seq 1 60); do curl -sf http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
           node tests/e2e/run.cjs
+      - name: Yeni sürüm telefona gelir mi (davet linkiyle açılış, eski sürümde kalan telefon)
+        if: matrix.part == 'A'
+        run: node tests/e2e/sw-update.cjs
 
   cevrimici:
     name: Çevrimiçi oyun (iki gerçek tarayıcı + sunucu) ${{ matrix.part }}

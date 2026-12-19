@@ -58,6 +58,17 @@ if (Capacitor.isNativePlatform()) {
       },
     });
     document.addEventListener("visibilitychange", tryUpdate);
+    // Yeni servis worker devreye girince (skipWaiting) sayfa yeni sürümle yenilenir; oyunun ortasında değil,
+    // menüde / açılışta / arka plandayken. İlk kurulumda (önceden servis worker yokken) yenilenmez.
+    const hadController = !!navigator.serviceWorker?.controller;
+    navigator.serviceWorker?.addEventListener("controllerchange", () => {
+      if (!hadController) return;
+      const go = () => { if (idle()) { location.reload(); return true; } return false; };
+      if (!go()) {
+        const id = setInterval(() => { if (go()) clearInterval(id); }, 10_000);
+        document.addEventListener("visibilitychange", () => go());
+      }
+    });
   });
 }
 

@@ -40,6 +40,10 @@ export default defineConfig({
       injectRegister: null,
       includeAssets: ["icon.svg"],
       workbox: {
+        // Yeni sürüm beklemeden devreye girer (kullanıcının isteği, Aralık 2026): eski sayfa kodu güncellemeyi
+        // tetiklemese bile (çok eski sürümde kalan telefonlar, davet linkiyle açılış) bir sonraki açılışta yeni sürüm gelir.
+        skipWaiting: true,
+        clientsClaim: true,
         // Sözlükler önceden indirilmez; yalnızca seçilen dilinki ilk kullanımda önbelleğe alınır.
         globPatterns: ["**/*.{js,css,html,svg,png,m4a,webp}"],
         // Resim denetimi modeli (~5 MB) önceden indirilmez: yalnızca profil resmi seçilince yüklenir
