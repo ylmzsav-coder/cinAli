@@ -304,7 +304,7 @@ const tr = {
   refNoReward: "Davet linkini arkadaşlarına gönder, birlikte oynayın.",
   refShare: "Paylaş",
   refCopy: "Linki kopyala",
-  refShareText: "Word Uzay Okey'de harflerle okey oynuyorum, sen de gel! Bu davet linkiyle girersen {chips} çip hediye: {link}",
+  refShareText: "Word Uzay Okey'de ücretsiz sohbet ve 7 farklı oyun: Pişti, Tavla, Okey, 101 hepsi bir arada. Sen de gel! Bu davet linkiyle girersen {chips} çip hediye: {link}",
   refRewardToast: "Davetin için teşekkürler! +{n} çip kumbarana eklendi.",
   refCopied: "Davet yazısı ve linki kopyalandı.",
   refThanks: "Davetin için teşekkürler!",

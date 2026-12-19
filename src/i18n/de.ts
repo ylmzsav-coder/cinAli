@@ -303,7 +303,7 @@ const de: Messages = {
   refNoReward: "Schick deinen Einladungslink an Freunde und spielt zusammen.",
   refShare: "Teilen",
   refCopy: "Link kopieren",
-  refShareText: "Ich spiele Rommé mit Buchstaben in Word Uzay Okey, mach mit! Mit diesem Einladungslink gibt es {chips} Chips geschenkt: {link}",
+  refShareText: "Kostenloser Chat und 7 verschiedene Spiele in Word Uzay Okey: Pişti, Backgammon, Okey und 101 alles an einem Ort. Mach mit! Mit diesem Einladungslink gibt es {chips} Chips geschenkt: {link}",
   refRewardToast: "Danke für die Einladung! +{n} Chips in deiner Spardose.",
   refCopied: "Einladungstext und Link kopiert.",
   refThanks: "Danke für die Einladung!",
