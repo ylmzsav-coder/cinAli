@@ -452,13 +452,13 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <WCorner /><WBadge n={1} />
               <span className="cayhane-top"><TeapotIcon /> {t("playCaylak")}</span>
               <span className="tier-rate rookie-tag"><span aria-hidden>🪖</span> {t("cayhaneRookie")}</span>
-              <span className="caylak-sub">{t("entry")} <Chips amount={tableById("caylak25")!.entry} /> – <Chips amount={tableById("caylak")!.entry} /></span>
+              <span className="caylak-sub">{t("entry")} <Chips amount={tableById("caylak25")!.entry} /> – <Chips amount={tableById("caylak50")!.entry} /></span>
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub carli-hub`} onClick={() => setCarliOpen(true)}>
               <WCorner /><WBadge n={2} />
               <span className="carli-top"><DiceIcon /> {t("playCarli")}</span>
               <span className="tier-rate">{t("rateTag", { n: tableById("carli")!.minRate ?? 31 })}</span>
-              <span className="caylak-sub">{t("entry")} <Chips amount={tableById("carli")!.entry} /> – <Chips amount={tableById("carli3")!.entry} /></span>
+              <span className="caylak-sub">{t("entry")} <Chips amount={tableById("carli")!.entry} /> – <Chips amount={tableById("carli2")!.entry} /></span>
             </button>
           </div>
           <div className="hub-row">

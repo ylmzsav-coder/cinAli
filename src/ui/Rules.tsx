@@ -1,5 +1,5 @@
 import { MATCH_TURN_SECONDS, NUM_OKEY_STAKES, TAVLA_STAKES, TAVLA_TURN_SECONDS, matchStakes } from "../economy/config";
-import { MATCH_SEATS, SOSYETE_OPEN_NEED, TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
+import { MATCH_SEATS, RETIRED_TABLES, SOSYETE_OPEN_NEED, TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
 import { gameLang } from "../game/lang";
 import { t } from "../i18n";
 import { COPYRIGHT_YEAR } from "./Menu";
@@ -21,7 +21,7 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
             <tr><th>{t("feeTable")}</th><th>{t("feePlayers")}</th><th>{t("feeEntry")}</th><th>{t("feeWinner")}</th><th>{t("feeTurn")}</th><th>{t("feeMinWord")}</th></tr>
           </thead>
           <tbody>
-            {TABLES.map((tb) => {
+            {TABLES.filter((tb) => !RETIRED_TABLES.has(tb.id)).map((tb) => {
               const group = tb.id.startsWith("caylak") ? t("table_caylak") : tb.id.startsWith("carli") ? t("playCarli") : tb.id.startsWith("usta") ? t("table_usta") : t("ozelShort");
               return (
                 <tr key={tb.id}>

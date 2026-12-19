@@ -142,7 +142,7 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
   // Aynı lobi Sosyete (3 masa, sohbetli), Çarli (3 masa) ve Çayhane (3 masa) için kullanılır
   const cayhane = room === "cayhane";
   const carli = room === "carli" || cayhane; // Çarli ve Çayhane: sesli sohbet yok (Çarli'de yazılı sohbet var)
-  const ids = cayhane ? (["caylak25", "caylak50", "caylak"] as const) : room === "carli" ? (["carli", "carli2", "carli3"] as const) : (["usta", "usta2", "usta5"] as const);
+  const ids = cayhane ? (["caylak25", "caylak50"] as const) : room === "carli" ? (["carli", "carli2"] as const) : (["usta", "usta2", "usta5"] as const);
   const [id, setId] = useState<string>(ids[0]);
   const tb = tableById(id)!;
   // Giriş şartı: başarı oranı en az %76 (altındaki oyuncu bu masada oynayamaz)

@@ -150,6 +150,11 @@ export function idleRefundDenied(manual: number, auto: number): boolean {
 export const HOUSE_CUT = 0.1;
 export const PLAYERS_PER_TABLE = 4;
 
+/**
+ * Kaldırılan masalar (kullanıcının kararı, Aralık 2026): her odada en yüksek girişli masa kalktı, odalar 2 masalı.
+ * Tanımları duruyor (kayıtlı oyunlar ve sunucu için); lobide, menüde ve kurallar tablosunda gösterilmez.
+ */
+export const RETIRED_TABLES: ReadonlySet<string> = new Set(["caylak", "carli3", "caylakozel", "carliozel3"]);
 /** Oynanabilen masalar: Çaylak 100 → 300, Usta 500 → 1.500. */
 export const TABLES: TableConfig[] = [
   // Çayhane: dört kişilik, şart yok, iki harfli kelime geçerli (25 → 100, 50 → 200, 100 → 400)
