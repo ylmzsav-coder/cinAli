@@ -353,19 +353,23 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
           </div>
         )}
         {/* Sol altta Mağaza (Akış ana ekranda: Akış ve Ana akış düğmeleri); oyun içinde mağaza açılmaz, düğme gösterilmez */}
-        {/* "Takip ettiklerim" düğmesi kaldırıldı (kullanıcının isteği, Aralık 2026) */}
-        <div className={`profile-actions ${["two", "three", "four"][(onShop ? 1 : 0) + (settings && onSettings ? 1 : 0)]}`}>
+        {/* Alt düğmeler (kullanıcının isteği, Aralık 2026): solda en başta Profil (özet), adlar değişmez; açık olan sarı.
+            "Takip ettiklerim" düğmesi kaldırıldı. */}
+        <div className={`profile-actions ${["three", "four", "five"][(onShop ? 1 : 0) + (settings && onSettings ? 1 : 0)]}`}>
+          <button type="button" className={`profile-summary-btn${tab === "summary" ? " primary" : ""}`} onClick={() => setTab("summary")}>
+            👤 {t("profileChip")}
+          </button>
           {onShop && <button type="button" className="profile-shop-btn" onClick={() => { onClose(); onShop(); }}><CartIcon /> {t("shop")}</button>}
           {settings && onSettings && (
-            <button type="button" className={tab === "settings" ? "primary" : ""} onClick={() => setTab(tab === "settings" ? "summary" : "settings")}>
-              ⚙️ {tab === "settings" ? t("summary") : t("settingsTitle")}
+            <button type="button" className={`profile-settings-btn${tab === "settings" ? " primary" : ""}`} onClick={() => setTab("settings")}>
+              ⚙️ {t("settingsTitle")}
             </button>
           )}
-          <button type="button" className={tab === "gifts" ? "primary" : ""} onClick={() => setTab(tab === "gifts" ? "summary" : "gifts")}>
-            🎁 {tab === "gifts" ? t("summary") : t("myGifts")}
+          <button type="button" className={tab === "gifts" ? "primary" : ""} onClick={() => setTab("gifts")}>
+            🎁 {t("myGifts")}
           </button>
-          <button type="button" className={tab === "detail" ? "" : "primary"} onClick={() => setTab(tab === "detail" ? "summary" : "detail")}>
-            📈 {tab === "detail" ? t("summary") : t("statistics")}
+          <button type="button" className={tab === "detail" ? "primary" : ""} onClick={() => setTab("detail")}>
+            📈 {t("statistics")}
           </button>
         </div>
       </div>

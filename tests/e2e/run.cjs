@@ -396,7 +396,7 @@ for (const tb of TABLES) {
       try {
         for (const [sel, name] of [[".profile-chip", "profil"], [".shop-top", "mağaza"]]) {
           await p.locator(sel).tap(); await W(p, 300);
-          if (name === "profil") { await p.locator(".profile-actions button").nth(1).tap(); await W(p, 200); await p.locator(".profile-close").tap(); }
+          if (name === "profil") { await p.locator(".profile-actions .profile-settings-btn").tap(); await W(p, 200); await p.locator(".profile-close").tap(); }
           else await p.locator(".page .link").first().tap();
           await W(p, 300);
         }
@@ -443,10 +443,10 @@ for (const tb of TABLES) {
       check("sahip modu: 7 dokunuş açar (Yönetici paneli profilde); kapatmak onay ister, Vazgeç'te açık kalır", on1 && stay && off, JSON.stringify({ on1, stay, off }));
       await q.context().close();
     }
-    await p.locator(".profile-actions button").nth(1).tap(); await W(p, 200);
+    await p.locator(".profile-actions .profile-settings-btn").tap(); await W(p, 200);
     await p.locator(".settings-list .switch").nth(2).tap(); await W(p, 200);
     check("ayar anahtarı kaydedilir (oyun sesleri); bildirimler var, sohbet anahtarları yok", (await p.locator(".settings-list .switch").count()) === 4 && JSON.parse(await p.evaluate(() => localStorage.getItem("cinali.settings"))).sound === true);
-    check("profil kartının sol altında Mağaza", (await p.locator(".profile-actions .profile-shop-btn").count()) === 1);
+    check("profil kartının altında Profil (solda ilk) ve Mağaza", (await p.locator(".profile-actions button").first().getAttribute("class")).includes("profile-summary-btn") && (await p.locator(".profile-actions .profile-shop-btn").count()) === 1);
     await p.locator(".profile-close").tap(); await W(p, 300);
     // Akış: ana ekranda yan yana Akış (Paylaşımlarım) ve Ana akış; yazı paylaşılır, küfürlü yazı paylaşılmaz, yorum yapılır
     await p.locator(".leader-feed-mine").tap(); await W(p, 300);
