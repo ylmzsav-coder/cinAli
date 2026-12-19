@@ -7,6 +7,7 @@
  * Oyun bitmeden masadan çıkan yenilmiş sayılır. Taşlar ve masa oyunun özgün çizimidir.
  */
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { dealStyle, useDealAnimation } from "./deal";
 import { BACK_EVENT } from "../backButton";
 import {
   VERSION, autoTurn, bestMelds, botStep, canTakeDiscard, discard, drawDeck, drawDiscard, isWild, layAll, newGame, open, pairsOf, takeable,
@@ -196,6 +197,9 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
   const secondsLeft = deadline === null ? null : Math.max(0, Math.ceil((deadline - now) / 1000));
   const timeFrac = deadline === null ? null : Math.min(1, Math.max(0, (deadline - now) / (MATCH_TURN_SECONDS * 1000)));
   const tc = timeFrac === null ? undefined : timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)";
+  // Yeni elin başında ıstaka boş görünür, taşlar sırayla ıstakaya iner (Word Okey'deki dağıtım animasyonu)
+  const freshHand = !!st && st.phase === "play" && st.turns < 4 && !st.players[ME].discards.length;
+  const dealing = useDealAnimation(freshHand ? `numokey:${mode}:${st!.seed}` : null, st?.players[ME].hand.length ?? 0, sound);
 
   const err = (e: unknown) => {
     const code = (e as Error).message;
@@ -365,14 +369,14 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
 
       {/* Istaka: Word Okey masalarındaki gibi 2 raf × 13 = 26 yuva, aynı yuva ve taş ölçüsü */}
       <div className="rack-row ok-rack-row">
-        <section className={`rack okey-rack ${myTurn ? "my-turn" : ""} ${timeFrac !== null ? "timed" : ""}`} aria-label={t("rackAria")}
+        <section className={`rack okey-rack ${myTurn ? "my-turn" : ""} ${timeFrac !== null ? "timed" : ""} ${dealing ? "dealing" : ""}`} aria-label={t("rackAria")}
           style={tc ? ({ "--p": `${((timeFrac ?? 0) * 100).toFixed(1)}%`, "--tc": tc } as CSSProperties) : undefined}>
           {secondsLeft !== null && <span className={`timer-badge ok-timer ${secondsLeft <= 10 ? "urgent" : ""}`} style={{ background: tc }} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {shortLeft(secondsLeft)}</span>}
           {slots.map((id, i) => {
             const tile = id !== null ? byId.get(id) : undefined;
             return (
               <div key={i} className={`rack-slot ${drag?.over === `slot:${i}` ? "over" : ""}`} data-drop={`slot:${i}`} onClick={() => tapSlot(i)}>
-                {tile && <span className={`rack-tile ${drag?.id === tile.id ? "ghosted" : ""}`}>
+                {tile && <span className={`rack-tile ${drag?.id === tile.id ? "ghosted" : ""}`} style={dealing ? dealStyle(slots.slice(0, i).filter((x) => x !== null && byId.has(x)).length) : undefined}>
                   <NumTile tile={tile} okey={st.okey} className={sel === tile.id ? "picked" : ""}
                     onPointerDown={(e) => startDrag(e, tile.id)} onClick={() => tapTile(tile.id)} /></span>}
               </div>
