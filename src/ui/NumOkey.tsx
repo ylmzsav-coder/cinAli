@@ -25,6 +25,7 @@ import { Chips } from "./Chips";
 import { KumbaraIcon } from "./Kumbara";
 import { ExitIcon } from "./ExitIcon";
 import { MatchChat } from "./MatchChat";
+import type { VoiceControl } from "../online/voice";
 import { WinKumbara } from "./WinKumbara";
 import { LobbyRulesLink } from "./LobbyRules";
 import { SitFriendChoices, TableLobby } from "./Lobby";
@@ -90,7 +91,7 @@ function layout(groups: Tile[][], rest: Tile[]): (number | null)[] {
 }
 const sortRest = (ts: Tile[]) => ts.slice().sort((a, b) => (a.fake ? 9 : a.c) - (b.fake ? 9 : b.c) || a.n - b.n);
 
-export function NumOkey({ mode, settings, onBack, onShop }: { mode: Mode; settings: Settings; onBack: () => void; onShop: () => void }) {
+export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mode: Mode; settings: Settings; onBack: () => void; onShop: () => void; /** Oyun isteğinden: "Arkadaşla oyna" bekleme masasıyla açılır */ friend?: boolean }) {
   const SAVE_KEY = mode === "okey" ? "wordokey.numokey" : "wordokey.okey101";
   const INTRO_KEY = `${SAVE_KEY}IntroHide`;
   const STAT = mode === "okey" ? "okeyn" : "okey101";
@@ -111,11 +112,14 @@ export function NumOkey({ mode, settings, onBack, onShop }: { mode: Mode; settin
   const [intro, setIntro] = useState(() => read<string>(INTRO_KEY) !== "1");
   const [introHide, setIntroHide] = useState(false);
   const [sitWait, setSitWait] = useState(false);
-  const [friendWait, setFriendWait] = useState(false);
+  const [friendWait, setFriendWait] = useState(friend);
   const [leaveAsk, setLeaveAsk] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [sel, setSel] = useState<number | null>(null);
   const name = settings.name || t("defaultName");
+  // Sesli sohbet: çevrimiçi masa gelene kadar cihazda mikrofon açılınca "bekleniyor" (bilgisayarlar konuşmaz)
+  const [voiceOn, setVoiceOn] = useState(false);
+  const voice: VoiceControl = { state: voiceOn ? "waiting" : "off", peerOn: false, error: null, toggle: () => setVoiceOn((v) => !v) };
   const sound = settings.sound !== false;
 
   const save = (s: Saved | null) => { setSaved(s); write(SAVE_KEY, s); };
@@ -316,7 +320,9 @@ export function NumOkey({ mode, settings, onBack, onShop }: { mode: Mode; settin
       <div className="ct-top seat-up pisti-top">
         <span className="ct-title"><NumOkeyIcon mode={mode} /> <span className="ct-title-text">{title}</span>
           <span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>
-        <span className="tv-chat"><MatchChat room="okey" names={st.players.map((p) => p.name)} sound={sound} onNote={setMsg} /></span>
+        {/* Karşıdaki oyuncu üst çubukta ortada; sohbet ve mikrofon sağda, çıkışın yanında */}
+        <span className="ok-top-seat">{seatBox(2, "top")}</span>
+        <span className="ok-chat"><MatchChat room="okey" voice={voice} names={st.players.map((p) => p.name)} sound={sound} onNote={setMsg} /></span>
         <button type="button" className="ct-leave exit-square" onClick={() => (over ? exit() : setLeaveAsk(true))} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
       </div>
 
@@ -329,7 +335,6 @@ export function NumOkey({ mode, settings, onBack, onShop }: { mode: Mode; settin
           </button>
         </div>
         <div className="ok-center">
-          {seatBox(2, "top")}
           <div className="ok-mid">
             <button type="button" className={`ok-deck ${myTurn && st.step === "draw" ? "can" : ""}`} onClick={doDrawDeck} disabled={!(myTurn && st.step === "draw")} aria-label={`${t("okDeck")} ${st.deck.length}`}>
               <span className="nt nt-back" /><b>{st.deck.length}</b>

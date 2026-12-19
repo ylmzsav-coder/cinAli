@@ -366,7 +366,12 @@ export function friendTableForRate(rate: number): TableConfig {
 }
 
 /** Profildeki arkadaş listesinden oyun isteği gönderilebilen oyunlar. */
-export const GAME_REQUEST_GAMES = ["okey", "w101", "uzay", "cifte", "pisti"] as const;
+export const GAME_REQUEST_GAMES = ["okey", "w101", "uzay", "cifte", "pisti", "tavla", "numokey", "okey101"] as const;
 export type GameRequestGame = (typeof GAME_REQUEST_GAMES)[number];
 /** Çevrimiçi masası olan oyunlar (diğerleri bilgisayara karşı oynanır; istek "yakında"). */
 export const ONLINE_GAMES: readonly GameRequestGame[] = ["okey", "w101", "uzay", "cifte", "pisti"];
+/**
+ * Son eklenen oyunlar (Tavla, Okey, 101 Okey; kullanıcının isteği Aralık 2026): istek listesinde seçilir,
+ * seçince o oyunun "Arkadaşla oyna" bekleme masası açılır (çevrimiçi masaları gelene kadar arkadaş gelmezse bilgisayar oturur).
+ */
+export const LOCAL_REQUEST_GAMES: readonly GameRequestGame[] = ["tavla", "numokey", "okey101"];

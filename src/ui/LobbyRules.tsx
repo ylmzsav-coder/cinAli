@@ -7,7 +7,7 @@ import { RULES } from "../game/engine";
 import { SOSYETE_OPEN_NEED, TOP_SCORER_BONUS_RATE } from "../economy/tables";
 import { gameLang, type LangCode } from "../game/lang";
 import { JOKER_COUNT, letterTileTotal, letterValue } from "../game/tiles";
-import { t } from "../i18n";
+import { t, type StringKey } from "../i18n";
 import { TABLE_ENTRY, TABLE_PRIZE, TABLE_TURN_SECONDS } from "../economy/config";
 
 /** Kural sayfasındaki örnek kelime (oyun dilinde). */
@@ -53,8 +53,18 @@ export function wordOkeyRules(): string[] {
   ];
 }
 
-/** Bütün kurallar (Kurallar sayfası): Word Okey + Word 101, Uzay ve Çiftetelli. */
-export const allRules = () => [...wordOkeyRules(), t("rule_duel"), t("rule_duel2"), t("rule_uzay"), t("rule_cifte")];
+/** Bütün kurallar (Kurallar sayfası). */
+/** Bir oyunun tanıtım metninden kural maddesi ("Oyun: …"; son satırdaki "İyi eğlenceler" atılır). */
+const introRule = (title: StringKey, text: StringKey) => `${t(title)}: ${t(text).split("\n").slice(0, -1).join(" ")}`;
+/**
+ * Kurallar sayfası: Word Okey, Uzay, Çiftetelli, Pişti, Tavla, Okey ve 101 Okey.
+ * Word 101 masaları ana menüden kaldırıldığı için (Aralık 2026) kuralları da listeden çıktı.
+ */
+export const allRules = () => [
+  ...wordOkeyRules(), t("rule_uzay"), t("rule_cifte"),
+  introRule("pistiTitle", "pistiIntroText"), introRule("tavlaTitle", "tavlaIntroText"),
+  introRule("okTitle", "okIntroText"), introRule("ok101Title", "ok101IntroText"),
+];
 
 /** Numaralı kural listesi; "Başlık: metin" maddelerinde başlık kalın. */
 export function RuleList({ items }: { items: string[] }) {

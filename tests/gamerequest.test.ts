@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { GAME_REQUEST_GAMES, ONLINE_GAMES, friendTableForRate, sameTier } from "../src/economy/tables";
+import { GAME_REQUEST_GAMES, LOCAL_REQUEST_GAMES, ONLINE_GAMES, friendTableForRate, sameTier } from "../src/economy/tables";
 
 // Profildeki arkadaş listesinden oyun isteği: yalnızca aynı seviyedeki (yüzdelik kategori) arkadaşa
 describe("oyun isteği", () => {
@@ -18,8 +18,9 @@ describe("oyun isteği", () => {
     expect(friendTableForRate(60).id).toBe("ozel2ozel");
     expect(friendTableForRate(90).id).toBe("ustaozel");
   });
-  it("5 oyun listelenir (Pişti dahil); çevrimiçi masası olanlar", () => {
-    expect(GAME_REQUEST_GAMES).toEqual(["okey", "w101", "uzay", "cifte", "pisti"]);
+  it("8 oyun listelenir (son eklenen Pişti, Tavla, Okey, 101 Okey dahil); çevrimiçi masası olanlar", () => {
+    expect(GAME_REQUEST_GAMES).toEqual(["okey", "w101", "uzay", "cifte", "pisti", "tavla", "numokey", "okey101"]);
+    expect(LOCAL_REQUEST_GAMES).toEqual(["tavla", "numokey", "okey101"]);
     expect(ONLINE_GAMES).toEqual(["okey", "w101", "uzay", "cifte", "pisti"]);
   });
 });

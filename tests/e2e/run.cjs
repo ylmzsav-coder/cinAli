@@ -275,6 +275,8 @@ for (const tb of TABLES) {
       const ui = await p.evaluate(() => { const r = document.querySelector(".numokey-game .okey-rack"); const t = document.querySelector(".numokey-game .okey-rack .nt"); const w = document.querySelector(".numokey-game .okey-rack .rack-slot"); return { slots: document.querySelectorAll(".numokey-game .okey-rack .rack-slot").length, cols: r && getComputedStyle(r).gridTemplateColumns.split(" ").length, tw: t?.getBoundingClientRect().width ?? 0, sw: w?.getBoundingClientRect().width ?? 0, seats: document.querySelectorAll(".ok-seat").length }; });
       check(`${nm}: 4 oyuncu, 1.000 giriş alındı, ödül 4.000; eller ${tiles[0]}/${tiles[1]} taş, toplam 106 taş`, s0?.state.players.length === 4 && s0.entry === 1000 && s0.prize === 4000 && (await bal(p)) === b0 - 1000 && s0.state.players.every((x) => x.hand.length === tiles[0] || x.hand.length === tiles[1]) && s0.state.players.reduce((a, x) => a + x.hand.length + x.discards.length, 0) + s0.state.deck.length + 1 + (s0.state.melds ?? []).reduce((a, m) => a + m.tiles.length, 0) === 106, JSON.stringify({ n: s0?.state.players.map((x) => x.hand.length), e: s0?.entry, pr: s0?.prize }));
       check(`${nm}: ıstaka Word Okey masaları gibi 2 × 13 = 26 yuva, taş yuvayı doldurur; 3 rakip koltuğu`, ui.slots === 26 && ui.cols === 13 && ui.tw > ui.sw - 8 && ui.seats === 3, JSON.stringify(ui));
+      const top = await p.evaluate(() => { const r = (q) => document.querySelector(q)?.getBoundingClientRect(); const s = r(".numokey-game .ct-top .ok-seat.ok-top"), c = r(".numokey-game .ok-chat"), x = r(".numokey-game .ct-leave"); return { seatTop: !!s, chatRight: !!s && !!c && c.left > s.right && c.right <= x.left + 2, mic: !!document.querySelector(".numokey-game .ok-chat .voice-btn") }; });
+      check(`${nm}: karşıdaki oyuncu üst çubukta, sohbet sağda (çıkışın yanında), sesli sohbet düğmesi var`, top.seatTop && top.chatRight && top.mic, JSON.stringify(top));
       // Birkaç tur: sıra bendeyken desteden çek, ilk taşı "At" alanına sürükle
       let moved = 0;
       for (let i = 0; i < 3; i++) {
@@ -677,12 +679,12 @@ for (const tb of TABLES) {
   for (const lang of LANGS) {
     const p = await fresh(browser, "iPhone SE landscape", { lang });
     await p.locator(".hub-right button").filter({ hasText: /📖/ }).first().tap(); await W(p, 400);
-    const r = await p.evaluate(() => ({ rows: document.querySelectorAll(".fee-table tbody tr").length, items: document.querySelectorAll("ol.rules li").length, hscroll: document.documentElement.scrollWidth > innerWidth + 2, raw: /\{[a-z]+\}/.test(document.body.innerText) }));
+    const r = await p.evaluate(() => ({ rows: document.querySelectorAll(".fee-table tbody tr").length, items: document.querySelectorAll("ol.rules li").length, hscroll: document.documentElement.scrollWidth > innerWidth + 2, raw: /\{[a-z]+\}/.test(document.body.innerText), w101: /Word 101/.test(document.querySelector("ol.rules").innerText), okey: /101 Okey/.test(document.querySelector("ol.rules").innerText) }));
     await p.locator(".link").first().tap(); await W(p, 300);
     const kb = await p.evaluate(() => { const el = document.querySelector(".kumbara-balance"); return { icon: !!el?.querySelector(".kumbara-icon"), label: el?.querySelector(".kumbara-label")?.textContent ?? "" }; });
     const KB = { tr: "Kumbara", en: "Money box", de: "Spardose", fr: "Tirelire", es: "Hucha", it: "Salvadanaio", pt: "Cofrinho" };
     check(`Menü (${lang}): çipler kumbarada — resim ve "${KB[lang]}" yazısı`, kb.icon && kb.label === KB[lang], JSON.stringify(kb));
-    check(`Kurallar (${lang}): 30 madde (aynı harf per'i, alfabe per'i, en çok puan bonusu, Word 101 Masa 1, Word 101 Masa 2, Uzay ve Çiftetelli maddeleri dahil; Kürtçe/İngilizce kelime maddesi yok), 19 satırlık masa tablosu (12 Word Okey + 3 Uzay + 3 Çiftetelli + 1 Pişti), taşma yok`, r.rows === 19 && r.items === 30 && !r.hscroll && !r.raw, JSON.stringify(r));
+    check(`Kurallar (${lang}): 32 madde (Word Okey, Uzay, Çiftetelli, Pişti, Tavla, Okey, 101 Okey; Word 101 maddeleri yok), 26 satırlık masa tablosu (12 Word Okey + 3 Uzay + 3 Çiftetelli + 1 Pişti + 1 Tavla + 3 Okey + 3 101 Okey), taşma yok`, r.rows === 26 && r.items === 32 && !r.hscroll && !r.raw && !r.w101 && r.okey, JSON.stringify(r));
     await p.context().close();
   }
   }

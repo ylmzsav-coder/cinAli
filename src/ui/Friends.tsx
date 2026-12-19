@@ -3,8 +3,10 @@ import { errorText, t } from "../i18n";
 import { CLOUD } from "../online/cloud";
 import { type FriendRequest, type FriendStatus, type TableInvite, declineInvite, friendsStatus, removeFriend, respondFriendRequest } from "../online/social";
 import { Avatar } from "./Profile";
-import { GAME_REQUEST_GAMES, ONLINE_GAMES, type GameRequestGame, rateTier, sameTier } from "../economy/tables";
+import { GAME_REQUEST_GAMES, LOCAL_REQUEST_GAMES, ONLINE_GAMES, type GameRequestGame, rateTier, sameTier } from "../economy/tables";
 import { tierName } from "./RateRing";
+import { NumOkeyIcon } from "./NumOkey";
+import { TavlaHubIcon } from "./Tavla";
 
 /** Kırmızı güneş (Çiftetelli): özgün SVG. */
 const RedSun = () => (
@@ -38,6 +40,9 @@ export const gameLabel = (g: GameRequestGame) =>
   : g === "w101" ? <>🎯 Word 101</>
   : g === "uzay" ? <><Earth /> {t("spaceTitle")}</>
   : g === "pisti" ? <><span className="game-ico pisti-ico" aria-hidden>🂡</span> {t("pistiTitle")}</>
+  : g === "tavla" ? <><TavlaHubIcon /> {t("tavlaTitle")}</>
+  : g === "numokey" ? <><NumOkeyIcon mode="okey" /> {t("okTitle")}</>
+  : g === "okey101" ? <><NumOkeyIcon mode="101" /> {t("ok101Title")}</>
   : <><RedSun /> {t("ciftetelliButton")}</>;
 
 /** Oyun isteği: oyun seçilir; async = bekleyen oyun (hamle 36 saat). */
@@ -64,7 +69,7 @@ export function GameRequestModal({ name, online, onPick, onClose, className = ""
         {online === false && <p className="muted small">{t("asyncLiveNeedsOnline")}</p>}
         <div className="game-req-list">
           {GAME_REQUEST_GAMES.map((g) => {
-            const live = ONLINE_GAMES.includes(g);
+            const live = ONLINE_GAMES.includes(g) || LOCAL_REQUEST_GAMES.includes(g);
             return (
               <button key={g} type="button" className={`big game-req-${g} ${live ? "primary" : ""}`} disabled={!live}
                 onClick={() => { onClose(); onPick(g, wait); }}>

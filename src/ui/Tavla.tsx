@@ -70,7 +70,7 @@ export function TavlaHubIcon() {
 const TOP = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
 const BOTTOM = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
 
-export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack: () => void; onShop: () => void }) {
+export function Tavla({ settings, onBack, onShop, friend = false }: { settings: Settings; onBack: () => void; onShop: () => void; /** Oyun isteğinden: "Arkadaşla oyna" bekleme masasıyla açılır */ friend?: boolean }) {
   const bank = useWallet();
   const [forfeited] = useState(() => {
     const s = loadSaved();
@@ -82,7 +82,7 @@ export function Tavla({ settings, onBack, onShop }: { settings: Settings; onBack
   const [intro, setIntro] = useState(() => read<string>(INTRO_KEY) !== "1");
   const [introHide, setIntroHide] = useState(false);
   const [sitWait, setSitWait] = useState(false);
-  const [friendWait, setFriendWait] = useState(false);
+  const [friendWait, setFriendWait] = useState(friend);
   const [leaveAsk, setLeaveAsk] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [sel, setSel] = useState<number | null>(null);

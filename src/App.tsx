@@ -110,6 +110,8 @@ export function App() {
   setUiLang(settings.uiLang);
 
   const [screen, setScreen] = useState<Screen>("hub");
+  /** Oyun isteğinden açılan Tavla / Okey: "Arkadaşla oyna" bekleme masasıyla başlar */
+  const [friendStart, setFriendStart] = useState(false);
   /** Mağazadan geri dönülecek ekran (oyundan açılınca oyuna döner). */
   const [shopBack, setShopBack] = useState<Screen>("hub");
   /** İzlenen arkadaş masası. */
@@ -606,9 +608,9 @@ export function App() {
         onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
     case "numokey":
     case "okey101":
-      return <NumOkey key={screen} mode={screen === "numokey" ? "okey" : "101"} settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
+      return <NumOkey key={screen} friend={friendStart} mode={screen === "numokey" ? "okey" : "101"} settings={settings} onBack={() => { setFriendStart(false); setScreen("hub"); }} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "tavla":
-      return <Tavla settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
+      return <Tavla friend={friendStart} settings={settings} onBack={() => { setFriendStart(false); setScreen("hub"); }} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "uzay":
       return <Uzay settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
         onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
@@ -694,6 +696,8 @@ export function App() {
       onJoinInvite={CLOUD ? (code) => { setOnline({ kind: "join", code }); setScreen("online"); } : undefined}
       onAsyncGame={CLOUD ? (tableId) => { setOnline({ kind: "resume", tableId }); setScreen("online"); } : undefined}
       onFriendGame={CLOUD ? (f, game, async) => {
+        // Tavla, Okey, 101 Okey: o oyunun "Arkadaşla oyna" bekleme masası açılır
+        if (game === "tavla" || game === "numokey" || game === "okey101") { setFriendStart(true); setScreen(game); return; }
         // Arkadaşa oyun isteği: kendi seviyesinin iki kişilik özel odası açılır, arkadaşa davet gider.
         const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" || game === "pisti" ? matchTable(game, matchStakes(game)[0].entry, true) : duelTable(DUEL_STAKES[0].entry);
         if (!table) return;
@@ -729,8 +733,8 @@ export function App() {
       onRules={() => setScreen("rules")}
       onWordNum={() => setScreen("wordnum")}
       onPisti={() => setScreen("pisti")}
-      onTavla={() => setScreen("tavla")}
-      onNumOkey={(m) => setScreen(m === "okey" ? "numokey" : "okey101")}
+      onTavla={() => { setFriendStart(false); setScreen("tavla"); }}
+      onNumOkey={(m) => { setFriendStart(false); setScreen(m === "okey" ? "numokey" : "okey101"); }}
       onTerms={() => setScreen("terms")}
       onPrivacy={() => setScreen("privacy")}
       onCommunity={() => setScreen("community")}

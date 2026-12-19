@@ -40,7 +40,9 @@ Bu dosya her yeni oturumun başında okunur.
   Şimdilik cihazda bilgisayara karşı oynanır (`src/tavla/engine.ts`).
   Tavla hamle süresi 57 sn (19 × 3; kullanıcının isteği, `TAVLA_TURN_SECONDS`); diğer masalar 38 sn.
 - **Okey ve 101 Okey (kullanıcının kararı, Aralık 2026):** ana menüde Word 101 Masa 1 ve Masa 2 düğmelerinin yerinde
-  rakamlı (bildiğimiz) Okey ve 101 Okey; 4 kişi, masalar 100 / 1.000 / 10.000, kazanana giriş × 4, hamle 38 sn, yazılı sohbet.
+  rakamlı (bildiğimiz) Okey ve 101 Okey; 4 kişi, masalar 100 / 1.000 / 10.000, kazanana giriş × 4, hamle 38 sn, yazılı ve sesli sohbet.
+  Masada karşıdaki oyuncu üst çubukta ortada; sohbet ve mikrofon sağda, çıkışın yanında.
+  Arkadaşa oyun isteği listesinde son eklenen oyunlar da var (Pişti, Tavla, Okey, 101 Okey).
   Istaka ve taş ölçüsü Word Okey masalarıyla aynı (2 × 13 = 26 yuva). Şimdilik cihazda bilgisayarlara karşı
   (`src/okey/engine.ts`, `src/ui/NumOkey.tsx`). Word 101 kodu duruyor, yalnızca menü düğmeleri kaldırıldı.
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
