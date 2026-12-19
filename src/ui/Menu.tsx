@@ -1,6 +1,7 @@
 import { BACK_EVENT } from "../backButton";
 import { DUEL_STAKES, DUEL2_STAKES } from "../economy/config";
 import { OkeyRackIcon } from "./NumOkey";
+import { SpaceRackIcon } from "./SpaceRackIcon";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
@@ -28,7 +29,6 @@ import { Chips } from "./Chips";
 import { type TableConfig, duelTable, privateOf, rateTier, tableById, winnerPrize } from "../economy/tables";
 import { RateRing, tierName } from "./RateRing";
 import { TeapotIcon } from "./Teapot";
-import { UzayIcon } from "../uzay/art";
 import { myRate } from "../stats";
 import { duelRate, loadDuelStats } from "../stats";
 import { CLOUD, call } from "../online/cloud";
@@ -496,9 +496,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Uzay ve Çiftetelli: 💬 yok, 🎤 sol altta (Okey ve Fifty Cent gibi; kullanıcının isteği) */}
           {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
           <div className="hub-row hub-row3">
-            <button type="button" className="big space-hub uzay-duel-row" onClick={onUzay}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="cift-over"><UzayIcon size="1.2em" /></span><span className="cift-line">{t("spaceButton")}</span></button>
+            <button type="button" className="big space-hub uzay-duel-row" onClick={onUzay}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-title">{t("spaceTitle")}</span><span className="sr-rack"><SpaceRackIcon mode="uzay" /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span></button>
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
-            <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="cift-over">Uzay</span><span className="cift-line"><span className="cift-emo" aria-hidden>⭐</span>{t("ciftetelliButton")}<span className="cift-emo" aria-hidden>🌙</span></span></button>
+            <button type="button" className="big space-hub ciftetelli-hub" onClick={onCifte}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-title">{t("ciftetelliButton")}</span><span className="sr-rack"><SpaceRackIcon mode="cifte" /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span></button>
           </div>
           {/* En alt sıra: solda Pişti, sağda Tavla (Kelimelerin Kök Değeri sol sütuna taşındı) */}
           {onPisti && (
