@@ -3768,3 +3768,5 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .room-stake button, .ozel-stake button { background: linear-gradient(180deg, #fff3b0, #ffd54f) !important; color: #2b1d00 !important; border: 2px solid #e6b800 !important; box-shadow: none; }
 .room-stake button .chips, .room-stake button .room-stake-arrow { color: #2b1d00 !important; }
 .room-stake button.on, .ozel-stake button.on { background: linear-gradient(180deg, #ffc107, #f09000) !important; border: 3px solid #fff !important; box-shadow: 0 0 12px rgba(255, 193, 7, 0.75) !important; }
+/* Otur düğmesinde siyah sandalye (🪑 emojisi siyaha boyanır) */
+.sosyete-sit .sit-chair { display: inline-block; filter: brightness(0); margin-right: 6px; font-size: 1.1em; }

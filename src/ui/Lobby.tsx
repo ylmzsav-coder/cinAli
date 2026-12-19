@@ -128,7 +128,7 @@ export function TableLobby({ table, name, onStart, onLeave, entry, prize, player
 export function SitFriendChoices({ onSit, onFriend, note, friendSoon }: { onSit: () => void; onFriend: () => void; note: string; friendSoon?: boolean }) {
   return (
     <div className="sosyete-choices">
-      <button type="button" className="primary big sosyete-sit" onClick={onSit}>{t("sit")}</button>
+      <button type="button" className="primary big sosyete-sit" onClick={onSit}><span className="sit-chair" aria-hidden>🪑</span> {t("sit")}</button>
       <button type="button" className="big sosyete-friend" aria-disabled={friendSoon || undefined} onClick={onFriend}>
         <span>👥 {t("tpFriend")}</span>
         <small className="sosyete-friend-note">{note}</small>
