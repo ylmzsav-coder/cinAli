@@ -218,7 +218,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   const saved: Saved | null = online
     ? online.state ? { state: online.state, entry: online.entry, prize: online.prize, settled: online.state.phase === "over", payout: online.payout } : null
     : localSaved;
-  // Oyunun masa ücretleri (Çiftetelli 50/100/250, Uzay 100/250/500); kayıtlı ücret listede yoksa ilki
+  // Oyunun masa ücretleri (Çiftetelli 100/250/500, Uzay 100/250/500); kayıtlı ücret listede yoksa ilki
   const STAKES = matchStakes(V.id);
   const [entry, setEntry] = useState(() => { const r = read<number>(V.stakeKey); return STAKES.some((x) => x.entry === r) ? r! : STAKES[0].entry; });
   const [intro, setIntro] = useState(() => read<string>(V.introKey) !== "1");

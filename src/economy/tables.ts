@@ -250,7 +250,7 @@ export const isTextChatType = (type: string | undefined) => !!tableById(type)?.c
 export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb && (tb.id.startsWith("usta") || /^ozel2[ub]?(ozel)?$/.test(tb.id) || tb.id.startsWith("w101b_") || tb.game === "cifte" || tb.game === "uzay"); };
 
 /**
- * Uzay ve Çiftetelli masaları: oyunun masası (uzay100/250/500 … ve cifte50/100/250 …, ikisi de 2 kişilik, ödül giriş × 2) ve
+ * Uzay ve Çiftetelli masaları: oyunun masası (uzay100/250/500 … ve cifte100/250/500 …, ikisi de 2 kişilik, ödül giriş × 2) ve
  * arkadaşla oynanan 2 kişilik özel oda (uzayozel100 …, ödül giriş × 2). Başarı oranı şartı yok.
  */
 export const MATCH_SEATS = { uzay: 2, cifte: 2, pisti: 2 } as const;
