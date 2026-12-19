@@ -370,7 +370,7 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
             🎁 {t("myGifts")}
           </button>
           <button type="button" className={tab === "detail" ? "primary" : ""} onClick={() => setTab("detail")}>
-            📈 {t("statistics")}
+            <svg className="stats-ico" viewBox="0 0 24 24" aria-hidden><rect x="1.5" y="1.5" width="21" height="21" rx="2.5" fill="#ffd54f" stroke="#c78a00" strokeWidth="1.3" /><g stroke="#e0a800" strokeWidth="0.8"><path d="M7 2V22" /><path d="M12 2V22" /><path d="M17 2V22" /><path d="M2 7H22" /><path d="M2 12H22" /><path d="M2 17H22" /></g><path d="M4 18 9.5 12.5 13 15 20 6.5" fill="none" stroke="#d32f2f" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg> {t("statistics")}
           </button>
         </div>
         {feedbackOpen && <FeedbackDialog lang={settings?.uiLang ?? loadSettings().uiLang} onClose={() => setFeedbackOpen(false)} />}
