@@ -3841,3 +3841,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .settings-top .rate-row { justify-content: flex-start; }
 .settings-top .rate-row .settings-label { display: flex; flex-direction: row; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .settings-top .rate-row .settings-label small { display: inline; margin: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Yatay Profil: sol sütun sağdaki kutuların altına kadar uzar; başarı oranı kartı aşağı doğru büyür */
+@media (orientation: landscape) and (max-height: 600px) {
+  .modal.profile-modal:not(.seat-profile):not(.profile-detail) > .profile-summary > .profile-left { align-self: stretch; display: flex; flex-direction: column; }
+  .modal.profile-modal:not(.seat-profile):not(.profile-detail) > .profile-summary > .profile-left > .rate-card { flex: 1 1 auto; align-content: center; }
+  /* boş satırlar (6 satırlık sol sütun) boşluk eklemesin: satır aralığı yerine sağdaki kutulara üst boşluk */
+  .modal.profile-modal:not(.seat-profile):not(.profile-detail) > .profile-summary { row-gap: 0; }
+  .modal.profile-modal:not(.seat-profile):not(.profile-detail) > .profile-summary > :not(.profile-left) + :not(.profile-left) { margin-top: 6px; }
+}
