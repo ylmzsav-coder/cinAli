@@ -358,7 +358,7 @@ const fr: Messages = {
   feedbackEmpty: "Veuillez écrire un message.",
   "err.feedbackLimit": "Vous pouvez envoyer au maximum {n} messages par jour.",
   welcomeTitle: "Bienvenue !",
-  welcomeText: "Nous t'offrons {chips} jetons, de quoi jouer {games} parties. Commence tout de suite à la table Salon de thé 25.",
+  welcomeText: "Nous t'offrons {chips} jetons, de quoi jouer {games} parties. Commence tout de suite aux tables à 25 du Salon de thé et du Pişti.",
   welcomePlay: "Jouer",
   welcomeOk: "Merci",
   closeGame: "Fermer le jeu",

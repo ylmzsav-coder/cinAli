@@ -358,7 +358,7 @@ const es: Messages = {
   feedbackEmpty: "Escribe un mensaje.",
   "err.feedbackLimit": "Puedes enviar como máximo {n} mensajes al día.",
   welcomeTitle: "¡Bienvenido!",
-  welcomeText: "Te regalamos {chips} fichas, suficientes para {games} partidas. Empieza a jugar ya en la mesa Casa de té 25.",
+  welcomeText: "Te regalamos {chips} fichas, suficientes para {games} partidas. Empieza a jugar ya en las mesas de 25 de Casa de té y Pişti.",
   welcomePlay: "Jugar ya",
   welcomeOk: "Gracias",
   closeGame: "Cerrar el juego",
