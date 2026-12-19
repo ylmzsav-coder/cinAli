@@ -3825,25 +3825,19 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   .modal.profile-modal.profile-detail > .profile-actions .profile-shop-btn { flex-direction: row; }
   .modal.profile-modal > .profile-actions, .modal.profile-modal > .profile-legal { flex: none; }
 }
-/* Profil sayfası: "Değerlendir" sol sütunda, "Arkadaşını davet et" düğmesinin altında */
-.modal.profile-modal .profile-legal { flex-wrap: wrap; row-gap: 4px; }
-.modal.profile-modal .profile-left .profile-rate { width: 100%; }
-.modal.profile-modal .profile-left .profile-rate .rate-row { width: 100%; margin: 0; }
-.modal.profile-modal .profile-left .profile-rate .rate-row { padding: 4px 12px; gap: 6px; border-radius: 9px; min-height: 0; }
-.modal.profile-modal .profile-left .profile-rate .rate-star { font-size: 0.95rem; }
-.modal.profile-modal .profile-left .profile-rate .settings-label { font-size: 0.72rem; line-height: 1.1; text-decoration: none; }
-.modal.profile-modal .profile-left .profile-rate .settings-label small { font-size: 0.62rem; line-height: 1.1; }
-.modal.profile-modal .profile-left .profile-rate .rate-stores { margin: 0; }
 /* Yatay telefonda Profil sol sütunu sıkı: başarı kartı + davet + Değerlendir kaydırmadan sığsın */
 @media (orientation: landscape) and (max-height: 600px) {
   .modal.profile-modal:not(.seat-profile) > .profile-summary { margin-bottom: 0; }
   .modal.profile-modal:not(.seat-profile) .profile-left { gap: 6px; }
   .modal.profile-modal:not(.seat-profile) .profile-left > .rate-card { gap: 0; padding: 4px 8px; }
   .modal.profile-modal:not(.seat-profile) .profile-left .profile-invite { min-height: 32px; font-size: 0.95rem; }
-  .modal.profile-modal:not(.seat-profile) .profile-left .profile-rate .rate-row { padding: 2px 12px; }
 }
 /* Profil alt düğmesi "Şikayet / Öneri": sarı zarf (özgün SVG) */
 .profile-actions .profile-feedback-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
 .profile-actions .profile-feedback-btn .mail-ico { width: 1.3em; height: 1em; flex: none; }
 /* Profil alt düğmesi "İstatistikler": sarı kareli defter (özgün SVG) */
 .profile-actions .stats-ico { width: 1.15em; height: 1.15em; flex: none; vertical-align: -0.18em; margin-right: 4px; }
+/* Ayarlar üst sırası: "Değerlendir" Hesabını sil'in yanında, tek satır ve uzun (alt yazı başlığın yanında) */
+.settings-top .rate-row { justify-content: flex-start; }
+.settings-top .rate-row .settings-label { display: flex; flex-direction: row; align-items: baseline; gap: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.settings-top .rate-row .settings-label small { display: inline; margin: 0; overflow: hidden; text-overflow: ellipsis; }

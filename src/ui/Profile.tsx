@@ -8,7 +8,7 @@ import { loadSettings, saveSettings, type Settings } from "../storage";
 export const SETTINGS_EVENT = "wordokey:settings";
 import { blockedList, deleteAccount, unblockPlayer } from "../online/social";
 import { CLOUD } from "../online/cloud";
-import { useEffect, useRef, useState, type ChangeEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent } from "react";
 import { chatBlockNote } from "../chatFilter";
 import type { GameState } from "../game/engine";
 import { handWinsOf, totals } from "../game/engine";
@@ -291,6 +291,25 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
   const [tab, setTab] = useState<"summary" | "detail" | "friends" | "gifts" | "settings">("summary");
   // Özet, Ayarlar ve İstatistikler aynı boyda pencere (kullanıcının isteği): yalnızca özet ekrana sığdırılır, diğerleri içinde kayar
   const fitRef = useFitToScreen<HTMLDivElement>(tab === "summary" ? 0.55 : 1, tab);
+  // Profil (özet) sayfası kaydırmasız sığsın: içerik alanından taşarsa sütunlar birlikte küçülür (yatay telefon)
+  const sumRef = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = sumRef.current;
+    if (!el) return;
+    const kids = () => Array.from(el.children) as HTMLElement[];
+    const fit = () => {
+      kids().forEach((k) => { k.style.zoom = ""; });
+      for (let i = 0, z = 1; i < 3; i++) {
+        const over = el.scrollHeight - el.clientHeight;
+        if (over <= 1) break;
+        z = Math.max(0.6, z * (el.clientHeight / el.scrollHeight) - 0.005);
+        kids().forEach((k) => { k.style.zoom = String(z); });
+      }
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [tab]);
   const [asyncOpen, setAsyncOpen] = useState(false);
   return (
     <div className="modal-bg" onClick={onClose}>
@@ -325,12 +344,11 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
         ) : tab === "detail" ? (
           <StatsDetail s={s} />
         ) : (
-          <div className="profile-summary">
+          <div className="profile-summary" ref={sumRef}>
             {/* Sol sütun: başarı oranı kartı, altında "Arkadaşını davet et" (ana menüden buraya taşındı) */}
             <div className="profile-left">
               {(() => { const me = myRate(); return <RateCard rate={me.rate} won={me.won} played={me.played} />; })()}
               {onInvite && <button type="button" className="leader-btn leader-invite profile-invite" onClick={() => { onClose(); onInvite(); }}>🎁 {t("refBtn")}</button>}
-              <div className="profile-rate"><RateRow /></div>
               {CLOUD && onAsyncGame && <button type="button" className="leader-btn profile-async" onClick={() => setAsyncOpen(true)}>{t("asyncGamesBtn")}</button>}
             </div>
             <TotalChips value={myChipsWon()} />
@@ -405,9 +423,10 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
   };
   return (
     <div className="settings-panel">
-      {/* Üst sıra: "Hesabını sil" ("Değerlendir" Profil sayfasına, Şikayet / Öneri alt düğmelere taşındı) */}
+      {/* Üst sıra: "Hesabını sil" ve yanında "Değerlendir" (Şikayet / Öneri alt düğmelere taşındı) */}
       <div className="settings-top">
         <button type="button" className="delete-account" onClick={() => setAsk(true)}>🗑️ {t("deleteAccount")}</button>
+        <RateRow />
       </div>
       {ask && (
         <div className="delete-ask" role="alertdialog" aria-label={t("deleteAccount")}>
