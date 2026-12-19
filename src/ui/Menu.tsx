@@ -366,7 +366,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {duel1Terms && <ChatTermsModal room="duel1" onAccept={() => { setDuel1Terms(false); onDuel(); }} onClose={() => setDuel1Terms(false)} onRead={() => { setDuel1Terms(false); onTerms(); }} onPrivacy={() => { setDuel1Terms(false); onPrivacy(); }} onCommunity={() => { setDuel1Terms(false); onCommunity(); }} />}
           {duel2Terms && <ChatTermsModal room="duel2" onAccept={() => { setDuel2Terms(false); onDuel2(); }} onClose={() => setDuel2Terms(false)} onRead={() => { setDuel2Terms(false); onTerms(); }} onPrivacy={() => { setDuel2Terms(false); onPrivacy(); }} onCommunity={() => { setDuel2Terms(false); onCommunity(); }} />}
           {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
-          {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onInvite={() => setInviteOpen(true)} onJoin={onJoinInvite} onFriendGame={onFriendGame}
+          {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onTerms={onTerms} onPrivacy={onPrivacy} onCommunity={onCommunity} onInvite={() => setInviteOpen(true)} onJoin={onJoinInvite} onFriendGame={onFriendGame}
             onAsyncGame={onAsyncGame} settings={settings} onSettings={onSettings} onShop={onShop} />}
         </div>
         <div className="hub-right">
@@ -542,13 +542,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           </div>
         </div>
       )}
-      <div className="legal-links terms-link">
-        <button type="button" className="link small" onClick={onTerms}>{t("termsOnly")}</button>
-        <span aria-hidden>·</span>
-        <button type="button" className="link small" onClick={onCommunity}>{t("communityLink")}</button>
-        <span aria-hidden>·</span>
-        <button type="button" className="link small" onClick={onPrivacy}>{t("privacyLink")}</button>
-      </div>
+      {/* Kullanım Koşulları, Topluluk Kuralları, Gizlilik: profil penceresinde (Mağaza / Ayarlar satırının üstünde) */}
       <p className="muted small legal" onClick={() => {
         // Sahip (kontrol) modu: sürüm yazısına 7 kez dokun
         const n = (ownerTaps.current = ownerTaps.current + 1);

@@ -269,7 +269,7 @@ function StatsDetail({ s }: { s: PlayerStats }) {
 }
 
 /** Sizin profil kartınız: fotoğraf, başarı yüzdesi, özet ve ayrıntılı istatistikler. */
-export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onShop, onInvite, onAsyncGame }: { name: string; onClose: () => void; onJoin?: (code: string) => void; onFriendGame?: OnGame; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void; onInvite?: () => void; onAsyncGame?: (tableId: string) => void }) {
+export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: settingsProp, onSettings: onSettingsProp, standalone = false, onShop, onInvite, onAsyncGame, onTerms, onPrivacy, onCommunity }: { name: string; onClose: () => void; /** Kullanım Koşulları, Topluluk Kuralları, Gizlilik (ana menüden profile taşındı) */ onTerms?: () => void; onPrivacy?: () => void; onCommunity?: () => void; onJoin?: (code: string) => void; onFriendGame?: OnGame; settings?: Settings; onSettings?: (s: Settings) => void; standalone?: boolean; onShop?: () => void; onInvite?: () => void; onAsyncGame?: (tableId: string) => void }) {
   // Oyun masasından açılınca ayarlar doğrudan kaydedilir ve uygulamaya olayla bildirilir
   const [localSettings, setLocalSettings] = useState<Settings>(() => settingsProp ?? loadSettings());
   const settings = settingsProp ?? (standalone ? localSettings : undefined);
@@ -338,6 +338,16 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
               <Box label={t("stLosses")} value={s.gamesLost} />
             </div>
             <GamesBar s={s} />
+          </div>
+        )}
+        {/* Yasal bağlantılar: Mağaza / Ayarlar satırının üstünde (kullanıcının isteği; ana menüden taşındı) */}
+        {onTerms && (
+          <div className="legal-links terms-link profile-legal">
+            <button type="button" className="link small" onClick={() => { onClose(); onTerms(); }}>{t("termsOnly")}</button>
+            <span aria-hidden>·</span>
+            {onCommunity && <button type="button" className="link small" onClick={() => { onClose(); onCommunity(); }}>{t("communityLink")}</button>}
+            <span aria-hidden>·</span>
+            {onPrivacy && <button type="button" className="link small" onClick={() => { onClose(); onPrivacy(); }}>{t("privacyLink")}</button>}
           </div>
         )}
         {/* Sol altta Mağaza (Akış ana ekranda: Akış ve Ana akış düğmeleri); oyun içinde mağaza açılmaz, düğme gösterilmez */}
