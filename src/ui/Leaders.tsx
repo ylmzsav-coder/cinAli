@@ -20,7 +20,7 @@ export type LeaderKind = "chips" | "rate";
 const MEDALS = ["🏆", "🥇", "🥈"];
 
 /** Ana menüdeki iki liste düğmesi (Profilim ve Kumbara'nın altında, alt alta). */
-export function LeaderButtons({ onOpen, onInvite, onFeed }: { onOpen: (k: LeaderKind) => void; onInvite?: () => void; onFeed?: (tab: "all" | "mine") => void }) {
+export function LeaderButtons({ onOpen, onInvite, onFeed, onWordNum }: { onOpen: (k: LeaderKind) => void; onInvite?: () => void; onFeed?: (tab: "all" | "mine") => void; onWordNum?: () => void }) {
   return (
     <div className="hub-leaders">
       {/* En üstte yan yana (kullanıcının isteği): Profilim (kendi paylaşımların) ve Ana akış (bütün oyuncular) */}
@@ -30,8 +30,13 @@ export function LeaderButtons({ onOpen, onInvite, onFeed }: { onOpen: (k: Leader
           <button type="button" className="leader-btn leader-feed leader-feed-all" onClick={() => onFeed("all")}>🌍 {t("feedTabAll")}</button>
         </div>
       )}
-      <button type="button" className="leader-btn leader-chips" onClick={() => onOpen("chips")}>🏆 {t("leadersChips")}</button>
-      <button type="button" className="leader-btn leader-rate" onClick={() => onOpen("rate")}>⭐ {t("leadersRate")}</button>
+      {/* Liderlik listeleri de tek satırda iki parça (Profilim / Ana akış gibi; kullanıcının isteği) */}
+      <div className="hub-feed-row hub-leader-row">
+        <button type="button" className="leader-btn leader-chips" onClick={() => onOpen("chips")}>🏆 {t("leadersChips")}</button>
+        <button type="button" className="leader-btn leader-rate" onClick={() => onOpen("rate")}>⭐ {t("leadersRate")}</button>
+      </div>
+      {/* Kelimelerin Kök Değeri: liderlik düğmelerinin altında uzun tek şerit (kullanıcının isteği) */}
+      {onWordNum && <button type="button" className="leader-btn leader-wordnum" onClick={onWordNum}>{t("wordNumTitle")}</button>}
       {/* Arkadaşını davet et: liderlik düğmelerinin altında, yeşil */}
       {onInvite && <button type="button" className="leader-btn leader-invite" onClick={onInvite}>🎁 {t("refBtn")}</button>}
     </div>

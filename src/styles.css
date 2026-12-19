@@ -3504,3 +3504,15 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .pisti-result tr.total td { font-weight: 900; font-size: 1.05rem; }
 .pisti-intro p { margin: 0 0 6px; }
 .game-ico.pisti-ico { font-size: 1.3em; line-height: 1; }
+/* Ana ekran: En çok çip kazananlar / Başarı oranı en yüksekler tek satırda iki parça; uzun yazı iki satıra iner */
+.hub-left > .hub-leaders .hub-leader-row .leader-btn { line-height: 1.1; padding-left: 6px; padding-right: 6px; font-size: 1rem; }
+@media (max-height: 430px) { .hub-left > .hub-leaders .hub-leader-row .leader-btn { font-size: 0.92rem; } }
+@media (max-height: 370px) { .hub-left > .hub-leaders .hub-leader-row .leader-btn { font-size: 0.84rem; } }
+@media (max-height: 345px), (max-width: 700px) { .hub-left > .hub-leaders .hub-leader-row .leader-btn { font-size: 0.8rem; } }
+/* Kelimelerin Kök Değeri: sol sütunda, liderlik düğmelerinin altında uzun tek şerit (nefti yeşili) */
+.hub-leaders .leader-btn.leader-wordnum { background: linear-gradient(#5e7d2f, #2c4212); color: #fff; border: 2px solid rgba(215, 235, 160, 0.45); font-weight: 300; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); }
+.hub-left > .hub-leaders .leader-btn.leader-wordnum { font-size: 1.1rem; }
+@media (max-height: 430px) { .hub-left > .hub-leaders .leader-btn.leader-wordnum { font-size: 1rem; } }
+@media (max-height: 345px), (max-width: 700px) { .hub-left > .hub-leaders .leader-btn.leader-wordnum { font-size: 0.88rem; } }
+/* Sağ alt: Tavla için ayrılan boş yer */
+.hub-wordnum-row > .hub-slot-empty { display: block; min-width: 0; }
