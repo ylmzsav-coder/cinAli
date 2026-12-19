@@ -3805,8 +3805,8 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub .numokey-hub, .hub .okey101-hub, .hub .hub-row3 .space-hub { container-type: size; overflow: hidden; padding: 2px 6px !important; display: flex !important; flex-direction: column; align-items: center; justify-content: center; }
 .hub .numokey-hub .w101-table, .hub .okey101-hub .w101-table { font-size: 30cqh; line-height: 1; margin: 0 0 4cqh; }
 .hub .numokey-hub .okey-rack-ico, .hub .okey101-hub .okey-rack-ico { height: 58cqh; max-width: 78cqw; }
-.hub .hub-row3 .space-hub .sr-title { font-size: 28cqh; line-height: 1; margin: 0 0 4cqh; }
-.hub .hub-row3 .space-hub .sr-rack { font-size: 21cqh; }
+.hub .hub-row3 .space-hub .sr-title { font-size: 34cqh; font-weight: 400; line-height: 1; margin: 4cqh 0 3cqh; }
+.hub .hub-row3 .space-hub .sr-rack { font-size: 18cqh; }
 .hub .hub-row3 .space-hub .space-rack { gap: 0.12em; padding: 0.15em 0.3em; }
 .hub .hub-row3 .space-hub .space-rack-row { gap: 0.15em; padding-bottom: 0.12em; border-bottom-width: 0.18em; }
 .hub .numokey-hub .nok-chat, .hub .okey101-hub .nok-chat, .hub .hub-row3 .space-hub .sr-rack .nok-chat { font-size: 30cqh; bottom: 0; margin-left: 4px; }
