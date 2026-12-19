@@ -64,12 +64,6 @@ export interface OnlineGame {
   winFor(s: AnyState, seat: number): AnyState;
   /** Sonuç başarı oranına (masalar) işlenir mi; Word 101'in kendi çetelesi var. */
   rated: boolean;
-  /**
-   * Oyun skoruna hiç işlenmez (kullanıcının kararı, Aralık 2026: Pişti): kazanılan/kaybedilen oyun, başarı oranı
-   * ve toplam kazanılan çip değişmez; böylece liderlik listelerine (başarı oranı, en çok çip) etkisi olmaz.
-   * Çip ödülü yine bakiyeye eklenir.
-   */
-  unscored?: boolean;
 }
 
 // ---- Word Okey ----------------------------------------------------------
@@ -285,8 +279,7 @@ const pisti: OnlineGame = {
   rack: (s: PState, i) => s.players[i].hand,
   setBot: (s: PState, i) => { s.players[i].bot = true; },
   winFor: (s: PState, seat) => ({ ...s, phase: "over", winner: seat }),
-  rated: false,
-  unscored: true,
+  rated: true,
 };
 
 const GAMES: Record<string, OnlineGame> = { okey, w101, uzay: matchGame("uzay"), cifte: matchGame("cifte"), pisti };

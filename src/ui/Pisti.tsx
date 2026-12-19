@@ -13,7 +13,7 @@ import { MATCH_TURN_SECONDS, matchStakes } from "../economy/config";
 import { wallet } from "../economy/wallet";
 import { useWallet } from "../economy/useWallet";
 import { formatChips, kumbaraBorder, matchTable, type TableConfig } from "../economy/tables";
-import { myRate, recordUnscored } from "../stats";
+import { myRate, recordMatch } from "../stats";
 import { botNames, t, tk, type StringKey } from "../i18n";
 import { tileSound, pop } from "../feedback";
 import type { Settings } from "../storage";
@@ -93,7 +93,7 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
   const [forfeited] = useState(() => {
     if (online) return false;
     const s = loadSaved();
-    if (s && s.state.phase !== "over") { recordUnscored(`pisti:${s.state.seed}`); write(SAVE_KEY, null); return true; }
+    if (s && s.state.phase !== "over") { recordMatch(`pisti:${s.state.seed}`, false); write(SAVE_KEY, null); return true; }
     return false;
   });
   const [localSaved, setSaved] = useState<Saved | null>(() => (online ? null : loadSaved()));
@@ -119,7 +119,7 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
   const payoutNow = online ? online.payout : localSaved?.payout;
 
   const save = (s: Saved | null) => { if (online) return; setSaved(s); write(SAVE_KEY, s); };
-  const forfeit = (s: Saved | null) => { if (online) return; if (s && s.state.phase !== "over") recordUnscored(`pisti:${s.state.seed}`); write(SAVE_KEY, null); };
+  const forfeit = (s: Saved | null) => { if (online) return; if (s && s.state.phase !== "over") recordMatch(`pisti:${s.state.seed}`, false); write(SAVE_KEY, null); };
   const savedRef = useRef(localSaved);
   savedRef.current = localSaved;
   const viewRef = useRef(view);
@@ -163,7 +163,7 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
     const w = localSaved.state.winner;
     const amount = w === ME ? localSaved.prize : w === null ? localSaved.entry : 0;
     if (amount > 0) wallet.add(amount, w === ME ? "masa-odul" : "iade", "pisti");
-    if (w !== null && w !== undefined) recordUnscored(`pisti:${localSaved.state.seed}`);
+    if (w !== null && w !== undefined) recordMatch(`pisti:${localSaved.state.seed}`, w === ME, w === ME ? amount : 0);
     save({ ...localSaved, settled: true, payout: amount });
   }, [localSaved]); // eslint-disable-line react-hooks/exhaustive-deps
 

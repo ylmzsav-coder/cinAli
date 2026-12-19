@@ -203,21 +203,6 @@ export function recordMatch(key: string, won: boolean, payout = 0) {
   write(DONE_KEY, [...done].slice(-400));
 }
 
-/**
- * Oyun skoruna işlenmeyen oyun (Pişti, kullanıcının kararı Aralık 2026): oynanan/kazanılan oyun, başarı oranı ve
- * kazanılan çip değişmez, liderlik listelerine girmez. Yalnızca "en çok oynadığı oyun" için oyun türü sayılır.
- */
-export function recordUnscored(key: string) {
-  const done = new Set(loadDone());
-  if (done.has(key)) return;
-  done.add(key);
-  const s = loadStats();
-  const game = key.split(":")[0];
-  s.byGame = { ...(s.byGame ?? {}), [game]: (s.byGame?.[game] ?? 0) + 1 };
-  write(KEY, s);
-  write(DONE_KEY, [...done].slice(-400));
-}
-
 /** Ortalama hamle puanı (iki ondalık). */
 export const avgMove = (s: PlayerStats) => (s.moves ? s.movePoints / s.moves : 0);
 

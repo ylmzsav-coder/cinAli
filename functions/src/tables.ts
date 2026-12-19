@@ -15,7 +15,7 @@ import { onCall } from "firebase-functions/v2/https";
 import { LANGS, LangCode } from "../../src/game/lang";
 import { assertNotBanned } from "./admin";
 import { blockedWithAny } from "./blocks";
-import { TableConfig, idleRefundDenied, isChatType, joinableTableById, privateTableById, rateAllows, rateTooHigh, ratePercent, tableById } from "../../src/economy/tables";
+import { TableConfig, gameOf, idleRefundDenied, isChatType, joinableTableById, privateTableById, rateAllows, rateTooHigh, ratePercent, tableById } from "../../src/economy/tables";
 import { IS_EMULATOR, WalletDoc, applyTx, db, fail, uidOf, walletRef } from "./common";
 import { cleanName } from "./profanity";
 import { type PublicView, type SeatInfo } from "../../src/online/view";
@@ -183,6 +183,14 @@ async function settle(t: Transaction, table: TableDoc, state: GameState, wallets
  * Masanın son durumunu yazar: açık görünüm, ıstakalar, gizli durum.
  * Oyun bittiyse ödülleri öder ve oyuncuların aktif masasını temizler.
  */
+/**
+ * Oynanan oyun sayacı: toplam (gamesPlayed) ve oyun türüne göre (byGame.okey / uzay / cifte / pisti).
+ * Oyun türü sayısı "en çok oynadığı oyun" içindir: en çok Pişti oynayan, başarı oranı listesine giremez (leaders.ts).
+ */
+function playedInc(cfg: TableConfig) {
+  return { gamesPlayed: FieldValue.increment(1), byGame: { [gameOf(cfg)]: FieldValue.increment(1) } };
+}
+
 async function persist(t: Transaction, id: string, table: TableDoc, state: GameState, wallets: Map<string, WalletDoc>) {
   const now = Date.now();
   const G = gameFor(configFor(table.type));
@@ -201,11 +209,11 @@ async function persist(t: Transaction, id: string, table: TableDoc, state: GameS
       const seat = table.seats.findIndex((s) => s.uid === uid);
       const outcome = seat >= 0 ? G.outcome(state, seat) : null;
       // Toplam kazanılan çip: masadan kazanılan ödül (kimse bitiremeyince yapılan iade sayılmaz)
-      const won = !G.noWinner(state) && !G.unscored ? next.payouts?.[uid] ?? 0 : 0;
+      const won = !G.noWinner(state) ? next.payouts?.[uid] ?? 0 : 0;
       t.set(userRef(uid), {
         // Bekleyen oyun aktif masa sayılmaz: oyuncunun o an oturduğu canlı masa silinmesin
         ...(table.async ? {} : { activeTable: null }),
-        ...(outcome && !G.unscored ? { gamesPlayed: FieldValue.increment(1), ...(outcome === "won" ? { gamesWon: FieldValue.increment(1) } : {}) } : {}),
+        ...(outcome ? { ...playedInc(cfg), ...(outcome === "won" ? { gamesWon: FieldValue.increment(1) } : {}) } : {}),
         ...(won > 0 ? { chipsWon: FieldValue.increment(won) } : {}),
       }, { merge: true });
       if (table.async && seat >= 0) {
@@ -560,7 +568,7 @@ export const claimTimeout = onCall(async (req) => {
       const uids = table.uids.filter((u) => u !== late.uid);
       const others = await walletsOf(t, uids);
       const seats = table.seats.map((x, i) => (i === seatNo ? { uid: null, name: x.name, bot: true, was: late.uid! } : x));
-      if (G.rated) t.set(userRef(late.uid), { gamesPlayed: FieldValue.increment(1) }, { merge: true });
+      if (G.rated) t.set(userRef(late.uid), playedInc(configFor(table.type)), { merge: true });
       recordAsyncDone(t, late.uid, id, table, seatNo, "lost", "timeout");
       if (!uids.length) {
         t.set(tableRef(id), { ...table, seats, uids, status: "abandoned", deadline: null, turnUid: null, version: table.version + 1 });
@@ -658,7 +666,7 @@ export const leaveTable = onCall(async (req) => {
     const seats = table.seats.map((s, i) => (i === seat ? { uid: null, name: s.name, bot: true, ...(table.async ? { was: uid, left: true } : {}) } : s));
     if (table.async && table.status === "playing" && state && !gameFor(configFor(table.type)).over(state)) recordAsyncDone(t, uid, id, table, seat, "lost", "left");
     // Oyun sürerken masadan kalkan oyuncu yenilmiş sayılır (başarı oranına işlenir)
-    if (table.status === "playing" && state && gameFor(configFor(table.type)).rated && !gameFor(configFor(table.type)).over(state)) t.set(userRef(uid), { gamesPlayed: FieldValue.increment(1) }, { merge: true });
+    if (table.status === "playing" && state && gameFor(configFor(table.type)).rated && !gameFor(configFor(table.type)).over(state)) t.set(userRef(uid), playedInc(configFor(table.type)), { merge: true });
     if (table.status === "waiting") {
       // Başlamamış masadan kalkan oyuncuya giriş ücreti iade edilir.
       // Misafir ücret ödemediği için iade yok

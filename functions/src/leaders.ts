@@ -1,6 +1,7 @@
 /**
  * Liderlik tabloları (ana menü): en çok çip kazanan 19 oyuncu ve başarı oranı en yüksek
- * 19 oyuncu (LEADER_SIZE). Oran listesine yalnızca en az LEADER_MIN_GAMES oyun tamamlamış oyuncular girer.
+ * 19 oyuncu (LEADER_SIZE). Oran listesine yalnızca en az LEADER_MIN_GAMES oyun tamamlamış oyuncular girer;
+ * en çok oynadığı oyun Pişti olan oyuncu oran listesine giremez.
  * Engellenmiş (banlı) ve askıdaki hesaplar listelenmez. Sonuç kısa süre önbellekte tutulur.
  *
  * Firestore: meta/leaders { at, chips: Leader[], rate: Leader[] }
@@ -10,6 +11,14 @@ import { LEADER_MIN_GAMES, LEADER_SIZE } from "../../src/economy/config";
 import { ratePercent } from "../../src/economy/tables";
 import { IS_EMULATOR, db, uidOf } from "./common";
 import { accountOff } from "./admin";
+import { rateListAllowed, type PlayCounts } from "../../src/favorite";
+
+/** Sunucudaki oyun sayıları (users.gamesPlayed ve byGame; Word 101 de masa sayısına girdiği için ayrıca düşülür). */
+export function playCountsOf(u: FirebaseFirestore.DocumentData): PlayCounts {
+  const g = (u.byGame ?? {}) as Record<string, unknown>;
+  const n = (k: string) => Number(g[k] ?? 0);
+  return { tables: Math.max(0, Number(u.gamesPlayed ?? 0) - n("w101")), w101: n("w101"), uzay: n("uzay"), cifte: n("cifte"), pisti: n("pisti") };
+}
 
 export interface Leader { uid: string; name: string; chipsWon: number; rate: number; played: number }
 
@@ -32,7 +41,8 @@ export async function computeLeaders(): Promise<{ chips: Leader[]; rate: Leader[
     .slice(0, LEADER_SIZE)
     .map((d) => leaderOf(d.id, d.data()));
   const rate = rateSnap.docs
-    .filter((d) => !accountOff(d.data()))
+    // En çok oynadığı oyun Pişti olan oyuncu başarı oranı listesine giremez (kullanıcının kararı, Aralık 2026)
+    .filter((d) => !accountOff(d.data()) && rateListAllowed(playCountsOf(d.data())))
     .map((d) => ({ d, exact: Number(d.data().gamesWon ?? 0) / Number(d.data().gamesPlayed) }))
     // Oran eşitse daha çok oyun oynayan önde
     .sort((a, b) => b.exact - a.exact || Number(b.d.data().gamesPlayed) - Number(a.d.data().gamesPlayed))
