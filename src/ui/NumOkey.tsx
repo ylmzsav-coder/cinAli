@@ -208,6 +208,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
   };
   const act = (f: (s: OState) => OState) => { const cur = savedRef.current; if (!cur) return; try { setState(f(cur.state)); setSel(null); } catch (e) { err(e); } };
   const doDrawDeck = () => { if (myTurn && st!.step === "draw") { if (sound) tileSound("open"); act(drawDeck); } };
+  const canTakeNow = () => { const c = savedRef.current?.state; return !!c && !!takeable(c) && canTakeDiscard(c); };
   const doDrawDiscard = () => { if (myTurn && st!.step === "draw") act(drawDiscard); };
   const doDiscard = (id: number, finish = false) => { if (myTurn && st!.step === "discard") { if (sound) tileSound("discard"); act((s) => discard(s, id, finish || (s.mode === "101" && s.players[ME].hand.length === 1))); } };
 
@@ -243,6 +244,46 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
       if (d.startsWith("slot:")) moveSlot(id, Number(d.slice(5)));
       else if (d === "discard") doDiscard(id);
       else if (d === "finish") doDiscard(id, true);
+    };
+    const up = (ev: PointerEvent) => end(ev);
+    const cancel = () => end(null);
+    window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", cancel);
+  };
+  // Yerden / desteden taş çekme: parmakla sürükleyip ıstakada istenen yuvaya bırakılır (Word Okey'deki gibi); dokunmak da çeker
+  const [pull, setPull] = useState<{ src: "deck" | "discard"; x: number; y: number; over: string | null } | null>(null);
+  const pullTo = (src: "deck" | "discard", slot: number | null) => {
+    const cur = savedRef.current; if (!cur || cur.state.current !== ME || cur.state.step !== "draw") return;
+    let n: OState;
+    try { n = src === "deck" ? drawDeck(cur.state) : drawDiscard(cur.state); } catch (e) { err(e); return; }
+    if (sound) tileSound("open");
+    const before = new Set(cur.state.players[ME].hand.map((x) => x.id));
+    const nt = n.players[ME].hand.find((x) => !before.has(x.id));
+    const sl = syncSlots(cur.slots, n.players[ME].hand);
+    if (nt && slot !== null && slot >= 0 && slot < sl.length) { const from = sl.indexOf(nt.id); if (from >= 0 && from !== slot) [sl[from], sl[slot]] = [sl[slot], sl[from]]; }
+    save({ ...cur, state: n, slots: sl }); setSel(null);
+  };
+  const startPull = (e: React.PointerEvent, src: "deck" | "discard") => {
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+    if (!myTurn || st!.step !== "draw" || (src === "discard" && !canTakeNow())) return;
+    e.preventDefault();
+    suppress.current = true;
+    const sx = e.clientX, sy = e.clientY;
+    let active = false;
+    const mv = (ev: PointerEvent) => {
+      if (!active && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 8) return;
+      active = true;
+      setPull({ src, x: ev.clientX, y: ev.clientY, over: dropAt(ev.clientX, ev.clientY) });
+    };
+    const end = (ev: PointerEvent | null) => {
+      window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", cancel);
+      setPull(null);
+      setTimeout(() => (suppress.current = false), 150);
+      if (!ev) return;
+      if (!active) { pullTo(src, null); return; }
+      const d = dropAt(ev.clientX, ev.clientY);
+      const overRack = !!document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".okey-rack");
+      if (d?.startsWith("slot:")) pullTo(src, Number(d.slice(5)));
+      else if (overRack) pullTo(src, null);
     };
     const up = (ev: PointerEvent) => end(ev);
     const cancel = () => end(null);
@@ -335,13 +376,13 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
         <div className="ok-side left">
           {seatBox(3, "left")}
           {/* Soldakinin attığı taş: dokununca alınır */}
-          <button type="button" className={`ok-pick ${canTake ? "can" : ""}`} onClick={doDrawDiscard} disabled={!canTake} aria-label={t("okTakeDiscard")}>
+          <button type="button" className={`ok-pick ${canTake ? "can" : ""}`} onClick={() => { if (!suppress.current) doDrawDiscard(); }} onPointerDown={(e) => startPull(e, "discard")} style={{ touchAction: "none" }} disabled={!canTake} aria-label={t("okTakeDiscard")}>
             {leftTile ? <NumTile tile={leftTile} okey={st.okey} /> : <span className="nt-empty" />}
           </button>
         </div>
         <div className="ok-center">
           <div className="ok-mid">
-            <button type="button" className={`ok-deck ${myTurn && st.step === "draw" ? "can" : ""}`} onClick={doDrawDeck} disabled={!(myTurn && st.step === "draw")} aria-label={`${t("okDeck")} ${st.deck.length}`}>
+            <button type="button" className={`ok-deck ${myTurn && st.step === "draw" ? "can" : ""}`} onClick={() => { if (!suppress.current) doDrawDeck(); }} onPointerDown={(e) => startPull(e, "deck")} style={{ touchAction: "none" }} disabled={!(myTurn && st.step === "draw")} aria-label={`${t("okDeck")} ${st.deck.length}`}>
               <span className="nt nt-back" /><b>{st.deck.length}</b>
             </button>
             <div className={`ok-indicator ${mode === "okey" && myTurn && st.step === "discard" ? "finish-ready" : ""} ${drag?.over === "finish" ? "drop-over" : ""}`} {...(mode === "okey" ? { "data-drop": "finish" } : {})}>
@@ -375,7 +416,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
           {slots.map((id, i) => {
             const tile = id !== null ? byId.get(id) : undefined;
             return (
-              <div key={i} className={`rack-slot ${drag?.over === `slot:${i}` ? "over" : ""}`} data-drop={`slot:${i}`} onClick={() => tapSlot(i)}>
+              <div key={i} className={`rack-slot ${drag?.over === `slot:${i}` || pull?.over === `slot:${i}` ? "over" : ""}`} data-drop={`slot:${i}`} onClick={() => tapSlot(i)}>
                 {tile && <span className={`rack-tile ${drag?.id === tile.id ? "ghosted" : ""}`} style={dealing ? dealStyle(slots.slice(0, i).filter((x) => x !== null && byId.has(x)).length) : undefined}>
                   <NumTile tile={tile} okey={st.okey} className={sel === tile.id ? "picked" : ""}
                     onPointerDown={(e) => startDrag(e, tile.id)} onClick={() => tapTile(tile.id)} /></span>}
@@ -395,6 +436,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
       </div>
 
       {msg && <div className="ct-msg" role="status" onClick={() => setMsg(null)}>{msg}</div>}
+      {pull && <span className="ok-ghost" style={{ left: pull.x, top: pull.y }} aria-hidden>{pull.src === "discard" && leftTile ? <NumTile tile={leftTile} okey={st.okey} /> : <span className="nt nt-back" />}</span>}
       {drag && byId.get(drag.id) && <span className="ok-ghost" style={{ left: drag.x, top: drag.y }} aria-hidden><NumTile tile={byId.get(drag.id)!} okey={st.okey} /></span>}
 
       {leaveAsk && (
