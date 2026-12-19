@@ -3745,3 +3745,10 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .numokey-game .ok-center-deck .ok-discard-label { font-size: 1.1rem; }
 .numokey-game .ok-sort { background: #ffd54f !important; color: #3b2500 !important; border: 0 !important; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.3); }
 .numokey-game .ok-sort:active { background: #f0a500 !important; }
+/* Alt bağlantılar (Kullanım Koşulları …) ekranın altında kalmasın: menü gövdesi ekran yüksekliğinden alt şeridi düşer */
+@media (orientation: landscape) {
+  .page.hub > .hub-main { max-height: calc(100dvh - 58px); }
+  .hub .hub-main > .hub-right { grid-auto-rows: minmax(0, 1fr); min-height: 0; max-height: calc(100dvh - 64px); row-gap: 6px; }
+  .hub .hub-right > .hub-toggles { margin-bottom: 4px !important; }
+  .hub .hub-right .ciftetelli-hub { flex-wrap: nowrap !important; flex-direction: column !important; justify-content: center !important; }
+}
