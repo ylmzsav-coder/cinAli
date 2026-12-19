@@ -3798,3 +3798,5 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .space-rack-tile svg { width: 100%; height: 100%; display: block; }
 .space-rack-uzay .space-rack-row { gap: 1px; }
 
+/* Uzay: halkalı gezegen, Çiftetelli: 🌙 sağ üst köşede (kullanıcının isteği) */
+.hub .hub-row3 .space-hub .sr-corner { position: absolute; top: 6px; right: 10px; font-size: clamp(1.1rem, 2.6vw, 1.6rem); line-height: 1; display: inline-flex; pointer-events: none; }
