@@ -201,11 +201,11 @@ async function persist(t: Transaction, id: string, table: TableDoc, state: GameS
       const seat = table.seats.findIndex((s) => s.uid === uid);
       const outcome = seat >= 0 ? G.outcome(state, seat) : null;
       // Toplam kazanılan çip: masadan kazanılan ödül (kimse bitiremeyince yapılan iade sayılmaz)
-      const won = !G.noWinner(state) ? next.payouts?.[uid] ?? 0 : 0;
+      const won = !G.noWinner(state) && !G.unscored ? next.payouts?.[uid] ?? 0 : 0;
       t.set(userRef(uid), {
         // Bekleyen oyun aktif masa sayılmaz: oyuncunun o an oturduğu canlı masa silinmesin
         ...(table.async ? {} : { activeTable: null }),
-        ...(outcome ? { gamesPlayed: FieldValue.increment(1), ...(outcome === "won" ? { gamesWon: FieldValue.increment(1) } : {}) } : {}),
+        ...(outcome && !G.unscored ? { gamesPlayed: FieldValue.increment(1), ...(outcome === "won" ? { gamesWon: FieldValue.increment(1) } : {}) } : {}),
         ...(won > 0 ? { chipsWon: FieldValue.increment(won) } : {}),
       }, { merge: true });
       if (table.async && seat >= 0) {

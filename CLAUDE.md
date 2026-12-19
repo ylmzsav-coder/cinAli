@@ -30,6 +30,9 @@ Bu dosya her yeni oturumun başında okunur.
 - **Hediye çip (kullanıcının kararı, Aralık 2026):** 10 oyundan önce eski destek (bakiye 25'in altına düşünce 12 saat
   sonra 100 çip); 10 oyundan sonra yalnızca günlük çip yağmuru (bakiye 100'ün altında, günde bir kez: Sosyete 400,
   Fifty Cent 300, Çarli 200, Çayhane 100). İkisi birlikte verilmez.
+- **Pişti oyun skoruna işlenmez (kullanıcının kararı, Aralık 2026):** tek masa (giriş 25, kazanana 50), yalnızca yazılı
+  sohbet; kazanılan/kaybedilen Pişti oyunları başarı oranına, oyun sayısına ve kazanılan çip toplamına (liderlik
+  listelerine) eklenmez (`unscored`, `recordUnscored`); çip ödülü yine bakiyeye eklenir.
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
 
 ## Cin Ali Ders Defteri

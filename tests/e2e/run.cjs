@@ -232,6 +232,7 @@ for (const tb of TABLES) {
       const q = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
       await q.evaluate(() => { localStorage.setItem("wordokey.botThinkMs", "60"); localStorage.setItem("wordokey.pistiIntroHide", '"1"'); });
       await q.locator(".pisti-hub").tap(); await W(q, 400);
+      check("Pişti: tek masa düğmesi siyah alanı soldan sağa kaplar", await q.evaluate(() => { const b = document.querySelector(".room-stake.single button"); return !!b && b.getBoundingClientRect().width > b.parentElement.getBoundingClientRect().width - 4; }));
       await q.locator(".sosyete-sit").first().tap(); await W(q, 400);
       check("Pişti lobisi açılır: tek masa, giriş 25, kazanana 50", /25/.test(await q.locator("body").innerText()) && /50/.test(await q.locator("body").innerText()) && (await q.locator(".pisti-game, .lobby, .lobby-info").count()) > 0);
       const bal0 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
@@ -246,6 +247,15 @@ for (const tb of TABLES) {
       for (let i = 1; i <= 8; i++) await q.mouse.move(cb.x + cb.width / 2 + ((pb.x + pb.width / 2) - (cb.x + cb.width / 2)) * i / 8, cb.y + cb.height / 2 + ((pb.y + pb.height / 2) - (cb.y + cb.height / 2)) * i / 8);
       await q.mouse.up(); await W(q, 400);
       check("sürüklenen kart masaya bırakılır (elde 3 kart kalır)", (await q.locator(".pisti-hand-row .pc").count()) === 3);
+      // Oyunu bırakınca (yenilgi) bile oyun skoruna işlenmez: oynanan/kazanılan oyun değişmez, yalnızca oyun türü sayılır
+      const st0 = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
+      await q.evaluate(() => { const s = JSON.parse(localStorage.getItem("wordokey.pisti")); s.state.phase = "over"; s.state.winner = 1; localStorage.setItem("wordokey.pisti", JSON.stringify(s)); });
+      await q.reload(); await W(q, 600);
+      if (await q.locator(".splash-hit").count()) { await q.locator(".splash-hit").tap(); await W(q, 400); }
+      if (!(await q.locator(".pisti-game").count()) && (await q.locator(".pisti-hub").count())) { await q.locator(".pisti-hub").tap(); await W(q, 600); }
+      await W(q, 600);
+      const st1 = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
+      check("Pişti sonucu oyun skoruna işlenmez (oynanan/kazanılan/kaybedilen oyun değişmez; en çok oynanan oyun için sayılır)", (st1.gamesPlayed ?? 0) === (st0.gamesPlayed ?? 0) && (st1.gamesLost ?? 0) === (st0.gamesLost ?? 0) && (st1.byGame?.pisti ?? 0) === 1, JSON.stringify({ st0, st1 }));
       check("Pişti: sayfa hatası yok", q.errors ? q.errors.length === 0 : true, (q.errors || []).join(" | "));
       await q.context().close();
     }

@@ -62,7 +62,8 @@ const check = (label, cond, extra = "") => { console.log(`${cond ? "✓" : "✗"
   ({ t, view } = await read(A));
   check("pişti: A kazandı, ödül 50", t.status === "finished" && t.payouts[A.uid] === 50 && t.payouts[B.uid] === 0 && (await A.balance()) === before + 50, JSON.stringify(t.payouts));
   const [pa2, wa2] = await A.stats(), [pb2] = await B.stats();
-  check("pişti: başarı oranı işlendi", pa2 === pa + 1 && wa2 === wa + 1 && pb2 === pb + 1);
+  const cw = async (P) => Number((await getDoc(doc(P.db, "users", P.uid))).data().chipsWon ?? 0);
+  check("pişti: oyun skoruna işlenmez (oynanan/kazanılan oyun ve kazanılan çip değişmez; ödül bakiyeye eklendi)", pa2 === pa && wa2 === wa && pb2 === pb && (await cw(A)) === 0, `${pa}→${pa2} ${wa}→${wa2} çip ${await cw(A)}`);
 
   // Arkadaşla: özel oda, süre dolumlarıyla sonuna kadar (bütün deste oynanır)
   const c = await A.call("createPrivateTable", { type: "pistiozel25", lang: "tr", name: A.name });
