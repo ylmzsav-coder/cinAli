@@ -246,7 +246,7 @@ export const isTextChatType = (type: string | undefined) => !!tableById(type)?.c
  * Sesli sohbet olan masa: Sosyete (4 kişilik ve 2 kişilik özel oda), Word 101 Masa 2 ve Çiftetelli.
  * firestore.rules'taki liste ile aynı: usta, usta2, usta5, ustaozel, ustaozel2, ustaozel5, w101b_*, cifte*, uzay*.
  */
-export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb && (tb.id.startsWith("usta") || tb.id.startsWith("w101b_") || tb.game === "cifte" || tb.game === "uzay" || tb.game === "pisti"); };
+export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb && (tb.id.startsWith("usta") || tb.id.startsWith("w101b_") || tb.game === "cifte" || tb.game === "uzay"); };
 
 /**
  * Uzay ve Çiftetelli masaları: oyunun masası (uzay100/250/500 … ve cifte50/100/250 …, ikisi de 2 kişilik, ödül giriş × 2) ve

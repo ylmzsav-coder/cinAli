@@ -17,9 +17,7 @@ export const CIFTE_STAKES: readonly { entry: number; prize: number }[] = [
 ];
 /** Pişti masaları (2 kişilik, Aralık 2026): giriş → kazanana ödül (giriş × 2). */
 export const PISTI_STAKES: readonly { entry: number; prize: number }[] = [
-  { entry: 50, prize: 100 },
-  { entry: 100, prize: 200 },
-  { entry: 250, prize: 500 },
+  { entry: 25, prize: 50 },
 ];
 /** Oyunun masa ücretleri: Uzay (MATCH_STAKES), Çiftetelli (CIFTE_STAKES) ya da Pişti (PISTI_STAKES). */
 export const matchStakes = (game: "uzay" | "cifte" | "pisti") => (game === "cifte" ? CIFTE_STAKES : game === "pisti" ? PISTI_STAKES : MATCH_STAKES);

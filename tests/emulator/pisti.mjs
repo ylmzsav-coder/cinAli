@@ -27,9 +27,9 @@ const check = (label, cond, extra = "") => { console.log(`${cond ? "✓" : "✗"
 {
   const A = await client("pistiA"), B = await client("pistiB");
   const a0 = await A.balance();
-  const ja = await A.call("joinTable", { type: "pisti50", lang: "tr", name: A.name });
-  const jb = await B.call("joinTable", { type: "pisti50", lang: "tr", name: B.name });
-  check("pişti: iki oyuncu aynı 2 kişilik masada, giriş 50", ja.tableId === jb.tableId && (await A.balance()) === a0 - 50, `${a0} → ${await A.balance()}`);
+  const ja = await A.call("joinTable", { type: "pisti25", lang: "tr", name: A.name });
+  const jb = await B.call("joinTable", { type: "pisti25", lang: "tr", name: B.name });
+  check("pişti: iki oyuncu aynı 2 kişilik masada, giriş 25", ja.tableId === jb.tableId && (await A.balance()) === a0 - 25, `${a0} → ${await A.balance()}`);
   const id = ja.tableId;
   const read = async (c) => {
     const t = (await getDoc(doc(c.db, "tables", id))).data();
@@ -60,21 +60,21 @@ const check = (label, cond, extra = "") => { console.log(`${cond ? "✓" : "✗"
   const before = await A.balance();
   await A.call("testRunTimeouts", { tableId: id, winnerUid: A.uid });
   ({ t, view } = await read(A));
-  check("pişti: A kazandı, ödül 100", t.status === "finished" && t.payouts[A.uid] === 100 && t.payouts[B.uid] === 0 && (await A.balance()) === before + 100, JSON.stringify(t.payouts));
+  check("pişti: A kazandı, ödül 50", t.status === "finished" && t.payouts[A.uid] === 50 && t.payouts[B.uid] === 0 && (await A.balance()) === before + 50, JSON.stringify(t.payouts));
   const [pa2, wa2] = await A.stats(), [pb2] = await B.stats();
   check("pişti: başarı oranı işlendi", pa2 === pa + 1 && wa2 === wa + 1 && pb2 === pb + 1);
 
   // Arkadaşla: özel oda, süre dolumlarıyla sonuna kadar (bütün deste oynanır)
-  const c = await A.call("createPrivateTable", { type: "pistiozel50", lang: "tr", name: A.name });
+  const c = await A.call("createPrivateTable", { type: "pistiozel25", lang: "tr", name: A.name });
   const j = await B.call("joinPrivateTable", { code: c.code, name: B.name });
   check("pişti: özel oda kodla açıldı, dolunca başladı", !!c.code && j.tableId === c.tableId && (await getDoc(doc(A.db, "tables", c.tableId))).data().status === "playing");
   const r = await A.call("testRunTimeouts", { tableId: c.tableId });
   const ct = (await getDoc(doc(A.db, "tables", c.tableId))).data();
   const cv = JSON.parse(ct.view);
   const sum = Object.values(ct.payouts).reduce((a, b) => a + b, 0);
-  check("pişti: süre dolumlarıyla deste biter (48 hamle, 52 kâğıt dağıldı); kazanan 100 alır ya da girişler iade", ct.status === "finished" && cv.turns === 48 && cv.players.reduce((a, p) => a + p.cards, 0) === 52 && sum === 100, `${r.reason} ${JSON.stringify(ct.payouts)}`);
+  check("pişti: süre dolumlarıyla deste biter (48 hamle, 52 kâğıt dağıldı); kazanan 50 alır ya da girişler iade", ct.status === "finished" && cv.turns === 48 && cv.players.reduce((a, p) => a + p.cards, 0) === 52 && sum === 50, `${r.reason} ${JSON.stringify(ct.payouts)}`);
   // Masadan kalkma: yeri bota geçer
-  const e = await A.call("createPrivateTable", { type: "pistiozel50", lang: "tr", name: A.name });
+  const e = await A.call("createPrivateTable", { type: "pistiozel25", lang: "tr", name: A.name });
   await B.call("joinPrivateTable", { code: e.code, name: B.name });
   await B.call("leaveTable", { tableId: e.tableId });
   const et = (await getDoc(doc(A.db, "tables", e.tableId))).data();
