@@ -25,7 +25,7 @@ export function LeaderButtons({ onOpen, onInvite, onFeed, onWordNum }: { onOpen:
     <div className="hub-leaders">
       {/* En üstte (kullanıcının isteği): liderlik listeleri tek satırda iki parça */}
       <div className="hub-feed-row hub-leader-row">
-        <button type="button" className="leader-btn leader-chips" onClick={() => onOpen("chips")}>🏆 {t("leadersChips")}</button>
+        <button type="button" className="leader-btn leader-chips" onClick={() => onOpen("chips")}><span className="leader-ico">🏆</span><span className="leader-txt">{t("leadersChips")}</span></button>
         <button type="button" className="leader-btn leader-rate" onClick={() => onOpen("rate")}>⭐ {t("leadersRate")}</button>
       </div>
       {/* Liderlik düğmelerinin altında, Kök Değeri'nin üstünde yan yana: Profilim (kendi paylaşımların) ve Ana akış */}

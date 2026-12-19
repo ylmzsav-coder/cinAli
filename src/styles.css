@@ -3849,3 +3849,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   .modal.profile-modal:not(.seat-profile):not(.profile-detail) > .profile-summary { row-gap: 0; }
   .modal.profile-modal:not(.seat-profile):not(.profile-detail) > .profile-summary > :not(.profile-left) + :not(.profile-left) { margin-top: 6px; }
 }
+/* En çok çip kazananlar: kupa solda, iki satır aynı sol hizadan başlar (E ile K aynı hizada). */
+.hub-leaders .leader-chips { display: flex; align-items: center; justify-content: center; gap: 6px; }
+.hub-leaders .leader-chips .leader-ico { flex: none; margin-left: -4px; }
+.hub-leaders .leader-chips .leader-txt { text-align: left; }
