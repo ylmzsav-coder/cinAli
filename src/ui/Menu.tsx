@@ -1,5 +1,5 @@
 import { BACK_EVENT } from "../backButton";
-import { DUEL_STAKES, DUEL2_STAKES, NUM_OKEY_STAKES } from "../economy/config";
+import { DUEL_STAKES, DUEL2_STAKES } from "../economy/config";
 import { NumOkeyIcon } from "./NumOkey";
 import { isAdult } from "../age";
 import { canCloseGame, closeGame } from "../exit";
@@ -486,13 +486,11 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
                 <span className="w101-name"><NumOkeyIcon mode="okey" /></span>
                 <span className="w101-table">{t("okTitle")}</span>
-                <span className="caylak-sub">{t("entry")} <Chips amount={NUM_OKEY_STAKES[0].entry} /> – <Chips amount={NUM_OKEY_STAKES[NUM_OKEY_STAKES.length - 1].entry} /></span>
               </button>
               <button type="button" className="big duel-hub caylak-hub okey101-hub" onClick={() => onNumOkey?.("101")}>
                 <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
                 <span className="w101-name"><NumOkeyIcon mode="101" /></span>
                 <span className="w101-table">{t("okTitle")}</span>
-                <span className="caylak-sub">{t("entry")} <Chips amount={NUM_OKEY_STAKES[0].entry} /> – <Chips amount={NUM_OKEY_STAKES[NUM_OKEY_STAKES.length - 1].entry} /></span>
               </button>
           </div>
           {/* Uzay ve Çiftetelli: 💬 yok, 🎤 sol altta (Okey ve Fifty Cent gibi; kullanıcının isteği) */}
