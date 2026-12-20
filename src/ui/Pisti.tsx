@@ -15,7 +15,7 @@ import { useWallet } from "../economy/useWallet";
 import { formatChips, kumbaraBorder, matchTable, type TableConfig } from "../economy/tables";
 import { myRate, recordMatch } from "../stats";
 import { botNames, t, tk, type StringKey } from "../i18n";
-import { tileSound, pop, cardDealSound } from "../feedback";
+import { tileSound, pop } from "../feedback";
 import { dealStyle, useDealAnimation } from "./deal";
 import type { Settings } from "../storage";
 import { Avatar } from "./Profile";
@@ -38,6 +38,10 @@ const STAKE_KEY = "wordokey.pistiStake";
 const INTRO_KEY = "wordokey.pistiIntroHide";
 /** Pişti dağıtımında iki kâğıt arası (ms): kâğıtlar teker teker iner. */
 const PISTI_DEAL_STEP = 170;
+/** Dağıtım sesi: her kâğıt inerken, hamlede kâğıdı masaya bırakınca çıkan sesin aynısı. */
+const dealDropSound = (count: number, stepMs: number, landMs: number) => {
+  for (let i = 0; i < count; i++) setTimeout(() => tileSound("discard"), i * stepMs + landMs);
+};
 /** Bilgisayarın düşünme süresi (ms); test için localStorage'dan kısaltılabilir. */
 const botMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(1200, Number(v)); } catch { /* yok */ } return 1200; };
 
@@ -299,7 +303,7 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
   const freshDeal = !!view && view.phase !== "over" && hand.length === 4 && view.players[1].handCount === 4;
   const firstDeal = freshDeal && view!.turns === 0;
   const dealing = useDealAnimation(freshDeal ? `pisti:${localSaved?.state.seed ?? "on"}:${view!.deckCount}` : null, firstDeal ? 12 : 8, sound,
-    { stepMs: PISTI_DEAL_STEP, tileMs: 420, play: cardDealSound });
+    { stepMs: PISTI_DEAL_STEP, tileMs: 420, play: dealDropSound });
   const rot = (id: number) => (((id * 37) % 15) - 7);
 
   if (online && !view) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
