@@ -15,7 +15,9 @@ const shown = new Set<string>();
  * sound: açıksa her taş ıstakaya oturunca taş sesi çıkar.
  * Otomatik testlerde (navigator.webdriver) animasyon kapalıdır: taş konumlarını ölçen denetimler etkilenmesin.
  */
-export function useDealAnimation(key: string | null, count: number, sound = false): boolean {
+export function useDealAnimation(key: string | null, count: number, sound = false,
+  opts: { stepMs?: number; tileMs?: number; play?: (count: number, stepMs: number, landMs: number) => void } = {}): boolean {
+  const step = opts.stepMs ?? DEAL_STEP_MS, land = opts.tileMs ?? DEAL_TILE_MS;
   const [dealing, setDealing] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   useLayoutEffect(() => {
@@ -24,13 +26,13 @@ export function useDealAnimation(key: string | null, count: number, sound = fals
     if (typeof navigator !== "undefined" && navigator.webdriver && !(window as { __dealAnim?: boolean }).__dealAnim) return;
     if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     setDealing(true);
-    if (sound) dealSound(count, DEAL_STEP_MS, Math.round(DEAL_TILE_MS * 0.7));
+    if (sound) (opts.play ?? dealSound)(count, step, Math.round(land * 0.7));
     window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setDealing(false), count * DEAL_STEP_MS + DEAL_TILE_MS + 150);
+    timer.current = window.setTimeout(() => setDealing(false), count * step + land + 150);
   }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   useLayoutEffect(() => () => window.clearTimeout(timer.current), []);
   return dealing;
 }
 
 /** Dağıtım sırasında taşın gecikmesi (CSS değişkeni). */
-export const dealStyle = (order: number) => ({ "--deal-delay": `${order * DEAL_STEP_MS}ms` }) as React.CSSProperties;
+export const dealStyle = (order: number, stepMs = DEAL_STEP_MS) => ({ "--deal-delay": `${order * stepMs}ms` }) as React.CSSProperties;

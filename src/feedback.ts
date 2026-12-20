@@ -235,6 +235,30 @@ export function dealSound(count: number, stepMs: number, landMs: number) {
   for (let i = 0; i < count; i++) clack(a, t0 + (i * stepMs + landMs) / 1000 + Math.random() * 0.008, 0.45 + Math.random() * 0.12, 1.05 * (0.92 + Math.random() * 0.16));
 }
 
+/** Kâğıt dağıtım sesi: her kâğıt masaya inince kısa, kuru bir "şap" (süzgeçli gürültü). */
+export function cardDealSound(count: number, stepMs: number, landMs: number) {
+  const a = audio();
+  if (!a) return;
+  const t0 = a.currentTime + 0.01;
+  for (let i = 0; i < count; i++) {
+    const t = t0 + (i * stepMs + landMs) / 1000 + Math.random() * 0.01;
+    const len = Math.floor(a.sampleRate * 0.07);
+    const buf = a.createBuffer(1, len, a.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.pow(1 - k / len, 3);
+    const src = a.createBufferSource();
+    src.buffer = buf;
+    const f = a.createBiquadFilter();
+    f.type = "bandpass";
+    f.frequency.value = 2600 + Math.random() * 500;
+    f.Q.value = 0.9;
+    const g = a.createGain();
+    g.gain.value = 0.55;
+    src.connect(f).connect(g).connect(a.destination);
+    src.start(t);
+  }
+}
+
 /** Roket kalkış sesi: gürleyen ateş (süzgeçli gürültü) ve alçak uğultu; ~2,2 sn. */
 export function rocketSound() {
   const a = audio();

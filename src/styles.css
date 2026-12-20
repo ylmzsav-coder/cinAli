@@ -3853,3 +3853,20 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub-leaders .leader-chips { display: flex; align-items: center; justify-content: center; gap: 6px; }
 .hub-leaders .leader-chips .leader-ico { flex: none; margin-left: -4px; }
 .hub-leaders .leader-chips .leader-txt { text-align: left; }
+/* Pişti dağıtımı: kâğıtlar sağdaki desteden teker teker masaya iner (translate/scale ayrı özellik: kâğıdın kendi dönüşü bozulmaz) */
+@keyframes card-deal-in {
+  0% { opacity: 0; translate: var(--deal-from, 30vw 0); scale: 0.6; }
+  80% { opacity: 1; translate: 0 0; scale: 1.04; }
+  100% { opacity: 1; translate: 0 0; scale: 1; }
+}
+.pisti-opp.dealing .pc, .pisti-hand-row.dealing .pc, .pisti-pile.dealing .pc {
+  animation: card-deal-in 420ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+  animation-delay: var(--deal-delay, 0ms);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pisti-opp.dealing .pc, .pisti-hand-row.dealing .pc, .pisti-pile.dealing .pc { animation: none; }
+}
+.pisti-opp.dealing { --deal-from: 30vw 30vh; }
+.pisti-hand-row.dealing { --deal-from: 30vw -30vh; }
+.pisti-pile.dealing { --deal-from: 22vw 0; }

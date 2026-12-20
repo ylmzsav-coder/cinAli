@@ -15,7 +15,8 @@ import { useWallet } from "../economy/useWallet";
 import { formatChips, kumbaraBorder, matchTable, type TableConfig } from "../economy/tables";
 import { myRate, recordMatch } from "../stats";
 import { botNames, t, tk, type StringKey } from "../i18n";
-import { tileSound, pop } from "../feedback";
+import { tileSound, pop, cardDealSound } from "../feedback";
+import { dealStyle, useDealAnimation } from "./deal";
 import type { Settings } from "../storage";
 import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
@@ -35,6 +36,8 @@ const ME = 0;
 const SAVE_KEY = "wordokey.pisti";
 const STAKE_KEY = "wordokey.pistiStake";
 const INTRO_KEY = "wordokey.pistiIntroHide";
+/** Pişti dağıtımında iki kâğıt arası (ms): kâğıtlar teker teker iner. */
+const PISTI_DEAL_STEP = 170;
 /** Bilgisayarın düşünme süresi (ms); test için localStorage'dan kısaltılabilir. */
 const botMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(1200, Number(v)); } catch { /* yok */ } return 1200; };
 
@@ -187,7 +190,10 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
   const state = localSaved?.state;
   useEffect(() => {
     if (online || !localSaved || !state || state.phase === "over" || state.current === ME) return;
-    const id = setTimeout(() => save({ ...localSaved, state: botStep(state) }), botMs() + (state.last?.took ? 700 : 0));
+    // Yeni dağıtılan elde bilgisayar, kâğıtlar masaya inene kadar bekler
+    const fresh = state.players.every((p) => p.hand.length === 4) && !(typeof navigator !== "undefined" && navigator.webdriver);
+    const dealWait = fresh ? (state.turns === 0 ? 12 : 8) * PISTI_DEAL_STEP + 420 : 0;
+    const id = setTimeout(() => save({ ...localSaved, state: botStep(state) }), botMs() + dealWait + (state.last?.took ? 700 : 0));
     return () => clearTimeout(id);
   }, [state]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -288,6 +294,12 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
 
   // Ortadaki kâğıtlar: kapalılar biraz kaymış sırt, açıklar hafif dönük yığın (son 5'i görünür)
   const pileShown = useMemo(() => (view ? view.pile.slice(-5) : []), [view]);
+  // Dağıtım: masaya oturunca ve her yeni elde kâğıtlar desteden teker teker, sesli iner (Word Okey'deki gibi).
+  // Sıra: rakip ve ben birer birer (4 + 4); ilk elde ardından yerdeki 4 kâğıt (3 kapalı + 1 açık).
+  const freshDeal = !!view && view.phase !== "over" && hand.length === 4 && view.players[1].handCount === 4;
+  const firstDeal = freshDeal && view!.turns === 0;
+  const dealing = useDealAnimation(freshDeal ? `pisti:${localSaved?.state.seed ?? "on"}:${view!.deckCount}` : null, firstDeal ? 12 : 8, sound,
+    { stepMs: PISTI_DEAL_STEP, tileMs: 420, play: cardDealSound });
   const rot = (id: number) => (((id * 37) % 15) - 7);
 
   if (online && !view) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
@@ -348,10 +360,10 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
       <div className="ct-top seat-up pisti-top">
         <span className="ct-title"><span className="pisti-logo" aria-hidden>🂡</span> <span className="ct-title-text">{t("pistiTitle")}</span>
           <span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>
-        <div className={`pisti-seat pisti-opp ${view.current === 1 && !over ? "turn" : ""}`}>
+        <div className={`pisti-seat pisti-opp ${view.current === 1 && !over ? "turn" : ""} ${dealing ? "dealing" : ""}`}>
           <Avatar name={opp.name} seat={1} size="sm" />
           <span className="pisti-seat-name">{opp.name}</span>
-          <span className="pisti-opp-hand" aria-label={`${opp.handCount}`}>{Array.from({ length: opp.handCount }, (_, k) => <PlayingCard key={k} back className="mini" />)}</span>
+          <span className="pisti-opp-hand" aria-label={`${opp.handCount}`}>{Array.from({ length: opp.handCount }, (_, k) => <PlayingCard key={k} back className="mini" style={dealing ? dealStyle(2 * k, PISTI_DEAL_STEP) : undefined} />)}</span>
         </div>
         <MatchChat room="pisti" chat={online?.chat} voice={online?.voice} names={view.players.map((p) => p.name)} sound={sound} onNote={setMsg} />
         <button type="button" className="ct-leave exit-square" onClick={() => (over ? exit() : setLeaveAsk(true))} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
@@ -364,11 +376,11 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
           <div className="pisti-score me"><span>{me.name}</span><b>{me.total}</b><small>{t("pistiCards")}: {me.cards}{me.pisti ? ` · ${t("pistiPistiCol")} ${me.pisti}` : ""}</small></div>
         </div>
         {/* Orta: yığın (kâğıt buraya bırakılır) */}
-        <div ref={pileRef} className={`pisti-pile ${drag?.ok ? "drop-over" : ""} ${myTurn ? "ready" : ""}`} data-drop="pile">
-          {Array.from({ length: view.closed }, (_, k) => <PlayingCard key={`c${k}`} back className="pile-closed" style={{ transform: `translate(${(k - 1) * 6}px, ${(k - 1) * 4}px) rotate(${(k - 1) * 8}deg)` }} />)}
+        <div ref={pileRef} className={`pisti-pile ${drag?.ok ? "drop-over" : ""} ${myTurn ? "ready" : ""} ${dealing && view.turns === 0 ? "dealing" : ""}`} data-drop="pile">
+          {Array.from({ length: view.closed }, (_, k) => <PlayingCard key={`c${k}`} back className="pile-closed" style={{ transform: `translate(${(k - 1) * 6}px, ${(k - 1) * 4}px) rotate(${(k - 1) * 8}deg)`, ...(dealing ? dealStyle(8 + k, PISTI_DEAL_STEP) : {}) }} />)}
           {pileShown.map((c, k) => (
             <PlayingCard key={c.id} card={c} className={`pile-card ${k === pileShown.length - 1 ? `top ${view.last?.card.id === c.id ? (view.last.seat === ME ? "from-me" : "from-opp") : ""}` : ""}`}
-              style={{ transform: `rotate(${rot(c.id)}deg)` }} />
+              style={{ transform: `rotate(${rot(c.id)}deg)`, ...(dealing ? dealStyle(8 + view.closed + k, PISTI_DEAL_STEP) : {}) }} />
           ))}
           {flash && (
             <span key={flash.key} className={`pisti-sweep ${flash.toMe ? "to-me" : "to-opp"}`} aria-hidden>
@@ -387,11 +399,11 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
       </div>
 
       <p className="ct-hint pisti-hint">{hint}</p>
-      <div className={`pisti-hand-row ${myTurn ? "turn" : ""} ${timeFrac !== null ? "timed" : ""}`} style={tc ? ({ "--tc": tc } as CSSProperties) : undefined}>
+      <div className={`pisti-hand-row ${myTurn ? "turn" : ""} ${timeFrac !== null ? "timed" : ""} ${dealing ? "dealing" : ""}`} style={tc ? ({ "--tc": tc } as CSSProperties) : undefined}>
         <span className="pisti-me"><Avatar name={me.name} seat={0} size="sm" /></span>
         <div className="pisti-hand">
-          {hand.map((c) => (
-            <PlayingCard key={c.id} card={c}
+          {hand.map((c, i) => (
+            <PlayingCard key={c.id} card={c} style={dealing ? dealStyle(2 * i + 1, PISTI_DEAL_STEP) : undefined}
               className={`hand-card ${selected === c.id ? "selected" : ""} ${drag?.id === c.id ? "dragged" : ""} ${myTurn && top && takes(view.pile, c) ? "can-take" : ""}`}
               onPointerDown={(e) => startDrag(e, c)} onClick={() => onCardTap(c.id)} />
           ))}
