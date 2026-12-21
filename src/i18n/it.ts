@@ -991,8 +991,6 @@ const it: Messages = {
   leadersRate: "Migliori percentuali di vittoria",
   leadersTop: "primi {n}",
   leadersMinGames: "Per entrare in questa lista devi aver completato almeno {n} partite.",
-  leadersTavlaRule: "I giocatori il cui gioco più giocato è il backgammon non possono entrare in questa classifica.",
-  leadersTavlaOut: "Il backgammon è il tuo gioco più giocato, quindi non puoi entrare in questa classifica",
   leadersPistiRule: "I giocatori il cui gioco più giocato è il Pişti non possono entrare in questa classifica.",
   leadersPistiOut: "Il Pişti è il tuo gioco più giocato, quindi non puoi entrare in questa classifica",
   leadersOffline: "La lista si riempirà quando aprirà il gioco online; per ora qui vedi solo la tua posizione.",

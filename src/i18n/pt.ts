@@ -991,8 +991,6 @@ const pt: Messages = {
   leadersRate: "Melhores taxas de vitória",
   leadersTop: "top {n}",
   leadersMinGames: "Para entrar nesta lista é preciso ter concluído pelo menos {n} jogos.",
-  leadersTavlaRule: "Jogadores cujo jogo mais jogado é o gamão não podem entrar nesta lista.",
-  leadersTavlaOut: "O gamão é o seu jogo mais jogado, então você não pode entrar nesta lista",
   leadersPistiRule: "Jogadores cujo jogo mais jogado é o Pişti não podem entrar nesta lista.",
   leadersPistiOut: "O Pişti é o teu jogo mais jogado, por isso não podes entrar nesta lista",
   leadersOffline: "A lista vai encher quando o jogo online abrir; por agora vês aqui só a tua posição.",

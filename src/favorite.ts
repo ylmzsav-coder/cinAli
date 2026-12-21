@@ -22,8 +22,8 @@ export function pickFavorite(c: PlayCounts): FavGame | null {
 }
 
 /**
- * Başarı oranı listesi (kullanıcının kararı, Aralık 2026): en çok oynadığı oyun Pişti ya da Tavla olan oyuncu
- * "Başarı oranı en yüksekler" listesine giremez. Bu oyunlar yine profile, başarı oranına ve kazanılan çipe işlenir.
+ * Başarı oranı listesi (kullanıcının kararı, Aralık 2026): en çok oynadığı oyun Pişti olan oyuncu
+ * "Başarı oranı en yüksekler" listesine giremez; Tavla oyuncuları artık girebilir (kullanıcının isteği, 21.12.2026).
  * "En çok çip kazananlar" listesinde oyun sınırı yok.
  */
-export const rateListAllowed = (c: PlayCounts) => { const f = pickFavorite(c); return f !== "pisti" && f !== "tavla"; };
+export const rateListAllowed = (c: PlayCounts) => { const f = pickFavorite(c); return f !== "pisti"; };

@@ -37,7 +37,6 @@ export async function computeLeaders(): Promise<{ chips: Leader[]; rate: Leader[
     db.collection("users").where("gamesPlayed", ">=", LEADER_MIN_GAMES).orderBy("gamesPlayed", "desc").limit(2000).get(),
   ]);
   const chips = chipsSnap.docs
-    // En çok oynadığı oyun Tavla olan oyuncu en çok çip listesine giremez (kullanıcının kararı, Aralık 2026)
     .filter((d) => !accountOff(d.data()) && Number(d.data().chipsWon ?? 0) > 0)
     .slice(0, LEADER_SIZE)
     .map((d) => leaderOf(d.id, d.data()));

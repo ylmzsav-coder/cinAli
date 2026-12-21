@@ -991,8 +991,6 @@ const de: Messages = {
   leadersRate: "Höchste Siegquoten",
   leadersTop: "Top {n}",
   leadersMinGames: "Um in diese Liste zu kommen, musst du mindestens {n} Spiele abgeschlossen haben.",
-  leadersTavlaRule: "Spieler, deren meistgespieltes Spiel Backgammon ist, können nicht in diese Liste kommen.",
-  leadersTavlaOut: "Backgammon ist dein meistgespieltes Spiel, daher kommst du nicht in diese Liste",
   leadersPistiRule: "Spieler, deren meistgespieltes Spiel Pişti ist, können nicht in diese Liste kommen.",
   leadersPistiOut: "Pişti ist dein meistgespieltes Spiel, daher kommst du nicht in diese Liste",
   leadersOffline: "Die Liste füllt sich, sobald Online-Spiele starten; bis dahin siehst du hier nur deinen eigenen Stand.",

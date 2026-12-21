@@ -995,8 +995,6 @@ const tr = {
   leadersRate: "Başarı oranı en yüksekler",
   leadersTop: "ilk {n}",
   leadersMinGames: "Bu listeye girebilmek için en az {n} oyun tamamlamış olmak gerekir.",
-  leadersTavlaRule: "En çok oynadığı oyun Tavla olan oyuncular bu listeye giremez.",
-  leadersTavlaOut: "En çok oynadığın oyun Tavla olduğu için bu listeye giremezsin",
   leadersPistiRule: "En çok oynadığı oyun Pişti olan oyuncular bu listeye giremez.",
   leadersPistiOut: "En çok Pişti oynadığın için listeye giremezsin",
   leadersOffline: "Liste çevrimiçi oyun açılınca dolacak; burada şimdilik yalnızca kendi durumunu görüyorsun.",

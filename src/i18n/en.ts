@@ -991,8 +991,6 @@ const en: Messages = {
   leadersRate: "Highest win rates",
   leadersTop: "top {n}",
   leadersMinGames: "You must complete at least {n} games to enter this list.",
-  leadersTavlaRule: "Players whose most-played game is backgammon cannot enter this list.",
-  leadersTavlaOut: "Backgammon is your most-played game, so you cannot enter this list",
   leadersPistiRule: "Players whose most-played game is Pishti cannot enter this list.",
   leadersPistiOut: "Pishti is your most-played game, so you cannot enter this list",
   leadersOffline: "The list will fill once online play opens; for now you only see your own standing here.",

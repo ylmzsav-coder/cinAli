@@ -60,15 +60,12 @@ export function LeadersModal({ kind, name, onClose }: { kind: LeaderKind; name: 
   const me = myRate();
   // En çok oynadığı oyun Pişti olan oyuncu başarı oranı listesine giremez
   const pistiOut = kind === "rate" && favoriteGame() === "pisti";
-  // Tavla da (kullanıcının kararı, Aralık 2026) yalnızca başarı oranı listesinden çıkar; çip listesinde sınır yok
-  // En çok oynadığı oyun Tavla olan oyuncu en çok çip listesine giremez
-  const tavlaOut = kind === "rate" && favoriteGame() === "tavla";
   const title = kind === "chips" ? t("leadersChips") : t("leadersRate");
   return (
     <div className="modal-bg" onClick={onClose}>
       <div className={`modal leaders-modal leaders-${kind}`} role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
         <h3>{kind === "chips" ? "🏆" : "⭐"} {title} <small className="muted">· {t("leadersTop", { n: LEADER_SIZE })}</small></h3>
-        {kind === "rate" && <p className="leaders-rule">ℹ️ {t("leadersMinGames", { n: LEADER_MIN_GAMES })} {t("leadersPistiRule")} {t("leadersTavlaRule")}</p>}
+        {kind === "rate" && <p className="leaders-rule">ℹ️ {t("leadersMinGames", { n: LEADER_MIN_GAMES })} {t("leadersPistiRule")}</p>}
         {!CLOUD ? (
           <p className="muted leaders-empty">{t("leadersOffline")}</p>
         ) : err ? (
@@ -99,7 +96,6 @@ export function LeadersModal({ kind, name, onClose }: { kind: LeaderKind; name: 
           <span className="leader-value">
             {kind === "chips" ? <Chips amount={myChipsWon()} />
               : pistiOut ? <small className="leader-progress leader-pisti-out">🂡 {t("leadersPistiOut")}</small>
-              : tavlaOut ? <small className="leader-progress leader-tavla-out">🎲 {t("leadersTavlaOut")}</small>
               : me.played >= LEADER_MIN_GAMES ? <><b>%{me.rate}</b><small className="muted"> · {t("leadersGames", { n: formatNumber(me.played) })}</small></>
               : <small className="leader-progress">{t("leadersProgress", { played: formatNumber(me.played), n: LEADER_MIN_GAMES })}</small>}
           </span>

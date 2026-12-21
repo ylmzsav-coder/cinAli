@@ -16,6 +16,10 @@ describe("en çok oynanan oyun ve başarı oranı listesi (Pişti kuralı)", () 
     expect(pickFavorite(c({ tables: 200, pisti: 150 }))).toBe("pisti");
     expect(rateListAllowed(c({ tables: 200, pisti: 150 }))).toBe(false);
   });
+  it("en çok Tavla oynayan başarı oranı listesine girebilir", () => {
+    expect(pickFavorite(c({ tables: 200, tavla: 150 }))).toBe("tavla");
+    expect(rateListAllowed(c({ tables: 200, tavla: 150 }))).toBe(true);
+  });
   it("eşitlikte Pişti seçilmez (listeye girer)", () => {
     expect(pickFavorite(c({ tables: 100, pisti: 50 }))).toBe("okey");
     expect(rateListAllowed(c({ tables: 100, pisti: 50 }))).toBe(true);
