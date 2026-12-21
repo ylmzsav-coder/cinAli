@@ -4,7 +4,7 @@ const tr = {
   loadingDict: "Sözlük yükleniyor…",
   dictError: "Sözlük yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.",
   defaultName: "Sen",
-  botNames: ["Ayşe", "Mehmet", "Zeynep", "Sibel", "Murat", "Elif", "Ayşegül", "Mustafa", "Zehra", "Fatma", "Ahmet", "Selin", "Hülya", "Ali", "Büşra", "Derya", "Hasan", "Deniz", "Gül", "Emre", "Cem", "Esra", "Burak", "Serkan", "Merve", "Kemal", "Tuba", "Seda", "Okan", "Volkan", "Aslı", "Hakan", "Melike", "Nilay", "Serdar", "Onur", "Canan", "Yusuf", "Dilek", "Ebru", "Ömer", "Can", "Gamze", "Kaan", "Nazlı", "Pınar", "Barış", "Oğuz", "Özlem", "Tolga", "Şule", "Tuğba", "Uğur", "Levent", "Sevgi", "Erkan", "Hande", "Leyla", "Sinan", "Tarık"],
+  botNames: ["Ayşe", "Gökay", "Zeynep", "Sibel", "Murat", "Elif", "Ayşegül", "Mustafa", "Zehra", "Fatma", "Ahmet", "Selin", "Hülya", "Ali", "Büşra", "Derya", "Hasan", "Deniz", "Gül", "Emre", "Cem", "Esra", "Burak", "Serkan", "Merve", "Kemal", "Tuba", "Seda", "Okan", "Volkan", "Aslı", "Hakan", "Melike", "Nilay", "Serdar", "Onur", "Canan", "Yusuf", "Dilek", "Ebru", "Ömer", "Can", "Gamze", "Kaan", "Nazlı", "Pınar", "Barış", "Oğuz", "Özlem", "Tolga", "Şule", "Tuğba", "Uğur", "Levent", "Sevgi", "Erkan", "Hande", "Leyla", "Sinan", "Tarık"],
   back: "‹ Geri",
   language: "Dil",
   wordLanguage: "Kelime dili",
