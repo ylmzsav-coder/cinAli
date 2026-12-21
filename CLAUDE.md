@@ -33,7 +33,7 @@ Bu dosya her yeni oturumun başında okunur.
 - **Pişti ve başarı oranı listesi (kullanıcının kararı, Aralık 2026):** Pişti tek masa (giriş 25, kazanana 50), yalnızca
   yazılı sohbet. Pişti oyunları profile, başarı oranına ve kazanılan çipe işlenir; ama profilinde **en çok oynadığı oyun
   Pişti** olan oyuncu "Başarı oranı en yüksekler" listesine giremez (`src/favorite.ts`, sunucuda `users.byGame`).
-- **Tavla ve başarı oranı listesi (kullanıcının kararı, Aralık 2026):** Pişti gibi tek masa (giriş 25, kazanana 50),
+- **Tavla ve başarı oranı listesi (kullanıcının kararı, Aralık 2026):** tek masa (giriş 100, kazanana 200; önce 25 → 50 idi),
   yalnızca yazılı sohbet. Tavla oyunları profile, başarı oranına ve kazanılan çipe işlenir; ama profilinde **en çok
   oynadığı oyun Tavla** olan oyuncu da Pişti gibi "Başarı oranı en yüksekler" listesine giremez (`rateListAllowed`,
   `src/favorite.ts`); "En çok çip kazananlar" listesinde oyun sınırı yok. Ana menüde

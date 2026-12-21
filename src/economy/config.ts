@@ -17,9 +17,9 @@ export const CIFTE_STAKES: readonly { entry: number; prize: number }[] = [
 export const PISTI_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 25, prize: 50 },
 ];
-/** Tavla: tek masa, giriş 25, kazanana 50 (kullanıcının kararı, Aralık 2026; oyun skoruna işlenmez). */
+/** Tavla: tek masa, giriş 100, kazanana 200 (kullanıcının kararı, Aralık 2026; önce 25 → 50 idi). */
 export const TAVLA_STAKES: readonly { entry: number; prize: number }[] = [
-  { entry: 25, prize: 50 },
+  { entry: 100, prize: 200 },
 ];
 /**
  * Rakamlı Okey ve 101 Okey (4 kişi; Word 101 Masa 1 ve 2'nin yerine, kullanıcının isteği Aralık 2026):

@@ -751,7 +751,7 @@ for (const tb of TABLES) {
       check("Çarli %31, Sosyete %76, Fifty Cent %50 başarı oranı siyah yazıyla", r[0]?.[0] === "Başarı oranı %31" && r[1]?.[0] === "Başarı oranı %76" && r[2]?.[0] === "Başarı oranı %50" && r.every((x) => x?.[1] === "rgb(17, 17, 17)"), JSON.stringify(r));
       await h.context().close();
     }
-    // Tavla: tek masa (giriş 25, kazanana 50); zar at, yeşil haneye pul oynat; sonuç profile işlenir
+    // Tavla: tek masa (giriş 100, kazanana 200); zar at, yeşil haneye pul oynat; sonuç profile işlenir
     {
       const q = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
       check("Tavla düğmesi Pişti'nin yanında; Kelimelerin Kök Değeri sağda Pişti / Tavla'nın altında tek şerit", (await q.locator(".hub-wordnum-split .tavla-hub").count()) === 1 && (await q.locator(".hub-right .hub-kok-row .leader-wordnum").count()) === 1 && (await q.locator(".hub-leaders .leader-wordnum").count()) === 0);
@@ -764,7 +764,7 @@ for (const tb of TABLES) {
       await q.locator(".lobby-info button.primary").first().tap(); await W(q, 900);
       const bal1 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
       check("Tavla: tahta akçaağaç, çıkış düğmesi en sağda", await q.evaluate(() => { const b = getComputedStyle(document.querySelector(".tv-board")).backgroundImage; const x = document.querySelector(".tavla-game .ct-leave").getBoundingClientRect(); return /241, 217, 171/.test(b) && x.right > innerWidth - 60; }));
-      check("Tavla masası: 24 hane, 30 pul; girişte 25 çip düşer", (await q.locator(".tv-pt").count()) === 24 && (await q.locator(".tv-pt .tv-chk").count()) === 30 && bal0 - bal1 === 25, `${bal0} → ${bal1}`);
+      check("Tavla masası: 24 hane, 30 pul; girişte 100 çip düşer", (await q.locator(".tv-pt").count()) === 24 && (await q.locator(".tv-pt .tv-chk").count()) === 30 && bal0 - bal1 === 100, `${bal0} → ${bal1}`);
       let moved = false;
       for (let k = 0; k < 30 && !moved; k++) {
         if (await q.locator(".tv-roll").count()) { await q.locator(".tv-roll").tap({ force: true }); await W(q, 300); continue; }
@@ -798,7 +798,7 @@ for (const tb of TABLES) {
       if (!(await q.locator(".tavla-game").count()) && (await q.locator(".tavla-hub").count())) { await q.locator(".tavla-hub").tap(); await W(q, 800); }
       const st1 = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
       const bal2 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
-      check("Tavla kazanınca 50 çip; profile işlenir (oynanan, kazanılan oyun ve kazanılan çip artar; en çok oynanan oyun için sayılır)", bal2 - bal1 === 50 && (st1.gamesPlayed ?? 0) === (st0.gamesPlayed ?? 0) + 1 && (st1.gamesWon ?? 0) === (st0.gamesWon ?? 0) + 1 && (st1.chipsWon ?? 0) === (st0.chipsWon ?? 0) + 50 && (st1.byGame?.tavla ?? 0) === 1, JSON.stringify({ bal1, bal2, st1 }));
+      check("Tavla kazanınca 200 çip; profile işlenir (oynanan, kazanılan oyun ve kazanılan çip artar; en çok oynanan oyun için sayılır)", bal2 - bal1 === 200 && (st1.gamesPlayed ?? 0) === (st0.gamesPlayed ?? 0) + 1 && (st1.gamesWon ?? 0) === (st0.gamesWon ?? 0) + 1 && (st1.chipsWon ?? 0) === (st0.chipsWon ?? 0) + 200 && (st1.byGame?.tavla ?? 0) === 1, JSON.stringify({ bal1, bal2, st1 }));
       await q.context().close();
     }
     // Kelimelerin Kök Değeri: kalem hareketleri toplanır, rakamları tek basamağa iner; uzay tablosu altı kelime, hepsi 16 → 7
