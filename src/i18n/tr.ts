@@ -4,7 +4,7 @@ const tr = {
   loadingDict: "Sözlük yükleniyor…",
   dictError: "Sözlük yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.",
   defaultName: "Sen",
-  botNames: ["Ayşe", "Mehmet", "Zeynep", "Sibel", "Murat", "Elif", "Ayşegül", "Mustafa", "Zehra"],
+  botNames: ["Ayşe", "Mehmet", "Zeynep", "Sibel", "Murat", "Elif", "Ayşegül", "Mustafa", "Zehra", "Fatma", "Ahmet", "Selin", "Hülya", "Ali", "Büşra", "Derya", "Hasan", "Deniz", "Gül", "Emre", "Cem", "Esra", "Burak", "Serkan", "Merve", "Kemal", "Tuba", "Seda", "Okan", "Volkan"],
   back: "‹ Geri",
   language: "Dil",
   wordLanguage: "Kelime dili",

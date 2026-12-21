@@ -48,17 +48,17 @@ export function tk(key: string, params?: Params): string {
 }
 
 /**
- * Bilgisayar oyuncularının adları: her bilgisayarın 3 adı var, her yeni oyunda sıradaki ada geçer
- * (Ayşe → Sibel → Ayşegül …; kullanıcının isteği). Katalogda 9 ad: 1. tur 3 ad, 2. tur 3 ad, 3. tur 3 ad.
+ * Bilgisayar oyuncularının adları: her bilgisayarın birkaç adı var, her yeni oyunda sıradaki ada geçer
+ * (Ayşe → Sibel → Ayşegül …; kullanıcının isteği). Katalogda 3'erli turlar: Türkçede 10 tur (30 ad), diğer dillerde 3 tur.
  * Yalnızca yeni oyun kurulurken çağrılır; her çağrı turu bir ilerletir.
  */
 const BOT_ROUND_KEY = "wordokey.botRound";
 export const botNames = (): string[] => {
   const all = CATALOGS[ui].botNames;
   let k = 0;
-  try { k = Number(localStorage.getItem(BOT_ROUND_KEY)) || 0; localStorage.setItem(BOT_ROUND_KEY, String((k + 1) % 3)); } catch { /* yok */ }
+  try { k = Number(localStorage.getItem(BOT_ROUND_KEY)) || 0; localStorage.setItem(BOT_ROUND_KEY, String((k + 1) % 1000)); } catch { /* yok */ }
   const r = k % Math.max(1, Math.floor(all.length / 3));
-  return all.length >= 9 ? all.slice(r * 3, r * 3 + 3) : all.slice(0, 3);
+  return all.slice(r * 3, r * 3 + 3);
 };
 
 /** Motor/sunucu hatasını (code + params) kullanıcının dilinde metne çevirir. */
