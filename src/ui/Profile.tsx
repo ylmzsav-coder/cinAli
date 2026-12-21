@@ -1,3 +1,4 @@
+import { AdButton } from "./AdButton";
 import { PUSH_ON, WEB_PUSH_ON, askWebPush, webPushPermission } from "../push";
 import { W101Icon } from "./BrandLogo";
 import { PhotoCrop } from "./PhotoCrop";
@@ -333,6 +334,8 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
               {shown}{settings && onSettings && <span className="name-pen" aria-hidden> ✏️</span>}
             </button>
           )}
+          {/* İzle kazan: ana menüden profilin üstüne, adın sağına taşındı (kullanıcının isteği) */}
+          {settings && onSettings && !editName && <AdButton />}
           {nameNote && <div className="name-note" role="alert">{nameNote}</div>}
         </div>
         {tab === "settings" && settings && onSettings ? (

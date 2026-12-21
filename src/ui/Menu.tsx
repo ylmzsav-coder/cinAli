@@ -21,7 +21,6 @@ import { SitFriendChoices, SosyeteLobby, TableLobby, TwoLobby } from "./Lobby";
 import { LobbyRulesLink } from "./LobbyRules";
 import { ChatTermsModal } from "./Terms";
 import { LangPicker } from "./LangPicker";
-import { AdButton } from "./AdButton";
 import { OnlineCount } from "./OnlineCount";
 import { chatTermsAccepted } from "../terms";
 import { KumbaraIcon } from "./Kumbara";
@@ -274,8 +273,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             {/* Kelime dili seçicisi kaldırıldı: kelime dili, oynanabilir bir dilse arayüz diliyle birlikte değişir (changeUi) */}
             <div className="lang-bar">
               <LangPicker value={settings.uiLang} onChange={changeUi} />
-              {/* Yönetici paneli profil penceresinde (yasal bağlantıların yanında) */}
-              <AdButton />
+              {/* Yönetici paneli profil penceresinde (yasal bağlantıların yanında); İzle kazan da profilde, adın sağında */}
             </div>
           </div>
           <Logo />
