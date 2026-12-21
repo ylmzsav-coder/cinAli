@@ -70,6 +70,12 @@ export const SEA16_WORDS = ["KUZEY", "BEYAZ", "DOĞU ÇİN", "FİLİPİN", "TASM
 /** Deniz 17'lisi: aynı denizlerden tam 17 hareketli (kök 8) olanlar; PECHORA özgün (Latin) yazılışıyla (kullanıcının isteği; Türkçe "Peçora" 15). */
 export const SEA17_WORDS = ["BERİNG", "LAKADİV", "PECHORA"];
 
+/** Denizler, adın tamamıyla ("… Denizi"): kök değeri 7 olanlar. */
+export const SEAFULL7_WORDS = ["İYON DENİZİ", "SULU DENİZİ", "CAVA DENİZİ", "SAVU DENİZİ", "SOMOV DENİZİ", "LİGURYA DENİZİ", "BALEAR DENİZİ", "ALBORAN DENİZİ", "İRLANDA DENİZİ", "WADDEN DENİZİ", "MERCAN DENİZİ", "WANDEL DENİZİ", "BELLİNGSHAUSEN DENİZİ"];
+
+/** Denizler, adın tamamıyla: kök değeri 8 olanlar. */
+export const SEAFULL8_WORDS = ["KARADENİZ", "EGE DENİZİ", "JAPON DENİZİ", "BALİ DENİZİ", "SCOTİA DENİZİ", "DAVİS DENİZİ", "BARENTS DENİZİ", "CELEBES DENİZİ", "KARAYİP DENİZİ", "HALMAHERA DENİZİ"];
+
 /** Dağlar: bilinen 142 dağ ve sıradağın yalın adlarından ("Dağı" olmadan; DAĞI = 9, kökü değiştirmez) kök değeri 7 olanlar. Bazıları özgün yazılışıyla. */
 export const MOUNTAIN7_WORDS = ["ULUDAĞ", "ZİGANA", "DENALİ", "VEZÜV", "KENYA", "OLYMPUS", "MUSALA", "TRİGLAV", "TUBKAL", "ALPLER", "ANDLAR", "KAFKAS", "SPİL", "SİON", "DHAULAGİRİ", "PUNCAK JAYA", "KAÇKARLAR", "TOROS DAĞLARI", "KANGCHENJUNGA"];
 
