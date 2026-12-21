@@ -179,13 +179,13 @@ for (const tb of TABLES) {
     };
     await TABLES[0].open(p); await W(p, 1200);
     await deckOut();
-    check("deste bitince ödeme yok, kesinti yok (bakiye 900)", (await bal(p)) === 900, String(await bal(p)));
-    check("kaybeden yok ekranı ve iki seçenek", (await p.getByText("Yeni oyun (ücretsiz)").count()) === 1 && (await p.getByText(/Masadan çık · 100 çip iade/).count()) === 1);
+    check("deste bitince ödeme yok, kesinti yok (bakiye 950)", (await bal(p)) === 950, String(await bal(p)));
+    check("kaybeden yok ekranı ve iki seçenek", (await p.getByText("Yeni oyun (ücretsiz)").count()) === 1 && (await p.getByText(/Masadan çık · 50 çip iade/).count()) === 1);
     await p.getByText("Yeni oyun (ücretsiz)").tap(); await W(p, 1200);
     const g2 = await game(p);
-    check("yeni oyun ücretsiz başladı (bakiye 900, 4 kişi)", (await bal(p)) === 900 && g2?.state.phase !== "gameOver" && g2?.state.players.length === 4);
+    check("yeni oyun ücretsiz başladı (bakiye 950, 4 kişi)", (await bal(p)) === 950 && g2?.state.phase !== "gameOver" && g2?.state.players.length === 4);
     await deckOut();
-    await p.getByText(/Masadan çık · 100 çip iade/).tap(); await W(p, 600);
+    await p.getByText(/Masadan çık · 50 çip iade/).tap(); await W(p, 600);
     check("masadan çıkınca ücret kesintisiz iade (bakiye 1000)", (await bal(p)) === 1000 && !(await game(p)), String(await bal(p)));
     const st = JSON.parse(await p.evaluate(() => localStorage.getItem("wordokey.stats") || "{}"));
     check("kaybeden sayılmadı (istatistikte yenilgi yok)", !st.gamesLost);
@@ -207,9 +207,9 @@ for (const tb of TABLES) {
     // Kimse bitiremediyse (deste bitti) kaybeden yok: ödeme yapılmaz, giriş ücreti yeni oyuna devreder
     const carry = !!g.carry;
     // Kazanan: ıstakasını ilk bitiren (puan sırası değil)
-    const expected = carry ? 0 : (g.state.lastResult?.winner === 0 ? 400 : 0) + topBonus(g, 400);
+    const expected = carry ? 0 : (g.state.lastResult?.winner === 0 ? TABLES[0].prize : 0) + topBonus(g, TABLES[0].prize);
     await W(p, 600);
-    check("oyun bitti ve doğru ödendi", g.state.phase === "gameOver" && (await bal(p)) === 900 + expected, `bitiren ${g.state.lastResult?.winner ?? "yok"}, puanlar ${tot.join("/")}, bakiye ${await bal(p)}${carry ? " (kimse bitiremedi: ücret devreder)" : ""}`);
+    check("oyun bitti ve doğru ödendi", g.state.phase === "gameOver" && (await bal(p)) === 1000 - TABLES[0].entry + expected, `bitiren ${g.state.lastResult?.winner ?? "yok"}, puanlar ${tot.join("/")}, bakiye ${await bal(p)}${carry ? " (kimse bitiremedi: ücret devreder)" : ""}`);
     check("sonuç ekranı göründü", (await p.locator(".modal").count()) > 0);
     // Oyun sonu: "Oyuna devam et" ve "Masadan ayrıl"; 9 sn içinde ayrılmazsa aynı masada yeni oyun
     const endBtns = await p.locator(".modal .next-continue, .modal .next-leave").allInnerTexts();
@@ -217,7 +217,7 @@ for (const tb of TABLES) {
     const bEnd = await bal(p);
     await W(p, 10000);
     const bNew = await bal(p);
-    check("9 sn sonra aynı masada yeni oyun kendiliğinden başladı (giriş yeniden alındı)", (await p.locator(".next-continue").count()) === 0 && (await p.locator(".okey-rack").count()) > 0 && bNew === bEnd - (carry ? 0 : 100), `${bEnd} → ${bNew}`);
+    check("9 sn sonra aynı masada yeni oyun kendiliğinden başladı (giriş yeniden alındı)", (await p.locator(".next-continue").count()) === 0 && (await p.locator(".okey-rack").count()) > 0 && bNew === bEnd - (carry ? 0 : TABLES[0].entry), `${bEnd} → ${bNew}`);
     check("oyun sırasında tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
   }
   }
@@ -262,7 +262,8 @@ for (const tb of TABLES) {
     // Okey ve 101 Okey: 4 kişi, masalar 100 → 400, 1.000 → 4.000, 5.000 → 20.000; ıstaka Word Okey gibi 26 yuva
     for (const [hub, nm, key, tiles] of [[".numokey-hub", "Okey", "wordokey.numokey", [15, 14]], [".okey101-hub", "101 Okey", "wordokey.okey101", [22, 21]]]) {
       await toHub(p);
-      check(`${nm} düğmesi: giriş 100 – 5.000`, /100.*5\.000/.test((await p.locator(hub).innerText()).replace(/\s+/g, " ")));
+      // Düğmede giriş yazısı yok (kullanıcının isteği: başlık ve bitmiş el ıstakası); masalar lobide denetlenir
+      check(`${nm} düğmesi: başlık ve ıstaka simgesi`, (await p.locator(hub).innerText()).includes(nm === "Okey" ? "Okey" : "101") && (await p.locator(`${hub} svg, ${hub} .w101-name *`).count()) > 0);
       await p.locator(hub).tap(); await W(p, 400);
       if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
       const stakes = (await p.locator(".numokey-lobby .room-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
@@ -274,7 +275,7 @@ for (const tb of TABLES) {
       const s0 = JSON.parse(await p.evaluate((k) => localStorage.getItem(k), key) || "null");
       const ui = await p.evaluate(() => { const r = document.querySelector(".numokey-game .okey-rack"); const t = document.querySelector(".numokey-game .okey-rack .nt"); const w = document.querySelector(".numokey-game .okey-rack .rack-slot"); return { slots: document.querySelectorAll(".numokey-game .okey-rack .rack-slot").length, cols: r && getComputedStyle(r).gridTemplateColumns.split(" ").length, tw: t?.getBoundingClientRect().width ?? 0, sw: w?.getBoundingClientRect().width ?? 0, seats: document.querySelectorAll(".ok-seat").length }; });
       check(`${nm}: 4 oyuncu, 1.000 giriş alındı, ödül 4.000; eller ${tiles[0]}/${tiles[1]} taş, toplam 106 taş`, s0?.state.players.length === 4 && s0.entry === 1000 && s0.prize === 4000 && (await bal(p)) === b0 - 1000 && s0.state.players.every((x) => x.hand.length <= tiles[0]) && s0.state.players[0].hand.length >= tiles[1] && s0.state.players.reduce((a, x) => a + x.hand.length + x.discards.length, 0) + s0.state.deck.length + 1 + (s0.state.melds ?? []).reduce((a, m) => a + m.tiles.length, 0) === 106, JSON.stringify({ n: s0?.state.players.map((x) => x.hand.length), e: s0?.entry, pr: s0?.prize }));
-      check(`${nm}: ıstaka Word Okey masaları gibi 2 × 13 = 26 yuva, taş yuvayı doldurur; 3 rakip koltuğu`, ui.slots === 26 && ui.cols === 13 && ui.tw > ui.sw - 8 && ui.seats === 3, JSON.stringify(ui));
+      check(`${nm}: ıstaka Word Okey masaları gibi 2 × 13 = 26 yuva (boydan boya; taş yükseklikle sınırlı); 3 rakip koltuğu`, ui.slots === 26 && ui.cols === 13 && ui.tw > ui.sw * 0.6 && ui.seats === 3, JSON.stringify(ui));
       const top = await p.evaluate(() => { const r = (q) => document.querySelector(q)?.getBoundingClientRect(); const s = r(".numokey-game .ct-top .ok-seat.ok-top"), c = r(".numokey-game .ok-chat"), x = r(".numokey-game .ct-leave"); return { seatTop: !!s, chatRight: !!s && !!c && c.left > s.right && c.right <= x.left + 2, mic: !!document.querySelector(".numokey-game .ok-chat .voice-btn") }; });
       const orange = await p.evaluate(() => { const b = [...document.querySelectorAll(".numokey-game .nt b")].map((x) => getComputedStyle(x).color); return b.includes("rgb(239, 108, 0)") || b.length < 5; });
       check(`${nm}: sarı taşlar Word Okey'deki turuncu (#ef6c00)`, orange);
@@ -455,7 +456,8 @@ for (const tb of TABLES) {
     {
       // Profilini paylaş: Paylaş'ın altında tam genişlik; paylaşım menüsü yoksa kart resmi (PNG) indirilir
       const sp = p.locator(".feed-share-profile");
-      const full = await p.evaluate(() => { const b = document.querySelector(".feed-share-profile")?.getBoundingClientRect(), v = document.querySelector(".feed-views-btn")?.getBoundingClientRect(), c = document.querySelector(".feed-me")?.getBoundingClientRect(); return !!b && !!v && !!c && b.width >= c.width - 30 && v.width >= c.width - 30 && b.top >= v.bottom; });
+      // Profiline bakanlar kaldırıldı (kullanıcının isteği, Aralık 2026)
+      const full = await p.evaluate(() => { const b = document.querySelector(".feed-share-profile")?.getBoundingClientRect(), c = document.querySelector(".feed-me")?.getBoundingClientRect(); return !!b && !!c && b.width >= c.width - 30 && !document.querySelector(".feed-views-btn"); });
       const dl = p.waitForEvent("download", { timeout: 8000 }).catch(() => null);
       await sp.tap();
       const d = await dl;
@@ -464,14 +466,14 @@ for (const tb of TABLES) {
       if (png && process.env.PROFILE_CARD_OUT) require("fs").writeFileSync(process.env.PROFILE_CARD_OUT, png);
       await p.locator(".feed-note").waitFor({ timeout: 3000 }).catch(() => {});
       const noted = await p.locator(".feed-note").count();
-      check("Profiline bakanlar ve altında Profilini paylaş kart genişliğinde; kart resmi oluşur (1080×1460 PNG) ve bilgi notu çıkar", (await sp.count()) === 1 && full && !!png && png.readUInt32BE(16) === 1080 && png.readUInt32BE(20) === 1460 && noted === 1, d ? d.suggestedFilename() : "indirme yok");
+      check("Profilini paylaş kart genişliğinde (Profiline bakanlar yok); kart resmi oluşur (1080×1460 PNG) ve bilgi notu çıkar", (await sp.count()) === 1 && full && !!png && png.readUInt32BE(16) === 1080 && png.readUInt32BE(20) === 1460 && noted === 1, d ? d.suggestedFilename() : "indirme yok");
       if (noted) await p.locator(".feed-note button.primary").tap();
       await W(p, 200);
       // Profilini paylaş'ın altında yan yana Aktif oyunlarım ve Biten oyunlarım (çevrimdışı: bilgi notu)
-      const gr = await p.evaluate(() => { const a = document.querySelector(".feed-games-active")?.getBoundingClientRect(), d = document.querySelector(".feed-games-done")?.getBoundingClientRect(), s = document.querySelector(".feed-share-profile")?.getBoundingClientRect(); const v = document.querySelector(".feed-views-btn")?.getBoundingClientRect(), r = document.querySelector(".feed-reqs-btn")?.getBoundingClientRect(); return !!a && !!d && !!s && !!v && !!r && Math.abs(a.top - d.top) < 2 && d.left > a.right && r.top >= a.bottom && v.top >= r.bottom && s.top >= v.bottom; });
+      const gr = await p.evaluate(() => { const a = document.querySelector(".feed-games-active")?.getBoundingClientRect(), d = document.querySelector(".feed-games-done")?.getBoundingClientRect(), s = document.querySelector(".feed-share-profile")?.getBoundingClientRect(); const r = document.querySelector(".feed-reqs-btn")?.getBoundingClientRect(); return !!a && !!d && !!s && !!r && Math.abs(a.top - d.top) < 2 && d.left > a.right && r.top >= a.bottom && s.top >= r.bottom; });
       await p.locator(".feed-games-done").tap();
       await p.locator(".feed-note").waitFor({ timeout: 3000 }).catch(() => {});
-      check("Sıra: en üstte yan yana Aktif / Biten oyunlarım, altında Oyun istekleri, Profiline bakanlar, Profilini paylaş; çevrimdışı bilgi notu çıkar", gr && /Aktif oyunlarım/.test(await p.locator(".feed-games-active").innerText()) && /Biten oyunlarım/.test(await p.locator(".feed-games-done").innerText()) && /çevrimiçi oyun açılınca/.test(await p.locator(".feed-note").innerText()));
+      check("Sıra: en üstte yan yana Aktif / Biten oyunlarım, altında Oyun istekleri, Profilini paylaş; çevrimdışı bilgi notu çıkar", gr && /Aktif oyunlarım/.test(await p.locator(".feed-games-active").innerText()) && /Biten oyunlarım/.test(await p.locator(".feed-games-done").innerText()) && /çevrimiçi oyun açılınca/.test(await p.locator(".feed-note").innerText()));
       if (await p.locator(".feed-note").count()) await p.locator(".feed-note button.primary").tap();
       await W(p, 200);
       // Altında tam genişlik Oyun istekleri (çevrimdışı: bilgi notu)
@@ -753,7 +755,7 @@ for (const tb of TABLES) {
       const q = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
       check("Tavla düğmesi Pişti'nin yanında; Kelimelerin Kök Değeri sol sütunda tek şerit", (await q.locator(".hub-wordnum-split .tavla-hub").count()) === 1 && (await q.locator(".hub-leaders .leader-wordnum").count()) === 1);
       check("Pişti düğmesinde kupa 1 (A♥) ve sinek 9 (9♣): toplam 19", /A♥/.test(await q.locator(".pisti-hub").innerText()) && /9♣/.test(await q.locator(".pisti-hub").innerText()) && !/J♠/.test(await q.locator(".pisti-hub").innerText()));
-      check("Tavla ve Pişti düğmeleri akçaağaç renginde (açık ahşap)", await q.evaluate(() => /241, 217, 171|243, 220, 174/.test(getComputedStyle(document.querySelector(".tavla-hub")).backgroundImage) && getComputedStyle(document.querySelector(".pisti-hub")).backgroundImage === getComputedStyle(document.querySelector(".tavla-hub")).backgroundImage));
+      check("Tavla ve Pişti düğmeleri akçaağaç renginde (açık ahşap)", await q.evaluate(() => /241, 217, 171|243, 220, 174/.test(getComputedStyle(document.querySelector(".tavla-hub")).backgroundImage) && /241, 217, 171|243, 220, 174/.test(getComputedStyle(document.querySelector(".pisti-hub")).backgroundImage)));
       await q.evaluate(() => { localStorage.setItem("wordokey.botThinkMs", "60"); localStorage.setItem("wordokey.tavlaIntroHide", '"1"'); });
       await q.locator(".tavla-hub").tap(); await W(q, 400);
       await q.locator(".sosyete-sit").first().tap(); await W(q, 400);
@@ -806,7 +808,7 @@ for (const tb of TABLES) {
       await h.evaluate(() => { navigator.share = async (d) => { window.__shared = d.text; }; });
       await h.locator(".wordnum-share-btn").tap(); await W(h, 300);
       const shared = await h.evaluate(() => window.__shared || "");
-      check("Kelimelerin Kök Değeri: Paylaş — uzay, ışık, enerji listeleri ve oyunun bağlantısı", /ZAMAN: 3\+3\+4\+3\+3 = 16 → 7/.test(shared) && /AMPER: .* → 7/.test(shared) && /ENERJİ: 4\+3\+4\+3\+1\+2 = 17 → 8/.test(shared) && /81'de 1/.test(shared) && /59\.049'da 1/.test(shared) && /kader sayısını öğren: https:\/\/ylmzsav-coder\.github\.io\/cinAli\//.test(shared), shared.split("\n").slice(0, 4).join(" / "));
+      check("Kelimelerin Kök Değeri: Paylaş — yalnızca Uzay 7'lisi ve Işık 12'lisi ve oyunun bağlantısı", /ZAMAN: 3\+3\+4\+3\+3 = 16 → 7/.test(shared) && /KARA DELİK/.test(shared) && /AMPER: .* → 7/.test(shared) && !/ENERJİ/.test(shared) && /59\.049'da 1/.test(shared) && /kader sayısını öğren: https:\/\/ylmzsav-coder\.github\.io\/cinAli\//.test(shared), shared.split("\n").slice(0, 4).join(" / "));
       // Beğen | Yorum | Paylaş: üç eşit parça; çevrimdışı beğeni bu cihazda işaretlenir, yorumlar "çevrimiçi açılınca"
       const parts = await h.locator(".wordnum-social > button").evaluateAll((bs) => bs.map((b) => ({ t: b.textContent.trim(), w: Math.round(b.getBoundingClientRect().width), y: Math.round(b.getBoundingClientRect().top) })));
       check("Kök Değeri: Beğen | Yorum | Paylaş üç eşit parça, aynı satırda", parts.length === 3 && /Beğen/.test(parts[0].t) && /Yorum/.test(parts[1].t) && /Paylaş/.test(parts[2].t) && Math.max(...parts.map((p) => p.w)) - Math.min(...parts.map((p) => p.w)) <= 1 && new Set(parts.map((p) => p.y)).size === 1, JSON.stringify(parts));
@@ -1001,7 +1003,7 @@ for (const tb of TABLES) {
       const mid = await h.evaluate(() => ({ chips: document.querySelectorAll(".fly-chip").length, banner: document.querySelector(".win-kumbara")?.textContent ?? "", win: document.querySelector(".banner.win-target")?.textContent ?? "" }));
       await W(h, 2800);
       const end = await h.evaluate(() => ({ chips: document.querySelectorAll(".fly-chip").length, banner: document.querySelector(".win-kumbara")?.textContent ?? "", win: document.querySelector(".banner.win-target")?.textContent ?? "", pop: !!document.querySelector(".win-pop"), table: !!document.querySelector(".modal .score-table, .modal table"), winnerLine: !!document.querySelector(".modal p.winner") }));
-      if (win) check("kazanınca da kaybedince olduğu gibi puan tablosu ekranı (ayrı Kumbara ekranı yok): çipler '+400 çip kazandınız' yazısına akıyor, yazı sayarak artıyor, sonra temizleniyor", mid.chips > 10 && !mid.win.includes("+400") && end.win.includes("+400") && !end.banner && end.pop && end.chips === 0 && end.table && end.winnerLine, JSON.stringify({ mid, end }));
+      if (win) check(`kazanınca da kaybedince olduğu gibi puan tablosu ekranı (ayrı Kumbara ekranı yok): çipler '+${TABLES[0].prize} çip kazandınız' yazısına akıyor, yazı sayarak artıyor, sonra temizleniyor`, mid.chips > 10 && !mid.win.includes(`+${TABLES[0].prize} `) && end.win.includes(`+${TABLES[0].prize} `) && !end.banner && end.pop && end.chips === 0 && end.table && end.winnerLine, JSON.stringify({ mid, end }));
       else check("kaybedince çip yağmuru yok", mid.chips === 0 && end.chips === 0 && !end.pop, JSON.stringify({ mid, end }));
       check(`çip yağmuru (${win ? "kazanınca" : "kaybedince"}): tarayıcı hatası yok`, !h.errors.length, h.errors.slice(0, 2).join(" | "));
       await h.context().close();

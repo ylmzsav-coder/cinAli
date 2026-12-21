@@ -3870,3 +3870,28 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .pisti-opp.dealing { --deal-from: 30vw 30vh; }
 .pisti-hand-row.dealing { --deal-from: 30vw -30vh; }
 .pisti-pile.dealing { --deal-from: 22vw 0; }
+/* Dar ekranda (iPhone SE, küçük Android) üst çubuk sığsın: Mağaza ve Kurallar yalnızca simge (İzle Kazan'ın üstüne binmesin) */
+@media (max-width: 760px) {
+  .hub-right > .hub-toggles .top-pill .top-pill-label { display: none; }
+  .hub-right > .hub-toggles .top-pill { padding: 0 8px !important; }
+}
+/* Kısa ekranda (iPhone SE, küçük Android yatay) oda kartları sığsın: giriş satırı gizlenir (lobide yazıyor),
+   başlık ve başarı oranı tek satır, küçük yazı; Fifty Cent başlığı Çayhane'nin üstüne taşmasın */
+@media (max-height: 380px) {
+  .hub .hub-right .hub-row > button .caylak-sub { display: none !important; }
+  .hub .hub-right .hub-row > button { overflow: hidden; gap: 1px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+  .hub .hub-right .ozel-hub .ozel-top, .hub .hub-right .ozel-hub .ozel-rate,
+  .hub .hub-right .hub-row > button .tier-rate { white-space: nowrap !important; font-size: 0.78em !important; line-height: 1.1 !important; }
+}
+@media (max-height: 380px) {
+  .hub .hub-right .ozel-hub .carli-chat, .hub .hub-right .usta-hub .carli-chat { font-size: 0.95em !important; bottom: 3px !important; left: 5px !important; }
+  .hub-left > .hub-leaders .hub-feed-row .leader-btn { min-height: 34px !important; font-size: 0.8rem !important; }
+  .hub-left > .hub-leaders .leader-wordnum { min-height: 30px !important; }
+}
+@media (max-height: 380px) {
+  .hub-left > .hub-leaders .hub-leader-row .leader-btn { font-size: 0.76rem !important; min-height: 36px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+  .hub-left > .hub-leaders { gap: 5px !important; }
+}
+@media (max-height: 380px) {
+  .hub-left > .brand { margin-top: -4px !important; margin-bottom: -2px !important; }
+}

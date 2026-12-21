@@ -36,6 +36,8 @@ async function player(browser, name) {
     localStorage.setItem("wordokey.account", '{"method":"guest"}');
     localStorage.setItem("wordokey.birthYear", "1980");
     localStorage.setItem("wordokey.welcomeSeen", "1");
+    // Sohbetli masaların ilk giriş kartı (Uzay, Çiftetelli, Pişti, Tavla, Okey) testleri durdurmasın
+    [".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01"));
     localStorage.setItem("wordokey.news.words3", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-12-09" }));
     localStorage.setItem("cinali.settings", JSON.stringify({ name, uiLang: "tr", gameLang: "tr", music: false, sound: false, vibration: false }));
@@ -114,10 +116,10 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
 
   // Ali oturur, bekleme masası açılır; Bea aynı masaya oturur
   await A.locator(".cayhane-hub").tap(); await W(A, 400);
-  await A.locator(".cayhane-lobby .room-stake button").nth(2).tap(); await A.locator(".cayhane-lobby .sosyete-sit").tap();
+  await A.locator(".cayhane-lobby .room-stake button").last().tap(); await A.locator(".cayhane-lobby .sosyete-sit").tap();
   await until(async () => (await A.locator(".waiting-seats, .online-lobby .lobby-felt").first().count()) > 0);
   await B.locator(".cayhane-hub").tap(); await W(B, 400);
-  await B.locator(".cayhane-lobby .room-stake button").nth(2).tap(); await B.locator(".cayhane-lobby .sosyete-sit").tap();
+  await B.locator(".cayhane-lobby .room-stake button").last().tap(); await B.locator(".cayhane-lobby .sosyete-sit").tap();
   const both = await until(async () => {
     const t = await A.locator(".waiting-seats, .online-lobby .lobby-felt").first().innerText();
     return t.includes("Ali") && t.includes("Bea");
@@ -343,7 +345,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       return (await r.json()).fields?.activeTable?.stringValue ?? null;
     };
     const ROOMS = [
-      { name: "Çayhane", n: 4, sit: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 400); await p.locator(".cayhane-lobby .room-stake button").nth(2).tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); } },
+      { name: "Çayhane", n: 4, sit: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 400); await p.locator(".cayhane-lobby .room-stake button").last().tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); } },
       { name: "Çarli", n: 4, sit: async (p) => { await p.locator(".carli-hub").tap(); await W(p, 400); await p.locator(".carli-lobby .room-stake button").nth(0).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); } },
       { name: "Sosyete", n: 4, sit: async (p) => { await p.locator(".usta-hub").tap(); await W(p, 400); await p.locator(".sosyete-lobby .room-stake button").nth(0).tap(); await p.locator(".sosyete-sit").tap(); } },
       { name: "Fifty Cent", n: 4, sit: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 400); if (await p.locator(".chat-terms .primary").count()) { await p.locator(".chat-terms .primary").tap(); await W(p, 300); } await p.locator(".ozel-stake button").nth(0).tap(); await p.locator(".ozel-lobby .sosyete-sit").tap(); } },
