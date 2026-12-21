@@ -23,12 +23,12 @@ export const TAVLA_STAKES: readonly { entry: number; prize: number }[] = [
 ];
 /**
  * Rakamlı Okey ve 101 Okey (4 kişi; Word 101 Masa 1 ve 2'nin yerine, kullanıcının isteği Aralık 2026):
- * masalar 100 / 1.000 / 10.000, kazanana giriş × 4. Hamle süresi diğer masalar gibi 38 sn.
+ * masalar 100 / 1.000 / 5.000, kazanana giriş × 4. Hamle süresi diğer masalar gibi 38 sn.
  */
 export const NUM_OKEY_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 100, prize: 400 },
   { entry: 1000, prize: 4000 },
-  { entry: 10000, prize: 40000 },
+  { entry: 5000, prize: 20000 },
 ];
 /** Tavla hamle süresi: 57 sn (19 × 3; kullanıcının isteği, Aralık 2026). */
 export const TAVLA_TURN_SECONDS = 57;

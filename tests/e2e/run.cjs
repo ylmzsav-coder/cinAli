@@ -223,7 +223,7 @@ for (const tb of TABLES) {
   }
 
   if (want("2p")) {
-  console.log("\n== 2p. Okey ve 101 Okey (Word 101 Masa 1 ve 2'nin yerine): masalar 100 / 1.000 / 10.000; Pişti; Uzay/Çiftetelli");
+  console.log("\n== 2p. Okey ve 101 Okey (Word 101 Masa 1 ve 2'nin yerine): masalar 100 / 1.000 / 5.000; Pişti; Uzay/Çiftetelli");
   {
     // Oran %90 (10 oyunda 9): masaya oturur, 1.000 çip giriş alınır
     const p = await fresh(browser, "Pixel 7 landscape", { balance: 20000 });
@@ -259,14 +259,14 @@ for (const tb of TABLES) {
       check("Pişti: sayfa hatası yok", q.errors ? q.errors.length === 0 : true, (q.errors || []).join(" | "));
       await q.context().close();
     }
-    // Okey ve 101 Okey: 4 kişi, masalar 100 → 400, 1.000 → 4.000, 10.000 → 40.000; ıstaka Word Okey gibi 26 yuva
+    // Okey ve 101 Okey: 4 kişi, masalar 100 → 400, 1.000 → 4.000, 5.000 → 20.000; ıstaka Word Okey gibi 26 yuva
     for (const [hub, nm, key, tiles] of [[".numokey-hub", "Okey", "wordokey.numokey", [15, 14]], [".okey101-hub", "101 Okey", "wordokey.okey101", [22, 21]]]) {
       await toHub(p);
-      check(`${nm} düğmesi: giriş 100 – 10.000`, /100.*10\.000/.test((await p.locator(hub).innerText()).replace(/\s+/g, " ")));
+      check(`${nm} düğmesi: giriş 100 – 5.000`, /100.*5\.000/.test((await p.locator(hub).innerText()).replace(/\s+/g, " ")));
       await p.locator(hub).tap(); await W(p, 400);
       if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
       const stakes = (await p.locator(".numokey-lobby .room-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
-      check(`${nm} masaları: 100 → 400, 1.000 → 4.000, 10.000 → 40.000`, stakes.length === 3 && /^\D*100\D+400\b/.test(stakes[0]) && /1\.000.*4\.000/.test(stakes[1]) && /10\.000.*40\.000/.test(stakes[2]), stakes.join(" | "));
+      check(`${nm} masaları: 100 → 400, 1.000 → 4.000, 5.000 → 20.000`, stakes.length === 3 && /^\D*100\D+400\b/.test(stakes[0]) && /1\.000.*4\.000/.test(stakes[1]) && /5\.000.*20\.000/.test(stakes[2]), stakes.join(" | "));
       await p.locator(".numokey-lobby .room-stake button").nth(1).tap();
       const b0 = await bal(p);
       await p.locator(".sosyete-sit").first().tap(); await W(p, 400);

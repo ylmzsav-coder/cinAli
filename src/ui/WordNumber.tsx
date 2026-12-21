@@ -214,14 +214,13 @@ const AUTHOR_TIKTOK = "https://www.tiktok.com/@_ylmzsav";
 const AUTHOR_IMG = `${import.meta.env.BASE_URL}yilmaz-savas.jpg`;
 const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
 
-/** Paylaşılacak metin: sayfadaki bütün özel listeler (uzay, ışık, enerji; yeni eklenen gruplar da kendiliğinden girer). */
+/** Paylaşılacak metin: yalnızca Uzay 7'lisi ve Işık 12'lisi kartları (kullanıcının isteği, Aralık 2026). */
 export function wordNumShareText(): string {
   const line = (w: string) => { const s = wordNumber(w); return `${w}${WORD_EMOJI[w] ? " " + WORD_EMOJI[w] : ""}: ${s.parts.join("+")} = ${s.total} → ${s.root}`; };
   const groups: [string, string[], string?][] = [
     [`🌌 ${t("wordNumGroupSpace")}`, SPACE_WORDS, t("wordNumSpaceNote")],
     ["", SPACE_EXTRA_WORDS],
     [`💡 ${t("wordNumGroupLight")}`, LIGHT_WORDS],
-    ...EXTRA_GROUPS.map((g) => [`${g.icon} ${t(g.title)}`, g.parts ? g.parts.flatMap((pt) => [`${pt.icon} ${t(pt.label, { n: pt.words.length })}`, ...pt.words]) : g.words, g.note ? t(g.note) : undefined] as [string, string[], string?]),
   ];
   return [
     `🔢 ${t("wordNumTitle")} — Word Uzay Okey`,

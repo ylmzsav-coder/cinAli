@@ -27,7 +27,7 @@ import { formatChips, kumbaraBorder } from "../economy/tables";
 import { WinKumbara, WIN_COUNT_FINISH } from "./WinKumbara";
 import { RocketLaunch } from "./RocketLaunch";
 import { LobbyRulesLink } from "./LobbyRules";
-import { stopJingle } from "../jingles";
+import { playLose, stopJingle } from "../jingles";
 import { SitFriendChoices, TableLobby } from "./Lobby";
 import { AUTO_NEXT_SECONDS } from "./Game";
 import { momentShareError, shareMomentNow } from "./Feed";
@@ -301,6 +301,13 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   const [rocket, setRocket] = useState<"none" | "fly" | "done">(() => (loadSaved(V)?.state.phase === "over" ? "done" : "none"));
   const wonNow = saved?.state.phase === "over" && saved.state.winner === ME;
   useEffect(() => { if (wonNow && rocket === "none") setRocket("fly"); }, [wonNow, rocket]);
+  // Kaybedince üzüntü müziği (Word Okey'deki gibi); yalnızca oyun gözümüzün önünde bitince, açılışta bitmiş oyunda çalmaz
+  const lostNow = saved?.state.phase === "over" && saved.state.winner !== ME && saved.state.winner !== null && saved.state.winner !== undefined;
+  const lostWas = useRef(lostNow || saved?.state.phase === "over");
+  useEffect(() => {
+    if (lostNow && !lostWas.current && sound) playLose();
+    lostWas.current = lostNow || saved?.state.phase === "over";
+  }, [lostNow, saved?.state.phase]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Deste bitip atılan taşlar yeniden deste olunca kısa bir uyarı
   const reshuffles = saved?.state.reshuffles ?? 0;

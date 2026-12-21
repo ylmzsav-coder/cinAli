@@ -12,8 +12,7 @@ import {
   type CheckResult, type FeedApi, type FeedAuthor, type FeedPost, type FeedScope, type FollowKind, type PostKind,
   fullTime, timeLabel,
 } from "../feed";
-import { cloudFeed, profileViews, reportPhoto, revealView, type ProfileView } from "../online/feed";
-import { PROFILE_VIEW_PRICE } from "../economy/config";
+import { cloudFeed, reportPhoto } from "../online/feed";
 import { loadStats, myChipsWon } from "../stats";
 import { rateTier } from "../economy/tables";
 import { loadSettings } from "../storage";
@@ -172,91 +171,8 @@ function FollowSheet({ who, kind, ctx, onClose }: { who: FeedAuthor; kind: Follo
   );
 }
 
-/** Gizli ziyaretçinin bulanık resmi: gerçek fotoğraf gönderilmez, anahtara göre renkli bir bulanıklık. */
-function BlurFace({ seed }: { seed: string }) {
-  let h = 0;
-  for (const c of seed) h = (h * 31 + c.charCodeAt(0)) % 360;
-  return <span className="feed-views-blur" style={{ background: `radial-gradient(circle at 50% 38%, hsl(${(h + 30) % 360} 35% 70%) 0 26%, transparent 27%), radial-gradient(circle at 50% 105%, hsl(${h} 30% 45%) 0 45%, transparent 46%), hsl(${(h + 180) % 360} 20% 55%)` }} aria-hidden />;
-}
-
-/** Profiline bakanlar: önce gizli (bulanık resim, "?"); 👁️ ile 100 çip karşılığında adı ve fotoğrafı açılır. */
-function ViewsSheet({ ctx, onClose }: { ctx: Ctx; onClose: () => void }) {
-  const [sort, setSort] = useState<"recent" | "most">("recent");
-  const [data, setData] = useState<{ list: ProfileView[]; total: number; price: number } | null>(null);
-  const [err, setErr] = useState<string | null>(null);
-  const [busy, setBusy] = useState<string | null>(null);
-  useEffect(() => {
-    if (!CLOUD) { setData({ list: [], total: 0, price: PROFILE_VIEW_PRICE }); return; }
-    setData(null);
-    profileViews(sort).then(setData, (e) => { setErr(errorText(e)); setData({ list: [], total: 0, price: PROFILE_VIEW_PRICE }); });
-  }, [sort]);
-  const price = data?.price ?? PROFILE_VIEW_PRICE;
-  const reveal = async (v: ProfileView) => {
-    if (busy || !confirm(t("feedViewsRevealAsk", { n: formatNumber(price) }))) return;
-    setBusy(v.key); setErr(null);
-    try {
-      const { author } = await revealView(v.key);
-      setData((d) => (d ? { ...d, list: d.list.map((x) => (x.key === v.key ? { ...x, revealed: true, author } : x)) } : d));
-    } catch (e) {
-      setErr(errorText(e));
-    } finally {
-      setBusy(null);
-    }
-  };
-  const now = Date.now();
-  return (
-    <div className="modal-bg feed-follow-bg" onClick={(e) => { e.stopPropagation(); onClose(); }}>
-      <div className="modal feed-follow-modal feed-views-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("feedViews")}>
-        <div className="feed-follow-top">
-          <div>
-            <h3>👁️ {t("feedViews")}</h3>
-            {data && CLOUD && <div className="muted small feed-views-total">{t("feedViewsTotal", { n: formatNumber(data.total) })}</div>}
-          </div>
-          <button type="button" className="profile-close" onClick={onClose} aria-label={t("close")}>✕</button>
-        </div>
-        <div className="feed-views-tabs" role="tablist">
-          <button type="button" role="tab" aria-selected={sort === "recent"} className={sort === "recent" ? "primary" : ""} onClick={() => setSort("recent")}>{t("feedViewsRecent")}</button>
-          <button type="button" role="tab" aria-selected={sort === "most"} className={sort === "most" ? "primary" : ""} onClick={() => setSort("most")}>{t("feedViewsMost")}</button>
-        </div>
-        {CLOUD && <p className="muted small feed-views-hint">{t("feedViewsHint", { n: formatNumber(price) })}</p>}
-        {err && <p className="feed-err">{err}</p>}
-        <div className="feed-follow-list">
-          {data === null ? <p className="muted">…</p>
-            : data.list.length === 0 ? <p className="feed-empty muted">{t(CLOUD ? "feedViewsEmpty" : "feedViewsOffline")}</p>
-            : data.list.map((v) => {
-              const a = v.revealed ? v.author : undefined;
-              const meta = (
-                <span className="feed-views-meta">
-                  <span className={a ? "feed-views-count" : "feed-views-count hidden"}>{t("feedViewsCount", { n: formatNumber(v.count) })}</span>
-                  <span className="muted small">{timeLabel(v.last, now)}</span>
-                </span>
-              );
-              return a ? (
-                <button key={v.key} type="button" className="feed-follow-row feed-views-row" onClick={() => { onClose(); ctx.open(a); }}>
-                  <Avatar name={a.name} seat={1} size="sm" photo={a.photo} />
-                  <span className="feed-views-info"><span className="feed-follow-name">{a.name}</span>{meta}</span>
-                  <span className="feed-views-go" aria-hidden>›</span>
-                </button>
-              ) : (
-                <div key={v.key} className="feed-follow-row feed-views-row is-hidden">
-                  <BlurFace seed={v.key} />
-                  <span className="feed-views-info"><span className="feed-follow-name">?</span>{meta}</span>
-                  <button type="button" className="feed-views-eye" disabled={!!busy} onClick={() => void reveal(v)} aria-label={t("feedViewsRevealAsk", { n: price })}>
-                    👁️ <Chips amount={price} />
-                  </button>
-                </div>
-              );
-            })}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** Paylaşımlarım: oyuncunun kendi kartı. */
-function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; followers?: Follow; views?: number }) {
+function MeHeader({ me, ctx, followers }: { me: FeedAuthor; ctx: Ctx; followers?: Follow }) {
   const s = loadStats();
-  const [viewsOpen, setViewsOpen] = useState(false);
   const since = new Date(s.since).toLocaleDateString(uiLocale(), { month: "long", year: "numeric" });
   return (
     <div className="feed-me">
@@ -293,11 +209,7 @@ function MeHeader({ me, ctx, followers, views }: { me: FeedAuthor; ctx: Ctx; fol
       </div>
       {/* Altında tam genişlik: Oyun istekleri */}
       <button type="button" className="feed-games-btn feed-reqs-btn" onClick={ctx.requests}>{t("feedReqsBtn")}</button>
-      <button type="button" className="feed-views-btn" onClick={() => setViewsOpen(true)}>
-        👁️ {t("feedViews")} <b>{views !== undefined ? formatNumber(views) : CLOUD ? "–" : "0"}</b>
-      </button>
       <button type="button" className="feed-share-profile" onClick={() => void shareMyProfile(me, followers, ctx.note)}>🔗 {t("feedShareProfile")}</button>
-      {viewsOpen && <ViewsSheet ctx={ctx} onClose={() => setViewsOpen(false)} />}
     </div>
   );
 }
@@ -648,7 +560,6 @@ export function FeedModal({ onClose, draft, onGame, onAsyncGame, onJoin, start =
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [followers, setFollowers] = useState<Follow | undefined>(undefined);
   const [iFollow, setIFollow] = useState<boolean | undefined>(undefined);
-  const [views, setViews] = useState<number | undefined>(undefined);
   const [chipsWon, setChipsWon] = useState<number | undefined>(undefined);
   const followBusy = useRef(false);
   const [ver, setVer] = useState(0);
@@ -679,7 +590,6 @@ export function FeedModal({ onClose, draft, onGame, onAsyncGame, onJoin, start =
       if (!before) {
         setFollowers(page.followers != null ? { followers: page.followers, following: page.following ?? 0 } : undefined);
         setIFollow(page.iFollow);
-        setViews(page.views);
         setChipsWon(page.chipsWon);
       }
       setLoadErr(null);
@@ -776,7 +686,7 @@ export function FeedModal({ onClose, draft, onGame, onAsyncGame, onJoin, start =
               <div className="feed-hero-title">🌍 {t("feedHeroAll").toLocaleUpperCase(uiLocale())}</div>
             </header>
           )}
-          {view.tab === "mine" && <MeHeader me={me} ctx={ctx} followers={followers} views={views} />}
+          {view.tab === "mine" && <MeHeader me={me} ctx={ctx} followers={followers} />}
           {!CLOUD && view.tab !== "player" && <p className="feed-offline muted small">🔒 {t(view.tab === "all" ? "feedOfflineAll" : "feedOffline")}</p>}
           {/* Paylaşım yalnızca Akış (kendi sayfam) üzerinden; Ana akışta yalnızca paylaşımlar */}
           {view.tab === "mine" && <Composer ctx={ctx} draft={draft} />}
