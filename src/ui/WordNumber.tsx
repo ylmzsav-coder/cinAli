@@ -112,6 +112,44 @@ function RootCount({ root }: { root: 7 | 8 }) {
   );
 }
 
+/**
+ * Tablonun bir bölümünü (data-share="group" satırları ve başlık) resim olarak paylaşır:
+ * tablo kopyalanır, yalnızca o satırlar bırakılır, ekran dışında çizilip PNG yapılır.
+ */
+function TableShare({ group, tableRef, name, title }: { group: string; tableRef: React.RefObject<HTMLTableElement | null>; name: string; title: string }) {
+  const [note, setNote] = useState<"" | "shared" | "saved">("");
+  const [busy, setBusy] = useState(false);
+  const go = async () => {
+    const src = tableRef.current;
+    if (!src || busy) return;
+    setBusy(true);
+    const box = document.createElement("div");
+    try {
+      const copy = src.cloneNode(true) as HTMLTableElement;
+      copy.querySelectorAll("tbody tr").forEach((r) => { if ((r as HTMLElement).dataset.share !== group) r.remove(); });
+      // Kopya tablonun yanına konur (aynı CSS geçerli olsun), ekranda görünmez; çizerken yerine alınır
+      box.style.cssText = `position:absolute;left:-10000px;top:0;width:${src.offsetWidth + 24}px;padding:12px;background:#124a2f;box-sizing:border-box`;
+      const foot = document.createElement("p");
+      foot.textContent = "Word Uzay Okey · ylmzsav-coder.github.io/cinAli";
+      foot.style.cssText = "margin:8px 0 0;text-align:center;color:#ffd54f;font-weight:800;font-size:0.9rem";
+      box.append(copy, foot);
+      (src.parentElement ?? document.body).appendChild(box);
+      const { toCanvas } = await import("html-to-image");
+      const canvas = await toCanvas(box, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true, style: { position: "static", left: "0" } });
+      const r = await shareCanvas(canvas, name, `${title} — Word Uzay Okey\n${t("wordNumShareCta")} ${SHARE_LINK}`, t("wordNumShare"));
+      if (r !== "cancel") setNote(r);
+    } catch { /* resim çizilemedi */ }
+    box.remove();
+    setBusy(false);
+  };
+  return (
+    <div className="ev-share table-share">
+      <button type="button" className="ev-share-btn" disabled={busy} onClick={() => void go()}>📤 {t("wordNumShare")}</button>
+      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
+    </div>
+  );
+}
+
 /** "Biliyor muydunuz?" kartı: EV kelimesi kendi resmini çizer (E yatar → zemin ve duvarlar, V takla atar → çatı). */
 function EvCard() {
   // E'nin orta çizgisi %25 kısa (kullanıcının isteği): E'de, yatık E'de (duvarlar) ve evin kapısında aynı oran
@@ -286,6 +324,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
   const [allOpen, setAllOpen] = useState(false);
   const [all8Open, setAll8Open] = useState(false);
   const [famousOpen, setFamousOpen] = useState(false);
+  const tableRef = useRef<HTMLTableElement>(null);
   const [card, setCard] = useState<string | null>(null);
   // Sayfa en üstten açılır (menüde aşağı kaydırılmış olsa bile)
   useEffect(() => { window.scrollTo(0, 0); }, []);
@@ -369,32 +408,34 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       {/* Uzay ve ışık tablosunun üstünde: özel sayılar kutusu */}
       <section className="wordnum-special"><p className="wordnum-h">{t("wordNumSpecial")}</p></section>
       <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
-      <table className="wordnum-table">
+      <table ref={tableRef} className="wordnum-table">
         <thead>
           <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
         </thead>
         <tbody>
           {([["space", SPACE_WORDS], ["light", LIGHT_WORDS]] as const).map(([g, list]) => [
-            <tr key={g} className={`wordnum-group ${g}`}><td colSpan={4}>{g === "space" ? `🌌 ${t("wordNumGroupSpace")}` : `💡 ${t("wordNumGroupLight")}`}</td></tr>,
+            <tr key={g} className={`wordnum-group ${g}`} data-share={g}><td colSpan={4}>{g === "space" ? `🌌 ${t("wordNumGroupSpace")}` : `💡 ${t("wordNumGroupLight")}`}</td></tr>,
             ...list.map((w) => {
               const s = wordNumber(w);
               return (
-                <tr key={`${g}-${w}`} onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
+                <tr key={`${g}-${w}`} data-share={g} onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
                   <td><b>{w}</b></td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
                 </tr>
               );
             }),
             // Uzay altılısının ihtimal notu: kendi grubunun hemen altında
-            ...(g === "space" ? [<tr key="space-note" className="wordnum-note-row"><td colSpan={4} className="muted small wordnum-space-note">{t("wordNumSpaceNote")}</td></tr>] : []),
+            ...(g === "space" ? [<tr key="space-note" className="wordnum-note-row" data-share="space"><td colSpan={4} className="muted small wordnum-space-note">{t("wordNumSpaceNote")}</td></tr>] : []),
             // KARA DELİK: altılının altında ayrı satır (toplamı 25, kök değeri yine 7)
             ...(g === "space" ? SPACE_EXTRA_WORDS.map((w) => {
               const s = wordNumber(w);
               return (
-                <tr key={`space-extra-${w}`} className="wordnum-space-extra" onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
+                <tr key={`space-extra-${w}`} className="wordnum-space-extra" data-share="space" onClick={() => { setWord(w); setPicked((n) => n + 1); }}>
                   <td><b>{w}</b></td><td>{s.parts.join("+")}</td><td>{s.total}</td><td><b className="wordnum-seven">{s.root}</b> ✅</td>
                 </tr>
               );
             }) : []),
+            // Uzay 7'lisinin altında Paylaş: tablonun bu bölümünün ekran görüntüsü paylaşılır (kullanıcının isteği)
+            ...(g === "space" ? [<tr key="space-share" className="wordnum-share-row"><td colSpan={4}><TableShare group="space" tableRef={tableRef} name="uzay-7lisi.png" title={t("wordNumGroupSpace")} /></td></tr>] : []),
           ])}
         </tbody>
       </table>

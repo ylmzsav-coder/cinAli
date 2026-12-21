@@ -3909,3 +3909,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .ev-share-btn { width: 100%; min-height: 44px; padding: 8px 26px; font-size: 1.05rem; font-weight: 800; color: #fff; border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 12px; background: linear-gradient(180deg, #42a5f5, #1565c0); }
 .ev-share-btn:disabled { opacity: 0.7; }
 .ev-share p { margin: 0; text-align: center; }
+/* Uzay 7'lisinin altındaki Paylaş satırı */
+.wordnum-table tr.wordnum-share-row > td { padding: 8px 6px; background: transparent; }
+.wordnum-table tr.wordnum-share-row .table-share { margin: 0; }
