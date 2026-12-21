@@ -49,7 +49,7 @@ export function tk(key: string, params?: Params): string {
 
 /**
  * Bilgisayar oyuncularının adları: her bilgisayarın birkaç adı var, her yeni oyunda sıradaki ada geçer
- * (Ayşe → Sibel → Ayşegül …; kullanıcının isteği). Katalogda 3'erli turlar: Türkçede 10 tur (30 ad), diğer dillerde 3 tur.
+ * (Ayşe → Sibel → Ayşegül …; kullanıcının isteği). Katalogda 3'erli turlar: Türkçede 20 tur (60 ad), diğer dillerde 3 tur.
  * Yalnızca yeni oyun kurulurken çağrılır; her çağrı turu bir ilerletir.
  */
 const BOT_ROUND_KEY = "wordokey.botRound";
