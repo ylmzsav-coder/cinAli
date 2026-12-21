@@ -40,6 +40,7 @@ const en: Messages = {
   duelTwoPlayers: "2 players",
   duelIntroTitle: "Welcome to Word 101!",
   spaceTitle: "Uzay",
+  spaceHubTitle: "Uzay Okey",
   spaceButton: "Uzay Game",
   ciftetelliButton: "Çiftetelli",
   tavlaTitle: "Backgammon",

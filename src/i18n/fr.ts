@@ -40,6 +40,7 @@ const fr: Messages = {
   duelTwoPlayers: "2 joueurs",
   duelIntroTitle: "Bienvenue dans Word 101 !",
   spaceTitle: "Uzay",
+  spaceHubTitle: "Uzay Okey",
   spaceButton: "Jeu Uzay",
   ciftetelliButton: "Çiftetelli",
   tavlaTitle: "Backgammon",

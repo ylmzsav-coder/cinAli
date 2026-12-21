@@ -41,6 +41,7 @@ const tr = {
   duelTwoPlayers: "2 kişilik",
   duelIntroTitle: "Word 101'e hoş geldiniz!",
   spaceTitle: "Uzay",
+  spaceHubTitle: "Uzay Okeyi",
   spaceButton: "Uzay Oyunu",
   ciftetelliButton: "Çiftetelli",
   tavlaTitle: "Tavla",
