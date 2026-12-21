@@ -3983,3 +3983,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub-top .lang-bar { width: 100% !important; flex-wrap: nowrap !important; gap: 8px !important; }
 .hub-top .lang-bar > .top-pill, .hub-top .lang-bar .lang-pick { width: auto !important; flex: 1 1 0 !important; min-width: 0 !important; overflow: hidden; }
 @media (max-width: 760px) { .hub-top .lang-bar > .top-pill, .hub-top .lang-bar .lang-pick { font-size: 0.85rem !important; padding: 0 4px !important; gap: 3px !important; } }
+/* Profil, Kumbara ve Kök Değeri: Mağaza / Kurallar gibi sarı dış çerçeve; Kök Değeri yazısı onlar gibi kalın beyaz */
+.hub-me > .hub-rate, .hub-me > .kumbara-balance { border: 2px solid var(--accent) !important; }
+.hub-kok-row > .hub-kok-btn { border: 2px solid var(--accent) !important; font-weight: 800 !important; color: #fff !important; text-shadow: none !important; font-size: 1.05rem !important; }
+@media (max-height: 370px) { .hub-kok-row > .hub-kok-btn { font-size: 0.92rem !important; } }
