@@ -2474,7 +2474,7 @@ button.rack-discard.duel-swap:disabled { opacity: .5; cursor: default; }
 .hub-row.hub-row2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 /* Kısa ekranlarda sol sütun (3 düğme) sağdaki masa düğmelerinden uzun olmasın */
 @media (max-height: 430px) {
-  .hub-left > .hub-leaders { gap: 5px !important; }
+  .hub-left > .hub-leaders { gap: 9px !important; }
   .hub-left > .hub-leaders .leader-btn { min-height: 32px !important; padding-top: 2px; padding-bottom: 2px; }
 }
 /* Sosyete: sesli sohbet simgesi sol üst köşede (Çarli / Fifty Cent'teki sohbet simgesi gibi) */
@@ -3890,10 +3890,10 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 }
 @media (max-height: 380px) {
   .hub-left > .hub-leaders .hub-leader-row .leader-btn { font-size: 0.76rem !important; min-height: 36px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
-  .hub-left > .hub-leaders { gap: 5px !important; }
+  .hub-left > .hub-leaders { gap: 9px !important; }
 }
 @media (max-height: 380px) {
-  .hub-left > .brand { margin-top: -4px !important; margin-bottom: -2px !important; }
+  .hub-left > .brand { margin-top: 8px !important; margin-bottom: -2px !important; }
 }
 /* Resim / video seçilince üstte tam genişlik Paylaş */
 .feed-compose-top { display: flex; margin: 8px 0; }
@@ -3912,3 +3912,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* Uzay 7'lisinin altındaki Paylaş satırı */
 .wordnum-table tr.wordnum-share-row > td { padding: 8px 6px; background: transparent; }
 .wordnum-table tr.wordnum-share-row .table-share { margin: 0; }
+/* Ana menü sol sütun: logo dil düğmesinden biraz aşağıda, düğmeler arası daha açık (kullanıcının isteği) */
+.hub-left > .hub-leaders { gap: 12px; }
+.hub-left > .hub-me { margin-bottom: 2px; }
