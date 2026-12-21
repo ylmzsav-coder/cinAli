@@ -52,12 +52,14 @@ export function WordNumSocial({ onShare }: { onShare: () => void }) {
     try { await call("wordNumDelete", { id }); await load(); } catch (e) { setMsg(errorText(e)); }
   };
 
+  // Beğeni sayısı (Ana akıştaki gibi "Beğen · 1"); çevrimdışı yalnızca bu cihazın beğenisi sayılır
+  const likes = CLOUD ? feed?.likes ?? 0 : liked ? 1 : 0;
   const count = (n: number | undefined) => (CLOUD && n ? <span className="wordnum-count-badge">{formatNumber(n)}</span> : null);
   return (
     <>
       <div className="wordnum-social" role="group">
         <button type="button" className={`wordnum-like-btn${liked ? " on" : ""}`} aria-pressed={liked} onClick={() => void like()}>
-          {liked ? "❤️" : "🤍"} {liked ? t("wordNumLiked") : t("wordNumLike")} {count(feed?.likes)}
+          {liked ? "❤️" : "🤍"} {liked ? t("wordNumLiked") : t("wordNumLike")}{likes > 0 && <span className="wordnum-like-count"> · {formatNumber(likes)}</span>}
         </button>
         <button type="button" className={`wordnum-comment-btn${open ? " on" : ""}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           💬 {t("wordNumComment")} {count(feed?.comments)}
