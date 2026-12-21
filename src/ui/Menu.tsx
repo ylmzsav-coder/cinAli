@@ -473,7 +473,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <button type="button" className="big ozel-hub caylak-hub" onClick={() => (isAdult() && !chatTermsAccepted("fifty") ? setOzelTerms(true) : setOzelOpen(true))}>
               <WCorner /><WBadge n={3} />
               {/* Sesli sohbet: 💬 yerine solda yalnızca 🎤 (Sosyete gibi; kullanıcının isteği) */}
-              <span className="carli-chat fifty-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
               <span className="ozel-top"><span className="ozel-car" aria-hidden>🚘</span> {t("ozelShort")}</span>
               <span className="ozel-rate">{t("rateTag", { n: tableById("ozel2")!.minRate ?? 50 })}</span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("ozel2")!.entry} /> – <Chips amount={tableById("ozel2b")!.entry} /></span>
@@ -481,7 +480,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub usta-hub`} onClick={() => openSosyete()}>
               <WCorner /><WBadge n={4} />
               {/* Sesli sohbet: sol üst köşede beyaz mikrofon (Çarli'deki sohbet simgesi boyunda) */}
-              <span className="carli-chat sosyete-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
               <span className="sosyete-top"><span className="top-hat" aria-hidden><TopHatIcon size="1.25em" /></span> <span className="sosyete-name">{t("playUsta")}</span></span>
               <span className="tier-rate">{t("rateTag", { n: tableById("usta")!.minRate ?? 76 })}</span>
               <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>

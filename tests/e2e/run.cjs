@@ -1132,11 +1132,11 @@ for (const tb of TABLES) {
       const lobbyHat = await h.locator(".sosyete-lobby .room-seat .top-hat-icon").count();
       check("Sosyete düğmesinde ve lobisinde siyah silindir şapka (kırmızı kuşaksız çizim), araba yok", btn.hat && !btn.car && lobbyHat === 1 && !lobby.includes("🎩") && !lobby.includes("🚘"), JSON.stringify({ btn, lobby, lobbyHat }));
       await h.locator(".leave-round").tap(); await W(h, 300);
-      const pos = await h.evaluate(() => { const b = document.querySelector(".usta-hub").getBoundingClientRect(); const m = document.querySelector(".usta-hub .sosyete-mic").getBoundingClientRect(); const n = document.querySelector(".usta-hub .sosyete-name").getBoundingClientRect(); return { emoji: document.querySelector(".usta-hub .sosyete-mic").textContent.includes("🎤"), w: !!document.querySelector(".usta-hub .w-corner"), micLeft: Math.round(m.left - b.left), micTop: Math.round(m.top - b.top), micH: Math.round(m.height), name: Math.round(n.left + n.width / 2 - (b.left + b.width / 2)) }; });
-      check("Sosyete düğmesi: sol üst köşede W taşı, solda 🎤 mikrofon emojisi (W'nin altında), 'Sosyete' yazısı ortaya yakın", pos.micLeft < 20 && pos.micTop > 20 && pos.micH >= 14 && pos.emoji && pos.w && Math.abs(pos.name) <= 8, JSON.stringify(pos));
+      const pos = await h.evaluate(() => ({ mic: !!document.querySelector(".usta-hub .sosyete-mic"), emoji: document.querySelector(".usta-hub").textContent.includes("🎤") }));
+      check("Sosyete düğmesinde mikrofon yok (kullanıcının isteği)", !pos.mic && !pos.emoji, JSON.stringify(pos));
       const wAll = await h.evaluate(() => [".cayhane-hub", ".carli-hub", ".ozel-hub", ".usta-hub"].map((k) => { const b = document.querySelector(k).getBoundingClientRect(); const w = document.querySelector(`${k} .w-corner`)?.getBoundingClientRect(); return !!w && w.left - b.left < 14 && w.top - b.top < 14 && document.querySelector(`${k} .w-corner`).textContent === "W"; }));
-      const fifty = await h.evaluate(() => { const b = document.querySelector(".ozel-hub").getBoundingClientRect(); const m = document.querySelector(".ozel-hub .fifty-mic"); const r = m?.getBoundingClientRect(); return { mic: !!m && m.textContent.includes("🎤"), left: !!r && r.left - b.left < 20, chat: document.querySelector(".ozel-hub").textContent.includes("💬") }; });
-      check("Fifty Cent düğmesinde 💬 yok; onun yerinde solda 🎤", fifty.mic && fifty.left && !fifty.chat, JSON.stringify(fifty));
+      const fifty = await h.evaluate(() => ({ mic: !!document.querySelector(".ozel-hub .fifty-mic") || document.querySelector(".ozel-hub").textContent.includes("🎤"), chat: document.querySelector(".ozel-hub").textContent.includes("💬") }));
+      check("Fifty Cent düğmesinde 💬 ve 🎤 yok (kullanıcının isteği)", !fifty.mic && !fifty.chat, JSON.stringify(fifty));
       check("Ana menüdeki 4 Word Okey masa düğmesinde sol üst köşede W harf taşı", wAll.every(Boolean), JSON.stringify(wAll));
       await h.context().close();
     }
@@ -1356,9 +1356,9 @@ for (const tb of TABLES) {
     const p = await fresh(browser, "Pixel 7 landscape", { lang });
     // Ekranda büyük harfle gösterilir; asıl metin (textContent) karşılaştırılır (Türkçe İ/i farkı)
     // Yazılı etiket yerine sol üst köşede beyaz mikrofon; adı ekran okuyucu için aria-label'da
-    const tag = await p.locator(".usta-hub .sosyete-mic").getAttribute("aria-label").catch(() => "");
+    const tag = await p.locator(".usta-hub .sosyete-mic").count();
     const oldTag = await p.locator(".usta-hub .chat-tag").count();
-    check(`Sosyete düğmesi (${lang}): köşede "${CHAT[lang]}" mikrofonu, yazılı etiket yok`, (tag ?? "").includes(CHAT[lang]) && oldTag === 0, tag ?? "");
+    check(`Sosyete düğmesi (${lang}): mikrofon ve yazılı etiket yok`, tag === 0 && oldTag === 0);
     await p.context().close();
   }
   {
