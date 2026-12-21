@@ -74,7 +74,7 @@ export const SEA17_WORDS = ["BERİNG", "LAKADİV", "PECHORA"];
 export const MOUNTAIN7_WORDS = ["ULUDAĞ", "ZİGANA", "DENALİ", "VEZÜV", "KENYA", "OLYMPUS", "MUSALA", "TRİGLAV", "TUBKAL", "ALPLER", "ANDLAR", "KAFKAS", "SPİL", "SİON", "DHAULAGİRİ", "PUNCAK JAYA", "KAÇKARLAR", "TOROS DAĞLARI", "KANGCHENJUNGA"];
 
 /** Dağlar: aynı listeden kök değeri 8 olanlar. */
-export const MOUNTAIN8_WORDS = ["ARARAT", "SÜPHAN", "KAÇKAR", "ARAFAT", "KAZ DAĞLARI", "KAİLASH", "FİTZ ROY", "RİNJANİ", "BALKAN", "APPALAŞ", "KUNLUN", "CUDİ", "TOROS", "TUR", "ANNAPURNA", "ŞİŞAPANGMA", "TENDÜREK", "RUWENZORİ", "APENİNLER"];
+export const MOUNTAIN8_WORDS = ["ARARAT", "SÜPHAN", "KAÇKAR", "ARAFAT", "KAZ DAĞLARI", "KAİLASH", "FİTZ ROY", "RİNJANİ", "BALKAN", "APPALAŞ", "KUNLUN", "CUDİ", "NUR DAĞLARI", "TUR", "ANNAPURNA", "ŞİŞAPANGMA", "TENDÜREK", "RUWENZORİ", "APENİNLER"];
 
 /** İstanbul mahalleleri (açık adres veri setinden, 780 farklı mahalle adı): tam 16 hareket (kök 7) olanlar. */
 export const MAH16_WORDS = ["ATALAR", "BAKLACI", "BOYALIK", "BUCAKLI", "CEVİZLİ", "ÇATAKLI", "ÇİFTLİK", "ELMALI", "FERAH", "FINDIKLI", "GÜVEN", "HASANLI", "HOBYAR", "İNKILAP", "İNÖNÜ", "İSTASYON", "KALEM", "KANLICA", "KAVACIK", "KOÇULLU", "KULELİ", "MADEN", "MASLAK", "ORHANLI", "ÖRNEK", "POSTANE", "SALACAK", "SOFULAR", "ŞEYHLİ", "TAŞOLUK", "TOPAĞACI", "TOPSELVİ", "YUKARI", "ZAFER"];
