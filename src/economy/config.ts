@@ -95,7 +95,7 @@ export const OZEL_USTA_PRIZE = 2_000;
 /** Fifty Cent en yüksek giriş: giriş 5.000, birinciye 20.000. */
 export const OZEL_BUYUK_ENTRY = 5_000;
 export const OZEL_BUYUK_PRIZE = 20_000;
-/** Yeni oyuncuya hoş geldin hediyesi: 999 çip = 25'lik masada 39 oyun (Çayhane, Pişti ve Tavla; kullanıcının isteği). */
+/** Yeni oyuncuya hoş geldin hediyesi: 999 çip = 25'lik masada 39 oyun (Çayhane ve Pişti; Tavla girişi 100 olduğu için çıkarıldı; kullanıcının isteği). */
 export const WELCOME_CHIPS = 999;
 export const WELCOME_GAMES = Math.floor(WELCOME_CHIPS / CAYHANE_KUCUK_ENTRY);
 export const DAILY_BONUS = 100;
