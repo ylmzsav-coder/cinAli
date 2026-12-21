@@ -267,9 +267,8 @@ const EXTRA_GROUPS = [
   { cls: "wordnum-energy", noteCls: "wordnum-energy-note", icon: "⚡", title: "wordNumGroupEnergy", words: ENERGY_WORDS, note: "wordNumEnergyNote" },
   // Denizler: yalın adı ("Denizi" olmadan) tam 16 (kök 7) ve tam 17 (kök 8) olanlar; okyanusların hemen üstünde; okyanuslar en altta (kullanıcının isteği)
   { cls: "wordnum-sea-table", noteCls: "", icon: "⛵", title: "wordNumSeaTitle", words: [...SEA16_WORDS, ...SEA17_WORDS, ...SEAFULL7_WORDS, ...SEAFULL8_WORDS], note: "wordNumSeaNote",
-    parts: [{ icon: "7️⃣", label: "wordNumSea16", words: SEA16_WORDS }, { icon: "8️⃣", label: "wordNumSea17", words: SEA17_WORDS },
-      // Adın tamamıyla ("… Denizi") sayılanlar (kullanıcının isteği)
-      { icon: "7️⃣", label: "wordNumSeaFull7", words: SEAFULL7_WORDS }, { icon: "8️⃣", label: "wordNumSeaFull8", words: SEAFULL8_WORDS }] },
+    // Yalın adlar ve "… Denizi" adları tek listede: yediler ve sekizler (kullanıcının isteği)
+    parts: [{ icon: "7️⃣", label: "wordNumSea16", words: [...SEA16_WORDS, ...SEAFULL7_WORDS] }, { icon: "8️⃣", label: "wordNumSea17", words: [...SEA17_WORDS, ...SEAFULL8_WORDS] }] },
   // Okyanuslar: iki 16'lı (kök 7), iki 17'li (kök 8); sayı az olduğu için tek tabloda, grupların en altında
   { cls: "wordnum-ocean-table", noteCls: "", icon: "🌊", title: "wordNumOceanTitle", words: [...OCEAN16_WORDS, ...OCEAN17_WORDS], note: "",
     parts: [{ icon: "7️⃣", label: "wordNumOcean16", words: OCEAN16_WORDS }, { icon: "8️⃣", label: "wordNumOcean17", words: OCEAN17_WORDS }] },
