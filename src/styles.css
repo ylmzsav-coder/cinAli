@@ -3932,7 +3932,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* Mağaza ve Kurallar: üst solda dil seçicinin yanında, simge + yazı (İzle kazan profile taşınınca yer açıldı) */
 .hub-top .lang-bar { align-items: center; }
 .hub-top .lang-bar > .top-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 40px; min-height: 0 !important;
-  width: auto; flex: none; padding: 0 14px !important; border-radius: 10px; background: var(--accent) !important; color: #3b2500 !important;
+  width: auto; flex: none; padding: 0 14px !important; border-radius: 10px; background: var(--accent) !important; color: #111 !important;
   border: 1px solid rgba(0, 0, 0, 0.15) !important; font-weight: 800; font-size: 1.05rem !important; white-space: nowrap; }
 .hub-top .lang-bar > .top-pill svg { width: 1.3em; height: 1.3em; }
 .hub-top .lang-bar > .top-pill .rules-ico { font-size: 1.1em; line-height: 1; }

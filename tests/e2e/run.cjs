@@ -683,7 +683,7 @@ for (const tb of TABLES) {
   console.log("\n== 6. Kurallar sayfası: 7 dilde masa/ücret tablosu ve güncel kurallar");
   for (const lang of LANGS) {
     const p = await fresh(browser, "iPhone SE landscape", { lang });
-    await p.locator(".hub-right button").filter({ hasText: /📖/ }).first().tap(); await W(p, 400);
+    await p.locator(".rules-top").first().tap(); await W(p, 400);
     const r = await p.evaluate(() => ({ rows: document.querySelectorAll(".fee-table tbody tr").length, items: document.querySelectorAll("ol.rules li").length, hscroll: document.documentElement.scrollWidth > innerWidth + 2, raw: /\{[a-z]+\}/.test(document.body.innerText), w101: /Word 101/.test(document.querySelector("ol.rules").innerText), okey: /101 Okey/.test(document.querySelector("ol.rules").innerText) }));
     await p.locator(".link").first().tap(); await W(p, 300);
     const kb = await p.evaluate(() => { const el = document.querySelector(".kumbara-balance"); return { icon: !!el?.querySelector(".kumbara-icon"), label: el?.querySelector(".kumbara-label")?.textContent ?? "" }; });
@@ -1060,7 +1060,7 @@ for (const tb of TABLES) {
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
       const r = await h.evaluate(() => Object.fromEntries([".numokey-hub", ".okey101-hub", ".shop-top", ".rules-top"].map((k) => { const c = getComputedStyle(document.querySelector(k)); return [k, [c.backgroundColor, c.backgroundImage, c.color]]; })));
-      check("Mağaza ve Kurallar (üst çubukta) aynı sarı, yazı siyah; Okey ve 101 Okey düğmeleri aynı renk", r[".shop-top"][0] === r[".rules-top"][0] && /^rgb\(/.test(r[".shop-top"][0]) && r[".shop-top"][1] === "none" && r[".rules-top"][1] === "none" && r[".shop-top"][2] === "rgb(17, 17, 17)" && r[".rules-top"][2] === "rgb(17, 17, 17)" && r[".okey101-hub"][1] === r[".numokey-hub"][1] && r[".okey101-hub"][2] === r[".numokey-hub"][2], JSON.stringify(r));
+      check("Mağaza ve Kurallar (sol üstte) aynı sarı, yazı siyah; Okey ve 101 Okey düğmeleri aynı renk", r[".shop-top"][0] === r[".rules-top"][0] && /^rgb\(/.test(r[".shop-top"][0]) && r[".shop-top"][1] === "none" && r[".rules-top"][1] === "none" && r[".shop-top"][2] === "rgb(17, 17, 17)" && r[".rules-top"][2] === "rgb(17, 17, 17)" && r[".okey101-hub"][1] === r[".numokey-hub"][1] && r[".okey101-hub"][2] === r[".numokey-hub"][2], JSON.stringify(r));
       await h.context().close();
     }
     // Masaya selam hazır mesajı: her masada yalnızca o masanınki, en başta, el sallayan yüzle
