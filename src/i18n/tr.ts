@@ -339,6 +339,7 @@ const tr = {
   tutPerEx: "KKK · ABCÇDEF",
   tutOk: "Anladım, oyuna başla",
   evCardText: "E sola yatınca zemin ve duvarlar, V takla atınca çatı olur. Hiçbir çizgi eklenmez ya da silinmez: 4 + 2 = 6 çizgiyle bir ev.",
+  evCardNote: "(Dünyada başka hiçbir dilde bu olaya rastlayamazsınız.)",
   wordNumCountWords: "{n} kelime",
   wordNumAll8Title: "Kök değeri 8 olan bütün kelimeler",
   wordNumAll8Count: "Oyun sözlüğündeki {total} kelimeden {n} tanesinin kök değeri 8.",

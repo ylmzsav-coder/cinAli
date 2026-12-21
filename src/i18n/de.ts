@@ -338,6 +338,7 @@ const de: Messages = {
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Verstanden, los geht’s",
   evCardText: "EV heißt auf Türkisch „Haus“. Kippt man das E nach links, wird es Boden und Wände; dreht man das V um, wird es das Dach. Keine Linie kommt hinzu oder fällt weg: ein Haus aus 4 + 2 = 6 Linien.",
+  evCardNote: "(In keiner anderen Sprache der Welt findet man so etwas.)",
   wordNumCountWords: "{n} Wörter",
   wordNumAll8Title: "Alle Wörter mit Wurzelwert 8",
   wordNumAll8Count: "{n} der {total} Wörter im Spielwörterbuch haben den Wurzelwert 8.",

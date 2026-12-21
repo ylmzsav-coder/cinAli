@@ -338,6 +338,7 @@ const es: Messages = {
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Entendido, a jugar",
   evCardText: "EV significa “casa” en turco. Si la E se tumba, forma el suelo y las paredes; si la V da la vuelta, forma el tejado. No se añade ni se quita ninguna línea: una casa con 4 + 2 = 6 líneas.",
+  evCardNote: "(No encontrarás esto en ningún otro idioma del mundo.)",
   wordNumCountWords: "{n} palabras",
   wordNumAll8Title: "Todas las palabras con valor raíz 8",
   wordNumAll8Count: "{n} de las {total} palabras del diccionario del juego tienen valor raíz 8.",

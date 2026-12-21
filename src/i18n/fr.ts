@@ -338,6 +338,7 @@ const fr: Messages = {
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Compris, on joue",
   evCardText: "EV veut dire « maison » en turc. Couchez le E : il devient le sol et les murs ; retournez le V : il devient le toit. Aucun trait ajouté ni retiré : une maison en 4 + 2 = 6 traits.",
+  evCardNote: "(Vous ne trouverez cela dans aucune autre langue au monde.)",
   wordNumCountWords: "{n} mots",
   wordNumAll8Title: "Tous les mots de valeur racine 8",
   wordNumAll8Count: "{n} des {total} mots du dictionnaire du jeu ont la valeur racine 8.",

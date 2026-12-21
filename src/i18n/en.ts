@@ -338,6 +338,7 @@ const en: Messages = {
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Got it, start playing",
   evCardText: "EV is Turkish for “house”. Tip the E onto its back and it becomes the floor and walls; flip the V and it becomes the roof. No line is added or removed: a house from 4 + 2 = 6 lines.",
+  evCardNote: "(You will not find this in any other language in the world.)",
   wordNumCountWords: "{n} words",
   wordNumAll8Title: "All words with root value 8",
   wordNumAll8Count: "{n} of the {total} words in the game dictionary have root value 8.",

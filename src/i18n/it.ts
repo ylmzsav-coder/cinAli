@@ -338,6 +338,7 @@ const it: Messages = {
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Capito, si gioca",
   evCardText: "EV in turco significa “casa”. Se la E si corica diventa pavimento e pareti; se la V si capovolge diventa il tetto. Nessun tratto aggiunto o tolto: una casa con 4 + 2 = 6 tratti.",
+  evCardNote: "(Non troverete questo in nessun’altra lingua al mondo.)",
   wordNumCountWords: "{n} parole",
   wordNumAll8Title: "Tutte le parole con valore radice 8",
   wordNumAll8Count: "{n} delle {total} parole del dizionario del gioco hanno valore radice 8.",

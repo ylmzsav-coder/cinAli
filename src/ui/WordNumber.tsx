@@ -131,6 +131,8 @@ function EvCard() {
       <div className="ev-text">
         <p>{t("evCardText")}</p>
       </div>
+      {/* Dip not: en altta, soldan sağa tam satır (kullanıcının isteği) */}
+      <p className="ev-note">{t("evCardNote")}</p>
     </section>
   );
 }
