@@ -4002,3 +4002,5 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   background: rgba(0, 0, 0, 0.25) !important; color: #fff !important; border: 2px solid var(--accent) !important; border-radius: 10px !important;
   font-weight: 800 !important; text-shadow: none !important; box-shadow: none !important; text-decoration: none; }
 .modal.profile-modal .photo-edit-btn svg { color: #fff; }
+/* Profil: Arkadaşını davet et düğmesi Galibiyet / Yenilgi kutularıyla aynı zemin (kullanıcının isteği) */
+.profile-left .profile-invite { background: rgba(0, 0, 0, 0.22) !important; box-shadow: none !important; border-radius: 12px; }
