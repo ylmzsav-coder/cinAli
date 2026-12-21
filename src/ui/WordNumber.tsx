@@ -365,11 +365,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       {/* Çizgi çalışması: G, P, B — ET örneğinin hemen altında, açık */}
       <StrokeExtras />
       <EvCard />
-      {/* Ünlü 7'liler: "Evrenin ve dünyanın özel sayısı" kutusunun hemen üstünde */}
-      <button type="button" className="big wordnum-famous-btn" aria-expanded={famousOpen} onClick={() => setFamousOpen((o) => !o)}>
-        {famousOpen ? `✖ ${t("wordNumHide")}` : `⭐ ${t("famousSevens")}`}
-      </button>
-      {famousOpen && <FamousSevens />}
       {/* Uzay ve ışık tablosunun üstünde: özel sayılar kutusu */}
       <section className="wordnum-special"><p className="wordnum-h">{t("wordNumSpecial")}</p></section>
       <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
@@ -429,6 +424,11 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           {g.note && <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>}
         </div>
       ))}
+      {/* Ünlü 7'liler: sayfanın altında, kök 7 ve kök 8 düğmelerinin en üstünde (kullanıcının isteği) */}
+      <button type="button" className="big wordnum-famous-btn" aria-expanded={famousOpen} onClick={() => setFamousOpen((o) => !o)}>
+        {famousOpen ? `✖ ${t("wordNumHide")}` : `⭐ ${t("famousSevens")}`}
+      </button>
+      {famousOpen && <FamousSevens />}
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
         {allOpen ? `✖ ${t("wordNumHide")}` : <><span className="wordnum-btn-label">{t("wordNumAll")}</span><RootCount root={7} /></>}
       </button>
