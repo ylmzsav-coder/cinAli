@@ -113,7 +113,7 @@ export function TableLobby({ table, name, onStart, onLeave, entry, prize, player
             <div className="lobby-row"><span className="muted small">{t("entry")}</span><Chips amount={entry ?? table?.entry ?? 0} /></div>
             <div className="lobby-row"><span className="muted small">{t("toWinner")}</span><Chips amount={prize ?? (table ? winnerPrize(table) : 0)} /></div>
             <div className="lobby-wait">{t("lobbyWaiting")}</div>
-            <div className="muted small">{t("lobbyBots", { n: formatNumber(Math.max(0, left)) })}</div>
+            <div className="muted small">{t(seats > 2 ? "lobbyBots" : "lobbyBots1", { n: formatNumber(Math.max(0, left)) })}</div>
             <button type="button" className="primary" onClick={onStart}>{t("startNow")}</button>
             <LobbyRulesLink />
             {msg && <div className="toast">{msg}</div>}
