@@ -53,7 +53,7 @@ Bu dosya her yeni oturumun başında okunur.
   (`isVoiceType` ve `firestore.rules` listesi aynı tutulur). Sesli sohbet simgesi her yerde 🎤 emojisi (`src/ui/MicIcon.tsx`).
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
 
-## Firebase kurulunca yapılacaklar (hatırlatma listesi)
+## Firebase kurulunca yapılacaklar ve diğer hatırlatmalar (hatırlatma listesi)
 Kullanıcının isteği (Aralık 2026): her oturumun ilk cevabında bu listeyi kısaca hatırlat. Kullanıcı bir maddeyi
 yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalınca bu bölümü tamamen kaldır; hatırlatma biter.
 1. (Kullanıcı) Firebase projesini kur ve Blaze (kullandıkça öde) planına geçir; Cloud Functions için gerekli.
@@ -67,6 +67,11 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    bilgisayara karşı oynananlar (Tavla, Okey, 101 Okey) başta olmak üzere her oyunu sunucuya bağla; hangilerinin
    eksik olduğunu kodda denetle.
 5. (Claude) Sunucu testlerini (`npm run test:server`) ve çevrimiçi E2E testlerini çalıştır, çıkan hataları düzelt.
+6. (Kullanıcı, kuzeni yardım edecek) Web adresi `worduzayokey.github.io` olacak (kullanıcının seçimi, 21.12.2026; Firebase'den
+   bağımsız). Kuzen GitHub'da ücretsiz "worduzayokey" organizasyonunu açacak (https://github.com/account/organizations/new?plan=free,
+   "My personal account"). Sonra (Claude): Claude GitHub uygulamasını organizasyona kurdur, depoyu organizasyona taşıt ve adını
+   `worduzayokey.github.io` yaptır; koddaki adresleri (paylaşım bağlantısı, vite `base`, bu dosyadaki linkler) güncelle;
+   eski `ylmzsav-coder.github.io/cinAli` adresine yeni adrese yönlendiren sayfa koy.
 
 ## Cin Ali Ders Defteri
 Kullanıcı (öğretmen Yılmaz Savaş) ile kelime ve harf dersleri yapıyoruz. Derslerin tamamı
