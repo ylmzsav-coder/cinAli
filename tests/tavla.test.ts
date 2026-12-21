@@ -68,15 +68,14 @@ describe("tavla", () => {
   });
 });
 
-import { chipsListAllowed, pickFavorite, rateListAllowed } from "../src/favorite";
+import { pickFavorite, rateListAllowed } from "../src/favorite";
 describe("tavla ve liderlik listeleri", () => {
-  it("en çok oynadığı oyun Tavla olan en çok çip listesine giremez (oran listesine girebilir)", () => {
+  it("en çok oynadığı oyun Tavla olan başarı oranı listesine giremez (çip listesinde sınır yok)", () => {
     const c = { tables: 30, w101: 2, uzay: 0, cifte: 0, pisti: 0, tavla: 20 };
     expect(pickFavorite(c)).toBe("tavla");
-    expect(chipsListAllowed(c)).toBe(false);
-    expect(rateListAllowed(c)).toBe(true);
+    expect(rateListAllowed(c)).toBe(false);
     const d = { tables: 30, w101: 2, uzay: 0, cifte: 0, pisti: 0, tavla: 5 };
     expect(pickFavorite(d)).toBe("okey");
-    expect(chipsListAllowed(d)).toBe(true);
+    expect(rateListAllowed(d)).toBe(true);
   });
 });

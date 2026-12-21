@@ -33,9 +33,10 @@ Bu dosya her yeni oturumun başında okunur.
 - **Pişti ve başarı oranı listesi (kullanıcının kararı, Aralık 2026):** Pişti tek masa (giriş 25, kazanana 50), yalnızca
   yazılı sohbet. Pişti oyunları profile, başarı oranına ve kazanılan çipe işlenir; ama profilinde **en çok oynadığı oyun
   Pişti** olan oyuncu "Başarı oranı en yüksekler" listesine giremez (`src/favorite.ts`, sunucuda `users.byGame`).
-- **Tavla ve en çok çip listesi (kullanıcının kararı, Aralık 2026):** Pişti gibi tek masa (giriş 25, kazanana 50),
+- **Tavla ve başarı oranı listesi (kullanıcının kararı, Aralık 2026):** Pişti gibi tek masa (giriş 25, kazanana 50),
   yalnızca yazılı sohbet. Tavla oyunları profile, başarı oranına ve kazanılan çipe işlenir; ama profilinde **en çok
-  oynadığı oyun Tavla** olan oyuncu "En çok çip kazananlar" (19'luk) listesine giremez (`src/favorite.ts`). Ana menüde
+  oynadığı oyun Tavla** olan oyuncu da Pişti gibi "Başarı oranı en yüksekler" listesine giremez (`rateListAllowed`,
+  `src/favorite.ts`); "En çok çip kazananlar" listesinde oyun sınırı yok. Ana menüde
   Pişti'nin yanında (Kelimelerin Kök Değeri sol sütuna, liderlik düğmelerinin altına uzun şerit olarak taşındı).
   Şimdilik cihazda bilgisayara karşı oynanır (`src/tavla/engine.ts`).
   Tavla hamle süresi 57 sn (19 × 3; kullanıcının isteği, `TAVLA_TURN_SECONDS`); diğer masalar 38 sn.

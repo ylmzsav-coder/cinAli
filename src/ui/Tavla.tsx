@@ -2,7 +2,7 @@
  * Tavla ekranı: masa seçimi (tek masa: giriş 25, kazanana 50), tahta ve sonuç penceresi.
  * Cihazda bilgisayara karşı oynanır. Pul parmakla tutulup yeşil yanan haneye sürüklenir (pula dokunup yeşil haneye
  * dokunmak da oynatır). Oyun bitmeden masadan çıkılırsa yenilgi sayılır. Tavla oyunları profile ve başarı oranına işlenir;
- * en çok oynadığı oyun Tavla olan oyuncu "En çok çip kazananlar" listesine giremez (src/favorite.ts). Tahta, pullar ve zarlar oyunun özgün çizimidir.
+ * en çok oynadığı oyun Tavla olan oyuncu "Başarı oranı en yüksekler" listesine giremez (src/favorite.ts). Tahta, pullar ve zarlar oyunun özgün çizimidir.
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
