@@ -114,19 +114,20 @@ function RootCount({ root }: { root: 7 | 8 }) {
 
 /** "Biliyor muydunuz?" kartı: EV kelimesi kendi resmini çizer (E yatar → zemin ve duvarlar, V takla atar → çatı). */
 function EvCard() {
+  // E'nin orta çizgisi %25 kısa (kullanıcının isteği): E'de, yatık E'de (duvarlar) ve evin kapısında aynı oran
   const g = { stroke: "#222", strokeWidth: 7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
   return (
     <section className="ev-card" aria-label={t("evCardTitle")}>
       {/* Başlık en üstte, soldan sağa tek satır (kullanıcının isteği) */}
       <h3 className="wordnum-h ev-title">💡 {t("evCardTitle")}</h3>
       <div className="ev-figs" aria-hidden>
-        <svg viewBox="0 0 120 100" className="ev-fig"><g {...g}><line x1="16" y1="12" x2="16" y2="88" /><line x1="16" y1="12" x2="50" y2="12" /><line x1="16" y1="50" x2="44" y2="50" /><line x1="16" y1="88" x2="50" y2="88" /><line x1="68" y1="12" x2="88" y2="88" /><line x1="108" y1="12" x2="88" y2="88" /></g></svg>
+        <svg viewBox="0 0 120 100" className="ev-fig"><g {...g}><line x1="16" y1="12" x2="16" y2="88" /><line x1="16" y1="12" x2="50" y2="12" /><line x1="16" y1="50" x2="37" y2="50" /><line x1="16" y1="88" x2="50" y2="88" /><line x1="68" y1="12" x2="88" y2="88" /><line x1="108" y1="12" x2="88" y2="88" /></g></svg>
         <span className="ev-arrow">→</span>
-        <svg viewBox="0 0 100 70" className="ev-fig"><g {...g}><line x1="10" y1="60" x2="90" y2="60" /><line x1="10" y1="60" x2="10" y2="14" /><line x1="50" y1="60" x2="50" y2="22" /><line x1="90" y1="60" x2="90" y2="14" /></g></svg>
+        <svg viewBox="0 0 100 70" className="ev-fig"><g {...g}><line x1="10" y1="60" x2="90" y2="60" /><line x1="10" y1="60" x2="10" y2="14" /><line x1="50" y1="60" x2="50" y2="31.5" /><line x1="90" y1="60" x2="90" y2="14" /></g></svg>
         <span className="ev-arrow">+</span>
         <svg viewBox="0 0 100 70" className="ev-fig"><g {...g}><line x1="10" y1="60" x2="50" y2="14" /><line x1="90" y1="60" x2="50" y2="14" /></g></svg>
         <span className="ev-arrow">→</span>
-        <svg viewBox="0 0 100 120" className="ev-fig ev-house"><g {...g}><line x1="10" y1="56" x2="50" y2="10" stroke="#c62828" /><line x1="90" y1="56" x2="50" y2="10" stroke="#c62828" /><line x1="10" y1="110" x2="90" y2="110" /><line x1="10" y1="110" x2="10" y2="56" /><line x1="50" y1="110" x2="50" y2="82" /><line x1="90" y1="110" x2="90" y2="56" /></g></svg>
+        <svg viewBox="0 0 100 120" className="ev-fig ev-house"><g {...g}><line x1="10" y1="56" x2="50" y2="10" stroke="#c62828" /><line x1="90" y1="56" x2="50" y2="10" stroke="#c62828" /><line x1="10" y1="110" x2="90" y2="110" /><line x1="10" y1="110" x2="10" y2="56" /><line x1="50" y1="110" x2="50" y2="89" /><line x1="90" y1="110" x2="90" y2="56" /></g></svg>
       </div>
       <div className="ev-text">
         <p>{t("evCardText")}</p>
