@@ -3965,3 +3965,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 @media (prefers-reduced-motion: reduce) { .wait-dots > i, .hourglass { animation: none; } }
 .invite-plus.wait-dots { font-size: 1.3em; gap: 0.22em; align-items: center; line-height: 1; padding-top: 0.2em; }
 .invite-plus.wait-dots > i { width: 0.36em; height: 0.36em; }
+/* Renk değişimi (kullanıcının isteği): Profilim / Ana akış sarı, Mağaza / Kurallar yeşil */
+.hub-leaders .leader-feed-all, .hub-leaders .leader-feed-mine { background: var(--accent) !important; color: #111 !important; text-shadow: none !important; border: 2px solid rgba(0, 0, 0, 0.18) !important; }
+.hub-top .lang-bar > .top-pill { background: linear-gradient(#2e7d32, #1b5e20 55%, #0d3d12) !important; color: #fff !important; border: 2px solid rgba(165, 214, 167, 0.5) !important; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+.hub-top .lang-bar > .top-pill .top-pill-label { color: #fff !important; }

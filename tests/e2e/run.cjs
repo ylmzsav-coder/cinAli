@@ -1060,7 +1060,7 @@ for (const tb of TABLES) {
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 10, won: 6 });
       const r = await h.evaluate(() => Object.fromEntries([".numokey-hub", ".okey101-hub", ".shop-top", ".rules-top"].map((k) => { const c = getComputedStyle(document.querySelector(k)); return [k, [c.backgroundColor, c.backgroundImage, c.color]]; })));
-      check("Mağaza ve Kurallar (sol üstte) aynı sarı, yazı siyah; Okey ve 101 Okey düğmeleri aynı renk", r[".shop-top"][0] === r[".rules-top"][0] && /^rgb\(/.test(r[".shop-top"][0]) && r[".shop-top"][1] === "none" && r[".rules-top"][1] === "none" && r[".shop-top"][2] === "rgb(17, 17, 17)" && r[".rules-top"][2] === "rgb(17, 17, 17)" && r[".okey101-hub"][1] === r[".numokey-hub"][1] && r[".okey101-hub"][2] === r[".numokey-hub"][2], JSON.stringify(r));
+      check("Mağaza ve Kurallar (sol üstte) aynı yeşil, yazı beyaz; Okey ve 101 Okey düğmeleri aynı renk", r[".shop-top"][1] === r[".rules-top"][1] && /linear-gradient/.test(r[".shop-top"][1]) && r[".shop-top"][2] === "rgb(255, 255, 255)" && r[".rules-top"][2] === "rgb(255, 255, 255)" && r[".okey101-hub"][1] === r[".numokey-hub"][1] && r[".okey101-hub"][2] === r[".numokey-hub"][2], JSON.stringify(r));
       await h.context().close();
     }
     // Masaya selam hazır mesajı: her masada yalnızca o masanınki, en başta, el sallayan yüzle
