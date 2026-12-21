@@ -39,7 +39,7 @@ export async function shareInvite(code?: string): Promise<string | null> {
 export function EmptySeat({ className = "" }: { className?: string }) {
   return (
     <div className={`invite-seat empty-seat lobby-seat ${className}`} aria-label={t("seatWaiting")}>
-      <span className="invite-plus" aria-hidden>…</span>
+      <span className="invite-plus wait-dots" aria-hidden><i /><i /><i /></span>
       <span className="invite-label">{t("seatWaiting")}</span>
     </div>
   );
@@ -112,8 +112,9 @@ export function TableLobby({ table, name, onStart, onLeave, entry, prize, player
           <div className="lobby-info">
             <div className="lobby-row"><span className="muted small">{t("entry")}</span><Chips amount={entry ?? table?.entry ?? 0} /></div>
             <div className="lobby-row"><span className="muted small">{t("toWinner")}</span><Chips amount={prize ?? (table ? winnerPrize(table) : 0)} /></div>
-            <div className="lobby-wait">{t("lobbyWaiting")}</div>
-            <div className="muted small">{t(seats > 2 ? "lobbyBots" : "lobbyBots1", { n: formatNumber(Math.max(0, left)) })}</div>
+            {/* Bekleme: noktalar sırayla zıplar, kum saati döner (kullanıcının isteği) */}
+            <div className="lobby-wait">{t("lobbyWaiting").replace(/[….]+$/, "")}<span className="wait-dots inline" aria-hidden><i /><i /><i /></span></div>
+            <div className="muted small lobby-count"><span className="hourglass" aria-hidden>⏳</span>{t(seats > 2 ? "lobbyBots" : "lobbyBots1", { n: formatNumber(Math.max(0, left)) })}</div>
             <button type="button" className="primary" onClick={onStart}>{t("startNow")}</button>
             <LobbyRulesLink />
             {msg && <div className="toast">{msg}</div>}

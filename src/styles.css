@@ -3951,3 +3951,17 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   background: linear-gradient(#5e7d2f, #2c4212); color: #fff; border: 2px solid rgba(215, 235, 160, 0.45); font-weight: 300; font-size: 1.15rem;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); padding: 2px 12px; }
 @media (max-height: 380px) { .hub-kok-row > .hub-kok-btn { font-size: 0.95rem; min-height: 28px; } }
+/* Bekleme masası: zıplayan noktalar ve dönen kum saati */
+.wait-dots { display: inline-flex; align-items: flex-end; gap: 0.28em; }
+.wait-dots > i { width: 0.32em; height: 0.32em; border-radius: 50%; background: currentColor; display: block; animation: wait-dot 1.2s ease-in-out infinite; }
+.wait-dots > i:nth-child(2) { animation-delay: 0.2s; }
+.wait-dots > i:nth-child(3) { animation-delay: 0.4s; }
+.wait-dots.inline { margin-left: 0.3em; gap: 0.2em; }
+.wait-dots.inline > i { width: 0.22em; height: 0.22em; }
+@keyframes wait-dot { 0%, 60%, 100% { transform: translateY(0); opacity: 0.45; } 30% { transform: translateY(-0.45em); opacity: 1; } }
+.lobby-count { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.hourglass { display: inline-block; font-size: 1.25em; animation: hourglass-turn 2s ease-in-out infinite; }
+@keyframes hourglass-turn { 0%, 70% { transform: rotate(0deg); } 85%, 100% { transform: rotate(180deg); } }
+@media (prefers-reduced-motion: reduce) { .wait-dots > i, .hourglass { animation: none; } }
+.invite-plus.wait-dots { font-size: 1.3em; gap: 0.22em; align-items: center; line-height: 1; padding-top: 0.2em; }
+.invite-plus.wait-dots > i { width: 0.36em; height: 0.36em; }
