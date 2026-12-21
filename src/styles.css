@@ -3969,3 +3969,17 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub-leaders .leader-feed-all, .hub-leaders .leader-feed-mine { background: var(--accent) !important; color: #111 !important; text-shadow: none !important; border: 2px solid rgba(0, 0, 0, 0.18) !important; }
 .hub-top .lang-bar > .top-pill { background: linear-gradient(#2e7d32, #1b5e20 55%, #0d3d12) !important; color: #fff !important; border: 2px solid rgba(165, 214, 167, 0.5) !important; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
 .hub-top .lang-bar > .top-pill .top-pill-label { color: #fff !important; }
+/* Dil, Mağaza ve Kurallar: ses düğmeleriyle aynı görünüm (koyu gövde, sarı çerçeve) ve birebir aynı boyut */
+.hub-top .lang-bar > .top-pill, .hub-top .lang-bar .lang-pick {
+  box-sizing: border-box; width: 146px !important; height: 40px !important; min-height: 0 !important; padding: 0 8px !important;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; flex: none;
+  background: rgba(0, 0, 0, 0.25) !important; color: #fff !important; border: 2px solid var(--accent) !important; border-radius: 10px !important;
+  font-size: 1.05rem !important; font-weight: 800; text-shadow: none !important; box-shadow: none !important; }
+.hub-top .lang-bar > .top-pill .top-pill-label { color: #fff !important; }
+@media (max-height: 370px) { .hub-top .lang-bar > .top-pill, .hub-top .lang-bar .lang-pick { height: 32px !important; font-size: 0.92rem !important; } }
+@media (max-width: 760px) { .hub-top .lang-bar > .top-pill, .hub-top .lang-bar .lang-pick { width: 108px !important; font-size: 0.9rem !important; } }
+/* Üçü sol sütunun genişliğini eşit paylaşır (taşma olmasın) */
+.hub-top { flex-wrap: nowrap !important; }
+.hub-top .lang-bar { width: 100% !important; flex-wrap: nowrap !important; gap: 8px !important; }
+.hub-top .lang-bar > .top-pill, .hub-top .lang-bar .lang-pick { width: auto !important; flex: 1 1 0 !important; min-width: 0 !important; overflow: hidden; }
+@media (max-width: 760px) { .hub-top .lang-bar > .top-pill, .hub-top .lang-bar .lang-pick { font-size: 0.85rem !important; padding: 0 4px !important; gap: 3px !important; } }
