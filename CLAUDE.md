@@ -72,6 +72,9 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    "My personal account"). Sonra (Claude): Claude GitHub uygulamasını organizasyona kurdur, depoyu organizasyona taşıt ve adını
    `worduzayokey.github.io` yaptır; koddaki adresleri (paylaşım bağlantısı, vite `base`, bu dosyadaki linkler) güncelle;
    eski `ylmzsav-coder.github.io/cinAli` adresine yeni adrese yönlendiren sayfa koy.
+7. (Kullanıcı) Tanıtım reklam videoları hazır (21.12.2026): 7 oyunu tanıtan 32 sn'lik film, yatay
+   (`WordUzayOkey-reklam-h.mp4`) ve dikey (`WordUzayOkey-reklam-v.mp4`); sohbette gönderildi, depoda yok.
+   Kullanıcı paylaşacak. Web adresi değişince (madde 6) videodaki adres de güncellenip yeniden üretilmeli.
 
 ## Cin Ali Ders Defteri
 Kullanıcı (öğretmen Yılmaz Savaş) ile kelime ve harf dersleri yapıyoruz. Derslerin tamamı
