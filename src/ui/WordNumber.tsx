@@ -429,7 +429,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           {g.note && <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>}
         </div>
       ))}
-      <WordNumSocial />
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
         {allOpen ? `✖ ${t("wordNumHide")}` : <><span className="wordnum-btn-label">{t("wordNumAll")}</span><RootCount root={7} /></>}
       </button>
@@ -438,6 +437,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       </button>
       {allOpen && <AllRootList root={7} specials={SPECIAL7} extra={EXTRA7} onCard={setCard} />}
       {all8Open && <AllRootList root={8} specials={SPECIAL8} extra={EXTRA8} onCard={setCard} />}
+      {/* Beğen | Yorum: kök 7 ve kök 8 düğmelerinin altında (kullanıcının isteği) */}
+      <WordNumSocial />
       {/* Kuruluş tarihi: sayfanın en altında */}
       {typeof __ROOT_COUNTS__ !== "undefined" && __ROOT_COUNTS__.all ? (
         <p className="wordnum-dict-total">📖 {t("wordNumDictTotal", { n: formatNumber(__ROOT_COUNTS__.all) })}</p>
