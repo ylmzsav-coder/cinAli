@@ -3997,3 +3997,8 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* EV kartı: açıklama yazısı görsellerin altında, soldan sağa tek satır (kullanıcının isteği) */
 .ev-card > .ev-text { flex: 1 1 100%; }
 .ev-card > .ev-text p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(0.72rem, 2.3vw, 1rem); text-align: left; }
+/* Profil penceresi: Düzenle ve isim (Sen ✏️) düğmeleri Mağaza / Kurallar gibi: koyu gövde, sarı çerçeve, kalın beyaz yazı (kullanıcının isteği) */
+.modal.profile-modal .photo-edit-btn, .modal.profile-modal .profile-name.name-btn {
+  background: rgba(0, 0, 0, 0.25) !important; color: #fff !important; border: 2px solid var(--accent) !important; border-radius: 10px !important;
+  font-weight: 800 !important; text-shadow: none !important; box-shadow: none !important; text-decoration: none; }
+.modal.profile-modal .photo-edit-btn svg { color: #fff; }
