@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
-import { Capacitor } from "@capacitor/core";
-import { Share } from "@capacitor/share";
 import { ENERGY_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo, StrokeExtras } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
@@ -278,34 +276,6 @@ const AUTHOR_TIKTOK = "https://www.tiktok.com/@_ylmzsav";
 const AUTHOR_IMG = `${import.meta.env.BASE_URL}yilmaz-savas.jpg`;
 const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
 
-/** Paylaşılacak metin: yalnızca Uzay 7'lisi ve Işık 12'lisi kartları (kullanıcının isteği, Aralık 2026). */
-export function wordNumShareText(): string {
-  const line = (w: string) => { const s = wordNumber(w); return `${w}${WORD_EMOJI[w] ? " " + WORD_EMOJI[w] : ""}: ${s.parts.join("+")} = ${s.total} → ${s.root}`; };
-  const groups: [string, string[], string?][] = [
-    [`🌌 ${t("wordNumGroupSpace")}`, SPACE_WORDS, t("wordNumSpaceNote")],
-    ["", SPACE_EXTRA_WORDS],
-    [`💡 ${t("wordNumGroupLight")}`, LIGHT_WORDS],
-  ];
-  return [
-    `🔢 ${t("wordNumTitle")} — Word Uzay Okey`,
-    t("wordNumShareIntro"),
-    ...groups.map(([h, ws, note]) => [...(h ? ["", h] : []), ...ws.map((w) => (/^[A-ZÇĞİÖŞÜ]+( [A-ZÇĞİÖŞÜ]+)*$/.test(w) ? line(w) : w)), ...(note ? [note] : [])].join("\n")),
-    "",
-    `${t("wordNumShareCta")} ${SHARE_LINK}`,
-  ].join("\n");
-}
-
-/** Telefonda paylaşım menüsü (WhatsApp, Instagram …); olmazsa panoya kopyalar. */
-async function shareText(text: string): Promise<"shared" | "copied" | "cancel"> {
-  try {
-    if (Capacitor.isNativePlatform()) { await Share.share({ title: "Word Uzay Okey", text, dialogTitle: t("wordNumShare") }); return "shared"; }
-    if (navigator.share) { await navigator.share({ title: "Word Uzay Okey", text }); return "shared"; }
-    await navigator.clipboard.writeText(text);
-    return "copied";
-  } catch {
-    return "cancel";
-  }
-}
 const SPACE = new Set([...SPACE_WORDS, ...SPACE_EXTRA_WORDS]);
 /** Bütün yediler / sekizler listesinin başındaki renkli taşlar. */
 // En başta ayrı kutu yok: uzay altılısı, ışık 12'lisi ve enerji üçlüsü diğer kelimeler gibi
@@ -341,8 +311,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
     window.visualViewport?.addEventListener("resize", lift);
     return () => { timers.forEach(clearTimeout); window.visualViewport?.removeEventListener("resize", lift); };
   }, [typing]);
-  const [copied, setCopied] = useState(false);
-  const share = async () => { if ((await shareText(wordNumShareText())) === "copied") setCopied(true); };
   const hasResult = wordNumber(word).letters.length > 0;
   return (
     <div className={`page wordnum-page${typing ? " wordnum-typing" : ""}`}>
@@ -464,8 +432,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           {g.note && <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>}
         </div>
       ))}
-      <WordNumSocial onShare={() => void share()} />
-      {copied && <p className="muted small wordnum-copied" role="status">✅ {t("copied")}</p>}
+      <WordNumSocial />
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
         {allOpen ? `✖ ${t("wordNumHide")}` : <><span className="wordnum-btn-label">{t("wordNumAll")}</span><RootCount root={7} /></>}
       </button>

@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 import { errorText, formatNumber, t, uiLang } from "../i18n";
 import { CLOUD, call } from "../online/cloud";
 
-/** Kök Değeri sayfası: ❤️ Beğen | 💬 Yorum | 📤 Paylaş ve herkese açık yorumlar. */
+/** Kök Değeri sayfası: ❤️ Beğen | 💬 Yorum ve herkese açık yorumlar. */
 interface Comment { id: string; name: string; text: string; at: number; mine: boolean }
 interface Feed { likes: number; comments: number; liked: boolean; admin: boolean; list: Comment[] }
 
 export const WORDNUM_COMMENT_MAX = 200;
 const LIKE_KEY = "wordokey.wordnumLiked";
 
-export function WordNumSocial({ onShare }: { onShare: () => void }) {
+export function WordNumSocial() {
   const [feed, setFeed] = useState<Feed | null>(null);
   // Çevrimdışı (sunucu yokken): beğeni yalnızca bu cihazda işaretlenir
   const [localLiked, setLocalLiked] = useState(() => { try { return localStorage.getItem(LIKE_KEY) === "1"; } catch { return false; } });
@@ -64,7 +64,6 @@ export function WordNumSocial({ onShare }: { onShare: () => void }) {
         <button type="button" className={`wordnum-comment-btn${open ? " on" : ""}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           💬 {t("wordNumComment")} {count(feed?.comments)}
         </button>
-        <button type="button" className="wordnum-share-btn" onClick={onShare}>📤 {t("wordNumShare")}</button>
       </div>
       {msg && !open && <p className="muted small wordnum-social-msg" role="status">{msg}</p>}
       {open && (

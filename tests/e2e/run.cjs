@@ -805,14 +805,9 @@ for (const tb of TABLES) {
     {
       const h = await fresh(browser, "Pixel 7 landscape");
       await h.locator(".leader-wordnum").tap(); await W(h, 300);
-      // Paylaş: uzay, ışık ve enerji listeleri (hesaplarıyla) ve oyunun bağlantısı paylaşılır
-      await h.evaluate(() => { navigator.share = async (d) => { window.__shared = d.text; }; });
-      await h.locator(".wordnum-share-btn").tap(); await W(h, 300);
-      const shared = await h.evaluate(() => window.__shared || "");
-      check("Kelimelerin Kök Değeri: Paylaş — yalnızca Uzay 7'lisi ve Işık 12'lisi ve oyunun bağlantısı", /ZAMAN: 3\+3\+4\+3\+3 = 16 → 7/.test(shared) && /KARA DELİK/.test(shared) && /AMPER: .* → 7/.test(shared) && !/ENERJİ/.test(shared) && /59\.049'da 1/.test(shared) && /kader sayısını öğren: https:\/\/ylmzsav-coder\.github\.io\/cinAli\//.test(shared), shared.split("\n").slice(0, 4).join(" / "));
-      // Beğen | Yorum | Paylaş: üç eşit parça; çevrimdışı beğeni bu cihazda işaretlenir, yorumlar "çevrimiçi açılınca"
+      // Beğen | Yorum: iki büyük eşit parça (alttaki Paylaş kaldırıldı); çevrimdışı beğeni bu cihazda işaretlenir, yorumlar "çevrimiçi açılınca"
       const parts = await h.locator(".wordnum-social > button").evaluateAll((bs) => bs.map((b) => ({ t: b.textContent.trim(), w: Math.round(b.getBoundingClientRect().width), y: Math.round(b.getBoundingClientRect().top) })));
-      check("Kök Değeri: Beğen | Yorum | Paylaş üç eşit parça, aynı satırda", parts.length === 3 && /Beğen/.test(parts[0].t) && /Yorum/.test(parts[1].t) && /Paylaş/.test(parts[2].t) && Math.max(...parts.map((p) => p.w)) - Math.min(...parts.map((p) => p.w)) <= 1 && new Set(parts.map((p) => p.y)).size === 1, JSON.stringify(parts));
+      check("Kök Değeri: Beğen | Yorum iki eşit büyük parça, aynı satırda; altta Paylaş yok", parts.length === 2 && /Beğen/.test(parts[0].t) && /Yorum/.test(parts[1].t) && Math.max(...parts.map((p) => p.w)) - Math.min(...parts.map((p) => p.w)) <= 1 && new Set(parts.map((p) => p.y)).size === 1, JSON.stringify(parts));
       await h.locator(".wordnum-like-btn").tap(); await W(h, 150);
       check("Kök Değeri: Beğen'e basınca 'Beğendin' (kalp dolar)", /❤️ Beğendin/.test(await h.locator(".wordnum-like-btn").innerText()) && (await h.locator(".wordnum-like-btn").getAttribute("aria-pressed")) === "true");
       await h.locator(".wordnum-like-btn").tap(); await W(h, 150);
