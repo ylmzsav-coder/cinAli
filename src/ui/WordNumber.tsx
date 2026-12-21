@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang, type StringKey } from "../i18n";
-import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
+import { FAMOUS_SEVENS, SEVEN_GROUPS, type Seven, type SevenGroup } from "../sevens";
+import { EIGHT_GROUPS, FAMOUS_EIGHTS } from "../eights";
 import { ENERGY_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo, StrokeExtras } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
@@ -294,6 +295,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
   const [allOpen, setAllOpen] = useState(false);
   const [all8Open, setAll8Open] = useState(false);
   const [famousOpen, setFamousOpen] = useState(false);
+  const [famous8Open, setFamous8Open] = useState(false);
   const tableRef = useRef<HTMLTableElement>(null);
   const [card, setCard] = useState<string | null>(null);
   // Sayfa en üstten açılır (menüde aşağı kaydırılmış olsa bile)
@@ -432,6 +434,11 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
         {famousOpen ? `✖ ${t("wordNumHide")}` : `⭐ ${t("famousSevens")}`}
       </button>
       {famousOpen && <FamousSevens />}
+      {/* Ünlü 8'ler: Ünlü 7'lilerin altında (kullanıcının isteği) */}
+      <button type="button" className="big wordnum-famous-btn wordnum-famous8-btn" aria-expanded={famous8Open} onClick={() => setFamous8Open((o) => !o)}>
+        {famous8Open ? `✖ ${t("wordNumHide")}` : `🌟 ${t("famousEights")}`}
+      </button>
+      {famous8Open && <FamousSevens list={FAMOUS_EIGHTS} groupNames={EIGHT_GROUPS} title={t("famousEights")} icon="🌟" />}
       <button type="button" className="big wordnum-all-btn" aria-expanded={allOpen} onClick={() => setAllOpen((o) => !o)}>
         {allOpen ? `✖ ${t("wordNumHide")}` : <><span className="wordnum-btn-label">{t("wordNumAll")}</span><RootCount root={7} /></>}
       </button>
@@ -460,18 +467,18 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
 }
 
 /** Ünlü 7'liler: konularına göre gruplu kartlar. */
-function FamousSevens() {
+function FamousSevens({ list = FAMOUS_SEVENS, groupNames = SEVEN_GROUPS, title = t("famousSevens"), icon = "⭐" }: { list?: Seven[]; groupNames?: Record<SevenGroup, { tr: string; en: string }>; title?: string; icon?: string }) {
   const lang = uiLang() === "tr" ? "tr" : "en";
-  const groups = Object.keys(SEVEN_GROUPS) as SevenGroup[];
+  const groups = Object.keys(groupNames) as SevenGroup[];
   return (
-    <section className="famous7" aria-label={t("famousSevens")}>
-      <h3 className="wordnum-h">⭐ {t("famousSevens")} <small className="muted">({FAMOUS_SEVENS.length})</small></h3>
+    <section className="famous7" aria-label={title}>
+      <h3 className="wordnum-h">{icon} {title} <small className="muted">({list.length})</small></h3>
       {groups.map((g) => (
         <div key={g} className="famous7-group">
-          <h4>{SEVEN_GROUPS[g][lang]}</h4>
+          <h4>{groupNames[g][lang]}</h4>
           <div className="famous7-cards">
             {/* Uzundan kısaya: benzer boydaki kartlar yan yana gelir, boşluk kalmaz */}
-            {FAMOUS_SEVENS.filter((s) => s.group === g)
+            {list.filter((s) => s.group === g)
               .map((s, i) => ({ s, i, len: s[lang].title.length + s[lang].items.length }))
               .sort((a, b) => b.len - a.len || a.i - b.i)
               .map(({ s }) => (

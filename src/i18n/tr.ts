@@ -324,6 +324,7 @@ const tr = {
   strokeUTitle: "Ü önemlidir: 5 hareket",
   strokeUText: "U üç hareketle yazılır: sol dikey, alt yatay, sağ dikey. Üstteki iki nokta ayrı ayrı konur: 3 + 1 + 1 = 5.",
   famousSevens: "Ünlü 7'liler",
+  famousEights: "Ünlü 8'ler",
   wordNumAll: "Kök değeri 7 olan kelimeler",
   wordNumHide: "Listeyi kapat",
   wordNumAllTitle: "Kök değeri 7 olan bütün kelimeler",

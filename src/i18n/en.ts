@@ -323,6 +323,7 @@ const en: Messages = {
   strokeUTitle: "Ü matters: 5 strokes",
   strokeUText: "U takes three strokes: left vertical, bottom horizontal, right vertical. The two dots are placed one by one: 3 + 1 + 1 = 5.",
   famousSevens: "Famous Sevens",
+  famousEights: "Famous Eights",
   wordNumAll: "Words with root value 7",
   wordNumHide: "Close the list",
   wordNumAllTitle: "All words with root value 7",

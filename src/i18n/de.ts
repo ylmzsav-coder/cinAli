@@ -323,6 +323,7 @@ const de: Messages = {
   strokeUTitle: "Ü ist wichtig: 5 Striche",
   strokeUText: "U hat drei Striche: links senkrecht, unten waagrecht, rechts senkrecht. Die zwei Punkte kommen einzeln dazu: 3 + 1 + 1 = 5.",
   famousSevens: "Berühmte Siebener",
+  famousEights: "Berühmte Achter",
   wordNumAll: "Wörter mit Wurzelwert 7",
   wordNumHide: "Liste schließen",
   wordNumAllTitle: "Alle Wörter mit Wurzelwert 7",

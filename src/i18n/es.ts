@@ -323,6 +323,7 @@ const es: Messages = {
   strokeUTitle: "La Ü importa: 5 trazos",
   strokeUText: "La U lleva tres trazos: vertical izquierda, horizontal abajo, vertical derecha. Los dos puntos se ponen uno a uno: 3 + 1 + 1 = 5.",
   famousSevens: "Sietes famosos",
+  famousEights: "Ochos famosos",
   wordNumAll: "Palabras con valor raíz 7",
   wordNumHide: "Cerrar la lista",
   wordNumAllTitle: "Todas las palabras con valor raíz 7",

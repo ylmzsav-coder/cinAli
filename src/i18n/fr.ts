@@ -323,6 +323,7 @@ const fr: Messages = {
   strokeUTitle: "Ü compte : 5 traits",
   strokeUText: "U se trace en trois traits : vertical à gauche, horizontal en bas, vertical à droite. Les deux points se posent un par un : 3 + 1 + 1 = 5.",
   famousSevens: "Les sept célèbres",
+  famousEights: "Les huit célèbres",
   wordNumAll: "Mots de valeur racine 7",
   wordNumHide: "Fermer la liste",
   wordNumAllTitle: "Tous les mots de valeur racine 7",
