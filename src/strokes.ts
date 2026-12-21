@@ -77,7 +77,7 @@ export const SEAFULL7_WORDS = ["İYON DENİZİ", "SULU DENİZİ", "CAVA DENİZİ
 export const SEAFULL8_WORDS = ["KARADENİZ", "EGE DENİZİ", "JAPON DENİZİ", "BALİ DENİZİ", "SCOTİA DENİZİ", "DAVİS DENİZİ", "BARENTS DENİZİ", "CELEBES DENİZİ", "KARAYİP DENİZİ", "HALMAHERA DENİZİ"];
 
 /** Dağlar: bilinen 142 dağ ve sıradağın yalın adlarından ("Dağı" olmadan; DAĞI = 9, kökü değiştirmez) kök değeri 7 olanlar. Bazıları özgün yazılışıyla. */
-export const MOUNTAIN7_WORDS = ["ULUDAĞ", "ZİGANA", "DENALİ", "VEZÜV", "KENYA", "OLYMPUS", "MUSALA", "TRİGLAV", "TUBKAL", "ALPLER", "ANDLAR", "KAFKAS", "SPİL", "SİON", "DHAULAGİRİ", "PUNCAK JAYA", "KAÇKARLAR", "TOROS DAĞLARI", "KANGCHENJUNGA"];
+export const MOUNTAIN7_WORDS = ["ULUDAĞ", "ZİGANA", "DENALİ", "VEZÜV", "KENYA", "OLYMPUS", "MUSALA", "TRİGLAV", "TUBKAL", "ALPLER", "ANDLAR", "KAFKAS", "SPİL", "KARACA DAĞI", "DHAULAGİRİ", "PUNCAK JAYA", "KAÇKARLAR", "TOROS DAĞLARI", "KANGCHENJUNGA"];
 
 /** Dağlar: aynı listeden kök değeri 8 olanlar. */
 export const MOUNTAIN8_WORDS = ["ARARAT", "SÜPHAN", "KAÇKAR", "ARAFAT", "KAZ DAĞLARI", "KAİLASH", "FİTZ ROY", "RİNJANİ", "BALKAN", "APPALAŞ", "KUNLUN", "CUDİ", "NUR DAĞLARI", "TUR", "ANNAPURNA", "ŞİŞAPANGMA", "TENDÜREK", "RUWENZORİ", "APENİNLER"];
