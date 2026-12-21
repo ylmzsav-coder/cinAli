@@ -5,7 +5,7 @@ const es: Messages = {
   loadingDict: "Cargando diccionario…",
   dictError: "No se pudo cargar el diccionario. Revisa tu conexión y recarga la página.",
   defaultName: "Tú",
-  botNames: ["Lucía", "Mateo", "Sofía"],
+  botNames: ["Lucía", "Mateo", "Sofía", "Martina", "Pablo", "Paula", "Carmen", "Diego", "Elena"],
   back: "‹ Atrás",
   language: "Idioma",
   wordLanguage: "Idioma de las palabras",

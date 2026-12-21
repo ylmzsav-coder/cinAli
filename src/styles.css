@@ -3945,3 +3945,9 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   .hub-top .lang-bar { gap: 6px; }
   .hub-top .lang-bar > .top-pill { padding: 0 9px !important; font-size: 0.9rem !important; gap: 4px; }
 }
+/* Kelimelerin Kök Değeri: sağ sütunda Pişti / Tavla'nın altında tam genişlik şerit */
+.hub-kok-row { display: flex !important; grid-template-columns: none !important; }
+.hub-kok-row > .hub-kok-btn { flex: 1 1 100%; width: 100%; max-width: none; height: 100%; min-height: 34px; border-radius: 14px;
+  background: linear-gradient(#5e7d2f, #2c4212); color: #fff; border: 2px solid rgba(215, 235, 160, 0.45); font-weight: 300; font-size: 1.15rem;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.45); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3); padding: 2px 12px; }
+@media (max-height: 380px) { .hub-kok-row > .hub-kok-btn { font-size: 0.95rem; min-height: 28px; } }

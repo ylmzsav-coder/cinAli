@@ -5,7 +5,7 @@ const it: Messages = {
   loadingDict: "Caricamento del dizionario…",
   dictError: "Impossibile caricare il dizionario. Controlla la connessione e ricarica la pagina.",
   defaultName: "Tu",
-  botNames: ["Giulia", "Leonardo", "Sofia"],
+  botNames: ["Giulia", "Leonardo", "Sofia", "Chiara", "Marco", "Aurora", "Martina", "Luca", "Alice"],
   back: "‹ Indietro",
   language: "Lingua",
   wordLanguage: "Lingua delle parole",

@@ -5,7 +5,7 @@ const en: Messages = {
   loadingDict: "Loading dictionary…",
   dictError: "Could not load the dictionary. Check your internet connection and reload the page.",
   defaultName: "You",
-  botNames: ["Emma", "Liam", "Olivia"],
+  botNames: ["Emma", "Liam", "Olivia", "Ava", "Noah", "Mia", "Grace", "Jack", "Ella"],
   back: "‹ Back",
   language: "Language",
   wordLanguage: "Word language",

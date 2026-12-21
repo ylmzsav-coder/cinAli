@@ -305,7 +305,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="plus-chip">+</span>
             </button>
           </div>
-          <LeaderButtons onOpen={setLeaders} onFeed={setFeedOpen} onWordNum={onWordNum} />
+          <LeaderButtons onOpen={setLeaders} onFeed={setFeedOpen} />
           {/* Çip bitince: yükleme süresi "Başarı oranı en yüksekler" düğmesinin altında */}
           <div className="refill-slot">
               {refillAt !== null && (refillAt <= now ? (refillFailed && (
@@ -514,6 +514,12 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               {/* Pişti düğmesindeki kâğıtlar: kupa 1 (As) ve sinek 9 — toplam 19 (kullanıcının isteği) */}
               <button type="button" className="big wordnum-hub pisti-hub" onClick={() => withTerms("pisti", onPisti)}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>9♣</span></span> {t("pistiTitle")} <span className="hub-chat-emoji" role="img" aria-label={t("chat")}>💬</span></button>
               {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={() => withTerms("tavla", onTavla)}><TavlaHubIcon /> {t("tavlaTitle")} <span className="hub-chat-emoji" role="img" aria-label={t("chat")}>💬</span></button> : <span className="hub-slot-empty" aria-hidden />}
+            </div>
+          )}
+          {/* Kelimelerin Kök Değeri: Pişti ve Tavla'nın altında uzun şerit (kullanıcının isteği) */}
+          {onWordNum && (
+            <div className="hub-row hub-kok-row">
+              <button type="button" className="leader-btn leader-wordnum hub-kok-btn" onClick={onWordNum}>{t("wordNumTitle")}</button>
             </div>
           )}
         </div>
