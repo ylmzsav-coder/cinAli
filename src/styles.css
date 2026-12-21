@@ -4010,3 +4010,8 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   background: rgba(0, 0, 0, 0.25) !important; color: #fff !important; border: 2px solid var(--accent) !important; border-radius: 10px !important;
   font-weight: 800 !important; text-shadow: none !important; box-shadow: none !important; }
 .modal.profile-modal .profile-actions > button.primary { background: rgba(255, 213, 79, 0.28) !important; }
+/* Düzenle ve isim düğmesi aynı boy ve ölçek: aynı yazı boyu, yükseklik, iç boşluk ve en az genişlik (kullanıcının isteği) */
+.modal.profile-modal .photo-edit-btn, .modal.profile-modal .profile-name.name-btn {
+  box-sizing: border-box; height: 32px; min-width: 120px; padding: 0 14px !important; margin-top: 0 !important;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 1rem !important; line-height: 1; }
+@media (max-height: 370px) { .modal.profile-modal .photo-edit-btn, .modal.profile-modal .profile-name.name-btn { height: 28px; min-width: 118px; font-size: 0.92rem !important; } }
