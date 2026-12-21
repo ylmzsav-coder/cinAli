@@ -6,7 +6,7 @@ import { CLOUD, call } from "../online/cloud";
 interface Comment { id: string; name: string; text: string; at: number; mine: boolean }
 interface Feed { likes: number; comments: number; liked: boolean; admin: boolean; list: Comment[] }
 
-export const WORDNUM_COMMENT_MAX = 200;
+export const WORDNUM_COMMENT_MAX = 1000; // kullanıcının isteği: 200 → 1.000
 const LIKE_KEY = "wordokey.wordnumLiked";
 
 export function WordNumSocial() {
@@ -74,7 +74,7 @@ export function WordNumSocial() {
           ) : (
             <>
               <div className="wordnum-comment-form">
-                <textarea className="wordnum-comment-input" value={text} maxLength={WORDNUM_COMMENT_MAX} rows={2}
+                <textarea className="wordnum-comment-input" value={text} maxLength={WORDNUM_COMMENT_MAX} rows={4}
                   placeholder={t("wordNumCommentPh")} aria-label={t("wordNumCommentPh")} onChange={(e) => setText(e.target.value)} />
                 <button type="button" className="primary wordnum-comment-send" disabled={busy || !text.trim()} onClick={() => void send()}>{t("wordNumSend")}</button>
               </div>

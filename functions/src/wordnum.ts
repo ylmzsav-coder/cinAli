@@ -2,7 +2,7 @@
  * Kelimelerin Kök Değeri sayfası: beğeni ve herkese açık yorumlar.
  *
  *  - Beğeni: oyuncu başına bir kez (wordnumLikes/{uid}); toplam meta/wordnum.likes.
- *  - Yorum: 1-200 karakter, bağlantı yok; küfür, hakaret ve yasa dışı içerik filtresi
+ *  - Yorum: 1-1000 karakter, bağlantı yok; küfür, hakaret ve yasa dışı içerik filtresi
  *    (Türkçe + gönderenin arayüz dili). Küfürlü/yasaklı yorum HİÇ yayımlanmaz.
  *    Hız sınırı: en az 30 sn arayla, günde en fazla 5 yorum. Sohbet yasağı olan yazamaz.
  *  - Şikâyet: 3 farklı oyuncu şikâyet edince yorum gizlenir ve denetime düşer.
@@ -18,7 +18,7 @@ import { containsContact } from "./contact";
 import { illegalCategory } from "./illegal";
 import { assertActive, isAdmin } from "./admin";
 
-export const WORDNUM_COMMENT_MAX = 200;
+export const WORDNUM_COMMENT_MAX = 1000; // kullanıcının isteği: 200 → 1.000
 const MIN_GAP_MS = 30_000;
 const PER_DAY = 5;
 const LIST_SIZE = 50;
