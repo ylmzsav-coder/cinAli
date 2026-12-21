@@ -101,7 +101,7 @@ export function LangPicker({ value, onChange }: { value: LangCode; onChange: (c:
     <>
       <button type="button" className="lang-pick" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label={t("language")}>
         <Flag code={value} size={26} />
-        <span>{LANGS[value].name}</span>
+        <span className="lang-pick-name">{LANGS[value].name}</span>
         <span className="lang-pick-caret" aria-hidden>▾</span>
       </button>
       {open && (

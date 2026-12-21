@@ -273,7 +273,10 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             {/* Kelime dili seçicisi kaldırıldı: kelime dili, oynanabilir bir dilse arayüz diliyle birlikte değişir (changeUi) */}
             <div className="lang-bar">
               <LangPicker value={settings.uiLang} onChange={changeUi} />
-              {/* Yönetici paneli profil penceresinde (yasal bağlantıların yanında); İzle kazan da profilde, adın sağında */}
+              {/* Yönetici paneli profil penceresinde (yasal bağlantıların yanında); İzle kazan da profilde, adın sağında.
+                  Boşalan yere Mağaza ve Kurallar geldi: simge + yazı (kullanıcının isteği) */}
+              <button type="button" className="top-pill shop-top" onClick={onShop} aria-label={t("shop")}><CartIcon /><span className="top-pill-label">{t("shop")}</span></button>
+              <button type="button" className="top-pill rules-top" onClick={onRules} aria-label={t("rules")}><span className="rules-ico">📖</span><span className="top-pill-label">{t("rules")}</span></button>
             </div>
           </div>
           <Logo />
@@ -381,9 +384,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           <div className="toggles hub-toggles">
             {/* Çevrimiçi oyuncu: İzle kazan'ın sağında, ses düğmelerinin solunda */}
             <OnlineCount />
-            {/* Mağaza ve Kurallar: ses düğmelerinin solunda; yönetici paneli profile taşınınca büyüdü, simge + yazı */}
-            <button type="button" className="top-pill shop-top" onClick={onShop} aria-label={t("shop")}><CartIcon /><span className="top-pill-label">{t("shop")}</span></button>
-            <button type="button" className="top-pill rules-top" onClick={onRules} aria-label={t("rules")}><span className="rules-ico">📖</span><span className="top-pill-label">{t("rules")}</span></button>
             {([
               ["music", "🎵", "🎵"],
               ["sound", "🔊", "🔇"],
