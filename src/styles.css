@@ -3915,3 +3915,17 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* Ana menü sol sütun: logo dil düğmesinden biraz aşağıda, düğmeler arası daha açık (kullanıcının isteği) */
 .hub-left > .hub-leaders { gap: 12px; }
 .hub-left > .hub-me { margin-bottom: 2px; }
+/* Üst çubuk: Mağaza, Kurallar, müzik, ses, titreşim ve Kapat hepsi aynı boyut (kullanıcının isteği) */
+.hub-right > .hub-toggles > .top-pill, .hub-right > .hub-toggles > .toggle, .hub-right > .hub-toggles > .close-corner {
+  flex: 1 1 0 !important; min-width: 0 !important; width: auto !important; height: 40px !important; min-height: 0 !important;
+  padding: 0 4px !important; margin: 0 !important; justify-content: center; border-radius: 10px; box-sizing: border-box; overflow: hidden; }
+.hub-right > .hub-toggles > .toggle { display: inline-flex; align-items: center; font-size: 1.3rem !important; }
+@media (max-height: 370px) {
+  .hub-right > .hub-toggles > .top-pill, .hub-right > .hub-toggles > .toggle, .hub-right > .hub-toggles > .close-corner { height: 32px !important; }
+  .hub-right > .hub-toggles > .toggle { font-size: 1.05rem !important; }
+}
+/* Eşit boyutta yazı sığmayan ekranlarda (telefonlar) yalnızca simge */
+@media (max-width: 1100px) {
+  .hub-right > .hub-toggles .top-pill .top-pill-label, .hub-right > .hub-toggles .close-label { display: none !important; }
+  .hub-right > .hub-toggles > .top-pill, .hub-right > .hub-toggles > .close-corner { font-size: 1.3rem !important; }
+}
