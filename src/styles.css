@@ -3987,3 +3987,10 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub-me > .hub-rate, .hub-me > .kumbara-balance { border: 2px solid var(--accent) !important; }
 .hub-kok-row > .hub-kok-btn { border: 2px solid var(--accent) !important; font-weight: 800 !important; color: #fff !important; text-shadow: none !important; font-size: 1.05rem !important; }
 @media (max-height: 370px) { .hub-kok-row > .hub-kok-btn { font-size: 0.92rem !important; } }
+/* Liderlik penceresi küçük ekranda sığsın: kart biraz küçük, Kapat düğmesi her zaman görünür (kullanıcının isteği) */
+.modal.leaders-modal { max-height: calc(100dvh - 16px); font-size: 0.9rem; padding-top: 10px; padding-bottom: 10px; gap: 6px; }
+.modal.leaders-modal h3 { margin: 0 0 2px; font-size: 1.1rem; }
+.modal.leaders-modal .leaders-rule { font-size: 0.78rem; margin: 0 0 4px; padding: 4px 8px; }
+.modal.leaders-modal > .leaders-empty { flex: 0 1 auto; min-height: 0; overflow-y: auto; margin: 4px 0; font-size: 0.85rem; }
+.modal.leaders-modal .leader-self { margin-top: 2px; padding-top: 2px; padding-bottom: 2px; }
+.modal.leaders-modal > .modal-actions { margin-top: 4px; }
