@@ -4026,3 +4026,17 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* EV kartı Paylaş düğmesi: yazının sağında, yukarı kaymış küçük kırmızı çatılı ev */
 .ev-share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; overflow: visible; }
 .ev-share-btn .ev-share-house { width: 1.5em; height: 1.8em; flex: none; transform: translateY(-0.45em) rotate(6deg); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
+
+/* Deniz 74 kartı (EV kartı gibi; Denizler tablosunun altında) */
+.sea74-card { margin-top: 10px; }
+.sea74-card > .ev-text p { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.35; }
+.sea74-figs { flex-wrap: wrap; justify-content: center; width: 100%; gap: 6px; }
+.sea74-tile { display: inline-flex; align-items: center; justify-content: center; min-width: 46px; height: 46px; padding: 0 8px; border-radius: 8px; background: linear-gradient(#fffdf5, #efe6cc); color: #1b5e20; font-weight: 900; font-size: 1.6rem; line-height: 1; box-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+.sea74-sum { font-size: 1.15rem; color: #333; }
+.sea74-sum b { color: #c62828; font-size: 1.5rem; margin-left: 2px; }
+.sea74-seven { color: #c62828; }
+.sea74-four { color: #1565c0; }
+.sea74-big { font-size: 2rem; padding: 0 12px; background: linear-gradient(#fff8d6, #ffd54f); }
+.sea74-flip { font-size: 1.6rem; display: inline-block; animation: sea74-spin 2.4s ease-in-out infinite; }
+@keyframes sea74-spin { 0%, 55% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sea74-flip { animation: none; } }

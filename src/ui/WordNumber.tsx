@@ -197,6 +197,51 @@ function EvCard() {
   );
 }
 
+/** "Biliyor muydunuz?" kartı (EV kartı gibi): 34 deniz → 3 + 4 = 7 → 7 takla atar, 4 olur → 7 ile 4 yan yana: 74 (taranan deniz sayısı). Denizler tablosunun altında (kullanıcının isteği). */
+function Sea74Card() {
+  const ref = useRef<HTMLElement>(null);
+  const [note, setNote] = useState<"" | "shared" | "saved">("");
+  const [busy, setBusy] = useState(false);
+  const share = async () => {
+    if (!ref.current || busy) return;
+    setBusy(true);
+    try {
+      const { toCanvas } = await import("html-to-image");
+      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true });
+      const text = [`🌊 ${t("sea74Title")}`, t("sea74Text"), t("sea74Note"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
+      const r = await shareCanvas(framedCanvas(canvas), "deniz-74.png", text, t("wordNumShare"));
+      if (r !== "cancel") setNote(r);
+    } catch { /* resim çizilemedi */ }
+    setBusy(false);
+  };
+  return (
+    <>
+    <section ref={ref} className="ev-card sea74-card" aria-label={t("sea74Title")}>
+      <h3 className="wordnum-h ev-title">🌊 {t("sea74Title")}</h3>
+      <div className="ev-figs sea74-figs" aria-hidden>
+        <span className="sea74-tile">34</span>
+        <span className="ev-arrow">→</span>
+        <span className="sea74-tile sea74-sum">3+4=<b>7</b></span>
+        <span className="ev-arrow">→</span>
+        <span className="sea74-tile sea74-seven">7</span>
+        <span className="ev-arrow sea74-flip">↻</span>
+        <span className="sea74-tile sea74-four">4</span>
+        <span className="ev-arrow">→</span>
+        <span className="sea74-tile sea74-big"><b className="sea74-seven">7</b><b className="sea74-four">4</b></span>
+      </div>
+      <div className="ev-text">
+        <p>{t("sea74Text")}</p>
+      </div>
+      <p className="ev-note">{t("sea74Note")}</p>
+    </section>
+    <div className="ev-share">
+      <button type="button" className="ev-share-btn" disabled={busy} onClick={() => void share()}>📤 {t("wordNumShare")} 🌊</button>
+      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
+    </div>
+    </>
+  );
+}
+
 /** Bir kelimenin hesabı: harf taşları, toplam ve kök değeri. */
 /** Ara adımlar yazı olarak: " → 3 + 7 = 10 → 1 + 0 = 1". */
 function stepsText(n: number): string {
@@ -434,6 +479,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             </tbody>
           </table>
           {g.note && <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>}
+          {g.cls === "wordnum-sea-table" && <Sea74Card />}
         </div>
       ))}
       {/* Ünlü 7'liler: sayfanın altında, kök 7 ve kök 8 düğmelerinin en üstünde (kullanıcının isteği) */}
