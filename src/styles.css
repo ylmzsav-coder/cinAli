@@ -3994,3 +3994,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .modal.leaders-modal > .leaders-empty { flex: 0 1 auto; min-height: 0; overflow-y: auto; margin: 4px 0; font-size: 0.85rem; }
 .modal.leaders-modal .leader-self { margin-top: 2px; padding-top: 2px; padding-bottom: 2px; }
 .modal.leaders-modal > .modal-actions { margin-top: 4px; }
+/* EV kartı: açıklama yazısı görsellerin altında, soldan sağa tek satır (kullanıcının isteği) */
+.ev-card > .ev-text { flex: 1 1 100%; }
+.ev-card > .ev-text p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(0.72rem, 2.3vw, 1rem); text-align: left; }
