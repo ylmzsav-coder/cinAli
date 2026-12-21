@@ -1205,14 +1205,14 @@ for (const tb of TABLES) {
       const h = await fresh(browser, d, { played: 37, won: 21 });
       const r = await h.evaluate(() => {
         const g = (s) => document.querySelector(s)?.getBoundingClientRect();
-        const me = g(".hub-me"), a = g(".hub-leaders .leader-chips"), b = g(".hub-leaders .leader-rate");
-        return { ok: !!(me && a && b), below: a && me ? Math.round(a.top - me.bottom) : null, sideBySide: a && b ? Math.abs(a.top - b.top) < 2 && b.left >= a.right - 1 : false,
+        const me = g(".hub-me"), a = g(".hub-leaders .leader-chips"), b = g(".hub-leaders .leader-rate"); // b üstte, a altında
+        return { ok: !!(me && a && b), stacked: a && b ? b.bottom <= a.top + 1 && Math.abs(a.width - b.width) < 2 : false,
           texts: [...document.querySelectorAll(".hub-leaders .leader-btn")].map((x) => x.textContent.trim()),
           // Sol sütun (liderlik düğmeleri dahil) sağdaki masa düğmelerinden uzun olmamalı: menünün boyunu düğmeler belirler
           leftFits: g(".hub-left").bottom <= g(".hub-right").bottom + 2 || document.documentElement.scrollHeight - innerHeight <= 1 };
       });
       // Profilim ve Ana akış düğmeleri Kumbara ile liderlik düğmeleri arasında (kullanıcının isteğiyle)
-      check(`Liderlik düğmeleri (${d}): en üstte tek satırda iki parça; altında Profilim / Ana akış, en altta Kök Değeri; menüyü uzatmıyor`, r.ok && r.below >= 0 && r.below < 80 && r.sideBySide && r.leftFits && /En çok çip kazananlar/.test(r.texts[0]) && /Başarı oranı en yüksekler/.test(r.texts[1]) && /Profilim/.test(r.texts[2]) && /Ana akış/.test(r.texts[3]) && /Kök Değeri/.test(r.texts[4]), JSON.stringify(r));
+      check(`Liderlik düğmeleri (${d}): üstte Başarı oranı, altında En çok çip (uzun, alt alta); altında Profilim / Ana akış; menüyü uzatmıyor`, r.ok && r.stacked && r.leftFits && /Başarı oranı en yüksekler/.test(r.texts[0]) && /En çok çip kazananlar/.test(r.texts[1]) && /Profilim/.test(r.texts[2]) && /Ana akış/.test(r.texts[3]) && /Kök Değeri/.test(r.texts[4]), JSON.stringify(r));
       if (d === "Pixel 7 landscape") {
         await h.locator(".leader-rate").tap(); await W(h, 300);
         const m = await h.locator(".leaders-modal").innerText();

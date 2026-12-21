@@ -4015,3 +4015,8 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   box-sizing: border-box; height: 32px; min-width: 120px; padding: 0 14px !important; margin-top: 0 !important;
   display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 1rem !important; line-height: 1; }
 @media (max-height: 370px) { .modal.profile-modal .photo-edit-btn, .modal.profile-modal .profile-name.name-btn { height: 28px; min-width: 118px; font-size: 0.92rem !important; } }
+/* Liderlik düğmeleri alt alta, tam genişlik, yazı tek satır (kullanıcının isteği) */
+.hub-leaders .hub-leader-stack { display: flex; flex-direction: column; gap: inherit; }
+.hub-left > .hub-leaders .hub-leader-stack .leader-btn { width: 100%; min-height: 38px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1rem; }
+.hub-leaders .hub-leader-stack .leader-chips .leader-ico { margin-left: 0; }
+@media (max-height: 370px) { .hub-left > .hub-leaders .hub-leader-stack .leader-btn { min-height: 32px !important; font-size: 0.88rem; } }

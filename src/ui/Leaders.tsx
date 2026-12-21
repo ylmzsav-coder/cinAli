@@ -23,10 +23,11 @@ const MEDALS = ["🏆", "🥇", "🥈"];
 export function LeaderButtons({ onOpen, onInvite, onFeed, onWordNum }: { onOpen: (k: LeaderKind) => void; onInvite?: () => void; onFeed?: (tab: "all" | "mine") => void; onWordNum?: () => void }) {
   return (
     <div className="hub-leaders">
-      {/* En üstte (kullanıcının isteği): liderlik listeleri tek satırda iki parça */}
-      <div className="hub-feed-row hub-leader-row">
-        <button type="button" className="leader-btn leader-chips" onClick={() => onOpen("chips")}><span className="leader-ico">🏆</span><span className="leader-txt">{t("leadersChips")}</span></button>
+      {/* En üstte (kullanıcının isteği): liderlik listeleri Kök Değeri gibi uzun, tek satır yazılı, alt alta:
+          önce Başarı oranı en yüksekler, altında En çok çip kazananlar */}
+      <div className="hub-leader-row hub-leader-stack">
         <button type="button" className="leader-btn leader-rate" onClick={() => onOpen("rate")}>⭐ {t("leadersRate")}</button>
+        <button type="button" className="leader-btn leader-chips" onClick={() => onOpen("chips")}><span className="leader-ico">🏆</span><span className="leader-txt">{t("leadersChips")}</span></button>
       </div>
       {/* Liderlik düğmelerinin altında, Kök Değeri'nin üstünde yan yana: Profilim (kendi paylaşımların) ve Ana akış */}
       {onFeed && (
