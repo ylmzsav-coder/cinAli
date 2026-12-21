@@ -283,7 +283,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
     if (onOnline && tb) { onOnline(friend ? "create" : "public", tb); return; }
     const stake = STAKES.find((x) => x.entry === e) ?? STAKES[0];
     if (!wallet.spend(stake.entry, "masa-giris", V.id)) { setMsg(t("ctNeedChips", { need: stake.entry.toLocaleString() })); return; }
-    const pool = botNames().slice().sort(() => Math.random() - 0.5);
+    const pool = botNames().filter((n) => n !== name).sort(() => Math.random() - 0.5); // oyuncunun kendi adı bilgisayara verilmez
     const two = players === 2;
     const state = two
       ? V.newGame([name, pool[0]], [false, true], Date.now() % 1_000_000)
