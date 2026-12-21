@@ -186,7 +186,10 @@ function EvCard() {
       <p className="ev-note">{t("evCardNote")}</p>
     </section>
     <div className="ev-share">
-      <button type="button" className="ev-share-btn" disabled={busy} onClick={() => void share()}>📤 {t("wordNumShare")}</button>
+      <button type="button" className="ev-share-btn" disabled={busy} onClick={() => void share()}>📤 {t("wordNumShare")}
+        {/* Paylaş yazısının sağında, biraz yukarıda kırmızı çatılı ev (kullanıcının isteği) */}
+        <svg viewBox="0 0 100 120" className="ev-share-house" aria-hidden><rect x="0" y="0" width="100" height="120" rx="14" fill="#fbf6e8" /><g {...g}><line x1="16" y1="54" x2="50" y2="16" stroke="#c62828" /><line x1="84" y1="54" x2="50" y2="16" stroke="#c62828" /><line x1="16" y1="104" x2="84" y2="104" /><line x1="16" y1="104" x2="16" y2="54" /><line x1="50" y1="104" x2="50" y2="85" /><line x1="84" y1="104" x2="84" y2="54" /></g></svg>
+      </button>
       {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
     </div>
     </>

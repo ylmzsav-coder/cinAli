@@ -4023,3 +4023,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* Pişti ve Tavla: sohbet emojisi düğmenin tam sağında (kullanıcının isteği) */
 .hub button.pisti-hub, .hub button.tavla-hub { position: relative; padding-right: 2em !important; }
 .hub button.pisti-hub > .hub-chat-emoji, .hub button.tavla-hub > .hub-chat-emoji { position: absolute; right: 0.45em; top: 50%; transform: translateY(-50%); }
+/* EV kartı Paylaş düğmesi: yazının sağında, yukarı kaymış küçük kırmızı çatılı ev */
+.ev-share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.35em; overflow: visible; }
+.ev-share-btn .ev-share-house { width: 1.5em; height: 1.8em; flex: none; transform: translateY(-0.45em) rotate(6deg); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
