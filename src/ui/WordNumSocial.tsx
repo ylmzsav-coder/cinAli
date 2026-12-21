@@ -54,7 +54,8 @@ export function WordNumSocial() {
 
   // Beğeni sayısı (Ana akıştaki gibi "Beğen · 1"); çevrimdışı yalnızca bu cihazın beğenisi sayılır
   const likes = CLOUD ? feed?.likes ?? 0 : liked ? 1 : 0;
-  const count = (n: number | undefined) => (CLOUD && n ? <span className="wordnum-count-badge">{formatNumber(n)}</span> : null);
+  // Yorum sayısı her zaman görünür ("Yorum · 0"); çevrimdışı yorum yapılamadığından 0
+  const comments = CLOUD ? feed?.comments ?? 0 : 0;
   return (
     <>
       <div className="wordnum-social" role="group">
@@ -62,7 +63,7 @@ export function WordNumSocial() {
           {liked ? "❤️" : "🤍"} {liked ? t("wordNumLiked") : t("wordNumLike")}{likes > 0 && <span className="wordnum-like-count"> · {formatNumber(likes)}</span>}
         </button>
         <button type="button" className={`wordnum-comment-btn${open ? " on" : ""}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          💬 {t("wordNumComment")} {count(feed?.comments)}
+          💬 {t("wordNumComment")}<span className="wordnum-like-count"> · {formatNumber(comments)}</span>
         </button>
       </div>
       {msg && !open && <p className="muted small wordnum-social-msg" role="status">{msg}</p>}
