@@ -337,7 +337,7 @@ const it: Messages = {
   tutPer: "Valgono anche tre lettere uguali di colori diversi (KKK) o lettere in ordine alfabetico dalla A (ABCDEFG, di qualsiasi colore).",
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Capito, si gioca",
-  evCardText: "EV in turco significa “casa”. Se la E si corica diventa pavimento e pareti; se la V si capovolge diventa il tetto. Nessun tratto aggiunto o tolto: una casa con 4 + 2 = 6 tratti.",
+  evCardText: "EV in turco significa “casa”. Se la E si corica diventa pavimento e pareti; se la V si capovolge diventa il tetto.",
   evCardNote: "(Non troverete questo in nessun’altra lingua al mondo.)",
   wordNumCountWords: "{n} parole",
   wordNumAll8Title: "Tutte le parole con valore radice 8",

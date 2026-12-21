@@ -338,7 +338,7 @@ const tr = {
   tutPer: "Aynı harften 3 farklı renkte taş (KKK) ya da A'dan başlayan sıralı harfler (ABCÇDEF, renkler karışık olabilir) de per olur.",
   tutPerEx: "KKK · ABCÇDEF",
   tutOk: "Anladım, oyuna başla",
-  evCardText: "E sola yatınca zemin ve duvarlar, V takla atınca çatı olur. Hiçbir çizgi eklenmez ya da silinmez: 4 + 2 = 6 çizgiyle bir ev.",
+  evCardText: "E sola yatınca zemin ve duvarlar, V takla atınca çatı olur.",
   evCardNote: "(Dünyada başka hiçbir dilde bu olaya rastlayamazsınız.)",
   wordNumCountWords: "{n} kelime",
   wordNumAll8Title: "Kök değeri 8 olan bütün kelimeler",

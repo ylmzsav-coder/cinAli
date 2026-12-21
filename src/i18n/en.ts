@@ -337,7 +337,7 @@ const en: Messages = {
   tutPer: "Three of the same letter in different colours (KKK) or letters in alphabet order from A (ABCDEFG, any colours) also count as a set.",
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Got it, start playing",
-  evCardText: "EV is Turkish for “house”. Tip the E onto its back and it becomes the floor and walls; flip the V and it becomes the roof. No line is added or removed: a house from 4 + 2 = 6 lines.",
+  evCardText: "EV is Turkish for “house”. Tip the E onto its back and it becomes the floor and walls; flip the V and it becomes the roof.",
   evCardNote: "(You will not find this in any other language in the world.)",
   wordNumCountWords: "{n} words",
   wordNumAll8Title: "All words with root value 8",
