@@ -172,3 +172,41 @@ export async function shareCanvas(canvas: HTMLCanvasElement, name: string, text:
     return "cancel";
   }
 }
+
+/**
+ * Sayfadan alınmış bir ekran görüntüsünü profil kartı gibi dik bir karta yerleştirir
+ * (yeşil zemin, altın çerçeve, üstte oyunun adı, altta bağlantı). Çok geniş/basık resimleri
+ * WhatsApp küçük önizleme gibi gösterip büyütmeye açmıyor; kart en az kare olur.
+ */
+export function framedCanvas(src: HTMLCanvasElement): HTMLCanvasElement {
+  const font = getComputedStyle(document.body).fontFamily || "sans-serif";
+  const inner = W - PAD * 2;
+  const s = Math.min(inner / src.width, 1.6);
+  const iw = Math.round(src.width * s), ih = Math.round(src.height * s);
+  const head = 150, foot = 110;
+  const H = Math.max(head + ih + foot + 40, Math.round(W * 1.1));
+  const c = document.createElement("canvas");
+  c.width = W;
+  c.height = H;
+  const g = c.getContext("2d")!;
+  const bg = g.createLinearGradient(0, 0, 0, H);
+  bg.addColorStop(0, "#1b6b43");
+  bg.addColorStop(1, "#0b3d24");
+  g.fillStyle = bg;
+  g.fillRect(0, 0, W, H);
+  roundRect(g, 24, 24, W - 48, H - 48, 36);
+  g.lineWidth = 5;
+  g.strokeStyle = "rgba(255, 193, 7, 0.7)";
+  g.stroke();
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillStyle = "#ffb300";
+  g.font = `900 64px ${font}`;
+  g.fillText("WORD UZAY OKEY", W / 2, 24 + head / 2 + 10);
+  const top = head + Math.max(0, Math.round((H - head - foot - ih) / 2));
+  g.drawImage(src, (W - iw) / 2, top, iw, ih);
+  g.fillStyle = "#ffd54f";
+  g.font = `700 38px ${font}`;
+  g.fillText("🎮 ylmzsav-coder.github.io/cinAli", W / 2, H - 24 - foot / 2);
+  return c;
+}

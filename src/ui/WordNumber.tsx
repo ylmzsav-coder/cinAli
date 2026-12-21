@@ -4,7 +4,7 @@ import { FAMOUS_SEVENS, SEVEN_GROUPS, type SevenGroup } from "../sevens";
 import { ENERGY_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo, StrokeExtras } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
-import { shareCanvas, shareCard, type CardData } from "./shareCard";
+import { framedCanvas, shareCanvas, shareCard, type CardData } from "./shareCard";
 
 /** Kayıtlı listeler: kök değeri 7 ve 8 olan bütün sözlük kelimeleri (tools/kok7.ts üretir). */
 const rootCache = new Map<number, Promise<{ total: number; words: string[] }>>();
@@ -127,14 +127,11 @@ function TableShare({ group, tableRef, name, title }: { group: string; tableRef:
       copy.querySelectorAll("tbody tr").forEach((r) => { if ((r as HTMLElement).dataset.share !== group) r.remove(); });
       // Kopya tablonun yanına konur (aynı CSS geçerli olsun), ekranda görünmez; çizerken yerine alınır
       box.style.cssText = `position:absolute;left:-10000px;top:0;width:${src.offsetWidth + 24}px;padding:12px;background:#124a2f;box-sizing:border-box`;
-      const foot = document.createElement("p");
-      foot.textContent = "Word Uzay Okey · ylmzsav-coder.github.io/cinAli";
-      foot.style.cssText = "margin:8px 0 0;text-align:center;color:#ffd54f;font-weight:800;font-size:0.9rem";
-      box.append(copy, foot);
+      box.append(copy);
       (src.parentElement ?? document.body).appendChild(box);
       const { toCanvas } = await import("html-to-image");
       const canvas = await toCanvas(box, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true, style: { position: "static", left: "0" } });
-      const r = await shareCanvas(canvas, name, `${title} — Word Uzay Okey\n${t("wordNumShareCta")} ${SHARE_LINK}`, t("wordNumShare"));
+      const r = await shareCanvas(framedCanvas(canvas), name, `${title} — Word Uzay Okey\n${t("wordNumShareCta")} ${SHARE_LINK}`, t("wordNumShare"));
       if (r !== "cancel") setNote(r);
     } catch { /* resim çizilemedi */ }
     box.remove();
@@ -163,7 +160,7 @@ function EvCard() {
       const { toCanvas } = await import("html-to-image");
       const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true });
       const text = [`💡 ${t("evCardTitle")}`, t("evCardText"), t("evCardNote"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
-      const r = await shareCanvas(canvas, "ev-karti.png", text, t("wordNumShare"));
+      const r = await shareCanvas(framedCanvas(canvas), "ev-karti.png", text, t("wordNumShare"));
       if (r !== "cancel") setNote(r);
     } catch { /* resim çizilemedi */ }
     setBusy(false);
