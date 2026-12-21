@@ -374,10 +374,13 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
 
   // Kullanıcının isteğiyle "Yazıyor" ve "Kart paylaş" düğmeleri kaldırıldı (Aralık 2026): paylaşım her zaman yazı
   // (istenirse resim ya da video eklenir). Eski kart ve özel paylaşımlar akışta yine görünür.
+  const shareBtn = <button type="button" className="primary feed-share-btn" disabled={busy || checking || !!vCheck} onClick={submit}>📤 {t("feedShare")}</button>;
   return (
     <div className="feed-compose">
       <textarea value={text} maxLength={MAX_POST_TEXT} rows={3} placeholder={placeholder} aria-label={placeholder}
         onChange={(e) => { setText(e.target.value); setErr(null); }} />
+      {/* Resim / video seçilince Paylaş, önizlemenin üstünde görünür (alta kalıp gözden kaçmasın; kullanıcının isteği) */}
+      {(image || video) && <div className="feed-compose-top">{shareBtn}</div>}
       {image && (
         <div className="feed-compose-img">
           <img src={image} alt={t("feedImage")} />
@@ -407,7 +410,7 @@ function Composer({ ctx, draft }: { ctx: Ctx; draft?: { kind: PostKind; image?: 
           onClick={() => (videoOk ? vRef.current?.click() : setErr(t("err.videoSosyeteOnly", { need: VIDEO_MIN_RATE, games: VIDEO_MIN_GAMES, rate: ctx.me.rate, played: ctx.me.played })))}>
           {videoOk ? "🎬" : "🔒"} {t("feedAddVideo")}
         </button>
-        <button type="button" className="primary feed-share-btn" disabled={busy || checking || !!vCheck} onClick={submit}>📤 {t("feedShare")}</button>
+        {!(image || video) && shareBtn}
       </div>
     </div>
   );

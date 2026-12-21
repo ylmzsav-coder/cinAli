@@ -33,10 +33,10 @@ async function player(browser, name, photo) {
   const A = await player(b, "Ayse", PHOTO), B = await player(b, "Bora");
   await A.locator(".leader-feed-mine").tap();
   await A.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın!");
-  await A.locator(".feed-compose-bar button.primary").tap();
+  await A.locator(".feed-compose .feed-share-btn").tap();
   check("A: paylaşım sunucuya gitti ve akışta", await until(async () => (await A.locator(".feed-post").count()) === 1));
   await A.locator(".feed-compose textarea").fill("ikinci");
-  await A.locator(".feed-compose-bar button.primary").tap();
+  await A.locator(".feed-compose .feed-share-btn").tap();
   check("A: 60 sn dolmadan ikinci paylaşım: sunucu uyarısı", await until(async () => /hızlı/i.test(await A.locator(".feed-compose .feed-err").innerText())));
   await B.locator(".leader-feed-all").tap();
   check("B: A'nın paylaşımını genel akışta görür", await until(async () => (await B.locator(".feed-post .feed-author-name").first().innerText()) === "Ayse"));

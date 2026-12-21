@@ -489,21 +489,22 @@ for (const tb of TABLES) {
     await p.locator(".feed-follow-modal .feed-empty").waitFor({ timeout: 5000 }).catch(() => {});
     check("çevrimdışıyken Takipçiler listesi açılır ve bilgi notu gösterir", (await p.locator(".feed-follow-modal .feed-empty").count()) === 1, await p.locator(".feed-follow-modal").count() + " pencere");
     await p.locator(".feed-follow-modal .profile-close").tap();
-    await p.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
-    await p.locator(".feed-compose textarea").fill("amk"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
+    await p.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın"); await p.locator(".feed-compose .feed-share-btn").tap(); await W(p, 200);
+    await p.locator(".feed-compose textarea").fill("amk"); await p.locator(".feed-compose .feed-share-btn").tap(); await W(p, 200);
     const blocked = await p.locator(".feed-compose .feed-err").count();
     await p.locator(".feed-post .feed-actions button").nth(1).tap(); await p.locator(".feed-c-form input").fill("Ben varım"); await p.locator(".feed-c-form button").tap(); await W(p, 200);
     check("Akış: paylaşım ve yorum görünür, küfürlü yazı paylaşılmaz", (await p.locator(".feed-post").count()) === 1 && blocked === 1 && (await p.locator(".feed-c").count()) === 1);
     // +18 yazı paylaşılmaz; "Kart paylaş" (eski Özel düğmesinin yerinde) başarı tablosunun resmini paylaşır
     check("paylaşım kutusunda Yazıyor ve Kart paylaş düğmeleri yok (kullanıcının isteği)", (await p.locator(".feed-compose .feed-kinds, .feed-compose .feed-card-btn, .feed-compose button[role=tab]").count()) === 0);
-    await p.locator(".feed-compose textarea").fill("+18 sohbet isteyen yazsın"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 200);
+    await p.locator(".feed-compose textarea").fill("+18 sohbet isteyen yazsın"); await p.locator(".feed-compose .feed-share-btn").tap(); await W(p, 200);
     check("+18 yazı paylaşılmaz", /\+18/.test(await p.locator(".feed-compose .feed-err").innerText()) && (await p.locator(".feed-post").count()) === 1);
     // Resim ekle: resim yazıyla birlikte paylaşılır
     const pic = Buffer.from(await p.evaluate(() => { const c = document.createElement("canvas"); c.width = 600; c.height = 800; const x = c.getContext("2d"); x.fillStyle = "#2e7d32"; x.fillRect(0, 0, 600, 800); x.fillStyle = "#fff"; x.fillRect(100, 100, 400, 200); return c.toDataURL("image/png").split(",")[1]; }), "base64");
     await p.locator(".feed-compose textarea").fill("Başarı tablom");
     await p.locator(".feed-compose input[type=file][accept^=image]").setInputFiles({ name: "resim.png", mimeType: "image/png", buffer: pic });
     await p.locator(".feed-compose-img img").waitFor({ timeout: 60000 }).catch(() => {});
-    await p.locator(".feed-compose-bar button.primary").tap();
+    check("Resim seçilince Paylaş önizlemenin üstünde (tek düğme)", await p.evaluate(() => { const b = document.querySelectorAll(".feed-compose .feed-share-btn"), i = document.querySelector(".feed-compose-img"); return b.length === 1 && !!i && b[0].getBoundingClientRect().bottom <= i.getBoundingClientRect().top + 1; }));
+    await p.locator(".feed-compose .feed-share-btn").tap();
     await p.waitForFunction(() => document.querySelectorAll(".feed-post").length === 2, null, { timeout: 60000 }).catch(() => {});
     const card = await p.locator(".feed-post").first().locator("img.feed-img").evaluate((i) => new Promise((ok) => (i.complete ? ok([i.naturalWidth, i.naturalHeight]) : (i.onload = () => ok([i.naturalWidth, i.naturalHeight]))))).catch(() => [0, 0]);
     check("Resim ekle: resim yazıyla birlikte paylaşılır", (await p.locator(".feed-post").count()) === 2 && card[0] > 0 && (await p.locator(".feed-post").first().innerText()).includes("Başarı tablom"), JSON.stringify(card));
@@ -528,7 +529,7 @@ for (const tb of TABLES) {
       // İki paylaşımdan önce eskisi, sonra yenisi silinir; silinince "Paylaşım silindi" yazar
       const q = await fresh(browser, "Pixel 7 landscape");
       await q.locator(".leader-feed-mine").tap(); await W(q, 300);
-      for (let k = 0; k < 2; k++) { await q.locator(".feed-compose textarea").fill(`Paylaşım ${k + 1}`); await q.locator(".feed-compose-bar button.primary").tap(); await q.waitForFunction((n) => document.querySelectorAll(".feed-post").length === n, k + 1, { timeout: 8000 }).catch(() => {}); await W(q, 300); }
+      for (let k = 0; k < 2; k++) { await q.locator(".feed-compose textarea").fill(`Paylaşım ${k + 1}`); await q.locator(".feed-compose .feed-share-btn").tap(); await q.waitForFunction((n) => document.querySelectorAll(".feed-post").length === n, k + 1, { timeout: 8000 }).catch(() => {}); await W(q, 300); }
       q.on("dialog", (d) => d.accept());
       const stored = () => q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.feed") || "[]").length);
       await q.locator(".feed-post").last().locator(".feed-del").tap(); await W(q, 400);
@@ -550,7 +551,7 @@ for (const tb of TABLES) {
     await p.locator(".feed-compose input[type=file][accept^=video]").setInputFiles({ name: "kisa.webm", mimeType: "video/webm", buffer: webm });
     await p.locator(".feed-compose-video").waitFor({ timeout: 30000 }).catch(() => {});
     check("video seçilince denetlenir, kapak ve süre görünür", (await p.locator(".feed-compose-video img").count()) === 1 && /^▶ 0:0[12]$/.test((await p.locator(".feed-compose-video .feed-video-dur").innerText().catch(() => "")).trim()), await p.locator(".feed-compose .feed-err").innerText().catch(() => ""));
-    await p.locator(".feed-compose textarea").fill("Kısa bir video"); await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 500);
+    await p.locator(".feed-compose textarea").fill("Kısa bir video"); await p.locator(".feed-compose .feed-share-btn").tap(); await W(p, 500);
     check("videolu paylaşım yayımlanır (kapak ve ▶)", (await p.locator(".feed-post").count()) === 3 && (await p.locator(".feed-post").first().locator(".feed-video-cover .feed-video-play").count()) === 1);
     check("paylaşım zamanı görünür (şimdi); dokununca tam tarih ve saat", (await p.locator(".feed-post").first().locator(".feed-time").innerText()).trim() === "şimdi" && await (async () => { await p.locator(".feed-post").first().locator(".feed-time").tap(); const v = (await p.locator(".feed-post").first().locator(".feed-time").innerText()).trim(); await p.locator(".feed-post").first().locator(".feed-time").tap(); return /^\d{1,2} \S+ \d{4} \d{2}:\d{2}$/.test(v); })());
     await p.locator(".feed-post").first().locator(".feed-video-cover").tap();
@@ -561,7 +562,7 @@ for (const tb of TABLES) {
     await p.locator(".feed-compose input[type=file][accept^=video]").setInputFiles({ name: "iki.webm", mimeType: "video/webm", buffer: webm });
     await p.locator(".feed-compose-video").waitFor({ timeout: 30000 }).catch(() => {});
     check("video seçilince kural yazılı (günde 1, 15 sn, 10 MB)", /Günde 1 video.*15 sn.*10 MB/.test(await p.locator(".feed-video-rule").innerText().catch(() => "")));
-    await p.locator(".feed-compose-bar button.primary").tap(); await W(p, 400);
+    await p.locator(".feed-compose .feed-share-btn").tap(); await W(p, 400);
     check("aynı gün ikinci video paylaşılmaz", /Günde en fazla 1 video/.test(await p.locator(".feed-compose .feed-err").innerText().catch(() => "")) && (await p.locator(".feed-post").count()) === 3);
     await p.locator(".feed-compose .feed-img-x").tap();
     // Uzun video (17 sn): önce "Videoyu kırp" ekranı; son 15 saniye seçilir, yalnızca o bölüm hazırlanır
