@@ -109,7 +109,7 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
   const exit = () => { save(null); onBack(); };
   const start = () => {
     if (!wallet.spend(stake.entry, "masa-giris", "tavla")) { setMsg(t("ctNeedChips", { need: stake.entry.toLocaleString() })); return; }
-    const pool = botNames().filter((n) => n !== name).sort(() => Math.random() - 0.5); // oyuncunun kendi adı bilgisayara verilmez
+    const pool = botNames().slice().sort(() => Math.random() - 0.5);
     const state = newTavla([name, pool[0]], [false, true], Date.now() % 1_000_000);
     setSel(null);
     stopJingle();

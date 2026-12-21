@@ -177,7 +177,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
   const start = (again?: { entry: number; prize: number }) => {
     const stake = again ?? stakeNow;
     if (!wallet.spend(stake.entry, "masa-giris", STAT)) { setMsg(t("ctNeedChips", { need: stake.entry.toLocaleString() })); return false; }
-    const pool = botNames().filter((n) => n !== name).sort(() => Math.random() - 0.5); // oyuncunun kendi adı bilgisayara verilmez
+    const pool = botNames().slice().sort(() => Math.random() - 0.5);
     const state = newGame(mode, [name, pool[0], pool[1], pool[2]], Date.now() % 1_000_000);
     setSel(null);
     stopJingle();
