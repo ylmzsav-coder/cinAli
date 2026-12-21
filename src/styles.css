@@ -4020,3 +4020,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub-left > .hub-leaders .hub-leader-stack .leader-btn { width: 100%; min-height: 38px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 1rem; }
 .hub-leaders .hub-leader-stack .leader-chips .leader-ico { margin-left: 0; }
 @media (max-height: 370px) { .hub-left > .hub-leaders .hub-leader-stack .leader-btn { min-height: 32px !important; font-size: 0.88rem; } }
+/* Pişti ve Tavla: sohbet emojisi düğmenin tam sağında (kullanıcının isteği) */
+.hub button.pisti-hub, .hub button.tavla-hub { position: relative; padding-right: 2em !important; }
+.hub button.pisti-hub > .hub-chat-emoji, .hub button.tavla-hub > .hub-chat-emoji { position: absolute; right: 0.45em; top: 50%; transform: translateY(-50%); }
