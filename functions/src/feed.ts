@@ -45,7 +45,7 @@ import { assertActive, isAdmin } from "./admin";
 import { blockRef } from "./blocks";
 
 export const FEED_POST_MAX = 280;
-export const FEED_COMMENT_MAX = 200;
+export const FEED_COMMENT_MAX = 500; // kullanıcının isteği: 200 → 500
 export const FEED_IMAGE_MAX = 800_000;
 const PAGE = 15;
 const COMMENTS_SHOWN = 30;

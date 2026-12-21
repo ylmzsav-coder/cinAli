@@ -92,7 +92,7 @@ const KEY = "wordokey.feed";
 /** Cihazda en çok bu kadar paylaşım tutulur (resimler yer kapladığı için). */
 const MAX_POSTS = 30;
 export const MAX_POST_TEXT = 280;
-export const MAX_COMMENT_TEXT = 200;
+export const MAX_COMMENT_TEXT = 500; // kullanıcının isteği: 200 → 500
 
 export const FEED_EVENT = "wordokey-feed";
 
