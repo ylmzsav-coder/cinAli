@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type Seven, type SevenGroup } from "../sevens";
 import { EIGHT_GROUPS, FAMOUS_EIGHTS } from "../eights";
-import { ENERGY_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, SEA16_WORDS, SEA17_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
+import { ENERGY_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, SEA16_WORDS, SEA17_WORDS, MOUNTAIN7_WORDS, MOUNTAIN8_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo, StrokeExtras } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
 import { framedCanvas, shareCanvas, shareCard, type CardData } from "./shareCard";
@@ -271,6 +271,9 @@ const EXTRA_GROUPS = [
   // Okyanuslar: iki 16'lı (kök 7), iki 17'li (kök 8); sayı az olduğu için tek tabloda, grupların en altında
   { cls: "wordnum-ocean-table", noteCls: "", icon: "🌊", title: "wordNumOceanTitle", words: [...OCEAN16_WORDS, ...OCEAN17_WORDS], note: "",
     parts: [{ icon: "7️⃣", label: "wordNumOcean16", words: OCEAN16_WORDS }, { icon: "8️⃣", label: "wordNumOcean17", words: OCEAN17_WORDS }] },
+  // Dağlar: grupların en sonunda (kullanıcının isteği: sayfanın en altına)
+  { cls: "wordnum-mountain-table", noteCls: "", icon: "⛰️", title: "wordNumMountainTitle", words: [...MOUNTAIN7_WORDS, ...MOUNTAIN8_WORDS], note: "wordNumMountainNote",
+    parts: [{ icon: "7️⃣", label: "wordNumMountain7", words: MOUNTAIN7_WORDS }, { icon: "8️⃣", label: "wordNumMountain8", words: MOUNTAIN8_WORDS }] },
 ] as { cls: string; noteCls: string; icon: string; title: StringKey; words: string[]; note: StringKey | ""; parts?: { icon: string; label: StringKey; words: string[] }[] }[];
 /** Bazı kelimelerin yanında gösterilen küçük resim (emoji). */
 const WORD_EMOJI: Record<string, string> = { MELEK: "🕊️" };
