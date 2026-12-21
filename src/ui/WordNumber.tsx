@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type Seven, type SevenGroup } from "../sevens";
 import { EIGHT_GROUPS, FAMOUS_EIGHTS } from "../eights";
-import { ENERGY_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
+import { ENERGY_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, SEA16_WORDS, SEA17_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo, StrokeExtras } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
 import { framedCanvas, shareCanvas, shareCard, type CardData } from "./shareCard";
@@ -262,10 +262,13 @@ function Breakdown({ word, share = false }: { word: string; share?: boolean }) {
 }
 
 const STEP = 600;
-/** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji, okyanuslar; deniz, balık, kanatlı, kara, ülke ve İstanbul mahalleleri listeleri kullanıcı isteğiyle kaldırıldı). Yeni grup buraya eklenir. */
+/** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji, denizler, okyanuslar; deniz, balık, kanatlı, kara, ülke ve İstanbul mahalleleri listeleri kullanıcı isteğiyle kaldırıldı). Yeni grup buraya eklenir. */
 const EXTRA_GROUPS = [
   { cls: "wordnum-energy", noteCls: "wordnum-energy-note", icon: "⚡", title: "wordNumGroupEnergy", words: ENERGY_WORDS, note: "wordNumEnergyNote" },
-  // Okyanuslar: iki 16'lı (kök 7), iki 17'li (kök 8); sayı az olduğu için tek tabloda, enerji üçlüsünün hemen altında
+  // Denizler: yalın adı ("Denizi" olmadan) tam 16 (kök 7) ve tam 17 (kök 8) olanlar; okyanusların hemen üstünde; okyanuslar en altta (kullanıcının isteği)
+  { cls: "wordnum-sea-table", noteCls: "", icon: "⛵", title: "wordNumSeaTitle", words: [...SEA16_WORDS, ...SEA17_WORDS], note: "wordNumSeaNote",
+    parts: [{ icon: "7️⃣", label: "wordNumSea16", words: SEA16_WORDS }, { icon: "8️⃣", label: "wordNumSea17", words: SEA17_WORDS }] },
+  // Okyanuslar: iki 16'lı (kök 7), iki 17'li (kök 8); sayı az olduğu için tek tabloda, grupların en altında
   { cls: "wordnum-ocean-table", noteCls: "", icon: "🌊", title: "wordNumOceanTitle", words: [...OCEAN16_WORDS, ...OCEAN17_WORDS], note: "",
     parts: [{ icon: "7️⃣", label: "wordNumOcean16", words: OCEAN16_WORDS }, { icon: "8️⃣", label: "wordNumOcean17", words: OCEAN17_WORDS }] },
 ] as { cls: string; noteCls: string; icon: string; title: StringKey; words: string[]; note: StringKey | ""; parts?: { icon: string; label: StringKey; words: string[] }[] }[];
