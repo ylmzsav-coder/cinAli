@@ -116,18 +116,13 @@ async function player(browser, name, photo) {
   check("A: Paylaşımlarım sekmesinde kendi paylaşımı", await until(async () => (await A.locator(".feed-me").count()) === 1 && (await A.locator(".feed-post").count()) === 1));
   check("A: kendi kartında da 1.251 Takipçiler 2 Takip", await until(async () => /^1\.251\s*Takipçiler\s*2\s*Takip$/.test((await A.locator(".feed-followers").innerText()).trim())));
   await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/feed-mine.png` : "/dev/null" }).catch(() => {});
-  // Profiline bakanlar: Bora, Ayşe'nin sayfasını açtı; Ayşe'nin listesinde önce gizli ("?"), 100 çiple adı görünür
-  check("A: kartında Profiline bakanlar düğmesi (sayı > 0)", await until(async () => /Profiline bakanlar\s*[1-9]/.test(await A.locator(".feed-views-btn").innerText())));
-  await A.locator(".feed-views-btn").tap();
-  check("A: listede gizli bakan: bulanık resim ve ?", await until(async () => (await A.locator(".feed-views-row.is-hidden").count()) === 1 && (await A.locator(".feed-views-row .feed-views-blur").count()) === 1));
-  check("A: gizliyken Bora'nın adı sayfada yok", !(await A.locator(".feed-views-modal").innerText()).includes("Bora"));
-  await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/views-hidden.png` : "/dev/null" }).catch(() => {});
-  A.once("dialog", (d) => d.accept());
-  await A.locator(".feed-views-eye").tap();
-  check("A: 100 çiple açınca Bora'nın adı görünür", await until(async () => (await A.locator(".feed-views-row:not(.is-hidden) .feed-follow-name").allInnerTexts()).join() === "Bora"));
-  await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/views-open.png` : "/dev/null" }).catch(() => {});
-  await A.locator(".feed-views-row:not(.is-hidden)").tap();
-  check("A: açılan kişiye basınca Bora'nın akış sayfası", await until(async () => (await A.locator(".feed-me-name").innerText()) === "Bora" && (await A.locator(".feed-views-modal").count()) === 0));
+  // Profiline bakanlar kaldırıldı (kullanıcının isteği, Aralık 2026): kartta düğme yok
+  check("A: kartında Profiline bakanlar düğmesi yok", (await A.locator(".feed-views-btn").count()) === 0);
+  // Bora'nın sayfası: Takipçiler listesinden
+  await A.locator(".feed-follow-followers").tap();
+  await until(async () => (await A.locator(".feed-follow-row", { hasText: "Bora" }).count()) > 0);
+  await A.locator(".feed-follow-row", { hasText: "Bora" }).first().tap();
+  check("A: takipçiler listesinden Bora'nın akış sayfası", await until(async () => (await A.locator(".feed-me-name").innerText()) === "Bora" && (await A.locator(".feed-follow-modal").count()) === 0));
 
   // Bekleyen oyun: Bora'ya Word 101 isteği (hamle 36 saat) → bekleme odası, Profilim → Aktif oyunlarım
   await A.locator(".feed-player-req").tap();

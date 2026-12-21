@@ -196,7 +196,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   }
   check("Ali çıkınca Bea'nın oyunu sürüyor (Ali'nin yerinde bilgisayar oynuyor)", goes);
   const a1 = await kumbara(A);
-  check("Ali'nin kumbarasından 100 giriş düştü (sunucu)", a1 === a0 - 100, `${a0} → ${a1}`);
+  check("Ali'nin kumbarasından 50 giriş düştü (sunucu, Çayhane 50)", a1 === a0 - 50, `${a0} → ${a1}`);
   check("tarayıcı hatası yok", !A.errors.length && !B.errors.length, [...A.errors, ...B.errors].slice(0, 2).join(" | "));
 
   // ---- Sosyete: başarı oranı %76+ oyuncular ücretsiz yazışır, küfür filtresi ----
