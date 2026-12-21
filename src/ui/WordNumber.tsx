@@ -117,6 +117,8 @@ function EvCard() {
   const g = { stroke: "#222", strokeWidth: 7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
   return (
     <section className="ev-card" aria-label={t("evCardTitle")}>
+      {/* Başlık en üstte, soldan sağa tek satır (kullanıcının isteği) */}
+      <h3 className="wordnum-h ev-title">💡 {t("evCardTitle")}</h3>
       <div className="ev-figs" aria-hidden>
         <svg viewBox="0 0 120 100" className="ev-fig"><g {...g}><line x1="16" y1="12" x2="16" y2="88" /><line x1="16" y1="12" x2="50" y2="12" /><line x1="16" y1="50" x2="44" y2="50" /><line x1="16" y1="88" x2="50" y2="88" /><line x1="68" y1="12" x2="88" y2="88" /><line x1="108" y1="12" x2="88" y2="88" /></g></svg>
         <span className="ev-arrow">→</span>
@@ -127,7 +129,6 @@ function EvCard() {
         <svg viewBox="0 0 100 120" className="ev-fig ev-house"><g {...g}><line x1="10" y1="56" x2="50" y2="10" stroke="#c62828" /><line x1="90" y1="56" x2="50" y2="10" stroke="#c62828" /><line x1="10" y1="110" x2="90" y2="110" /><line x1="10" y1="110" x2="10" y2="56" /><line x1="50" y1="110" x2="50" y2="82" /><line x1="90" y1="110" x2="90" y2="56" /></g></svg>
       </div>
       <div className="ev-text">
-        <h3 className="wordnum-h">💡 {t("evCardTitle")}</h3>
         <p>{t("evCardText")}</p>
       </div>
     </section>

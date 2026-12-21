@@ -3898,3 +3898,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* Resim / video seçilince üstte tam genişlik Paylaş */
 .feed-compose-top { display: flex; margin: 8px 0; }
 .feed-compose-top > .feed-share-btn { flex: 1 1 100%; justify-content: center; padding: 10px 14px; font-size: 1.05rem; }
+/* EV kartı: başlık üstte tam genişlik, tek satır; altında çizimler ve açıklama yan yana */
+.ev-card { flex-wrap: wrap; }
+.ev-card > .ev-title { flex: 1 1 100%; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(0.8rem, 2.4vw, 1.05rem); }
+.ev-card > .ev-text { flex: 1 1 0; min-width: 0; }
