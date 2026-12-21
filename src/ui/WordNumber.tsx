@@ -6,7 +6,7 @@ import { Share } from "@capacitor/share";
 import { ENERGY_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo, StrokeExtras } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
-import { shareCard, type CardData } from "./shareCard";
+import { shareCanvas, shareCard, type CardData } from "./shareCard";
 
 /** Kayıtlı listeler: kök değeri 7 ve 8 olan bütün sözlük kelimeleri (tools/kok7.ts üretir). */
 const rootCache = new Map<number, Promise<{ total: number; words: string[] }>>();
@@ -116,8 +116,25 @@ function RootCount({ root }: { root: 7 | 8 }) {
 function EvCard() {
   // E'nin orta çizgisi %25 kısa (kullanıcının isteği): E'de, yatık E'de (duvarlar) ve evin kapısında aynı oran
   const g = { stroke: "#222", strokeWidth: 7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
+  // Paylaş: kartın ekran görüntüsü (PNG) paylaşılır; yazı panoya da kopyalanır (kullanıcının isteği)
+  const ref = useRef<HTMLElement>(null);
+  const [note, setNote] = useState<"" | "shared" | "saved">("");
+  const [busy, setBusy] = useState(false);
+  const share = async () => {
+    if (!ref.current || busy) return;
+    setBusy(true);
+    try {
+      const { toCanvas } = await import("html-to-image");
+      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true });
+      const text = [`💡 ${t("evCardTitle")}`, t("evCardText"), t("evCardNote"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
+      const r = await shareCanvas(canvas, "ev-karti.png", text, t("wordNumShare"));
+      if (r !== "cancel") setNote(r);
+    } catch { /* resim çizilemedi */ }
+    setBusy(false);
+  };
   return (
-    <section className="ev-card" aria-label={t("evCardTitle")}>
+    <>
+    <section ref={ref} className="ev-card" aria-label={t("evCardTitle")}>
       {/* Başlık en üstte, soldan sağa tek satır (kullanıcının isteği) */}
       <h3 className="wordnum-h ev-title">💡 {t("evCardTitle")}</h3>
       <div className="ev-figs" aria-hidden>
@@ -135,6 +152,11 @@ function EvCard() {
       {/* Dip not: en altta, soldan sağa tam satır (kullanıcının isteği) */}
       <p className="ev-note">{t("evCardNote")}</p>
     </section>
+    <div className="ev-share">
+      <button type="button" className="ev-share-btn" disabled={busy} onClick={() => void share()}>📤 {t("wordNumShare")}</button>
+      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
+    </div>
+    </>
   );
 }
 

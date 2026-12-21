@@ -3903,3 +3903,9 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .ev-card > .ev-title { flex: 1 1 100%; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: clamp(0.8rem, 2.4vw, 1.05rem); }
 .ev-card > .ev-text { flex: 1 1 0; min-width: 0; }
 .ev-card > .ev-note { flex: 1 1 100%; margin: 2px 0 0; padding-top: 6px; border-top: 1px solid rgba(255, 213, 79, 0.3); text-align: center; font-weight: 800; color: #ffd54f; font-size: clamp(0.78rem, 2.2vw, 1rem); line-height: 1.3; }
+/* EV kartının altında Paylaş (kartın resmi paylaşılır) */
+.ev-card { margin-bottom: 8px; }
+.ev-share { display: flex; flex-direction: column; align-items: stretch; gap: 4px; margin: 0 0 14px; }
+.ev-share-btn { width: 100%; min-height: 44px; padding: 8px 26px; font-size: 1.05rem; font-weight: 800; color: #fff; border: 1px solid rgba(0, 0, 0, 0.2); border-radius: 12px; background: linear-gradient(180deg, #42a5f5, #1565c0); }
+.ev-share-btn:disabled { opacity: 0.7; }
+.ev-share p { margin: 0; text-align: center; }
