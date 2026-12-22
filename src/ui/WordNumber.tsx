@@ -443,20 +443,17 @@ function OtoCard() {
         {/* 3) Tekerlekler ve dingil: yatay çizgi tekerleklerin ortasından geçer, dikey çizgi uzar */}
         <svg viewBox="0 0 160 110" className="ev-fig oto-big"><g {...g}><circle cx="30" cy="62" r="22" /><circle cx="30" cy="62" r="5" fill="#222" /><circle cx="130" cy="62" r="22" /><circle cx="130" cy="62" r="5" fill="#222" /><line x1="30" y1="62" x2="130" y2="62" stroke="#c62828" /><line x1="80" y1="10" x2="80" y2="100" stroke="#c62828" /></g></svg>
         <span className="ev-arrow">→</span>
-        {/* 4) At arabası: iki tekerlek ve dingil (özgün çizim; kullanıcının isteği) */}
-        <svg viewBox="0 0 200 120" className="ev-fig oto-big oto-cart">
-          <path d="M116 46 Q130 60 122 88" stroke="#4e342e" strokeWidth="5" fill="none" strokeLinecap="round" />
-          <path d="M10 48 Q4 46 5 40 L20 14 L22 3 L28 10 L32 6 L34 13 Q46 22 54 36 Q70 38 100 38 Q112 38 116 46 Q120 54 116 64 L113 108 L106 108 L104 74 L97 72 L99 108 L92 108 L88 70 Q70 75 56 70 L55 108 L48 108 L46 72 L42 72 L41 108 L34 108 L36 64 Q36 50 28 38 Q20 48 10 48 Z" fill="#8d4f2a" />
-          <path d="M32 8 Q44 18 54 36 Q50 30 40 24 Q36 16 30 12 Z" fill="#3e2723" />
-          <circle cx="20" cy="20" r="1.8" fill="#111" />
-          <circle cx="8" cy="42" r="1.2" fill="#3e2723" />
-          <rect x="124" y="38" width="66" height="26" rx="3" fill="#a1887f" stroke="#5d4037" strokeWidth="3" />
-          <line x1="128" y1="56" x2="58" y2="48" stroke="#5d4037" strokeWidth="4" strokeLinecap="round" />
-          <g stroke="#222" strokeWidth="4" fill="none">
-            <circle cx="160" cy="84" r="27" />
-            {[0, 30, 60, 90, 120, 150].map((a) => <line key={a} x1={160 - 25 * Math.cos((a * Math.PI) / 180)} y1={84 - 25 * Math.sin((a * Math.PI) / 180)} x2={160 + 25 * Math.cos((a * Math.PI) / 180)} y2={84 + 25 * Math.sin((a * Math.PI) / 180)} strokeWidth="2" />)}
-          </g>
-          <circle cx="160" cy="84" r="5" fill="#c62828" />
+        {/* 4) At arabası arkadan: iki tekerlek (O), aradaki dingil (T); özgün çizim, at yok (kullanıcının isteği) */}
+        <svg viewBox="0 0 160 120" className="ev-fig oto-big oto-cart">
+          <path d="M28 18 L132 18 L124 62 L36 62 Z" fill="#a1887f" stroke="#5d4037" strokeWidth="4" strokeLinejoin="round" />
+          <g stroke="#6d4c41" strokeWidth="2.5"><line x1="31" y1="33" x2="129" y2="33" /><line x1="33" y1="48" x2="127" y2="48" /></g>
+          <line x1="58" y1="62" x2="58" y2="80" stroke="#5d4037" strokeWidth="5" />
+          <line x1="102" y1="62" x2="102" y2="80" stroke="#5d4037" strokeWidth="5" />
+          <line x1="24" y1="80" x2="136" y2="80" stroke="#c62828" strokeWidth="7" strokeLinecap="round" />
+          <rect x="8" y="42" width="18" height="76" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
+          <rect x="134" y="42" width="18" height="76" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
+          <circle cx="17" cy="80" r="4" fill="#c62828" />
+          <circle cx="143" cy="80" r="4" fill="#c62828" />
         </svg>
       </div>
       <div className="ev-text">
