@@ -445,8 +445,8 @@ function OtoCard() {
         <span className="ev-arrow">→</span>
         {/* 4) At arabası arkadan: iki tekerlek (O), dingil ve şase T gibi (kasa yok; kullanıcının isteği) */}
         <svg viewBox="0 0 160 120" className="ev-fig oto-big oto-cart">
-          <line x1="80" y1="22" x2="80" y2="112" stroke="#c62828" strokeWidth="7" strokeLinecap="round" />
-          <line x1="24" y1="80" x2="136" y2="80" stroke="#c62828" strokeWidth="7" strokeLinecap="round" />
+          <line x1="80" y1="22" x2="80" y2="112" stroke="#c62828" strokeWidth="13" strokeLinecap="round" />
+          <line x1="24" y1="80" x2="136" y2="80" stroke="#c62828" strokeWidth="13" strokeLinecap="round" />
           <rect x="8" y="42" width="18" height="76" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
           <rect x="134" y="42" width="18" height="76" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
           <circle cx="17" cy="80" r="4" fill="#c62828" />
