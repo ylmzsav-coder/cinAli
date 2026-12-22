@@ -435,14 +435,14 @@ function OtoCard() {
     <section ref={ref} className="ev-card oto-card" aria-label={t("otoCardTitle")}>
       <h3 className="wordnum-h ev-title">🚗 {t("otoCardTitle")}</h3>
       <div className="ev-figs oto-figs" aria-hidden>
-        {/* 1) O T O */}
-        <svg viewBox="0 0 160 70" className="ev-fig"><g {...g}><circle cx="28" cy="38" r="18" /><line x1="80" y1="14" x2="80" y2="58" /><line x1="66" y1="30" x2="94" y2="30" /><circle cx="132" cy="38" r="18" /></g></svg>
+        {/* 1) O T O: büyük T (kullanıcının isteği) */}
+        <svg viewBox="0 0 160 70" className="ev-fig"><g {...g}><circle cx="28" cy="38" r="18" /><line x1="62" y1="16" x2="98" y2="16" /><line x1="80" y1="16" x2="80" y2="58" /><circle cx="132" cy="38" r="18" /></g></svg>
         <span className="ev-arrow">→</span>
-        {/* 2) T'nin yatay çizgisi iki O'nun içine, ortasına kadar girer (kullanıcının isteği) */}
-        <svg viewBox="0 0 160 70" className="ev-fig"><g {...g}><circle cx="36" cy="38" r="18" /><line x1="36" y1="38" x2="124" y2="38" stroke="#c62828" /><line x1="80" y1="24" x2="80" y2="52" /><circle cx="124" cy="38" r="18" /></g></svg>
+        {/* 2) T takla atar: ters T (⊥) iki O'nun arasında */}
+        <svg viewBox="0 0 160 70" className="ev-fig"><g {...g}><circle cx="28" cy="38" r="18" /><line x1="62" y1="56" x2="98" y2="56" stroke="#c62828" /><line x1="80" y1="14" x2="80" y2="56" stroke="#c62828" /><circle cx="132" cy="38" r="18" /></g></svg>
         <span className="ev-arrow">→</span>
-        {/* 3) Tekerlekler ve dingil: yatay çizgi tekerleklerin ortasından geçer, dikey çizgi uzar */}
-        <svg viewBox="0 0 160 110" className="ev-fig oto-big"><g {...g}><circle cx="30" cy="62" r="22" /><circle cx="30" cy="62" r="5" fill="#222" /><circle cx="130" cy="62" r="22" /><circle cx="130" cy="62" r="5" fill="#222" /><line x1="30" y1="62" x2="130" y2="62" stroke="#c62828" /><line x1="80" y1="10" x2="80" y2="100" stroke="#c62828" /></g></svg>
+        {/* 3) Ters T'nin yatay çizgisi tekerleklerin (O) içine, ortasına kadar girer */}
+        <svg viewBox="0 0 160 110" className="ev-fig oto-big"><g {...g}><circle cx="30" cy="62" r="22" /><circle cx="30" cy="62" r="5" fill="#222" /><circle cx="130" cy="62" r="22" /><circle cx="130" cy="62" r="5" fill="#222" /><line x1="30" y1="62" x2="130" y2="62" stroke="#c62828" /><line x1="80" y1="10" x2="80" y2="62" stroke="#c62828" /></g></svg>
         <span className="ev-arrow">→</span>
         {/* 4) At arabası arkadan: iki tekerlek (O), dingil ters duran büyük T (⊥, haç değil; yatay çizgi tekerleklere girer; kullanıcının isteği) */}
         <svg viewBox="0 0 160 120" className="ev-fig oto-big oto-cart">
