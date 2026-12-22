@@ -349,7 +349,7 @@ const tr = {
   tutPerEx: "KKK · ABCÇDEF",
   tutOk: "Anladım, oyuna başla",
   evCardText: "E sola yatınca zemin ve duvarlar, V takla atınca çatı olur.",
-  evCardNote: "(Dünyada başka hiçbir dilde bu olaya rastlayamazsınız.)",
+  evCardNote: "(Türkçenin güzelliği: Kelime kendi resmini çiziyor!)",
   otoCardTitle: "Biliyor muydunuz? OTO kelimesi oto görselini oluşturuyor",
   otoCardText: "O harfleri tekerlek, T harfi dingil ve şase oluyor. 1. OTO arka dingili, 2. OTO ön dingili oluşturuyor.",
   suCardTitle: "Biliyor muydunuz? SU harfleri su görselini oluşturuyor",

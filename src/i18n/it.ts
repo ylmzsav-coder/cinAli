@@ -348,7 +348,7 @@ const it: Messages = {
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Capito, si gioca",
   evCardText: "EV in turco significa “casa”. Se la E si corica diventa pavimento e pareti; se la V si capovolge diventa il tetto.",
-  evCardNote: "(Non troverete questo in nessun’altra lingua al mondo.)",
+  evCardNote: "(La bellezza del turco: la parola disegna la propria immagine!)",
   otoCardTitle: "Lo sapevi? La parola OTO («auto») disegna un'auto",
   otoCardText: "OTO in turco significa «auto». Le O diventano le ruote e la T l'asse e il telaio. Il 1° OTO forma l'asse posteriore, il 2° OTO l'asse anteriore.",
   suCardTitle: "Lo sapevi? Le lettere di SU («acqua») disegnano l'acqua",

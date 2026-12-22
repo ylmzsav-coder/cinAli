@@ -348,7 +348,7 @@ const en: Messages = {
   tutPerEx: "KKK · ABCDEFG",
   tutOk: "Got it, start playing",
   evCardText: "EV is Turkish for “house”. Tip the E onto its back and it becomes the floor and walls; flip the V and it becomes the roof.",
-  evCardNote: "(You will not find this in any other language in the world.)",
+  evCardNote: "(The beauty of Turkish: the word draws its own picture!)",
   otoCardTitle: "Did you know? The word OTO (\"car\") draws a car",
   otoCardText: "OTO is Turkish for “car”. The O's become the wheels and the T becomes the axle and chassis. The 1st OTO forms the rear axle, the 2nd OTO the front axle.",
   suCardTitle: "Did you know? The letters of SU (\"water\") draw water",
