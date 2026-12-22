@@ -348,6 +348,68 @@ function Sea74Card() {
   );
 }
 
+/** "Biliyor muydunuz?" kartı: SU — S su yatağı (dere, kuş bakışı yılan gibi), U bardak; karlı dağlardan eriyen suyla inen dere. */
+function SuCard() {
+  const g = { stroke: "#222", strokeWidth: 6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
+  const river = "M146 58 C126 68 126 80 146 88 S166 104 146 112 S126 128 146 140";
+  const ref = useRef<HTMLElement>(null);
+  const [note, setNote] = useState<"" | "shared" | "saved">("");
+  const [busy, setBusy] = useState(false);
+  const share = async () => {
+    if (!ref.current || busy) return;
+    setBusy(true);
+    try {
+      const { toCanvas } = await import("html-to-image");
+      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true });
+      const text = [`💧 ${t("suCardTitle")}`, t("suCardText"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
+      const r = await shareCanvas(framedCanvas(canvas), "su-karti.png", text, t("wordNumShare"));
+      if (r !== "cancel") setNote(r);
+    } catch { /* resim çizilemedi */ }
+    setBusy(false);
+  };
+  return (
+    <>
+    <section ref={ref} className="ev-card oto-card su-card" aria-label={t("suCardTitle")}>
+      <h3 className="wordnum-h ev-title">💧 {t("suCardTitle")}</h3>
+      <div className="ev-figs oto-figs" aria-hidden>
+        {/* 1) S U */}
+        <svg viewBox="0 0 110 80" className="ev-fig"><g {...g}><path d="M42 20 C38 12 14 10 14 24 C14 38 44 38 44 54 C44 70 18 70 12 60" /><path d="M62 14 L62 66 L98 66 L98 14" /></g></svg>
+        <span className="ev-arrow">→</span>
+        {/* 2) S = dere (yılan gibi kıvrılan su yatağı) */}
+        <svg viewBox="0 0 60 80" className="ev-fig"><path d="M40 8 C14 14 14 28 30 36 S46 56 22 72" stroke="#1565c0" strokeWidth="11" fill="none" strokeLinecap="round" /><path d="M40 8 C14 14 14 28 30 36 S46 56 22 72" stroke="#90caf9" strokeWidth="4" fill="none" strokeLinecap="round" /></svg>
+        <span className="ev-arrow">+</span>
+        {/* 3) U = bardak (içinde su) */}
+        <svg viewBox="0 0 60 80" className="ev-fig"><path d="M14 40 L17 70 L43 70 L46 40 Z" fill="#64b5f6" /><g {...g}><path d="M12 10 L17 70 L43 70 L48 10" /></g></svg>
+        <span className="ev-arrow">→</span>
+        {/* 4) Karlı dağlardan eriyen karla inen dere */}
+        <svg viewBox="0 0 200 140" className="ev-fig su-big">
+          <rect x="0" y="0" width="200" height="75" fill="#e3f2fd" />
+          <rect x="0" y="75" width="200" height="65" fill="#c5e1a5" />
+          <polygon points="0,75 45,10 90,75" fill="#8d8d8d" />
+          <polygon points="60,75 110,6 160,75" fill="#757575" />
+          <polygon points="135,75 172,14 209,75" fill="#8d8d8d" />
+          <polygon points="45,10 29.8,32 35,38 40,31 45,39 50,31 55,38 60.2,32" fill="#fff" />
+          <polygon points="110,6 92.6,30 98,37 103,30 108,38 113,30 118,37 122,30 127.4,30" fill="#fff" />
+          <polygon points="172,14 159.9,34 165,40 170,33 175,40 180,33 184.1,34" fill="#fff" />
+          {/* Eriyen kardan inen ince sular */}
+          <path d="M120 34 Q132 46 146 58" stroke="#42a5f5" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+          <path d="M166 40 Q156 50 146 58" stroke="#42a5f5" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+          <path d={river} stroke="#1565c0" strokeWidth="11" fill="none" strokeLinecap="round" />
+          <path d={river} stroke="#90caf9" strokeWidth="4" fill="none" strokeLinecap="round" />
+        </svg>
+      </div>
+      <div className="ev-text">
+        <p>{t("suCardText")}</p>
+      </div>
+    </section>
+    <div className="ev-share">
+      <WordNumSocial topic="su" onShare={() => void share()} shareBusy={busy} shareIcon={<span aria-hidden>💧</span>} />
+      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
+    </div>
+    </>
+  );
+}
+
 /** "Biliyor muydunuz?" kartı: OTO kelimesi kendi resmini çizer (iki O tekerlek, ortadaki T dingil; öğretmenin çizimi). */
 function OtoCard() {
   const g = { stroke: "#222", strokeWidth: 7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
@@ -578,6 +640,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       <EvCard />
       {/* OTO kartı: EV kartının altında (kullanıcının isteği) */}
       <OtoCard />
+      {/* SU kartı: OTO kartının altında (kullanıcının isteği; öğretmenin çizimi) */}
+      <SuCard />
       {/* Uzay ve ışık tablosunun üstünde: özel sayılar kutusu */}
       <section className="wordnum-special"><p className="wordnum-h">{t("wordNumSpecial")}</p></section>
       <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>

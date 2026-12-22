@@ -26,8 +26,8 @@ const LIST_SIZE = 50;
 const REPORTS_TO_HIDE = 3;
 const DAY = 24 * 60 * 60_000;
 
-/** Konu: "" = sayfanın kendisi; "ev", "oto" = Biliyor muydunuz? kartları (her kartın beğeni ve yorumları ayrı). */
-export const WORDNUM_TOPICS = ["", "ev", "oto"] as const;
+/** Konu: "" = sayfanın kendisi; "ev", "oto", "su" = Biliyor muydunuz? kartları (her kartın beğeni ve yorumları ayrı). */
+export const WORDNUM_TOPICS = ["", "ev", "oto", "su"] as const;
 function topicOf(data: unknown): string {
   const v = String((data as { topic?: unknown } | undefined)?.topic ?? "");
   if (!(WORDNUM_TOPICS as readonly string[]).includes(v)) fail("badRequest", {}, "invalid-argument");

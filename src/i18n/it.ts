@@ -351,6 +351,8 @@ const it: Messages = {
   evCardNote: "(Non troverete questo in nessun’altra lingua al mondo.)",
   otoCardTitle: "Lo sapevi? Le lettere di OTO («auto») disegnano un'auto",
   otoCardText: "OTO in turco significa «auto». La O a sinistra e quella a destra diventano le ruote; la T al centro prende la forma dell'asse e del telaio.",
+  suCardTitle: "Lo sapevi? Le lettere di SU («acqua») disegnano l'acqua",
+  suCardText: "SU in turco significa «acqua». Visto dall'alto, il letto di un fiume sembra un serpente, proprio come la lettera S. SU ha due lettere: la S rappresenta il letto del ruscello; la U rappresenta un bicchiere.",
   sea74Title: "Lo sapevi? Il 7 fa una capriola e diventa 74",
   sea74Text: "Sono stati esaminati 74 mari; con valore radice 7 o 8: 19 radice 7, 15 radice 8, totale 34 → 3 + 4 = 7. Quando il (7) fa una capriola diventa 4; 7 e 4 affiancati danno di nuovo 74!",
   sea74Note: "(Il numero totale di tutti i mari del mondo è 74: non è un dato ufficiale ma generale; può variare secondo la fonte.)",

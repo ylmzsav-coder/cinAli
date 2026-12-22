@@ -351,6 +351,8 @@ const en: Messages = {
   evCardNote: "(You will not find this in any other language in the world.)",
   otoCardTitle: "Did you know? The letters of OTO (\"car\") draw a car",
   otoCardText: "OTO is Turkish for “car”. The O on the left and the O on the right become the wheels; the T in the middle takes the shape of the axle and chassis.",
+  suCardTitle: "Did you know? The letters of SU (\"water\") draw water",
+  suCardText: "SU is Turkish for “water”. Seen from above, a riverbed looks just like a snake, and so does the letter S. SU has two letters: the S stands for the riverbed, the stream; the U stands for a glass.",
   sea74Title: "Did you know? 7 does a somersault and becomes 74",
   sea74Text: "74 seas were checked; those with a root value of 7 or 8: 19 are root 7, 15 are root 8, total 34 → 3 + 4 = 7. When (7) somersaults it becomes 4; put 7 and 4 side by side and you get 74 again!",
   sea74Note: "(The total number of all seas in the world is 74: not an official figure but a general one; it may vary by source.)",

@@ -351,6 +351,8 @@ const de: Messages = {
   evCardNote: "(In keiner anderen Sprache der Welt findet man so etwas.)",
   otoCardTitle: "Wussten Sie schon? Die Buchstaben von OTO („Auto“) zeichnen ein Auto",
   otoCardText: "OTO ist türkisch für „Auto“. Das linke und das rechte O werden zu Rädern; das T in der Mitte nimmt die Form von Achse und Fahrgestell an.",
+  suCardTitle: "Wussten Sie schon? Die Buchstaben von SU („Wasser“) zeichnen Wasser",
+  suCardText: "SU ist türkisch für „Wasser“. Aus der Vogelperspektive sieht ein Flussbett aus wie eine Schlange – und auch das S. SU hat zwei Buchstaben: Das S steht für das Flussbett, den Bach; das U steht für ein Glas.",
   sea74Title: "Wussten Sie schon? Die 7 schlägt einen Purzelbaum und wird zu 74",
   sea74Text: "74 Meere wurden geprüft; mit Wurzelwert 7 oder 8: 19 mit Wurzel 7, 15 mit Wurzel 8, insgesamt 34 → 3 + 4 = 7. Schlägt die (7) einen Purzelbaum, wird sie zur 4; 7 und 4 nebeneinander ergeben wieder 74!",
   sea74Note: "(Die Gesamtzahl aller Meere der Welt ist 74: keine offizielle, sondern eine allgemeine Zahl; sie kann je nach Quelle abweichen.)",

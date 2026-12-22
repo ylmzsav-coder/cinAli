@@ -351,6 +351,8 @@ const es: Messages = {
   evCardNote: "(No encontrarás esto en ningún otro idioma del mundo.)",
   otoCardTitle: "¿Sabías que…? Las letras de OTO («coche») dibujan un coche",
   otoCardText: "OTO significa «coche» en turco. La O de la izquierda y la de la derecha se convierten en las ruedas; la T del medio toma la forma del eje y del chasis.",
+  suCardTitle: "¿Sabías que…? Las letras de SU («agua») dibujan el agua",
+  suCardText: "SU significa «agua» en turco. Visto desde arriba, el cauce de un río parece una serpiente, igual que la letra S. SU tiene dos letras: la S representa el cauce, el arroyo; la U representa un vaso.",
   sea74Title: "¿Sabías que…? El 7 da una voltereta y se convierte en 74",
   sea74Text: "Se revisaron 74 mares; con valor raíz 7 u 8: 19 de raíz 7, 15 de raíz 8, total 34 → 3 + 4 = 7. Cuando el (7) da una voltereta se convierte en 4; 7 y 4 juntos vuelven a dar 74.",
   sea74Note: "(El número total de todos los mares del mundo es 74: no es una cifra oficial sino general; puede variar según la fuente.)",
