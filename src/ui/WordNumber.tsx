@@ -115,7 +115,7 @@ function RootCount({ root }: { root: 7 | 8 }) {
  * Tablonun bir bölümünü (data-share="group" satırları ve başlık) resim olarak paylaşır:
  * tablo kopyalanır, yalnızca o satırlar bırakılır, ekran dışında çizilip PNG yapılır.
  */
-function TableShare({ group, tableRef, name, title }: { group: string; tableRef: React.RefObject<HTMLTableElement | null>; name: string; title: string }) {
+function TableShare({ group, tableRef, name, title, topic }: { group: string; tableRef: React.RefObject<HTMLTableElement | null>; name: string; title: string; topic: string }) {
   const [note, setNote] = useState<"" | "shared" | "saved">("");
   const [busy, setBusy] = useState(false);
   const go = async () => {
@@ -140,7 +140,8 @@ function TableShare({ group, tableRef, name, title }: { group: string; tableRef:
   };
   return (
     <div className="ev-share table-share">
-      <button type="button" className="ev-share-btn" disabled={busy} onClick={() => void go()}>📤 {t("wordNumShare")}</button>
+      {/* Beğen | Yorum | Paylaş (kullanıcının isteği); bu bölümün beğeni ve yorumları ayrı (topic = grup) */}
+      <WordNumSocial topic={topic} onShare={() => void go()} shareBusy={busy} />
       {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
     </div>
   );
@@ -685,7 +686,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
               );
             }) : []),
             // Uzay 7'lisinin altında Paylaş: tablonun bu bölümünün ekran görüntüsü paylaşılır (kullanıcının isteği)
-            ...(g === "space" ? [<tr key="space-share" className="wordnum-share-row"><td colSpan={4}><TableShare group="space" tableRef={tableRef} name="uzay-7lisi.png" title={t("wordNumGroupSpace")} /></td></tr>] : []),
+            ...(g === "space" ? [<tr key="space-share" className="wordnum-share-row"><td colSpan={4}><TableShare group="space" topic="uzay" tableRef={tableRef} name="uzay-7lisi.png" title={t("wordNumGroupSpace")} /></td></tr>] : []),
           ])}
         </tbody>
       </table>
