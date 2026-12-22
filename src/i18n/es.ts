@@ -350,7 +350,7 @@ const es: Messages = {
   evCardText: "EV significa “casa” en turco. Si la E se tumba, forma el suelo y las paredes; si la V da la vuelta, forma el tejado.",
   evCardNote: "(No encontrarás esto en ningún otro idioma del mundo.)",
   sea74Title: "¿Sabías que…? El 7 da una voltereta y se convierte en 74",
-  sea74Text: "Se revisaron 74 mares; 34 de ellos tienen valor raíz 7 u 8 (19 de raíz 7, 15 de raíz 8) y aparecen en la página de raíces. 34 → 3 + 4 = 7. Cuando el 7 da una voltereta se convierte en 4; 7 y 4 juntos vuelven a dar 74.",
+  sea74Text: "Se revisaron 74 mares; con valor raíz 7 u 8: 19 de raíz 7, 15 de raíz 8, total 34. 34 → 3 + 4 = 7. Cuando el 7 da una voltereta se convierte en 4; 7 y 4 juntos vuelven a dar 74.",
   sea74Note: "(74: el número de mares revisados en este trabajo; no existe un número oficial de mares del mundo.)",
   wordNumCountWords: "{n} palabras",
   wordNumAll8Title: "Todas las palabras con valor raíz 8",

@@ -350,7 +350,7 @@ const fr: Messages = {
   evCardText: "EV veut dire « maison » en turc. Couchez le E : il devient le sol et les murs ; retournez le V : il devient le toit.",
   evCardNote: "(Vous ne trouverez cela dans aucune autre langue au monde.)",
   sea74Title: "Le saviez-vous ? Le 7 fait une culbute et devient 74",
-  sea74Text: "74 mers ont été examinées ; 34 d'entre elles ont une valeur racine de 7 ou 8 (19 de racine 7, 15 de racine 8) et figurent sur la page des racines. 34 → 3 + 4 = 7. Quand le 7 fait une culbute, il devient 4 ; 7 et 4 côte à côte redonnent 74 !",
+  sea74Text: "74 mers ont été examinées ; celles de valeur racine 7 ou 8 : 19 de racine 7, 15 de racine 8, total 34. 34 → 3 + 4 = 7. Quand le 7 fait une culbute, il devient 4 ; 7 et 4 côte à côte redonnent 74 !",
   sea74Note: "(74 : le nombre de mers examinées dans ce travail ; il n'existe pas de nombre officiel des mers du monde.)",
   wordNumCountWords: "{n} mots",
   wordNumAll8Title: "Tous les mots de valeur racine 8",
