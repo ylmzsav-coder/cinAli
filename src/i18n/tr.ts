@@ -339,7 +339,7 @@ const tr = {
   wordNumAllTitle: "Kök değeri 7 olan bütün kelimeler",
   wordNumAllCount: "Oyun sözlüğündeki {total} kelimeden {n} tanesinin kök değeri 7.",
   wordNumAll8: "Kök değeri 8 olan kelimeler",
-  evCardTitle: "Biliyor muydunuz? EV harfleri ev şeklini çiziyor",
+  evCardTitle: "Biliyor muydunuz? EV harfleri ev görselini oluşturuyor",
   tutTitle: "Nasıl oynanır?",
   tutDraw: "Sıra sana gelince ortadaki desteden bir taş çek (ya da soldaki oyuncunun attığı taşı al); taş ıstakana gelir.",
   tutDiscard: "Sonra ıstakandan bir taşı tutup sağdaki “At” yerine sürükle ve bırak.",
