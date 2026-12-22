@@ -4107,3 +4107,9 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .stroke-extras-head > .stroke-more-side[open] { flex-basis: 100%; margin-left: 0; }
 .stroke-extras-head > .stroke-more-side > summary { margin-top: 0; text-align: right; }
 .stroke-extras-head > .stroke-more-side[open] > summary { text-align: left; }
+/* "Bütün harflerin hareket sayısı" düğme gibi görünür (kullanıcının isteği): başında 🔽, açılınca 🔼 */
+.stroke-extras-head > .stroke-more-side > summary { list-style: none; display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; background: linear-gradient(180deg, #ffca28, #f57f17); color: #3e2000; font-weight: 800; border: 1px solid rgba(0, 0, 0, 0.25); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+.stroke-extras-head > .stroke-more-side > summary::-webkit-details-marker { display: none; }
+.stroke-extras-head > .stroke-more-side > summary::before { content: "🔽"; }
+.stroke-extras-head > .stroke-more-side[open] > summary::before { content: "🔼"; }
+.stroke-extras-head > .stroke-more-side > summary:active { transform: translateY(1px); }
