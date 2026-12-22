@@ -659,10 +659,10 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           </a>
         </figure>
       </header>
-      {/* Harf sayısal hesabı: kader sayısı kutusunun hemen altında; sağda profil resmiyle aynı hizaya kadar uzanır */}
-      <AlphaCalc />
-      {/* Çizgi çalışması: G, P, B — ET örneğinin hemen altında, açık */}
+      {/* Çizgi çalışması: G, P, B, Ü — çizgi sayısal hesabı kartının altında (Harf sayısal hesabıyla yer değişti; kullanıcının isteği) */}
       <StrokeExtras />
+      {/* Harf sayısal hesabı: çizgi çalışmasının altında */}
+      <AlphaCalc />
       <EvCard />
       {/* OTO kartı: EV kartının altında (kullanıcının isteği) */}
       <OtoCard />
