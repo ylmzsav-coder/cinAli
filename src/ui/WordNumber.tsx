@@ -350,6 +350,29 @@ function Sea74Card() {
   );
 }
 
+/** "Biliyor muydunuz?" kartı: OTO kelimesi kendi resmini çizer (iki O tekerlek, ortadaki T dingil; öğretmenin çizimi). */
+function OtoCard() {
+  const g = { stroke: "#222", strokeWidth: 7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
+  return (
+    <section className="ev-card oto-card" aria-label={t("otoCardTitle")}>
+      <h3 className="wordnum-h ev-title">🚗 {t("otoCardTitle")}</h3>
+      <div className="ev-figs oto-figs" aria-hidden>
+        {/* 1) O T O */}
+        <svg viewBox="0 0 160 70" className="ev-fig"><g {...g}><circle cx="28" cy="38" r="18" /><line x1="80" y1="14" x2="80" y2="58" /><line x1="66" y1="30" x2="94" y2="30" /><circle cx="132" cy="38" r="18" /></g></svg>
+        <span className="ev-arrow">→</span>
+        {/* 2) T'nin yatay çizgisi iki O'ya değer */}
+        <svg viewBox="0 0 160 70" className="ev-fig"><g {...g}><circle cx="36" cy="38" r="18" /><line x1="54" y1="38" x2="106" y2="38" stroke="#c62828" /><line x1="80" y1="24" x2="80" y2="52" /><circle cx="124" cy="38" r="18" /></g></svg>
+        <span className="ev-arrow">→</span>
+        {/* 3) Tekerlekler ve dingil: yatay çizgi tekerleklerin ortasından geçer, dikey çizgi uzar */}
+        <svg viewBox="0 0 160 110" className="ev-fig oto-big"><g {...g}><circle cx="30" cy="62" r="22" /><circle cx="30" cy="62" r="5" fill="#222" /><circle cx="130" cy="62" r="22" /><circle cx="130" cy="62" r="5" fill="#222" /><line x1="30" y1="62" x2="130" y2="62" stroke="#c62828" /><line x1="80" y1="10" x2="80" y2="100" stroke="#c62828" /></g></svg>
+      </div>
+      <div className="ev-text">
+        <p>{t("otoCardText")}</p>
+      </div>
+    </section>
+  );
+}
+
 /** Bir kelimenin hesabı: harf taşları, toplam ve kök değeri. */
 /** Ara adımlar yazı olarak: " → 3 + 7 = 10 → 1 + 0 = 1". */
 function stepsText(n: number): string {
@@ -533,6 +556,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       {/* Çizgi çalışması: G, P, B — ET örneğinin hemen altında, açık */}
       <StrokeExtras />
       <EvCard />
+      {/* OTO kartı: EV kartının altında (kullanıcının isteği) */}
+      <OtoCard />
       {/* Uzay ve ışık tablosunun üstünde: özel sayılar kutusu */}
       <section className="wordnum-special"><p className="wordnum-h">{t("wordNumSpecial")}</p></section>
       <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
