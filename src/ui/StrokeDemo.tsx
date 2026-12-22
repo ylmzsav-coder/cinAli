@@ -132,7 +132,7 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
           </div>
         </div>
       </div>
-      <p className="stroke-sum"><b>E</b> = 1 + 1 + 1 + 1 = <b>4</b> · <b>T</b> = 1 + 1 = <b>2</b> · <b>ET</b> = 4 + 2 = <b>6</b></p>
+      <p className="stroke-sum"><b>E</b> = 1 + 1 + 1 + 1 = <b className="stroke-red">4</b> · <b>T</b> = 1 + 1 = <b className="stroke-red">2</b> · <b>ET</b> = 4 + 2 = <b className="stroke-red">6</b></p>
       {/* Kısa görünümde harf tablosu "devamı"nda; G, P, B çalışması altta ayrı alanda (StrokeExtras) */}
       {compact ? (
         <details className="stroke-more">
