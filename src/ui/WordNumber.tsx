@@ -253,6 +253,9 @@ function Sea74Card() {
         <span className="sea74-tile sea74-svgtile"><Seven7 className="sea74-anim" /></span>
         <span className="ev-arrow">→</span>
         <span className="sea74-tile sea74-big sea74-svgtile"><Seven7 /><Seven7 flip /><Four4 /></span>
+        {/* En sağda 74: göbek çizgili kırmızı 7 ve mavi 4 (kullanıcının isteği) */}
+        <span className="ev-arrow">=</span>
+        <span className="sea74-tile sea74-big sea74-svgtile sea74-final"><Seven7 /><Four4 /></span>
       </div>
       <div className="ev-text">
         <p>{t("sea74Text")}</p>
