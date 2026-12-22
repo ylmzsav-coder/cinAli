@@ -351,7 +351,7 @@ const tr = {
   evCardText: "E sola yatınca zemin ve duvarlar, V takla atınca çatı olur.",
   evCardNote: "(Dünyada başka hiçbir dilde bu olaya rastlayamazsınız.)",
   otoCardTitle: "Biliyor muydunuz? OTO kelimesi oto görselini oluşturuyor",
-  otoCardText: "O harfleri tekerlek, T harfi dingil oluyor. 1. OTO arka dingili, 2. OTO ön dingili oluşturuyor.",
+  otoCardText: "O harfleri tekerlek, T harfi dingil ve şase oluyor. 1. OTO arka dingili, 2. OTO ön dingili oluşturuyor.",
   suCardTitle: "Biliyor muydunuz? SU harfleri su görselini oluşturuyor",
   suCardText: "Su yatağının kuş bakışı görseli aynen yılana benzer; S harfinin görseli de yılana benzer. SU iki harfli bir kelimedir: S harfi su yatağının, derenin görselini temsil eder; U harfi ise bardağı temsil eder.",
   sea74Title: "Biliyor muydunuz? 7 takla atar, 74 olur",
