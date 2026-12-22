@@ -4057,3 +4057,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .ata19-tile { flex-direction: column; height: auto; min-height: 52px; padding: 4px 10px; gap: 2px; }
 .ata19-tile b { font-size: 1.15rem; color: #c62828; white-space: nowrap; }
 .ata19-tile small { font-size: 0.68rem; font-weight: 700; color: #555; white-space: nowrap; }
+.ata19-phrases { list-style: none; margin: 4px 0 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 4px; }
+.ata19-phrases li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 213, 79, 0.3); }
+.ata19-phrases b { color: #fff; letter-spacing: 0.04em; }
+.ata19-count { flex: none; padding: 1px 10px; border-radius: 999px; background: #ffd54f; color: #3a2a00; font-weight: 900; }

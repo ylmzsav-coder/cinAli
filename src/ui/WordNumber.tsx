@@ -230,7 +230,13 @@ function Ataturk19Card() {
     ["57 = 19×3", "ata19Cap3"],
     ["1919 → 1938", "ata19Cap4"],
     [`MUSTAFA = ${wordNumber("MUSTAFA").total}`, "ata19Cap5"],
+    // Çanakkale ve Rumi takvim (kullanıcının eklediği bilgiler)
+    ["19. Tümen", "ata19Cap6"],
+    ["57. Alay = 19×3", "ata19Cap7"],
+    ["1+2+9+7 = 19", "ata19Cap8"],
   ];
+  // Harf sayısı tam 19 olan sözler (boşluklar sayılmaz)
+  const phrases = ["MUSTAFA KEMAL ATATÜRK", "NE MUTLU TÜRKÜM DİYENE", "İSTİKBAL GÖKLERDEDİR"];
   return (
     <section className="ev-card sea74-card ata19-card" aria-label={t("ata19Title")}>
       <h3 className="wordnum-h ev-title">🇹🇷 {t("ata19Title")}</h3>
@@ -239,6 +245,11 @@ function Ataturk19Card() {
           <span key={cap} className="sea74-tile ata19-tile"><b>{big}</b><small>{t(cap)}</small></span>
         ))}
       </div>
+      <ul className="ata19-phrases">
+        {phrases.map((ph) => (
+          <li key={ph}><b>{ph}</b><span className="ata19-count">{t("ata19Letters", { n: [...ph].filter((c) => c !== " ").length })}</span></li>
+        ))}
+      </ul>
       <div className="ev-text">
         <p>{t("ata19Text")}</p>
       </div>
