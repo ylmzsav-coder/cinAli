@@ -210,6 +210,18 @@ function Seven7({ flip = false, className = "" }: { flip?: boolean; className?: 
   );
 }
 
+/** Ortası çizgili el yazısı 4 (öğretmenin çizimi): sol çizgi, alt yatay ve onu kesen dikey çizgi. */
+function Four4() {
+  return (
+    <svg viewBox="0 0 60 80" className="sea74-svg sea74-four-svg sea74-four4" aria-hidden>
+      <g fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor">
+        <path d="M30 8 L12 56 L54 56" />
+        <line x1="38" y1="34" x2="40" y2="74" />
+      </g>
+    </svg>
+  );
+}
+
 function Sea74Card() {
   const ref = useRef<HTMLElement>(null);
   const [note, setNote] = useState<"" | "shared" | "saved">("");
@@ -240,7 +252,7 @@ function Sea74Card() {
         {/* Ortası çizgili 7 (öğretmenin çizimi) takla atar (180° döner) ve 4 olur (kullanıcının isteği) */}
         <span className="sea74-tile sea74-svgtile"><Seven7 className="sea74-anim" /></span>
         <span className="ev-arrow">→</span>
-        <span className="sea74-tile sea74-big sea74-svgtile"><Seven7 /><Seven7 flip /></span>
+        <span className="sea74-tile sea74-big sea74-svgtile"><Seven7 /><Seven7 flip /><Four4 /></span>
       </div>
       <div className="ev-text">
         <p>{t("sea74Text")}</p>
