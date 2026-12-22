@@ -360,8 +360,8 @@ function OtoCard() {
         {/* 1) O T O */}
         <svg viewBox="0 0 160 70" className="ev-fig"><g {...g}><circle cx="28" cy="38" r="18" /><line x1="80" y1="14" x2="80" y2="58" /><line x1="66" y1="30" x2="94" y2="30" /><circle cx="132" cy="38" r="18" /></g></svg>
         <span className="ev-arrow">→</span>
-        {/* 2) T'nin yatay çizgisi iki O'ya değer */}
-        <svg viewBox="0 0 160 70" className="ev-fig"><g {...g}><circle cx="36" cy="38" r="18" /><line x1="54" y1="38" x2="106" y2="38" stroke="#c62828" /><line x1="80" y1="24" x2="80" y2="52" /><circle cx="124" cy="38" r="18" /></g></svg>
+        {/* 2) T'nin yatay çizgisi iki O'nun içine, ortasına kadar girer (kullanıcının isteği) */}
+        <svg viewBox="0 0 160 70" className="ev-fig"><g {...g}><circle cx="36" cy="38" r="18" /><line x1="36" y1="38" x2="124" y2="38" stroke="#c62828" /><line x1="80" y1="24" x2="80" y2="52" /><circle cx="124" cy="38" r="18" /></g></svg>
         <span className="ev-arrow">→</span>
         {/* 3) Tekerlekler ve dingil: yatay çizgi tekerleklerin ortasından geçer, dikey çizgi uzar */}
         <svg viewBox="0 0 160 110" className="ev-fig oto-big"><g {...g}><circle cx="30" cy="62" r="22" /><circle cx="30" cy="62" r="5" fill="#222" /><circle cx="130" cy="62" r="22" /><circle cx="130" cy="62" r="5" fill="#222" /><line x1="30" y1="62" x2="130" y2="62" stroke="#c62828" /><line x1="80" y1="10" x2="80" y2="100" stroke="#c62828" /></g></svg>

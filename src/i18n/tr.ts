@@ -351,7 +351,7 @@ const tr = {
   evCardText: "E sola yatınca zemin ve duvarlar, V takla atınca çatı olur.",
   evCardNote: "(Dünyada başka hiçbir dilde bu olaya rastlayamazsınız.)",
   otoCardTitle: "Biliyor muydunuz? OTO kelimesinin harfleri oto görseli oluyor",
-  otoCardText: "Soldaki ve sağdaki O harfleri tekerlek olur; ortadaki T harfi dingil şeklini alır.",
+  otoCardText: "Soldaki ve sağdaki O harfleri tekerlek olur; ortadaki T harfi dingil ve şase şeklini alır.",
   sea74Title: "Biliyor muydunuz? 7 takla atar, 74 olur",
   sea74Text: "74 deniz tarandı; kök değeri 7 ya da 8 çıkanlar: 19'u kök 7, 15'i kök 8, toplam 34 → 3 + 4 = 7. (7) takla atınca 4 olur; 7 ile 4 yan yana gelince yine 74!",
   sea74Note: "(Dünyadaki bütün denizlerin toplam sayısı 74: resmî bir sayı değil, genel bir sayıdır; kaynağa göre değişebilir.)",
