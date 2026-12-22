@@ -353,8 +353,25 @@ function Sea74Card() {
 /** "Biliyor muydunuz?" kartı: OTO kelimesi kendi resmini çizer (iki O tekerlek, ortadaki T dingil; öğretmenin çizimi). */
 function OtoCard() {
   const g = { stroke: "#222", strokeWidth: 7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
+  // Paylaş: EV kartındaki gibi kartın ekran görüntüsü (PNG) paylaşılır (kullanıcının isteği)
+  const ref = useRef<HTMLElement>(null);
+  const [note, setNote] = useState<"" | "shared" | "saved">("");
+  const [busy, setBusy] = useState(false);
+  const share = async () => {
+    if (!ref.current || busy) return;
+    setBusy(true);
+    try {
+      const { toCanvas } = await import("html-to-image");
+      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true });
+      const text = [`🚗 ${t("otoCardTitle")}`, t("otoCardText"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
+      const r = await shareCanvas(framedCanvas(canvas), "oto-karti.png", text, t("wordNumShare"));
+      if (r !== "cancel") setNote(r);
+    } catch { /* resim çizilemedi */ }
+    setBusy(false);
+  };
   return (
-    <section className="ev-card oto-card" aria-label={t("otoCardTitle")}>
+    <>
+    <section ref={ref} className="ev-card oto-card" aria-label={t("otoCardTitle")}>
       <h3 className="wordnum-h ev-title">🚗 {t("otoCardTitle")}</h3>
       <div className="ev-figs oto-figs" aria-hidden>
         {/* 1) O T O */}
@@ -370,6 +387,11 @@ function OtoCard() {
         <p>{t("otoCardText")}</p>
       </div>
     </section>
+    <div className="ev-share">
+      <button type="button" className="ev-share-btn" disabled={busy} onClick={() => void share()}>📤 {t("wordNumShare")} <span aria-hidden>🚗</span></button>
+      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
+    </div>
+    </>
   );
 }
 
