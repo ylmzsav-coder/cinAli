@@ -16,7 +16,8 @@ Bu dosya her yeni oturumun başında okunur.
   İstisna (kullanıcının onayı, Aralık 2026): Pişti kâğıt yüzleri kamu malı (CC0) klasik destedir —
   Dmitry Fomin, "English pattern playing cards deck", Wikimedia Commons (`public/cards/`, lisans notu `LISANS.txt`).
   Atatürk portresi (1932, kamu malı; Wikimedia Commons "Ataturk1930s.jpg", `public/ataturk/`, lisans notu `LISANS.txt`;
-  kullanıcının isteği, Aralık 2026) Kök sayfasındaki "Atatürk ve 19" kartında.
+  kullanıcının isteği, Aralık 2026) Kök sayfasındaki "Atatürk ve 19" kartında (kart ve "19'un sırları" 22.12.2026'da
+  şimdilik gizlendi: `SHOW_19_CARDS = false`, `src/ui/WordNumber.tsx`).
   Yalnızca lisansı açıkça CC0 / kamu malı olan görsel bu yolla eklenir.
 - APK'yı kullanıcının kuzeni indirir; sormadan herkese açık sürüm (release) oluşturulmaz.
 - **Word 101 sayı düzeni (19'un katları) korunur:** deste 76 taş (74 harf + 2 joker = 19 × 4), herkese 19 taş

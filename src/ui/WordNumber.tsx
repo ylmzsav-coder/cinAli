@@ -465,6 +465,9 @@ function OtoCard() {
   );
 }
 
+/** 19 kartları (Atatürk ve 19, 19'un sırları) gösterilsin mi: şimdilik kapalı (kullanıcının isteği). */
+const SHOW_19_CARDS = false as boolean;
+
 /** Bir kelimenin hesabı: harf taşları, toplam ve kök değeri. */
 /** Ara adımlar yazı olarak: " → 3 + 7 = 10 → 1 + 0 = 1". */
 function stepsText(n: number): string {
@@ -710,10 +713,10 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           </table>
           {g.note && <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>}
           {g.cls === "wordnum-sea-table" && <Sea74Card />}
-          {/* Atatürk ve 19: Dağlar tablosunun altında, grupların en sonunda (kullanıcının isteği) */}
-          {g.cls === "wordnum-mountain-table" && <Ataturk19Card />}
-          {/* 19'un sırları: Atatürk ve 19 kartının altında (kullanıcının isteği) */}
-          {g.cls === "wordnum-mountain-table" && <Secrets19Card />}
+          {/* "Atatürk ve 19" ve "19'un sırları" kartları şimdilik sayfadan kaldırıldı (kullanıcının isteği, 22.12.2026;
+              "ileride bakarız"): bileşenler (Ataturk19Card, Secrets19Card) ve çevirileri duruyor, geri koymak için bu iki satır yeter. */}
+          {SHOW_19_CARDS && g.cls === "wordnum-mountain-table" && <Ataturk19Card />}
+          {SHOW_19_CARDS && g.cls === "wordnum-mountain-table" && <Secrets19Card />}
         </div>
       ))}
       {/* Ünlü 7'liler: sayfanın altında, kök 7 ve kök 8 düğmelerinin en üstünde (kullanıcının isteği) */}
