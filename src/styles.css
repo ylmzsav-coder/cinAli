@@ -4087,3 +4087,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordnum-social-3 .ev-share-house { width: 1.3em; height: 1.6em; flex: none; transform: translateY(-0.4em) rotate(6deg); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
 @media (max-width: 480px) { .wordnum-social-3 > button { font-size: 0.92rem; } }
 .su-card .su-big { height: 92px; }
+.oto-card .oto-cart { height: 66px; }
