@@ -350,7 +350,7 @@ const en: Messages = {
   evCardText: "EV is Turkish for “house”. Tip the E onto its back and it becomes the floor and walls; flip the V and it becomes the roof.",
   evCardNote: "(You will not find this in any other language in the world.)",
   sea74Title: "Did you know? 7 does a somersault and becomes 74",
-  sea74Text: "The root page lists 34 seas: 3 + 4 = 7. When 7 somersaults it becomes 4; put 7 and 4 side by side and you get 74. The number of seas checked for their root value is exactly 74.",
+  sea74Text: "74 seas were checked; 34 of them have a root value of 7 or 8 (19 are root 7, 15 are root 8) and appear on the root page. 34 → 3 + 4 = 7. When 7 somersaults it becomes 4; put 7 and 4 side by side and you get 74 again!",
   sea74Note: "(74: the number of seas checked in this study; there is no official count of the world's seas.)",
   wordNumCountWords: "{n} words",
   wordNumAll8Title: "All words with root value 8",

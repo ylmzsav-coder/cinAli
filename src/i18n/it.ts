@@ -350,7 +350,7 @@ const it: Messages = {
   evCardText: "EV in turco significa “casa”. Se la E si corica diventa pavimento e pareti; se la V si capovolge diventa il tetto.",
   evCardNote: "(Non troverete questo in nessun’altra lingua al mondo.)",
   sea74Title: "Lo sapevi? Il 7 fa una capriola e diventa 74",
-  sea74Text: "Nella pagina delle radici ci sono 34 mari: 3 + 4 = 7. Quando il 7 fa una capriola diventa 4; 7 e 4 affiancati danno 74. Sono stati esaminati esattamente 74 mari per il loro valore radice.",
+  sea74Text: "Sono stati esaminati 74 mari; 34 di essi hanno valore radice 7 o 8 (19 radice 7, 15 radice 8) e compaiono nella pagina delle radici. 34 → 3 + 4 = 7. Quando il 7 fa una capriola diventa 4; 7 e 4 affiancati danno di nuovo 74!",
   sea74Note: "(74: il numero di mari esaminati in questo lavoro; non esiste un numero ufficiale dei mari del mondo.)",
   wordNumCountWords: "{n} parole",
   wordNumAll8Title: "Tutte le parole con valore radice 8",
