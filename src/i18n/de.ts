@@ -351,7 +351,7 @@ const de: Messages = {
   evCardNote: "(In keiner anderen Sprache der Welt findet man so etwas.)",
   sea74Title: "Wussten Sie schon? Die 7 schlägt einen Purzelbaum und wird zu 74",
   sea74Text: "74 Meere wurden geprüft; mit Wurzelwert 7 oder 8: 19 mit Wurzel 7, 15 mit Wurzel 8, insgesamt 34. 34 → 3 + 4 = 7. Schlägt die 7 einen Purzelbaum, wird sie zur 4; 7 und 4 nebeneinander ergeben wieder 74!",
-  sea74Note: "(74: die Zahl der in dieser Arbeit geprüften Meere; eine offizielle Zahl der Meere der Welt gibt es nicht.)",
+  sea74Note: "(Die Gesamtzahl aller Meere der Welt ist 74: keine offizielle, sondern eine allgemeine Zahl; sie kann je nach Quelle abweichen.)",
   wordNumCountWords: "{n} Wörter",
   wordNumAll8Title: "Alle Wörter mit Wurzelwert 8",
   wordNumAll8Count: "{n} der {total} Wörter im Spielwörterbuch haben den Wurzelwert 8.",

@@ -351,7 +351,7 @@ const pt: Messages = {
   evCardNote: "(Você não encontrará isso em nenhuma outra língua do mundo.)",
   sea74Title: "Você sabia? O 7 dá uma cambalhota e vira 74",
   sea74Text: "Foram examinados 74 mares; com valor raiz 7 ou 8: 19 de raiz 7, 15 de raiz 8, total 34. 34 → 3 + 4 = 7. Quando o 7 dá uma cambalhota vira 4; 7 e 4 lado a lado dão de novo 74!",
-  sea74Note: "(74: o número de mares examinados neste trabalho; não existe um número oficial de mares do mundo.)",
+  sea74Note: "(O número total de todos os mares do mundo é 74: não é um número oficial, mas geral; pode variar conforme a fonte.)",
   wordNumCountWords: "{n} palavras",
   wordNumAll8Title: "Todas as palavras com valor raiz 8",
   wordNumAll8Count: "{n} das {total} palavras do dicionário do jogo têm valor raiz 8.",

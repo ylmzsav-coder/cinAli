@@ -351,7 +351,7 @@ const es: Messages = {
   evCardNote: "(No encontrarás esto en ningún otro idioma del mundo.)",
   sea74Title: "¿Sabías que…? El 7 da una voltereta y se convierte en 74",
   sea74Text: "Se revisaron 74 mares; con valor raíz 7 u 8: 19 de raíz 7, 15 de raíz 8, total 34. 34 → 3 + 4 = 7. Cuando el 7 da una voltereta se convierte en 4; 7 y 4 juntos vuelven a dar 74.",
-  sea74Note: "(74: el número de mares revisados en este trabajo; no existe un número oficial de mares del mundo.)",
+  sea74Note: "(El número total de todos los mares del mundo es 74: no es una cifra oficial sino general; puede variar según la fuente.)",
   wordNumCountWords: "{n} palabras",
   wordNumAll8Title: "Todas las palabras con valor raíz 8",
   wordNumAll8Count: "{n} de las {total} palabras del diccionario del juego tienen valor raíz 8.",

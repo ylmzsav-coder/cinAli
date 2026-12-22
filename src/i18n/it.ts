@@ -351,7 +351,7 @@ const it: Messages = {
   evCardNote: "(Non troverete questo in nessun’altra lingua al mondo.)",
   sea74Title: "Lo sapevi? Il 7 fa una capriola e diventa 74",
   sea74Text: "Sono stati esaminati 74 mari; con valore radice 7 o 8: 19 radice 7, 15 radice 8, totale 34. 34 → 3 + 4 = 7. Quando il 7 fa una capriola diventa 4; 7 e 4 affiancati danno di nuovo 74!",
-  sea74Note: "(74: il numero di mari esaminati in questo lavoro; non esiste un numero ufficiale dei mari del mondo.)",
+  sea74Note: "(Il numero totale di tutti i mari del mondo è 74: non è un dato ufficiale ma generale; può variare secondo la fonte.)",
   wordNumCountWords: "{n} parole",
   wordNumAll8Title: "Tutte le parole con valore radice 8",
   wordNumAll8Count: "{n} delle {total} parole del dizionario del gioco hanno valore radice 8.",
