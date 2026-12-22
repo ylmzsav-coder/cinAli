@@ -539,7 +539,7 @@ for (const tb of TABLES) {
       check("Akış: iki paylaşımdan önce eskisi, sonra yenisi silinir; 'Paylaşım silindi' yazar", one.ui === 1 && one.db === 1 && /silindi/.test(one.note) && zero.ui === 0 && zero.db === 0, JSON.stringify({ one, zero }));
       await q.context().close();
     }
-    // Kısa video: tarayıcıda üretilen 2 sn'lik 720p WebM seçilir, cihazda 480p'ye küçültülüp denetlenir, kapakla paylaşılır, dokununca oynar
+    // Kısa video: tarayıcıda üretilen 2 sn'lik 720p WebM seçilir, cihazda 360p'ye küçültülüp denetlenir, kapakla paylaşılır, dokununca oynar
     const webm = Buffer.from(await p.evaluate(async () => {
       const c = document.createElement("canvas"); c.width = 1280; c.height = 720;
       const g = c.getContext("2d"); const rec = new MediaRecorder(c.captureStream(15), { mimeType: "video/webm", videoBitsPerSecond: 8_000_000 });
@@ -558,10 +558,10 @@ for (const tb of TABLES) {
     await p.locator(".feed-post video.feed-video").waitFor({ timeout: 5000 }).catch(() => {});
     check("dokununca video cihazdan (IndexedDB) oynatılır", /^blob:/.test((await p.locator(".feed-post video.feed-video").getAttribute("src").catch(() => "")) || ""));
     const vw = await p.locator(".feed-post video.feed-video").evaluate((v) => new Promise((ok) => (v.videoWidth ? ok([v.videoWidth, v.videoHeight]) : v.addEventListener("loadedmetadata", () => ok([v.videoWidth, v.videoHeight]))))).catch(() => [0, 0]);
-    check("720p video telefonda 480p'ye küçültülür (854 × 480)", vw[0] === 854 && vw[1] === 480, JSON.stringify(vw));
+    check("720p video telefonda 360p'ye küçültülür (640 × 360)", vw[0] === 640 && vw[1] === 360, JSON.stringify(vw));
     await p.locator(".feed-compose input[type=file][accept^=video]").setInputFiles({ name: "iki.webm", mimeType: "video/webm", buffer: webm });
     await p.locator(".feed-compose-video").waitFor({ timeout: 30000 }).catch(() => {});
-    check("video seçilince kural yazılı (günde 1, 15 sn, 10 MB)", /Günde 1 video.*15 sn.*10 MB/.test(await p.locator(".feed-video-rule").innerText().catch(() => "")));
+    check("video seçilince kural yazılı (günde 1, 15 sn, 5 MB)", /Günde 1 video.*15 sn.*5 MB/.test(await p.locator(".feed-video-rule").innerText().catch(() => "")));
     await p.locator(".feed-compose .feed-share-btn").tap(); await W(p, 400);
     check("aynı gün ikinci video paylaşılmaz", /Günde en fazla 1 video/.test(await p.locator(".feed-compose .feed-err").innerText().catch(() => "")) && (await p.locator(".feed-post").count()) === 3);
     await p.locator(".feed-compose .feed-img-x").tap();

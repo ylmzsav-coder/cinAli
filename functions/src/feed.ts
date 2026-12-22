@@ -18,7 +18,7 @@
  *    en fazla 800 KB (Firestore belgesi 1 MB sınırının altında kalır).
  *  - Hız sınırı: paylaşım en az 60 sn arayla ve günde en fazla 10; yorum 15 sn arayla, günde 60.
  *  - Kısa video (Firebase Storage): şimdilik yalnızca Sosyete seviyesi (%76+, en az 10 oyun);
- *    en çok 15 sn ve 10 MB, oyuncu başına günde 1. Ücretsiz payın
+ *    en çok 15 sn ve 5 MB, oyuncu başına günde 1. Ücretsiz payın
  *    aşılmaması için toplam depolama 4 GB'ı geçmez (dolunca en eski videolar kaldırılır, paylaşım ve
  *    kapak resmi kalır) ve bütün oyuncular günde en çok 900 MB video izleyebilir (dolunca ertesi gün).
  *  - Sohbet yasağı ya da hesap yasağı olan paylaşım/yorum yapamaz.
@@ -343,7 +343,7 @@ export const feedPost = onCall(async (req) => {
 });
 
 // ---- Kısa video (Firebase Storage: feedVideos/{uid}/{ad}) ----
-export const VIDEO_MAX_BYTES = 10 * 1024 * 1024;
+export const VIDEO_MAX_BYTES = 5 * 1024 * 1024;
 export const VIDEO_MAX_SEC = 15;
 const VIDEO_POSTER_MAX = 80_000;
 

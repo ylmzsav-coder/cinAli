@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { formatDuration, sampleTimes, shrinkSize, trimRange, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY } from "../src/video";
 
 describe("kısa video", () => {
-  it("sınırlar (ücretsiz pay için): 15 sn, 10 MB, günde 1", () => {
+  it("sınırlar (ücretsiz pay için): 15 sn, 5 MB, günde 1", () => {
     expect(VIDEO_MAX_SEC).toBe(15);
-    expect(VIDEO_MAX_BYTES).toBe(10 * 1024 * 1024);
+    expect(VIDEO_MAX_BYTES).toBe(5 * 1024 * 1024);
     expect(VIDEO_PER_DAY).toBe(1);
   });
   it("denetlenen kareler: en az 3, en çok 20, videonun içinde ve sıralı", () => {
@@ -17,12 +17,12 @@ describe("kısa video", () => {
       expect(t.every((x, i) => x > 0 && x < d && (i === 0 || x > t[i - 1]))).toBe(true);
     }
   });
-  it("küçültme boyutu: uzun kenar en çok 854, kenarlar çift, küçük video büyütülmez", () => {
-    expect(shrinkSize(1920, 1080)).toEqual({ w: 854, h: 480 });
-    expect(shrinkSize(1080, 1920)).toEqual({ w: 480, h: 854 });
-    expect(shrinkSize(3840, 2160)).toEqual({ w: 854, h: 480 });
-    expect(shrinkSize(640, 360)).toEqual({ w: 640, h: 360 });
-    expect(shrinkSize(1000, 1000)).toEqual({ w: 854, h: 854 });
+  it("küçültme boyutu: uzun kenar en çok 640 (360p), kenarlar çift, küçük video büyütülmez", () => {
+    expect(shrinkSize(1920, 1080)).toEqual({ w: 640, h: 360 });
+    expect(shrinkSize(1080, 1920)).toEqual({ w: 360, h: 640 });
+    expect(shrinkSize(3840, 2160)).toEqual({ w: 640, h: 360 });
+    expect(shrinkSize(480, 270)).toEqual({ w: 480, h: 270 });
+    expect(shrinkSize(1000, 1000)).toEqual({ w: 640, h: 640 });
   });
   it("kırpma: bölüm en çok 15 sn ve videonun içinde", () => {
     expect(trimRange(60, 0)).toEqual({ start: 0, end: 15 });

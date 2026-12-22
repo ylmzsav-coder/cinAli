@@ -1,7 +1,7 @@
 /**
  * Akış videoları: Firebase Storage (feedVideos/{uid}/{ad}). Yalnızca video paylaşılınca ya da
  * yüklenir (ayrı parça). Yol sunucunun verdiği izindir (feedVideoSlot); kurallar: storage.rules
- * (en çok 10 MB, yalnızca video). İzleme adresini sunucu verir (feedVideoUrl).
+ * (en çok 5 MB, yalnızca video). İzleme adresini sunucu verir (feedVideoUrl).
  */
 import { connectStorageEmulator, deleteObject, getStorage, ref, uploadBytesResumable, type FirebaseStorage } from "firebase/storage";
 import { STORAGE_EMULATOR, firebaseApp } from "./cloud";

@@ -53,7 +53,7 @@ check("aynı gün ikinci video izni verilmez (günde 1)", (await errCode(A.call(
 check("izinsiz başka ada yüklenemez", (await errCode(A.upload(`feedVideos/${A.uid}/baska123.mp4`, bytes))) === "storage/unauthorized");
 check("başkasının klasörüne yüklenemez", (await errCode(B.upload(path, bytes))) === "storage/unauthorized");
 check("video olmayan dosya yüklenemez", (await errCode(A.upload(path, bytes, "image/png"))) === "storage/unauthorized");
-check("10 MB'tan büyük video yüklenemez", (await errCode(A.upload(path, new Uint8Array(10 * 1024 * 1024 + 1)))) === "storage/unauthorized");
+check("5 MB'tan büyük video yüklenemez", (await errCode(A.upload(path, new Uint8Array(5 * 1024 * 1024 + 1)))) === "storage/unauthorized");
 { const r = await A.upload(path, bytes).then(() => "BAŞARI", (e) => e.code + " " + e.message + " " + (e.customData?.serverResponse ?? "")); check("izin verilen ada video yüklenir", r === "BAŞARI", r); }
 
 // feedPost doğrulaması

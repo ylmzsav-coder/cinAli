@@ -5,19 +5,19 @@
  * tek bir uygunsuz kare bile videoyu reddeder. Video denetim için hiçbir yere gönderilmez.
  * Sunucu yokken videolar cihazda (IndexedDB) saklanır; localStorage videoya yetmez.
  */
-/** Ücretsiz sunucu payında kalmak için kısa ve küçük: en çok 15 sn, 10 MB; oyuncu başına günde 1 video. */
+/** Ücretsiz sunucu payında kalmak için kısa ve küçük: en çok 15 sn, 5 MB; oyuncu başına günde 1 video (kotayı korumak için 10 → 5 MB, kullanıcının isteği). */
 export const VIDEO_MAX_SEC = 15;
-export const VIDEO_MAX_BYTES = 10 * 1024 * 1024;
+export const VIDEO_MAX_BYTES = 5 * 1024 * 1024;
 export const VIDEO_PER_DAY = 1;
 /** Seçilebilecek en büyük özgün dosya (küçültmeden önce). */
 export const VIDEO_INPUT_MAX_BYTES = 300 * 1024 * 1024;
-/** Küçültme: uzun kenar en çok 854 px (480p), yaklaşık 1 Mbit/sn → 15 sn ≈ 2 MB. */
-export const SHRINK_LONG_SIDE = 854;
+/** Küçültme: uzun kenar en çok 640 px (360p), yaklaşık 0,55 Mbit/sn → 15 sn ≈ 1 MB (kotayı korumak için 480p → 360p). */
+export const SHRINK_LONG_SIDE = 640;
 /** Kırpılmak üzere seçilebilecek en uzun video. */
 export const VIDEO_INPUT_MAX_SEC = 10 * 60;
-const SHRINK_VIDEO_BPS = 900_000, SHRINK_AUDIO_BPS = 64_000;
-/** Bundan küçük ve zaten 480p olan video olduğu gibi kalır. */
-const SHRINK_SKIP_BYTES = 3 * 1024 * 1024;
+const SHRINK_VIDEO_BPS = 500_000, SHRINK_AUDIO_BPS = 48_000;
+/** Bundan küçük ve zaten 360p olan video olduğu gibi kalır. */
+const SHRINK_SKIP_BYTES = 1.5 * 1024 * 1024;
 export const VIDEO_TYPES = ["video/mp4", "video/webm", "video/quicktime"];
 
 export interface VideoDraft {
@@ -70,7 +70,7 @@ async function realDuration(v: HTMLVideoElement): Promise<number> {
   return v.duration;
 }
 
-/** Küçültülmüş boyut: uzun kenar en çok 854 px, kenarlar çift sayı. */
+/** Küçültülmüş boyut: uzun kenar en çok 640 px, kenarlar çift sayı. */
 export function shrinkSize(w: number, h: number): { w: number; h: number } {
   const k = Math.min(1, SHRINK_LONG_SIDE / Math.max(w, h, 1));
   const even = (x: number) => Math.max(2, Math.round((x * k) / 2) * 2);
@@ -86,7 +86,7 @@ function recorderType(): string | null {
 }
 
 /**
- * Videoyu telefonda küçültür (480p, ~1 Mbit/sn, ses korunur): video sessizce baştan sona oynatılıp
+ * Videoyu telefonda küçültür (360p, ~0,55 Mbit/sn, ses korunur): video sessizce baştan sona oynatılıp
  * kareleri küçük bir tuvale çizilir ve yeniden kaydedilir; süre videonun kendi süresi kadardır.
  * Tarayıcı desteklemezse null (özgün dosya kullanılır).
  */
@@ -182,8 +182,8 @@ export function trimRange(duration: number, start: number): { start: number; end
 }
 
 /**
- * Seçilen videoyu hazırlar: tür, süre (15 sn; uzun video için kırpılan bölüm), küçültme (480p) ve
- * uygunsuz içerik (kare kare). Küçültülmüş video en çok 10 MB olmalıdır. onProgress(aşama, yüzde).
+ * Seçilen videoyu hazırlar: tür, süre (15 sn; uzun video için kırpılan bölüm), küçültme (360p) ve
+ * uygunsuz içerik (kare kare). Küçültülmüş video en çok 5 MB olmalıdır. onProgress(aşama, yüzde).
  */
 export async function inspectVideo(file: File, onProgress?: (phase: VideoPhase, pct: number) => void, range?: { start: number; end: number }): Promise<VideoCheck> {
   const type = file.type || "video/mp4";

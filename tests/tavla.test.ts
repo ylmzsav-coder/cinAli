@@ -70,10 +70,10 @@ describe("tavla", () => {
 
 import { pickFavorite, rateListAllowed } from "../src/favorite";
 describe("tavla ve liderlik listeleri", () => {
-  it("en çok oynadığı oyun Tavla olan başarı oranı listesine giremez (çip listesinde sınır yok)", () => {
+  it("en çok oynadığı oyun Tavla olan da başarı oranı listesine girebilir (kullanıcının isteği, 21.12.2026)", () => {
     const c = { tables: 30, w101: 2, uzay: 0, cifte: 0, pisti: 0, tavla: 20 };
     expect(pickFavorite(c)).toBe("tavla");
-    expect(rateListAllowed(c)).toBe(false);
+    expect(rateListAllowed(c)).toBe(true);
     const d = { tables: 30, w101: 2, uzay: 0, cifte: 0, pisti: 0, tavla: 5 };
     expect(pickFavorite(d)).toBe("okey");
     expect(rateListAllowed(d)).toBe(true);
