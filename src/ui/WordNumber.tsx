@@ -454,6 +454,17 @@ function OtoCard() {
           <circle cx="17" cy="80" r="4" fill="#c62828" />
           <circle cx="143" cy="80" r="4" fill="#c62828" />
         </svg>
+        <span className="ev-arrow">→</span>
+        {/* 5) Tam araba (üstten): iki OTO = 4 tekerlek; önde mavi T, arkada kırmızı ⊥, dikey çizgiler birleşip şase olur (kullanıcının isteği) */}
+        <svg viewBox="0 0 160 184" className="ev-fig oto-big oto-car4">
+          <line x1="24" y1="36" x2="136" y2="36" stroke="#1565c0" strokeWidth="13" strokeLinecap="round" />
+          <line x1="80" y1="36" x2="80" y2="92" stroke="#1565c0" strokeWidth="13" strokeLinecap="round" />
+          <line x1="80" y1="92" x2="80" y2="148" stroke="#c62828" strokeWidth="13" strokeLinecap="round" />
+          <line x1="24" y1="148" x2="136" y2="148" stroke="#c62828" strokeWidth="13" strokeLinecap="round" />
+          <rect x="8" y="8" width="18" height="56" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" /><rect x="134" y="8" width="18" height="56" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" /><rect x="8" y="120" width="18" height="56" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" /><rect x="134" y="120" width="18" height="56" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
+          <circle cx="17" cy="36" r="4" fill="#1565c0" /><circle cx="143" cy="36" r="4" fill="#1565c0" />
+          <circle cx="17" cy="148" r="4" fill="#c62828" /><circle cx="143" cy="148" r="4" fill="#c62828" />
+        </svg>
       </div>
       <div className="ev-text">
         <p>{t("otoCardText")}</p>
