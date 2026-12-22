@@ -353,6 +353,7 @@ const it: Messages = {
   sea74Text: "Sono stati esaminati 74 mari; con valore radice 7 o 8: 19 radice 7, 15 radice 8, totale 34 → 3 + 4 = 7. Quando il (7) fa una capriola diventa 4; 7 e 4 affiancati danno di nuovo 74!",
   sea74Note: "(Il numero totale di tutti i mari del mondo è 74: non è un dato ufficiale ma generale; può variare secondo la fonte.)",
   ata19Title: "Lo sapevi? Atatürk e il 19",
+  ata19PhotoAlt: "Atatürk (1932)",
   ata19Cap1: "sbarco a Samsun",
   ata19Cap2: "età nel 1919",
   ata19Cap3: "età nel 1938",

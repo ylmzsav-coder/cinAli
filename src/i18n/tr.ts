@@ -354,6 +354,7 @@ const tr = {
   sea74Text: "74 deniz tarandı; kök değeri 7 ya da 8 çıkanlar: 19'u kök 7, 15'i kök 8, toplam 34 → 3 + 4 = 7. (7) takla atınca 4 olur; 7 ile 4 yan yana gelince yine 74!",
   sea74Note: "(Dünyadaki bütün denizlerin toplam sayısı 74: resmî bir sayı değil, genel bir sayıdır; kaynağa göre değişebilir.)",
   ata19Title: "Biliyor muydunuz? Atatürk ve 19",
+  ata19PhotoAlt: "Atatürk (1932)",
   ata19Cap1: "Samsun'a çıkış",
   ata19Cap2: "1919'da yaşı",
   ata19Cap3: "1938'de yaşı",

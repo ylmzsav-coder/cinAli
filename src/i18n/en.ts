@@ -353,6 +353,7 @@ const en: Messages = {
   sea74Text: "74 seas were checked; those with a root value of 7 or 8: 19 are root 7, 15 are root 8, total 34 → 3 + 4 = 7. When (7) somersaults it becomes 4; put 7 and 4 side by side and you get 74 again!",
   sea74Note: "(The total number of all seas in the world is 74: not an official figure but a general one; it may vary by source.)",
   ata19Title: "Did you know? Atatürk and 19",
+  ata19PhotoAlt: "Atatürk (1932)",
   ata19Cap1: "landing in Samsun",
   ata19Cap2: "age in 1919",
   ata19Cap3: "age in 1938",

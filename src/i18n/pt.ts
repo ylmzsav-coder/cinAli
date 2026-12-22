@@ -353,6 +353,7 @@ const pt: Messages = {
   sea74Text: "Foram examinados 74 mares; com valor raiz 7 ou 8: 19 de raiz 7, 15 de raiz 8, total 34 → 3 + 4 = 7. Quando o (7) dá uma cambalhota vira 4; 7 e 4 lado a lado dão de novo 74!",
   sea74Note: "(O número total de todos os mares do mundo é 74: não é um número oficial, mas geral; pode variar conforme a fonte.)",
   ata19Title: "Você sabia? Atatürk e o 19",
+  ata19PhotoAlt: "Atatürk (1932)",
   ata19Cap1: "chegada a Samsun",
   ata19Cap2: "idade em 1919",
   ata19Cap3: "idade em 1938",

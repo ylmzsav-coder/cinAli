@@ -222,6 +222,38 @@ function Four4() {
   );
 }
 
+/** Dalgalanan Türk bayrağı (özgün SVG; ölçüler bayrak kanunundaki oranlara göre): gönder, al bayrak, ay ve yıldız, kumaş kıvrımı. */
+function TurkFlag() {
+  // Yıldızın beş köşesi: merkez (583.3, 400), dış yarıçap 100, bir köşesi aya (sola) bakar
+  const star = Array.from({ length: 10 }, (_, i) => {
+    const a = Math.PI + (i * Math.PI) / 5;
+    const r = i % 2 === 0 ? 100 : 38.2;
+    return `${(583.3 + r * Math.cos(a)).toFixed(1)},${(400 + r * Math.sin(a)).toFixed(1)}`;
+  }).join(" ");
+  return (
+    <svg viewBox="-80 -60 1320 1300" className="ata19-flag" role="img" aria-label="Türk bayrağı">
+      <defs>
+        <linearGradient id="ata19-fold" x1="0" x2="1" y1="0" y2="0">
+          <stop offset="0" stopColor="#000" stopOpacity="0.18" />
+          <stop offset="0.22" stopColor="#fff" stopOpacity="0.16" />
+          <stop offset="0.45" stopColor="#000" stopOpacity="0.16" />
+          <stop offset="0.7" stopColor="#fff" stopOpacity="0.14" />
+          <stop offset="1" stopColor="#000" stopOpacity="0.2" />
+        </linearGradient>
+      </defs>
+      <rect x="-60" y="-40" width="40" height="1260" rx="18" fill="#8d6e63" />
+      <circle cx="-40" cy="-40" r="34" fill="#ffd54f" />
+      <g className="ata19-cloth">
+        <rect x="-20" y="0" width="1200" height="800" fill="#e30a17" />
+        <circle cx="405" cy="400" r="200" fill="#fff" />
+        <circle cx="455" cy="400" r="160" fill="#e30a17" />
+        <polygon points={star} fill="#fff" />
+        <rect x="-20" y="0" width="1200" height="800" fill="url(#ata19-fold)" />
+      </g>
+    </svg>
+  );
+}
+
 /** "Biliyor muydunuz?" kartı: Atatürk ve 19 (19 Mayıs 1919, 38 = 19 × 2, 57 = 19 × 3, 19 yıl, MUSTAFA = 19 hareket). */
 function Ataturk19Card() {
   const tiles: [string, StringKey][] = [
@@ -240,6 +272,11 @@ function Ataturk19Card() {
   return (
     <section className="ev-card sea74-card ata19-card" aria-label={t("ata19Title")}>
       <h3 className="wordnum-h ev-title">🇹🇷 {t("ata19Title")}</h3>
+      {/* Atatürk portresi (1932, kamu malı; public/ataturk/LISANS.txt) ve dalgalanan Türk bayrağı (özgün SVG) */}
+      <div className="ata19-head">
+        <img className="ata19-photo" src={`${import.meta.env.BASE_URL}ataturk/ataturk-1932.jpg`} alt={t("ata19PhotoAlt")} loading="lazy" />
+        <TurkFlag />
+      </div>
       <div className="ev-figs sea74-figs ata19-figs" aria-hidden>
         {tiles.map(([big, cap]) => (
           <span key={cap} className="sea74-tile ata19-tile"><b>{big}</b><small>{t(cap)}</small></span>

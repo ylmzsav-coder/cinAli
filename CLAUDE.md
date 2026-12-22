@@ -15,6 +15,8 @@ Bu dosya her yeni oturumun başında okunur.
 - Telifli görsel kullanılmaz; simgeler özgün SVG olarak çizilir.
   İstisna (kullanıcının onayı, Aralık 2026): Pişti kâğıt yüzleri kamu malı (CC0) klasik destedir —
   Dmitry Fomin, "English pattern playing cards deck", Wikimedia Commons (`public/cards/`, lisans notu `LISANS.txt`).
+  Atatürk portresi (1932, kamu malı; Wikimedia Commons "Ataturk1930s.jpg", `public/ataturk/`, lisans notu `LISANS.txt`;
+  kullanıcının isteği, Aralık 2026) Kök sayfasındaki "Atatürk ve 19" kartında.
   Yalnızca lisansı açıkça CC0 / kamu malı olan görsel bu yolla eklenir.
 - APK'yı kullanıcının kuzeni indirir; sormadan herkese açık sürüm (release) oluşturulmaz.
 - **Word 101 sayı düzeni (19'un katları) korunur:** deste 76 taş (74 harf + 2 joker = 19 × 4), herkese 19 taş

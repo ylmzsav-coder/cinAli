@@ -4061,3 +4061,9 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .ata19-phrases li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 5px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 213, 79, 0.3); }
 .ata19-phrases b { color: #fff; letter-spacing: 0.04em; }
 .ata19-count { flex: none; padding: 1px 10px; border-radius: 999px; background: #ffd54f; color: #3a2a00; font-weight: 900; }
+.ata19-head { width: 100%; display: flex; align-items: center; justify-content: center; gap: 22px; }
+.ata19-photo { height: 120px; width: auto; border-radius: 12px; border: 3px solid #ffd54f; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45); object-fit: cover; }
+.ata19-flag { height: 120px; width: auto; overflow: visible; }
+.ata19-cloth { transform-origin: 0 400px; transform-box: view-box; animation: ata19-wave 3s ease-in-out infinite; }
+@keyframes ata19-wave { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(3deg) scaleX(0.96); } }
+@media (prefers-reduced-motion: reduce) { .ata19-cloth { animation: none; } }

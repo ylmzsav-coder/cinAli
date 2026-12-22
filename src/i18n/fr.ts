@@ -353,6 +353,7 @@ const fr: Messages = {
   sea74Text: "74 mers ont été examinées ; celles de valeur racine 7 ou 8 : 19 de racine 7, 15 de racine 8, total 34 → 3 + 4 = 7. Quand le (7) fait une culbute, il devient 4 ; 7 et 4 côte à côte redonnent 74 !",
   sea74Note: "(Le nombre total de toutes les mers du monde est 74 : ce n'est pas un chiffre officiel mais un chiffre général ; il peut varier selon les sources.)",
   ata19Title: "Le saviez-vous ? Atatürk et le 19",
+  ata19PhotoAlt: "Atatürk (1932)",
   ata19Cap1: "arrivée à Samsun",
   ata19Cap2: "âge en 1919",
   ata19Cap3: "âge en 1938",
