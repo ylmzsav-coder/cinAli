@@ -4067,3 +4067,10 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .ata19-cloth { transform-origin: 0 400px; transform-box: view-box; animation: ata19-wave 3s ease-in-out infinite; }
 @keyframes ata19-wave { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(3deg) scaleX(0.96); } }
 @media (prefers-reduced-motion: reduce) { .ata19-cloth { animation: none; } }
+
+/* 19'un sırları kartı */
+.sec19-list { list-style: none; margin: 4px 0 0; padding: 0; width: 100%; display: flex; flex-direction: column; gap: 5px; }
+.sec19-list li { display: grid; grid-template-columns: 1.8em minmax(7.5em, auto) 1fr; align-items: center; gap: 10px; padding: 6px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 213, 79, 0.3); }
+.sec19-icon { font-size: 1.25rem; text-align: center; color: #ffd54f; }
+.sec19-big { justify-self: start; padding: 2px 10px; border-radius: 8px; background: linear-gradient(#fffdf5, #efe6cc); color: #c62828; font-weight: 900; white-space: nowrap; }
+.sec19-text { line-height: 1.3; }

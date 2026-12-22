@@ -254,6 +254,34 @@ function TurkFlag() {
   );
 }
 
+/** "19'un sırları" kartı: internette doğrulanan 19 bilgileri (Metonik döngü, sihirli altıgen, Go, 1729 …). */
+function Secrets19Card() {
+  const rows: [string, string, StringKey][] = [
+    ["🌙", "19 ≈ 235", "sec19Metonic"],
+    ["⬡", "1…19 → 38", "sec19Hexagon"],
+    ["⚫", "19×19 = 361", "sec19Go"],
+    ["🚕", "19×91 = 1729", "sec19Taxi"],
+    ["➗", "1/19", "sec19Period"],
+    ["🔢", "19", "sec19Waring"],
+    ["🧪", "K = 19", "sec19Potassium"],
+    ["☄️", "76 = 19×4", "sec19Halley"],
+    ["📖", "19:19", "sec19Maryam"],
+    ["✍️", "19", "sec19Besmele"],
+    ["🀄", "76 = 19×4", "sec19Deck"],
+  ];
+  return (
+    <section className="ev-card sea74-card sec19-card" aria-label={t("sec19Title")}>
+      <h3 className="wordnum-h ev-title">🔢 {t("sec19Title")}</h3>
+      <ul className="sec19-list">
+        {rows.map(([icon, big, key]) => (
+          <li key={key}><span className="sec19-icon" aria-hidden>{icon}</span><b className="sec19-big">{big}</b><span className="sec19-text">{t(key)}</span></li>
+        ))}
+      </ul>
+      <p className="ev-note">{t("sec19Note")}</p>
+    </section>
+  );
+}
+
 /** "Biliyor muydunuz?" kartı: Atatürk ve 19 (19 Mayıs 1919, 38 = 19 × 2, 57 = 19 × 3, 19 yıl, MUSTAFA = 19 hareket). */
 function Ataturk19Card() {
   const tiles: [string, StringKey][] = [
@@ -566,6 +594,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           {g.cls === "wordnum-sea-table" && <Sea74Card />}
           {/* Atatürk ve 19: Dağlar tablosunun altında, grupların en sonunda (kullanıcının isteği) */}
           {g.cls === "wordnum-mountain-table" && <Ataturk19Card />}
+          {/* 19'un sırları: Atatürk ve 19 kartının altında (kullanıcının isteği) */}
+          {g.cls === "wordnum-mountain-table" && <Secrets19Card />}
         </div>
       ))}
       {/* Ünlü 7'liler: sayfanın altında, kök 7 ve kök 8 düğmelerinin en üstünde (kullanıcının isteği) */}
