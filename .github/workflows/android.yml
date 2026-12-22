@@ -18,6 +18,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
+          # Gradle bağımlılıkları önbellekte tutulur: Maven sunucusundan her seferinde indirilmez
+          cache: gradle
       - run: npm ci
       # Firebase yapılandırması depo değişkenlerinden (Settings > Secrets and variables > Actions > Variables).
       # Tanımlı değilse uygulama çevrimdışı modda (cihazda) derlenir.
@@ -64,6 +66,22 @@ jobs:
           else
             echo "::warning::Kalıcı imza anahtarı okunamadı; APK rastgele anahtarla imzalanır ve eski sürümün üzerine kurulamaz"
           fi
+      # Maven Central bazen GitHub'a "429 Too Many Requests" döndürüyor (22.12.2026): bağımlılıklar önce
+      # Google'ın Maven Central aynasından alınır, gerekirse asıl sunucuya düşülür
+      - name: Maven aynası
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/mirror.gradle <<'G'
+          def mirror = { RepositoryHandler r ->
+            def m = r.maven { name = "MavenCentralMirror"; url = "https://maven-central.storage-download.googleapis.com/maven2/" }
+            r.remove(m); r.addFirst(m)
+          }
+          settingsEvaluated { s -> s.pluginManagement.repositories.with { mirror(it) } }
+          allprojects { p ->
+            p.buildscript.repositories.with { mirror(it) }
+            p.repositories.with { mirror(it) }
+          }
+          G
       - name: Debug APK derle
         working-directory: android
         run: ./gradlew assembleDebug --no-daemon
