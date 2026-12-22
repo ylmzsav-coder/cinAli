@@ -146,7 +146,7 @@ export async function shareCard(d: CardData, text: string, dialogTitle: string):
  * menü yoksa resim indirilir. Yazı panoya da kopyalanır.
  */
 export async function shareCanvas(canvas: HTMLCanvasElement, name: string, text: string, dialogTitle: string): Promise<"shared" | "saved" | "cancel"> {
-  try { await navigator.clipboard?.writeText(text); } catch { /* pano kullanılamıyor */ }
+  // Yazı panoya kopyalanmaz (kullanıcının isteği, 22.12.2026: telefonun "Kopyalandı" uyarısı çıkmasın); yazı paylaşımla birlikte gider
   try {
     if (Capacitor.isNativePlatform()) {
       const data = canvas.toDataURL("image/png").split(",")[1];

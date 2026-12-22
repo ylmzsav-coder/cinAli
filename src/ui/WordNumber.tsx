@@ -142,7 +142,7 @@ function TableShare({ group, tableRef, name, title, topic }: { group: string; ta
     <div className="ev-share table-share">
       {/* Beğen | Yorum | Paylaş (kullanıcının isteği); bu bölümün beğeni ve yorumları ayrı (topic = grup) */}
       <WordNumSocial topic={topic} onShare={() => void go()} shareBusy={busy} />
-      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
+      {note === "saved" && <p className="muted small" role="status">✅ {t("wordNumCardSaved")}</p>}
     </div>
   );
 }
@@ -190,7 +190,7 @@ function EvCard() {
     {/* Beğen | Yorum | Paylaş (kullanıcının isteği); kartın beğeni ve yorumları ayrı */}
     <div className="ev-share">
       <WordNumSocial topic="ev" onShare={() => void share()} shareBusy={busy} shareIcon={<svg viewBox="0 0 100 120" className="ev-share-house" aria-hidden><rect x="0" y="0" width="100" height="120" rx="14" fill="#fbf6e8" /><g {...g}><line x1="16" y1="54" x2="50" y2="16" stroke="#c62828" /><line x1="84" y1="54" x2="50" y2="16" stroke="#c62828" /><line x1="16" y1="104" x2="84" y2="104" /><line x1="16" y1="104" x2="16" y2="54" /><line x1="50" y1="104" x2="50" y2="85" /><line x1="84" y1="104" x2="84" y2="54" /></g></svg>} />
-      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
+      {note === "saved" && <p className="muted small" role="status">✅ {t("wordNumCardSaved")}</p>}
     </div>
     </>
   );
@@ -405,7 +405,7 @@ function SuCard() {
     </section>
     <div className="ev-share">
       <WordNumSocial topic="su" onShare={() => void share()} shareBusy={busy} shareIcon={<span aria-hidden>💧</span>} />
-      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
+      {note === "saved" && <p className="muted small" role="status">✅ {t("wordNumCardSaved")}</p>}
     </div>
     </>
   );
@@ -472,7 +472,7 @@ function OtoCard() {
     </section>
     <div className="ev-share">
       <WordNumSocial topic="oto" onShare={() => void share()} shareBusy={busy} shareIcon={<span aria-hidden>🚗</span>} />
-      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
+      {note === "saved" && <p className="muted small" role="status">✅ {t("wordNumCardSaved")}</p>}
     </div>
     </>
   );
@@ -499,7 +499,7 @@ function ResultShare({ text, card }: { text: string; card: Omit<CardData, "total
   return (
     <div className="wordnum-result-share">
       <button type="button" className="wordnum-share-btn" onClick={() => void go()}>📤 {t("wordNumShare")}</button>
-      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
+      {note === "saved" && <p className="muted small" role="status">✅ {t("wordNumCardSaved")}</p>}
     </div>
   );
 }
