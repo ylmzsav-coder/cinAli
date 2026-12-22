@@ -4047,7 +4047,8 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .sea74-big .sea74-svg { height: 40px; }
 .sea74-anim { animation: sea74-takla 3.2s ease-in-out infinite; transform-origin: 50% 50%; }
 @keyframes sea74-takla { 0%, 30% { transform: rotate(0); color: #c62828; } 50%, 80% { transform: rotate(180deg); color: #1565c0; } 100% { transform: rotate(360deg); color: #c62828; } }
-.sea74-card.capturing .sea74-anim { animation: none; }
+
 @media (prefers-reduced-motion: reduce) { .sea74-anim { animation: none; } }
 .sea74-big .sea74-four4 { margin-left: 6px; }
 .sea74-sum .sea74-sum7 { height: 30px; margin-left: 3px; }
+.sea74-card { margin-bottom: 14px; }

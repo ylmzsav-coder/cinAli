@@ -223,26 +223,10 @@ function Four4() {
 }
 
 function Sea74Card() {
-  const ref = useRef<HTMLElement>(null);
-  const [note, setNote] = useState<"" | "shared" | "saved">("");
-  const [busy, setBusy] = useState(false);
-  const share = async () => {
-    if (!ref.current || busy) return;
-    setBusy(true);
-    try {
-      const { toCanvas } = await import("html-to-image");
-      // Resimde dönen 7 yerinde dursun
-      ref.current.classList.add("capturing");
-      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true }).finally(() => ref.current?.classList.remove("capturing"));
-      const text = [`🌊 ${t("sea74Title")}`, t("sea74Text"), t("sea74Note"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
-      const r = await shareCanvas(framedCanvas(canvas), "deniz-74.png", text, t("wordNumShare"));
-      if (r !== "cancel") setNote(r);
-    } catch { /* resim çizilemedi */ }
-    setBusy(false);
-  };
+  // Paylaş düğmesi kullanıcının isteğiyle kaldırıldı
   return (
     <>
-    <section ref={ref} className="ev-card sea74-card" aria-label={t("sea74Title")}>
+    <section className="ev-card sea74-card" aria-label={t("sea74Title")}>
       <h3 className="wordnum-h ev-title">🌊 {t("sea74Title")}</h3>
       <div className="ev-figs sea74-figs" aria-hidden>
         <span className="sea74-tile">34</span>
@@ -262,10 +246,6 @@ function Sea74Card() {
       </div>
       <p className="ev-note">{t("sea74Note")}</p>
     </section>
-    <div className="ev-share">
-      <button type="button" className="ev-share-btn" disabled={busy} onClick={() => void share()}>📤 {t("wordNumShare")} 🌊</button>
-      {note && <p className="muted small" role="status">✅ {t(note === "saved" ? "wordNumCardSaved" : "wordNumTextCopied")}</p>}
-    </div>
     </>
   );
 }
