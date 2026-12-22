@@ -247,7 +247,7 @@ function Sea74Card() {
       <div className="ev-figs sea74-figs" aria-hidden>
         <span className="sea74-tile">34</span>
         <span className="ev-arrow">→</span>
-        <span className="sea74-tile sea74-sum">3+4=<b>7</b></span>
+        <span className="sea74-tile sea74-sum">3+4=<Seven7 className="sea74-sum7" /></span>
         <span className="ev-arrow">→</span>
         {/* Ortası çizgili 7 (öğretmenin çizimi) takla atar (180° döner) ve 4 olur (kullanıcının isteği) */}
         <span className="sea74-tile sea74-svgtile"><Seven7 className="sea74-anim" /></span>
