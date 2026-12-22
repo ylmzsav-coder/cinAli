@@ -319,7 +319,7 @@ const de: Messages = {
   refBonusTitle: "Einladungsgeschenk!",
   refBonusText: "Ein Freund hat dich zu Word Uzay Okey eingeladen. {n} Geschenk-Chips sind in deiner Spardose.",
   strokeHowTitle: "Wie wird gezählt? Beispiel: ET",
-  strokeHowText: "Jede Linie oder Kurve, die du ohne Absetzen ziehst, zählt als 1 Strich. Linien zählen einzeln, auch wo sie sich berühren.",
+  strokeHowText: "Das E hat 4 Striche.\nDas T hat 2 Striche.\nDie Buchstaben ET ergeben zusammen 6.",
   strokeApart: "Stück für Stück",
   strokeJoined: "Zusammengesetzt",
   strokeAlphabet: "Striche aller Buchstaben",

@@ -319,7 +319,7 @@ const es: Messages = {
   refBonusTitle: "¡Regalo de invitación!",
   refBonusText: "Un amigo te invitó a Word Uzay Okey. Se añadieron {n} fichas de regalo a tu hucha.",
   strokeHowTitle: "¿Cómo se cuenta? Ejemplo: ET",
-  strokeHowText: "Cada línea o curva que trazas sin levantar el lápiz cuenta como 1 trazo. Las líneas se cuentan por separado aunque se toquen.",
+  strokeHowText: "La letra E tiene 4 trazos.\nLa letra T tiene 2 trazos.\nLas letras ET suman 6.",
   strokeApart: "Pieza a pieza",
   strokeJoined: "Unidas",
   strokeAlphabet: "Trazos de cada letra",

@@ -319,7 +319,7 @@ const fr: Messages = {
   refBonusTitle: "Cadeau d'invitation !",
   refBonusText: "Un ami t'a invité à Word Uzay Okey. {n} jetons offerts ont été ajoutés à ta tirelire.",
   strokeHowTitle: "Comment compter ? Exemple : ET",
-  strokeHowText: "Chaque trait ou courbe tracé sans lever le stylo compte pour 1. Les traits comptent séparément, même là où ils se touchent.",
+  strokeHowText: "La lettre E se trace en 4 traits.\nLa lettre T se trace en 2 traits.\nLes lettres ET font 6 au total.",
   strokeApart: "Trait par trait",
   strokeJoined: "Assemblé",
   strokeAlphabet: "Traits de chaque lettre",
