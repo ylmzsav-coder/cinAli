@@ -376,7 +376,6 @@ const fr: Messages = {
   sec19Halley: "La comète de Halley revient environ tous les 76 ans (19 × 4).",
   sec19Maryam: "Le verset annonçant la naissance de Jésus : sourate Maryam (19e sourate), verset 19.",
   sec19Besmele: "La Basmala compte 19 lettres arabes.",
-  sec19Deck: "Le jeu Word 101 compte 76 tuiles (19 × 4) ; 19 tuiles chacun, 38 restent dans la pioche.",
   sec19Note: "(Les faits mathématiques et astronomiques sont prouvés ; certaines autres correspondances sont des coïncidences ou des choix délibérés.)",
   wordNumCountWords: "{n} mots",
   wordNumAll8Title: "Tous les mots de valeur racine 8",

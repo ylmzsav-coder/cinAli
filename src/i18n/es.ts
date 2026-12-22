@@ -376,7 +376,6 @@ const es: Messages = {
   sec19Halley: "El cometa Halley vuelve aproximadamente cada 76 años (19 × 4).",
   sec19Maryam: "El versículo que anuncia el nacimiento de Jesús: sura Maryam (sura 19), versículo 19.",
   sec19Besmele: "La Basmala tiene 19 letras árabes.",
-  sec19Deck: "El mazo de Word 101 tiene 76 fichas (19 × 4); 19 fichas a cada uno, 38 quedan en el mazo.",
   sec19Note: "(Los datos matemáticos y astronómicos están demostrados; algunas otras coincidencias son casualidad o elecciones deliberadas.)",
   wordNumCountWords: "{n} palabras",
   wordNumAll8Title: "Todas las palabras con valor raíz 8",

@@ -376,7 +376,6 @@ const de: Messages = {
   sec19Halley: "Der Halleysche Komet kehrt etwa alle 76 Jahre wieder (19 × 4).",
   sec19Maryam: "Der Vers, der die Geburt Jesu ankündigt: Sure Maryam (19. Sure), Vers 19.",
   sec19Besmele: "Die Basmala hat 19 arabische Buchstaben.",
-  sec19Deck: "Das Word-101-Deck hat 76 Steine (19 × 4); je 19 Steine, 38 bleiben im Stapel.",
   sec19Note: "(Die mathematischen und astronomischen Fakten sind bewiesen; manche anderen Treffer sind Zufall oder bewusste Wahl.)",
   wordNumCountWords: "{n} Wörter",
   wordNumAll8Title: "Alle Wörter mit Wurzelwert 8",

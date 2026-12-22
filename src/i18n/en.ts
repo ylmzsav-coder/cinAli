@@ -376,7 +376,6 @@ const en: Messages = {
   sec19Halley: "Halley's Comet returns about every 76 years (19 × 4).",
   sec19Maryam: "The verse announcing the birth of Jesus: Surah Maryam (the 19th surah), verse 19.",
   sec19Besmele: "The Basmala has 19 Arabic letters.",
-  sec19Deck: "The Word 101 deck has 76 tiles (19 × 4); 19 tiles each, 38 left in the deck.",
   sec19Note: "(The mathematical and astronomical facts are proven; some of the other matches are coincidences or deliberate choices.)",
   wordNumCountWords: "{n} words",
   wordNumAll8Title: "All words with root value 8",

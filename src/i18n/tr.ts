@@ -377,7 +377,6 @@ const tr = {
   sec19Halley: "Halley kuyruklu yıldızı ortalama 76 yılda bir görünür (19 × 4).",
   sec19Maryam: "İsa'nın doğumunun müjdelendiği ayet: Meryem suresi (19. sure), 19. ayet.",
   sec19Besmele: "Besmele Arapça 19 harftir.",
-  sec19Deck: "Word 101 destesi 76 taş (19 × 4); herkese 19 taş, destede 38 taş kalır.",
   sec19Note: "(Matematik ve astronomi bilgileri kanıtlanmıştır; diğer eşleşmelerin bir kısmı rastlantı ya da bilinçli seçimdir.)",
   wordNumCountWords: "{n} kelime",
   wordNumAll8Title: "Kök değeri 8 olan bütün kelimeler",

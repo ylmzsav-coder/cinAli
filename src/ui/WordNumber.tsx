@@ -267,7 +267,6 @@ function Secrets19Card() {
     ["☄️", "76 = 19×4", "sec19Halley"],
     ["📖", "19:19", "sec19Maryam"],
     ["✍️", "19", "sec19Besmele"],
-    ["🀄", "76 = 19×4", "sec19Deck"],
   ];
   return (
     <section className="ev-card sea74-card sec19-card" aria-label={t("sec19Title")}>
