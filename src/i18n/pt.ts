@@ -5,7 +5,7 @@ const pt: Messages = {
   loadingDict: "Carregando dicionário…",
   dictError: "Não foi possível carregar o dicionário. Verifique sua conexão e recarregue a página.",
   defaultName: "Você",
-  botNames: ["Ana", "Pedro", "Júlia", "Beatriz", "Lucas", "Mariana", "Carla", "Tiago", "Sofia"],
+  botNames: ["Maria", "João", "Ana", "Pedro", "Beatriz", "Tiago", "Inês", "Rodrigo", "Mariana", "Francisco", "Leonor", "Martim", "Matilde", "Duarte", "Carolina", "Afonso", "Sofia", "Gonçalo", "Laura", "Diogo", "Clara", "Rafael", "Lara", "Tomás", "Alice", "Gabriel", "Joana", "Miguel", "Rita", "Lucas", "Catarina", "Santiago", "Eva", "Guilherme", "Marta", "Bernardo", "Luísa", "Vasco", "Bianca", "Henrique", "Helena", "Rui", "Teresa", "Nuno", "Isabel", "Bruno", "Camila", "Hugo", "Sara", "Paulo", "Vitória", "Filipe", "Leticia", "Ricardo", "Larissa", "André", "Raquel", "Fernando", "Júlia", "Caio"],
   back: "‹ Voltar",
   language: "Idioma",
   wordLanguage: "Idioma das palavras",

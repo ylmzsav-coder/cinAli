@@ -5,7 +5,7 @@ const de: Messages = {
   loadingDict: "Wörterbuch wird geladen…",
   dictError: "Das Wörterbuch konnte nicht geladen werden. Prüfe deine Internetverbindung und lade die Seite neu.",
   defaultName: "Du",
-  botNames: ["Anna", "Lukas", "Mia", "Lena", "Felix", "Emma", "Laura", "Jonas", "Lea"],
+  botNames: ["Lena", "Jonas", "Mia", "Leon", "Emma", "Paul", "Hannah", "Felix", "Sophie", "Lukas", "Anna", "Finn", "Marie", "Elias", "Lea", "Ben", "Laura", "Noah", "Julia", "Luis", "Lina", "Max", "Clara", "Moritz", "Sarah", "Tim", "Johanna", "Jan", "Emilia", "Niklas", "Charlotte", "Tom", "Ida", "Erik", "Greta", "Jakob", "Frieda", "Philipp", "Nina", "Simon", "Ella", "Fabian", "Lisa", "David", "Leonie", "Julian", "Amelie", "Florian", "Theresa", "Tobias", "Katharina", "Matthias", "Helena", "Sebastian", "Paula", "Stefan", "Carla", "Markus", "Mila", "Anton"],
   back: "‹ Zurück",
   language: "Sprache",
   wordLanguage: "Wortsprache",
