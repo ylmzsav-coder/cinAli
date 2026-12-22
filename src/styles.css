@@ -4052,3 +4052,8 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .sea74-big .sea74-four4 { margin-left: 6px; }
 .sea74-sum .sea74-sum7 { height: 30px; margin-left: 3px; }
 .sea74-card { margin-bottom: 14px; }
+
+/* Atatürk ve 19 kartı */
+.ata19-tile { flex-direction: column; height: auto; min-height: 52px; padding: 4px 10px; gap: 2px; }
+.ata19-tile b { font-size: 1.15rem; color: #c62828; white-space: nowrap; }
+.ata19-tile small { font-size: 0.68rem; font-weight: 700; color: #555; white-space: nowrap; }

@@ -222,6 +222,31 @@ function Four4() {
   );
 }
 
+/** "Biliyor muydunuz?" kartı: Atatürk ve 19 (19 Mayıs 1919, 38 = 19 × 2, 57 = 19 × 3, 19 yıl, MUSTAFA = 19 hareket). */
+function Ataturk19Card() {
+  const tiles: [string, StringKey][] = [
+    ["19.05.1919", "ata19Cap1"],
+    ["38 = 19×2", "ata19Cap2"],
+    ["57 = 19×3", "ata19Cap3"],
+    ["1919 → 1938", "ata19Cap4"],
+    [`MUSTAFA = ${wordNumber("MUSTAFA").total}`, "ata19Cap5"],
+  ];
+  return (
+    <section className="ev-card sea74-card ata19-card" aria-label={t("ata19Title")}>
+      <h3 className="wordnum-h ev-title">🇹🇷 {t("ata19Title")}</h3>
+      <div className="ev-figs sea74-figs ata19-figs" aria-hidden>
+        {tiles.map(([big, cap]) => (
+          <span key={cap} className="sea74-tile ata19-tile"><b>{big}</b><small>{t(cap)}</small></span>
+        ))}
+      </div>
+      <div className="ev-text">
+        <p>{t("ata19Text")}</p>
+      </div>
+      <p className="ev-note">{t("ata19Note")}</p>
+    </section>
+  );
+}
+
 function Sea74Card() {
   // Paylaş düğmesi kullanıcının isteğiyle kaldırıldı
   return (
@@ -491,6 +516,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           </table>
           {g.note && <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>}
           {g.cls === "wordnum-sea-table" && <Sea74Card />}
+          {/* Atatürk ve 19: Dağlar tablosunun altında, grupların en sonunda (kullanıcının isteği) */}
+          {g.cls === "wordnum-mountain-table" && <Ataturk19Card />}
         </div>
       ))}
       {/* Ünlü 7'liler: sayfanın altında, kök 7 ve kök 8 düğmelerinin en üstünde (kullanıcının isteği) */}
