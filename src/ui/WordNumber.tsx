@@ -633,7 +633,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
               <Breakdown word={word} share />
             </div>
           )}
-          <p className="muted small wordnum-note">{t("wordNumNote")}</p>
+          {/* "Büyük harfle yazılış sayılır…" açıklaması kaldırıldı: ET örneğinde açıklama var (kullanıcının isteği) */}
           {/* Nasıl sayılır? Örnek: ET — çizgi sayısal hesabı kartının içinde, tek kart (kullanıcının isteği) */}
           <div className="stroke-demo-top stroke-demo-in"><StrokeDemo compact /></div>
           </section>
