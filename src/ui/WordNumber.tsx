@@ -443,12 +443,9 @@ function OtoCard() {
         {/* 3) Tekerlekler ve dingil: yatay çizgi tekerleklerin ortasından geçer, dikey çizgi uzar */}
         <svg viewBox="0 0 160 110" className="ev-fig oto-big"><g {...g}><circle cx="30" cy="62" r="22" /><circle cx="30" cy="62" r="5" fill="#222" /><circle cx="130" cy="62" r="22" /><circle cx="130" cy="62" r="5" fill="#222" /><line x1="30" y1="62" x2="130" y2="62" stroke="#c62828" /><line x1="80" y1="10" x2="80" y2="100" stroke="#c62828" /></g></svg>
         <span className="ev-arrow">→</span>
-        {/* 4) At arabası arkadan: iki tekerlek (O), aradaki dingil (T); özgün çizim, at yok (kullanıcının isteği) */}
+        {/* 4) At arabası arkadan: iki tekerlek (O), dingil ve şase T gibi (kasa yok; kullanıcının isteği) */}
         <svg viewBox="0 0 160 120" className="ev-fig oto-big oto-cart">
-          <path d="M28 18 L132 18 L124 62 L36 62 Z" fill="#a1887f" stroke="#5d4037" strokeWidth="4" strokeLinejoin="round" />
-          <g stroke="#6d4c41" strokeWidth="2.5"><line x1="31" y1="33" x2="129" y2="33" /><line x1="33" y1="48" x2="127" y2="48" /></g>
-          <line x1="58" y1="62" x2="58" y2="80" stroke="#5d4037" strokeWidth="5" />
-          <line x1="102" y1="62" x2="102" y2="80" stroke="#5d4037" strokeWidth="5" />
+          <line x1="80" y1="22" x2="80" y2="112" stroke="#c62828" strokeWidth="7" strokeLinecap="round" />
           <line x1="24" y1="80" x2="136" y2="80" stroke="#c62828" strokeWidth="7" strokeLinecap="round" />
           <rect x="8" y="42" width="18" height="76" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
           <rect x="134" y="42" width="18" height="76" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
