@@ -4100,3 +4100,10 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .stroke-demo-top.stroke-demo-in > .stroke-demo { grid-template-columns: 1fr auto; grid-template-areas: "title title" "rule rows" "sum sum"; }
 .stroke-demo-top.stroke-demo-in > .stroke-demo > .stroke-rows { margin-top: 0; align-self: center; }
 .wordnum-page > .stroke-extras { margin-top: 18px; } /* çizgi sayısal hesabı kartıyla arasında boşluk (kullanıcının isteği) */
+/* Çizgi çalışması başlığı solda, "Bütün harflerin hareket sayısı" sağda; açılınca liste tam genişlikte */
+.stroke-extras-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 16px; }
+.stroke-extras-head > .wordnum-h { margin-bottom: 4px; }
+.stroke-extras-head > .stroke-more-side { margin-left: auto; }
+.stroke-extras-head > .stroke-more-side[open] { flex-basis: 100%; margin-left: 0; }
+.stroke-extras-head > .stroke-more-side > summary { margin-top: 0; text-align: right; }
+.stroke-extras-head > .stroke-more-side[open] > summary { text-align: left; }

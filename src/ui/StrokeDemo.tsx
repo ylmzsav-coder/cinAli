@@ -188,10 +188,38 @@ function UStudy() {
   );
 }
 
+/** Bütün harflerin hareket sayısı (açılır liste): Çizgi çalışması başlığının sağında (kullanıcının isteği). */
+function StrokeAlphabet() {
+  const groups = new Map<number, string[]>();
+  for (const [l, n] of Object.entries(STROKES)) {
+    if ("QWX".includes(l)) continue; // Türk alfabesinde yok
+    groups.set(n, [...(groups.get(n) ?? []), l]);
+  }
+  const order = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ";
+  return (
+    <details className="stroke-more stroke-more-side">
+      <summary>{t("strokeAlphabet")}</summary>
+      <div className="stroke-table">
+        <div className="stroke-groups">
+          {[...groups.keys()].sort((a, b) => a - b).map((n) => (
+            <div key={n} className="stroke-group">
+              <b>{n}</b>
+              <span>{groups.get(n)!.sort((a, b) => order.indexOf(a) - order.indexOf(b)).join("  ")}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </details>
+  );
+}
+
 export function StrokeExtras() {
   return (
     <section className="stroke-demo stroke-extras" aria-label={t("strokeExtrasTitle")}>
-      <h3 className="wordnum-h">✏️ {t("strokeExtrasTitle")}</h3>
+      <div className="stroke-extras-head">
+        <h3 className="wordnum-h">✏️ {t("strokeExtrasTitle")}</h3>
+        <StrokeAlphabet />
+      </div>
       <div className="stroke-extras-grid">
         <div className="stroke-g">
           <h4>✏️ {t("strokeGShort")}</h4>
