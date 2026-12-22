@@ -316,12 +316,15 @@ function Breakdown({ word, share = false }: { word: string; share?: boolean }) {
 
 const STEP = 600;
 /** Uzay ve ışığın altındaki gruplar (sırası sabit: enerji, denizler, okyanuslar; deniz, balık, kanatlı, kara, ülke ve İstanbul mahalleleri listeleri kullanıcı isteğiyle kaldırıldı). Yeni grup buraya eklenir. */
+/** Kelimeleri kalem hareketi toplamına göre sıralar (eşitlerde ilk sıra korunur). */
+const byTotal = (words: string[]) => [...words].sort((a, b) => wordNumber(a).total - wordNumber(b).total);
 const EXTRA_GROUPS = [
   { cls: "wordnum-energy", noteCls: "wordnum-energy-note", icon: "⚡", title: "wordNumGroupEnergy", words: ENERGY_WORDS, note: "wordNumEnergyNote" },
   // Denizler: yalın adı ("Denizi" olmadan) tam 16 (kök 7) ve tam 17 (kök 8) olanlar; okyanusların hemen üstünde; okyanuslar en altta (kullanıcının isteği)
   { cls: "wordnum-sea-table", noteCls: "", icon: "⛵", title: "wordNumSeaTitle", words: [...SEA16_WORDS, ...SEA17_WORDS, ...SEAFULL7_WORDS, ...SEAFULL8_WORDS], note: "wordNumSeaNote",
     // Yalın adlar ve "… Denizi" adları tek listede: yediler ve sekizler (kullanıcının isteği)
-    parts: [{ icon: "7️⃣", label: "wordNumSea16", words: [...SEA16_WORDS, ...SEAFULL7_WORDS] }, { icon: "8️⃣", label: "wordNumSea17", words: [...SEA17_WORDS, ...SEAFULL8_WORDS] }] },
+    // Toplama göre küçükten büyüğe (8, 17, 26, 35…): aynı toplamlar alt alta (kullanıcının isteği)
+    parts: [{ icon: "7️⃣", label: "wordNumSea16", words: byTotal([...SEA16_WORDS, ...SEAFULL7_WORDS]) }, { icon: "8️⃣", label: "wordNumSea17", words: byTotal([...SEA17_WORDS, ...SEAFULL8_WORDS]) }] },
   // Okyanuslar: iki 16'lı (kök 7), iki 17'li (kök 8); sayı az olduğu için tek tabloda, grupların en altında
   { cls: "wordnum-ocean-table", noteCls: "", icon: "🌊", title: "wordNumOceanTitle", words: [...OCEAN16_WORDS, ...OCEAN17_WORDS], note: "",
     parts: [{ icon: "7️⃣", label: "wordNumOcean16", words: OCEAN16_WORDS }, { icon: "8️⃣", label: "wordNumOcean17", words: OCEAN17_WORDS }] },
