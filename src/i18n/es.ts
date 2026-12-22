@@ -319,7 +319,7 @@ const es: Messages = {
   refBonusTitle: "¡Regalo de invitación!",
   refBonusText: "Un amigo te invitó a Word Uzay Okey. Se añadieron {n} fichas de regalo a tu hucha.",
   strokeHowTitle: "¿Cómo se cuenta? Ejemplo: ET",
-  strokeHowText: "La letra E tiene 4 trazos.\nLa letra T tiene 2 trazos.\nLas letras ET suman 6.",
+  strokeHowText: "La letra E tiene 4 trazos.\nLa letra T tiene 2 trazos.\nTotal 6",
   strokeApart: "Pieza a pieza",
   strokeJoined: "Unidas",
   strokeAlphabet: "Trazos de cada letra",

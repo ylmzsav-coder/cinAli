@@ -320,7 +320,7 @@ const tr = {
   refBonusTitle: "Davet hediyesi!",
   refBonusText: "Bir arkadaşın seni Word Uzay Okey'e davet etti. {n} çip hediye kumbarana eklendi.",
   strokeHowTitle: "Nasıl sayılır? Örnek: ET",
-  strokeHowText: "E harfi 4 hareketli bir harftir.\nT harfi 2 hareketli bir harftir.\nET harflerinin kök sayısı toplamı 6'dır.",
+  strokeHowText: "E harfi 4 hareketli bir harftir.\nT harfi 2 hareketli bir harftir.\nToplam 6",
   strokeApart: "Parça parça",
   strokeJoined: "Birleşince",
   strokeAlphabet: "Bütün harflerin hareket sayısı",

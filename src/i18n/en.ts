@@ -319,7 +319,7 @@ const en: Messages = {
   refBonusTitle: "Invite gift!",
   refBonusText: "A friend invited you to Word Uzay Okey. {n} gift chips were added to your piggy bank.",
   strokeHowTitle: "How to count? Example: ET",
-  strokeHowText: "The letter E is written with 4 strokes.\nThe letter T is written with 2 strokes.\nThe letters ET add up to 6.",
+  strokeHowText: "The letter E is written with 4 strokes.\nThe letter T is written with 2 strokes.\nTotal 6",
   strokeApart: "Piece by piece",
   strokeJoined: "Joined",
   strokeAlphabet: "Strokes of every letter",
