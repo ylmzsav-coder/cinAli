@@ -198,6 +198,18 @@ function EvCard() {
 }
 
 /** "Biliyor muydunuz?" kartı (EV kartı gibi): 34 deniz → 3 + 4 = 7 → 7 takla atar, 4 olur → 7 ile 4 yan yana: 74 (taranan deniz sayısı). Denizler tablosunun altında (kullanıcının isteği). */
+function Seven7({ flip = false, className = "" }: { flip?: boolean; className?: string }) {
+  // Üst çizgi, çapraz ve ortadaki kısa çizgi; ters çevrilince (180°) el yazısı 4 olur
+  return (
+    <svg viewBox="0 0 60 80" className={`sea74-svg ${flip ? "sea74-four-svg" : "sea74-seven-svg"} ${className}`} aria-hidden>
+      <g transform={flip ? "rotate(180 30 40)" : undefined} fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor">
+        <path d="M10 11 L50 11 L18 71" />
+        <line x1="22" y1="37" x2="45" y2="46" />
+      </g>
+    </svg>
+  );
+}
+
 function Sea74Card() {
   const ref = useRef<HTMLElement>(null);
   const [note, setNote] = useState<"" | "shared" | "saved">("");
@@ -207,7 +219,9 @@ function Sea74Card() {
     setBusy(true);
     try {
       const { toCanvas } = await import("html-to-image");
-      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true });
+      // Resimde dönen 7 yerinde dursun
+      ref.current.classList.add("capturing");
+      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true }).finally(() => ref.current?.classList.remove("capturing"));
       const text = [`🌊 ${t("sea74Title")}`, t("sea74Text"), t("sea74Note"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
       const r = await shareCanvas(framedCanvas(canvas), "deniz-74.png", text, t("wordNumShare"));
       if (r !== "cancel") setNote(r);
@@ -223,11 +237,10 @@ function Sea74Card() {
         <span className="ev-arrow">→</span>
         <span className="sea74-tile sea74-sum">3+4=<b>7</b></span>
         <span className="ev-arrow">→</span>
-        <span className="sea74-tile sea74-seven">7</span>
-        <span className="ev-arrow sea74-flip">↻</span>
-        <span className="sea74-tile sea74-four">4</span>
+        {/* Ortası çizgili 7 (öğretmenin çizimi) takla atar (180° döner) ve 4 olur (kullanıcının isteği) */}
+        <span className="sea74-tile sea74-svgtile"><Seven7 className="sea74-anim" /></span>
         <span className="ev-arrow">→</span>
-        <span className="sea74-tile sea74-big"><b className="sea74-seven">7</b><b className="sea74-four">4</b></span>
+        <span className="sea74-tile sea74-big sea74-svgtile"><Seven7 /><Seven7 flip /></span>
       </div>
       <div className="ev-text">
         <p>{t("sea74Text")}</p>

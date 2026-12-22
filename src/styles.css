@@ -4040,3 +4040,12 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .sea74-flip { font-size: 1.6rem; display: inline-block; animation: sea74-spin 2.4s ease-in-out infinite; }
 @keyframes sea74-spin { 0%, 55% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .sea74-flip { animation: none; } }
+.sea74-svgtile { padding: 4px 8px; }
+.sea74-svg { height: 36px; width: auto; display: block; }
+.sea74-seven-svg { color: #c62828; }
+.sea74-four-svg { color: #1565c0; }
+.sea74-big .sea74-svg { height: 40px; }
+.sea74-anim { animation: sea74-takla 3.2s ease-in-out infinite; transform-origin: 50% 50%; }
+@keyframes sea74-takla { 0%, 30% { transform: rotate(0); color: #c62828; } 50%, 80% { transform: rotate(180deg); color: #1565c0; } 100% { transform: rotate(360deg); color: #c62828; } }
+.sea74-card.capturing .sea74-anim { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sea74-anim { animation: none; } }
