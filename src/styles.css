@@ -4089,3 +4089,8 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .su-card .su-big { height: 92px; }
 .oto-card .oto-cart { height: 66px; }
 .oto-card .oto-car4 { height: 76px; }
+
+/* ET örneği çizgi sayısal hesabı kartının içinde: ayrı kart çerçevesi yok, kesikli çizgiyle ayrılır */
+.stroke-demo-in > .stroke-demo { margin: 12px 0 0; padding: 10px 0 0; border: none; border-top: 1px dashed rgba(255, 213, 79, 0.45); border-radius: 0; background: none; box-shadow: none; }
+.stroke-demo-top.stroke-demo-in > .stroke-demo { grid-template-columns: 1fr; grid-template-areas: "title" "rule" "sum" "rows" "more"; }
+.stroke-demo-top.stroke-demo-in > .stroke-demo > .stroke-rows { justify-content: flex-start; margin-top: 6px; }

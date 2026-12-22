@@ -634,6 +634,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             </div>
           )}
           <p className="muted small wordnum-note">{t("wordNumNote")}</p>
+          {/* Nasıl sayılır? Örnek: ET — çizgi sayısal hesabı kartının içinde, tek kart (kullanıcının isteği) */}
+          <div className="stroke-demo-top stroke-demo-in"><StrokeDemo compact /></div>
           </section>
         </div>
         <figure className="wordnum-author">
@@ -659,8 +661,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       </header>
       {/* Harf sayısal hesabı: kader sayısı kutusunun hemen altında; sağda profil resmiyle aynı hizaya kadar uzanır */}
       <AlphaCalc />
-      {/* Nasıl sayılır: en üstte ve küçük — sayfaya giren hesabın harf sırası değil, kalem hareketi olduğunu hemen görsün */}
-      <div className="stroke-demo-top"><StrokeDemo compact /></div>
       {/* Çizgi çalışması: G, P, B — ET örneğinin hemen altında, açık */}
       <StrokeExtras />
       <EvCard />
