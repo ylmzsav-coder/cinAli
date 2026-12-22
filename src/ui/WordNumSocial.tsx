@@ -9,16 +9,21 @@ interface Feed { likes: number; comments: number; liked: boolean; admin: boolean
 export const WORDNUM_COMMENT_MAX = 1000; // kullanıcının isteği: 200 → 1.000
 const LIKE_KEY = "wordokey.wordnumLiked";
 
-export function WordNumSocial() {
+/**
+ * topic: "" = sayfa; "ev" / "oto" = kartın kendi beğeni ve yorumları. onShare verilirse üçüncü düğme Paylaş
+ * (Beğen | Yorum | Paylaş; kullanıcının isteği).
+ */
+export function WordNumSocial({ topic = "", onShare, shareBusy, shareIcon }: { topic?: string; onShare?: () => void; shareBusy?: boolean; shareIcon?: React.ReactNode } = {}) {
+  const likeKey = LIKE_KEY + (topic ? "." + topic : "");
   const [feed, setFeed] = useState<Feed | null>(null);
   // Çevrimdışı (sunucu yokken): beğeni yalnızca bu cihazda işaretlenir
-  const [localLiked, setLocalLiked] = useState(() => { try { return localStorage.getItem(LIKE_KEY) === "1"; } catch { return false; } });
+  const [localLiked, setLocalLiked] = useState(() => { try { return localStorage.getItem(likeKey) === "1"; } catch { return false; } });
   const [open, setOpen] = useState(false);
   const [text, setText] = useState("");
   const [msg, setMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  const load = () => call<Feed>("wordNumFeed", {}).then(setFeed).catch(() => {});
+  const load = () => call<Feed>("wordNumFeed", { topic }).then(setFeed).catch(() => {});
   useEffect(() => { if (CLOUD) void load(); }, []);
 
   const liked = CLOUD ? !!feed?.liked : localLiked;
@@ -26,11 +31,11 @@ export function WordNumSocial() {
     if (!CLOUD) {
       const v = !localLiked;
       setLocalLiked(v);
-      try { localStorage.setItem(LIKE_KEY, v ? "1" : "0"); } catch { /* yok */ }
+      try { localStorage.setItem(likeKey, v ? "1" : "0"); } catch { /* yok */ }
       return;
     }
     try {
-      const r = await call<{ likes: number; liked: boolean }>("wordNumLike", { on: !liked });
+      const r = await call<{ likes: number; liked: boolean }>("wordNumLike", { on: !liked, topic });
       setFeed((f) => (f ? { ...f, likes: r.likes, liked: r.liked } : f));
     } catch (e) { setMsg(errorText(e)); }
   };
@@ -39,17 +44,17 @@ export function WordNumSocial() {
     if (!v || busy) return;
     setBusy(true); setMsg(null);
     try {
-      await call("wordNumComment", { text: v, uiLang: uiLang() });
+      await call("wordNumComment", { text: v, uiLang: uiLang(), topic });
       setText("");
       await load();
     } catch (e) { setMsg(errorText(e)); }
     setBusy(false);
   };
   const report = async (id: string) => {
-    try { await call("wordNumReport", { id }); setMsg(t("wordNumReported")); await load(); } catch (e) { setMsg(errorText(e)); }
+    try { await call("wordNumReport", { id, topic }); setMsg(t("wordNumReported")); await load(); } catch (e) { setMsg(errorText(e)); }
   };
   const remove = async (id: string) => {
-    try { await call("wordNumDelete", { id }); await load(); } catch (e) { setMsg(errorText(e)); }
+    try { await call("wordNumDelete", { id, topic }); await load(); } catch (e) { setMsg(errorText(e)); }
   };
 
   // Beğeni sayısı (Ana akıştaki gibi "Beğen · 1"); çevrimdışı yalnızca bu cihazın beğenisi sayılır
@@ -58,13 +63,14 @@ export function WordNumSocial() {
   const comments = CLOUD ? feed?.comments ?? 0 : 0;
   return (
     <>
-      <div className="wordnum-social" role="group">
+      <div className={`wordnum-social${onShare ? " wordnum-social-3" : ""}`} role="group">
         <button type="button" className={`wordnum-like-btn${liked ? " on" : ""}`} aria-pressed={liked} onClick={() => void like()}>
           {liked ? "❤️" : "🤍"} {liked ? t("wordNumLiked") : t("wordNumLike")}{likes > 0 && <span className="wordnum-like-count"> · {formatNumber(likes)}</span>}
         </button>
         <button type="button" className={`wordnum-comment-btn${open ? " on" : ""}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
           💬 {t("wordNumComment")}<span className="wordnum-like-count"> · {formatNumber(comments)}</span>
         </button>
+        {onShare && <button type="button" className="wordnum-share-btn" disabled={shareBusy} onClick={onShare}>📤 {t("wordNumShare")}{shareIcon}</button>}
       </div>
       {msg && !open && <p className="muted small wordnum-social-msg" role="status">{msg}</p>}
       {open && (

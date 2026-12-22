@@ -7,6 +7,7 @@
  *    Hız sınırı: en az 30 sn arayla, günde en fazla 5 yorum. Sohbet yasağı olan yazamaz.
  *  - Şikâyet: 3 farklı oyuncu şikâyet edince yorum gizlenir ve denetime düşer.
  *  - Yönetici yorumu silebilir (gizler).
+ *  - topic: "ev" / "oto" kartlarının beğeni ve yorumları ayrı tutulur (wordnumComments_ev, meta/wordnum_ev …).
  * İstemci koleksiyonları doğrudan okuyamaz; her şey bu fonksiyonlardan geçer.
  */
 import { FieldValue, Timestamp } from "firebase-admin/firestore";
@@ -25,8 +26,16 @@ const LIST_SIZE = 50;
 const REPORTS_TO_HIDE = 3;
 const DAY = 24 * 60 * 60_000;
 
-const metaRef = () => db.collection("meta").doc("wordnum");
-const comments = () => db.collection("wordnumComments");
+/** Konu: "" = sayfanın kendisi; "ev", "oto" = Biliyor muydunuz? kartları (her kartın beğeni ve yorumları ayrı). */
+export const WORDNUM_TOPICS = ["", "ev", "oto"] as const;
+function topicOf(data: unknown): string {
+  const v = String((data as { topic?: unknown } | undefined)?.topic ?? "");
+  if (!(WORDNUM_TOPICS as readonly string[]).includes(v)) fail("badRequest", {}, "invalid-argument");
+  return v ? "_" + v : "";
+}
+const metaRef = (k: string) => db.collection("meta").doc("wordnum" + k);
+const comments = (k: string) => db.collection("wordnumComments" + k);
+const likeRefOf = (uid: string, k: string) => db.collection("wordnumLikes").doc(uid + k);
 
 async function userOf(uid: string) {
   const u = (await db.collection("users").doc(uid).get()).data() ?? {};
@@ -38,10 +47,11 @@ async function userOf(uid: string) {
 export const wordNumLike = onCall(async (req) => {
   const uid = uidOf(req);
   const on = req.data?.on !== false;
+  const k = topicOf(req.data);
   await userOf(uid);
-  const likeRef = db.collection("wordnumLikes").doc(uid);
+  const likeRef = likeRefOf(uid, k);
   return db.runTransaction(async (t) => {
-    const [l, m] = await Promise.all([t.get(likeRef), t.get(metaRef())]);
+    const [l, m] = await Promise.all([t.get(likeRef), t.get(metaRef(k))]);
     let likes = (m.data()?.likes as number | undefined) ?? 0;
     if (on && !l.exists) {
       t.set(likeRef, { at: FieldValue.serverTimestamp() });
@@ -50,7 +60,7 @@ export const wordNumLike = onCall(async (req) => {
       t.delete(likeRef);
       likes = Math.max(0, likes - 1);
     }
-    t.set(metaRef(), { likes }, { merge: true });
+    t.set(metaRef(k), { likes }, { merge: true });
     return { likes, liked: on };
   });
 });
@@ -58,10 +68,11 @@ export const wordNumLike = onCall(async (req) => {
 /** Sayfa bilgisi: toplam beğeni, beğendim mi, son yorumlar (gizlenenler hariç). */
 export const wordNumFeed = onCall(async (req) => {
   const uid = uidOf(req);
+  const k = topicOf(req.data);
   const [m, l, snap, admin] = await Promise.all([
-    metaRef().get(),
-    db.collection("wordnumLikes").doc(uid).get(),
-    comments().where("hidden", "==", false).orderBy("at", "desc").limit(LIST_SIZE).get(),
+    metaRef(k).get(),
+    likeRefOf(uid, k).get(),
+    comments(k).where("hidden", "==", false).orderBy("at", "desc").limit(LIST_SIZE).get(),
     isAdmin(uid, req),
   ]);
   const data = m.data() ?? {};
@@ -82,6 +93,7 @@ export const wordNumComment = onCall(async (req) => {
   const uid = uidOf(req);
   const text = String(req.data?.text ?? "").replace(/\s+/g, " ").trim();
   const uiLang = String(req.data?.uiLang ?? "");
+  const k = topicOf(req.data);
   if (!text) fail("badRequest", {}, "invalid-argument");
   if ([...text].length > WORDNUM_COMMENT_MAX) fail("textTooLong", { n: WORDNUM_COMMENT_MAX }, "invalid-argument");
   const user = await userOf(uid);
@@ -92,7 +104,7 @@ export const wordNumComment = onCall(async (req) => {
   if (containsContact(text)) fail("noContact", {}, "invalid-argument");
   const category = illegalCategory(text);
   if (category) {
-    await db.collection("moderation").add({ uid, name: (user.name as string) || "?", tableId: "wordnum", text, category, ip: req.rawRequest?.ip ?? null, strikes: 0, at: FieldValue.serverTimestamp(), status: "open" });
+    await db.collection("moderation").add({ uid, name: (user.name as string) || "?", tableId: "wordnum" + k, text, category, ip: req.rawRequest?.ip ?? null, strikes: 0, at: FieldValue.serverTimestamp(), status: "open" });
     fail("illegalContent", {}, "permission-denied");
   }
   if (containsProfanity(text, langs) || containsInsult(text, langs)) fail("commentBlocked", {}, "invalid-argument");
@@ -106,9 +118,9 @@ export const wordNumComment = onCall(async (req) => {
     if (now - dayStart > DAY) { dayStart = now; count = 0; }
     if (count >= PER_DAY) fail("commentDailyLimit", { n: PER_DAY }, "resource-exhausted");
     t.set(rateRef, { last: now, dayStart, count: count + 1 });
-    const ref = comments().doc();
+    const ref = comments(k).doc();
     t.create(ref, { uid, name: (user.name as string) || "?", text, at: FieldValue.serverTimestamp(), hidden: false, reports: 0, ip: req.rawRequest?.ip ?? null });
-    t.set(metaRef(), { comments: FieldValue.increment(1) }, { merge: true });
+    t.set(metaRef(k), { comments: FieldValue.increment(1) }, { merge: true });
     return { ok: true, id: ref.id };
   });
 });
@@ -117,9 +129,10 @@ export const wordNumComment = onCall(async (req) => {
 export const wordNumReport = onCall(async (req) => {
   const uid = uidOf(req);
   const id = String(req.data?.id ?? "");
+  const k = topicOf(req.data);
   if (!id) fail("badRequest", {}, "invalid-argument");
   await userOf(uid);
-  const ref = comments().doc(id);
+  const ref = comments(k).doc(id);
   const repRef = ref.collection("reports").doc(uid);
   return db.runTransaction(async (t) => {
     const [c, rep] = await Promise.all([t.get(ref), t.get(repRef)]);
@@ -132,8 +145,8 @@ export const wordNumReport = onCall(async (req) => {
     t.set(repRef, { at: FieldValue.serverTimestamp() });
     t.update(ref, { reports, ...(hide && !data.hidden ? { hidden: true } : {}) });
     if (hide && !data.hidden) {
-      t.set(metaRef(), { comments: FieldValue.increment(-1) }, { merge: true });
-      t.create(db.collection("moderation").doc(), { uid: data.uid, name: data.name, tableId: "wordnum", text: data.text, category: "reported", ip: data.ip ?? null, strikes: 0, at: FieldValue.serverTimestamp(), status: "open" });
+      t.set(metaRef(k), { comments: FieldValue.increment(-1) }, { merge: true });
+      t.create(db.collection("moderation").doc(), { uid: data.uid, name: data.name, tableId: "wordnum" + k, text: data.text, category: "reported", ip: data.ip ?? null, strikes: 0, at: FieldValue.serverTimestamp(), status: "open" });
     }
     return { ok: true, hidden: hide };
   });
@@ -143,13 +156,14 @@ export const wordNumReport = onCall(async (req) => {
 export const wordNumDelete = onCall(async (req) => {
   const uid = uidOf(req);
   if (!(await isAdmin(uid, req))) fail("adminOnly", { uid }, "permission-denied");
-  const ref = comments().doc(String(req.data?.id ?? "x"));
+  const k = topicOf(req.data);
+  const ref = comments(k).doc(String(req.data?.id ?? "x"));
   return db.runTransaction(async (t) => {
     const c = (await t.get(ref)).data();
     if (!c) fail("badRequest", {}, "not-found");
     if (!c.hidden) {
       t.update(ref, { hidden: true, removedBy: uid });
-      t.set(metaRef(), { comments: FieldValue.increment(-1) }, { merge: true });
+      t.set(metaRef(k), { comments: FieldValue.increment(-1) }, { merge: true });
     }
     return { ok: true };
   });

@@ -4080,3 +4080,9 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .oto-card .ev-fig { height: 46px; }
 .oto-card .oto-big { height: 66px; }
 .oto-card > .ev-text p { white-space: normal; overflow: visible; text-overflow: clip; }
+
+/* EV ve OTO kartları: Beğen | Yorum | Paylaş (3 parça) */
+.wordnum-social.wordnum-social-3 { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
+.wordnum-social-3 > button { font-size: 1.05rem; min-height: 50px; padding: 6px 4px; overflow: visible; }
+.wordnum-social-3 .ev-share-house { width: 1.3em; height: 1.6em; flex: none; transform: translateY(-0.4em) rotate(6deg); filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35)); }
+@media (max-width: 480px) { .wordnum-social-3 > button { font-size: 0.92rem; } }
