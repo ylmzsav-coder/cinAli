@@ -350,7 +350,7 @@ const fr: Messages = {
   evCardText: "EV veut dire « maison » en turc. Couchez le E : il devient le sol et les murs ; retournez le V : il devient le toit.",
   evCardNote: "(Vous ne trouverez cela dans aucune autre langue au monde.)",
   otoCardTitle: "Le saviez-vous ? Le mot OTO (« voiture ») dessine une voiture",
-  otoCardText: "OTO signifie « voiture » en turc. Le 1er OTO forme l'essieu arrière, le 2e OTO l'essieu avant. Les O deviennent les roues, le T l'essieu et le châssis.",
+  otoCardText: "OTO signifie « voiture » en turc. Les O deviennent les roues et le T l'essieu. Le 1er OTO forme l'essieu arrière, le 2e OTO l'essieu avant.",
   suCardTitle: "Le saviez-vous ? Les lettres de SU (« eau ») dessinent l'eau",
   suCardText: "SU signifie « eau » en turc. Vu d'en haut, le lit d'une rivière ressemble à un serpent, tout comme la lettre S. SU a deux lettres : le S représente le lit du ruisseau ; le U représente un verre.",
   sea74Title: "Le saviez-vous ? Le 7 fait une culbute et devient 74",

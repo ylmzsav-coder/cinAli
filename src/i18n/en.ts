@@ -350,7 +350,7 @@ const en: Messages = {
   evCardText: "EV is Turkish for “house”. Tip the E onto its back and it becomes the floor and walls; flip the V and it becomes the roof.",
   evCardNote: "(You will not find this in any other language in the world.)",
   otoCardTitle: "Did you know? The word OTO (\"car\") draws a car",
-  otoCardText: "OTO is Turkish for “car”. The 1st OTO forms the rear axle, the 2nd OTO the front axle. The O's become the wheels, the T becomes the axle and chassis.",
+  otoCardText: "OTO is Turkish for “car”. The O's become the wheels and the T becomes the axle. The 1st OTO forms the rear axle, the 2nd OTO the front axle.",
   suCardTitle: "Did you know? The letters of SU (\"water\") draw water",
   suCardText: "SU is Turkish for “water”. Seen from above, a riverbed looks just like a snake, and so does the letter S. SU has two letters: the S stands for the riverbed, the stream; the U stands for a glass.",
   sea74Title: "Did you know? 7 does a somersault and becomes 74",

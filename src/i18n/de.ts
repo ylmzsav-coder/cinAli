@@ -350,7 +350,7 @@ const de: Messages = {
   evCardText: "EV heißt auf Türkisch „Haus“. Kippt man das E nach links, wird es Boden und Wände; dreht man das V um, wird es das Dach.",
   evCardNote: "(In keiner anderen Sprache der Welt findet man so etwas.)",
   otoCardTitle: "Wussten Sie schon? Das Wort OTO („Auto“) zeichnet ein Auto",
-  otoCardText: "OTO ist türkisch für „Auto“. Das 1. OTO bildet die Hinterachse, das 2. OTO die Vorderachse. Die O werden zu Rädern, das T zu Achse und Fahrgestell.",
+  otoCardText: "OTO ist türkisch für „Auto“. Die O werden zu Rädern, das T wird zur Achse. Das 1. OTO bildet die Hinterachse, das 2. OTO die Vorderachse.",
   suCardTitle: "Wussten Sie schon? Die Buchstaben von SU („Wasser“) zeichnen Wasser",
   suCardText: "SU ist türkisch für „Wasser“. Aus der Vogelperspektive sieht ein Flussbett aus wie eine Schlange – und auch das S. SU hat zwei Buchstaben: Das S steht für das Flussbett, den Bach; das U steht für ein Glas.",
   sea74Title: "Wussten Sie schon? Die 7 schlägt einen Purzelbaum und wird zu 74",
