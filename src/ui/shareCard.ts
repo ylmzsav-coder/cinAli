@@ -180,11 +180,12 @@ export async function shareCanvas(canvas: HTMLCanvasElement, name: string, text:
  */
 export function framedCanvas(src: HTMLCanvasElement): HTMLCanvasElement {
   const font = getComputedStyle(document.body).fontFamily || "sans-serif";
-  const inner = W - PAD * 2;
+  // Boş alan kalmasın (kullanıcının isteği, 22.12.2026): kart neredeyse tüm genişliği kaplar, yükseklik karta göre
+  const inner = W - 88;
   const s = Math.min(inner / src.width, 1.6);
   const iw = Math.round(src.width * s), ih = Math.round(src.height * s);
-  const head = 150, foot = 110;
-  const H = Math.max(head + ih + foot + 40, Math.round(W * 1.1));
+  const head = 140, foot = 110;
+  const H = head + ih + foot;
   const c = document.createElement("canvas");
   c.width = W;
   c.height = H;
