@@ -447,10 +447,10 @@ function OtoCard() {
         {/* 4) At arabası arkadan: iki tekerlek (O), dingil ters duran büyük T (⊥, haç değil; yatay çizgi tekerleklere girer; kullanıcının isteği) */}
         <svg viewBox="0 0 160 120" className="ev-fig oto-big oto-cart">
           <line x1="80" y1="8" x2="80" y2="80" stroke="#c62828" strokeWidth="13" strokeLinecap="round" />
+          {/* Dingil tekerleklerin arkasında kalır: kırmızı kahverengi tekerleklerin üstüne gelmez (kullanıcının isteği) */}
+          <line x1="24" y1="80" x2="136" y2="80" stroke="#c62828" strokeWidth="13" strokeLinecap="round" />
           <rect x="8" y="42" width="18" height="76" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
           <rect x="134" y="42" width="18" height="76" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
-          {/* Dingil tekerleklerin üstünden geçip içlerine girer */}
-          <line x1="17" y1="80" x2="143" y2="80" stroke="#c62828" strokeWidth="13" strokeLinecap="round" />
           <circle cx="17" cy="80" r="4" fill="#c62828" />
           <circle cx="143" cy="80" r="4" fill="#c62828" />
         </svg>
