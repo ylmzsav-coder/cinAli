@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type Seven, type SevenGroup } from "../sevens";
 import { EIGHT_GROUPS, FAMOUS_EIGHTS } from "../eights";
@@ -599,6 +599,22 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
   // Klavye açılınca yazı kutusu klavyenin altında kalmasın: sayfanın altına boşluk eklenir ve kutu ekranın üstüne kaydırılır
   // (tam ekranda telefon sayfayı küçültmez, klavye sayfanın üstüne açılır)
   const inputRef = useRef<HTMLInputElement>(null);
+  // Fotoğraf sütununun üstü "Çizgi sayısal hesabı" kartının üstüyle aynı hizada (kullanıcının isteği)
+  const topRef = useRef<HTMLElement>(null);
+  const boxRef = useRef<HTMLElement>(null);
+  const [authorTop, setAuthorTop] = useState(0);
+  useLayoutEffect(() => {
+    const top = topRef.current, box = boxRef.current;
+    if (!top || !box || typeof ResizeObserver === "undefined") return;
+    const fit = () => {
+      const side = window.matchMedia("(min-width: 561px)").matches;
+      setAuthorTop(side ? Math.max(0, Math.round(box.getBoundingClientRect().top - top.getBoundingClientRect().top)) : 0);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(top);
+    return () => ro.disconnect();
+  }, []);
   const [typing, setTyping] = useState(false);
   useEffect(() => {
     if (!typing) return;
@@ -611,7 +627,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
   return (
     <div className={`page wordnum-page${typing ? " wordnum-typing" : ""}`}>
       {/* Üst bölüm: solda başlık, sağda sayfayı hazırlayanın fotoğrafı ve adı */}
-      <header className="wordnum-top">
+      <header className="wordnum-top" ref={topRef}>
         <div className="wordnum-top-text">
           <div className="page-head">
             <button type="button" className="link" onClick={onBack}>{t("back")}</button>
@@ -622,7 +638,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             {t("wordNumTitle")}
           </h1>
           {/* Adının kader sayısı: sayfanın en üstünde, başlığın altında; çizgi hesabı kutu içinde */}
-          <section className="wordnum-stroke-box">
+          <section className="wordnum-stroke-box" ref={boxRef}>
           <h3 className="wordnum-h">✏️ {t("wordNumStrokeTitle")}</h3>
           <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
             enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
@@ -638,7 +654,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           <div className="stroke-demo-top stroke-demo-in"><StrokeDemo compact /></div>
           </section>
         </div>
-        <figure className="wordnum-author">
+        <figure className="wordnum-author" style={authorTop ? { marginTop: authorTop } : undefined}>
           <img src={AUTHOR_IMG} alt={t("wordNumAuthor")} width={172} height={117} />
           {/* "Hazırlayan:" beyaz, ad mavi */}
           <figcaption>{(() => {
