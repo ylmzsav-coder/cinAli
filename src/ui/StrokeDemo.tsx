@@ -121,7 +121,7 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
             <Letter segs={E_APART} numbered label="E" />
             <Letter segs={T_APART} numbered start={4} label="T" />
           </div>
-          <b className="stroke-et-total">{t("wordNumTotal")}: 6</b>
+          {!compact && <b className="stroke-et-total">{t("wordNumTotal")}: 6</b>}
         </div>
         <span className="stroke-arrow" aria-hidden>→</span>
         <div className="stroke-row">
@@ -134,21 +134,8 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
       </div>
       <p className="stroke-sum"><b>E</b> = 1 + 1 + 1 + 1 = <b className="stroke-red">4</b> · <b>T</b> = 1 + 1 = <b className="stroke-red">2</b> · <b>ET</b> = 4 + 2 = <b className="stroke-red">6</b></p>
       {/* Kısa görünümde harf tablosu "devamı"nda; G, P, B çalışması altta ayrı alanda (StrokeExtras) */}
-      {compact ? (
-        <details className="stroke-more">
-          <summary>{t("strokeAlphabet")}</summary>
-          <div className="stroke-table">
-            <div className="stroke-groups">
-              {[...groups.keys()].sort((a, b) => a - b).map((n) => (
-                <div key={n} className="stroke-group">
-                  <b>{n}</b>
-                  <span>{groups.get(n)!.sort((a, b) => order.indexOf(a) - order.indexOf(b)).join("  ")}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </details>
-      ) : (
+      {/* Kısa görünümde (Kök sayfası, çizgi sayısal hesabı kartı) "Toplam: 6" ve harf tablosu yok: kart daralsın (kullanıcının isteği) */}
+      {compact ? null : (
         <>
           <div className="stroke-g">
             <h4>⚠️ {t("strokeGTitle")}</h4>

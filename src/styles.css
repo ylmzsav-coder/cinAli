@@ -4096,3 +4096,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .stroke-demo-top.stroke-demo-in > .stroke-demo > .stroke-rows { justify-content: flex-start; margin-top: 6px; }
 .stroke-demo .stroke-rule { white-space: pre-line; }
 .stroke-sum .stroke-red { color: #ff5252; } /* sonuçlar 4, 2, 6 kırmızı (kullanıcının isteği) */
+/* Daraltılmış ET örneği: resimler üç satırlık yazının sağında (kullanıcının isteği) */
+.stroke-demo-top.stroke-demo-in > .stroke-demo { grid-template-columns: 1fr auto; grid-template-areas: "title title" "rule rows" "sum sum"; }
+.stroke-demo-top.stroke-demo-in > .stroke-demo > .stroke-rows { margin-top: 0; align-self: center; }

@@ -609,6 +609,9 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
     const fit = () => {
       const side = window.matchMedia("(min-width: 561px)").matches;
       setAuthorTop(side ? Math.max(0, Math.round(box.getBoundingClientRect().top - top.getBoundingClientRect().top)) : 0);
+      // Kartın altı TikTok düğmesinin altıyla aynı hizada: kart ve sağ sütun aynı boy (kullanıcının isteği)
+      const tt = top.querySelector(".wordnum-tt-btn");
+      box.style.minHeight = side && tt ? `${Math.round(tt.getBoundingClientRect().bottom - box.getBoundingClientRect().top)}px` : "";
     };
     fit();
     const ro = new ResizeObserver(fit);
