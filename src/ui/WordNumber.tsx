@@ -396,12 +396,12 @@ function EtCard() {
         <svg viewBox="0 0 200 140" className="ev-fig et-big">
           <rect x="0" y="0" width="200" height="140" fill="#fff8e1" />
           {/* Masadaki et: 🥩 (kullanıcının seçtiği emoji); tablanın arkasından başlar, her telefonda masaya yaslanır */}
-          <text x="89" y="82" textAnchor="middle" dominantBaseline="text-after-edge" fontSize="50" transform="rotate(24 89 72)">🥩</text>
+          <text x="89" y="82" textAnchor="middle" dominantBaseline="text-after-edge" fontSize="38" transform="rotate(24 89 74)">🥩</text>
           {/* Masa: üst tabla ve üç ayak (E'nin iki kenarı ve orta kolu), ayaklar aynı hizada */}
           <path d="M30 80 L30 128 M89 80 L89 128 M148 80 L148 128" stroke="#5d4037" strokeWidth="7" strokeLinecap="round" />
           <rect x="20" y="72" width="138" height="12" rx="2" fill="#8d6e63" stroke="#4e342e" strokeWidth="3" />
           {/* Balta üstten ete inmek üzere: ağzı etin üstünde, sapı yukarıda; yanında hareket çizgileri */}
-          <g transform="translate(92 17) rotate(258)">{axe(0, 0, 0.72)}</g>
+          <g transform="translate(92 18) rotate(258)">{axe(0, 0, 0.72)}</g>
           <path d="M74 6 Q64 16 68 30 M64 2 Q52 16 58 32" stroke="#90a4ae" strokeWidth="3" fill="none" strokeLinecap="round" strokeDasharray="5 4" />
         </svg>
       </div>
