@@ -683,10 +683,10 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       {/* Harf sayısal hesabı: çizgi çalışmasının altında */}
       <AlphaCalc />
       <EvCard />
-      {/* OTO kartı: EV kartının altında (kullanıcının isteği) */}
-      <OtoCard />
-      {/* SU kartı: OTO kartının altında (kullanıcının isteği; öğretmenin çizimi) */}
+      {/* SU kartı: EV kartının altında (kullanıcının isteği; öğretmenin çizimi) */}
       <SuCard />
+      {/* OTO kartı: SU kartının altında (kullanıcının isteği, OTO ile SU yer değişti) */}
+      <OtoCard />
       {/* Uzay ve ışık tablosunun üstünde: özel sayılar kutusu */}
       <section className="wordnum-special"><p className="wordnum-h">{t("wordNumSpecial")}</p></section>
       <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
