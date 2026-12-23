@@ -1704,6 +1704,29 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                         {payout ? t("chipsWon", { n: shownPayout ?? payout }) : t("noChipsWon")}
                       </div>
                     )}
+                    {/* Kazanılan oyunun anı (Oyuna devam et düğmesinin üstünde, mavi; kullanıcının isteği): pencerenin ekran görüntüsü alınıp Akış'ta paylaşılabilir (oyuncu isterse) */}
+                    {state.phase === "gameOver" && iWon && (
+                      <>
+                        <button type="button" className="feed-moment-btn no-shot" disabled={shooting || (moment?.seed === state.seed && moment.done)} onClick={async () => {
+                          const el = endFitRef.current;
+                          const seed = state.seed;
+                          setShooting(true);
+                          // Ödül yazısı hâlâ sayıyorsa (59.881 gibi ara değer) sayım bitirilir: resimde tam ödül görünsün
+                          cancelAnimationFrame(countRaf.current);
+                          if (payout) setShownPayout(payout);
+                          await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+                          try {
+                            const image = el ? await captureElement(el) : null;
+                            if (!image) throw new Error("capture");
+                            await shareMomentNow(image);
+                            setMoment({ seed, done: true });
+                          } catch (e) {
+                            setMoment({ seed, err: momentShareError(e) });
+                          } finally { setShooting(false); }
+                        }}>{moment?.seed === state.seed && moment.done ? `✅ ${t("feedMomentShared")}` : `📸 ${t("feedShareMoment")}`}</button>
+                        {moment?.seed === state.seed && moment.err && <p className="muted small">{moment.err}</p>}
+                      </>
+                    )}
                     {onContinue ? (
                       <>
                         <div className="modal-actions">
@@ -1729,29 +1752,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               </button>
             ) : (
               <button type="button" className="primary" onClick={() => setShowScores(false)}>{t("close")}</button>
-            )}
-            {/* Kazanılan oyunun anı: pencerenin ekran görüntüsü alınıp Akış'ta paylaşılabilir (oyuncu isterse) */}
-            {state.phase === "gameOver" && iWon && (
-              <>
-                <button type="button" className="feed-moment-btn no-shot" disabled={shooting || (moment?.seed === state.seed && moment.done)} onClick={async () => {
-                  const el = endFitRef.current;
-                  const seed = state.seed;
-                  setShooting(true);
-                  // Ödül yazısı hâlâ sayıyorsa (59.881 gibi ara değer) sayım bitirilir: resimde tam ödül görünsün
-                  cancelAnimationFrame(countRaf.current);
-                  if (payout) setShownPayout(payout);
-                  await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
-                  try {
-                    const image = el ? await captureElement(el) : null;
-                    if (!image) throw new Error("capture");
-                    await shareMomentNow(image);
-                    setMoment({ seed, done: true });
-                  } catch (e) {
-                    setMoment({ seed, err: momentShareError(e) });
-                  } finally { setShooting(false); }
-                }}>{moment?.seed === state.seed && moment.done ? `✅ ${t("feedMomentShared")}` : `📸 ${t("feedShareMoment")}`}</button>
-                {moment?.seed === state.seed && moment.err && <p className="muted small">{moment.err}</p>}
-              </>
             )}
           </div>
         </div>

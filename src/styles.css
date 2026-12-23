@@ -3164,7 +3164,7 @@ button { -webkit-user-select: none; user-select: none; -webkit-touch-callout: no
 .feed-c-body p { margin: 2px 0; overflow-wrap: anywhere; }
 .feed-c-form { display: flex; gap: 6px; }
 .feed-c-form input { flex: 1; min-width: 0; border-radius: 18px; border: 1px solid #ccc; padding: 6px 12px; font: inherit; }
-.feed-moment-btn { margin-top: 6px; background: #f9a825; color: #2b1d00; font-weight: 800; }
+.feed-moment-btn { margin: 6px 0 8px; width: 100%; background: linear-gradient(180deg, #42a5f5, #1565c0); color: #fff; font-weight: 800; } /* Akışta paylaş: mavi (kullanıcının isteği) */
 .feed-actions { grid-template-columns: 1fr 1fr 1.25fr; }
 .feed-actions button.feed-req { background: #e8f1e4; color: #1b5e20; font-weight: 700; }
 .feed-c-tools { display: flex; flex-direction: column; align-items: center; gap: 2px; }
