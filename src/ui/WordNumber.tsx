@@ -397,12 +397,8 @@ function EtCard() {
           {/* Masa: üst tabla ve üç ayak (E'nin iki kenarı ve orta kolu), ayaklar aynı hizada */}
           <path d="M30 80 L30 128 M89 80 L89 128 M148 80 L148 128" stroke="#5d4037" strokeWidth="7" strokeLinecap="round" />
           <rect x="20" y="72" width="138" height="12" rx="2" fill="#8d6e63" stroke="#4e342e" strokeWidth="3" />
-          {/* Sığır butu: et, yağ kenarı, kemik */}
-          <path d="M44 70 C38 40 70 26 96 34 C116 40 124 56 118 70 Z" fill="#c62828" stroke="#7f0000" strokeWidth="3" strokeLinejoin="round" />
-          <path d="M52 64 C50 46 70 36 92 40" stroke="#ef9a9a" strokeWidth="4" fill="none" strokeLinecap="round" />
-          <path d="M114 46 L134 36" stroke="#f5f5f5" strokeWidth="9" strokeLinecap="round" />
-          <circle cx="137" cy="31" r="6" fill="#f5f5f5" stroke="#bdbdbd" strokeWidth="2" />
-          <circle cx="140" cy="39" r="6" fill="#f5f5f5" stroke="#bdbdbd" strokeWidth="2" />
+          {/* Masadaki et: 🥩 (kullanıcının seçtiği emoji) */}
+          <text x="89" y="64" textAnchor="middle" fontSize="64">🥩</text>
           {/* Balta masanın yanında */}
           {axe(178, 40, 1.15)}
         </svg>
