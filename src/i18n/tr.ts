@@ -66,7 +66,7 @@ const tr = {
   okTitle: "Okey",
   ok101Title: "101 Okey",
   okFourPlayers: "4 kişi",
-  okFriendNote: "4 kişilik özel oda",
+  okFriendNote: "4 kişilik özel oda · sohbetli",
   okForfeited: "Yarım kalan Okey oyunu yenilgi sayıldı.",
   okIntroTitle: "Okey nasıl oynanır?",
   ok101IntroTitle: "101 Okey nasıl oynanır?",

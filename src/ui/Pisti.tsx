@@ -322,6 +322,7 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
+              <div className="room-tag">💬 {t("sosyeteChat")}</div>
               <div className={`room-stake ozel-stake${STAKES.length === 1 ? " single" : ""}`} role="radiogroup" aria-label={t("entry")}>
                 {STAKES.map((x) => (
                   <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => { setEntry(x.entry); write(STAKE_KEY, x.entry); }}>
@@ -330,7 +331,7 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
                   </button>
                 ))}
               </div>
-              <SitFriendChoices onSit={() => (onOnline || wallet.snapshot.balance < entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => (onOnline ? start(entry, true) : setFriendWait(true))} note={t("friendRoomNote")} />
+              <SitFriendChoices onSit={() => (onOnline || wallet.snapshot.balance < entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => (onOnline ? start(entry, true) : setFriendWait(true))} note={t("sosyeteFriendNote")} />
               <LobbyRulesLink onOpen={() => setIntro(true)} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t("pistiForfeited")}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}

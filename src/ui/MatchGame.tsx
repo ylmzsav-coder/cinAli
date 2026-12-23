@@ -1,3 +1,4 @@
+import { MicIcon } from "./MicIcon";
 /**
  * Çek-at oyunu ekranı (Uzay, Çiftetelli): masa seçimi (giriş ücreti), oyun ekranı ve sonuç penceresi.
  * Sunucu açıkken (CLOUD) masa çevrimiçidir: gerçek oyuncularla eşleşilir, boş koltuklara bilgisayar oturur;
@@ -466,6 +467,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
+              <div className="room-tag">💬 <MicIcon size="1em" /> {t("sosyeteChat")}</div>
               <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
                 {STAKES.map((x) => (
                   <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => { setEntry(x.entry); write(V.stakeKey, x.entry); }}>
@@ -475,7 +477,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
                 ))}
               </div>
               {/* Otur: çevrimiçi masa (sunucu açıkken), değilse bilgisayarlarla cihazda */}
-              <SitFriendChoices onSit={() => (onOnline || wallet.snapshot.balance < entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => (onOnline ? start(entry, true) : setFriendWait(true))} note={t("friendRoomNote")} />
+              <SitFriendChoices onSit={() => (onOnline || wallet.snapshot.balance < entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => (onOnline ? start(entry, true) : setFriendWait(true))} note={t("sosyeteFriendNote")} />
               <LobbyRulesLink onOpen={() => setIntro(true)} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t(K.forfeited)}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}

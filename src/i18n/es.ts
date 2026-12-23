@@ -65,7 +65,7 @@ const es: Messages = {
   okTitle: "Okey",
   ok101Title: "101 Okey",
   okFourPlayers: "4 jugadores",
-  okFriendNote: "Sala privada para 4",
+  okFriendNote: "Sala privada para 4 · con chat",
   okForfeited: "Tu partida de Okey sin terminar contó como derrota.",
   okIntroTitle: "¿Cómo se juega al Okey?",
   ok101IntroTitle: "¿Cómo se juega al 101 Okey?",

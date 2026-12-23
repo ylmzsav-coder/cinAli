@@ -282,13 +282,14 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
+              <div className="room-tag">💬 {t("sosyeteChat")}</div>
               <div className="room-stake ozel-stake single" role="radiogroup" aria-label={t("entry")}>
                 <button type="button" role="radio" aria-checked className="on">
                   <span><Chips amount={stake.entry} /></span>
                   <span className="room-stake-arrow">→ <Chips amount={stake.prize} /></span>
                 </button>
               </div>
-              <SitFriendChoices onSit={() => (wallet.snapshot.balance < stake.entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => setFriendWait(true)} note={t("friendRoomNote")} />
+              <SitFriendChoices onSit={() => (wallet.snapshot.balance < stake.entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => setFriendWait(true)} note={t("sosyeteFriendNote")} />
               <LobbyRulesLink onOpen={() => setIntro(true)} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t("tavlaForfeited")}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}

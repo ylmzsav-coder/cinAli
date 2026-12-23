@@ -1,3 +1,4 @@
+import { MicIcon } from "./MicIcon";
 /**
  * Rakamlı Okey ve 101 Okey ekranı (4 kişi: oyuncu + 3 bilgisayar; tek masa, giriş 100, kazanana 400).
  * Word 101 masalarının yerine (kullanıcının isteği, Aralık 2026). Taşlar ıstakada parmakla sürüklenerek dizilir;
@@ -351,6 +352,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
+              <div className="room-tag">💬 <MicIcon size="1em" /> {t("sosyeteChat")}</div>
               <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
                 {NUM_OKEY_STAKES.map((x) => (
                   <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => pickStake(x.entry)}>
