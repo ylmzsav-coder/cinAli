@@ -371,10 +371,11 @@ function EtCard() {
   // İki tarafı balta: ortada sap, üstte iki yana açılan ağızlar
   const axe = (x: number, y: number, s: number) => (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M0 -4 L0 58" stroke="#6d4c41" strokeWidth="6" strokeLinecap="round" />
-      <path d="M-3 0 L-16 -12 Q-26 4 -16 20 L-3 8 Z" fill="#b0bec5" stroke="#455a64" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M3 0 L16 -12 Q26 4 16 20 L3 8 Z" fill="#b0bec5" stroke="#455a64" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M-4 -2 L4 -2 L4 10 L-4 10 Z" fill="#455a64" />
+      <path d="M0 -5 L0 58" stroke="#6d4c41" strokeWidth="6" strokeLinecap="round" />
+      {/* Ağızlar T'nin üst çizgisi gibi yatay ve düz; yalnızca kesen uçları biraz geniş */}
+      <path d="M-3 -3 L-17 -3 L-21 -6 L-21 9 L-17 6 L-3 6 Z" fill="#b0bec5" stroke="#455a64" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M3 -3 L17 -3 L21 -6 L21 9 L17 6 L3 6 Z" fill="#b0bec5" stroke="#455a64" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M-4 -5 L4 -5 L4 8 L-4 8 Z" fill="#455a64" />
     </g>
   );
   return (
@@ -400,7 +401,7 @@ function EtCard() {
           <path d="M30 80 L30 128 M89 80 L89 128 M148 80 L148 128" stroke="#5d4037" strokeWidth="7" strokeLinecap="round" />
           <rect x="20" y="72" width="138" height="12" rx="2" fill="#8d6e63" stroke="#4e342e" strokeWidth="3" />
           {/* Balta masanın yanında */}
-          {axe(178, 40, 1.15)}
+          {axe(174, 40, 1.1)}
         </svg>
       </div>
       <div className="ev-text">
