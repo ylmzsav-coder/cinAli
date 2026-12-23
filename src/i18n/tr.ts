@@ -355,6 +355,8 @@ const tr = {
   otoCardText: "O harfleri tekerlek, T harfi dingil ve şase oluyor. 1. OTO arka dingili, 2. OTO ön dingili oluşturuyor.",
   suCardTitle: "Biliyor muydunuz? SU harfleri su görselini oluşturuyor",
   suCardText: "Su yatağının kuş bakışı görseli aynen yılana benzer; S harfinin görseli de yılana benzer. SU iki harfli bir kelimedir: S harfi su yatağının, derenin görselini temsil eder; U harfi ise bardağı temsil eder.",
+  etCardTitle: "Biliyor muydunuz? ET harfleri et görselini oluşturuyor",
+  etCardText: "E harfi sağa takla atınca dört ayaklı masa olur; masanın üstüne sığır butu konur. T harfi iki tarafı balta olur; onunla et kesilir.",
   sea74Title: "Biliyor muydunuz? 7 takla atar, 74 olur",
   sea74Text: "74 deniz tarandı; kök değeri 7 ya da 8 çıkanlar: 19'u kök 7, 15'i kök 8, toplam 34 → 3 + 4 = 7. (7) takla atınca 4 olur; 7 ile 4 yan yana gelince yine 74!",
   sea74Note: "(Dünyadaki bütün denizlerin toplam sayısı 74: resmî bir sayı değil, genel bir sayıdır; kaynağa göre değişebilir.)",

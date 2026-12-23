@@ -350,6 +350,75 @@ function Sea74Card() {
 }
 
 /** "Biliyor muydunuz?" kartı: SU — S su yatağı (dere, kuş bakışı yılan gibi), U bardak; karlı dağlardan eriyen suyla inen dere. */
+/** ET kartı: E sağa takla atınca masa, üstünde sığır butu; T iki tarafı balta (öğretmenin fikri, özgün SVG). */
+function EtCard() {
+  const g = { stroke: "#222", strokeWidth: 6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
+  const ref = useRef<HTMLElement>(null);
+  const [note, setNote] = useState<"" | "shared" | "saved">("");
+  const [busy, setBusy] = useState(false);
+  const share = async () => {
+    if (!ref.current || busy) return;
+    setBusy(true);
+    try {
+      const { toCanvas } = await import("html-to-image");
+      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true });
+      const text = [`🥩 ${t("etCardTitle")}`, t("etCardText"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
+      const r = await shareCanvas(framedCanvas(canvas), "et-karti.png", text, t("wordNumShare"));
+      if (r !== "cancel") setNote(r);
+    } catch { /* resim çizilemedi */ }
+    setBusy(false);
+  };
+  // İki tarafı balta: ortada sap, üstte iki yana açılan ağızlar
+  const axe = (x: number, y: number, s: number) => (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <path d="M0 -4 L0 58" stroke="#6d4c41" strokeWidth="6" strokeLinecap="round" />
+      <path d="M-3 0 L-16 -12 Q-26 4 -16 20 L-3 8 Z" fill="#b0bec5" stroke="#455a64" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M3 0 L16 -12 Q26 4 16 20 L3 8 Z" fill="#b0bec5" stroke="#455a64" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M-4 -2 L4 -2 L4 10 L-4 10 Z" fill="#455a64" />
+    </g>
+  );
+  return (
+    <>
+    <section ref={ref} className="ev-card oto-card et-card" aria-label={t("etCardTitle")}>
+      <h3 className="wordnum-h ev-title">🥩 {t("etCardTitle")}</h3>
+      <div className="ev-figs oto-figs" aria-hidden>
+        {/* 1) E T */}
+        <svg viewBox="0 0 110 80" className="ev-fig"><g {...g}><path d="M44 12 L14 12 L14 68 L44 68 M14 40 L38 40" /><path d="M62 12 L98 12 M80 12 L80 68" /></g></svg>
+        <span className="ev-arrow">→</span>
+        {/* 2) E sağa takla atar: sırtı üstte, kolları aşağıda; masa */}
+        <svg viewBox="0 0 90 80" className="ev-fig"><g {...g}><path d="M12 22 L78 22 M12 22 L12 66 M45 22 L45 58 M78 22 L78 66" /></g></svg>
+        <span className="ev-arrow">+</span>
+        {/* 3) T iki tarafı balta olur */}
+        <svg viewBox="0 0 60 80" className="ev-fig">{axe(30, 18, 0.95)}</svg>
+        <span className="ev-arrow">→</span>
+        {/* 4) Dört ayaklı masa, üstünde sığır butu; yanında balta */}
+        <svg viewBox="0 0 200 140" className="ev-fig et-big">
+          <rect x="0" y="0" width="200" height="140" fill="#fff8e1" />
+          {/* Masa: üst tabla ve dört ayak */}
+          <path d="M30 128 L34 78 M60 120 L62 78 M118 120 L116 78 M148 128 L144 78" stroke="#5d4037" strokeWidth="7" strokeLinecap="round" />
+          <polygon points="20,72 158,72 150,84 28,84" fill="#8d6e63" stroke="#4e342e" strokeWidth="3" strokeLinejoin="round" />
+          {/* Sığır butu: et, yağ kenarı, kemik */}
+          <path d="M44 70 C38 40 70 26 96 34 C116 40 124 56 118 70 Z" fill="#c62828" stroke="#7f0000" strokeWidth="3" strokeLinejoin="round" />
+          <path d="M52 64 C50 46 70 36 92 40" stroke="#ef9a9a" strokeWidth="4" fill="none" strokeLinecap="round" />
+          <path d="M114 46 L134 36" stroke="#f5f5f5" strokeWidth="9" strokeLinecap="round" />
+          <circle cx="137" cy="31" r="6" fill="#f5f5f5" stroke="#bdbdbd" strokeWidth="2" />
+          <circle cx="140" cy="39" r="6" fill="#f5f5f5" stroke="#bdbdbd" strokeWidth="2" />
+          {/* Balta masanın yanında */}
+          {axe(178, 40, 1.15)}
+        </svg>
+      </div>
+      <div className="ev-text">
+        <p>{t("etCardText")}</p>
+      </div>
+    </section>
+    <div className="ev-share">
+      <WordNumSocial topic="et" onShare={() => void share()} shareBusy={busy} shareIcon={<span aria-hidden>🥩</span>} />
+      {note === "saved" && <p className="muted small" role="status">✅ {t("wordNumCardSaved")}</p>}
+    </div>
+    </>
+  );
+}
+
 function SuCard() {
   const g = { stroke: "#222", strokeWidth: 6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
   const river = "M146 58 C126 68 126 80 146 88 S166 104 146 112 S126 128 146 140";
@@ -687,6 +756,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       <SuCard />
       {/* OTO kartı: SU kartının altında (kullanıcının isteği, OTO ile SU yer değişti) */}
       <OtoCard />
+      {/* ET kartı: OTO kartının altında (kullanıcının isteği; öğretmenin fikri) */}
+      <EtCard />
       {/* Uzay ve ışık tablosunun üstünde: özel sayılar kutusu */}
       <section className="wordnum-special"><p className="wordnum-h">{t("wordNumSpecial")}</p></section>
       <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>

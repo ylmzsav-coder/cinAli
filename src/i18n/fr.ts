@@ -354,6 +354,8 @@ const fr: Messages = {
   otoCardText: "OTO signifie « voiture » en turc. Les O deviennent les roues et le T l'essieu et le châssis. Le 1er OTO forme l'essieu arrière, le 2e OTO l'essieu avant.",
   suCardTitle: "Le saviez-vous ? Les lettres de SU (« eau ») dessinent l'eau",
   suCardText: "SU signifie « eau » en turc. Vu d'en haut, le lit d'une rivière ressemble à un serpent, tout comme la lettre S. SU a deux lettres : le S représente le lit du ruisseau ; le U représente un verre.",
+  etCardTitle: "Le saviez-vous ? Les lettres ET forment l'image de la viande (turc : et)",
+  etCardText: "Quand E bascule vers la droite, il devient une table à quatre pieds, et l'on pose dessus un gigot de bœuf. T devient une hache à double tranchant pour couper la viande.",
   sea74Title: "Le saviez-vous ? Le 7 fait une culbute et devient 74",
   sea74Text: "74 mers ont été examinées ; celles de valeur racine 7 ou 8 : 19 de racine 7, 15 de racine 8, total 34 → 3 + 4 = 7. Quand le (7) fait une culbute, il devient 4 ; 7 et 4 côte à côte redonnent 74 !",
   sea74Note: "(Le nombre total de toutes les mers du monde est 74 : ce n'est pas un chiffre officiel mais un chiffre général ; il peut varier selon les sources.)",

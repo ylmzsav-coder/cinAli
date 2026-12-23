@@ -354,6 +354,8 @@ const pt: Messages = {
   otoCardText: "OTO significa «carro» em turco. Os O são as rodas e o T, o eixo e o chassi. O 1.º OTO forma o eixo traseiro e o 2.º OTO o eixo dianteiro.",
   suCardTitle: "Você sabia? As letras de SU («água») desenham a água",
   suCardText: "SU significa «água» em turco. Visto de cima, o leito de um rio parece uma cobra, tal como a letra S. SU tem duas letras: o S representa o leito do riacho; o U representa um copo.",
+  etCardTitle: "Sabia que? As letras ET formam a imagem da carne (turco: et)",
+  etCardText: "Quando o E dá uma cambalhota para a direita torna-se uma mesa de quatro pernas, e em cima põe-se uma perna de vaca. O T torna-se um machado de dois gumes para cortar a carne.",
   sea74Title: "Você sabia? O 7 dá uma cambalhota e vira 74",
   sea74Text: "Foram examinados 74 mares; com valor raiz 7 ou 8: 19 de raiz 7, 15 de raiz 8, total 34 → 3 + 4 = 7. Quando o (7) dá uma cambalhota vira 4; 7 e 4 lado a lado dão de novo 74!",
   sea74Note: "(O número total de todos os mares do mundo é 74: não é um número oficial, mas geral; pode variar conforme a fonte.)",
