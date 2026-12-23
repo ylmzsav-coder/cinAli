@@ -139,20 +139,20 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
         <>
           <div className="stroke-g">
             <h4>⚠️ {t("strokeGTitle")}</h4>
-            <p>{t("strokeGText")}</p>
+            <p>{redSums(t("strokeGText"))}</p>
             <div className="stroke-rows">
               <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><GLetter apart /></div></div>
               <span className="stroke-arrow" aria-hidden>→</span>
               <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><GLetter apart={false} /></div></div>
             </div>
-            <p className="stroke-sum"><b>G</b> = 1 + 1 = <b>2</b> · <b>Ğ</b> = 2 + 1 = <b>3</b></p>
+            <p className="stroke-sum"><b>G</b> = 1 + 1 = <b className="stroke-red">2</b> · <b>Ğ</b> = 2 + 1 = <b className="stroke-red">3</b></p>
           </div>
           <div className="stroke-g">
             <h4>🔍 {t("strokePBTitle")}</h4>
-            <p>{t("strokePBText")}</p>
+            <p>{redSums(t("strokePBText"))}</p>
             <div className="stroke-rows">
-              <div className="stroke-row"><small>P</small><div className="stroke-pair"><PathLetter strokes={P_STROKES} apart label="P" /><PathLetter strokes={P_STROKES} apart={false} label="P" /></div><b className="stroke-total">P = 2</b></div>
-              <div className="stroke-row"><small>B</small><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /><PathLetter strokes={B_STROKES} apart={false} label="B" /></div><b className="stroke-total">B = 3</b></div>
+              <div className="stroke-row"><small>P</small><div className="stroke-pair"><PathLetter strokes={P_STROKES} apart label="P" /><PathLetter strokes={P_STROKES} apart={false} label="P" /></div><b className="stroke-total">P = <span className="stroke-red">2</span></b></div>
+              <div className="stroke-row"><small>B</small><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /><PathLetter strokes={B_STROKES} apart={false} label="B" /></div><b className="stroke-total">B = <span className="stroke-red">3</span></b></div>
             </div>
           </div>
           <details className="stroke-table">
@@ -177,13 +177,13 @@ function UStudy() {
   return (
     <div className="stroke-g stroke-u">
       <h4>⭐ {t("strokeUTitle")}</h4>
-      <p>{t("strokeUText")}</p>
+      <p>{redSums(t("strokeUText"))}</p>
       <div className="stroke-rows">
         <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><PathLetter strokes={U_STROKES} apart label="Ü" /></div></div>
         <span className="stroke-arrow" aria-hidden>→</span>
         <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><PathLetter strokes={U_STROKES} apart={false} label="Ü" /></div></div>
       </div>
-      <p className="stroke-sum"><b>U</b> = <b>3</b> · <b>Ü</b> = 3 + 1 + 1 = <b>5</b></p>
+      <p className="stroke-sum"><b>U</b> = <b className="stroke-red">3</b> · <b>Ü</b> = 3 + 1 + 1 = <b className="stroke-red">5</b></p>
     </div>
   );
 }
@@ -213,6 +213,14 @@ function StrokeAlphabet() {
   );
 }
 
+/** Yazıdaki "= 2" gibi sonuç sayıları kırmızı (kullanıcının isteği). */
+function redSums(text: string) {
+  return text.split(/(=\s*\d+)/).map((part, i) => {
+    const m = /^(=\s*)(\d+)$/.exec(part);
+    return m ? <span key={i}>{m[1]}<b className="stroke-red">{m[2]}</b></span> : part;
+  });
+}
+
 export function StrokeExtras() {
   return (
     <section className="stroke-demo stroke-extras" aria-label={t("strokeExtrasTitle")}>
@@ -223,20 +231,20 @@ export function StrokeExtras() {
       <div className="stroke-extras-grid">
         <div className="stroke-g">
           <h4>✏️ {t("strokeGShort")}</h4>
-          <p>{t("strokeGText")}</p>
+          <p>{redSums(t("strokeGText"))}</p>
           <div className="stroke-rows">
             <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><GLetter apart /></div></div>
             <span className="stroke-arrow" aria-hidden>→</span>
             <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><GLetter apart={false} /></div></div>
           </div>
-          <p className="stroke-sum"><b>G</b> = 1 + 1 = <b>2</b> · <b>Ğ</b> = 2 + 1 = <b>3</b></p>
+          <p className="stroke-sum"><b>G</b> = 1 + 1 = <b className="stroke-red">2</b> · <b>Ğ</b> = 2 + 1 = <b className="stroke-red">3</b></p>
         </div>
         <div className="stroke-g">
           <h4>🔍 {t("strokePBTitle")}</h4>
-          <p>{t("strokePBText")}</p>
+          <p>{redSums(t("strokePBText"))}</p>
           <div className="stroke-rows">
-            <div className="stroke-row"><small>P</small><div className="stroke-pair"><PathLetter strokes={P_STROKES} apart label="P" /><PathLetter strokes={P_STROKES} apart={false} label="P" /></div><b className="stroke-total">P = 2</b></div>
-            <div className="stroke-row"><small>B</small><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /><PathLetter strokes={B_STROKES} apart={false} label="B" /></div><b className="stroke-total">B = 3</b></div>
+            <div className="stroke-row"><small>P</small><div className="stroke-pair"><PathLetter strokes={P_STROKES} apart label="P" /><PathLetter strokes={P_STROKES} apart={false} label="P" /></div><b className="stroke-total">P = <span className="stroke-red">2</span></b></div>
+            <div className="stroke-row"><small>B</small><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /><PathLetter strokes={B_STROKES} apart={false} label="B" /></div><b className="stroke-total">B = <span className="stroke-red">3</span></b></div>
           </div>
         </div>
         <UStudy />

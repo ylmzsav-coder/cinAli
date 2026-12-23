@@ -4114,3 +4114,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .stroke-extras-head > .stroke-more-side[open] > summary::before { content: "🔼"; }
 .stroke-extras-head > .stroke-more-side > summary:active { transform: translateY(1px); }
 .et-card .et-big { height: 92px; }
+.stroke-demo .stroke-red { color: #ff5252; } /* çizgi çalışmasında sonuç sayıları kırmızı (kullanıcının isteği) */
