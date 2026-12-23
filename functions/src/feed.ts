@@ -211,7 +211,7 @@ export const followList = onCall(async (req) => {
   if (!uid) fail("badRequest", {}, "invalid-argument");
   const snap = kind === "following"
     ? await db.collection("users").doc(uid).collection("friends").select().limit(FOLLOW_LIST_MAX).get()
-    : await db.collectionGroup("friends").where("fid", "==", uid).select().limit(FOLLOW_LIST_MAX).get();
+    : await db.collectionGroup("friends").where("fid", "==", uid).orderBy("since", "desc").select().limit(FOLLOW_LIST_MAX).get(); // en yeni takipçiler (liste sınırlı)
   const ids = [...new Set(snap.docs.map((d) => (kind === "following" ? d.id : d.ref.parent.parent?.id ?? "")).filter(Boolean))];
   if (!ids.length) return { list: [] };
   const [hide, docs] = await Promise.all([hiddenUids(me, ids), db.getAll(...ids.map((id) => db.collection("users").doc(id)))]);

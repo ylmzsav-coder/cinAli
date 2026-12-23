@@ -56,7 +56,7 @@ async function player(browser, name, photo) {
     const posts = await (await fetch(`${DB}/feedPosts`, { headers: H })).json();
     const aUid = posts.documents.find((d) => d.fields.name?.stringValue === "Ayse").fields.uid.stringValue;
     const writes = [];
-    for (let i = 0; i < 1250; i++) writes.push({ update: { name: `projects/demo-cinali/databases/(default)/documents/users/fan${i}/friends/${aUid}`, fields: { name: { stringValue: "Ayse" }, fid: { stringValue: aUid } } } });
+    for (let i = 0; i < 1250; i++) writes.push({ update: { name: `projects/demo-cinali/databases/(default)/documents/users/fan${i}/friends/${aUid}`, fields: { name: { stringValue: "Ayse" }, fid: { stringValue: aUid }, since: { integerValue: String(([0, 1, 10].includes(i) ? 2e12 : 1e12) + i) } } } }); // adlı üç takipçi en yeni (liste en yeniden 200 kişi)
     // Listede görünsünler diye üç takipçinin oyuncu kaydı
     for (const [i, n] of [[0, "Zeynep"], [1, "Mert"], [10, "Elif"]]) writes.push({ update: { name: `projects/demo-cinali/databases/(default)/documents/users/fan${i}`, fields: { name: { stringValue: n }, gamesPlayed: { integerValue: "10" }, gamesWon: { integerValue: "6" } } } });
     for (let i = 0; i < 2; i++) writes.push({ update: { name: `projects/demo-cinali/databases/(default)/documents/users/${aUid}/friends/pal${i}`, fields: { name: { stringValue: "Pal" }, fid: { stringValue: `pal${i}` } } } });
