@@ -5,7 +5,7 @@ const de: Messages = {
   loadingDict: "Wörterbuch wird geladen…",
   dictError: "Das Wörterbuch konnte nicht geladen werden. Prüfe deine Internetverbindung und lade die Seite neu.",
   defaultName: "Du",
-  botNames: ["Lena", "Jonas", "Mia", "Leon", "Emma", "Paul", "Hannah", "Felix", "Sophie", "Lukas", "Anna", "Finn", "Marie", "Elias", "Lea", "Ben", "Laura", "Noah", "Julia", "Luis", "Lina", "Max", "Clara", "Moritz", "Sarah", "Tim", "Johanna", "Jan", "Emilia", "Niklas", "Charlotte", "Tom", "Ida", "Erik", "Greta", "Jakob", "Frieda", "Philipp", "Nina", "Simon", "Ella", "Fabian", "Lisa", "David", "Leonie", "Julian", "Amelie", "Florian", "Theresa", "Tobias", "Katharina", "Matthias", "Helena", "Sebastian", "Paula", "Stefan", "Carla", "Markus", "Mila", "Anton"],
+  botNames: ["Jonas", "Lena", "Leon", "Paul", "Mia", "Felix", "Lukas", "Emma", "Finn", "Elias", "Hannah", "Ben", "Noah", "Sophie", "Luis", "Max", "Anna", "Moritz", "Tim", "Marie", "Jan", "Niklas", "Lea", "Tom", "Erik", "Laura", "Jakob", "Philipp", "Julia", "Simon", "Fabian", "Lina", "David", "Julian", "Clara", "Florian", "Tobias", "Sarah", "Matthias", "Sebastian", "Johanna", "Stefan", "Markus", "Emilia", "Anton", "Leo", "Charlotte", "Maximilian", "Henry", "Ida", "Oskar", "Karl", "Greta", "Emil", "Jonathan", "Frieda", "Benedikt", "Valentin", "Nina", "Konstantin"],
   back: "‹ Zurück",
   language: "Sprache",
   wordLanguage: "Wortsprache",

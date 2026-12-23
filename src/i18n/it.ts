@@ -5,7 +5,7 @@ const it: Messages = {
   loadingDict: "Caricamento del dizionario…",
   dictError: "Impossibile caricare il dizionario. Controlla la connessione e ricarica la pagina.",
   defaultName: "Tu",
-  botNames: ["Giulia", "Francesco", "Sofia", "Alessandro", "Aurora", "Leonardo", "Alice", "Lorenzo", "Ginevra", "Mattia", "Emma", "Andrea", "Giorgia", "Gabriele", "Beatrice", "Riccardo", "Chiara", "Tommaso", "Anna", "Edoardo", "Martina", "Matteo", "Sara", "Davide", "Greta", "Federico", "Elena", "Marco", "Francesca", "Luca", "Noemi", "Pietro", "Viola", "Simone", "Camilla", "Giuseppe", "Arianna", "Antonio", "Valentina", "Nicolò", "Elisa", "Filippo", "Ludovica", "Stefano", "Irene", "Paolo", "Silvia", "Michele", "Caterina", "Daniele", "Laura", "Giovanni", "Marta", "Roberto", "Serena", "Fabio", "Bianca", "Salvatore", "Rebecca", "Enrico"],
+  botNames: ["Francesco", "Giulia", "Alessandro", "Leonardo", "Sofia", "Lorenzo", "Mattia", "Aurora", "Andrea", "Gabriele", "Alice", "Riccardo", "Tommaso", "Ginevra", "Edoardo", "Matteo", "Emma", "Davide", "Federico", "Giorgia", "Marco", "Luca", "Beatrice", "Pietro", "Simone", "Chiara", "Giuseppe", "Antonio", "Anna", "Nicolò", "Filippo", "Martina", "Stefano", "Paolo", "Sara", "Michele", "Daniele", "Greta", "Giovanni", "Roberto", "Elena", "Fabio", "Salvatore", "Francesca", "Enrico", "Diego", "Noemi", "Samuele", "Christian", "Viola", "Alessio", "Vincenzo", "Camilla", "Emanuele", "Jacopo", "Arianna", "Cristian", "Massimo", "Valentina", "Claudio"],
   back: "‹ Indietro",
   language: "Lingua",
   wordLanguage: "Lingua delle parole",

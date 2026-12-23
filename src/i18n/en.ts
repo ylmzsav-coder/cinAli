@@ -5,7 +5,7 @@ const en: Messages = {
   loadingDict: "Loading dictionary…",
   dictError: "Could not load the dictionary. Check your internet connection and reload the page.",
   defaultName: "You",
-  botNames: ["Emma", "Liam", "Olivia", "Ava", "Noah", "Mia", "Grace", "Jack", "Ella", "James", "Sophia", "Lucas", "Amelia", "Oliver", "Isla", "Harry", "Chloe", "George", "Lily", "Charlie", "Ruby", "Thomas", "Emily", "Henry", "Daisy", "Oscar", "Lucy", "William", "Poppy", "Jacob", "Alice", "Ethan", "Sophie", "Daniel", "Evie", "Samuel", "Hannah", "Leo", "Jessica", "Joseph", "Holly", "Max", "Megan", "Ben", "Zoe", "Ryan", "Amber", "Luke", "Freya", "Adam", "Rose", "Alfie", "Molly", "Toby", "Katie", "Owen", "Ivy", "Sam", "Laura", "Dylan"],
+  botNames: ["Liam", "Emma", "Noah", "Jack", "Olivia", "James", "Lucas", "Ava", "Oliver", "Harry", "Mia", "George", "Charlie", "Grace", "Thomas", "Henry", "Ella", "Oscar", "William", "Sophia", "Jacob", "Ethan", "Amelia", "Daniel", "Samuel", "Isla", "Leo", "Joseph", "Chloe", "Max", "Ben", "Lily", "Ryan", "Luke", "Ruby", "Adam", "Alfie", "Emily", "Toby", "Owen", "Daisy", "Sam", "Dylan", "Lucy", "Jake", "Matthew", "Poppy", "Nathan", "Lewis", "Alice", "Callum", "Finley", "Sophie", "Reuben", "Joshua", "Evie", "Edward", "Archie", "Hannah", "Arthur"],
   back: "‹ Back",
   language: "Language",
   wordLanguage: "Word language",

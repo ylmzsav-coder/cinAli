@@ -5,7 +5,7 @@ const pt: Messages = {
   loadingDict: "Carregando dicionário…",
   dictError: "Não foi possível carregar o dicionário. Verifique sua conexão e recarregue a página.",
   defaultName: "Você",
-  botNames: ["Maria", "João", "Ana", "Pedro", "Beatriz", "Tiago", "Inês", "Rodrigo", "Mariana", "Francisco", "Leonor", "Martim", "Matilde", "Duarte", "Carolina", "Afonso", "Sofia", "Gonçalo", "Laura", "Diogo", "Clara", "Rafael", "Lara", "Tomás", "Alice", "Gabriel", "Joana", "Miguel", "Rita", "Lucas", "Catarina", "Santiago", "Eva", "Guilherme", "Marta", "Bernardo", "Luísa", "Vasco", "Bianca", "Henrique", "Helena", "Rui", "Teresa", "Nuno", "Isabel", "Bruno", "Camila", "Hugo", "Sara", "Paulo", "Vitória", "Filipe", "Leticia", "Ricardo", "Larissa", "André", "Raquel", "Fernando", "Júlia", "Caio"],
+  botNames: ["João", "Maria", "Pedro", "Tiago", "Ana", "Rodrigo", "Francisco", "Beatriz", "Martim", "Duarte", "Inês", "Afonso", "Gonçalo", "Mariana", "Diogo", "Rafael", "Leonor", "Tomás", "Gabriel", "Matilde", "Miguel", "Lucas", "Carolina", "Santiago", "Guilherme", "Sofia", "Bernardo", "Vasco", "Laura", "Henrique", "Rui", "Clara", "Nuno", "Bruno", "Lara", "Hugo", "Paulo", "Alice", "Filipe", "Ricardo", "Joana", "André", "Fernando", "Rita", "Caio", "Leonardo", "Catarina", "Lourenço", "Salvador", "Eva", "Simão", "Dinis", "Marta", "Martinho", "Gustavo", "Luísa", "Mateus", "Benjamim", "Bianca", "Artur"],
   back: "‹ Voltar",
   language: "Idioma",
   wordLanguage: "Idioma das palavras",
