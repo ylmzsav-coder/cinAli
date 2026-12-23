@@ -11,6 +11,9 @@ Bu dosya her yeni oturumun başında okunur.
   değişikliklerde: oyun kuralları, yeni oyun, ortak ekranlar). Push'tan sonra GitHub derlemesini bekleme;
   linkleri hemen ver (APK linki için çalışma numarasını `gh run list --commit <sha>` ile al), hata çıkarsa
   sonraki mesajda bildir.
+- **Oturum başında test durumu (kullanıcının isteği, 23.12.2026):** her oturumun ilk cevabından önce GitHub'daki son
+  "Otomatik testler" çalışmasına bak (`gh api "repos/ylmzsav-coder/cinAli/actions/runs?per_page=20"`); başarısızsa
+  kullanıcıya söyle ve düzelt (kullanıcı hata e-postalarını gözden kaçırabilir).
 - Bu depo **herkese açıktır**: kişisel bilgi (doğum tarihi, doğum yeri, e-posta parolası vb.) ve kullanıcının kişisel inanç notları depoya yazılmaz. Gizli bilgiler yalnızca GitHub secrets'ta durur.
 - Telifli görsel kullanılmaz; simgeler özgün SVG olarak çizilir.
   İstisna (kullanıcının onayı, Aralık 2026): Pişti kâğıt yüzleri kamu malı (CC0) klasik destedir —
