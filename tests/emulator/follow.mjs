@@ -45,6 +45,8 @@ check("üç kişi ekledi, A iki kişiyi ekledi: A 3/2", (await counts(E, A)) ===
   check("takipçi listesi: onu ekleyenler", names(fol) === "Banu,Cem,Dila", names(fol));
   const ing = await E.call("followList", { uid: A.uid, kind: "following" });
   check("takip listesi: kendi listesindekiler", names(ing) === "Banu,Ece", names(ing));
+  check("kısa listede sonraki sayfa yok (next boş)", fol.next === null && ing.next === null);
+  check("geçersiz sayfa imleci reddedilir", await E.call("followList", { uid: A.uid, kind: "followers", after: "users/x" }).then(() => false, () => true));
   check("listede seviye ve fotoğraf alanları var", fol.list.every((x) => typeof x.rate === "number" && "photo" in x && x.uid));
   await E.call("blockPlayer", { targetUid: C.uid, name: "Cem" });
   check("engellediği oyuncu listede görünmez", names(await E.call("followList", { uid: A.uid, kind: "followers" })) === "Banu,Dila");

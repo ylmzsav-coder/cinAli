@@ -264,7 +264,7 @@ export interface FeedApi {
   removeComment(id: string, cid: string): Promise<void>;
   report(id: string, cid?: string): Promise<void>;
   /** Takipçi (onu ekleyenler) ya da takip (kendi arkadaş listesi) listesi */
-  follows(uid: string, kind: FollowKind): Promise<FeedAuthor[]>;
+  follows(uid: string, kind: FollowKind, after?: string | null): Promise<{ list: FeedAuthor[]; next: string | null }>;
   /** Oyuncuyu takip et / takibi bırak (takip edilene "… seni takip etmeye başladı" bildirimi gider) */
   follow(uid: string, on: boolean): Promise<void>;
 }
@@ -306,6 +306,6 @@ export const localFeed: FeedApi = {
   async remove(id) { if (!deletePost(id)) throw new Error("deleteFailed"); },
   async removeComment(id, cid) { deleteComment(id, cid); },
   async report() { /* cihazda başka oyuncu yok */ },
-  async follows() { return []; /* arkadaş listesi çevrimiçi */ },
+  async follows() { return { list: [], next: null }; /* arkadaş listesi çevrimiçi */ },
   async follow() { throw new Error("offline"); /* takip çevrimiçi */ },
 };

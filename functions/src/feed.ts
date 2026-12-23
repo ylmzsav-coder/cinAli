@@ -209,11 +209,20 @@ export const followList = onCall(async (req) => {
   const uid = str(req.data?.uid);
   const kind = req.data?.kind === "following" ? "following" : "followers";
   if (!uid) fail("badRequest", {}, "invalid-argument");
-  const snap = kind === "following"
-    ? await db.collection("users").doc(uid).collection("friends").select().limit(FOLLOW_LIST_MAX).get()
-    : await db.collectionGroup("friends").where("fid", "==", uid).orderBy("since", "desc").select().limit(FOLLOW_LIST_MAX).get(); // en yeni takipçiler (liste sınırlı)
+  // Sayfa sayfa: en yeniden eskiye 200'er kişi; "after" bir önceki sayfanın son kaydı ("Daha fazla göster")
+  const after = str(req.data?.after);
+  let q = kind === "following"
+    ? db.collection("users").doc(uid).collection("friends").orderBy("since", "desc")
+    : db.collectionGroup("friends").where("fid", "==", uid).orderBy("since", "desc");
+  if (after) {
+    if (!/^users\/[^/]+\/friends\/[^/]+$/.test(after)) fail("badRequest", {}, "invalid-argument");
+    const cur = await db.doc(after).get();
+    if (cur.exists) q = q.startAfter(cur);
+  }
+  const snap = await q.select("since").limit(FOLLOW_LIST_MAX).get();
+  const next = snap.docs.length === FOLLOW_LIST_MAX ? snap.docs[snap.docs.length - 1].ref.path : null;
   const ids = [...new Set(snap.docs.map((d) => (kind === "following" ? d.id : d.ref.parent.parent?.id ?? "")).filter(Boolean))];
-  if (!ids.length) return { list: [] };
+  if (!ids.length) return { list: [], next };
   const [hide, docs] = await Promise.all([hiddenUids(me, ids), db.getAll(...ids.map((id) => db.collection("users").doc(id)))]);
   const list = docs.filter((d) => d.exists && !hide.has(d.id)).map((d) => {
     const u = d.data() ?? {};
@@ -221,7 +230,7 @@ export const followList = onCall(async (req) => {
     return { uid: d.id, name: (u.name as string) || "?", photo: (u.photo as string | undefined) ?? null, rate: ratePercent(won, played), played, won, favorite: null };
   });
   list.sort((a, b) => a.name.localeCompare(b.name, "tr"));
-  return { list };
+  return { list, next };
 });
 
 /**

@@ -4123,3 +4123,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 @media (max-height: 500px) { .stat.stat-pie .pie { width: 84px; height: 84px; } .stat.stat-pie { padding: 6px 12px; } }
 .hub-kok-row > .hub-kok-btn { background: transparent !important; box-shadow: none !important; } /* Kök değeri düğmesi: zemin rengiyle aynı (kullanıcının isteği), sarı çerçeve kalır */
 .hub-kok-row > .hub-kok-btn { white-space: nowrap !important; font-size: clamp(0.8rem, 1.9vw, 1.05rem) !important; } /* uzun ad tek satır */
+.feed-follow-more { width: 100%; margin-top: 8px; }

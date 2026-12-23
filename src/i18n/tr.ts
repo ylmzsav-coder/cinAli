@@ -1187,6 +1187,7 @@ const tr = {
   feedSince: "Katılma",
   feedFollowers: "Takipçiler",
   feedFollowing: "Takip",
+  feedFollowMore: "🔽 Daha fazla göster",
   feedFollowEmpty: "Listede kimse yok.",
   feedFollowOffline: "Takip listesi çevrimiçi oyun açılınca burada görünür.",
   feedKindText: "Yazıyor",

@@ -35,7 +35,7 @@ export const cloudFeed: FeedApi = {
   async remove(id) { await call("feedDelete", { id }); },
   async removeComment(id, cid) { await call("feedDeleteComment", { id, cid }); },
   async report(id, cid) { await call("feedReport", { id, cid }); },
-  async follows(uid, kind) { return (await call<{ list: FeedAuthor[] }>("followList", { uid, kind })).list; },
+  async follows(uid, kind, after) { const r = await call<{ list: FeedAuthor[]; next?: string | null }>("followList", { uid, kind, after: after ?? undefined }); return { list: r.list, next: r.next ?? null }; },
   // Takip = kişiyi kendi listesine eklemek (tek taraflı); bırakınca listeden çıkar
   async follow(uid, on) { await call(on ? "sendFriendRequest" : "removeFriend", on ? { targetUid: uid } : { friendUid: uid }); },
 };

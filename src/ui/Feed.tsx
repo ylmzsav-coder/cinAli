@@ -141,11 +141,22 @@ function Followers({ n, onOpen }: { n?: Follow; onOpen: (kind: FollowKind) => vo
 function FollowSheet({ who, kind, ctx, onClose }: { who: FeedAuthor; kind: FollowKind; ctx: Ctx; onClose: () => void }) {
   const [list, setList] = useState<FeedAuthor[] | null>(null);
   const [err, setErr] = useState<string | null>(null);
+  // Liste 200'er kişilik sayfalarla gelir; "Daha fazla göster" sonraki sayfayı ekler (kullanıcının isteği)
+  const [next, setNext] = useState<string | null>(null);
+  const [more, setMore] = useState(false);
+  const uid = who.uid ?? ctx.me.uid;
   useEffect(() => {
-    const uid = who.uid ?? ctx.me.uid;
     if (!CLOUD || !uid) { setList([]); return; }
-    ctx.api.follows(uid, kind).then(setList, (e) => { setErr(errorText(e)); setList([]); });
+    ctx.api.follows(uid, kind).then((r) => { setList(r.list); setNext(r.next); }, (e) => { setErr(errorText(e)); setList([]); });
   }, [who.uid, kind]); // eslint-disable-line react-hooks/exhaustive-deps
+  const loadMore = () => {
+    if (!uid || !next || more) return;
+    setMore(true);
+    ctx.api.follows(uid, kind, next).then((r) => {
+      setList((l) => { const seen = new Set((l ?? []).map((p) => p.uid)); return [...(l ?? []), ...r.list.filter((p) => !seen.has(p.uid))]; });
+      setNext(r.next);
+    }, (e) => setErr(errorText(e))).finally(() => setMore(false));
+  };
   const title = `${who.name} · ${t(kind === "followers" ? "feedFollowers" : "feedFollowing")}`;
   return (
     <div className="modal-bg feed-follow-bg" onClick={(e) => { e.stopPropagation(); onClose(); }}>
@@ -165,6 +176,7 @@ function FollowSheet({ who, kind, ctx, onClose }: { who: FeedAuthor; kind: Follo
                 <TierBadge rate={p.rate} />
               </button>
             ))}
+          {next && <button type="button" className="big feed-follow-more" disabled={more} onClick={loadMore}>{more ? "…" : t("feedFollowMore")}</button>}
         </div>
       </div>
     </div>

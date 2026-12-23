@@ -1180,6 +1180,7 @@ const fr: Messages = {
   feedSince: "Inscrit",
   feedFollowers: "Abonnés",
   feedFollowing: "Abonnements",
+  feedFollowMore: "🔽 Afficher plus",
   feedFollowEmpty: "Personne pour l'instant.",
   feedFollowOffline: "La liste d'amis apparaîtra ici quand le jeu en ligne sera disponible.",
   feedKindText: "Texte",
