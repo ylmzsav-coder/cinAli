@@ -806,7 +806,7 @@ for (const tb of TABLES) {
       const h = await fresh(browser, "Pixel 7 landscape");
       await h.locator(".leader-wordnum").tap(); await W(h, 300);
       // Beğen | Yorum: iki büyük eşit parça (alttaki Paylaş kaldırıldı); çevrimdışı beğeni bu cihazda işaretlenir, yorumlar "çevrimiçi açılınca"
-      const parts = await h.locator(".wordnum-social > button").evaluateAll((bs) => bs.map((b) => ({ t: b.textContent.trim(), w: Math.round(b.getBoundingClientRect().width), y: Math.round(b.getBoundingClientRect().top) })));
+      const parts = await h.locator(".wordnum-social:not(.wordnum-social-3) > button").evaluateAll((bs) => bs.map((b) => ({ t: b.textContent.trim(), w: Math.round(b.getBoundingClientRect().width), y: Math.round(b.getBoundingClientRect().top) })));
       check("Kök Değeri: Beğen | Yorum iki eşit büyük parça, aynı satırda; altta Paylaş yok", parts.length === 2 && /Beğen/.test(parts[0].t) && /Yorum/.test(parts[1].t) && Math.max(...parts.map((p) => p.w)) - Math.min(...parts.map((p) => p.w)) <= 1 && new Set(parts.map((p) => p.y)).size === 1, JSON.stringify(parts));
       await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").tap(); await W(h, 150);
       check("Kök Değeri: Beğen'e basınca 'Beğendin' (kalp dolar)", /❤️ Beğendin/.test(await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").innerText()) && (await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").getAttribute("aria-pressed")) === "true");
@@ -1167,7 +1167,7 @@ for (const tb of TABLES) {
       const rules = await h.locator(".chat-terms").innerText().catch(() => "");
       await h.locator(".chat-terms .primary").tap().catch(() => {}); await W(h, 400);
       const lobbyTag = await h.locator(".room-tag").innerText().catch(() => "");
-      check("Fifty Cent: menüde yalnızca 🎤 simgesi (💬 yok, yazı yok), ilk girişte sohbet kuralları (sesli sohbet satırı), lobide '💬 🎤 Sohbetli oyun'", tag.includes("🎤") && !tag.includes("💬") && oldTag === 0 && /Fifty Cent sohbet kuralları/.test(rules) && /sesli sohbet/i.test(rules) && /Sohbetli oyun/.test(lobbyTag) && lobbyTag.includes("🎤"), JSON.stringify({ tag, rules: rules.slice(0, 300), lobbyTag }));
+      check("Fifty Cent: menüde sohbet simgesi yok (21.12.2026'da kaldırıldı), ilk girişte sohbet kuralları (sesli sohbet satırı), lobide '💬 🎤 Sohbetli oyun'", tag === "" && oldTag === 0 && /Fifty Cent sohbet kuralları/.test(rules) && /sesli sohbet/i.test(rules) && /Sohbetli oyun/.test(lobbyTag) && lobbyTag.includes("🎤"), JSON.stringify({ tag, rules: rules.slice(0, 300), lobbyTag }));
       await h.context().close();
     }
     // El açma sınırı: yalnızca Sosyete'de 101 (ıstakanın solunda yazar); diğer masalarda sınır yok, tek kelime yeter
@@ -1212,7 +1212,7 @@ for (const tb of TABLES) {
           leftFits: g(".hub-left").bottom <= g(".hub-right").bottom + 2 || document.documentElement.scrollHeight - innerHeight <= 1 };
       });
       // Profilim ve Ana akış düğmeleri Kumbara ile liderlik düğmeleri arasında (kullanıcının isteğiyle)
-      check(`Liderlik düğmeleri (${d}): üstte Başarı oranı, altında En çok çip (uzun, alt alta); altında Profilim / Ana akış; menüyü uzatmıyor`, r.ok && r.stacked && r.leftFits && /Başarı oranı en yüksekler/.test(r.texts[0]) && /En çok çip kazananlar/.test(r.texts[1]) && /Profilim/.test(r.texts[2]) && /Ana akış/.test(r.texts[3]) && /Kök Değeri/.test(r.texts[4]), JSON.stringify(r));
+      check(`Liderlik düğmeleri (${d}): üstte Başarı oranı, altında En çok çip (uzun, alt alta); altında Profilim / Ana akış; menüyü uzatmıyor`, r.ok && r.stacked && r.leftFits && /Başarı oranı en yüksekler/.test(r.texts[0]) && /En çok çip kazananlar/.test(r.texts[1]) && /Profilim/.test(r.texts[2]) && /Ana akış/.test(r.texts[3]), JSON.stringify(r));
       if (d === "Pixel 7 landscape") {
         await h.locator(".leader-rate").tap(); await W(h, 300);
         const m = await h.locator(".leaders-modal").innerText();

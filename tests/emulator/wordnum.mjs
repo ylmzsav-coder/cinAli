@@ -51,7 +51,7 @@ check("30 sn dolmadan ikinci yorum: çok hızlı", (await errCode(A.call("wordNu
 check("küfürlü yorum yayımlanmaz", (await errCode(B.call("wordNumComment", { text: "bu ne amk", uiLang: "tr" }))) === "commentBlocked");
 check("bağlantılı yorum yayımlanmaz", (await errCode(B.call("wordNumComment", { text: "bakın www.ornek.com" }))) === "noLinks");
 check("boş yorum geçersiz", (await errCode(B.call("wordNumComment", { text: "   " }))) === "badRequest");
-check("200 karakterden uzun yorum geçersiz", (await errCode(B.call("wordNumComment", { text: "a".repeat(201) }))) === "textTooLong");
+check("1.000 karakterden uzun yorum geçersiz", (await errCode(B.call("wordNumComment", { text: "a".repeat(1001) }))) === "textTooLong");
 feed = await C.call("wordNumFeed", {});
 check("engellenen yorumlar listede yok", !feed.list.some((c) => /amk|ornek/.test(c.text)));
 // Günde en fazla 5
