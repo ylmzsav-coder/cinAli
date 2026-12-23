@@ -183,6 +183,8 @@ function EvCard() {
         <span className="ev-arrow">→</span>
         {/* Bitmiş ev: aynı çizgiler, daha kalın; kırmızı çatı, kahverengi duvar ve temel, ortada kapı (kullanıcının isteği) */}
         <svg viewBox="0 0 150 120" className="ev-fig ev-house">
+          {/* Minik siyah baca: çatının sağında, alt ucu çatının arkasında */}
+          <rect x="104" y="16" width="11" height="22" fill="#212121" />
           <g strokeLinecap="round" strokeLinejoin="round" fill="none" strokeWidth="11">
             <polyline points="10,56 75,10 140,56" stroke="#c62828" />
             <polyline points="10,56 10,110 140,110 140,56" stroke="#6d4c41" />
