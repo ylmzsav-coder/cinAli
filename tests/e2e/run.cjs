@@ -826,7 +826,7 @@ for (const tb of TABLES) {
       check("Kök Değeri: Twitter'ın altında 'TIKTOK' düğmesi, tiktok.com/@_ylmzsav adresine gider", (await tt.count()) === 1 && /TIKTOK/.test(await tt.innerText()) && (await tt.getAttribute("href")) === "https://www.tiktok.com/@_ylmzsav");
       const orows = await h.locator(".wordnum-ocean-table tbody tr").allInnerTexts();
       const lastTable = await h.locator(".wordnum-page table").last().getAttribute("class");
-      check("Kök Değeri: Okyanuslar tek tabloda, en altta: PASİFİK, ARKTİK 16 → 7; GÜNEY, OKYANUS 17 → 8", /wordnum-ocean-table/.test(lastTable || "") && orows.length === 6 && /^PASİFİK/.test(orows[1]) && /^ARKTİK/.test(orows[2]) && /^GÜNEY/.test(orows[4]) && /^OKYANUS/.test(orows[5]) && /17\s+8 ✅/.test(orows[5]), `${orows.length} satır`);
+      check("Kök Değeri: Okyanuslar tek tabloda (en altta Dağlar): PASİFİK, ARKTİK 16 → 7; GÜNEY, OKYANUS 17 → 8", /wordnum-mountain-table/.test(lastTable || "") && orows.length === 6 && /^PASİFİK/.test(orows[1]) && /^ARKTİK/.test(orows[2]) && /^GÜNEY/.test(orows[4]) && /^OKYANUS/.test(orows[5]) && /17\s+8 ✅/.test(orows[5]), `${orows.length} satır`);
       // Klavye açılınca yazı kutusu ekranın üstüne kayar (klavyenin altında kalmaz)
       await h.evaluate(() => window.scrollTo(0, 0)); await W(h, 200);
       await h.locator(".wordnum-input").tap(); await W(h, 1000);
@@ -843,7 +843,7 @@ for (const tb of TABLES) {
       const note = await h.locator(".wordnum-energy-note").innerText();
       // Sıralama: uzay+ışık, enerji, okyanuslar
       const heads = await h.locator(".wordnum-page > .wordnum-h, .wordnum-page > div > .wordnum-h").allInnerTexts();
-      check("Kök Değeri: deniz, balık, kanatlı, kara, ülke ve mahalle listeleri kaldırıldı; enerjinin hemen altında okyanuslar, en sonda", !(await h.locator(".wordnum-sea, .wordnum-fish, .wordnum-bird16, .wordnum-bird17, .wordnum-land16, .wordnum-land17, .wordnum-country7, .wordnum-country8").count()) && heads.findIndex((x) => /Okyanus/.test(x)) === heads.findIndex((x) => /Enerji/.test(x)) + 1 && /Okyanus/.test(heads[heads.length - 1]), heads.join(" | "));
+      check("Kök Değeri: balık, kanatlı, kara, ülke ve mahalle listeleri kaldırıldı; enerjinin altında Denizler, Okyanuslar, en sonda Dağlar", !(await h.locator(".wordnum-fish, .wordnum-bird16, .wordnum-bird17, .wordnum-land16, .wordnum-land17, .wordnum-country7, .wordnum-country8").count()) && heads.findIndex((x) => /Denizler/.test(x)) === heads.findIndex((x) => /Enerji/.test(x)) + 1 && heads.findIndex((x) => /Okyanus/.test(x)) === heads.findIndex((x) => /Enerji/.test(x)) + 2 && /Dağlar/.test(heads[heads.length - 1]), heads.join(" | "));
       const spaceNote = await h.locator(".wordnum-table tbody tr").evaluateAll((trs) => trs.map((tr) => tr.className || tr.cells[0].innerText.trim()));
       check("Kelimelerin Kök Değeri: uzay notu (59.049'da 1) uzay altılısının hemen altında, ışık 12'lisinden önce", /59\.049'da 1/.test(await h.locator(".wordnum-space-note").innerText()) && spaceNote.indexOf("wordnum-note-row") === 7 && spaceNote[6] === "KAİNAT" && spaceNote[8] === "wordnum-space-extra" && spaceNote[9] === "wordnum-share-row" && /light/.test(spaceNote[10]), spaceNote.slice(5, 11).join(" | "));
       check("Kelimelerin Kök Değeri: enerji üçlüsü (ŞİMŞEK, YILDIRIM, ENERJİ) hepsi 17 → 8, altında 81'de 1 notu", energy.length === 3 && /ŞİMŞEK/.test(energy[0]) && /YILDIRIM/.test(energy[1]) && /ENERJİ/.test(energy[2]) && energy.every((r) => /17\s+8 ✅/.test(r)) && /81'de 1/.test(note), energy.join(" | ") + " | " + note);
@@ -885,7 +885,7 @@ for (const tb of TABLES) {
       await h.locator(".wordnum-chip:not(.space):not(.light)").first().tap(); await W(h, 200);
       check("Kelimelerin Kök Değeri: listedeki kelimeye dokununca hesabı açılır (7)", (await h.locator(".wordnum-card .wordnum-root b").innerText()).trim() === "7");
       await h.locator(".wordnum-card .primary").tap();
-      await h.locator(".wordnum-famous-btn").tap(); await W(h, 200);
+      await h.locator(".wordnum-famous-btn:not(.wordnum-famous8-btn)").tap(); await W(h, 200);
       const f7 = await h.locator(".famous7-card b").allInnerTexts();
       // Düzen: her grupta kartlar uzundan kısaya; ikişer yan yana; tek kalan son kart ortada
       const f7l = await h.locator(".famous7-group").evaluateAll((gs) => gs.map((g) => {
@@ -900,7 +900,7 @@ for (const tb of TABLES) {
       // Nasıl sayılır: sayfanın en üstünde (ilk tablodan önce), kısa; altında G, P, B çizgi çalışması; harf tablosu "devamı"nda
       const demoFirst = await h.evaluate(() => { const d = document.querySelector(".stroke-demo"), tb = document.querySelector(".wordnum-table"); return !!d && !!tb && !!(d.compareDocumentPosition(tb) & Node.DOCUMENT_POSITION_FOLLOWING); });
       check("Nasıl sayılır kartı sayfanın üstünde, ilk tablodan önce", demoFirst);
-      const ex = await h.evaluate(() => { const d = document.querySelector(".stroke-demo-top"), x = document.querySelector(".stroke-extras"); if (!d || !x) return null; const a = d.getBoundingClientRect(), r = x.getBoundingClientRect(); return { after: d.nextElementSibling === x, gap: Math.round(r.top - a.bottom), h: Math.round(r.height), g: x.querySelectorAll(".stroke-g").length }; });
+      const ex = await h.evaluate(() => { const d = document.querySelector(".stroke-demo-top"), x = document.querySelector(".stroke-extras"); if (!d || !x) return null; const a = d.getBoundingClientRect(), r = x.getBoundingClientRect(); return { after: !!(d.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING), gap: Math.round(r.top - a.bottom), h: Math.round(r.height), g: x.querySelectorAll(".stroke-g").length }; });
       check("Çizgi çalışması (G, P, B, Ü): ET kutusunun hemen altında, açık duran ayrı alan", !!ex && ex.after && ex.gap >= 0 && ex.gap < 40 && ex.h > 80 && ex.g === 3, JSON.stringify(ex));
       await h.locator(".stroke-more > summary").click(); await W(h, 200);
       check("Nasıl sayılır kartı: ET çizgi çizgi (E 4 + T 2 = 6 numaralı çizgi), G 2, P 2 / B 3, Ü 5", (await h.locator(".stroke-demo > .stroke-rows .stroke-num").count()) === 6 && (await h.locator(".stroke-demo > .stroke-sum").innerText()).includes("= 6") && (await h.locator(".stroke-g").count()) === 3 && (await h.locator(".stroke-u .stroke-sum").innerText()).includes("= 5") && (await h.locator(".stroke-total").allInnerTexts()).join(" ") === "P = 2 B = 3");
