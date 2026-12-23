@@ -416,10 +416,10 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   {
     const A = await player(browser, "Yazar"), B = await player(browser, "Okur");
     for (const p of [A, B]) { await p.locator(".leader-wordnum").tap(); await W(p, 400); }
-    await until(async () => /Beğen/.test(await A.locator(".wordnum-like-btn").innerText()), 10000);
-    await A.locator(".wordnum-like-btn").tap();
-    await until(async () => /Beğendin/.test(await A.locator(".wordnum-like-btn").innerText()), 10000);
-    await A.locator(".wordnum-comment-btn").tap();
+    await until(async () => /Beğen/.test(await A.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").innerText()), 10000);
+    await A.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").tap();
+    await until(async () => /Beğendin/.test(await A.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").innerText()), 10000);
+    await A.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-comment-btn").tap();
     await A.locator(".wordnum-comment-input").fill("Enerji üçlüsü çok güzel bir tespit!");
     await A.locator(".wordnum-comment-send").tap();
     const posted = await until(async () => /Enerji üçlüsü çok güzel/.test(await A.locator(".wordnum-comment-list").innerText().catch(() => "")), 15000);
@@ -433,10 +433,10 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     if (await B.locator(".splash-hit").count()) await B.locator(".splash-hit").tap();
     await until(async () => (await B.locator(".leader-wordnum").count()) > 0, 15000);
     await B.locator(".leader-wordnum").tap();
-    await until(async () => (await B.locator(".wordnum-like-btn .wordnum-like-count").count()) > 0, 15000);
-    const likeTxt = await B.locator(".wordnum-like-btn").innerText(), comTxt = await B.locator(".wordnum-comment-btn").innerText();
+    await until(async () => (await B.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn .wordnum-like-count").count()) > 0, 15000);
+    const likeTxt = await B.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").innerText(), comTxt = await B.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-comment-btn").innerText();
     check("diğer oyuncu beğeni ve yorum sayısını görür", /🤍 Beğen\s*·\s*[1-9]/.test(likeTxt) && /Yorum\s*[1-9]/.test(comTxt), `${likeTxt} | ${comTxt}`);
-    await B.locator(".wordnum-comment-btn").tap();
+    await B.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-comment-btn").tap();
     await until(async () => /Enerji üçlüsü çok güzel/.test(await B.locator(".wordnum-comment-list").innerText().catch(() => "")), 15000);
     check("diğer oyuncu yorumu görür; başkasının yorumunda 'Şikâyet et' var", (await B.locator(".wordnum-comment-list li .wordnum-report").count()) > 0 && (await A.locator(".wordnum-comment-list li.mine .wordnum-report").count()) === 0);
     await B.locator(".wordnum-comment-list li .wordnum-report").first().tap();

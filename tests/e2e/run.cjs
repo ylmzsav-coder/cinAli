@@ -808,13 +808,13 @@ for (const tb of TABLES) {
       // Beğen | Yorum: iki büyük eşit parça (alttaki Paylaş kaldırıldı); çevrimdışı beğeni bu cihazda işaretlenir, yorumlar "çevrimiçi açılınca"
       const parts = await h.locator(".wordnum-social > button").evaluateAll((bs) => bs.map((b) => ({ t: b.textContent.trim(), w: Math.round(b.getBoundingClientRect().width), y: Math.round(b.getBoundingClientRect().top) })));
       check("Kök Değeri: Beğen | Yorum iki eşit büyük parça, aynı satırda; altta Paylaş yok", parts.length === 2 && /Beğen/.test(parts[0].t) && /Yorum/.test(parts[1].t) && Math.max(...parts.map((p) => p.w)) - Math.min(...parts.map((p) => p.w)) <= 1 && new Set(parts.map((p) => p.y)).size === 1, JSON.stringify(parts));
-      await h.locator(".wordnum-like-btn").tap(); await W(h, 150);
-      check("Kök Değeri: Beğen'e basınca 'Beğendin' (kalp dolar)", /❤️ Beğendin/.test(await h.locator(".wordnum-like-btn").innerText()) && (await h.locator(".wordnum-like-btn").getAttribute("aria-pressed")) === "true");
-      await h.locator(".wordnum-like-btn").tap(); await W(h, 150);
-      check("Kök Değeri: tekrar basınca beğeni geri alınır", /Beğen$/.test((await h.locator(".wordnum-like-btn").innerText()).trim()));
-      await h.locator(".wordnum-comment-btn").tap(); await W(h, 200);
+      await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").tap(); await W(h, 150);
+      check("Kök Değeri: Beğen'e basınca 'Beğendin' (kalp dolar)", /❤️ Beğendin/.test(await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").innerText()) && (await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").getAttribute("aria-pressed")) === "true");
+      await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").tap(); await W(h, 150);
+      check("Kök Değeri: tekrar basınca beğeni geri alınır", /Beğen$/.test((await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").innerText()).trim()));
+      await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-comment-btn").tap(); await W(h, 200);
       check("Kök Değeri: Yorum paneli açılır (çevrimdışı: çevrimiçi açılınca görünecek)", /çevrimiçi oyun açılınca/.test(await h.locator(".wordnum-comments").innerText()));
-      await h.locator(".wordnum-comment-btn").tap(); await W(h, 150);
+      await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-comment-btn").tap(); await W(h, 150);
       // İstanbul Mahalleleri kartları (34 mahalle kök 7, 34 mahalle kök 8) kullanıcının isteğiyle kaldırıldı
       check("Kök Değeri: İstanbul Mahalleleri kartları yok", (await h.locator(".wordnum-mah-table").count()) === 0 && !/Mahalle/.test(await h.locator(".wordnum-page").innerText()));
       const fb = h.locator(".wordnum-author .wordnum-fb-btn:not(.wordnum-tw-btn):not(.wordnum-tt-btn)");

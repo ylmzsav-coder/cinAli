@@ -113,7 +113,7 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
   return (
     <section className="stroke-demo" aria-label={t("strokeHowTitle")}>
       <h3 className="wordnum-h">✏️ {t("strokeHowTitle")}</h3>
-      <p className="stroke-rule">{t("strokeHowText")}</p>
+      <p className="stroke-rule">{redTotal(t("strokeHowText"))}</p>
       <div className="stroke-rows">
         <div className="stroke-row">
           <small>{t("strokeApart")}</small>
@@ -211,6 +211,12 @@ function StrokeAlphabet() {
       </div>
     </details>
   );
+}
+
+/** Yazının sonundaki toplam sayısı kırmızı ("Toplam 6"; kullanıcının isteği). */
+function redTotal(text: string) {
+  const m = /^([\s\S]*?)(\d+)(\D*)$/.exec(text);
+  return m ? <>{m[1]}<b className="stroke-red">{m[2]}</b>{m[3]}</> : text;
 }
 
 /** Yazıdaki "= 2" gibi sonuç sayıları kırmızı (kullanıcının isteği). */
