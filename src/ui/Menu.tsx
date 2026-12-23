@@ -517,7 +517,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Kelimelerin Kök Değeri: Pişti ve Tavla'nın altında uzun şerit (kullanıcının isteği) */}
           {onWordNum && (
             <div className="hub-row hub-kok-row">
-              <button type="button" className="leader-btn leader-wordnum hub-kok-btn" onClick={onWordNum}>{t("wordNumTitle")}</button>
+              <button type="button" className="leader-btn leader-wordnum hub-kok-btn" onClick={onWordNum}>{t("wordNumMenu")}</button>
             </div>
           )}
         </div>

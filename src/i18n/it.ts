@@ -242,6 +242,7 @@ const it: Messages = {
   quitYes: "Sì, esci",
   feedback: "Reclami / Sugg.",
   wordNumTitle: "Valore radice delle parole",
+  wordNumMenu: "Valore radice numerico delle parole",
   wordNumIntro: "Ogni lettera conta i tratti di penna necessari per scriverla. Si sommano le cifre del totale finché ne resta una: è il valore radice della parola.",
   wordNumDictTotal: "{n} parole con licenza nel dizionario turco",
   wordNumFounded: "Pagina creata il 25 novembre 2026",

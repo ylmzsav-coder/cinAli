@@ -242,6 +242,7 @@ const pt: Messages = {
   quitYes: "Sim, sair",
   feedback: "Recl. / Sugest.",
   wordNumTitle: "Valor raiz das palavras",
+  wordNumMenu: "Valor raiz numérico das palavras",
   wordNumIntro: "Cada letra conta os traços de caneta necessários para escrevê-la. Somam-se os algarismos do total até restar um: é o valor raiz da palavra.",
   wordNumDictTotal: "{n} palavras licenciadas no dicionário turco",
   wordNumFounded: "Página criada em 25 de novembro de 2026",

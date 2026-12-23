@@ -242,6 +242,7 @@ const es: Messages = {
   quitYes: "Sí, salir",
   feedback: "Quejas / Sug.",
   wordNumTitle: "Valor raíz de las palabras",
+  wordNumMenu: "Valor raíz numérico de las palabras",
   wordNumIntro: "Cada letra cuenta tantos trazos de lápiz como se necesitan para escribirla. Se suman las cifras del total hasta quedar una: ese es el valor raíz de la palabra.",
   wordNumDictTotal: "{n} palabras con licencia en el diccionario turco",
   wordNumFounded: "Página creada el 25 de noviembre de 2026",

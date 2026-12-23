@@ -243,6 +243,7 @@ const tr = {
   quitYes: "Evet, çık",
   feedback: "Şikayet / Öneri",
   wordNumTitle: "Kelimelerin Kök Değeri",
+  wordNumMenu: "Kelimelerin Sayısal Kök Değeri",
   wordNumIntro: "Her harf, kalemin kaç hareketle yazıldığına göre sayılır. Toplamın rakamları tek basamak kalana dek toplanır: bu, kelimenin kök değeridir.",
   wordNumDictTotal: "Türkçe sözlükte bulunan lisanslı {n} kelime",
   wordNumFounded: "Sayfanın kuruluş tarihi: 25 Kasım 2026",

@@ -242,6 +242,7 @@ const de: Messages = {
   quitYes: "Ja, verlassen",
   feedback: "Feedback",
   wordNumTitle: "Wurzelwert der Wörter",
+  wordNumMenu: "Numerischer Wurzelwert der Wörter",
   wordNumIntro: "Jeder Buchstabe zählt so viele Striche, wie man zum Schreiben braucht. Die Ziffern der Summe werden addiert, bis eine Ziffer bleibt: das ist der Wurzelwert des Wortes.",
   wordNumDictTotal: "{n} lizenzierte Wörter im türkischen Wörterbuch",
   wordNumFounded: "Seite gegründet: 25. November 2026",

@@ -37,7 +37,7 @@ export function LeaderButtons({ onOpen, onInvite, onFeed, onWordNum }: { onOpen:
         </div>
       )}
       {/* Kelimelerin Kök Değeri: Profilim / Ana akış'ın altında uzun tek şerit (kullanıcının isteği) */}
-      {onWordNum && <button type="button" className="leader-btn leader-wordnum" onClick={onWordNum}>{t("wordNumTitle")}</button>}
+      {onWordNum && <button type="button" className="leader-btn leader-wordnum" onClick={onWordNum}>{t("wordNumMenu")}</button>}
       {/* Arkadaşını davet et: liderlik düğmelerinin altında, yeşil */}
       {onInvite && <button type="button" className="leader-btn leader-invite" onClick={onInvite}>🎁 {t("refBtn")}</button>}
     </div>
