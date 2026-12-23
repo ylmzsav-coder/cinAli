@@ -161,10 +161,10 @@ export const TABLES: TableConfig[] = [
   { id: "caylak25", name: "Çayhane 25", entry: CAYHANE_KUCUK_ENTRY, hands: 1, level: "kolay", prize: CAYHANE_KUCUK_PRIZE },
   { id: "caylak50", name: "Çayhane 50", entry: CAYHANE_ORTA_ENTRY, hands: 1, level: "orta", prize: CAYHANE_ORTA_PRIZE },
   { id: "caylak", name: "Çayhane", entry: TABLE_ENTRY, hands: 1, level: "orta", prize: TABLE_PRIZE },
-  // Çarli: dört kişilik, başarı oranı %31+; iki harfli kelime geçerli; yazılı sohbet yok
-  { id: "carli", name: "Çarli", entry: CARLI_ENTRY, hands: 1, level: "orta", prize: CARLI_PRIZE, minRate: CARLI_MIN_RATE, idleBurn: true },
-  { id: "carli2", name: "Çarli 250", entry: CARLI_ORTA_ENTRY, hands: 1, level: "orta", prize: CARLI_ORTA_PRIZE, minRate: CARLI_MIN_RATE, idleBurn: true },
-  { id: "carli3", name: "Çarli 500", entry: CARLI_BUYUK_ENTRY, hands: 1, level: "orta", prize: CARLI_BUYUK_PRIZE, minRate: CARLI_MIN_RATE, idleBurn: true },
+  // Çarli: dört kişilik, başarı oranı %31+; iki harfli kelime geçerli; yazılı ve sesli sohbet (kullanıcının isteği, 23.12.2026)
+  { id: "carli", name: "Çarli", entry: CARLI_ENTRY, hands: 1, level: "orta", prize: CARLI_PRIZE, minRate: CARLI_MIN_RATE, idleBurn: true, chat: true },
+  { id: "carli2", name: "Çarli 250", entry: CARLI_ORTA_ENTRY, hands: 1, level: "orta", prize: CARLI_ORTA_PRIZE, minRate: CARLI_MIN_RATE, idleBurn: true, chat: true },
+  { id: "carli3", name: "Çarli 500", entry: CARLI_BUYUK_ENTRY, hands: 1, level: "orta", prize: CARLI_BUYUK_PRIZE, minRate: CARLI_MIN_RATE, idleBurn: true, chat: true },
   // Sosyete: dört kişilik profesyonel masalar (100 → 400, 1.000 → 4.000, 10.000 → 40.000)
   { id: "usta", name: "Sosyete", entry: USTA_ENTRY, hands: 1, level: "orta", prize: USTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
   { id: "usta2", name: "Sosyete 1000", entry: SOSYETE_ORTA_ENTRY, hands: 1, level: "usta", prize: SOSYETE_ORTA_PRIZE, minWord: 3, minRate: SOSYETE_MIN_RATE, chat: true, openNeed: SOSYETE_OPEN_NEED, turnSeconds: SOSYETE_TURN_SECONDS },
@@ -245,14 +245,14 @@ export function turnSecondsFor(t: TableConfig): number {
 /** Sohbetli masa ya da Çarli: kimse bitiremezse boşta kalan oyuncunun girişi yanar. */
 // Çiftetelli ve Uzay sohbetli ama ödeme kuralı değişmez (boşta kalanın girişi yanmaz)
 export const isChatType = (type: string | undefined) => { const tb = tableById(type); return !!((tb?.chat && tb.game !== "cifte" && tb.game !== "uzay" && tb.game !== "pisti") || tb?.idleBurn); };
-/** Serbest yazılı sohbet olan masa: Sosyete, Fifty Cent (özel odaları dahil), Word 101 Masa 1-2, Çiftetelli ve Uzay. Çarli ve Çayhane'de yok. */
+/** Serbest yazılı sohbet olan masa: Sosyete, Fifty Cent, Çarli (özel odaları dahil), Word 101 Masa 1-2, Çiftetelli ve Uzay. Çayhane'de yok. */
 export const isTextChatType = (type: string | undefined) => !!tableById(type)?.chat || !!type?.startsWith("w101_");
 /**
  * Sesli sohbet olan masa: Sosyete (4 kişilik ve 2 kişilik özel oda), Fifty Cent (masalar ve özel odaları; Aralık 2026),
- * Word 101 Masa 2, Çiftetelli ve Uzay.
- * firestore.rules'taki liste ile aynı: usta, usta2, usta5, ustaozel, ustaozel2, ustaozel5, ozel2*, w101b_*, cifte*, uzay*.
+ * Çarli (masalar ve özel odaları; 23.12.2026), Word 101 Masa 2, Çiftetelli ve Uzay.
+ * firestore.rules'taki liste ile aynı: usta, usta2, usta5, ustaozel, ustaozel2, ustaozel5, ozel2*, carli*, w101b_*, cifte*, uzay*.
  */
-export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb && (tb.id.startsWith("usta") || /^ozel2[ub]?(ozel)?$/.test(tb.id) || tb.id.startsWith("w101b_") || tb.game === "cifte" || tb.game === "uzay"); };
+export const isVoiceType = (type: string | undefined) => { const tb = privateTableById(type) ?? tableById(type); return !!tb && (tb.id.startsWith("usta") || /^ozel2[ub]?(ozel)?$/.test(tb.id) || tb.id.startsWith("w101b_") || tb.id.startsWith("carli") || tb.game === "cifte" || tb.game === "uzay"); };
 
 /**
  * Uzay ve Çiftetelli masaları: oyunun masası (uzay100/250/500 … ve cifte100/250/500 …, ikisi de 2 kişilik, ödül giriş × 2) ve

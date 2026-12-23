@@ -52,6 +52,8 @@ Bu dosya her yeni oturumun başında okunur.
 - **Odalarda 2 masa (kullanıcının kararı, Aralık 2026):** Çayhane, Çarli, Uzay ve Çiftetelli'de en yüksek girişli masa
   kaldırıldı: Çayhane 25 / 50, Çarli 100 / 250, Uzay 100 / 250, Çiftetelli 100 / 250. Kaldırılan Word Okey masalarının
   tanımları kayıtlı oyunlar için duruyor (`RETIRED_TABLES`, `src/economy/tables.ts`); lobide ve kurallar tablosunda gösterilmez.
+- **Çarli sohbet (kullanıcının isteği, 23.12.2026):** Çarli masaları ve özel odaları da yazılı + sesli sohbetli (`chat: true`,
+  `isVoiceType`, `firestore.rules`); Çayhane'de serbest sohbet yok.
 - **Fifty Cent sesli sohbet (Aralık 2026):** Fifty Cent masaları ve özel odaları yazılı + sesli sohbetli
   (`isVoiceType` ve `firestore.rules` listesi aynı tutulur). Sesli sohbet simgesi her yerde 🎤 emojisi (`src/ui/MicIcon.tsx`).
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
