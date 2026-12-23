@@ -180,6 +180,16 @@ function EvCard() {
         <svg viewBox="0 0 100 70" className="ev-fig"><g {...g}><line x1="10" y1="60" x2="50" y2="14" /><line x1="90" y1="60" x2="50" y2="14" /></g></svg>
         <span className="ev-arrow">→</span>
         <svg viewBox="0 0 150 120" className="ev-fig ev-house"><g {...g}><line x1="10" y1="56" x2="75" y2="10" stroke="#c62828" /><line x1="140" y1="56" x2="75" y2="10" stroke="#c62828" /><line x1="10" y1="110" x2="140" y2="110" /><line x1="10" y1="110" x2="10" y2="56" /><line x1="75" y1="110" x2="75" y2="82" /><line x1="140" y1="110" x2="140" y2="56" /></g></svg>
+        <span className="ev-arrow">→</span>
+        {/* Bitmiş ev: aynı çizgiler, daha kalın; kırmızı çatı, kahverengi duvar ve temel, ortada kapı (kullanıcının isteği) */}
+        <svg viewBox="0 0 150 120" className="ev-fig ev-house">
+          <g strokeLinecap="round" strokeLinejoin="round" fill="none" strokeWidth="11">
+            <polyline points="10,56 75,10 140,56" stroke="#c62828" />
+            <polyline points="10,56 10,110 140,110 140,56" stroke="#6d4c41" />
+          </g>
+          <rect x="63" y="76" width="24" height="34" rx="2" fill="#8d6e63" stroke="#4e342e" strokeWidth="4" />
+          <circle cx="81" cy="94" r="2.6" fill="#ffd54f" />
+        </svg>
       </div>
       <div className="ev-text">
         <p>{t("evCardText")}</p>
