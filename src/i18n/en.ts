@@ -355,7 +355,7 @@ const en: Messages = {
   suCardTitle: "Did you know? The letters of SU (\"water\") draw water",
   suCardText: "SU is Turkish for “water”. Seen from above, a riverbed looks just like a snake, and so does the letter S. SU has two letters: the S stands for the riverbed, the stream; the U stands for a glass.",
   etCardTitle: "Did you know? The letters ET form the picture of meat (Turkish: et)",
-  etCardText: "When E tumbles to the right it becomes a four-legged table, and a leg of beef is laid on it. T becomes a double-headed axe to cut the meat.",
+  etCardText: "When E tumbles to the right it becomes a three-legged table, and a leg of beef is laid on it. T becomes a double-headed axe to cut the meat.",
   sea74Title: "Did you know? 7 does a somersault and becomes 74",
   sea74Text: "74 seas were checked; those with a root value of 7 or 8: 19 are root 7, 15 are root 8, total 34 → 3 + 4 = 7. When (7) somersaults it becomes 4; put 7 and 4 side by side and you get 74 again!",
   sea74Note: "(The total number of all seas in the world is 74: not an official figure but a general one; it may vary by source.)",

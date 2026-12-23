@@ -355,7 +355,7 @@ const de: Messages = {
   suCardTitle: "Wussten Sie schon? Die Buchstaben von SU („Wasser“) zeichnen Wasser",
   suCardText: "SU ist türkisch für „Wasser“. Aus der Vogelperspektive sieht ein Flussbett aus wie eine Schlange – und auch das S. SU hat zwei Buchstaben: Das S steht für das Flussbett, den Bach; das U steht für ein Glas.",
   etCardTitle: "Wussten Sie? Die Buchstaben ET bilden das Bild von Fleisch (türkisch: et)",
-  etCardText: "Kippt E nach rechts, wird es ein Tisch mit vier Beinen; darauf liegt eine Rinderkeule. T wird zur Doppelaxt, mit der man das Fleisch schneidet.",
+  etCardText: "Kippt E nach rechts, wird es ein Tisch mit drei Beinen; darauf liegt eine Rinderkeule. T wird zur Doppelaxt, mit der man das Fleisch schneidet.",
   sea74Title: "Wussten Sie schon? Die 7 schlägt einen Purzelbaum und wird zu 74",
   sea74Text: "74 Meere wurden geprüft; mit Wurzelwert 7 oder 8: 19 mit Wurzel 7, 15 mit Wurzel 8, insgesamt 34 → 3 + 4 = 7. Schlägt die (7) einen Purzelbaum, wird sie zur 4; 7 und 4 nebeneinander ergeben wieder 74!",
   sea74Note: "(Die Gesamtzahl aller Meere der Welt ist 74: keine offizielle, sondern eine allgemeine Zahl; sie kann je nach Quelle abweichen.)",

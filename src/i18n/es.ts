@@ -355,7 +355,7 @@ const es: Messages = {
   suCardTitle: "¿Sabías que…? Las letras de SU («agua») dibujan el agua",
   suCardText: "SU significa «agua» en turco. Visto desde arriba, el cauce de un río parece una serpiente, igual que la letra S. SU tiene dos letras: la S representa el cauce, el arroyo; la U representa un vaso.",
   etCardTitle: "¿Sabías que? Las letras ET forman la imagen de la carne (turco: et)",
-  etCardText: "Cuando la E da una voltereta a la derecha se convierte en una mesa de cuatro patas, y encima se pone una pierna de ternera. La T se convierte en un hacha de doble filo para cortar la carne.",
+  etCardText: "Cuando la E da una voltereta a la derecha se convierte en una mesa de tres patas, y encima se pone una pierna de ternera. La T se convierte en un hacha de doble filo para cortar la carne.",
   sea74Title: "¿Sabías que…? El 7 da una voltereta y se convierte en 74",
   sea74Text: "Se revisaron 74 mares; con valor raíz 7 u 8: 19 de raíz 7, 15 de raíz 8, total 34 → 3 + 4 = 7. Cuando el (7) da una voltereta se convierte en 4; 7 y 4 juntos vuelven a dar 74.",
   sea74Note: "(El número total de todos los mares del mundo es 74: no es una cifra oficial sino general; puede variar según la fuente.)",

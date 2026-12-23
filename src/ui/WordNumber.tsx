@@ -350,7 +350,7 @@ function Sea74Card() {
 }
 
 /** "Biliyor muydunuz?" kartı: SU — S su yatağı (dere, kuş bakışı yılan gibi), U bardak; karlı dağlardan eriyen suyla inen dere. */
-/** ET kartı: E sağa takla atınca masa, üstünde sığır butu; T iki tarafı balta (öğretmenin fikri, özgün SVG). */
+/** ET kartı: E sağa takla atınca üç ayaklı masa, üstünde sığır butu; T iki tarafı balta (öğretmenin fikri, özgün SVG). */
 function EtCard() {
   const g = { stroke: "#222", strokeWidth: 6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
   const ref = useRef<HTMLElement>(null);
@@ -386,17 +386,17 @@ function EtCard() {
         <svg viewBox="0 0 110 80" className="ev-fig"><g {...g}><path d="M44 12 L14 12 L14 68 L44 68 M14 40 L38 40" /><path d="M62 12 L98 12 M80 12 L80 68" /></g></svg>
         <span className="ev-arrow">→</span>
         {/* 2) E sağa takla atar: sırtı üstte, kolları aşağıda; masa */}
-        <svg viewBox="0 0 90 80" className="ev-fig"><g {...g}><path d="M12 22 L78 22 M12 22 L12 66 M45 22 L45 58 M78 22 L78 66" /></g></svg>
+        <svg viewBox="0 0 90 80" className="ev-fig"><g {...g}><path d="M12 22 L78 22 M12 22 L12 66 M45 22 L45 66 M78 22 L78 66" /></g></svg>
         <span className="ev-arrow">+</span>
         {/* 3) T iki tarafı balta olur */}
         <svg viewBox="0 0 60 80" className="ev-fig">{axe(30, 18, 0.95)}</svg>
         <span className="ev-arrow">→</span>
-        {/* 4) Dört ayaklı masa, üstünde sığır butu; yanında balta */}
+        {/* 4) Üç ayaklı masa, üstünde sığır butu; yanında balta */}
         <svg viewBox="0 0 200 140" className="ev-fig et-big">
           <rect x="0" y="0" width="200" height="140" fill="#fff8e1" />
-          {/* Masa: üst tabla ve dört ayak */}
-          <path d="M30 128 L34 78 M60 120 L62 78 M118 120 L116 78 M148 128 L144 78" stroke="#5d4037" strokeWidth="7" strokeLinecap="round" />
-          <polygon points="20,72 158,72 150,84 28,84" fill="#8d6e63" stroke="#4e342e" strokeWidth="3" strokeLinejoin="round" />
+          {/* Masa: üst tabla ve üç ayak (E'nin iki kenarı ve orta kolu), ayaklar aynı hizada */}
+          <path d="M30 80 L30 128 M89 80 L89 128 M148 80 L148 128" stroke="#5d4037" strokeWidth="7" strokeLinecap="round" />
+          <rect x="20" y="72" width="138" height="12" rx="2" fill="#8d6e63" stroke="#4e342e" strokeWidth="3" />
           {/* Sığır butu: et, yağ kenarı, kemik */}
           <path d="M44 70 C38 40 70 26 96 34 C116 40 124 56 118 70 Z" fill="#c62828" stroke="#7f0000" strokeWidth="3" strokeLinejoin="round" />
           <path d="M52 64 C50 46 70 36 92 40" stroke="#ef9a9a" strokeWidth="4" fill="none" strokeLinecap="round" />
