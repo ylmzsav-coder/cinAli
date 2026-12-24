@@ -6,8 +6,8 @@ import { birthYear, tooYoung } from "../age";
 import { LegalOverlay } from "./Terms";
 import { useState } from "react";
 import { type Account, type LoginMethod, loadAccount, saveAccount } from "../account";
-import { errorText, t } from "../i18n";
-import { CLOUD, connectEmail, connectFacebook } from "../online/cloud";
+import { errorText, t, uiLang } from "../i18n";
+import { CLOUD, connectEmail, connectFacebook, resetPassword } from "../online/cloud";
 import { BrandLogo, CinAliTile } from "./BrandLogo";
 
 
@@ -25,6 +25,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
 
   // Yaş kapısı: doğum yılı bilinmiyorsa önce sorulur; 13 yaş altı devam edemez
   const [ageNext, setAgeNext] = useState<null | (() => void)>(null);
@@ -79,6 +80,20 @@ export function Splash({ onStart }: { onStart: () => void }) {
       finish({ method: "email", email: email.trim() });
     } catch {
       setErr(t(create ? "loginSignUpFailed" : "loginFailed"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  // Şifremi unuttum: yazılı e-postaya yenileme bağlantısı (Firebase açıkken çalışır; e-posta paneli de yalnızca o zaman görünür)
+  const forgot = async () => {
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) { setInfo(null); setErr(t("resetEmailInvalid")); return; }
+    setBusy(true); setErr(null); setInfo(null);
+    try {
+      await resetPassword(email.trim(), uiLang());
+      setInfo(t("resetSent", { email: email.trim() }));
+    } catch {
+      setErr(t("resetFailed"));
     } finally {
       setBusy(false);
     }
@@ -150,6 +165,8 @@ export function Splash({ onStart }: { onStart: () => void }) {
           <input type="email" autoComplete="email" placeholder={t("emailLabel")} value={email} onChange={(e) => setEmail(e.target.value)} />
           <input type="password" autoComplete="current-password" placeholder={t("passwordLabel")} value={password} onChange={(e) => setPassword(e.target.value)} />
           {err && <p className="login-err">{err}</p>}
+          {info && <p className="login-info" role="status">{info}</p>}
+          <button type="button" className="link login-forgot" disabled={busy} onClick={() => void forgot()}>{t("forgotPassword")}</button>
           <div className="login-panel-actions">
             <button type="submit" className="primary" disabled={busy}>{t("signIn")}</button>
             <button type="button" disabled={busy} onClick={() => void emailLogin(true)}>{t("signUp")}</button>

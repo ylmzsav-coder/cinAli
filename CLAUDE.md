@@ -87,6 +87,10 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
 7. (Kullanıcı) Tanıtım reklam videoları hazır (21.12.2026): 7 oyunu tanıtan 32 sn'lik film, yatay
    (`WordUzayOkey-reklam-h.mp4`) ve dikey (`WordUzayOkey-reklam-v.mp4`); sohbette gönderildi, depoda yok.
    Kullanıcı paylaşacak. Web adresi değişince (madde 6) videodaki adres de güncellenip yeniden üretilmeli.
+8. (Kullanıcı + Claude) "Şifremi unuttum" hazır (24.12.2026; e-posta giriş panelinde, `resetPassword`, `src/online/cloud.ts`),
+   Firebase kurulunca kendiliğinden çalışır. Aktifleştirmek için: Firebase konsolu → Authentication → Sign-in method'da
+   "E-posta/Şifre" açılsın; Templates → Password reset şablonunda gönderen adı "Word Uzay Okey" ve dil Türkçe yapılsın.
+   Sonra (Claude) gerçek bir e-postayla deneyip bağlantının geldiğini doğrula.
 
 ## Cin Ali Ders Defteri
 Kullanıcı (öğretmen Yılmaz Savaş) ile kelime ve harf dersleri yapıyoruz. Derslerin tamamı

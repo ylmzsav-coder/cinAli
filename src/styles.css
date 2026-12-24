@@ -4190,3 +4190,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* WORD UZAY taşları bir tık büyük (logo ile Profil arası boşluk azalsın) */
 .hub-left { container-type: inline-size; }
 .hub-left .brand-lg .brand-tile { --s: min(clamp(34px, 12.5vh, 60px), 10.3cqi) !important; }
+/* Şifremi unuttum (24.12.2026) */
+.login-panel .login-forgot { align-self: center; font-size: 0.9rem; padding: 2px 6px; text-decoration: underline; }
+.login-info { color: #b9f6ca; font-weight: 700; margin: 0; text-align: center; line-height: 1.35; }

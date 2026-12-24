@@ -19,6 +19,7 @@ import {
   onAuthStateChanged,
   signInAnonymously,
   signInWithEmailAndPassword,
+  sendPasswordResetEmail,
   signInWithPopup,
   type User,
 } from "firebase/auth";
@@ -108,6 +109,18 @@ export async function connectEmail(email: string, password: string, create: bool
   const res = await signInWithEmailAndPassword(auth, email, password);
   userPromise = Promise.resolve(res.user);
   return res.user;
+}
+
+/** Şifremi unuttum: Firebase şifre yenileme bağlantısını e-postaya yollar (kullanıcının isteği, 24.12.2026).
+ *  Hesabın var olup olmadığı söylenmez (Firebase'in e-posta gizleme korumasıyla aynı). */
+export async function resetPassword(email: string, lang: string): Promise<void> {
+  auth.languageCode = lang;
+  try {
+    await sendPasswordResetEmail(auth, email);
+  } catch (e) {
+    if ((e as { code?: string }).code === "auth/user-not-found") return; // var/yok bilgisi verilmez
+    throw e;
+  }
 }
 
 /** Facebook ile bağlan (web: açılır pencere). Misafir hesap Facebook'a bağlanır. */
