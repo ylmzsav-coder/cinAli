@@ -4199,3 +4199,15 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .admin-stack { white-space: pre-wrap; font-size: 0.72rem; max-height: 200px; overflow: auto; background: rgba(0,0,0,0.3); padding: 6px; border-radius: 6px; }
 .hub .hub-right .numokey-hub, .hub .hub-right .okey101-hub { background: linear-gradient(180deg, #8d5a32, #5a361a) !important; } /* Okey ve 101 düğmeleri kahverengi (kullanıcının isteği, 24.12.2026) */
 .hub button.wordnum-hub.tavla-hub { background: repeating-linear-gradient(92deg, rgba(160, 110, 50, 0.12) 0 2px, transparent 2px 10px), linear-gradient(#f3dcae, #e2bd82 55%, #cfa466) !important; } /* Tavla düğmesi: kenar üçgenleri kalktı, Pişti gibi düz akçaağaç (kullanıcının isteği, 24.12.2026) */
+/* Gizlilik / Hizmet Şartları onay ekranı: ana menü düğme stili (koyu çerçeve, üstte parlaklık, içten gölge;
+   kullanıcının isteği, 24.12.2026). Renkler aynı; Vazgeç ana menüdeki siyah düğme gibi */
+.consent-gate .consent-doc, .consent-gate .consent-accept, .consent-gate .consent-cancel {
+  border-radius: 12px !important; border: 2px solid rgba(0, 0, 0, 0.55) !important; font-weight: 900 !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 0.9em 0.55em -0.35em rgba(255, 255, 255, 0.38),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+}
+.consent-gate .consent-doc { background: linear-gradient(#fff8e1, #f1dfae) !important; color: #3e2410 !important; }
+.consent-gate .consent-accept { background: linear-gradient(#ffd54f, #f5b800) !important; color: #3e2410 !important; }
+.consent-gate .consent-cancel { background: linear-gradient(#4a4a4a, #111111) !important; color: #fff !important; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+.consent-gate .consent-doc:active, .consent-gate .consent-accept:active, .consent-gate .consent-cancel:active { transform: translateY(2px); }
+.consent-gate .modal-actions { gap: 12px !important; }
