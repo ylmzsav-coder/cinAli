@@ -506,7 +506,14 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <span className="tier-rate">{t("rateTag", { n: tableById("usta")!.minRate ?? 76 })}</span>
             </button>
           </div>
-          {/* Okey ve 101 Okey: 🎤 sol altta; 💬 kaldırıldı (kullanıcının isteği, 24.12.2026) */}
+          {/* Uzay ve Çiftetelli: 💬 ve 🎤 yok, ad kalır, ıstaka büyük (kullanıcının isteği, 24.12.2026) */}
+          {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
+          <div className="hub-row hub-row3">
+            <button type="button" className="big space-hub uzay-duel-row" onClick={() => withTerms("uzay", onUzay)}><span className="sr-corner" aria-hidden><UzayIcon size="1em" /></span><span className="sr-title">{t("spaceHubTitle")}</span><span className="sr-rack"><SpaceRackIcon mode="uzay" /></span></button>
+            {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
+            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => withTerms("cifte", onCifte)}><span className="sr-corner" aria-hidden>🌙</span><span className="sr-title">{t("ciftetelliButton")}</span><span className="sr-rack"><SpaceRackIcon mode="cifte" /></span></button>
+          </div>
+          {/* Okey ve 101 Okey: Uzay / Çiftetelli'nin altında (yer değişti, kullanıcının isteği, 24.12.2026); yazı, 🎤 ve 💬 yok */}
           {/* Rakamlı Okey ve 101 Okey (Word 101 Masa 1 ve Masa 2'nin yerine; masalar 100 / 1.000 / 10.000) */}
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub numokey-hub" aria-label={t("okTitle")} onClick={() => withTerms("okey", () => onNumOkey?.("okey"))}>
@@ -515,13 +522,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <button type="button" className="big duel-hub caylak-hub okey101-hub" aria-label="101" onClick={() => withTerms("okey", () => onNumOkey?.("101"))}>
                 <span className="w101-name hub-rack-wrap"><HubRackIcon mode="101" label="101" /></span>
               </button>
-          </div>
-          {/* Uzay ve Çiftetelli: 💬 ve 🎤 yok, ad kalır, ıstaka büyük (kullanıcının isteği, 24.12.2026) */}
-          {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
-          <div className="hub-row hub-row3">
-            <button type="button" className="big space-hub uzay-duel-row" onClick={() => withTerms("uzay", onUzay)}><span className="sr-corner" aria-hidden><UzayIcon size="1em" /></span><span className="sr-title">{t("spaceHubTitle")}</span><span className="sr-rack"><SpaceRackIcon mode="uzay" /></span></button>
-            {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
-            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => withTerms("cifte", onCifte)}><span className="sr-corner" aria-hidden>🌙</span><span className="sr-title">{t("ciftetelliButton")}</span><span className="sr-rack"><SpaceRackIcon mode="cifte" /></span></button>
           </div>
           {/* En alt sıra: solda Pişti, sağda Tavla (Kelimelerin Kök Değeri sol sütuna taşındı) */}
           {onPisti && (
