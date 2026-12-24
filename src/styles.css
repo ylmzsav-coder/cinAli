@@ -4339,3 +4339,10 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .settings-panel button:not(.switch):not(.link):not(.primary):not(.danger):not(.lang-pick) { background: linear-gradient(#2e6b45, #173d27) !important; color: #fff !important; }
 .settings-panel button:not(.switch):not(.link):active:not(:disabled) { transform: translateY(2px); }
 @media (min-width: 521px) { .settings-top { grid-template-columns: auto auto !important; justify-content: start; } } /* Değerlendir düğmesi yazısı kadar geniş (kullanıcının isteği, 24.12.2026) */
+/* Hediyelerim: Çipe çevir düğmesi ana menü düğme stilinde (kullanıcının isteği, 24.12.2026) */
+.profile-modal .friends-panel .small-btn {
+  border: 2px solid rgba(0, 0, 0, 0.55) !important; border-radius: 12px !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 0.9em 0.55em -0.35em rgba(255, 255, 255, 0.3),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+}
+.profile-modal .friends-panel .small-btn:active:not(:disabled) { transform: translateY(2px); }
