@@ -73,9 +73,9 @@ const HUB_OKEY: RackRows = [ // 14 taşlık bitmiş el, 13 yuva
 ];
 const HUB_101: RackRows = [ // 21 taşlık bitmiş el, 15 yuva
   [[7, 3], [8, 3], [9, 3], [10, 3], [11, 3], null, [11, 2], [11, 1], [11, 0], null, null, null, [1, 2], [2, 2], [3, 2]],
-  [[12, 2], [12, 1], [12, 3], [12, 0], null, [5, 1], [6, 1], [7, 1], null, null, null, null, [13, 2], [13, 1], [13, 0]],
+  [[12, 2], [12, 1], [12, 3], [12, 0], null, [5, 1], [6, 1], [7, 1], null, [13, 2], [13, 1], [13, 0], null, null, null],
 ];
-export function HubRackIcon({ mode = "okey" }: { mode?: Mode }) {
+export function HubRackIcon({ mode = "okey", label }: { mode?: Mode; label?: string }) {
   const rows = mode === "okey" ? HUB_OKEY : HUB_101;
   const n = rows[0].length, W = mode === "okey" ? 21 : 18, G = 2, H = 25, PX = 7, PY = 3, SH = 3;
   // Düğme yaklaşık 5 : 1; ıstaka da o oranda (Okey 13 yuva iri taş, 101 15 yuva) ki düğmeyi doldursun
@@ -95,6 +95,10 @@ export function HubRackIcon({ mode = "okey" }: { mode?: Mode }) {
             fontSize={tl[0] > 9 ? W * 0.64 : 15} fontWeight="900" letterSpacing={tl[0] > 9 ? -0.8 : 0} fill={COLORS[tl[1]]}>{tl[0]}</text>
         </g>
       )))}
+      {/* Ad rozeti: alt sıranın sağındaki boş yuvalarda (taşları örtmez) */}
+      {label && (() => { const k = mode === "okey" ? 4 : 3, w = k * (W + G) - G - 4, x = VW - PX - w - 2, y = PY + RH + 3;
+        return <g><rect x={x} y={y} width={w} height={H - 6} rx={(H - 6) / 2} fill="#1f2a6b" stroke="#fff" strokeWidth="1.2" />
+          <text x={x + w / 2} y={y + (H - 6) / 2 + 0.5} textAnchor="middle" dominantBaseline="central" fontFamily="Arial, Helvetica, sans-serif" fontSize="12.5" fontWeight="900" letterSpacing="0.6" fill="#fff">{label}</text></g>; })()}
     </svg>
   );
 }

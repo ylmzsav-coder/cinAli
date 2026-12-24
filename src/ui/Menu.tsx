@@ -510,25 +510,25 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Rakamlı Okey ve 101 Okey (Word 101 Masa 1 ve Masa 2'nin yerine; masalar 100 / 1.000 / 10.000) */}
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub numokey-hub" aria-label={t("okTitle")} onClick={() => withTerms("okey", () => onNumOkey?.("okey"))}>
-                <span className="w101-name hub-rack-wrap"><HubRackIcon /></span>
+                <span className="w101-name hub-rack-wrap"><HubRackIcon label={t("okTitle").toLocaleUpperCase(uiLocale())} /></span>
               </button>
               <button type="button" className="big duel-hub caylak-hub okey101-hub" aria-label="101" onClick={() => withTerms("okey", () => onNumOkey?.("101"))}>
-                <span className="w101-name hub-rack-wrap"><HubRackIcon mode="101" /></span>
+                <span className="w101-name hub-rack-wrap"><HubRackIcon mode="101" label="101" /></span>
               </button>
           </div>
-          {/* Uzay ve Çiftetelli: 💬 yok (24.12.2026), 🎤 sol altta (Okey ve Fifty Cent gibi; kullanıcının isteği) */}
+          {/* Uzay ve Çiftetelli: 💬 ve 🎤 yok, ad kalır, ıstaka büyük (kullanıcının isteği, 24.12.2026) */}
           {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
           <div className="hub-row hub-row3">
-            <button type="button" className="big space-hub uzay-duel-row" onClick={() => withTerms("uzay", onUzay)}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-corner" aria-hidden><UzayIcon size="1em" /></span><span className="sr-title">{t("spaceHubTitle")}</span><span className="sr-rack"><SpaceRackIcon mode="uzay" /></span></button>
+            <button type="button" className="big space-hub uzay-duel-row" onClick={() => withTerms("uzay", onUzay)}><span className="sr-corner" aria-hidden><UzayIcon size="1em" /></span><span className="sr-title">{t("spaceHubTitle")}</span><span className="sr-rack"><SpaceRackIcon mode="uzay" /></span></button>
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
-            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => withTerms("cifte", onCifte)}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-corner" aria-hidden>🌙</span><span className="sr-title">{t("ciftetelliButton")}</span><span className="sr-rack"><SpaceRackIcon mode="cifte" /></span></button>
+            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => withTerms("cifte", onCifte)}><span className="sr-corner" aria-hidden>🌙</span><span className="sr-title">{t("ciftetelliButton")}</span><span className="sr-rack"><SpaceRackIcon mode="cifte" /></span></button>
           </div>
           {/* En alt sıra: solda Pişti, sağda Tavla (Kelimelerin Kök Değeri sol sütuna taşındı) */}
           {onPisti && (
             <div className="hub-row hub-wordnum-row hub-wordnum-split">
               {/* Pişti düğmesindeki kâğıtlar: kupa 1 (As) ve sinek 9 — toplam 19 (kullanıcının isteği) */}
-              <button type="button" className="big wordnum-hub pisti-hub" onClick={() => withTerms("pisti", onPisti)}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>9♣</span></span> {t("pistiTitle")} <span className="hub-chat-emoji" role="img" aria-label={t("chat")}>💬</span></button>
-              {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={() => withTerms("tavla", onTavla)}><TavlaHubIcon /> {t("tavlaTitle")} <span className="hub-chat-emoji" role="img" aria-label={t("chat")}>💬</span></button> : <span className="hub-slot-empty" aria-hidden />}
+              <button type="button" className="big wordnum-hub pisti-hub" onClick={() => withTerms("pisti", onPisti)}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>9♣</span></span> {t("pistiTitle")}</button>
+              {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={() => withTerms("tavla", onTavla)}><TavlaHubIcon /> {t("tavlaTitle")}</button> : <span className="hub-slot-empty" aria-hidden />}
             </div>
           )}
           {/* Kelimelerin Kök Değeri: Pişti ve Tavla'nın altında uzun şerit (kullanıcının isteği) */}
