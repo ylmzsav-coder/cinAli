@@ -4149,3 +4149,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .brand-cin-only { display: flex; justify-content: center; width: 100%; margin-top: min(2cqi, 12px); }
 .brand-cin-only .brand-cinali { font-size: min(16cqi, 92px); width: 0.8em; height: 1em; margin: 0; border-radius: 0.12em;
   box-shadow: 0 0.04em 0 var(--tile-shadow), 0 0.07em 0.12em rgba(0, 0, 0, 0.35); }
+.feed-hero-brand { padding-left: 0.08em; } .feed-hero-title { padding-left: 0.12em; } /* harf aralığı sondaki boşluğu da sayılmasın: iki yazı tam ortada (kullanıcının isteği) */
