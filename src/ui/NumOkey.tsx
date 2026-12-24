@@ -97,7 +97,7 @@ export function HubRackIcon({ mode = "okey", label }: { mode?: Mode; label?: str
       )))}
       {/* Ad rozeti: alt sıranın sağındaki boş yuvalarda (taşları örtmez) */}
       {label && (() => { const k = mode === "okey" ? 4 : 3, w = k * (W + G) - G - 4, x = VW - PX - w - 2, y = PY + RH + 3;
-        return <g><rect x={x} y={y} width={w} height={H - 6} rx={(H - 6) / 2} fill="#1f2a6b" stroke="#fff" strokeWidth="1.2" />
+        return <g><rect x={x} y={y} width={w} height={H - 6} rx={(H - 6) / 2} fill="#c62828" stroke="#fff" strokeWidth="1.2" />
           <text x={x + w / 2} y={y + (H - 6) / 2 + 0.5} textAnchor="middle" dominantBaseline="central" fontFamily="Arial, Helvetica, sans-serif" fontSize="12.5" fontWeight="900" letterSpacing="0.6" fill="#fff">{label}</text></g>; })()}
     </svg>
   );
