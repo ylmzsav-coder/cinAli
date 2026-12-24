@@ -4145,3 +4145,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 }
 /* 101 Okey ıstakası 2 × 15 yuva: 21 taş için rahat yer, taşlar biraz küçük (kullanıcının isteği, 24.12.2026) */
 .numokey-game .okey-rack.rack-cols-15 { --rs: min(calc((100vw - 40px) / 15), calc(100dvh * 0.14)); grid-template-columns: repeat(15, minmax(0, 1fr)); }
+/* Profil kartı: OKEY yazısı yerine WORD UZAY'ın tam ortasında büyük Cin Ali taşı (kullanıcının isteği, 24.12.2026) */
+.brand-cin-only { display: flex; justify-content: center; width: 100%; margin-top: min(2cqi, 12px); }
+.brand-cin-only .brand-cinali { font-size: min(16cqi, 92px); width: 0.8em; height: 1em; margin: 0; border-radius: 0.12em;
+  box-shadow: 0 0.04em 0 var(--tile-shadow), 0 0.07em 0.12em rgba(0, 0, 0, 0.35); }

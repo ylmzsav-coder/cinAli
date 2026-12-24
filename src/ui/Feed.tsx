@@ -191,7 +191,8 @@ function MeHeader({ me, ctx, followers }: { me: FeedAuthor; ctx: Ctx; followers?
       {/* Ad en üstte, fotoğraf ve bilgiler altında */}
       {/* Kendi kartımın çatısı: adım yerine oyunun renkli logosu (açılış ekranındaki gibi:
           tek satırda WORD UZAY, altında OKEY) */}
-      <div className="feed-me-brand"><BrandLogo /></div>
+      {/* Profilde OKEY yazısı yok; Cin Ali WORD UZAY'ın tam ortasında, büyük (kullanıcının isteği, 24.12.2026) */}
+      <div className="feed-me-brand"><BrandLogo cinOnly /></div>
       {/* Profil sahibinin adı: logonun altında, fotoğrafın üstünde (eski yerinde; kullanıcının isteğiyle geri geldi) */}
       {/* Ad solda, Takipçiler / Takip aynı satırda en sağda (kullanıcının isteği) */}
       <div className="feed-me-top">
