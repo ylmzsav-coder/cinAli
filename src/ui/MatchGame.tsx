@@ -778,7 +778,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
             {w === ME && saved.settled && (saved.payout ?? 0) > 0 ? <WinKumbara prize={saved.payout!} from=".ct-seat" sound={sound} vibration={settings.vibration !== false} />
               : <h3>{w === ME ? `🎉 ${t(K.win)}` : w === null ? `🤝 ${t("ctDrawn")}` : <><Icon /> {t(K.lost, { name: state.players[w].name })}</>}</h3>}
             {w !== ME && <p>{w === null ? <>{t("ctRefund")} <Chips amount={saved.entry} /></> : t("ctLostChips", { n: saved.entry.toLocaleString() })}</p>}
-            <div className="modal-actions">
+            <div className="modal-actions no-shot">
               {(!online || online.again) && <button type="button" className="primary ct-again" onClick={() => start(saved.entry, saved.state.players.length < (V.seats ?? 4))}>{t("ctAgain")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>}
               <button type="button" className="ct-menu" onClick={exit}>{t("ctMenu")}</button>
             </div>

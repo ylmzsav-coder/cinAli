@@ -1729,14 +1729,15 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                     )}
                     {onContinue ? (
                       <>
-                        <div className="modal-actions">
+                        {/* no-shot: paylaşılan oyun sonu resminde düğmeler görünmez (kullanıcının isteği) */}
+                        <div className="modal-actions no-shot">
                           <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("continueGame")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>
                           <button type="button" className="next-leave" onClick={onNewGame}>🚪 {t("leaveTableEnd")}</button>
                         </div>
                         {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto no-shot">{t("autoNextIn", { n: autoLeft })}</p>}
                       </>
                     ) : (
-                      <button type="button" className="primary next-leave" onClick={onNewGame}>🚪 {t("leaveTableEnd")}</button>
+                      <button type="button" className="primary next-leave no-shot" onClick={onNewGame}>🚪 {t("leaveTableEnd")}</button>
                     )}
                   </>
                 )}
