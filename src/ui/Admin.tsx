@@ -14,7 +14,8 @@ interface ChatLog { uid: string; name: string; banned: boolean; suspendedUntil?:
 
 const CAT: Record<string, string> = { drugs: "💊 Uyuşturucu", weapons: "🔫 Silah", gambling: "🎰 Kumar", selling: "💰 Alım-satım", contact: "📵 İletişim/ödeme" };
 const when = (n: number | null) => (n ? new Date(n).toLocaleString("tr-TR") : "–");
-type Tab = "moderation" | "reports" | "review" | "suspended" | "banned" | "rooms";
+type Tab = "moderation" | "reports" | "review" | "suspended" | "banned" | "rooms" | "crashes";
+interface CrashRow { id: string; message: string; stack: string; where: string; count: number; players: number; platforms: string[]; firstVersion: string; lastVersion: string; firstAt: number | null; lastAt: number | null }
 interface RoomReport { days: number; since: number; rooms: { room: string; games: number; players: number; byType: Record<string, number> }[]; rated: { players: number; carli: number; teketek: number; sosyete: number } }
 const ROOM: Record<string, string> = { caylak: "🫖 Çayhane", carli: "🎲 Çarli", sosyete: "🎩 Sosyete", teketek: "🚘 Fifty Cent" };
 
@@ -27,6 +28,9 @@ export function Admin({ onBack }: { onBack: () => void }) {
   const [busy, setBusy] = useState(false);
   const [rooms, setRooms] = useState<RoomReport | null>(null);
   const [days, setDays] = useState(7);
+  const [crashes, setCrashes] = useState<CrashRow[] | null>(null);
+  const loadCrashes = () => void call<{ crashes: CrashRow[] }>("adminCrashes").then((r) => setCrashes(r.crashes), (e) => setErr(errorText(e)));
+  const resolveCrash = (id: string) => void call("adminCrashResolve", { id }).then(() => setCrashes((c) => c?.filter((x) => x.id !== id) ?? null), (e) => setErr(errorText(e)));
   const loadRooms = (d = days) => void call<RoomReport>("adminTableReport", { days: d }).then(setRooms, (e) => setErr(errorText(e)));
 
   const load = useCallback(async () => {
@@ -111,8 +115,9 @@ export function Admin({ onBack }: { onBack: () => void }) {
               ["suspended", `Askıda (${data.suspended?.length ?? 0})`],
               ["banned", `Engelliler (${data.banned.length})`],
               ["rooms", "📊 Oda raporu"],
+              ["crashes", "🐞 Hatalar"],
             ] as [Tab, string][]).map(([k, label]) => (
-              <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => { setTab(k); if (k === "rooms") loadRooms(); }}>{label}</button>
+              <button key={k} type="button" role="tab" aria-selected={tab === k} className={tab === k ? "on" : ""} onClick={() => { setTab(k); if (k === "rooms") loadRooms(); if (k === "crashes") loadCrashes(); }}>{label}</button>
             ))}
             <button type="button" onClick={() => void load()} disabled={busy}>↻ Yenile</button>
           </div>
@@ -138,6 +143,20 @@ export function Admin({ onBack }: { onBack: () => void }) {
                 </>
               )}
             </div>
+          )}
+          {/* Hata bildirimleri: oyuncuların cihazında olan beklenmeyen hatalar (aynı hata tek satırda) */}
+          {tab === "crashes" && (
+            <ul className="admin-list">
+              {!crashes ? <li className="muted">Yükleniyor…</li> : crashes.length === 0 && <li className="muted">Hata bildirimi yok. 🎉</li>}
+              {crashes?.map((c) => (
+                <li key={c.id}>
+                  <b>{c.message}</b>
+                  <div className="muted small">{c.count} kez · {c.players} oyuncu · {c.platforms.join(", ")} · yer: {c.where} · ilk {when(c.firstAt)} ({c.firstVersion}) · son {when(c.lastAt)} ({c.lastVersion})</div>
+                  {c.stack && <details><summary className="small">Ayrıntı</summary><pre className="admin-stack">{c.stack}</pre></details>}
+                  <button type="button" onClick={() => resolveCrash(c.id)}>✓ Düzeltildi, listeden kaldır</button>
+                </li>
+              ))}
+            </ul>
           )}
           {tab === "moderation" && (
             <ul className="admin-list">

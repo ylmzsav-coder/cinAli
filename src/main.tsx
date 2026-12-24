@@ -2,6 +2,8 @@ import { Capacitor } from "@capacitor/core";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { installCrashReporter } from "./crash";
+import { ErrorBoundary } from "./ui/ErrorBoundary";
 import { unlockAudio } from "./feedback";
 import "./styles.css";
 
@@ -72,6 +74,8 @@ if (Capacitor.isNativePlatform()) {
   });
 }
 
+// Hata bildirimi: beklenmeyen hatalar sunucuya raporlanır (yönetici paneli → Hatalar)
+installCrashReporter();
 unlockAudio();
 // Giriş müziğini önceden işle: dokunulunca takılmadan çalar
 import("./music").then((m) => m.prepareMusic()).catch(() => {});
@@ -80,6 +84,8 @@ setTimeout(() => void import("./jingles").then((m) => m.prepareJingles()).catch(
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <App />
+    </ErrorBoundary>
   </StrictMode>,
 );

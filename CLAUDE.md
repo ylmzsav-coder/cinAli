@@ -91,6 +91,9 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    Firebase kurulunca kendiliğinden çalışır. Aktifleştirmek için: Firebase konsolu → Authentication → Sign-in method'da
    "E-posta/Şifre" açılsın; Templates → Password reset şablonunda gönderen adı "Word Uzay Okey" ve dil Türkçe yapılsın.
    Sonra (Claude) gerçek bir e-postayla deneyip bağlantının geldiğini doğrula.
+9. (Claude) Hata bildirimi hazır (24.12.2026): beklenmeyen hatalar cihazda bekler, Firebase açılınca `reportCrash`
+   ile sunucuya gider; yönetici paneli → "🐞 Hatalar" sekmesinde görünür (`src/crash.ts`, `functions/src/crash.ts`).
+   Firebase kurulunca: bir deneme hatasıyla sekmede göründüğünü doğrula; sunucu testine `reportCrash` ekle.
 
 ## Cin Ali Ders Defteri
 Kullanıcı (öğretmen Yılmaz Savaş) ile kelime ve harf dersleri yapıyoruz. Derslerin tamamı
