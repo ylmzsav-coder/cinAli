@@ -89,7 +89,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
     return (
       <div className="splash">
         <button type="button" className="splash-hit" onClick={() => gated(onStart)} aria-label={t("tapToStart")}>
-                    <span className="splash-logo"><BrandLogo size="lg" /><CinAliTile /></span>
+                    <span className="splash-logo"><BrandLogo size="lg" /><CinAliTile pencil /></span>
           <span className="splash-tap">{t("tapToStart")}</span>
         </button>
         <div className="splash-account">
@@ -104,7 +104,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
 
   return (
     <div className={`splash ${panel !== null ? "with-panel" : ""}`}>
-            <span className="splash-logo"><BrandLogo size="lg" /><CinAliTile /></span>
+            <span className="splash-logo"><BrandLogo size="lg" /><CinAliTile pencil /></span>
       {panel === null && (
         <div className="login-buttons">
           <button type="button" className="login-btn login-fb" disabled={busy} onClick={() => void facebook()}>
