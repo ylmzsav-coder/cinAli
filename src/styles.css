@@ -4338,3 +4338,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .settings-panel .danger { background: linear-gradient(#ef5350, #c62828) !important; color: #fff !important; }
 .settings-panel button:not(.switch):not(.link):not(.primary):not(.danger):not(.lang-pick) { background: linear-gradient(#2e6b45, #173d27) !important; color: #fff !important; }
 .settings-panel button:not(.switch):not(.link):active:not(:disabled) { transform: translateY(2px); }
+@media (min-width: 521px) { .settings-top { grid-template-columns: auto auto !important; justify-content: start; } } /* Değerlendir düğmesi yazısı kadar geniş (kullanıcının isteği, 24.12.2026) */
