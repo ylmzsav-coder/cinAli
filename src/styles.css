@@ -4126,3 +4126,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .feed-follow-more { width: 100%; margin-top: 8px; }
 .feed-me-rows > .feed-wl span { opacity: 1; } .feed-me-rows > .feed-wl b { margin-left: 4px; } /* Galibiyet: 19 · Yenilgi: 5 */
 .feed-me-rows > .feed-wl { flex-wrap: wrap; row-gap: 2px; } /* sığmazsa Yenilgi alt satıra geçer */
+.feed-me .feed-share-profile, .feed-share-profile { background: linear-gradient(180deg, #42a5f5, #1565c0) !important; color: #fff !important; border-color: #1565c0 !important; font-weight: 800; } /* Profilini paylaş: mavi (kullanıcının isteği) */
