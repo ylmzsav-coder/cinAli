@@ -53,7 +53,7 @@ Bu dosya her yeni oturumun başında okunur.
   rakamlı (bildiğimiz) Okey ve 101 Okey; 4 kişi, masalar 100 / 1.000 / 5.000, kazanana giriş × 4, hamle 38 sn, yazılı ve sesli sohbet.
   Masada karşıdaki oyuncu üst çubukta ortada; sohbet ve mikrofon sağda, çıkışın yanında.
   Arkadaşa oyun isteği listesinde son eklenen oyunlar da var (Pişti, Tavla, Okey, 101 Okey).
-  Okey ıstakası 2 × 13 = 26 yuva; 101 Okey ıstakası 2 × 14 = 28 yuva (21 taş için; kullanıcının isteği, 24.12.2026). Şimdilik cihazda bilgisayarlara karşı
+  Okey ıstakası 2 × 13 = 26 yuva; 101 Okey ıstakası 2 × 15 = 30 yuva (21 taş için; kullanıcının isteği, 24.12.2026). Şimdilik cihazda bilgisayarlara karşı
   (`src/okey/engine.ts`, `src/ui/NumOkey.tsx`). Word 101 kodu duruyor; menü düğmeleri ve arkadaşa oyun isteği kaldırıldı,
   sunucu yeni Word 101 masası açmaz, Word 101 testleri silindi (kullanıcının kararı, 24.12.2026).
 - **Odalarda 2 masa (kullanıcının kararı, Aralık 2026):** Çayhane, Çarli, Uzay ve Çiftetelli'de en yüksek girişli masa

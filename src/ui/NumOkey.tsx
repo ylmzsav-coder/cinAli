@@ -38,8 +38,8 @@ import { shortLeft } from "./timeLeft";
 import { stopJingle } from "../jingles";
 
 const ME: Seat = 0;
-/** Istaka sütun sayısı: Okey 13 (2 × 13 = 26), 101 Okey 14 (2 × 14 = 28; 21 taş için 2 boş yuva fazla, kullanıcının isteği 24.12.2026) */
-const colsOf = (mode: Mode) => (mode === "101" ? 14 : 13);
+/** Istaka sütun sayısı: Okey 13 (2 × 13 = 26), 101 Okey 15 (2 × 15 = 30; 21 taş için rahat yer, kullanıcının isteği 24.12.2026) */
+const colsOf = (mode: Mode) => (mode === "101" ? 15 : 13);
 // Renkler Word Okey taşlarıyla aynı: turuncu (eski adıyla sarı), mavi, kırmızı, siyah
 const COLORS = ["var(--c-sari)", "var(--c-mavi)", "var(--c-kirmizi)", "var(--c-siyah)"];
 const botMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(800, Number(v)); } catch { /* yok */ } return 800; };
@@ -486,7 +486,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
         </div>
       </div>
 
-      {/* Istaka: Okey 2 raf × 13 = 26 yuva; 101 Okey 2 × 14 = 28 yuva (taşlar biraz küçük) */}
+      {/* Istaka: Okey 2 raf × 13 = 26 yuva; 101 Okey 2 × 15 = 30 yuva (taşlar biraz küçük) */}
       <div className="rack-row ok-rack-row">
         <section className={`rack okey-rack rack-cols-${colsOf(mode)} ${myTurn ? "my-turn" : ""} ${timeFrac !== null ? "timed" : ""} ${dealing ? "dealing" : ""}`} aria-label={t("rackAria")}
           style={tc ? ({ "--p": `${((timeFrac ?? 0) * 100).toFixed(1)}%`, "--tc": tc } as CSSProperties) : undefined}>
