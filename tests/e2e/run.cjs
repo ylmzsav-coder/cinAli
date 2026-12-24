@@ -280,6 +280,10 @@ for (const tb of TABLES) {
       const orange = await p.evaluate(() => { const b = [...document.querySelectorAll(".numokey-game .nt b")].map((x) => getComputedStyle(x).color); return b.includes("rgb(239, 108, 0)") || b.length < 5; });
       check(`${nm}: sarı taşlar Word Okey'deki turuncu (#ef6c00)`, orange);
       check(`${nm}: karşıdaki oyuncu üst çubukta, sohbet sağda (çıkışın yanında), sesli sohbet düğmesi var`, top.seatTop && top.chatRight && top.mic, JSON.stringify(top));
+      // Hamle süresi 38 sn: sıra bana gelince ıstakada sayaç
+      await p.waitForSelector(".numokey-game .ok-timer", { timeout: 15000 }).catch(() => {});
+      const secs = Number(((await p.locator(".numokey-game .ok-timer").first().getAttribute("aria-label").catch(() => "")) || "").match(/\d+/)?.[0] ?? -1);
+      check(`${nm}: sıra bana gelince hamle süresi 38 sn'den geri sayar`, secs > 25 && secs <= 38, `${secs}`);
       // Birkaç tur: sıra bendeyken desteden çek, ilk taşı "At" alanına sürükle
       let moved = 0;
       for (let i = 0; i < 3; i++) {
@@ -300,6 +304,30 @@ for (const tb of TABLES) {
       const st1 = await p.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
       const k = key === "wordokey.numokey" ? "okeyn" : "okey101";
       check(`${nm}: masadan ayrılınca yenilgi profile işlenir`, (st1.gamesLost ?? 0) === (st0.gamesLost ?? 0) + 1 && (st1.byGame?.[k] ?? 0) === (st0.byGame?.[k] ?? 0) + 1 && (await p.locator(".hub").count()) > 0, JSON.stringify({ st0, st1 }).slice(0, 200));
+      // Kazanınca ödül (giriş × 4 = 4.000) kumbaraya bir kez eklenir; profile galibiyet işlenir
+      {
+        const won = { ...s0, settled: false, payout: undefined, state: { ...s0.state, seed: s0.state.seed + 777, phase: "over", winner: 0, reason: "finish" } };
+        await p.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [key, won]);
+        await toHub(p);
+        const b1 = await bal(p), w0 = await p.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}").gamesWon ?? 0);
+        await p.locator(hub).tap(); await W(p, 900);
+        const b2 = await bal(p), w1 = await p.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}").gamesWon ?? 0);
+        check(`${nm}: kazanınca 4.000 çip (giriş × 4) kumbaraya eklenir, galibiyet işlenir`, (await p.locator(".numokey-over").count()) === 1 && b2 - b1 === 4000 && w1 === w0 + 1, JSON.stringify({ b1, b2, w0, w1 }));
+        await toHub(p); await p.locator(hub).tap(); await W(p, 600);
+        check(`${nm}: ödül ikinci kez verilmez (sayfa yeniden açılınca)`, (await bal(p)) === b2, `${await bal(p)}`);
+        await p.evaluate((k) => localStorage.removeItem(k), key);
+      }
+    }
+    // İzle Kazan: düğmede +50 ve kalan hak (bugün 2 izlenmiş: 3/5; dün izlenenler sayılmaz)
+    {
+      const today = new Date().toISOString().slice(0, 10);
+      for (const [day, used, left] of [[today, 2, 3], ["2020-01-01", 5, 5]]) {
+        await p.evaluate(([d, u]) => { const w = JSON.parse(localStorage.getItem("cinali.wallet") || "{}"); localStorage.setItem("cinali.wallet", JSON.stringify({ ...w, adsDay: d, adsToday: u })); }, [day, used]);
+        await toHub(p);
+        await p.locator(".hub-me .hub-rate").first().tap(); await W(p, 500); // İzle Kazan profil penceresinde
+        const txt = (await p.locator(".profile-modal .ad-btn small").first().innerText().catch(() => "")).replace(/\s+/g, " ");
+        check(`İzle Kazan düğmesi (profil penceresi): +50 · ${left}/5 (${day === today ? "bugün 2 izlendi" : "eski gün sayılmaz"})`, txt === `+50 · ${left}/5`, txt);
+      }
     }
     check("Okey testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
     // Uzay ve Çiftetelli 'Arkadaşla oyna': diğer masalardaki gibi 2 kişilik özel oda
