@@ -955,16 +955,14 @@ describe("En çok puan bonusu (masa ödülünün %50'si)", () => {
     expect(topScorerBonus(caylak, s, 0)).toBe(100);
     expect(topScorerBonus(caylak, s, 1)).toBe(100);
     expect(topScorers(st([150, 10, 0, 0], [true, true, false, false], "deckEmpty"))).toEqual([]);
-    expect(topScorerBonusTotal(tableById("w101_100"))).toBe(0);
-    expect(topScorers({ ...s, duel: true })).toEqual([]);
   });
 });
 
 import { isVoiceType } from "../src/economy/tables";
 describe("Sesli sohbet masaları", () => {
-  it("Sosyete, Word 101 Masa 2 ve Çiftetelli'de sesli sohbet var; Masa 1'de, Çayhane'de, Uzay'da yok", () => {
-    for (const id of ["usta", "ozel2", "ozel2u", "ozel2b", "ozel2ozel", "usta2", "usta5", "ustaozel", "w101b_100", "w101b_1000", "w101b_10000", "cifte100", "cifteozel100", "uzay100", "uzayozel100"]) expect(isVoiceType(id), id).toBe(true);
-    for (const id of ["w101_100", "caylak", "fifty"]) expect(isVoiceType(id), id).toBe(false);
+  it("Sosyete, Çiftetelli ve Uzay'da sesli sohbet var; Çayhane'de yok", () => {
+    for (const id of ["usta", "ozel2", "ozel2u", "ozel2b", "ozel2ozel", "usta2", "usta5", "ustaozel", "cifte100", "cifteozel100", "uzay100", "uzayozel100"]) expect(isVoiceType(id), id).toBe(true);
+    for (const id of ["caylak"]) expect(isVoiceType(id), id).toBe(false);
   });
 });
 

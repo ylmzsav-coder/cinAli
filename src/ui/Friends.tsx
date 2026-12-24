@@ -35,7 +35,7 @@ const Abc = () => (
 );
 
 /** Oyun isteği penceresindeki oyun adları (simge + ad). */
-export const gameLabel = (g: GameRequestGame) =>
+export const gameLabel = (g: GameRequestGame | "w101") => // "w101": süren eski Word 101 oyunları için
   g === "okey" ? <><Abc /> Word Okey</>
   : g === "w101" ? <>🎯 Word 101</>
   : g === "uzay" ? <><Earth /> {t("spaceTitle")}</>

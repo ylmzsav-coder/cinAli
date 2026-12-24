@@ -105,55 +105,10 @@ for (const game of ["uzay", "cifte"]) {
   check(`${game}: kalkan oyuncunun yeri bota geçer`, (et.status === "playing" || et.status === "finished") && et.seats.some((s) => s.bot), et.status);
   await A.call("leaveTable", { tableId: e.tableId });
 }
-// ---- Word 101: iki kişilik masa (Masa 1 ve %50 şartlı, sohbetli Masa 2) ----
+// Word 101 kaldırıldı (kullanıcının kararı, 24.12.2026): yeni masa açılmaz
 {
-  const A = await client("w101A"), B = await client("w101B");
-  const ja = await A.call("joinTable", { type: "w101_100", lang: "tr", name: A.name });
-  const jb = await B.call("joinTable", { type: "w101_100", lang: "tr", name: B.name });
-  const id = ja.tableId;
-  let t = (await getDoc(doc(A.db, "tables", id))).data();
-  check("w101: iki oyuncu aynı masada, masa dolunca başladı (bilgisayar yok)", ja.tableId === jb.tableId && t.status === "playing" && t.seats.length === 2 && t.seats.every((x) => !x.bot), t.status);
-  let view = JSON.parse(t.view);
-  const ha = (await getDoc(doc(A.db, "tables", id, "hands", A.uid))).data();
-  check("w101: herkese 19 taş, destede 38 (görünümde deste ve ıstaka yok)", ha.rack.length === 19 && view.deckCount === 38 && view.players.every((p) => p.rackCount === 19 && !("rack" in p)) && view.duel === true, `${ha.rack.length} / ${view.deckCount}`);
-  const by = { [A.uid]: A, [B.uid]: B };
-  let me = by[t.seats[view.current].uid], other = me === A ? B : A;
-  check("w101: sırası olmayan oynayamaz", (await errCode(other.call("act", { tableId: id, action: { type: "drawDeck" } }))) === "notYourTurn");
-  check("w101: çekmeden atamaz", (await errCode(me.call("act", { tableId: id, action: { type: "discard", tileId: ha.rack[0].id } }))) !== "BAŞARI");
-  for (let k = 0; k < 4; k++) {
-    t = (await getDoc(doc(A.db, "tables", id))).data(); view = JSON.parse(t.view);
-    me = by[t.seats[view.current].uid];
-    await me.call("act", { tableId: id, action: { type: "drawDeck" } });
-    const h = (await getDoc(doc(me.db, "tables", id, "hands", me.uid))).data();
-    await me.call("act", { tableId: id, action: { type: "discard", tileId: h.rack[0].id } });
-  }
-  t = (await getDoc(doc(A.db, "tables", id))).data(); view = JSON.parse(t.view);
-  check("w101: dört sıra oynandı, deste 34", view.deckCount === 34 && view.turnsDone.reduce((a, b) => a + b, 0) === 4, `deste ${view.deckCount}`);
-  const [pa] = await A.stats();
-  const before = await A.balance();
-  await A.call("testRunTimeouts", { tableId: id, winnerUid: A.uid });
-  t = (await getDoc(doc(A.db, "tables", id))).data();
-  check("w101: A kazandı, ödül 200", t.status === "finished" && t.payouts[A.uid] === 200 && t.payouts[B.uid] === 0 && (await A.balance()) === before + 200, JSON.stringify(t.payouts));
-  check("w101: masaların başarı oranına işlenmez (Word 101'in kendi çetelesi var)", (await A.stats())[0] === pa);
-  // Kimse kazanamadı (süre dolumlarıyla sonuna kadar): girişler iade ya da kazanan ödül alır
-  const c = await A.call("createPrivateTable", { type: "w101_250", lang: "tr", name: A.name });
-  const j = await B.call("joinPrivateTable", { code: c.code, name: B.name });
-  check("w101: arkadaşla oyna: davet koduyla aynı masa", j.tableId === c.tableId);
-  await A.call("startTable", { tableId: c.tableId });
-  const r = await A.call("testRunTimeouts", { tableId: c.tableId });
-  const ct = (await getDoc(doc(A.db, "tables", c.tableId))).data();
-  const sum = Object.values(ct.payouts).reduce((a, b) => a + b, 0);
-  check("w101: oyun sonuna kadar gider; kazanan 500 alır ya da girişler iade (250 + 250)", ct.status === "finished" && (sum === 500), `${r.reason} ${JSON.stringify(ct.payouts)}`);
-  // Masa 2: başarı oranı %50 şartı
-  check("w101 Masa 2: %50 altı oturamaz", (await errCode(A.call("joinTable", { type: "w101b_100", lang: "tr", name: A.name }))) === "rateTooLow");
-  await A.call("testSetStats", { played: 10, won: 6 });
-  const m2 = await A.call("joinTable", { type: "w101b_100", lang: "tr", name: A.name });
-  const m2t = (await getDoc(doc(A.db, "tables", m2.tableId))).data();
-  check("w101 Masa 2: %60 oturur, rakip aranıyor (bekliyor)", m2t.status === "waiting" && m2t.type === "w101b_100");
-  await A.call("startTable", { tableId: m2.tableId });
-  const m2s = (await getDoc(doc(A.db, "tables", m2.tableId))).data();
-  check("w101 Masa 2: rakip yoksa bilgisayarla başlar", m2s.status === "playing" && m2s.seats.some((x) => x.bot));
-  await A.call("leaveTable", { tableId: m2.tableId });
+  const A = await client("w101X");
+  check("Word 101: yeni masa açılmaz (oturma ve özel masa)", (await errCode(A.call("joinTable", { type: "w101_100", lang: "tr", name: A.name }))) === "badRequest" && (await errCode(A.call("createPrivateTable", { type: "w101_250", lang: "tr", name: A.name }))) === "badRequest");
 }
 console.log(ok ? "\nHEPSİ GEÇTİ" : "\nHATA VAR");
 process.exit(ok ? 0 : 1);

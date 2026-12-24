@@ -124,18 +124,19 @@ async function player(browser, name, photo) {
   await A.locator(".feed-follow-row", { hasText: "Bora" }).first().tap();
   check("A: takipçiler listesinden Bora'nın akış sayfası", await until(async () => (await A.locator(".feed-me-name").innerText()) === "Bora" && (await A.locator(".feed-follow-modal").count()) === 0));
 
-  // Bekleyen oyun: Bora'ya Word 101 isteği (hamle 36 saat) → bekleme odası, Profilim → Aktif oyunlarım
+  // Bekleyen oyun: Bora'ya Uzay Okeyi isteği (hamle 36 saat; Word 101 kaldırıldı) → bekleme odası, Profilim → Aktif oyunlarım
   await A.locator(".feed-player-req").tap();
   await until(async () => (await A.locator(".game-req-modal").count()) === 1);
   await A.locator(".game-req-wait").tap();
-  await A.locator(".game-req-modal .game-req-w101").tap();
+  check("A: oyun isteği listesinde Word 101 yok", (await A.locator(".game-req-modal .game-req-w101").count()) === 0);
+  await A.locator(".game-req-modal .game-req-uzay").tap();
   check("A: bekleyen oyun masası açılır (davet bekler notu)", await until(async () => (await A.locator(".async-to-menu").count()) === 1 && /36/.test(await A.locator(".async-note").innerText())));
   await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/async-waiting.png` : "/dev/null" }).catch(() => {});
   await A.locator(".async-to-menu").tap();
   await until(async () => (await A.locator(".hub-rate").count()) === 1);
   await A.locator(".hub-rate").tap();
   await A.locator(".profile-async").tap();
-  check("A: Aktif oyunlarım: Word 101, Davet bekleniyor", await until(async () => /Word 101[\s\S]*Davet bekleniyor/.test(await A.locator(".async-list").innerText())));
+  check("A: Aktif oyunlarım: Uzay Okeyi, Davet bekleniyor", await until(async () => /Uzay[\s\S]*Davet bekleniyor/.test(await A.locator(".async-list").innerText())));
   await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/async-list.png` : "/dev/null" }).catch(() => {});
   await A.locator(".async-tab-done").tap();
   check("A: Bitenler sekmesi (henüz boş)", await until(async () => (await A.locator(".async-tab-done.primary").count()) === 1 && /Henüz biten/.test(await A.locator(".async-empty").innerText())));

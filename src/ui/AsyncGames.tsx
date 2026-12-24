@@ -58,7 +58,7 @@ export function AsyncGamesModal({ onClose, onOpen, onRematch, start = "active" }
                         {g.reason && <small>{t(`asyncReason_${g.reason}` as "asyncReason_timeout")}</small>}
                       </span>
                     </div>
-                    {onRematch && g.oppUid && (
+                    {onRematch && g.oppUid && game !== "w101" && ( /* Word 101 kaldırıldı: rövanş yok */
                       <button type="button" className="small-btn primary async-rematch" onClick={() => { onClose(); onRematch(g.oppUid!, g.opponent ?? "?", game); }}>{t("asyncRematch")}</button>
                     )}
                   </div>

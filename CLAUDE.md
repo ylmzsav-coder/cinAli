@@ -51,7 +51,8 @@ Bu dosya her yeni oturumun başında okunur.
   Masada karşıdaki oyuncu üst çubukta ortada; sohbet ve mikrofon sağda, çıkışın yanında.
   Arkadaşa oyun isteği listesinde son eklenen oyunlar da var (Pişti, Tavla, Okey, 101 Okey).
   Istaka ve taş ölçüsü Word Okey masalarıyla aynı (2 × 13 = 26 yuva). Şimdilik cihazda bilgisayarlara karşı
-  (`src/okey/engine.ts`, `src/ui/NumOkey.tsx`). Word 101 kodu duruyor, yalnızca menü düğmeleri kaldırıldı.
+  (`src/okey/engine.ts`, `src/ui/NumOkey.tsx`). Word 101 kodu duruyor; menü düğmeleri ve arkadaşa oyun isteği kaldırıldı,
+  sunucu yeni Word 101 masası açmaz, Word 101 testleri silindi (kullanıcının kararı, 24.12.2026).
 - **Odalarda 2 masa (kullanıcının kararı, Aralık 2026):** Çayhane, Çarli, Uzay ve Çiftetelli'de en yüksek girişli masa
   kaldırıldı: Çayhane 25 / 50, Çarli 100 / 250, Uzay 100 / 250, Çiftetelli 100 / 250. Kaldırılan Word Okey masalarının
   tanımları kayıtlı oyunlar için duruyor (`RETIRED_TABLES`, `src/economy/tables.ts`); lobide ve kurallar tablosunda gösterilmez.

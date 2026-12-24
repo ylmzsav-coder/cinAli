@@ -96,13 +96,14 @@ function configFor(type: unknown): TableConfig {
 /** Özel masa kurma: güncel masalar ve yalnızca davetle açılan Sosyete Özel (iki kişilik). */
 function privateConfig(type: unknown): TableConfig {
   const c = privateTableById(type as string);
-  if (!c) fail("badRequest", {}, "invalid-argument");
+  // Word 101 kaldırıldı (kullanıcının kararı, 24.12.2026): yeni masa açılmaz; süren oyunlar biter
+  if (!c || c.game === "w101") fail("badRequest", {}, "invalid-argument");
   return c;
 }
 /** Yeni oturma: yalnızca güncel masa türleri (kaldırılan türlere yeni oyun açılmaz). */
 function joinableConfig(type: unknown): TableConfig {
   const c = joinableTableById(type as string);
-  if (!c) fail("badRequest", {}, "invalid-argument");
+  if (!c || c.game === "w101") fail("badRequest", {}, "invalid-argument");
   return c;
 }
 
