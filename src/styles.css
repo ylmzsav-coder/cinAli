@@ -4138,7 +4138,8 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .splash-logo { position: relative; display: inline-flex; }
 .splash .brand-sub .brand-cinali { display: none; }
 .splash-logo > .brand-cinali {
-  position: absolute; left: calc(100% + 0.35cm); top: 50%; transform: translateY(-50%);
-  height: min(2.9cm, 30vh); width: calc(min(2.9cm, 30vh) * 0.8); border-radius: 12px;
+  position: absolute; left: calc(100% + 0.9cm); top: 50%; transform: translateY(-38%);
+  --h: min(46vh, calc((100vw - 100%) / 2 * 1.05), 6cm);
+  height: var(--h); width: calc(var(--h) * 0.8); border-radius: 14px;
   box-shadow: 0 4px 0 var(--tile-shadow), 0 6px 12px rgba(0, 0, 0, 0.35);
 }
