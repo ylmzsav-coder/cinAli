@@ -236,8 +236,14 @@ function Box({ label, value, cls = "" }: { label: string; value: string | number
 
 /** Pasta grafik: oranı renkli dilim olarak gösterir. */
 function Pie({ part, total, color }: { part: number; total: number; color: string }) {
+  // Halka grafik, ortasında yüzde: oyun yokken boş koyu daire yerine ince halka ve %0 görünür (kullanıcının isteği, 24.12.2026)
+  const pct = total ? Math.round((part / total) * 100) : 0;
   const deg = total ? (part / total) * 360 : 0;
-  return <div className="pie" style={{ background: `conic-gradient(${color} 0deg ${deg}deg, var(--pie-rest) ${deg}deg 360deg)` }} />;
+  return (
+    <div className="pie pie-ring" style={{ background: `conic-gradient(${color} 0deg ${deg}deg, rgba(255,255,255,0.18) ${deg}deg 360deg)` }}>
+      <span className="pie-pct">%{pct}</span>
+    </div>
+  );
 }
 
 /** Kelimeyi renkli harf taşlarıyla gösterir. */
