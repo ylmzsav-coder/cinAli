@@ -4172,3 +4172,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 @media (min-height: 500px) { .hub-left > .brand-lg { margin-bottom: 0 !important; } } /* büyük ekranda logo, Profil ve düğmeler bir arada */
 .hub-left > .hub-leaders .hub-feed-row .leader-btn { height: 100%; }
 .kok-tile { color: #111 !important; } /* Kök Değeri harfleri tek renk siyah (kullanıcının isteği) */
+.hub-kok-row > .hub-kok-btn { background: #000 !important; } /* Kök Değeri düğmesinin zemini siyah, sarı çerçeve kalır (kullanıcının isteği, 24.12.2026) */
