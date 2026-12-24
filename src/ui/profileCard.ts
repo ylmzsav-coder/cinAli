@@ -3,6 +3,7 @@
  * fotoğraf (yoksa baş harf), ad, seviye, en çok oynanan oyun, galibiyet / yenilgi, takipçi sayıları;
  * altta oyunun adresi. Paylaşan oyuncu, resmi gören arkadaşlarını oyuna davet etmiş olur.
  */
+import { cinaliImage, drawCinaliTile } from "./cinali";
 import { rateTier } from "../economy/tables";
 import { LETTERS, UZAY } from "./BrandLogo";
 import { roundRect, shareCanvas } from "./shareCard";
@@ -78,7 +79,7 @@ function drawStackedLogo(g: CanvasRenderingContext2D, y: number, font: string) {
   const spacing = 34;
   const letters = [..."OKEY"];
   const widths = letters.map((l) => g.measureText(l).width);
-  let ox = (W - (widths.reduce((a, b) => a + b, 0) + spacing * (letters.length - 1))) / 2;
+  let ox = (W - (widths.reduce((a, b) => a + b, 0) + spacing * (letters.length - 1) + spacing + 84)) / 2;
   const gold = g.createLinearGradient(0, oy - 55, 0, oy + 55);
   gold.addColorStop(0, "#ffd54f");
   gold.addColorStop(1, "#f5a623");
@@ -90,11 +91,14 @@ function drawStackedLogo(g: CanvasRenderingContext2D, y: number, font: string) {
   g.textAlign = "left";
   letters.forEach((l, i) => { g.fillText(l, ox, oy); ox += widths[i] + spacing; });
   g.restore();
+  // OKEY'in sonunda Cin Ali taşı (kullanıcının isteği)
+  drawCinaliTile(g, ox + 4, oy - 62, 80, 106, 14);
   g.textAlign = "center";
 }
 
 /** Profil kartını çizer. */
 export async function drawProfileCard(d: ProfileCardData): Promise<HTMLCanvasElement> {
+  await cinaliImage();
   const font = getComputedStyle(document.body).fontFamily || "sans-serif";
   const c = document.createElement("canvas");
   c.width = W;
@@ -229,6 +233,7 @@ function lines(g: CanvasRenderingContext2D, text: string, max: number): string[]
 
 /** Başarı tablosunu resim olarak çizer (Akış'ta "Kart paylaş"). */
 export async function drawStatsCard(d: StatsCardData): Promise<HTMLCanvasElement> {
+  await cinaliImage();
   const font = getComputedStyle(document.body).fontFamily || "sans-serif";
   const c = document.createElement("canvas");
   c.width = W;

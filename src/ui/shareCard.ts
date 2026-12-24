@@ -5,6 +5,7 @@
 import { Capacitor } from "@capacitor/core";
 import { Share } from "@capacitor/share";
 import { Directory, Filesystem } from "@capacitor/filesystem";
+import { drawCinaliTile } from "./cinali";
 
 export interface CardData {
   title: string;
@@ -203,7 +204,11 @@ export function framedCanvas(src: HTMLCanvasElement): HTMLCanvasElement {
   g.textBaseline = "middle";
   g.fillStyle = "#ffb300";
   g.font = `900 64px ${font}`;
-  g.fillText("WORD UZAY OKEY", W / 2, 24 + head / 2 + 10);
+  // Sonunda Cin Ali taşı (kullanıcının isteği)
+  const tw = g.measureText("WORD UZAY OKEY").width, tileW = 50, tileH = 66, ty = 24 + head / 2 + 10;
+  const tx0 = (W - (tw + 14 + tileW)) / 2;
+  g.fillText("WORD UZAY OKEY", tx0 + tw / 2, ty);
+  drawCinaliTile(g, tx0 + tw + 14, ty - tileH / 2 - 3, tileW, tileH, 9);
   const top = head + Math.max(0, Math.round((H - head - foot - ih) / 2));
   g.drawImage(src, (W - iw) / 2, top, iw, ih);
   g.fillStyle = "#ffd54f";

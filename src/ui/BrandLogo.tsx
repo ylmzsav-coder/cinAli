@@ -1,3 +1,5 @@
+import { CINALI_SRC } from "./cinali";
+
 /**
  * Word Uzay Okey logosu: tek sırada aynı büyüklükte renkli taşlarda "WORD UZAY", altında ortada
  * altın sarısı "OKEY".
@@ -17,6 +19,11 @@ export const UZAY: [string, string][] = [
 ];
 
 export const BRAND = "Word Uzay Okey";
+
+/** "OKEY"in sonundaki Cin Ali taşı (okey taşındaki çöp adam; kullanıcının isteği). */
+export function CinAliTile() {
+  return <span className="brand-tile brand-cinali" aria-hidden="true"><img src={CINALI_SRC} alt="" draggable={false} /></span>;
+}
 
 export function BrandLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
   return (
@@ -38,7 +45,7 @@ export function BrandLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
           ))}
         </div>
       </div>
-      <div className="brand-sub">OKEY</div>
+      <div className="brand-sub">OKEY<CinAliTile /></div>
     </div>
   );
 }
@@ -53,7 +60,7 @@ export function BrandLine() {
       <div className="brand-word">
         {UZAY.map(([l, c], i) => <span key={i} className="brand-tile" style={{ color: c }}>{l}</span>)}
       </div>
-      <div className="brand-sub">OKEY</div>
+      <div className="brand-sub">OKEY<CinAliTile /></div>
     </div>
   );
 }

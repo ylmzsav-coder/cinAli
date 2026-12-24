@@ -4127,3 +4127,10 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .feed-me-rows > .feed-wl span { opacity: 1; } .feed-me-rows > .feed-wl b { margin-left: 4px; } /* Galibiyet: 19 · Yenilgi: 5 */
 .feed-me-rows > .feed-wl { flex-wrap: wrap; row-gap: 2px; } /* sığmazsa Yenilgi alt satıra geçer */
 .feed-me .feed-share-profile, .feed-share-profile { background: linear-gradient(180deg, #42a5f5, #1565c0) !important; color: #fff !important; border-color: #1565c0 !important; font-weight: 800; } /* Profilini paylaş: mavi (kullanıcının isteği) */
+/* Logoda "OKEY"in sonunda Cin Ali taşı (kullanıcının isteği, 24.12.2026); boyu OKEY yazısına göre */
+.brand-tile.brand-cinali { padding: 0; overflow: hidden; }
+.brand-cinali img { height: 84%; width: auto; display: block; pointer-events: none; }
+.brand-sub .brand-cinali, .feed-hero-brand .brand-cinali {
+  font-size: inherit; width: 0.8em; height: 1em; margin-left: 0.22em; vertical-align: -0.14em; border-radius: 0.16em;
+  box-shadow: 0 0.06em 0 var(--tile-shadow); filter: none;
+}
