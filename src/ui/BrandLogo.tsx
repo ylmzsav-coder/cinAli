@@ -26,7 +26,7 @@ export function CinAliTile() {
   return <span className="brand-tile brand-cinali" aria-hidden="true"><img src={CINALI_SRC} alt="" draggable={false} /></span>;
 }
 
-export function BrandLogo({ size = "md", cinOnly = false }: { size?: "sm" | "md" | "lg"; /** OKEY yazısı yerine yalnızca ortada büyük Cin Ali taşı (profil kartı) */ cinOnly?: boolean }) {
+export function BrandLogo({ size = "md", cinOnly = false, noCin = false }: { size?: "sm" | "md" | "lg"; /** OKEY yazısı yerine yalnızca ortada büyük Cin Ali taşı (profil kartı) */ cinOnly?: boolean; /** Cin Ali taşı olmadan (ana menü; kullanıcının isteği, 24.12.2026) */ noCin?: boolean }) {
   return (
     <div className={`brand brand-${size}`} role="img" aria-label={BRAND}>
       <div className="brand-row">
@@ -46,7 +46,7 @@ export function BrandLogo({ size = "md", cinOnly = false }: { size?: "sm" | "md"
           ))}
         </div>
       </div>
-      {cinOnly ? <div className="brand-cin-only"><CinAliTile /></div> : <div className="brand-sub">OKEY<CinAliTile /></div>}
+      {cinOnly ? <div className="brand-cin-only"><CinAliTile /></div> : <div className="brand-sub">OKEY{!noCin && <CinAliTile />}</div>}
     </div>
   );
 }

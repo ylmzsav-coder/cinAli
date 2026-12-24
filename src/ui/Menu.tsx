@@ -578,7 +578,7 @@ const ADMIN_KEY = "wordokey.serverAdmin";
 export const COPYRIGHT_YEAR = "2026";
 
 export function Logo() {
-  return <BrandLogo size="lg" />;
+  return <BrandLogo size="lg" noCin />;
 }
 
 /**
