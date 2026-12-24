@@ -525,12 +525,13 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
                 <span className="w101-name hub-rack-wrap"><HubRackIcon mode="101" label="101" /></span>
               </button>
           </div>
-          {/* En alt sıra: solda Pişti, sağda Tavla (Kelimelerin Kök Değeri sol sütuna taşındı) */}
+          {/* En alt sıra: solda Tavla, sağda Pişti (Kelimelerin Kök Değeri sol sütuna taşındı) */}
           {onPisti && (
             <div className="hub-row hub-wordnum-row hub-wordnum-split">
+              {/* Solda Tavla, sağda Pişti (yer değişti, kullanıcının isteği, 24.12.2026) */}
+              {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={() => withTerms("tavla", onTavla)}><TavlaHubIcon /> {t("tavlaTitle")}</button> : <span className="hub-slot-empty" aria-hidden />}
               {/* Pişti düğmesindeki kâğıtlar: kupa 1 (As) ve sinek 9 — toplam 19 (kullanıcının isteği) */}
               <button type="button" className="big wordnum-hub pisti-hub" onClick={() => withTerms("pisti", onPisti)}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>9♣</span></span> {t("pistiTitle")}</button>
-              {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={() => withTerms("tavla", onTavla)}><TavlaHubIcon /> {t("tavlaTitle")}</button> : <span className="hub-slot-empty" aria-hidden />}
             </div>
           )}
           {/* Kelimelerin Kök Değeri: Pişti ve Tavla'nın altında uzun şerit (kullanıcının isteği) */}
