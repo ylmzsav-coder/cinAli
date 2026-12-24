@@ -24,7 +24,7 @@ import { CLOUD, currentUser } from "../online/cloud";
 import { setPortraitPage } from "../display";
 import { VideoTrim } from "./VideoTrim";
 import { Chips } from "./Chips";
-import { BrandLogo, CinAliTile } from "./BrandLogo";
+import { BrandLogo } from "./BrandLogo";
 import { GAME_LINK, shareProfileCard } from "./profileCard";
 import { canPostVideo, VIDEO_MIN_GAMES, VIDEO_MIN_RATE } from "../economy/tables";
 import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type VideoDraft } from "../video";
@@ -699,7 +699,7 @@ export function FeedModal({ onClose, draft, onGame, onAsyncGame, onJoin, start =
           )}
           {view.tab === "all" && (
             <header className="feed-hero">
-              <div className="feed-hero-brand">WORD UZAY OKEY <CinAliTile /></div>
+              <div className="feed-hero-brand">WORD UZAY OKEY</div>
               <div className="feed-hero-title">🌍 {t("feedHeroAll").toLocaleUpperCase(uiLocale())}</div>
             </header>
           )}
