@@ -1,6 +1,6 @@
 import { GiftShop } from "./Gifts";
-import { useState } from "react";
-import { CHIP_PACKS, TEST_MODE, buyPack, packSaving, purchasesAvailable, restorePurchases } from "../economy/store";
+import { useEffect, useState } from "react";
+import { CHIP_PACKS, TEST_MODE, buyPack, packSaving, purchasesAvailable, restorePurchases, storePrices } from "../economy/store";
 import { PurchaseConsent } from "./Terms";
 import { salesConsented } from "../terms";
 import { useWallet } from "../economy/useWallet";
@@ -14,6 +14,9 @@ export function Shop({ onBack, notice }: { onBack: () => void; notice?: string |
   const [busy, setBusy] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [consent, setConsent] = useState(salesConsented);
+  // Fiyatlar mağazadan (yerel para birimiyle); gelene kadar "…"
+  const [prices, setPrices] = useState<Record<string, string> | null>(null);
+  useEffect(() => { if (purchasesAvailable()) void storePrices().then(setPrices, () => setPrices({})); }, []);
   const restore = async () => {
     setBusy("restore");
     setMsg(null);
@@ -32,11 +35,11 @@ export function Shop({ onBack, notice }: { onBack: () => void; notice?: string |
     setBusy(productId);
     setMsg(null);
     try {
-      const chips = await buyPack(pack);
-      await wallet.purchase(chips, productId);
+      const { chips, transactionId } = await buyPack(pack);
+      await wallet.purchase(chips, productId, transactionId);
       setMsg(t("purchased", { n: chips }));
     } catch (e) {
-      setMsg(errorText(e));
+      if ((e as { code?: string }).code !== "purchaseCancelled") setMsg(errorText(e)); // vazgeçti: uyarı yok
     } finally {
       setBusy(null);
     }
@@ -64,9 +67,9 @@ export function Shop({ onBack, notice }: { onBack: () => void; notice?: string |
               </span>
             )}
             <Chips amount={p.chips} big />
-            <button type="button" className="primary" disabled={!purchasesAvailable() || !!busy || !consent}
+            <button type="button" className="primary" disabled={!purchasesAvailable() || !prices?.[p.productId] || !!busy || !consent}
               title={!consent ? t("consentNeeded") : undefined} onClick={() => buy(p.productId)}>
-              {busy === p.productId ? "…" : purchasesAvailable() ? p.testPrice : t("soon")}
+              {busy === p.productId ? "…" : purchasesAvailable() ? (prices ? prices[p.productId] ?? t("soon") : "…") : t("soon")}
             </button>
           </div>
         ))}

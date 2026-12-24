@@ -94,6 +94,16 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
 9. (Claude) Hata bildirimi hazır (24.12.2026): beklenmeyen hatalar cihazda bekler, Firebase açılınca `reportCrash`
    ile sunucuya gider; yönetici paneli → "🐞 Hatalar" sekmesinde görünür (`src/crash.ts`, `functions/src/crash.ts`).
    Firebase kurulunca: bir deneme hatasıyla sekmede göründüğünü doğrula; sunucu testine `reportCrash` ekle.
+10. (Kullanıcı + Claude) Mağaza ödemesi kodu bağlı (24.12.2026; RevenueCat + Google Play, `src/economy/store.ts`,
+   sunucuda makbuz doğrulaması `functions/src/purchase.ts`). Gerçek satış için Firebase açık olmalı (madde 1–2), sonra:
+   a) (Kullanıcı) Google Play Console geliştirici hesabı (bir kez 25 $), uygulamayı oluştur, "Ödeme profili" aç.
+   b) (Kullanıcı + Claude) Play'e imzalı sürüm (AAB) yükle (önce "Dahili test"); Claude imzalama ayarlarını hazırlar.
+   c) (Kullanıcı) Play Console → Ürünler → Uygulama içi ürünler: `wordokey_cip_1k`, `_5k`, `_15k`, `_30k`, `_50k`,
+      `_100k` (tüketilebilir) ve `wordokey_otomatik_per` (tek seferlik); fiyatları gir.
+   d) (Kullanıcı) revenuecat.com'da ücretsiz hesap, Android uygulaması ekle, Play hizmet hesabını bağla, ürünleri içe aktar.
+   e) (Kullanıcı) GitHub: variable `VITE_REVENUECAT_ANDROID_KEY` (RevenueCat "Public SDK key"), secret
+      `REVENUECAT_SECRET_KEY` (RevenueCat "Secret key").
+   f) (Claude) Dahili testte deneme kartıyla satın al; çipin geldiğini, aynı makbuzun ikinci kez çip vermediğini doğrula.
 
 ## Cin Ali Ders Defteri
 Kullanıcı (öğretmen Yılmaz Savaş) ile kelime ve harf dersleri yapıyoruz. Derslerin tamamı

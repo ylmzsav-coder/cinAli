@@ -1066,6 +1066,8 @@ const it: Messages = {
   color_siyah: "Nero",
 
   "err.storeSoon": "Il negozio aprirà presto.",
+  "err.receiptInvalid": "Ricevuta non verificata. Se ti è stato addebitato, le fiches arriveranno a breve; altrimenti scrivici da Feedback.",
+  "err.receiptUsed": "Questo acquisto è già stato elaborato.",
   "err.adsSoon": "Pubblicità in arrivo.",
   "err.network": "Errore di connessione. Controlla internet e riprova.",
   "err.signIn": "Accesso non riuscito.",

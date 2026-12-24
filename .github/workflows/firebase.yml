@@ -4,6 +4,7 @@ name: Firebase'e yayınla
 # Çalışması için depoda şunlar tanımlı olmalı (Settings > Secrets and variables > Actions):
 #   Secret:    FIREBASE_SERVICE_ACCOUNT  (Firebase hizmet hesabı JSON anahtarı)
 #   Variables: VITE_FIREBASE_VAPID_KEY (web bildirimleri, isteğe bağlı), VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID, VITE_FIREBASE_APP_ID, VITE_FIREBASE_STORAGE_BUCKET (Akış videoları)
+#   Secret (isteğe bağlı): REVENUECAT_SECRET_KEY (gerçek mağaza makbuz doğrulaması; RevenueCat → API keys → Secret key)
 # Tanımlı değilse iş atlanır (hata vermez).
 
 on:
@@ -58,7 +59,10 @@ jobs:
           SERVICE_ACCOUNT: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          REVENUECAT_SECRET_KEY: ${{ secrets.REVENUECAT_SECRET_KEY }}
         run: |
+          # Mağaza makbuz doğrulaması için RevenueCat gizli anahtarı (tanımlıysa) sunucu ortamına
+          if [ -n "$REVENUECAT_SECRET_KEY" ]; then printf 'REVENUECAT_SECRET_KEY=%s\n' "$REVENUECAT_SECRET_KEY" > functions/.env; fi
           printf '%s' "$SERVICE_ACCOUNT" > "$RUNNER_TEMP/sa.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/sa.json"
           # Storage kuralları yalnızca Storage açıldıysa (değişken tanımlıysa) yayınlanır

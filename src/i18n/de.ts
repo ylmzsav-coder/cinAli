@@ -1066,6 +1066,8 @@ const de: Messages = {
   color_siyah: "Schwarz",
 
   "err.storeSoon": "Der Shop öffnet bald.",
+  "err.receiptInvalid": "Beleg konnte nicht geprüft werden. Wurde bezahlt, kommen die Chips in wenigen Minuten; sonst schreib uns über Feedback.",
+  "err.receiptUsed": "Dieser Kauf wurde bereits verbucht.",
   "err.adsSoon": "Werbung kommt bald.",
   "err.network": "Verbindungsfehler. Prüfe dein Internet und versuche es erneut.",
   "err.signIn": "Anmeldung fehlgeschlagen.",

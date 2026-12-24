@@ -9,6 +9,10 @@
  *  - yayınlanmış sürümde mağaza ve reklam "yakında" olarak görünür.
  */
 
+import { Capacitor } from "@capacitor/core";
+import { PRODUCT_CATEGORY } from "@revenuecat/purchases-capacitor";
+import { CLOUD } from "../online/cloud";
+
 export interface ChipPack {
   /** Play Console ve App Store Connect'te aynı kimlikle oluşturulacak. */
   productId: string;
@@ -32,19 +36,66 @@ export const CHIP_PACKS: ChipPack[] = [
   { productId: "wordokey_cip_100k", chips: 100_000, testPrice: "₺ 494,90", priceTry: 494.9, badge: "badge_best" },
 ];
 
-/** Geliştirme sunucusu ve test yapıları (GitHub Pages, debug APK) taklit mağaza kullanır. */
-export const TEST_MODE = import.meta.env.DEV || import.meta.env.VITE_TEST_STORE === "1";
+/**
+ * Gerçek mağaza (Google Play / App Store, RevenueCat üzerinden; kullanıcının isteği, 24.12.2026):
+ * yalnızca mobil uygulamada, RevenueCat anahtarı tanımlıysa (GitHub variables `VITE_REVENUECAT_ANDROID_KEY`,
+ * `VITE_REVENUECAT_IOS_KEY`) ve sunucu (Firebase) açıkken. Çipler cihazda değil sunucuda verilir: satın alma
+ * bitince `confirmPurchase` makbuzu RevenueCat'ten doğrular, aynı makbuz ikinci kez çip vermez.
+ */
+const RC_KEY = (Capacitor.getPlatform() === "ios" ? import.meta.env.VITE_REVENUECAT_IOS_KEY : import.meta.env.VITE_REVENUECAT_ANDROID_KEY) as string | undefined;
+export const REAL_STORE = Capacitor.isNativePlatform() && !!RC_KEY && CLOUD;
 
-export const purchasesAvailable = () => TEST_MODE;
+/** Geliştirme sunucusu ve test yapıları (GitHub Pages, debug APK) taklit mağaza kullanır (gerçek mağaza yoksa). */
+export const TEST_MODE = !REAL_STORE && (import.meta.env.DEV || import.meta.env.VITE_TEST_STORE === "1");
+
+export const purchasesAvailable = () => TEST_MODE || REAL_STORE;
 export const adsAvailable = () => TEST_MODE;
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const storeErr = (code: string) => Object.assign(new Error(code), { code });
 
-/** Satın alma; başarılıysa verilecek çip miktarını döndürür. */
-export async function buyPack(pack: ChipPack): Promise<number> {
-  if (!TEST_MODE) throw Object.assign(new Error("storeSoon"), { code: "storeSoon" });
+let rcReady: Promise<typeof import("@revenuecat/purchases-capacitor").Purchases> | null = null;
+/** RevenueCat'i bir kez kurar; hesap kimliği Firebase kimliğiyle aynıdır (sunucu doğrulaması bununla). */
+function rc() {
+  rcReady ??= (async () => {
+    const { Purchases } = await import("@revenuecat/purchases-capacitor");
+    const { currentUser } = await import("../online/cloud");
+    const uid = (await currentUser()).uid;
+    await Purchases.configure({ apiKey: RC_KEY!, appUserID: uid });
+    return Purchases;
+  })();
+  rcReady.catch(() => { rcReady = null; });
+  return rcReady;
+}
+
+/** Mağazadaki gerçek fiyatlar (yerel para birimiyle, ör. "₺39,99"); gerçek mağaza yoksa test fiyatları. */
+export async function storePrices(): Promise<Record<string, string>> {
+  if (!REAL_STORE) return Object.fromEntries([...CHIP_PACKS, AUTO_PER_PRODUCT].map((p) => [p.productId, p.testPrice]));
+  const P = await rc();
+  const { products } = await P.getProducts({ productIdentifiers: [...CHIP_PACKS.map((p) => p.productId), AUTO_PER_PRODUCT.productId], type: PRODUCT_CATEGORY.NON_SUBSCRIPTION });
+  return Object.fromEntries(products.map((p) => [p.identifier, p.priceString]));
+}
+
+/** Mağazadan satın alır; işlem kimliğini döndürür. Oyuncu vazgeçerse "purchaseCancelled". */
+async function realBuy(productId: string): Promise<string> {
+  const P = await rc();
+  const { products } = await P.getProducts({ productIdentifiers: [productId], type: PRODUCT_CATEGORY.NON_SUBSCRIPTION });
+  if (!products[0]) throw storeErr("storeSoon");
+  try {
+    const r = await P.purchaseStoreProduct({ product: products[0] });
+    return r.transaction.transactionIdentifier;
+  } catch (e) {
+    if ((e as { userCancelled?: boolean | null; code?: unknown }).userCancelled || String((e as { code?: unknown }).code) === "1") throw storeErr("purchaseCancelled");
+    throw e;
+  }
+}
+
+/** Satın alma; test modunda verilecek çip miktarını, gerçek mağazada sunucunun verdiği çipi döndürür. */
+export async function buyPack(pack: ChipPack): Promise<{ chips: number; transactionId?: string }> {
+  if (REAL_STORE) return { chips: pack.chips, transactionId: await realBuy(pack.productId) };
+  if (!TEST_MODE) throw storeErr("storeSoon");
   await wait(600);
-  return pack.chips;
+  return { chips: pack.chips };
 }
 
 /** Ödüllü reklam gösterir; sonuna kadar izlendiyse true. */
@@ -72,8 +123,14 @@ export function ownsAutoPer(): boolean {
 
 /** Otomatik Per'i satın alır; başarılıysa kalıcı olarak açılır. */
 export async function buyAutoPer(): Promise<void> {
-  if (!TEST_MODE) throw Object.assign(new Error("storeSoon"), { code: "storeSoon" });
-  await wait(600);
+  if (REAL_STORE) {
+    const transactionId = await realBuy(AUTO_PER_PRODUCT.productId);
+    const { call } = await import("../online/cloud");
+    await call("confirmPurchase", { productId: AUTO_PER_PRODUCT.productId, transactionId });
+  } else {
+    if (!TEST_MODE) throw storeErr("storeSoon");
+    await wait(600);
+  }
   try {
     localStorage.setItem(KEY_AUTO_PER, "1");
   } catch {
@@ -87,7 +144,17 @@ export async function buyAutoPer(): Promise<void> {
  * (RevenueCat) bağlanınca burası mağazadan sorgular; test modunda cihazdakini döndürür.
  */
 export async function restorePurchases(): Promise<{ autoPer: boolean }> {
-  if (!TEST_MODE) throw Object.assign(new Error("storeSoon"), { code: "storeSoon" });
+  if (REAL_STORE) {
+    const P = await rc();
+    const { customerInfo } = await P.restorePurchases();
+    const tx = customerInfo.nonSubscriptionTransactions.find((x) => x.productIdentifier === AUTO_PER_PRODUCT.productId);
+    if (!tx) return { autoPer: ownsAutoPer() };
+    const { call } = await import("../online/cloud");
+    await call("confirmPurchase", { productId: AUTO_PER_PRODUCT.productId, transactionId: tx.transactionIdentifier, restore: true });
+    try { localStorage.setItem(KEY_AUTO_PER, "1"); } catch { /* yalnızca bu oturum */ }
+    return { autoPer: true };
+  }
+  if (!TEST_MODE) throw storeErr("storeSoon");
   await wait(600);
   return { autoPer: ownsAutoPer() };
 }

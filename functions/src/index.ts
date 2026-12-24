@@ -15,6 +15,7 @@ export {
 export { reportPlayer, sendText } from "./chat";
 export { sendFeedback } from "./feedback";
 export { adminCrashResolve, adminCrashes, reportCrash } from "./crash";
+export { confirmPurchase } from "./purchase";
 export { acceptInvite, clearNotices, declineInvite, friendsStatus, heartbeat, inviteFriend, onlineCount, removeFriend, respondFriendRequest, sendFriendRequest, thankFollow } from "./social";
 export { convertAllGifts, convertGift, sendGift, tableGifts } from "./gifts";
 export { deleteAccount } from "./account";

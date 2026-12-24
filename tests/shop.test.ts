@@ -35,7 +35,8 @@ describe("Satın alma (test mağazası)", () => {
   it("satın alınan paketin çipi kumbaraya eklenir", async () => {
     store.set("cinali.wallet", JSON.stringify({ balance: 300 }));
     const { wallet } = await import("../src/economy/wallet");
-    const chips = await buyPack(CHIP_PACKS[1]);
+    const { chips, transactionId } = await buyPack(CHIP_PACKS[1]);
+    expect(transactionId).toBeUndefined(); // test mağazası: makbuz yok, çipi cihaz verir
     expect(chips).toBe(5000);
     await wallet.purchase(chips, CHIP_PACKS[1].productId);
     expect(wallet.snapshot.balance).toBe(5300);

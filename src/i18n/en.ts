@@ -1066,6 +1066,8 @@ const en: Messages = {
   color_siyah: "Black",
 
   "err.storeSoon": "The shop will open soon.",
+  "err.receiptInvalid": "Couldn't verify the receipt. If you were charged, the chips will arrive in a few minutes; if not, write to us via Feedback.",
+  "err.receiptUsed": "This purchase was already processed.",
   "err.adsSoon": "Ads coming soon.",
   "err.network": "Connection error. Check your internet and try again.",
   "err.signIn": "Could not sign in.",

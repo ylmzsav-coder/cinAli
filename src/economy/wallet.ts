@@ -48,7 +48,7 @@ export interface WalletApi {
   /** Reklam izlendikten sonra ödülü ister. */
   rewardAd(): Promise<void>;
   /** Satın alma onaylandıktan sonra çipleri ekler. */
-  purchase(chips: number, productId: string): Promise<void>;
+  purchase(chips: number, productId: string, transactionId?: string): Promise<void>;
   /** Yalnızca cihaz modu (bilgisayara karşı cihazda oynanan masalar). */
   spend(amount: number, reason: TxReason, note?: string): boolean;
   add(amount: number, reason: TxReason, note?: string): void;
@@ -252,9 +252,10 @@ class CloudWallet extends Base implements WalletApi {
     await call("rewardAd");
   }
 
-  async purchase(chips: number, productId: string) {
-    // Gerçek satın almalar mağaza doğrulamasıyla sunucuda işlenecek (RevenueCat).
-    await call("testPurchase", { chips, productId });
+  async purchase(chips: number, productId: string, transactionId?: string) {
+    // Gerçek satın alma: sunucu makbuzu RevenueCat'ten doğrular ve çipi o verir (aynı makbuz bir kez)
+    if (transactionId) await call("confirmPurchase", { productId, transactionId });
+    else await call("testPurchase", { chips, productId });
   }
 
   spend(): boolean {

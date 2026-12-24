@@ -46,6 +46,8 @@ jobs:
           VITE_FIREBASE_PROJECT_ID: ${{ vars.VITE_FIREBASE_PROJECT_ID }}
           VITE_FIREBASE_APP_ID: ${{ vars.VITE_FIREBASE_APP_ID }}
           VITE_FIREBASE_STORAGE_BUCKET: ${{ vars.VITE_FIREBASE_STORAGE_BUCKET }}
+          # Gerçek mağaza (Google Play, RevenueCat): anahtar tanımlanınca ve Firebase açıkken test mağazasının yerini alır
+          VITE_REVENUECAT_ANDROID_KEY: ${{ vars.VITE_REVENUECAT_ANDROID_KEY }}
       - run: npx cap sync android
       # Kalıcı imza anahtarı (GitHub secrets: DEBUG_KEYSTORE_B64). Her APK aynı anahtarla
       # imzalanır, böylece yeni sürüm eskisinin üzerine silmeden kurulur.

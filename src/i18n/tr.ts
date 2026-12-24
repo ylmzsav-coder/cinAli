@@ -1071,6 +1071,8 @@ const tr = {
 
   // Kural hataları
   "err.storeSoon": "Mağaza yakında açılacak.",
+  "err.receiptInvalid": "Makbuz doğrulanamadı. Ödeme alındıysa çipler birkaç dakika içinde yüklenir; yüklenmezse Şikayet / Öneri ile bize yaz.",
+  "err.receiptUsed": "Bu satın alma zaten işlendi.",
   "err.adsSoon": "Reklamlar yakında.",
   "err.network": "Bağlantı hatası. İnternetinizi kontrol edip tekrar deneyin.",
   "err.signIn": "Oturum açılamadı.",

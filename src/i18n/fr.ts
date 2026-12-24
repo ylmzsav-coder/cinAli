@@ -1066,6 +1066,8 @@ const fr: Messages = {
   color_siyah: "Noir",
 
   "err.storeSoon": "La boutique ouvre bientôt.",
+  "err.receiptInvalid": "Reçu non vérifié. Si tu as été débité, les jetons arriveront sous peu ; sinon, écris-nous via Avis.",
+  "err.receiptUsed": "Cet achat a déjà été traité.",
   "err.adsSoon": "Publicités bientôt disponibles.",
   "err.network": "Erreur de connexion. Vérifiez votre connexion et réessayez.",
   "err.signIn": "Connexion impossible.",

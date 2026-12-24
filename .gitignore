@@ -10,3 +10,6 @@ functions/node_modules
 *.local
 __pycache__/
 dist-online
+
+# Sunucu ortam değişkenleri (CI yazar; gizli anahtar içerir)
+functions/.env
