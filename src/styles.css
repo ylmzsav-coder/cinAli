@@ -4150,3 +4150,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .brand-cin-only .brand-cinali { font-size: min(16cqi, 92px); width: 0.8em; height: 1em; margin: 0; border-radius: 0.12em;
   box-shadow: 0 0.04em 0 var(--tile-shadow), 0 0.07em 0.12em rgba(0, 0, 0, 0.35); }
 .feed-hero-brand { padding-left: 0.08em; } .feed-hero-title { padding-left: 0.12em; } /* harf aralığı sondaki boşluğu da sayılmasın: iki yazı tam ortada (kullanıcının isteği) */
+/* Ana menü: OKEY yazısı kalktı (kullanıcının isteği, 24.12.2026); boşalan yer düğmeler arasına eşit dağılır,
+   sol sütun sağdaki Kelimelerin Kök Değeri şeridiyle aynı hizada biter */
+.hub-left { justify-content: space-between !important; align-self: stretch !important; padding-bottom: 6px; padding-top: 0; box-sizing: border-box; }
+.hub-left > .brand-lg { margin-top: 0 !important; }
+.hub-left > .hub-me { margin-top: 0 !important; }
+.hub-left .brand-lg .brand-tile { --s: min(clamp(30px, 10vh, 50px), 4.4vw) !important; }
+/* Büyük ekranda (tablet, bilgisayar) aralar çok açılmasın: sütun ortada, düzenli aralıkla */
+@media (min-height: 500px) { .hub-left { justify-content: flex-start !important; gap: clamp(14px, 3vh, 26px) !important; } .hub-left > .hub-top { margin-bottom: auto; } .hub-left > :last-child { margin-bottom: auto; } }
