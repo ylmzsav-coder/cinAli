@@ -46,7 +46,7 @@ export function Shop({ onBack, notice }: { onBack: () => void; notice?: string |
   };
 
   return (
-    <div className="page">
+    <div className="page shop-page">
       <div className="page-head">
         <button type="button" className="link" onClick={onBack}>{t("back")}</button>
         <span className="balance small-balance"><Chips amount={w.balance} loading={!w.ready} icon={<KumbaraIcon />} /></span>
