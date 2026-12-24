@@ -4211,3 +4211,13 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .consent-gate .consent-cancel { background: linear-gradient(#4a4a4a, #111111) !important; color: #fff !important; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
 .consent-gate .consent-doc:active, .consent-gate .consent-accept:active, .consent-gate .consent-cancel:active { transform: translateY(2px); }
 .consent-gate .modal-actions { gap: 12px !important; }
+/* Profil penceresi: 8 düğme (Düzenle, ad, Arkadaşını davet et, alttaki 5 düğme; İzle Kazan ve ✕ hariç) ana menü düğme stilinde (koyu çerçeve, üstte parlaklık, içten gölge;
+   kullanıcının isteği, 24.12.2026). Renkler aynı kalır */
+.modal.profile-modal .photo-edit-btn, .modal.profile-modal .profile-name.name-btn,
+.modal.profile-modal .profile-invite, .modal.profile-modal .profile-async, .modal.profile-modal .profile-actions > button {
+  border-radius: 12px !important; border: 2px solid rgba(0, 0, 0, 0.55) !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 0.9em 0.55em -0.35em rgba(255, 255, 255, 0.3),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.35) !important;
+}
+.modal.profile-modal .photo-edit-btn:active, .modal.profile-modal .profile-name.name-btn:active,
+.modal.profile-modal .profile-invite:active, .modal.profile-modal .profile-actions > button:active { transform: translateY(2px); }
