@@ -252,19 +252,21 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
     if (!(await closeGame())) setClosed(true);
   };
 
-  // Profilim / Ana akış satırı sağdaki Kelimelerin Kök Değeri şeridiyle aynı hizada: üstü, altı ve boyu aynı
-  // (kullanıcının isteği, 24.12.2026). Yazı boyu cihaza göre değiştiği için ölçerek ayarlanır.
+  // Sol sütunun en alttaki düğmesi (En çok çip kazananlar) sağdaki Kelimelerin Kök Değeri şeridiyle aynı hizada:
+  // üstü, altı ve boyu aynı (kullanıcının isteği, 24.12.2026). Yazı boyu cihaza göre değiştiği için ölçerek ayarlanır.
   useEffect(() => {
     let raf = 0;
     const align = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
-        const l = document.querySelector<HTMLElement>(".hub .hub-left"), f = document.querySelector<HTMLElement>(".hub .hub-left .hub-feed-row"), k = document.querySelector<HTMLElement>(".hub .hub-kok-btn");
+        const l = document.querySelector<HTMLElement>(".hub .hub-left"), f = document.querySelector<HTMLElement>(".hub .hub-left .hub-leaders .leader-chips"), k = document.querySelector<HTMLElement>(".hub .hub-kok-btn");
         if (!l || !f || !k) return;
-        f.style.height = ""; f.style.minHeight = ""; l.style.paddingBottom = "";
+        // Profilim / Ana akış, Başarı oranı ve En çok çip: üçü de Kök Değeri şeridiyle aynı boyda
+        const rows = [...document.querySelectorAll<HTMLElement>(".hub .hub-left .hub-feed-row, .hub .hub-left .hub-leaders .leader-rate, .hub .hub-left .hub-leaders .leader-chips")];
+        rows.forEach((x) => { x.style.height = ""; x.style.minHeight = ""; }); l.style.paddingBottom = "";
         const kr = k.getBoundingClientRect();
         if (kr.left < l.getBoundingClientRect().right || kr.height < 10) return; // tek sütun düzeni
-        f.style.height = f.style.minHeight = `${kr.height}px`;
+        rows.forEach((x) => { x.style.height = x.style.minHeight = `${kr.height}px`; });
         const pb = parseFloat(getComputedStyle(l).paddingBottom) || 0;
         const d = f.getBoundingClientRect().bottom - kr.bottom;
         l.style.paddingBottom = `${Math.max(0, pb + d)}px`;

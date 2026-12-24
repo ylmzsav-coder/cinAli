@@ -23,19 +23,19 @@ const MEDALS = ["🏆", "🥇", "🥈"];
 export function LeaderButtons({ onOpen, onInvite, onFeed, onWordNum }: { onOpen: (k: LeaderKind) => void; onInvite?: () => void; onFeed?: (tab: "all" | "mine") => void; onWordNum?: () => void }) {
   return (
     <div className="hub-leaders">
-      {/* En üstte (kullanıcının isteği): liderlik listeleri Kök Değeri gibi uzun, tek satır yazılı, alt alta:
-          önce Başarı oranı en yüksekler, altında En çok çip kazananlar */}
-      <div className="hub-leader-row hub-leader-stack">
-        <button type="button" className="leader-btn leader-rate" onClick={() => onOpen("rate")}>⭐ {t("leadersRate")}</button>
-        <button type="button" className="leader-btn leader-chips" onClick={() => onOpen("chips")}><span className="leader-ico">🏆</span><span className="leader-txt">{t("leadersChips")}</span></button>
-      </div>
-      {/* Liderlik düğmelerinin altında, Kök Değeri'nin üstünde yan yana: Profilim (kendi paylaşımların) ve Ana akış */}
+      {/* En üstte, Profil / Kumbara'nın hemen altında: Profilim Profil'in, Ana akış Kumbara'nın altında (kullanıcının isteği, 24.12.2026) */}
       {onFeed && (
         <div className="hub-feed-row">
           <button type="button" className="leader-btn leader-feed leader-feed-mine" onClick={() => onFeed("mine")}>📰 {t("myProfile")}</button>
           <button type="button" className="leader-btn leader-feed leader-feed-all" onClick={() => onFeed("all")}>🌍 {t("feedTabAll")}</button>
         </div>
       )}
+      {/* Profilim / Ana akış'ın altında: liderlik listeleri Kök Değeri gibi uzun, tek satır yazılı, alt alta:
+          önce Başarı oranı en yüksekler, altında En çok çip kazananlar */}
+      <div className="hub-leader-row hub-leader-stack">
+        <button type="button" className="leader-btn leader-rate" onClick={() => onOpen("rate")}>⭐ {t("leadersRate")}</button>
+        <button type="button" className="leader-btn leader-chips" onClick={() => onOpen("chips")}><span className="leader-ico">🏆</span><span className="leader-txt">{t("leadersChips")}</span></button>
+      </div>
       {/* Kelimelerin Kök Değeri: Profilim / Ana akış'ın altında uzun tek şerit (kullanıcının isteği) */}
       {onWordNum && <button type="button" className="leader-btn leader-wordnum" onClick={onWordNum}>{t("wordNumMenu")}</button>}
       {/* Arkadaşını davet et: liderlik düğmelerinin altında, yeşil */}

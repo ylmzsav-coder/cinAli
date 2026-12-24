@@ -1259,8 +1259,8 @@ for (const tb of TABLES) {
           // Sol sütun (liderlik düğmeleri dahil) sağdaki masa düğmelerinden uzun olmamalı: menünün boyunu düğmeler belirler
           leftFits: g(".hub-left").bottom <= g(".hub-right").bottom + 2 || document.documentElement.scrollHeight - innerHeight <= 1 };
       });
-      // Profilim ve Ana akış düğmeleri Kumbara ile liderlik düğmeleri arasında (kullanıcının isteğiyle)
-      check(`Liderlik düğmeleri (${d}): üstte Başarı oranı, altında En çok çip (uzun, alt alta); altında Profilim / Ana akış; menüyü uzatmıyor`, r.ok && r.stacked && r.leftFits && /Başarı oranı en yüksekler/.test(r.texts[0]) && /En çok çip kazananlar/.test(r.texts[1]) && /Profilim/.test(r.texts[2]) && /Ana akış/.test(r.texts[3]), JSON.stringify(r));
+      // Profilim Profil'in, Ana akış Kumbara'nın altında; liderlik düğmeleri onların altında (kullanıcının isteği, 24.12.2026)
+      check(`Liderlik düğmeleri (${d}): Profil / Kumbara'nın altında Profilim / Ana akış, onların altında Başarı oranı ve En çok çip (uzun, alt alta); menüyü uzatmıyor`, r.ok && r.stacked && r.leftFits && /Profilim/.test(r.texts[0]) && /Ana akış/.test(r.texts[1]) && /Başarı oranı en yüksekler/.test(r.texts[2]) && /En çok çip kazananlar/.test(r.texts[3]), JSON.stringify(r));
       if (d === "Pixel 7 landscape") {
         await h.locator(".leader-rate").tap(); await W(h, 300);
         const m = await h.locator(".leaders-modal").innerText();
