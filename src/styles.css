@@ -4173,4 +4173,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub-left > .hub-leaders .hub-feed-row .leader-btn { height: 100%; }
 .kok-tile { color: #111 !important; } /* Kök Değeri harfleri tek renk siyah (kullanıcının isteği) */
 .hub-kok-row > .hub-kok-btn { background: #000 !important; } /* Kök Değeri düğmesinin zemini siyah, sarı çerçeve kalır (kullanıcının isteği, 24.12.2026) */
-.hub-kok-row > .hub-kok-btn { border-color: #fff !important; } /* Kök Değeri düğmesinin çerçevesi beyaz (kullanıcının isteği, 24.12.2026) */
+.hub-kok-row > .hub-kok-btn { border-color: #6b8e23 !important; } /* Kök Değeri düğmesinin çerçevesi nefti yeşili (kullanıcının isteği, 24.12.2026) */
