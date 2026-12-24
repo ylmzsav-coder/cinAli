@@ -2,7 +2,7 @@
  * Logodaki "OKEY" yazısının sonundaki Cin Ali taşı (okey taşındaki çöp adam, public/joker.svg;
  * kullanıcının isteği, 24.12.2026). Paylaşılan resimler için önceden yüklenir.
  */
-export const CINALI_SRC = `${import.meta.env.BASE_URL}joker.svg`;
+export const CINALI_SRC = `${import.meta.env.BASE_URL}cinali-kalem.svg`; // logolarda elinde kalemle (okey taşında joker.svg)
 
 let img: HTMLImageElement | null = null;
 let loading: Promise<HTMLImageElement | null> | null = null;

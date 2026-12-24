@@ -21,10 +21,9 @@ export const UZAY: [string, string][] = [
 export const BRAND = "Word Uzay Okey";
 
 /** "OKEY"in sonundaki Cin Ali taşı (okey taşındaki çöp adam; kullanıcının isteği). */
-export function CinAliTile({ pencil = false }: { pencil?: boolean }) {
-  // Açılış ekranında elinde kurşun kalem (kullanıcının isteği)
-  const src = pencil ? `${import.meta.env.BASE_URL}cinali-kalem.svg` : CINALI_SRC;
-  return <span className="brand-tile brand-cinali" aria-hidden="true"><img src={src} alt="" draggable={false} /></span>;
+export function CinAliTile() {
+  // Logolarda elinde kurşun kalem (kullanıcının isteği; okey taşında kalemsiz)
+  return <span className="brand-tile brand-cinali" aria-hidden="true"><img src={CINALI_SRC} alt="" draggable={false} /></span>;
 }
 
 export function BrandLogo({ size = "md" }: { size?: "sm" | "md" | "lg" }) {
