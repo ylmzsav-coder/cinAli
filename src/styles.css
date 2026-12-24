@@ -4158,3 +4158,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub-left .brand-lg .brand-tile { --s: min(clamp(30px, 10vh, 50px), 4.4vw) !important; }
 /* Büyük ekranda (tablet, bilgisayar) aralar çok açılmasın: sütun ortada, düzenli aralıkla */
 @media (min-height: 500px) { .hub-left { justify-content: flex-start !important; gap: clamp(14px, 3vh, 26px) !important; } .hub-left > .hub-top { margin-bottom: auto; } .hub-left > :last-child { margin-bottom: auto; } }
+/* Kelimelerin Kök Değeri düğmesi: solda renkli 1 2 3 4 taşları (kullanıcının isteği, 24.12.2026) */
+.hub-kok-btn { display: flex !important; align-items: center; justify-content: center; gap: 0.6em; }
+.kok-tiles { display: inline-flex; gap: 0.14em; flex: none; }
+.kok-tile { --s: 1.15em; font-size: inherit; width: 1.05em; height: 1.3em; font-size: 1em; border-radius: 0.18em; box-shadow: 0 0.1em 0 var(--tile-shadow); line-height: 1; text-shadow: none; }

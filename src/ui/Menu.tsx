@@ -14,7 +14,7 @@ import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet }
 import { LANGS, LangCode } from "../game/lang";
 import { errorText, formatNumber, t } from "../i18n";
 import { type SavedGame, Settings } from "../storage";
-import { BrandLogo, WBadge, WCorner } from "./BrandLogo";
+import { LETTERS, BrandLogo, WBadge, WCorner } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
 import { type TwoMode } from "./TwoPlayer";
 import { SitFriendChoices, SosyeteLobby, TableLobby, TwoLobby } from "./Lobby";
@@ -517,7 +517,11 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Kelimelerin Kök Değeri: Pişti ve Tavla'nın altında uzun şerit (kullanıcının isteği) */}
           {onWordNum && (
             <div className="hub-row hub-kok-row">
-              <button type="button" className="leader-btn leader-wordnum hub-kok-btn" onClick={onWordNum}>{t("wordNumMenu")}</button>
+              <button type="button" className="leader-btn leader-wordnum hub-kok-btn" onClick={onWordNum}>
+                {/* Renkli 1 2 3 4 taşları, logodaki harf taşları gibi (kullanıcının isteği, 24.12.2026) */}
+                <span className="kok-tiles" aria-hidden="true">{LETTERS.map(([, c], i) => <span key={i} className="brand-tile kok-tile" style={{ color: c }}>{i + 1}</span>)}</span>
+                <span>{t("wordNumMenu")}</span>
+              </button>
             </div>
           )}
         </div>
