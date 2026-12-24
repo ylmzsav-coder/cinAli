@@ -4143,3 +4143,5 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   height: var(--h); width: calc(var(--h) * 0.8); border-radius: 14px;
   box-shadow: 0 4px 0 var(--tile-shadow), 0 6px 12px rgba(0, 0, 0, 0.35);
 }
+/* 101 Okey ıstakası 2 × 14 yuva: 21 taş için 2 boş yuva fazla, taşlar biraz küçük (kullanıcının isteği, 24.12.2026) */
+.numokey-game .okey-rack.rack-cols-14 { --rs: min(calc((100vw - 40px) / 14), calc(100dvh * 0.14)); grid-template-columns: repeat(14, minmax(0, 1fr)); }

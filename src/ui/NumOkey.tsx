@@ -38,7 +38,8 @@ import { shortLeft } from "./timeLeft";
 import { stopJingle } from "../jingles";
 
 const ME: Seat = 0;
-const SLOTS = 26; // ıstaka: 2 sıra × 13
+/** Istaka sütun sayısı: Okey 13 (2 × 13 = 26), 101 Okey 14 (2 × 14 = 28; 21 taş için 2 boş yuva fazla, kullanıcının isteği 24.12.2026) */
+const colsOf = (mode: Mode) => (mode === "101" ? 14 : 13);
 // Renkler Word Okey taşlarıyla aynı: turuncu (eski adıyla sarı), mavi, kırmızı, siyah
 const COLORS = ["var(--c-sari)", "var(--c-mavi)", "var(--c-kirmizi)", "var(--c-siyah)"];
 const botMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(800, Number(v)); } catch { /* yok */ } return 800; };
@@ -108,17 +109,25 @@ export function NumOkeyIcon({ mode }: { mode: Mode }) {
 }
 
 /** Istakadaki yerleri elle uyumlu tutar: giden taşlar çıkar, gelenler ilk boş yere girer. */
-function syncSlots(slots: (number | null)[], hand: Tile[]): (number | null)[] {
+function syncSlots(slots0: (number | null)[], hand: Tile[], cols: number): (number | null)[] {
   const ids = new Set(hand.map((x) => x.id));
+  // Eski kayıt başka sütun sayısıyla: her sırayı yeni genişliğe taşı (taşların yeri bozulmasın)
+  let slots = slots0;
+  if (slots.length !== cols * 2) {
+    const old = Math.max(1, Math.round(slots.length / 2));
+    slots = [0, 1].flatMap((r) => { const row = slots0.slice(r * old, r * old + old); return [...row, ...Array(cols).fill(null)].slice(0, cols); });
+    const kept = new Set(slots.filter((x) => x !== null));
+    for (const x of slots0) if (x !== null && !kept.has(x)) { const i = slots.indexOf(null); if (i >= 0) slots[i] = x; }
+  }
   const out = slots.map((s) => (s !== null && ids.has(s) ? s : null));
   const have = new Set(out.filter((x): x is number => x !== null));
   for (const x of hand) if (!have.has(x.id)) { const i = out.indexOf(null); if (i >= 0) out[i] = x.id; }
   return out;
 }
 /** Gruplar arasında birer boşluk bırakarak sıralı dizer. */
-function layout(groups: Tile[][], rest: Tile[]): (number | null)[] {
+function layout(groups: Tile[][], rest: Tile[], row: number): (number | null)[] {
+  const SLOTS = row * 2;
   const out: (number | null)[] = [];
-  const row = 13;
   const put = (g: Tile[]) => {
     const col = out.length % row;
     if (col + g.length > row && col !== 0) while (out.length % row) out.push(null);
@@ -187,7 +196,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
     const me = state.players[ME].hand;
     const bm = bestMelds(me, state.okey);
     const used = new Set(bm.melds.flat().map((x) => x.id));
-    save({ state, entry: stake.entry, prize: stake.prize, slots: layout(bm.melds, sortRest(me.filter((x) => !used.has(x.id)))) });
+    save({ state, entry: stake.entry, prize: stake.prize, slots: layout(bm.melds, sortRest(me.filter((x) => !used.has(x.id))), colsOf(mode)) });
   };
 
   // Ödeme: kazanana ödül; Okey'de deste biter de kimse bitiremezse giriş iade
@@ -206,8 +215,8 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
   const st = saved?.state;
   const myTurn = !!st && st.phase === "play" && st.current === ME;
   const hand = st?.players[ME].hand ?? [];
-  const slots = saved ? syncSlots(saved.slots, hand) : [];
-  const setState = (n: OState) => { const cur = savedRef.current; if (!cur) return; save({ ...cur, state: n, slots: syncSlots(cur.slots, n.players[ME].hand) }); };
+  const slots = saved ? syncSlots(saved.slots, hand, colsOf(mode)) : [];
+  const setState = (n: OState) => { const cur = savedRef.current; if (!cur) return; save({ ...cur, state: n, slots: syncSlots(cur.slots, n.players[ME].hand, colsOf(mode)) }); };
 
   // Bilgisayarlar
   useEffect(() => {
@@ -258,7 +267,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
   const dropAt = (x: number, y: number): string | null => (document.elementFromPoint(x, y)?.closest("[data-drop]") as HTMLElement | null)?.dataset.drop ?? null;
   const moveSlot = (id: number, to: number) => {
     const cur = savedRef.current; if (!cur) return;
-    const sl = syncSlots(cur.slots, cur.state.players[ME].hand);
+    const sl = syncSlots(cur.slots, cur.state.players[ME].hand, colsOf(mode));
     const from = sl.indexOf(id);
     if (from < 0 || from === to) return;
     [sl[from], sl[to]] = [sl[to], sl[from]];
@@ -300,7 +309,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
     if (sound) tileSound("open");
     const before = new Set(cur.state.players[ME].hand.map((x) => x.id));
     const nt = n.players[ME].hand.find((x) => !before.has(x.id));
-    const sl = syncSlots(cur.slots, n.players[ME].hand);
+    const sl = syncSlots(cur.slots, n.players[ME].hand, colsOf(mode));
     if (nt && slot !== null && slot >= 0 && slot < sl.length) { const from = sl.indexOf(nt.id); if (from >= 0 && from !== slot) [sl[from], sl[slot]] = [sl[slot], sl[from]]; }
     save({ ...cur, state: n, slots: sl }); setSel(null);
   };
@@ -340,7 +349,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
     const h = cur.state.players[ME].hand;
     const groups = kind === "runs" ? bestMelds(h, cur.state.okey).melds : pairsOf(h, cur.state.okey).filter((p) => p.length === 2);
     const used = new Set(groups.flat().map((x) => x.id));
-    save({ ...cur, slots: layout(groups, sortRest(h.filter((x) => !used.has(x.id)))) });
+    save({ ...cur, slots: layout(groups, sortRest(h.filter((x) => !used.has(x.id))), colsOf(mode)) });
   };
 
   if (!st && sitWait) return <TableLobby name={name} entry={stake.entry} prize={stake.prize} className="pisti-lobby numokey-lobby" players={4} friends={false} onStart={() => { setSitWait(false); start(); }} onLeave={() => setSitWait(false)} />;
@@ -477,9 +486,9 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
         </div>
       </div>
 
-      {/* Istaka: Word Okey masalarındaki gibi 2 raf × 13 = 26 yuva, aynı yuva ve taş ölçüsü */}
+      {/* Istaka: Okey 2 raf × 13 = 26 yuva; 101 Okey 2 × 14 = 28 yuva (taşlar biraz küçük) */}
       <div className="rack-row ok-rack-row">
-        <section className={`rack okey-rack ${myTurn ? "my-turn" : ""} ${timeFrac !== null ? "timed" : ""} ${dealing ? "dealing" : ""}`} aria-label={t("rackAria")}
+        <section className={`rack okey-rack rack-cols-${colsOf(mode)} ${myTurn ? "my-turn" : ""} ${timeFrac !== null ? "timed" : ""} ${dealing ? "dealing" : ""}`} aria-label={t("rackAria")}
           style={tc ? ({ "--p": `${((timeFrac ?? 0) * 100).toFixed(1)}%`, "--tc": tc } as CSSProperties) : undefined}>
           {secondsLeft !== null && <span className={`timer-badge ok-timer ${secondsLeft <= 10 ? "urgent" : ""}`} style={{ background: tc }} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {shortLeft(secondsLeft)}</span>}
           {slots.map((id, i) => {

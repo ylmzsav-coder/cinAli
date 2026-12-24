@@ -259,7 +259,7 @@ for (const tb of TABLES) {
       check("Pişti: sayfa hatası yok", q.errors ? q.errors.length === 0 : true, (q.errors || []).join(" | "));
       await q.context().close();
     }
-    // Okey ve 101 Okey: 4 kişi, masalar 100 → 400, 1.000 → 4.000, 5.000 → 20.000; ıstaka Word Okey gibi 26 yuva
+    // Okey ve 101 Okey: 4 kişi, masalar 100 → 400, 1.000 → 4.000, 5.000 → 20.000; ıstaka Okey 26, 101 Okey 28 yuva
     for (const [hub, nm, key, tiles] of [[".numokey-hub", "Okey", "wordokey.numokey", [15, 14]], [".okey101-hub", "101 Okey", "wordokey.okey101", [22, 21]]]) {
       await toHub(p);
       // Düğmede giriş yazısı yok (kullanıcının isteği: başlık ve bitmiş el ıstakası); masalar lobide denetlenir
@@ -275,7 +275,8 @@ for (const tb of TABLES) {
       const s0 = JSON.parse(await p.evaluate((k) => localStorage.getItem(k), key) || "null");
       const ui = await p.evaluate(() => { const r = document.querySelector(".numokey-game .okey-rack"); const t = document.querySelector(".numokey-game .okey-rack .nt"); const w = document.querySelector(".numokey-game .okey-rack .rack-slot"); return { slots: document.querySelectorAll(".numokey-game .okey-rack .rack-slot").length, cols: r && getComputedStyle(r).gridTemplateColumns.split(" ").length, tw: t?.getBoundingClientRect().width ?? 0, sw: w?.getBoundingClientRect().width ?? 0, seats: document.querySelectorAll(".ok-seat").length }; });
       check(`${nm}: 4 oyuncu, 1.000 giriş alındı, ödül 4.000; eller ${tiles[0]}/${tiles[1]} taş, toplam 106 taş`, s0?.state.players.length === 4 && s0.entry === 1000 && s0.prize === 4000 && (await bal(p)) === b0 - 1000 && s0.state.players.every((x) => x.hand.length <= tiles[0]) && s0.state.players[0].hand.length >= tiles[1] && s0.state.players.reduce((a, x) => a + x.hand.length + x.discards.length, 0) + s0.state.deck.length + 1 + (s0.state.melds ?? []).reduce((a, m) => a + m.tiles.length, 0) === 106, JSON.stringify({ n: s0?.state.players.map((x) => x.hand.length), e: s0?.entry, pr: s0?.prize }));
-      check(`${nm}: ıstaka Word Okey masaları gibi 2 × 13 = 26 yuva (boydan boya; taş yükseklikle sınırlı); 3 rakip koltuğu`, ui.slots === 26 && ui.cols === 13 && ui.tw > ui.sw * 0.6 && ui.seats === 3, JSON.stringify(ui));
+      const cols = nm === "Okey" ? 13 : 14; // 101 Okey: 2 × 14 = 28 yuva (kullanıcının isteği, 24.12.2026)
+      check(`${nm}: ıstaka 2 × ${cols} = ${cols * 2} yuva (boydan boya; taş yükseklikle sınırlı); 3 rakip koltuğu`, ui.slots === cols * 2 && ui.cols === cols && ui.tw > ui.sw * 0.6 && ui.seats === 3, JSON.stringify(ui));
       const top = await p.evaluate(() => { const r = (q) => document.querySelector(q)?.getBoundingClientRect(); const s = r(".numokey-game .ct-top .ok-seat.ok-top"), c = r(".numokey-game .ok-chat"), x = r(".numokey-game .ct-leave"); return { seatTop: !!s, chatRight: !!s && !!c && c.left > s.right && c.right <= x.left + 2, mic: !!document.querySelector(".numokey-game .ok-chat .voice-btn") }; });
       const orange = await p.evaluate(() => { const b = [...document.querySelectorAll(".numokey-game .nt b")].map((x) => getComputedStyle(x).color); return b.includes("rgb(239, 108, 0)") || b.length < 5; });
       check(`${nm}: sarı taşlar Word Okey'deki turuncu (#ef6c00)`, orange);
