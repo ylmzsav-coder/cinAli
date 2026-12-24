@@ -4197,3 +4197,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .crash-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 20px; min-height: 100dvh; }
 .crash-title { font-size: 1.4rem; font-weight: 900; margin: 0; }
 .admin-stack { white-space: pre-wrap; font-size: 0.72rem; max-height: 200px; overflow: auto; background: rgba(0,0,0,0.3); padding: 6px; border-radius: 6px; }
+.hub .hub-right .numokey-hub, .hub .hub-right .okey101-hub { background: linear-gradient(180deg, #8d5a32, #5a361a) !important; } /* Okey ve 101 düğmeleri kahverengi (kullanıcının isteği, 24.12.2026) */
