@@ -8,11 +8,11 @@ import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
 import { stopMusic } from "../music";
 import { buzz, tileSound } from "../feedback";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useWallet } from "../economy/useWallet";
 import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet } from "../economy/wallet";
 import { LANGS, LangCode } from "../game/lang";
-import { errorText, formatNumber, t } from "../i18n";
+import { errorText, formatNumber, t, uiLocale } from "../i18n";
 import { type SavedGame, Settings } from "../storage";
 import { LETTERS, BrandLogo, WBadge, WCorner } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
@@ -517,10 +517,20 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Kelimelerin Kök Değeri: Pişti ve Tavla'nın altında uzun şerit (kullanıcının isteği) */}
           {onWordNum && (
             <div className="hub-row hub-kok-row">
-              <button type="button" className="leader-btn leader-wordnum hub-kok-btn" onClick={onWordNum}>
-                {/* Renkli 1 2 3 4 taşları, logodaki harf taşları gibi (kullanıcının isteği, 24.12.2026) */}
-                <span className="kok-tiles" aria-hidden="true">{LETTERS.map(([, c], i) => <span key={i} className="brand-tile kok-tile" style={{ color: c }}>{i + 1}</span>)}</span>
-                <span>{t("wordNumMenu")}</span>
+              <button type="button" className="leader-btn leader-wordnum hub-kok-btn" onClick={onWordNum} aria-label={t("wordNumMenu")}>
+                {/* "KELİMELERİN KÖK DEĞERİ" okey taşı harfleriyle, rengârenk (kullanıcının isteği, 24.12.2026) */}
+                {(() => {
+                  const words = t("wordNumMenu").toLocaleUpperCase(uiLocale()).split(/\s+/);
+                  const n = words.reduce((a, w) => a + [...w].length, 0) + (words.length - 1) * 0.6;
+                  let k = 0;
+                  return (
+                    <span className="kok-tiles" aria-hidden="true" style={{ "--n": n } as CSSProperties}>
+                      {words.map((w, wi) => (
+                        <span key={wi} className="kok-word">{[...w].map((ch, ci) => { const c = LETTERS[k++ % 4][1]; return <span key={ci} className="brand-tile kok-tile" style={{ color: c }}>{ch}</span>; })}</span>
+                      ))}
+                    </span>
+                  );
+                })()}
               </button>
             </div>
           )}
