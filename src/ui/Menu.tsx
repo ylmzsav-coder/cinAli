@@ -252,6 +252,31 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
     if (!(await closeGame())) setClosed(true);
   };
 
+  // Profilim / Ana akış satırı sağdaki Kelimelerin Kök Değeri şeridiyle aynı hizada: üstü, altı ve boyu aynı
+  // (kullanıcının isteği, 24.12.2026). Yazı boyu cihaza göre değiştiği için ölçerek ayarlanır.
+  useEffect(() => {
+    let raf = 0;
+    const align = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const l = document.querySelector<HTMLElement>(".hub .hub-left"), f = document.querySelector<HTMLElement>(".hub .hub-left .hub-feed-row"), k = document.querySelector<HTMLElement>(".hub .hub-kok-btn");
+        if (!l || !f || !k) return;
+        f.style.height = ""; f.style.minHeight = ""; l.style.paddingBottom = "";
+        const kr = k.getBoundingClientRect();
+        if (kr.left < l.getBoundingClientRect().right || kr.height < 10) return; // tek sütun düzeni
+        f.style.height = f.style.minHeight = `${kr.height}px`;
+        const pb = parseFloat(getComputedStyle(l).paddingBottom) || 0;
+        const d = f.getBoundingClientRect().bottom - kr.bottom;
+        l.style.paddingBottom = `${Math.max(0, pb + d)}px`;
+      });
+    };
+    align();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(align) : null;
+    const main = document.querySelector(".hub .hub-main"); if (ro && main) ro.observe(main);
+    window.addEventListener("resize", align);
+    return () => { cancelAnimationFrame(raf); ro?.disconnect(); window.removeEventListener("resize", align); };
+  }, [closed, settings.uiLang]);
+
   // Tarayıcı sekmeyi kapatmaya izin vermediyse: kapandı ekranı
   if (closed)
     return (
