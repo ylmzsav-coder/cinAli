@@ -10,7 +10,7 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
   const lang = gameLang();
   const rules = allRules();
   return (
-    <div className="page">
+    <div className="page rules-page">
       <button type="button" className="link" onClick={onBack}>{t("back")}</button>
       <h1>{t("rulesTitle")}</h1>
       <RuleList items={rules} />
