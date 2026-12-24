@@ -14,6 +14,9 @@ Bu dosya her yeni oturumun başında okunur.
 - **Oturum başında test durumu (kullanıcının isteği, 23.12.2026):** her oturumun ilk cevabından önce GitHub'daki son
   "Otomatik testler" çalışmasına bak (`gh api "repos/ylmzsav-coder/cinAli/actions/runs?per_page=20"`); başarısızsa
   kullanıcıya söyle ve düzelt (kullanıcı hata e-postalarını gözden kaçırabilir).
+  İlk cevabın başında tek satır "🌙 Gece denetimi: …" yaz (kullanıcının isteği, 24.12.2026): gece görevi
+  (her gece 03:17, `trig_012rVqH9vFSbQy7B1dNXUnMu`, oturum `session_012A7XBqkYGDTfNKmXgAzNNy`) sonucunu o oturuma yazar;
+  `list_events` (kinds: assistant) ile oradaki son "Günlük test denetimi" cevabını oku, okunamazsa GitHub'daki son test sonucunu yaz.
 - Bu depo **herkese açıktır**: kişisel bilgi (doğum tarihi, doğum yeri, e-posta parolası vb.) ve kullanıcının kişisel inanç notları depoya yazılmaz. Gizli bilgiler yalnızca GitHub secrets'ta durur.
 - Telifli görsel kullanılmaz; simgeler özgün SVG olarak çizilir.
   İstisna (kullanıcının onayı, Aralık 2026): Pişti kâğıt yüzleri kamu malı (CC0) klasik destedir —
