@@ -509,14 +509,10 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Okey ve 101 Okey: 🎤 sol altta; 💬 kaldırıldı (kullanıcının isteği, 24.12.2026) */}
           {/* Rakamlı Okey ve 101 Okey (Word 101 Masa 1 ve Masa 2'nin yerine; masalar 100 / 1.000 / 10.000) */}
           <div className="hub-row duel-row">
-              <button type="button" className="big duel-hub caylak-hub numokey-hub" onClick={() => withTerms("okey", () => onNumOkey?.("okey"))}>
-                <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
-                <span className="w101-table">{t("okTitle")}</span>
+              <button type="button" className="big duel-hub caylak-hub numokey-hub" aria-label={t("okTitle")} onClick={() => withTerms("okey", () => onNumOkey?.("okey"))}>
                 <span className="w101-name"><OkeyRackIcon /></span>
               </button>
-              <button type="button" className="big duel-hub caylak-hub okey101-hub" onClick={() => withTerms("okey", () => onNumOkey?.("101"))}>
-                <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
-                <span className="w101-table">101</span>
+              <button type="button" className="big duel-hub caylak-hub okey101-hub" aria-label="101" onClick={() => withTerms("okey", () => onNumOkey?.("101"))}>
                 <span className="w101-name"><OkeyRackIcon mode="101" /></span>
               </button>
           </div>

@@ -4179,3 +4179,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
     inset 0 -4px 0 rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.4) !important;
 }
 .hub-right .hub-row > button.big:active, .hub-left .hub-leaders .leader-btn:active { transform: translateY(2px); }
+/* Okey ve 101 düğmesi: yazı ve 🎤 yok, ıstaka düğmeye sığdığı kadar büyük (kullanıcının isteği, 24.12.2026) */
+.hub .numokey-hub, .hub .okey101-hub { justify-content: center !important; }
+.hub .numokey-hub .okey-rack-ico, .hub .okey101-hub .okey-rack-ico { height: 86cqh !important; max-width: 94cqw !important; width: auto !important; }

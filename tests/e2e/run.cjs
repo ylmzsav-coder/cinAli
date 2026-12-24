@@ -263,7 +263,7 @@ for (const tb of TABLES) {
     for (const [hub, nm, key, tiles] of [[".numokey-hub", "Okey", "wordokey.numokey", [15, 14]], [".okey101-hub", "101 Okey", "wordokey.okey101", [22, 21]]]) {
       await toHub(p);
       // Düğmede giriş yazısı yok (kullanıcının isteği: başlık ve bitmiş el ıstakası); masalar lobide denetlenir
-      check(`${nm} düğmesi: başlık ve ıstaka simgesi`, (await p.locator(hub).innerText()).includes(nm === "Okey" ? "Okey" : "101") && (await p.locator(`${hub} svg, ${hub} .w101-name *`).count()) > 0);
+      check(`${nm} düğmesi: yalnızca büyük ıstaka simgesi (yazı ve 🎤 yok, ad aria-label'da)`, (await p.locator(`${hub} .w101-table, ${hub} .nok-mic`).count()) === 0 && ((await p.locator(hub).getAttribute("aria-label")) || "").includes(nm === "Okey" ? "Okey" : "101") && (await p.locator(`${hub} svg, ${hub} .w101-name *`).count()) > 0);
       await p.locator(hub).tap(); await W(p, 400);
       if (await p.locator(".duel-intro-ok").count()) { await p.locator(".duel-intro-ok").tap(); await W(p, 200); }
       const stakes = (await p.locator(".numokey-lobby .room-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " "));
