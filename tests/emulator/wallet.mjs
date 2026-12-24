@@ -30,8 +30,15 @@ const check = (name, ok, extra = "") => console.log(`${ok ? "✓" : "✗"} ${nam
   const sixth = await err(call("rewardAd"));
   check("İzle Kazan: 6. reklam reddedilir (adLimit), bakiye değişmez", /adLimit/.test(sixth) && (await getDoc(doc(db, "wallets", user.uid))).data().balance === after5.balance, sixth);
 }
-console.log("test satın alma:", await call("testPurchase", { chips: 5000, productId: "wordokey_cip_5k" }));
-console.log("geçersiz paket:", await err(call("testPurchase", { chips: 999999 })));
+// Mağaza: test satın alması paketin çipini ekler; listede olmayan paket reddedilir
+{
+  const b0 = (await getDoc(doc(db, "wallets", user.uid))).data().balance;
+  await call("testPurchase", { chips: 5000, productId: "wordokey_cip_5k" });
+  const b1 = (await getDoc(doc(db, "wallets", user.uid))).data().balance;
+  check("Mağaza: 5.000 çiplik paket alınınca kumbaraya 5.000 eklenir", b1 - b0 === 5000, `${b0} → ${b1}`);
+  const bad = await err(call("testPurchase", { chips: 999999 }));
+  check("Mağaza: listede olmayan paket reddedilir, bakiye değişmez", /invalid-argument/.test(bad) && (await getDoc(doc(db, "wallets", user.uid))).data().balance === b1, bad);
+}
 const w = (await getDoc(doc(db, "wallets", user.uid))).data();
 console.log("kumbara okuma (kendi):", w.balance);
 console.log("kumbaraya yazma (yasak olmalı):", await setDoc(doc(db, "wallets", user.uid), { balance: 1e9 }).then(() => "YAZILDI!", (e) => e.code));

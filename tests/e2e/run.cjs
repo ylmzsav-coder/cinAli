@@ -329,6 +329,25 @@ for (const tb of TABLES) {
         check(`İzle Kazan düğmesi (profil penceresi): +50 · ${left}/5 (${day === today ? "bugün 2 izlendi" : "eski gün sayılmaz"})`, txt === `+50 · ${left}/5`, txt);
       }
     }
+    // Mağaza: 6 paket, rozetler ve indirimler; satış koşulları onaylanmadan satın alınmaz; yayın öncesi "Yakında"
+    {
+      await toHub(p);
+      await p.evaluate(() => sessionStorage.removeItem("wordokey.salesConsent"));
+      await p.locator(".shop-top").tap(); await W(p, 400);
+      const packs = await p.locator(".packs .pack").evaluateAll((ps) => ps.map((x) => ({ t: x.textContent.replace(/\s+/g, " ").trim(), dis: x.querySelector("button").disabled })));
+      check("Mağaza: 6 paket (1.000 – 100.000 çip), 5.000 popüler, 100.000 en iyi fiyat · %50", packs.length === 6 && ["1.000", "5.000", "15.000", "30.000", "50.000", "100.000"].every((n, i) => packs[i].t.includes(n)) && /popüler/i.test(packs[1].t) && /%50/.test(packs[5].t) && /%43/.test(packs[4].t), JSON.stringify(packs.map((x) => x.t)));
+      check("Mağaza: satış koşulları onaylanmadan satın alma düğmeleri kapalı", packs.every((x) => x.dis));
+      await p.locator(".purchase-consent input[type=checkbox]").check(); await W(p, 200);
+      const after = await p.locator(".packs .pack button").evaluateAll((bs) => bs.map((b) => ({ t: b.textContent.trim(), dis: b.disabled })));
+      const testStore = !(await p.locator(".test-banner").count()) ? false : true;
+      check("Mağaza: onaydan sonra düğmeler fiyatla açılır (test mağazası) ya da 'Yakında' yazar (mağaza bağlanmadı)", testStore ? after.every((x) => !x.dis && /₺/.test(x.t)) : after.every((x) => x.dis && /Yakında/.test(x.t)), JSON.stringify(after));
+      if (testStore) {
+        const m0 = await bal(p);
+        await p.locator(".packs .pack button").first().tap(); await W(p, 1200);
+        check("Mağaza (test mağazası): 1.000 çip alınınca kumbaraya eklenir", (await bal(p)) - m0 === 1000, `${m0} → ${await bal(p)}`);
+      }
+      await p.locator(".page .link").first().tap(); await W(p, 300);
+    }
     check("Okey testinde tarayıcı hatası yok", !p.errors.length, p.errors.slice(0, 2).join(" | "));
     // Uzay ve Çiftetelli 'Arkadaşla oyna': diğer masalardaki gibi 2 kişilik özel oda
     for (const [btn, key, nm] of [[".uzay-duel-row", "wordokey.uzay", "Uzay"], [".ciftetelli-hub", "wordokey.cifte", "Çiftetelli"]]) {
