@@ -4171,3 +4171,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   box-shadow: 0 calc(var(--t) * 0.1) 0 var(--tile-shadow); line-height: 1; text-shadow: none; }
 @media (min-height: 500px) { .hub-left > .brand-lg { margin-bottom: 0 !important; } } /* büyük ekranda logo, Profil ve düğmeler bir arada */
 .hub-left > .hub-leaders .hub-feed-row .leader-btn { height: 100%; }
+.kok-tile { color: #111 !important; } /* Kök Değeri harfleri tek renk siyah (kullanıcının isteği) */

@@ -14,7 +14,7 @@ import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet }
 import { LANGS, LangCode } from "../game/lang";
 import { errorText, formatNumber, t, uiLocale } from "../i18n";
 import { type SavedGame, Settings } from "../storage";
-import { LETTERS, BrandLogo, WBadge, WCorner } from "./BrandLogo";
+import { BrandLogo, WBadge, WCorner } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
 import { type TwoMode } from "./TwoPlayer";
 import { SitFriendChoices, SosyeteLobby, TableLobby, TwoLobby } from "./Lobby";
@@ -543,15 +543,14 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {onWordNum && (
             <div className="hub-row hub-kok-row">
               <button type="button" className="leader-btn leader-wordnum hub-kok-btn" onClick={onWordNum} aria-label={t("wordNumMenu")}>
-                {/* "KELİMELERİN KÖK DEĞERİ" okey taşı harfleriyle, rengârenk (kullanıcının isteği, 24.12.2026) */}
+                {/* "KELİMELERİN KÖK DEĞERİ" okey taşı harfleriyle, siyah harfler (kullanıcının isteği, 24.12.2026) */}
                 {(() => {
                   const words = t("wordNumMenu").toLocaleUpperCase(uiLocale()).split(/\s+/);
                   const n = words.reduce((a, w) => a + [...w].length, 0) + (words.length - 1) * 0.6;
-                  let k = 0;
                   return (
                     <span className="kok-tiles" aria-hidden="true" style={{ "--n": n } as CSSProperties}>
                       {words.map((w, wi) => (
-                        <span key={wi} className="kok-word">{[...w].map((ch, ci) => { const c = LETTERS[k++ % 4][1]; return <span key={ci} className="brand-tile kok-tile" style={{ color: c }}>{ch}</span>; })}</span>
+                        <span key={wi} className="kok-word">{[...w].map((ch, ci) => <span key={ci} className="brand-tile kok-tile">{ch}</span>)}</span>
                       ))}
                     </span>
                   );
