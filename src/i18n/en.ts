@@ -242,7 +242,7 @@ const en: Messages = {
   quitYes: "Yes, quit",
   feedback: "Feedback",
   wordNumTitle: "Root Value of Words",
-  wordNumMenu: "Numerical Root Value of Words",
+  wordNumMenu: "Root Value of Words",
   wordNumIntro: "Each letter counts by how many pen strokes it takes to write. The digits of the total are added until one digit is left: that is the word's root value.",
   wordNumDictTotal: "{n} licensed words in the Turkish dictionary",
   wordNumFounded: "Page founded: 25 November 2026",

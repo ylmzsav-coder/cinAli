@@ -242,7 +242,7 @@ const fr: Messages = {
   quitYes: "Oui, quitter",
   feedback: "Avis / Sugg.",
   wordNumTitle: "Valeur racine des mots",
-  wordNumMenu: "Valeur racine numérique des mots",
+  wordNumMenu: "Valeur racine des mots",
   wordNumIntro: "Chaque lettre compte autant de traits de stylo qu’il en faut pour l’écrire. On additionne les chiffres du total jusqu’à n’en garder qu’un : c’est la valeur racine du mot.",
   wordNumDictTotal: "{n} mots sous licence dans le dictionnaire turc",
   wordNumFounded: "Page créée le 25 novembre 2026",
