@@ -1,6 +1,6 @@
 import { BACK_EVENT } from "../backButton";
 import { DUEL_STAKES, DUEL2_STAKES } from "../economy/config";
-import { OkeyRackIcon } from "./NumOkey";
+import { HubRackIcon } from "./NumOkey";
 import { SpaceRackIcon } from "./SpaceRackIcon";
 import { UzayIcon } from "../uzay/art";
 import { isAdult } from "../age";
@@ -510,10 +510,10 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Rakamlı Okey ve 101 Okey (Word 101 Masa 1 ve Masa 2'nin yerine; masalar 100 / 1.000 / 10.000) */}
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub numokey-hub" aria-label={t("okTitle")} onClick={() => withTerms("okey", () => onNumOkey?.("okey"))}>
-                <span className="w101-name"><OkeyRackIcon /></span>
+                <span className="w101-name hub-rack-wrap"><HubRackIcon /></span>
               </button>
               <button type="button" className="big duel-hub caylak-hub okey101-hub" aria-label="101" onClick={() => withTerms("okey", () => onNumOkey?.("101"))}>
-                <span className="w101-name"><OkeyRackIcon mode="101" /></span>
+                <span className="w101-name hub-rack-wrap"><HubRackIcon mode="101" /></span>
               </button>
           </div>
           {/* Uzay ve Çiftetelli: 💬 yok (24.12.2026), 🎤 sol altta (Okey ve Fifty Cent gibi; kullanıcının isteği) */}

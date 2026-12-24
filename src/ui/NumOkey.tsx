@@ -65,36 +65,36 @@ export function NumTile({ tile, okey, small = false, className = "", style, onPo
 /** Ana menü simgesi: iki rakamlı taş. */
 /** Ana menü Okey ve 101 Okey düğmeleri: akçaağaç ıstakada bitmiş el (kullanıcının isteği). Renk sırası COLORS gibi. */
 type RackRows = ([number, number] | null)[][];
-const RACK_OKEY: RackRows = [
-  [[1, 2], [2, 2], [3, 2], null, [5, 1], [5, 3], [5, 0]],
-  [[9, 3], [10, 3], [11, 3], [12, 3], null, [8, 2], [8, 1], [8, 3], [8, 0]],
+/** Ana menüdeki Okey / 101 düğmesi için yeniden çizilmiş geniş ıstaka (kullanıcının isteği, 24.12.2026):
+ *  düğmeyi baştan başa doldurur; taşlar iri, sayılar okunaklı (nokta yok, bozulma olmasın). */
+const HUB_OKEY: RackRows = [ // 14 taşlık bitmiş el, 13 yuva
+  [[1, 2], [2, 2], [3, 2], null, null, [5, 1], [5, 3], [5, 0], null, null, [11, 1], [12, 1], [13, 1]],
+  [null, null, null, null, [9, 3], [10, 3], [11, 3], [12, 3], [13, 3], null, null, null, null],
 ];
-const RACK_101: RackRows = [ // 101: 21 taşlık bitmiş el
-  [[7, 3], [8, 3], [9, 3], [10, 3], [11, 3], null, [11, 2], [11, 1], [11, 0], null, [1, 2], [2, 2], [3, 2]],
-  [[12, 2], [12, 1], [12, 3], [12, 0], null, [4, 1], [5, 1], [6, 1], null, [13, 2], [13, 1], [13, 0]],
+const HUB_101: RackRows = [ // 21 taşlık bitmiş el, 15 yuva
+  [[7, 3], [8, 3], [9, 3], [10, 3], [11, 3], null, [11, 2], [11, 1], [11, 0], null, null, null, [1, 2], [2, 2], [3, 2]],
+  [[12, 2], [12, 1], [12, 3], [12, 0], null, [5, 1], [6, 1], [7, 1], null, null, null, null, [13, 2], [13, 1], [13, 0]],
 ];
-export function OkeyRackIcon({ mode = "okey" }: { mode?: Mode }) {
-  const rows = mode === "okey" ? RACK_OKEY : RACK_101;
-  const H = 21, G = 1.5, W = mode === "okey" ? 16 : 13;
-  const VW = Math.max(...rows.map((row) => row.length)) * (W + G) - G + 14;
+export function HubRackIcon({ mode = "okey" }: { mode?: Mode }) {
+  const rows = mode === "okey" ? HUB_OKEY : HUB_101;
+  const n = rows[0].length, W = mode === "okey" ? 21 : 18, G = 2, H = 25, PX = 7, PY = 3, SH = 3;
+  // Düğme yaklaşık 5 : 1; ıstaka da o oranda (Okey 13 yuva iri taş, 101 15 yuva) ki düğmeyi doldursun
+  const VW = n * (W + G) - G + PX * 2, RH = H + SH + 2, VH = PY + RH * 2 + 1;
+  const id = `hubRack${mode}`;
   return (
-    <svg className="okey-rack-ico" viewBox={`0 0 ${VW} 66`} aria-hidden>
+    <svg className="hub-rack-ico" viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMid meet" aria-hidden>
       <defs>
-        <linearGradient id="okRackMaple" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f3dcae" /><stop offset="0.55" stopColor="#e2bd82" /><stop offset="1" stopColor="#cfa466" /></linearGradient>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f3dcae" /><stop offset="0.55" stopColor="#e2bd82" /><stop offset="1" stopColor="#cfa466" /></linearGradient>
       </defs>
-      <rect x="1" y="2" width={VW - 2} height="63" rx="5" fill="url(#okRackMaple)" stroke="#8a5a2b" strokeWidth="1.5" />
-      <rect x="2" y="30" width={VW - 4} height="5" rx="2" fill="#c08a4e" />
-      <rect x="2" y="59" width={VW - 4} height="5" rx="2" fill="#c08a4e" />
-      {rows.map((row, r) => {
-        const w = row.length * (W + G) - G, x0 = (VW - w) / 2;
-        return row.map((tl, i) => tl && (
-          <g key={`${r}-${i}`} transform={`translate(${x0 + i * (W + G)} ${8 + r * 30})`}>
-            <rect width={W} height={H} rx="2.5" fill="#fffaf0" stroke="#b89f6a" strokeWidth="1" />
-            <text x={W / 2} y="13.5" textAnchor="middle" fontSize={tl[0] > 9 ? W * 0.62 : W * 0.75} fontWeight="900" fill={COLORS[tl[1]]}>{tl[0]}</text>
-            <circle cx={W / 2} cy="17.3" r="1.5" fill={COLORS[tl[1]]} />
-          </g>
-        ));
-      })}
+      <rect x="0.75" y="0.75" width={VW - 1.5} height={VH - 1.5} rx="6" fill={`url(#${id})`} stroke="#8a5a2b" strokeWidth="1.5" />
+      {[0, 1].map((r) => <rect key={r} x="2" y={PY + r * RH + H + 1} width={VW - 4} height={SH} rx="2" fill="#c08a4e" />)}
+      {rows.map((row, r) => row.map((tl, i) => tl && (
+        <g key={`${r}-${i}`} transform={`translate(${PX + i * (W + G)} ${PY + r * RH})`}>
+          <rect width={W} height={H} rx="3" fill="#fffaf0" stroke="#b89f6a" strokeWidth="1" />
+          <text x={W / 2} y={H / 2 + 0.5} textAnchor="middle" dominantBaseline="central" fontFamily="Arial, Helvetica, sans-serif"
+            fontSize={tl[0] > 9 ? W * 0.64 : 15} fontWeight="900" letterSpacing={tl[0] > 9 ? -0.8 : 0} fill={COLORS[tl[1]]}>{tl[0]}</text>
+        </g>
+      )))}
     </svg>
   );
 }
