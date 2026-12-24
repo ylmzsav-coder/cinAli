@@ -4162,15 +4162,12 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub-left .brand-lg .brand-tile { --s: min(clamp(30px, 10vh, 50px), 4.4vw) !important; }
 /* Büyük ekranda (tablet, bilgisayar) aralar çok açılmasın: sütun ortada, düzenli aralıkla */
 @media (min-height: 500px) { .hub-left { gap: clamp(12px, 2.5vh, 22px) !important; } }
-/* Kelimelerin Kök Değeri düğmesi: yazı okey taşı harfleriyle, rengârenk (kullanıcının isteği, 24.12.2026);
-   taş boyu düğme genişliğine ve harf sayısına göre (--n) */
-.hub-kok-btn { display: flex !important; align-items: center; justify-content: center; container-type: inline-size; padding-left: 8px !important; padding-right: 8px !important; }
-.kok-tiles { --t: min(calc((100cqi - 4px) / (var(--n) * 1.1)), 30px); display: inline-flex; gap: calc(var(--t) * 0.6); flex: none; }
-.kok-word { display: inline-flex; gap: calc(var(--t) * 0.1); }
-.kok-tile { width: var(--t); height: calc(var(--t) * 1.3); font-size: calc(var(--t) * 0.8); border-radius: calc(var(--t) * 0.18);
-  box-shadow: 0 calc(var(--t) * 0.1) 0 var(--tile-shadow); line-height: 1; text-shadow: none; }
 @media (min-height: 500px) { .hub-left > .brand-lg { margin-bottom: 0 !important; } } /* büyük ekranda logo, Profil ve düğmeler bir arada */
 .hub-left > .hub-leaders .hub-feed-row .leader-btn { height: 100%; }
-.kok-tile { color: #111 !important; } /* Kök Değeri harfleri tek renk siyah (kullanıcının isteği) */
-.hub-kok-row > .hub-kok-btn { background: #000 !important; } /* Kök Değeri düğmesinin zemini siyah, sarı çerçeve kalır (kullanıcının isteği, 24.12.2026) */
-.hub-kok-row > .hub-kok-btn { border-color: #6b8e23 !important; } /* Kök Değeri düğmesinin çerçevesi nefti yeşili (kullanıcının isteği, 24.12.2026) */
+/* Kelimelerin Kök Değeri: girişteki siyah E-posta düğmesinin aynısı (kullanıcının isteği, 24.12.2026) */
+.hub-kok-row > .hub-kok-btn.login-btn { display: flex !important; align-items: center; justify-content: center; padding: 0 18px !important;
+  background: linear-gradient(#4a4a4a, #111111) !important; border: 3px solid rgba(0, 0, 0, 0.55) !important; border-radius: 12px !important;
+  color: #fff !important; font-weight: 900 !important; letter-spacing: 0.03em; text-transform: uppercase;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35) !important; font-size: clamp(0.8rem, 1.9vw, 1.1rem) !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.4) !important; }
+.hub-kok-btn.login-btn .login-text { white-space: nowrap; }

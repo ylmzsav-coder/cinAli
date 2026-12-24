@@ -8,7 +8,7 @@ import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
 import { stopMusic } from "../music";
 import { buzz, tileSound } from "../feedback";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useWallet } from "../economy/useWallet";
 import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet } from "../economy/wallet";
 import { LANGS, LangCode } from "../game/lang";
@@ -542,19 +542,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Kelimelerin Kök Değeri: Pişti ve Tavla'nın altında uzun şerit (kullanıcının isteği) */}
           {onWordNum && (
             <div className="hub-row hub-kok-row">
-              <button type="button" className="leader-btn leader-wordnum hub-kok-btn" onClick={onWordNum} aria-label={t("wordNumMenu")}>
-                {/* "KELİMELERİN KÖK DEĞERİ" okey taşı harfleriyle, siyah harfler (kullanıcının isteği, 24.12.2026) */}
-                {(() => {
-                  const words = t("wordNumMenu").toLocaleUpperCase(uiLocale()).split(/\s+/);
-                  const n = words.reduce((a, w) => a + [...w].length, 0) + (words.length - 1) * 0.6;
-                  return (
-                    <span className="kok-tiles" aria-hidden="true" style={{ "--n": n } as CSSProperties}>
-                      {words.map((w, wi) => (
-                        <span key={wi} className="kok-word">{[...w].map((ch, ci) => <span key={ci} className="brand-tile kok-tile">{ch}</span>)}</span>
-                      ))}
-                    </span>
-                  );
-                })()}
+              <button type="button" className="leader-btn leader-wordnum hub-kok-btn login-btn login-email" onClick={onWordNum}>
+                {/* Girişteki siyah "E-posta ile bağlan" düğmesinin aynısı: parlak siyah, solda simge, büyük harf yazı (kullanıcının isteği, 24.12.2026) */}
+                <span className="login-ico" aria-hidden>√</span><span className="login-text">{t("wordNumMenu").toLocaleUpperCase(uiLocale())}</span>
               </button>
             </div>
           )}
