@@ -4350,3 +4350,13 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .pie.pie-ring { position: relative; display: grid; place-items: center; }
 .pie.pie-ring::after { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: #1f4a2e; }
 .pie.pie-ring .pie-pct { position: relative; z-index: 1; color: #fff; font-weight: 900; font-size: 0.95em; text-shadow: 0 1px 0 rgba(0,0,0,0.4); }
+/* İstatistikler: Galibiyet / Yenilgi panelleri büyük, halka büyük; Biten oyun ince (kullanıcının isteği, 24.12.2026) */
+.modal.profile-modal > .stats-detail { grid-template-rows: 1fr auto auto; align-content: stretch; }
+.modal.profile-modal > .stats-detail .stats-row2 > .stat-pie { height: 100%; }
+.modal.profile-modal > .stats-detail .stat.stat-pie .pie { width: min(44vh, 190px); height: min(44vh, 190px); }
+.modal.profile-modal > .stats-detail .stat.stat-pie .pie-pct { font-size: min(7vh, 2rem); }
+.modal.profile-modal > .stats-detail .stat.stat-pie .stat-label { font-size: 1.35rem; }
+.modal.profile-modal > .stats-detail .stat.stat-pie .stat-value { font-size: 2.3rem; }
+.modal.profile-modal > .stats-detail > .stat-line { padding: 5px 14px; min-height: 0; }
+.modal.profile-modal > .stats-detail > .stat-line .stat-label { font-size: 0.95rem; }
+.modal.profile-modal > .stats-detail > .stat-line .stat-value { font-size: 1.1rem; }
