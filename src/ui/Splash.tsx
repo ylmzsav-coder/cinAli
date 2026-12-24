@@ -8,7 +8,7 @@ import { useState } from "react";
 import { type Account, type LoginMethod, loadAccount, saveAccount } from "../account";
 import { errorText, t } from "../i18n";
 import { CLOUD, connectEmail, connectFacebook } from "../online/cloud";
-import { BrandLogo } from "./BrandLogo";
+import { BrandLogo, CinAliTile } from "./BrandLogo";
 
 
 /**
@@ -89,7 +89,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
     return (
       <div className="splash">
         <button type="button" className="splash-hit" onClick={() => gated(onStart)} aria-label={t("tapToStart")}>
-                    <BrandLogo size="lg" />
+                    <span className="splash-logo"><BrandLogo size="lg" /><CinAliTile /></span>
           <span className="splash-tap">{t("tapToStart")}</span>
         </button>
         <div className="splash-account">
@@ -104,7 +104,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
 
   return (
     <div className={`splash ${panel !== null ? "with-panel" : ""}`}>
-            <BrandLogo size="lg" />
+            <span className="splash-logo"><BrandLogo size="lg" /><CinAliTile /></span>
       {panel === null && (
         <div className="login-buttons">
           <button type="button" className="login-btn login-fb" disabled={busy} onClick={() => void facebook()}>

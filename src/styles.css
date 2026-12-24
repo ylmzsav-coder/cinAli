@@ -4134,3 +4134,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   font-size: inherit; width: 0.8em; height: 1em; margin-left: 0.22em; vertical-align: -0.14em; border-radius: 0.16em;
   box-shadow: 0 0.06em 0 var(--tile-shadow); filter: none;
 }
+/* Açılış ekranında Cin Ali büyük, logonun sağında (yaklaşık 2,5–3 cm; kullanıcının isteği, 24.12.2026); logo ortada kalır */
+.splash-logo { position: relative; display: inline-flex; }
+.splash .brand-sub .brand-cinali { display: none; }
+.splash-logo > .brand-cinali {
+  position: absolute; left: calc(100% + 0.35cm); top: 50%; transform: translateY(-50%);
+  height: min(2.9cm, 30vh); width: calc(min(2.9cm, 30vh) * 0.8); border-radius: 12px;
+  box-shadow: 0 4px 0 var(--tile-shadow), 0 6px 12px rgba(0, 0, 0, 0.35);
+}
