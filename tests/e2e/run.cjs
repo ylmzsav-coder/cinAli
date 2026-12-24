@@ -1066,14 +1066,14 @@ for (const tb of TABLES) {
       check("bilgisayar oyuncusunun kartında 'Toplam kazanılan çip: –'", bot.includes("Toplam kazanılan çip") && bot.includes("–"), bot);
       await h.context().close();
     }
-    // Çayhane: iki masa (25 → 100, 50 → 200; 100'lük masa kaldırıldı), menüde "Giriş 25 – 50"
+    // Çayhane: iki masa (25 → 100, 50 → 200; 100'lük masa kaldırıldı); menüde giriş yazısı yok (kullanıcının isteği, 24.12.2026)
     {
       const h = await fresh(browser, "Pixel 7 landscape", { played: 0, won: 0 });
-      const sub = (await h.locator(".cayhane-hub .caylak-sub").innerText()).replace(/\s+/g, " ");
+      const sub = await h.locator(".cayhane-hub .caylak-sub").count();
       await h.locator(".cayhane-hub").tap(); await W(h, 400);
       const opts = (await h.locator(".cayhane-lobby .room-stake button").allInnerTexts()).map((x) => x.replace(/\s+/g, " ").trim());
       const fit = await h.evaluate(() => { const r = document.querySelector(".cayhane-lobby .lobby-info").getBoundingClientRect(); return r.right <= innerWidth && r.bottom <= innerHeight; });
-      check("Çayhane menüde 'Giriş 25 – 50'; lobide 25→100, 50→200 (yeni oyuncu da oturabilir)", /25.*50/.test(sub) && opts.length === 2 && /25.*100/.test(opts[0]) && /50.*200/.test(opts[1]) && fit && (await h.locator(".cayhane-lobby .sosyete-sit").count()) === 1, JSON.stringify({ sub, opts, fit }));
+      check("Çayhane menüde giriş yazısı yok; lobide 25→100, 50→200 (yeni oyuncu da oturabilir)", sub === 0 && opts.length === 2 && /25.*100/.test(opts[0]) && /50.*200/.test(opts[1]) && fit && (await h.locator(".cayhane-lobby .sosyete-sit").count()) === 1, JSON.stringify({ sub, opts, fit }));
       await h.context().close();
     }
     // Arkadaşla oyna yalnızca Sosyete ve Fifty Cent'te: Çayhane ve Çarli bekleme masasında davet yok

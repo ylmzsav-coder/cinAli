@@ -485,13 +485,11 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <WCorner /><WBadge n={1} />
               <span className="cayhane-top"><TeapotIcon /> {t("playCaylak")}</span>
               <span className="tier-rate rookie-tag"><span aria-hidden>🪖</span> {t("cayhaneRookie")}</span>
-              <span className="caylak-sub">{t("entry")} <Chips amount={tableById("caylak25")!.entry} /> – <Chips amount={tableById("caylak50")!.entry} /></span>
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub carli-hub`} onClick={() => setCarliOpen(true)}>
               <WCorner /><WBadge n={2} />
               <span className="carli-top"><DiceIcon /> {t("playCarli")}</span>
               <span className="tier-rate">{t("rateTag", { n: tableById("carli")!.minRate ?? 31 })}</span>
-              <span className="caylak-sub">{t("entry")} <Chips amount={tableById("carli")!.entry} /> – <Chips amount={tableById("carli2")!.entry} /></span>
             </button>
           </div>
           <div className="hub-row">
@@ -500,36 +498,34 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               {/* Sesli sohbet: 💬 yerine solda yalnızca 🎤 (Sosyete gibi; kullanıcının isteği) */}
               <span className="ozel-top"><span className="ozel-car" aria-hidden>🚘</span> {t("ozelShort")}</span>
               <span className="ozel-rate">{t("rateTag", { n: tableById("ozel2")!.minRate ?? 50 })}</span>
-              <span className="caylak-sub">{t("entry")} <Chips amount={tableById("ozel2")!.entry} /> – <Chips amount={tableById("ozel2b")!.entry} /></span>
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub usta-hub`} onClick={() => openSosyete()}>
               <WCorner /><WBadge n={4} />
               {/* Sesli sohbet: sol üst köşede beyaz mikrofon (Çarli'deki sohbet simgesi boyunda) */}
               <span className="sosyete-top"><span className="top-hat" aria-hidden><TopHatIcon size="1.25em" /></span> <span className="sosyete-name">{t("playUsta")}</span></span>
               <span className="tier-rate">{t("rateTag", { n: tableById("usta")!.minRate ?? 76 })}</span>
-              <span className="caylak-sub">{t("entry")} <Chips amount={tableById("usta")!.entry} /> – <Chips amount={tableById("usta5")!.entry} /></span>
             </button>
           </div>
-          {/* Okey ve 101 Okey: 🎤 sol altta, 💬 ıstakanın sağ altında (kullanıcının isteği) */}
+          {/* Okey ve 101 Okey: 🎤 sol altta; 💬 kaldırıldı (kullanıcının isteği, 24.12.2026) */}
           {/* Rakamlı Okey ve 101 Okey (Word 101 Masa 1 ve Masa 2'nin yerine; masalar 100 / 1.000 / 10.000) */}
           <div className="hub-row duel-row">
               <button type="button" className="big duel-hub caylak-hub numokey-hub" onClick={() => withTerms("okey", () => onNumOkey?.("okey"))}>
                 <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
                 <span className="w101-table">{t("okTitle")}</span>
-                <span className="w101-name"><OkeyRackIcon /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span>
+                <span className="w101-name"><OkeyRackIcon /></span>
               </button>
               <button type="button" className="big duel-hub caylak-hub okey101-hub" onClick={() => withTerms("okey", () => onNumOkey?.("101"))}>
                 <span className="carli-chat nok-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span>
                 <span className="w101-table">101</span>
-                <span className="w101-name"><OkeyRackIcon mode="101" /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span>
+                <span className="w101-name"><OkeyRackIcon mode="101" /></span>
               </button>
           </div>
-          {/* Uzay ve Çiftetelli: 💬 yok, 🎤 sol altta (Okey ve Fifty Cent gibi; kullanıcının isteği) */}
+          {/* Uzay ve Çiftetelli: 💬 yok (24.12.2026), 🎤 sol altta (Okey ve Fifty Cent gibi; kullanıcının isteği) */}
           {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
           <div className="hub-row hub-row3">
-            <button type="button" className="big space-hub uzay-duel-row" onClick={() => withTerms("uzay", onUzay)}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-corner" aria-hidden><UzayIcon size="1em" /></span><span className="sr-title">{t("spaceHubTitle")}</span><span className="sr-rack"><SpaceRackIcon mode="uzay" /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span></button>
+            <button type="button" className="big space-hub uzay-duel-row" onClick={() => withTerms("uzay", onUzay)}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-corner" aria-hidden><UzayIcon size="1em" /></span><span className="sr-title">{t("spaceHubTitle")}</span><span className="sr-rack"><SpaceRackIcon mode="uzay" /></span></button>
             {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
-            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => withTerms("cifte", onCifte)}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-corner" aria-hidden>🌙</span><span className="sr-title">{t("ciftetelliButton")}</span><span className="sr-rack"><SpaceRackIcon mode="cifte" /><span className="hub-chat-emoji nok-chat" role="img" aria-label={t("chat")}>💬</span></span></button>
+            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => withTerms("cifte", onCifte)}><span className="cift-side cift-mic" role="img" aria-label={t("sosyeteVoiceTag")}><MicIcon size="1em" /></span><span className="sr-corner" aria-hidden>🌙</span><span className="sr-title">{t("ciftetelliButton")}</span><span className="sr-rack"><SpaceRackIcon mode="cifte" /></span></button>
           </div>
           {/* En alt sıra: solda Pişti, sağda Tavla (Kelimelerin Kök Değeri sol sütuna taşındı) */}
           {onPisti && (
