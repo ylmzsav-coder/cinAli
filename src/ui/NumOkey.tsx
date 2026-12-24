@@ -28,7 +28,9 @@ import { KumbaraIcon } from "./Kumbara";
 import { ExitIcon } from "./ExitIcon";
 import { MatchChat } from "./MatchChat";
 import type { VoiceControl } from "../online/voice";
-import { WinKumbara } from "./WinKumbara";
+import { WinKumbara, WIN_COUNT_FINISH } from "./WinKumbara";
+import { momentShareError, shareMomentNow } from "./Feed";
+import { captureElement } from "../feed";
 import { LobbyRulesLink } from "./LobbyRules";
 import { SitFriendChoices, TableLobby } from "./Lobby";
 import { AUTO_NEXT_SECONDS } from "./Game";
@@ -524,9 +526,27 @@ function OkeyOver({ st, entry, prize, settled, payout, sound, vibration, again, 
     const id = window.setInterval(() => { n -= 1; setLeft(n); if (n <= 0) { window.clearInterval(id); againRef.current(); } }, 1000);
     return () => window.clearInterval(id);
   }, [st.seed]);
+  // Kazanılan oyunun anı: pencerenin resmi Akış'ta paylaşılabilir; düğmeler resimde görünmez (no-shot; kullanıcının isteği)
+  const overRef = useRef<HTMLDivElement>(null);
+  const [shooting, setShooting] = useState(false);
+  const [moment, setMoment] = useState<{ seed: number; done?: boolean; err?: string } | null>(null);
+  const shareMoment = async () => {
+    const seed = st.seed;
+    setShooting(true);
+    window.dispatchEvent(new Event(WIN_COUNT_FINISH));
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    try {
+      const image = overRef.current ? await captureElement(overRef.current) : null;
+      if (!image) throw new Error("capture");
+      await shareMomentNow(image);
+      setMoment({ seed, done: true });
+    } catch (e) {
+      setMoment({ seed, err: momentShareError(e) });
+    } finally { setShooting(false); }
+  };
   return (
     <div className="modal-bg">
-      <div className="modal ct-over pisti-over numokey-over" role="dialog">
+      <div ref={overRef} className="modal ct-over pisti-over numokey-over" role="dialog">
         <div className="pisti-over-head">
           {w === ME && settled && (payout ?? prize) > 0 ? <WinKumbara prize={payout ?? prize} from=".ok-seat.ok-top" sound={sound} vibration={vibration} />
             : <h3>{w === ME ? `🎉 ${t("okWin")}` : w === null ? `🤝 ${t("okDrawn")}` : t("okLost", { name: st.players[w].name })}</h3>}
@@ -539,11 +559,19 @@ function OkeyOver({ st, entry, prize, settled, payout, sound, vibration, again, 
             <tbody><tr>{st.penalties.map((x, i) => <td key={i}>{x}</td>)}</tr></tbody>
           </table>
         )}
-        <div className="modal-actions">
+        {w === ME && (
+          <>
+            <button type="button" className="feed-moment-btn no-shot" disabled={shooting || (moment?.seed === st.seed && moment.done)} onClick={() => void shareMoment()}>
+              {moment?.seed === st.seed && moment.done ? `✅ ${t("feedMomentShared")}` : `📸 ${t("feedShareMoment")}`}
+            </button>
+            {moment?.seed === st.seed && moment.err && <p className="muted small no-shot">{moment.err}</p>}
+          </>
+        )}
+        <div className="modal-actions no-shot">
           <button type="button" className="primary ct-again" onClick={again}>{t("ctAgain")}{left > 0 ? ` · ${left}` : ""}</button>
           <button type="button" className="ct-menu" onClick={onMenu}>{t("ctMenu")}</button>
         </div>
-        {left > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: left })}</p>}
+        {left > 0 && <p className="muted small next-auto no-shot">{t("autoNextIn", { n: left })}</p>}
       </div>
     </div>
   );
