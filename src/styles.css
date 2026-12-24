@@ -4282,3 +4282,16 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .feed-modal .feed-games-btn { background: linear-gradient(#2e6b45, #173d27) !important; color: #fff !important; }
 .feed-modal [role="tab"]:active, .feed-modal .feed-games-btn:active, .feed-modal .feed-share-profile:active, .feed-modal .feed-compose-bar > button:active:not(:disabled),
 .feed-modal .feed-share-btn:active, .feed-modal .feed-follow-toggle:active, .feed-modal .feed-exit:active { transform: translateY(2px); }
+/* Masaya oturma ekranları (bütün oyunlar): giriş seçimi, Otur, Arkadaşla oyna, Şimdi başlat, Masadan ayrıl
+   ana menü düğme stilinde (kullanıcının isteği, 24.12.2026); renkler aynı */
+.lobby-felt button:not(.link):not(.lobby-seat):not(.invite-seat) {
+  border: 2px solid rgba(0, 0, 0, 0.55) !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 0.9em 0.55em -0.35em rgba(255, 255, 255, 0.3),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+}
+.lobby-felt button[role="radio"][aria-checked="true"]:not(.link):not(.lobby-seat):not(.invite-seat) {
+  border-color: #fff !important;
+  box-shadow: 0 0 0 3px rgba(255, 213, 79, 0.7), inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 0.9em 0.55em -0.35em rgba(255, 255, 255, 0.3),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.2), 0 4px 14px rgba(255, 193, 7, 0.45) !important;
+}
+.lobby-felt button:not(.link):not(.lobby-seat):not(.invite-seat):active:not(:disabled) { transform: translateY(2px); }
