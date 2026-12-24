@@ -205,7 +205,8 @@ function MeHeader({ me, ctx, followers }: { me: FeedAuthor; ctx: Ctx; followers?
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={me.rate} /></div>
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(me.favorite) ?? "–"}</b></div>
-          <div><span>🏆 {t("stWins")} / {t("stLosses")}</span><b>{formatNumber(s.gamesWon)} / {formatNumber(s.gamesLost)}</b></div>
+          {/* "Galibiyet: 19 · Yenilgi: 5" tek satırda (kullanıcının isteği) */}
+          <div className="feed-wl"><span>🏆 {t("stWins")}: <b>{formatNumber(s.gamesWon)}</b></span><span>{t("stLosses")}: <b>{formatNumber(s.gamesLost)}</b></span></div>
           {/* Bugüne kadar masalardan kazandığı çip (kullanıcının isteği: Katılma'nın üstünde) */}
           <div><span>💰 {t("feedChipsWon")}</span><b><Chips amount={myChipsWon()} /></b></div>
           <div><span>📅 {t("feedSince")}</span><b>{since}</b></div>
@@ -270,7 +271,7 @@ function PlayerHeader({ a, ctx, followers, iFollow, onFollow, chipsWon }: { a: F
         <div className="feed-me-rows">
           <div><span>🏅 {t("feedLevel")}</span><TierBadge rate={a.rate} /></div>
           <div><span>🎮 {t("feedFavorite")}</span><b>{favoriteLabel(a.favorite) ?? "–"}</b></div>
-          <div><span>🏆 {t("stWins")} / {t("stLosses")}</span><b>{formatNumber(a.won)} / {formatNumber(Math.max(0, a.played - a.won))}</b></div>
+          <div className="feed-wl"><span>🏆 {t("stWins")}: <b>{formatNumber(a.won)}</b></span><span>{t("stLosses")}: <b>{formatNumber(Math.max(0, a.played - a.won))}</b></span></div>
           {chipsWon !== undefined && <div><span>💰 {t("feedChipsWon")}</span><b><Chips amount={chipsWon} /></b></div>}
         </div>
         <div className="feed-player-btns">
@@ -299,7 +300,7 @@ async function shareMyProfile(me: FeedAuthor, followers: Follow | undefined, not
   const since = new Date(s.since).toLocaleDateString(uiLocale(), { month: "long", year: "numeric" });
   const rows: [string, string][] = [
     [`🎮 ${t("feedFavorite")}`, favoriteLabel(me.favorite) ?? "–"],
-    [`🏆 ${t("stWins")} / ${t("stLosses")}`, `${formatNumber(s.gamesWon)} / ${formatNumber(s.gamesLost)}`],
+    [`🏆 ${t("stWins")}: ${formatNumber(s.gamesWon)}`, `${t("stLosses")}: ${formatNumber(s.gamesLost)}`],
     [`👥 ${t("feedFollowers")} / ${t("feedFollowing")}`, `${formatNumber(followers?.followers ?? 0)} / ${formatNumber(followers?.following ?? 0)}`],
     [`📅 ${t("feedSince")}`, since],
   ];
