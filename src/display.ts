@@ -49,6 +49,15 @@ export async function setPortraitPage(on: boolean) {
     return;
   }
   if (Capacitor.isNativePlatform()) return;
+  // Web'de yön kilidi yalnızca tam ekranda çalışır: tam ekran değilse önce tam ekrana geç
+  // (Samsung tablet tarayıcısında profil sayfası dikey açılmıyordu, 25.12.2026). Dokunuştan hemen sonra çağrıldığı için izin verilir.
+  if (on && !document.fullscreenElement && window.matchMedia?.("(pointer: coarse)").matches) {
+    try {
+      const el = document.documentElement as HTMLElement & { webkitRequestFullscreen?: () => Promise<void> };
+      if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: "hide" });
+      else await el.webkitRequestFullscreen?.();
+    } catch { /* tarayıcı izin vermedi */ }
+  }
   try {
     const o = screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> };
     await o.lock?.(on ? "portrait" : "landscape");
