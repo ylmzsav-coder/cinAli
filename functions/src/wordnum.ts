@@ -27,10 +27,12 @@ const REPORTS_TO_HIDE = 3;
 const DAY = 24 * 60 * 60_000;
 
 /** Konu: "" = sayfanın kendisi; "ev", "oto", "su", "et" = Biliyor muydunuz? kartları, "uzay" = Uzay 7'lisi tablosu; Biliyor muydunuz? kartları (her kartın beğeni ve yorumları ayrı). */
-export const WORDNUM_TOPICS = ["", "ev", "oto", "su", "et", "uzay", "guc_uzay"] as const;
+export const WORDNUM_TOPICS = ["", "ev", "oto", "su", "et", "uzay"] as const;
+/** Kelimelerin Gücü kartları web'den gelir (public/power/cards.json): konu "guc_<id>", id küçük harf/rakam/tire. */
+const POWER_TOPIC = /^guc_[a-z0-9-]{1,32}$/;
 function topicOf(data: unknown): string {
   const v = String((data as { topic?: unknown } | undefined)?.topic ?? "");
-  if (!(WORDNUM_TOPICS as readonly string[]).includes(v)) fail("badRequest", {}, "invalid-argument");
+  if (!(WORDNUM_TOPICS as readonly string[]).includes(v) && !POWER_TOPIC.test(v)) fail("badRequest", {}, "invalid-argument");
   return v ? "_" + v : "";
 }
 const metaRef = (k: string) => db.collection("meta").doc("wordnum" + k);

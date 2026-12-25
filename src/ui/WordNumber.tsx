@@ -1,3 +1,4 @@
+import { Capacitor } from "@capacitor/core";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { setPortraitPage } from "../display";
@@ -932,23 +933,46 @@ export function alphaNumber(word: string) {
 
 /**
  * Kelimelerin Gücü sayfası (kullanıcının isteği, 25.12.2026): hazırlayanın paylaştığı kartlar; her kartın altında
- * Beğen | Yorum | Paylaş. Kart eklemek için POWER_CARDS'a { id, title, img } yazılır (img: public/ altında özgün görsel)
- * ve id sunucudaki WORDNUM_TOPICS listesine "guc_<id>" olarak eklenir.
+ * Beğen | Yorum | Paylaş. Kartlar uygulamaya gömülü değil, web'den çekilir (kullanıcının isteği): public/power/cards.json
+ * (yeni kart en üste) ve resimleri GitHub Pages'te durur; yeni kart Pages yayınından birkaç dakika sonra
+ * web'de ve Play'deki bütün uygulamalarda görünür (mağaza güncellemesi gerekmez). İnternet yoksa son görülen liste.
+ * id: küçük harf/rakam/tire (sunucuda beğeni/yorum konusu "guc_<id>").
  */
 type PowerCard = { id: string; title: string; img: string };
-const POWER_CARDS: PowerCard[] = [
-  { id: "uzay", title: "UZAY › UZA-Y › UZA", img: "power/uzay.jpg" },
-];
+const POWER_BASE = Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href;
+const POWER_CACHE = "wordokey.powerCards";
+const POWER_FALLBACK: PowerCard[] = [{ id: "uzay", title: "UZAY › UZA-Y › UZA", img: "power/uzay.jpg" }];
+const powerImg = (c: PowerCard) => new URL(c.img, POWER_BASE).href;
+function cachedPower(): PowerCard[] {
+  try { const v = JSON.parse(localStorage.getItem(POWER_CACHE) || "null"); if (Array.isArray(v)) return v as PowerCard[]; } catch { /* yok */ }
+  return POWER_FALLBACK;
+}
 
 function WordPower({ onBack }: { onBack: () => void }) {
   const [busy, setBusy] = useState(false);
+  const [cards, setCards] = useState<PowerCard[]>(cachedPower);
+  useEffect(() => {
+    let live = true;
+    fetch(new URL("power/cards.json?t=" + Date.now(), POWER_BASE).href, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((v: unknown) => {
+        if (!Array.isArray(v)) return;
+        const list = v.filter((c): c is PowerCard => !!c && typeof c.id === "string" && /^[a-z0-9-]{1,32}$/.test(c.id) && typeof c.title === "string" && typeof c.img === "string");
+        if (!live) return;
+        setCards(list);
+        try { localStorage.setItem(POWER_CACHE, JSON.stringify(list)); } catch { /* dolu */ }
+      })
+      .catch(() => { /* internet yok: son görülen liste */ });
+    return () => { live = false; };
+  }, []);
   // Paylaş: kartın resmi tuvale çizilip ortak paylaşım yoluyla gönderilir (Android: Capacitor Share, web: navigator.share)
   const share = async (c: PowerCard) => {
     if (busy) return;
     setBusy(true);
     try {
       const img = new Image();
-      img.src = c.img;
+      img.crossOrigin = "anonymous";
+      img.src = powerImg(c);
       await img.decode();
       const canvas = document.createElement("canvas");
       canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
@@ -965,12 +989,12 @@ function WordPower({ onBack }: { onBack: () => void }) {
         <button type="button" className="wordnum-x" onClick={onBack} aria-label={t("close")} title={t("close")}>✕</button>
         <h1 className="wordnum-title feed-hero wordnum-hero"><span className="feed-hero-brand">{t("wordPowerTitle").toLocaleUpperCase(uiLang())}</span></h1>
       </div>
-      {POWER_CARDS.length === 0 ? (
+      {cards.length === 0 ? (
         <section className="ev-card wordpower-empty"><p>🗂️ {t("wordPowerSoon")}</p></section>
-      ) : POWER_CARDS.map((c) => (
+      ) : cards.map((c) => (
         <section key={c.id} className="ev-card wordpower-card" aria-label={c.title}>
           <h3 className="wordnum-h">{c.title}</h3>
-          <img src={c.img} alt={c.title} className="wordpower-img" />
+          <img src={powerImg(c)} alt={c.title} className="wordpower-img" crossOrigin="anonymous" />
           <WordNumSocial topic={"guc_" + c.id} onShare={() => void share(c)} shareBusy={busy} />
         </section>
       ))}
