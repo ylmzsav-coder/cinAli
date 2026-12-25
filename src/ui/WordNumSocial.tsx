@@ -91,7 +91,7 @@ export function WordNumSocial({ topic = "", onShare, shareBusy, shareIcon }: { t
           {liked ? "❤️" : "🤍"} {liked && !onShare ? t("wordNumLiked") : t("wordNumLike")}{likes > 0 && <span className="wordnum-like-count"> · {formatNumber(likes)}</span>}
         </button>
         <button type="button" className={`wordnum-comment-btn${open ? " on" : ""}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-          💬 {t("wordNumComment")}<span className="wordnum-like-count"> · {formatNumber(comments)}</span>
+          {onShare ? null : "💬 "}{t("wordNumComment")}<span className="wordnum-like-count"> · {formatNumber(comments)}</span>
         </button>
         {onShare && <button type="button" className="wordnum-share-btn" disabled={shareBusy} onClick={onShare}>📤 {t("wordNumShare")}{shareIcon}</button>}
       </div>
