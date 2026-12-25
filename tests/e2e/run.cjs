@@ -875,9 +875,12 @@ for (const tb of TABLES) {
       await h.locator(".wordnum-comment-list .wordnum-remove").first().tap(); await W(h, 150);
       check("Kök Değeri: kendi yorumu silinir", (await h.locator(".wordnum-comment-list li").count()) === 0);
       await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-comment-btn").tap(); await W(h, 150);
+      await h.locator(".wordnum-bio-btn").tap(); await W(h, 150);
+      check("Kök Değeri: Facebook'un üstünde Otobiyografi düğmesi, penceresi açılır ve kapanır", (await h.locator(".wordnum-bio").count()) === 1 && (await h.evaluate(() => { const a = document.querySelector(".wordnum-bio-btn"), f = document.querySelector(".login-fb.wordnum-fb-btn"); return !!a && !!f && a.getBoundingClientRect().bottom <= f.getBoundingClientRect().top + 1; })));
+      await h.locator(".wordnum-bio .modal-actions button").tap(); await W(h, 150);
       // İstanbul Mahalleleri kartları (34 mahalle kök 7, 34 mahalle kök 8) kullanıcının isteğiyle kaldırıldı
       check("Kök Değeri: İstanbul Mahalleleri kartları yok", (await h.locator(".wordnum-mah-table").count()) === 0 && !/Mahalle/.test(await h.locator(".wordnum-page").innerText()));
-      const fb = h.locator(".wordnum-author .wordnum-fb-btn:not(.wordnum-tw-btn):not(.wordnum-tt-btn)");
+      const fb = h.locator(".wordnum-author .wordnum-fb-btn:not(.wordnum-tw-btn):not(.wordnum-tt-btn):not(.wordnum-bio-btn)");
       const fbHref = (await fb.getAttribute("href")) || "";
       check("Kök Değeri: fotoğrafın altında ince 'Facebook' düğmesi ('sayfam' yazısı yok), hazırlayanın Facebook sayfasına gider (İstek ve Öneri kaldırıldı)", /FACEBOOK/i.test(await fb.innerText()) && !/SAYFAM/i.test(await fb.innerText()) && (await fb.boundingBox()).height <= 40 && /^https:\/\/www\.facebook\.com\//.test(fbHref) && (await fb.getAttribute("target")) === "_blank" && (await h.locator(".wordnum-suggest-btn").count()) === 0, fbHref);
       const tw = h.locator(".wordnum-author .wordnum-tw-btn");
