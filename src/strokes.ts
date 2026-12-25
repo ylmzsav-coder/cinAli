@@ -67,8 +67,9 @@ export const COUNTRY8_WORDS = ["ESTONYA", "FİLİSTİN", "GUYANA", "İSPANYA", "
 /** Deniz 16'lısı: dünya denizlerinin yalın adlarından ("Denizi" olmadan) tam 16 hareketli (kök 7) olanlar. */
 export const SEA16_WORDS = ["KUZEY", "BEYAZ", "DOĞU ÇİN", "FİLİPİN", "TASMAN", "MAWSON"];
 
-/** Denizler kök 8, yalın adlar: tam 17 olanlar ve DOĞU SİBİRYA (26), SARI (8) (kullanıcının isteği); PECHORA özgün (Latin) yazılışıyla (kullanıcının isteği; Türkçe "Peçora" 15). */
-export const SEA17_WORDS = ["BERİNG", "LAKADİV", "PECHORA", "DOĞU SİBİRYA", "SARI"];
+/** Denizler kök 8, yalın adlar: tam 17 olanlar ve DOĞU SİBİRYA (26), SARI (8) (kullanıcının isteği); PECHORA özgün (Latin) yazılışıyla (kullanıcının isteği; Türkçe "Peçora" 15).
+ *  UMMAN (Arap Denizi), TRAKYA, İKARYA, NATUNA: Türkçe yazılışlarıyla tam 17; kök 8 denizler 19'a tamamlandı (kullanıcının isteği, 26.12.2026). */
+export const SEA17_WORDS = ["BERİNG", "LAKADİV", "PECHORA", "UMMAN", "TRAKYA", "İKARYA", "NATUNA", "DOĞU SİBİRYA", "SARI"];
 
 /** Denizler, adın tamamıyla ("… Denizi"): kök değeri 7 olanlar. */
 export const SEAFULL7_WORDS = ["İYON DENİZİ", "SULU DENİZİ", "CAVA DENİZİ", "SAVU DENİZİ", "SOMOV DENİZİ", "LİGURYA DENİZİ", "BALEAR DENİZİ", "ALBORAN DENİZİ", "İRLANDA DENİZİ", "WADDEN DENİZİ", "MERCAN DENİZİ", "WANDEL DENİZİ", "BELLİNGSHAUSEN DENİZİ"];
