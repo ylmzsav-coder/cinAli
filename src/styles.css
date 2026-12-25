@@ -4381,3 +4381,14 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 }
 .friends-panel button.small-btn:not(.primary):not(.link):not(.game-req-btn), .game-req-modal > .link { background: linear-gradient(#4a4a4a, #111111) !important; color: #fff !important; padding: 0.45em 1em !important; }
 .friends-panel button:not(.link):active:not(:disabled), .game-req-modal button:active:not(:disabled) { transform: translateY(2px); }
+/* Arkadaşını davet et penceresi: Paylaş sarı, Kopyala koyu yeşil, Kapat siyah; ana menü düğme stili (kullanıcının isteği, 24.12.2026).
+   Davet ödülü penceresi (welcome-modal) zaten aynı stilde */
+.ref-invite-modal .modal-actions > button {
+  border: 2px solid rgba(0, 0, 0, 0.55) !important; border-radius: 12px !important; font-weight: 900 !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 0.9em 0.55em -0.35em rgba(255, 255, 255, 0.3),
+    inset 0 -4px 0 rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+}
+.ref-invite-modal .modal-actions > button.primary { background: linear-gradient(#ffd54f, #f5b800) !important; color: #3e2410 !important; }
+.ref-invite-modal .modal-actions > button:not(.primary) { background: linear-gradient(#2e6b45, #173d27) !important; color: #fff !important; }
+.ref-invite-modal .modal-actions > button:not(.primary):last-child { background: linear-gradient(#4a4a4a, #111111) !important; }
+.ref-invite-modal .modal-actions > button:active { transform: translateY(2px); }
