@@ -935,7 +935,9 @@ export function alphaNumber(word: string) {
  * ve id sunucudaki WORDNUM_TOPICS listesine "guc_<id>" olarak eklenir.
  */
 type PowerCard = { id: string; title: string; img: string };
-const POWER_CARDS: PowerCard[] = [];
+const POWER_CARDS: PowerCard[] = [
+  { id: "uzay", title: "UZAY › UZA-Y › UZA", img: "power/uzay.jpg" },
+];
 
 function WordPower({ onBack }: { onBack: () => void }) {
   const [busy, setBusy] = useState(false);
