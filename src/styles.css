@@ -4465,3 +4465,13 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .feed-actions > button:nth-child(1).feed-liked { color: #90caf9 !important; }
 .feed-actions > button:nth-child(2) { background: linear-gradient(#43a047, #1b5e20) !important; color: #fff !important; }
 .feed-actions > button:nth-child(1), .feed-actions > button:nth-child(2) { box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -3px 0 rgba(0, 0, 0, 0.25), 0 3px 7px rgba(0, 0, 0, 0.3) !important; }
+/* Akış: resim kaldırma ✕ ve gönderi silme 🗑️ / bildir 🚩 düğmeleri ana menü stilinde (kullanıcının isteği, 25.12.2026) */
+.feed-img-x, .feed-author > .feed-del {
+  border: 2px solid rgba(0, 0, 0, 0.55) !important; border-radius: 12px !important;
+  background: linear-gradient(#fbf9f1, #e6e2d3) !important; color: #1b1b1b !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.7), inset 0 -3px 0 rgba(0, 0, 0, 0.15), 0 3px 7px rgba(0, 0, 0, 0.35) !important;
+  display: inline-grid; place-items: center; line-height: 1;
+}
+.feed-img-x { width: 38px !important; height: 38px !important; font-size: 1.1rem; font-weight: 900; }
+.feed-author > .feed-del { width: 38px; height: 38px; padding: 0 !important; font-size: 1.15rem; flex: none; }
+.feed-img-x:active, .feed-author > .feed-del:active { transform: translateY(2px); }
