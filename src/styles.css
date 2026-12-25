@@ -4589,3 +4589,14 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordnum-bio-img { display: block; width: 120px; margin: 4px auto 6px; border-radius: 10px; border: 2px solid rgba(255, 213, 79, 0.7); }
 .wordnum-bio-name { margin: 0 0 8px; text-align: center; color: #ffa726; }
 .wordnum-bio p { line-height: 1.5; margin: 0 0 8px; }
+/* Geri: Otobiyografi'nin üstünde, akışta (konumlandırma yok); Otobiyografi sarı; TikTok ile alttaki kutu arası boşluk yok (kullanıcının isteği, 25.12.2026) */
+.wordnum-page .wordnum-back-head { position: static !important; width: 100% !important; margin: 8px 0 0 !important; justify-content: flex-start; }
+.wordnum-page .wordnum-bio-btn { background: linear-gradient(#ffe082, #f5b800) !important; color: #3e2410 !important; }
+.wordnum-page .wordnum-bio-btn .login-text, .wordnum-page .wordnum-bio-btn .login-ico { text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4) !important; }
+.wordnum-page .wordnum-author { margin-bottom: 0 !important; }
+@media (max-width: 560px), (orientation: portrait) {
+  .wordnum-page .wordnum-top { row-gap: 6px !important; }
+  .wordnum-page .wordnum-stroke-box { margin-top: 0 !important; }
+}
+/* Dar sütunda simge yazının üstüne binmesin */
+.wordnum-page .wordnum-fb-btn { padding-left: 30px !important; padding-right: 10px !important; }

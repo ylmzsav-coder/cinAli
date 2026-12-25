@@ -739,13 +739,14 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
         </div>
         <figure className="wordnum-author" style={authorTop ? { marginTop: authorTop } : undefined}>
           {/* Geri: Facebook düğmesinin sol üstünde, ana menüye (kullanıcının isteği, 25.12.2026; sağ üstteki çıkış kaldırıldı) */}
-          <div className="page-head wordnum-back-head"><button type="button" className="link" onClick={onBack}>{t("back")}</button></div>
           <img src={AUTHOR_IMG} alt={t("wordNumAuthor")} width={172} height={117} />
           {/* "Hazırlayan:" beyaz, ad mavi */}
           <figcaption>{(() => {
             const full = t("wordNumAuthor"), name = "Yılmaz Savaş", i = full.indexOf(name);
             return i < 0 ? full : <><span className="author-label">{full.slice(0, i)}</span><span className="author-name">{name}</span>{full.slice(i + name.length)}</>;
           })()}</figcaption>
+          {/* Geri: Otobiyografi düğmesinin hemen üstünde, ana menüye (kullanıcının isteği, 25.12.2026) */}
+          <div className="page-head wordnum-back-head"><button type="button" className="link" onClick={onBack}>{t("back")}</button></div>
           {/* Otobiyografi: Facebook düğmesinin üstünde (kullanıcının isteği, 25.12.2026) */}
           <button type="button" className="login-btn wordnum-fb-btn wordnum-bio-btn" onClick={() => setBioOpen(true)}>
             <span className="login-ico" aria-hidden>📖</span><span className="login-text">{t("wordNumBio")}</span>
