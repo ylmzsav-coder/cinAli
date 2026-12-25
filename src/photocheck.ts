@@ -4,7 +4,7 @@
  * (bu modül ayrı parça olarak "photocheck-*.js" adıyla derlenir, önbelleğe önceden alınmaz).
  *
  * Oyuncular arasında çocuklar da olduğu için eşik sıkıdır: müstehcen (Porn) ve çizim müstehcen
- * (Hentai) toplamı %45'i ya da açık-saçık (Sexy) %60'ı geçerse resim reddedilir.
+ * (Hentai) toplamı %45'i ya da açık-saçık (Sexy) %75'ı geçerse resim reddedilir.
  */
 import * as tf from "@tensorflow/tfjs";
 import { load, type NSFWJS } from "nsfwjs/core";

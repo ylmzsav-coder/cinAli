@@ -11,6 +11,7 @@ describe("uygunsuz resim kararı", () => {
     expect(verdict({ Porn: 0.7, Sexy: 0.2 })).toBe(true);
     expect(verdict({ Hentai: 0.5, Drawing: 0.5 })).toBe(true);
     expect(verdict({ Porn: 0.25, Hentai: 0.25, Neutral: 0.5 })).toBe(true);
-    expect(verdict({ Sexy: 0.65, Neutral: 0.35 })).toBe(true);
+    expect(verdict({ Sexy: 0.8, Neutral: 0.2 })).toBe(true);
+    expect(verdict({ Sexy: 0.62, Porn: 0.25, Neutral: 0.11, Hentai: 0.02 })).toBe(false); // renkli kuş resmi (yanlış alarm)
   });
 });
