@@ -646,6 +646,7 @@ const EXTRA_GROUPS = [
 const WORD_EMOJI: Record<string, string> = { MELEK: "🕊️" };
 /** Hazırlayanın kısa otobiyografisi (kullanıcı yazacak; boşken "yakında" görünür). Depo herkese açık: doğum tarihi / yeri gibi kişisel bilgi yazılmaz. */
 const AUTHOR_BIO: string[] = [
+  "Merhaba, ben Yılmaz. İstanbul'da yaşıyorum.",
   "İnşaat sektöründe faaliyet gösteriyorum. Bu sektöre 2013 yılında bir inşaat şirketinde şantiye şefi olarak başladım. Kısa sürede müdür oldum; firma sahibi şirketten bir dönem uzak kalmak zorunda kalınca şirketi ben yönettim, inşaatları tek başıma yürütmeye başladım ve böylece müteahhitliğe yükseldim. Sonra kendi şirketimi kurdum; bugün de inşaat sektöründe çalışmaya devam ediyorum.",
   "2017 yılında UZAY kelimesinin içinde UZA-Y (UZA) kelimesini fark ettim. Uzay, yani evren, sürekli genişliyor, uzuyor. O andan sonra bütün kelimeleri incelemeye başladım ve araştırmalarım hâlâ sürüyor. Benim gözümde kelimeler, içlerinde sakladıkları kelimelerle kendilerini anlatıyor. Örneğin YARATMA kelimesinde ARA, ATMA ve TAM saklı: TAM, ARA, ATMA. Kelime kendi içinde, kendi anlamıyla ilgili bize bir mesaj veriyor. Bunun gibi yüzlerce kelime var. Çizgi hesabını kimseden öğrenmedim, kendim tespit ettim. Kelimeler üzerine farklı çalışmalarım da var; ilerleyen zamanda paylaşacağım.",
   "Okey'i sayılar yerine harflerle, kelimelerle oynama fikri uzun zamandır fikrimdeydi. Bilgisayar mühendisi kuzenime anlattığımda \"Oyunu yapay zekâya anlat, o kursun\" dedi; rahat bir yol bulunca hemen işe koyuldum. Böylece Word Uzay Okey doğdu.",
