@@ -4568,7 +4568,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* Kök sayfası başlık yazısı turuncu (kullanıcının isteği, 25.12.2026) */
 .wordnum-hero-row .wordnum-hero .feed-hero-brand { color: #ffa726 !important; text-shadow: 0 2px 0 #7a3e00, 0 3px 8px rgba(0, 0, 0, 0.45) !important; }
 /* Dikey: EV kartında → okları yok, resimler üst satıra sığar (kullanıcının isteği, 25.12.2026) */
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) {
   .wordnum-page .ev-arrow-to { display: none; }
   .wordnum-page .ev-card .ev-figs { gap: 6px; }
   /* Beğen | Yorum | Paylaş satırı dikeyde tek satır kalsın */
@@ -4577,7 +4577,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   .wordnum-page .wordnum-social-3 > button .wordnum-like-count { white-space: nowrap; }
 }
 /* Dikey EV kartı: + işareti 1. ve 2. resim arasında (kullanıcının isteği, 25.12.2026) */
-@media (max-width: 560px) {
+@media (max-width: 560px), (orientation: portrait) {
   .wordnum-page .ev-card .ev-figs > * { order: 3; }
   .wordnum-page .ev-card .ev-figs > :first-child { order: 1; }
   .wordnum-page .ev-card .ev-figs > .ev-plus { order: 2; }
