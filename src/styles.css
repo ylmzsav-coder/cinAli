@@ -4632,3 +4632,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordnum-page > .wordnum-hero-row .feed-hero-brand { white-space: nowrap; font-size: clamp(0.95rem, 4.7vw, 1.45rem) !important; }
 /* ✕ kırmızı (kullanıcının isteği, 25.12.2026) */
 .wordnum-page .wordnum-x { background: linear-gradient(#ef5350, #b71c1c) !important; }
+/* Beğen | Yorum | Paylaş: "Beğendin" olunca da taşmasın (kullanıcının isteği, 25.12.2026) */
+.wordnum-page .wordnum-social.wordnum-social-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+.wordnum-page .wordnum-social-3 > button { min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis; }
+@media (max-width: 560px), (orientation: portrait) { .wordnum-page .wordnum-social-3 > button { font-size: 0.8rem !important; gap: 3px !important; } }

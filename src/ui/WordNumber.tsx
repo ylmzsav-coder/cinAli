@@ -941,17 +941,21 @@ const POWER_CARDS: PowerCard[] = [
 
 function WordPower({ onBack }: { onBack: () => void }) {
   const [busy, setBusy] = useState(false);
+  // Paylaş: kartın resmi tuvale çizilip ortak paylaşım yoluyla gönderilir (Android: Capacitor Share, web: navigator.share)
   const share = async (c: PowerCard) => {
     if (busy) return;
     setBusy(true);
     try {
-      const url = new URL(c.img, document.baseURI).href;
-      const r = await fetch(url); const b = await r.blob();
-      const f = new File([b], c.id + ".png", { type: b.type || "image/png" });
-      const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
-      if (nav.canShare?.({ files: [f] })) await nav.share({ files: [f], title: c.title });
-      else if (nav.share) await nav.share({ title: c.title, url });
-    } catch { /* vazgeçildi */ } finally { setBusy(false); }
+      const img = new Image();
+      img.src = c.img;
+      await img.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+      canvas.getContext("2d")!.drawImage(img, 0, 0);
+      const text = [`✨ ${t("wordPowerTitle")}: ${c.title}`, "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
+      await shareCanvas(canvas, `kelimelerin-gucu-${c.id}.png`, text, t("wordNumShare"));
+    } catch { /* resim yüklenemedi */ }
+    setBusy(false);
   };
   return (
     <div className="page wordnum-page wordpower-page">
