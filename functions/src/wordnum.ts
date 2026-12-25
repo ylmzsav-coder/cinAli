@@ -97,6 +97,8 @@ export const wordNumComment = onCall(async (req) => {
   if (!text) fail("badRequest", {}, "invalid-argument");
   if ([...text].length > WORDNUM_COMMENT_MAX) fail("textTooLong", { n: WORDNUM_COMMENT_MAX }, "invalid-argument");
   const user = await userOf(uid);
+  // 18 yaşından küçükler yorum yazamaz (Akış'taki gibi; kullanıcının kararı, 25.12.2026)
+  if (user.adult === false) fail("commentAdultOnly", {}, "permission-denied");
   const bannedUntil = (user.chatBannedUntil as number | undefined) ?? 0;
   if (bannedUntil > Date.now()) fail("chatBanned", { h: Math.max(1, Math.ceil((bannedUntil - Date.now()) / 3_600_000)) }, "permission-denied");
   const langs = ["tr", ...(uiLang in LANGS && uiLang !== "tr" ? [uiLang] : [])];

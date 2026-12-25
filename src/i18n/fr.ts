@@ -258,6 +258,7 @@ const fr: Messages = {
   wordNumSend: "Envoyer",
   wordNumNoComments: "Pas encore de commentaires. Écris le premier !",
   wordNumCommentsOffline: "Les commentaires apparaîtront ici dès l’ouverture du jeu en ligne.",
+  wordNumCommentsLocal: "Jusqu'à l'ouverture du jeu en ligne, tes commentaires ne sont visibles que sur cet appareil.",
   wordNumReport: "Signaler",
   wordNumReported: "Signalement reçu. Merci.",
   wordNumDelete: "Supprimer",

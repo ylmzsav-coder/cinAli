@@ -259,6 +259,7 @@ const tr = {
   wordNumSend: "Gönder",
   wordNumNoComments: "Henüz yorum yok. İlk yorumu sen yaz!",
   wordNumCommentsOffline: "Yorumlar çevrimiçi oyun açılınca burada görünecek.",
+  wordNumCommentsLocal: "Çevrimiçi oyun açılana kadar yorumların yalnızca bu cihazda görünür.",
   wordNumReport: "Şikâyet et",
   wordNumReported: "Şikâyetin alındı. Teşekkürler.",
   wordNumDelete: "Sil",

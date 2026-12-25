@@ -258,6 +258,7 @@ const en: Messages = {
   wordNumSend: "Send",
   wordNumNoComments: "No comments yet. Be the first!",
   wordNumCommentsOffline: "Comments will appear here once online play opens.",
+  wordNumCommentsLocal: "Until online play opens, your comments are visible only on this device.",
   wordNumReport: "Report",
   wordNumReported: "Report received. Thank you.",
   wordNumDelete: "Delete",
