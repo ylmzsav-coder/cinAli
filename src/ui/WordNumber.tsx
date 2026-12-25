@@ -451,6 +451,10 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           <button type="button" className="login-btn wordnum-fb-btn wordnum-bio-btn" onClick={() => setBioOpen(true)}>
             <span className="login-ico" aria-hidden>📖</span><span className="login-text">{t("wordNumBio")}</span>
           </button>
+          {/* E-posta: Biyografi'nin altında, mavi; hazırlayanın adresine (kullanıcının isteği, 26.12.2026) */}
+          <a className="login-btn wordnum-fb-btn wordnum-mail-btn" href="mailto:ylmzsav@gmail.com">
+            <span className="login-ico" aria-hidden>✉️</span><span className="login-text">{t("wordNumMail")}</span>
+          </a>
           {/* Facebook, Twitter, TikTok kaldırıldı; yerinde "Kelimelerin Gücü" (kullanıcının isteği, 25.12.2026) */}
           <div className="wordnum-hero-row wordnum-power-row">
             {/* Ana menüdeki Kelimelerin Kök Değeri düğmesinin aynısı: parlak siyah, solda √ (kullanıcının isteği, 25.12.2026) */}
@@ -519,7 +523,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             </tbody>
           </table>
           {g.note && <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>}
-          {/* Taranan deniz sayısı (kullanıcının isteği, 26.12.2026): 89 deniz tarandı (Hazar ve Ölü Deniz göl olduğu için sayılmadı) */}
+          {/* Taranan deniz sayısı (kullanıcının isteği, 26.12.2026): 91 deniz tarandı (Hazar ve Ölü Deniz dahil; kullanıcının isteği) */}
           {g.cls === "wordnum-sea-table" && <p className="wordnum-sea-scanned">🔎 {t("wordNumSeaScanned")}</p>}
           {/* "Atatürk ve 19" ve "19'un sırları" kartları şimdilik sayfadan kaldırıldı (kullanıcının isteği, 22.12.2026;
               "ileride bakarız"): bileşenler (Ataturk19Card, Secrets19Card) ve çevirileri duruyor, geri koymak için bu iki satır yeter. */}
