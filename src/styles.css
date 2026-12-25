@@ -4505,3 +4505,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 }
 /* Akış çıkış kapısı: simgenin kendi çerçevesi yeter; arkadaki yuvarlak çizgi/gölge kaldırıldı (kullanıcının isteği, 25.12.2026) */
 .feed-modal .feed-exit.exit-square, .feed-top .feed-exit.exit-square { border: 0 !important; box-shadow: none !important; background: none !important; }
+/* Akış başlığı paylaşımlar çoğalınca ezilmesin (overflow: hidden ile küçülüyordu) */
+.feed-hero { flex-shrink: 0 !important; overflow: visible !important; }
+.feed-scroll { grid-auto-rows: max-content; }
