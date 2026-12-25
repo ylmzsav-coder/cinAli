@@ -761,8 +761,9 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           </button>
           {/* Facebook, Twitter, TikTok kaldırıldı; yerinde "Kelimelerin Gücü" (kullanıcının isteği, 25.12.2026) */}
           <div className="wordnum-hero-row wordnum-power-row">
-            <button type="button" className="wordnum-hero feed-hero wordnum-power-btn" onClick={() => { setPower(true); window.scrollTo(0, 0); }}>
-              <span className="feed-hero-brand">{t("wordPowerTitle").toLocaleUpperCase(uiLang())}</span>
+            {/* Ana menüdeki Kelimelerin Kök Değeri düğmesinin aynısı: parlak siyah, solda √ (kullanıcının isteği, 25.12.2026) */}
+            <button type="button" className="login-btn login-email wordnum-power-btn" onClick={() => { setPower(true); window.scrollTo(0, 0); }}>
+              <span className="login-ico" aria-hidden>√</span><span className="login-text">{t("wordPowerTitle").toLocaleUpperCase(uiLang())}</span>
             </button>
           </div>
         </figure>

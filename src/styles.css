@@ -4636,3 +4636,16 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordnum-page .wordnum-social.wordnum-social-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
 .wordnum-page .wordnum-social-3 > button { min-width: 0 !important; overflow: hidden !important; text-overflow: ellipsis; }
 @media (max-width: 560px), (orientation: portrait) { .wordnum-page .wordnum-social-3 > button { font-size: 0.8rem !important; gap: 3px !important; } }
+/* Kelimelerin Gücü düğmesi: ana menüdeki Kök Değeri düğmesinin aynısı (kullanıcının isteği, 25.12.2026) */
+.wordnum-page .wordnum-power-btn.login-btn { position: relative; display: flex !important; align-items: center; justify-content: center;
+  width: 100%; min-height: 50px; padding: 0 18px 0 48px !important; margin: 0;
+  background: linear-gradient(#4a4a4a, #111111) !important; border: 3px solid rgba(0, 0, 0, 0.55) !important; border-radius: 12px !important;
+  color: #fff !important; font-weight: 900 !important; letter-spacing: 0.03em; font-size: 1.15rem !important;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35) !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 -4px 0 rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.4) !important; }
+.wordnum-page .wordnum-power-btn .login-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 1.4rem; font-weight: 900; }
+.wordnum-page .wordnum-power-btn .login-text { white-space: nowrap; }
+@media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn.login-btn { font-size: 0.95rem !important; min-height: 40px; padding-left: 38px !important; } .wordnum-page .wordnum-power-btn .login-ico { left: 10px; font-size: 1.1rem; } }
+@media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn.login-btn { font-size: 0.8rem !important; letter-spacing: 0; padding: 0 8px 0 30px !important; } .wordnum-page .wordnum-power-btn .login-ico { left: 8px; font-size: 1rem; } }
+@media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-author { flex: 0 0 172px !important; width: 172px !important; min-width: 0; } .wordnum-page .wordnum-power-row, .wordnum-page .wordnum-power-btn { min-width: 0 !important; } }
+@media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn.login-btn { font-size: 0.74rem !important; padding: 0 6px 0 32px !important; } .wordnum-page .wordnum-power-btn .login-ico { left: 9px; } }
