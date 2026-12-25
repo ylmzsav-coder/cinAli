@@ -4582,3 +4582,10 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   .wordnum-page .ev-card .ev-figs > :first-child { order: 1; }
   .wordnum-page .ev-card .ev-figs > .ev-plus { order: 2; }
 }
+/* Otobiyografi düğmesi (Facebook'un üstünde) ve penceresi */
+.wordnum-page .wordnum-bio-btn { background: linear-gradient(#ffb74d, #ef6c00) !important; color: #fff; cursor: pointer; }
+.wordnum-bio { max-width: min(560px, 92vw); max-height: 86vh; overflow-y: auto; text-align: left; }
+.wordnum-bio .wordnum-h { text-align: center; }
+.wordnum-bio-img { display: block; width: 120px; margin: 4px auto 6px; border-radius: 10px; border: 2px solid rgba(255, 213, 79, 0.7); }
+.wordnum-bio-name { margin: 0 0 8px; text-align: center; color: #ffa726; }
+.wordnum-bio p { line-height: 1.5; margin: 0 0 8px; }

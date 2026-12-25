@@ -646,6 +646,8 @@ const WORD_EMOJI: Record<string, string> = { MELEK: "🕊️" };
 const AUTHOR_FACEBOOK = "https://www.facebook.com/share/19z95v9kvM/";
 const AUTHOR_TWITTER = "https://x.com/_yilmazsavas";
 const AUTHOR_TIKTOK = "https://www.tiktok.com/@_ylmzsav";
+/** Hazırlayanın kısa otobiyografisi (kullanıcı yazacak; boşken "yakında" görünür). Depo herkese açık: doğum tarihi / yeri gibi kişisel bilgi yazılmaz. */
+const AUTHOR_BIO: string[] = [];
 const AUTHOR_IMG = `${import.meta.env.BASE_URL}yilmaz-savas.jpg`;
 const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
 
@@ -663,6 +665,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
   // Profilim gibi dikey açılır (kullanıcının isteği, 25.12.2026); çıkınca yatay oyun ekranına döner
   useEffect(() => { void setPortraitPage(true); return () => { void setPortraitPage(false); }; }, []);
   const [word, setWord] = useState("");
+  const [bioOpen, setBioOpen] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState(0);
   // Bütün yediler / sekizler listesi
@@ -743,6 +746,10 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             const full = t("wordNumAuthor"), name = "Yılmaz Savaş", i = full.indexOf(name);
             return i < 0 ? full : <><span className="author-label">{full.slice(0, i)}</span><span className="author-name">{name}</span>{full.slice(i + name.length)}</>;
           })()}</figcaption>
+          {/* Otobiyografi: Facebook düğmesinin üstünde (kullanıcının isteği, 25.12.2026) */}
+          <button type="button" className="login-btn wordnum-fb-btn wordnum-bio-btn" onClick={() => setBioOpen(true)}>
+            <span className="login-ico" aria-hidden>📖</span><span className="login-text">{t("wordNumBio")}</span>
+          </button>
           {/* Hazırlayanın Facebook sayfası (çalışmalarıyla ilgili videolar); uygulamada sistem tarayıcısında / Facebook uygulamasında açılır */}
           <a className="login-btn login-fb wordnum-fb-btn" href={AUTHOR_FACEBOOK} target="_blank" rel="noopener noreferrer">
             <span className="login-ico" aria-hidden>f</span><span className="login-text">{t("wordNumFacebook")}</span>
@@ -856,6 +863,17 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
         <p className="wordnum-dict-total">📖 {t("wordNumDictTotal", { n: formatNumber(__ROOT_COUNTS__.all) })}</p>
       ) : null}
       <p className="wordnum-founded">{t("wordNumFounded")}</p>
+      {bioOpen && (
+        <div className="modal-bg" onClick={() => setBioOpen(false)}>
+          <div className="modal wordnum-bio" role="dialog" aria-label={t("wordNumBio")} onClick={(e) => e.stopPropagation()}>
+            <h3 className="wordnum-h">📖 {t("wordNumBio")}</h3>
+            <img src={AUTHOR_IMG} alt="" className="wordnum-bio-img" />
+            <h4 className="wordnum-bio-name">Yılmaz Savaş</h4>
+            {AUTHOR_BIO.length ? AUTHOR_BIO.map((x, i) => <p key={i}>{x}</p>) : <p className="muted">{t("wordNumBioSoon")}</p>}
+            <div className="modal-actions"><button type="button" className="primary" onClick={() => setBioOpen(false)}>{t("close")}</button></div>
+          </div>
+        </div>
+      )}
       {card && (
         <div className="modal-bg" onClick={() => setCard(null)}>
           <div className={`modal wordnum-card${SPACE.has(card) ? " space" : ""}`} role="dialog" aria-label={card} onClick={(e) => e.stopPropagation()}>
