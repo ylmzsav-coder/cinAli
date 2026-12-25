@@ -4600,3 +4600,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 }
 /* Dar sütunda simge yazının üstüne binmesin */
 .wordnum-page .wordnum-fb-btn { padding-left: 30px !important; padding-right: 10px !important; }
+/* Geri: yatayda başlığın yanında, dikeyde Otobiyografi'nin üstünde */
+.wordnum-stroke-head { display: flex; align-items: center; gap: 12px; }
+.wordnum-stroke-head > .wordnum-h { margin: 0; }
+.wordnum-page .wordnum-back-side { margin: 0 !important; }
+.wordnum-page .wordnum-back-side .link { padding: 0.3em 0.9em !important; font-size: 0.9rem; }
+@media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-back-head { display: none !important; } }
+@media (max-width: 560px), (orientation: portrait) { .wordnum-page .wordnum-back-side { display: none !important; } }
+.wordnum-stroke-head { margin-bottom: 8px; }

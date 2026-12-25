@@ -722,7 +722,11 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
         <div className="wordnum-top-text">
           {/* Adının kader sayısı: sayfanın en üstünde, başlığın altında; çizgi hesabı kutu içinde */}
           <section className="wordnum-stroke-box" ref={boxRef}>
-          <h3 className="wordnum-h">✏️ {t("wordNumStrokeTitle")}</h3>
+          {/* Yatay ekranda Geri: "Çizgi sayısal hesabı" yazısının yanında (kullanıcının isteği, 25.12.2026); dikeyde Otobiyografi'nin üstünde */}
+          <div className="wordnum-stroke-head">
+            <h3 className="wordnum-h">✏️ {t("wordNumStrokeTitle")}</h3>
+            <div className="page-head wordnum-back-side"><button type="button" className="link" onClick={onBack}>{t("back")}</button></div>
+          </div>
           <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
             enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
             onChange={(e) => setWord(e.target.value)} onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
