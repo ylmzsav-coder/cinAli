@@ -684,9 +684,12 @@ export function FeedModal({ onClose, draft, onGame, onAsyncGame, onJoin, start =
         <div className="feed-top" ref={topRef}>
           {/* Akış düğmesi: kendi sayfam (paylaşımlarım); Ana akış: herkesin paylaşımları */}
           <button type="button" role="tab" aria-selected={view.tab === "mine"} className={`feed-mine-tab ${view.tab === "mine" ? "primary" : ""}`} onClick={() => setView({ tab: "mine" })}>📰 {t("myProfile")}</button>
-          <div className="feed-tabs" role="tablist">
-            <button type="button" role="tab" aria-selected={view.tab === "all"} className={view.tab === "all" ? "primary" : ""} onClick={() => setView({ tab: "all" })}>🌍 {t("feedTabAll")}</button>
-          </div>
+          {/* Ana akış düğmesi yalnızca Ana akış dışındaki sayfalarda (Ana akışta işe yaramıyordu; kullanıcının isteği, 25.12.2026) */}
+          {view.tab !== "all" && (
+            <div className="feed-tabs" role="tablist">
+              <button type="button" role="tab" aria-selected={false} onClick={() => setView({ tab: "all" })}>🌍 {t("feedTabAll")}</button>
+            </div>
+          )}
           {/* Çıkış: Akış kapanır, ana menüye (ya da oyun sonu ekranına) dönülür */}
           <button type="button" className="feed-close feed-exit exit-square" onClick={onClose} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
         </div>

@@ -642,11 +642,12 @@ for (const tb of TABLES) {
     await p.locator(".leader-feed-mine").tap(); await W(p, 300);
     await p.locator(".feed-close").tap(); await W(p, 300);
     await p.locator(".leader-feed-all").tap(); await W(p, 300);
-    check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-tabs button[aria-selected=true]").innerText()).includes("Ana akış") && (await p.locator(".feed-post").count()) === 3);
+    check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-hero").count()) === 1 && (await p.locator(".feed-post").count()) === 3);
+    check("Ana akışta üstteki Ana akış düğmesi gizli (zaten bu sayfa); Profilim sayfasında görünür", (await p.locator(".feed-tabs button").count()) === 0);
     check("Ana akışta paylaşım alanı yok (paylaşım yalnızca Akış sayfasında)", (await p.locator(".feed-compose").count()) === 0);
     check("Ana akışın çatısında WORD UZAY OKEY · ANA AKIŞ · KEŞFET yazısı", /WORD UZAY OKEY[\s\S]*ANA AKIŞ · KEŞFET/.test(await p.locator(".feed-hero").innerText().catch(() => "")));
     await p.locator(".feed-mine-tab").tap(); await W(p, 300);
-    check("Ana akıştan soldaki Akış düğmesiyle kendi sayfama dönülür", (await p.locator(".feed-me").count()) === 1 && (await p.locator(".feed-mine-tab").getAttribute("aria-selected")) === "true");
+    check("Ana akıştan soldaki Akış düğmesiyle kendi sayfama dönülür", (await p.locator(".feed-me").count()) === 1 && (await p.locator(".feed-mine-tab").getAttribute("aria-selected")) === "true" && (await p.locator(".feed-tabs button").innerText()).includes("Ana akış"));
     await p.locator(".feed-close").tap(); await W(p, 300);
     await p.evaluate(() => window.dispatchEvent(new CustomEvent("wordokey:back"))); await W(p, 200);
     check("menüde geri tuşu kapatma onayı sorar", (await p.locator(".quit-modal").count()) === 1);
