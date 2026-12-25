@@ -4489,3 +4489,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 1.6em 1em -0.9em rgba(255, 255, 255, 0.28),
     inset 0 -6px 0 rgba(0, 0, 0, 0.25), inset 0 0 0 2px rgba(248, 197, 55, 0.55), 0 6px 14px rgba(0, 0, 0, 0.45) !important;
 }
+/* Akışın üst yeşil çubuğu da bombeli (kullanıcının isteği, 25.12.2026) */
+.feed-top {
+  background: linear-gradient(180deg, #43a047 0%, #2e7d32 50%, #1f5e24 100%) !important;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.55) !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), inset 0 1.4em 1em -1em rgba(255, 255, 255, 0.22),
+    inset 0 -5px 0 rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.45) !important;
+  position: relative; z-index: 3;
+}
