@@ -109,7 +109,8 @@ export function WordNumSocial({ topic = "", onShare, shareBusy, shareIcon }: { t
                   placeholder={t("wordNumCommentPh")} aria-label={t("wordNumCommentPh")} onChange={(e) => setText(e.target.value)} />
                 <button type="button" className="primary wordnum-comment-send" disabled={busy || !text.trim()} onClick={() => void send()}>{t("wordNumSend")}</button>
               </div>
-              <p className="muted small">{t("wordNumCommentRules", { n: WORDNUM_COMMENT_MAX })}</p>
+              {/* "Yorumlar herkese açıktır…" yalnızca çevrimiçiyken (çevrimdışı yorumlar yalnızca bu cihazda; kullanıcının isteği, 25.12.2026) */}
+              {CLOUD && <p className="muted small">{t("wordNumCommentRules", { n: WORDNUM_COMMENT_MAX })}</p>}
               </>}
               {msg && <p className="wordnum-social-msg" role="status">{msg}</p>}
               {view && !view.list.length && <p className="muted">{t("wordNumNoComments")}</p>}
