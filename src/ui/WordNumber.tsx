@@ -643,9 +643,6 @@ const EXTRA_GROUPS = [
 ] as { cls: string; noteCls: string; icon: string; title: StringKey; words: string[]; note: StringKey | ""; parts?: { icon: string; label: StringKey; words: string[] }[] }[];
 /** Bazı kelimelerin yanında gösterilen küçük resim (emoji). */
 const WORD_EMOJI: Record<string, string> = { MELEK: "🕊️" };
-const AUTHOR_FACEBOOK = "https://www.facebook.com/share/19z95v9kvM/";
-const AUTHOR_TWITTER = "https://x.com/_yilmazsavas";
-const AUTHOR_TIKTOK = "https://www.tiktok.com/@_ylmzsav";
 /** Hazırlayanın kısa otobiyografisi (kullanıcı yazacak; boşken "yakında" görünür). Depo herkese açık: doğum tarihi / yeri gibi kişisel bilgi yazılmaz. */
 const AUTHOR_BIO: string[] = [
   "İnşaat sektöründe faaliyet gösteriyorum. Bu sektöre 2013 yılında bir inşaat şirketinde şantiye şefi olarak başladım. Kısa sürede müdür oldum; firma sahibi şirketten bir dönem uzak kalmak zorunda kalınca şirketi ben yönettim, inşaatları tek başıma yürütmeye başladım ve böylece müteahhitliğe yükseldim. Sonra kendi şirketimi kurdum; bugün de inşaat sektöründe çalışmaya devam ediyorum.",
@@ -671,6 +668,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
   useEffect(() => { void setPortraitPage(true); return () => { void setPortraitPage(false); }; }, []);
   const [word, setWord] = useState("");
   const [bioOpen, setBioOpen] = useState(false);
+  const [power, setPower] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState(0);
   // Bütün yediler / sekizler listesi
@@ -715,6 +713,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
     return () => { timers.forEach(clearTimeout); window.visualViewport?.removeEventListener("resize", lift); };
   }, [typing]);
   const hasResult = wordNumber(word).letters.length > 0;
+  if (power) return <WordPower onBack={() => { setPower(false); window.scrollTo(0, 0); }} />;
   return (
     <div className={`page wordnum-page${typing ? " wordnum-typing" : ""}`}>
       {/* En üstte: Akış'taki gibi bombeli çerçevede başlık, sağ üst köşede kırmızı çıkış (ana menüye; Geri düğmesi
@@ -760,18 +759,12 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           <button type="button" className="login-btn wordnum-fb-btn wordnum-bio-btn" onClick={() => setBioOpen(true)}>
             <span className="login-ico" aria-hidden>📖</span><span className="login-text">{t("wordNumBio")}</span>
           </button>
-          {/* Hazırlayanın Facebook sayfası (çalışmalarıyla ilgili videolar); uygulamada sistem tarayıcısında / Facebook uygulamasında açılır */}
-          <a className="login-btn login-fb wordnum-fb-btn" href={AUTHOR_FACEBOOK} target="_blank" rel="noopener noreferrer">
-            <span className="login-ico" aria-hidden>f</span><span className="login-text">{t("wordNumFacebook")}</span>
-          </a>
-          {/* Hazırlayanın Twitter (X) hesabı: Facebook düğmesinin altında, açık mavi */}
-          <a className="login-btn wordnum-fb-btn wordnum-tw-btn" href={AUTHOR_TWITTER} target="_blank" rel="noopener noreferrer">
-            <span className="login-ico" aria-hidden>t</span><span className="login-text">{t("wordNumTwitter")}</span>
-          </a>
-          {/* Hazırlayanın TikTok hesabı: Twitter düğmesinin altında, siyah */}
-          <a className="login-btn wordnum-fb-btn wordnum-tt-btn" href={AUTHOR_TIKTOK} target="_blank" rel="noopener noreferrer">
-            <span className="login-ico" aria-hidden>♪</span><span className="login-text">{t("wordNumTiktok")}</span>
-          </a>
+          {/* Facebook, Twitter, TikTok kaldırıldı; yerinde "Kelimelerin Gücü" (kullanıcının isteği, 25.12.2026) */}
+          <div className="wordnum-hero-row wordnum-power-row">
+            <button type="button" className="wordnum-hero feed-hero wordnum-power-btn" onClick={() => { setPower(true); window.scrollTo(0, 0); }}>
+              <span className="feed-hero-brand">{t("wordPowerTitle").toLocaleUpperCase(uiLang())}</span>
+            </button>
+          </div>
         </figure>
       </header>
       {/* Çizgi çalışması: G, P, B, Ü — çizgi sayısal hesabı kartının altında (Harf sayısal hesabıyla yer değişti; kullanıcının isteği) */}
@@ -935,3 +928,44 @@ export function alphaNumber(word: string) {
   return { letters, nums, digits, total, root: digitalRoot(total) };
 }
 
+
+/**
+ * Kelimelerin Gücü sayfası (kullanıcının isteği, 25.12.2026): hazırlayanın paylaştığı kartlar; her kartın altında
+ * Beğen | Yorum | Paylaş. Kart eklemek için POWER_CARDS'a { id, title, img } yazılır (img: public/ altında özgün görsel)
+ * ve id sunucudaki WORDNUM_TOPICS listesine "guc_<id>" olarak eklenir.
+ */
+type PowerCard = { id: string; title: string; img: string };
+const POWER_CARDS: PowerCard[] = [];
+
+function WordPower({ onBack }: { onBack: () => void }) {
+  const [busy, setBusy] = useState(false);
+  const share = async (c: PowerCard) => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      const url = new URL(c.img, document.baseURI).href;
+      const r = await fetch(url); const b = await r.blob();
+      const f = new File([b], c.id + ".png", { type: b.type || "image/png" });
+      const nav = navigator as Navigator & { canShare?: (d: ShareData) => boolean };
+      if (nav.canShare?.({ files: [f] })) await nav.share({ files: [f], title: c.title });
+      else if (nav.share) await nav.share({ title: c.title, url });
+    } catch { /* vazgeçildi */ } finally { setBusy(false); }
+  };
+  return (
+    <div className="page wordnum-page wordpower-page">
+      <div className="wordnum-hero-row">
+        <h1 className="wordnum-title feed-hero wordnum-hero"><span className="feed-hero-brand">{t("wordPowerTitle").toLocaleUpperCase(uiLang())}</span></h1>
+      </div>
+      <div className="page-head wordpower-back"><button type="button" className="link" onClick={onBack}>{t("back")}</button></div>
+      {POWER_CARDS.length === 0 ? (
+        <section className="ev-card wordpower-empty"><p>🗂️ {t("wordPowerSoon")}</p></section>
+      ) : POWER_CARDS.map((c) => (
+        <section key={c.id} className="ev-card wordpower-card" aria-label={c.title}>
+          <h3 className="wordnum-h">{c.title}</h3>
+          <img src={c.img} alt={c.title} className="wordpower-img" />
+          <WordNumSocial topic={"guc_" + c.id} onShare={() => void share(c)} shareBusy={busy} />
+        </section>
+      ))}
+    </div>
+  );
+}

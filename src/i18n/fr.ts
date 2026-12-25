@@ -295,6 +295,8 @@ const fr: Messages = {
   wordNumTiktok: "TikTok",
   wordNumBio: "Biographie",
   wordNumBioSoon: "Bientôt disponible.",
+  wordPowerTitle: "Le pouvoir des mots",
+  wordPowerSoon: "Des cartes seront bientôt partagées ici.",
   wordNumSpaceNote: "Remarque : la probabilité que les six mots de l’espace aient la même valeur racine est de 1 sur 59 049 (environ 0,0017 %) ; que les six totalisent exactement 16, d’environ 1 sur 400 000.",
   wordNumWord: "Mot",
   wordNumStrokes: "Traits",

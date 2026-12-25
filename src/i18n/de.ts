@@ -295,6 +295,8 @@ const de: Messages = {
   wordNumTiktok: "TikTok",
   wordNumBio: "Biografie",
   wordNumBioSoon: "Folgt bald.",
+  wordPowerTitle: "Die Kraft der Wörter",
+  wordPowerSoon: "Karten werden bald hier geteilt.",
   wordNumSpaceNote: "Hinweis: Die Wahrscheinlichkeit, dass die sechs Weltraum-Wörter denselben Wurzelwert haben, liegt bei 1 zu 59.049 (etwa 0,0017 %); dass alle sechs genau 16 ergeben, bei etwa 1 zu 400.000.",
   wordNumWord: "Wort",
   wordNumStrokes: "Striche",

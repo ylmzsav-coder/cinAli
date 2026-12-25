@@ -296,6 +296,8 @@ const tr = {
   wordNumTiktok: "TikTok",
   wordNumBio: "Biyografi",
   wordNumBioSoon: "Yakında eklenecek.",
+  wordPowerTitle: "Kelimelerin Gücü",
+  wordPowerSoon: "Kartlar yakında burada paylaşılacak.",
   wordNumSpaceNote: "Not: İlk altı kelimenin kök değerinin aynı çıkma ihtimali 59.049'da 1'dir (yaklaşık %0,0017); toplamlarının da tam 16 olması yaklaşık 400.000'de 1'dir.",
   wordNumWord: "Kelime",
   wordNumStrokes: "Hareketler",

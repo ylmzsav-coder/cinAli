@@ -4608,3 +4608,12 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 @media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-back-head { display: none !important; } }
 @media (max-width: 560px), (orientation: portrait) { .wordnum-page .wordnum-back-side { display: none !important; } }
 .wordnum-stroke-head { margin-bottom: 8px; }
+/* Kelimelerin Gücü düğmesi: en üstteki başlık gibi (kullanıcının isteği, 25.12.2026) */
+.wordnum-page .wordnum-power-row { width: 100%; margin: 10px 0 0; }
+.wordnum-page .wordnum-power-btn { width: 100%; cursor: pointer; font: inherit; color: inherit; }
+.wordnum-page .wordnum-power-btn:active { transform: translateY(2px); }
+.wordpower-page .wordpower-back { margin: 0 0 12px !important; }
+.wordpower-empty p { margin: 0; text-align: center; font-size: 1.05rem; }
+.wordpower-img { display: block; width: 100%; height: auto; border-radius: 12px; margin: 6px 0 10px; }
+/* Yatayda dar sütunda tek satır */
+@media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn .feed-hero-brand { font-size: 1rem !important; white-space: nowrap; } }
