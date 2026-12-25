@@ -1282,6 +1282,7 @@ const tr = {
   feedErrImage: "Resim açılamadı.",
   feedErrFull: "Cihazda yer kalmadı; eski paylaşımları sil.",
   feedGameReq: "İstek at",
+  feedAllComments: "Tüm yorumları gör ({n})",
   feedCommentAdultOnly: "Yorum yazmak 18 yaş ve üstü oyunculara açıktır; paylaşabilir ve beğenebilirsin.",
   feedReqSelf: "Bu senin paylaşımın. Oyun isteğini başka oyuncuların paylaşımlarına ve yorumlarına atabilirsin.",
   feedReqOffline: "Oyun istekleri çevrimiçi akış açılınca gönderilebilecek.",

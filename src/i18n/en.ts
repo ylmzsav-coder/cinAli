@@ -1275,6 +1275,7 @@ const en: Messages = {
   feedErrImage: "Couldn't open the image.",
   feedErrFull: "No space left on device; delete old posts.",
   feedGameReq: "Game request",
+  feedAllComments: "View all comments ({n})",
   feedCommentAdultOnly: "Writing comments is open to players 18 and over; you can still post and like.",
   feedReqSelf: "This is your own post. You can send game requests on other players' posts and comments.",
   feedReqOffline: "Game requests will work once the online feed opens.",

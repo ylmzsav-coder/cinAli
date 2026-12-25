@@ -1275,6 +1275,7 @@ const it: Messages = {
   feedErrImage: "Impossibile aprire l'immagine.",
   feedErrFull: "Spazio esaurito; elimina vecchi post.",
   feedGameReq: "Invita a giocare",
+  feedAllComments: "Vedi tutti i commenti ({n})",
   feedCommentAdultOnly: "Commentare è riservato ai giocatori dai 18 anni in su; puoi pubblicare e mettere mi piace.",
   feedReqSelf: "È il tuo post. Puoi invitare a giocare dai post e commenti degli altri giocatori.",
   feedReqOffline: "Gli inviti funzioneranno all'apertura della bacheca online.",

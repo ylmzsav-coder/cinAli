@@ -1275,6 +1275,7 @@ const de: Messages = {
   feedErrImage: "Bild konnte nicht geöffnet werden.",
   feedErrFull: "Kein Speicher mehr; lösche alte Beiträge.",
   feedGameReq: "Spielanfrage",
+  feedAllComments: "Alle Kommentare ansehen ({n})",
   feedCommentAdultOnly: "Kommentare schreiben ist ab 18 Jahren möglich; posten und liken kannst du trotzdem.",
   feedReqSelf: "Das ist dein eigener Beitrag. Spielanfragen kannst du bei Beiträgen und Kommentaren anderer Spieler senden.",
   feedReqOffline: "Spielanfragen funktionieren, sobald der Online-Feed startet.",

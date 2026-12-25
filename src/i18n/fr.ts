@@ -1275,6 +1275,7 @@ const fr: Messages = {
   feedErrImage: "Impossible d'ouvrir l'image.",
   feedErrFull: "Plus d'espace ; supprime d'anciennes publications.",
   feedGameReq: "Inviter à jouer",
+  feedAllComments: "Voir tous les commentaires ({n})",
   feedCommentAdultOnly: "Commenter est réservé aux joueurs de 18 ans et plus ; tu peux publier et aimer.",
   feedReqSelf: "C'est ta publication. Tu peux inviter à jouer depuis les publications et commentaires des autres joueurs.",
   feedReqOffline: "Les invitations fonctionneront à l'ouverture du fil en ligne.",

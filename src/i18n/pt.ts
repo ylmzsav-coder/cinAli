@@ -1275,6 +1275,7 @@ const pt: Messages = {
   feedErrImage: "Não foi possível abrir a imagem.",
   feedErrFull: "Sem espaço; exclua publicações antigas.",
   feedGameReq: "Convidar para jogar",
+  feedAllComments: "Ver todos os comentários ({n})",
   feedCommentAdultOnly: "Comentar é permitido a jogadores com 18 anos ou mais; você pode publicar e curtir.",
   feedReqSelf: "Esta é a sua publicação. Você pode convidar para jogar nas publicações e comentários de outros jogadores.",
   feedReqOffline: "Os convites funcionarão quando o feed online abrir.",

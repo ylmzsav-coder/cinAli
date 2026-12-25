@@ -513,7 +513,9 @@ function PostCard({ p: initial, ctx, isNew = false }: { p: FeedPost; ctx: Ctx; i
       </div>
       {(open || p.comments.length > 0) && (
         <div className="feed-comments">
-          {p.comments.map((c) => {
+          {/* Facebook gibi: kapalıyken yalnızca son yorum ve "Tüm yorumları gör (N)"; Yorum'a basınca hepsi ve yazma kutusu (kullanıcının isteği, 25.12.2026) */}
+          {!open && count > 1 && <button type="button" className="link feed-c-more" onClick={() => setOpen(true)}>{t("feedAllComments", { n: count })}</button>}
+          {(open ? p.comments : p.comments.slice(-1)).map((c) => {
             const cMine = ctx.mine(c.author);
             return (
               <div key={c.id} className="feed-c">
