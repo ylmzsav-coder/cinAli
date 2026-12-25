@@ -12,7 +12,7 @@ Bu dosya her yeni oturumun başında okunur.
   linkleri hemen ver (APK linki için çalışma numarasını `gh run list --commit <sha>` ile al), hata çıkarsa
   sonraki mesajda bildir.
 - **Oturum başında test durumu (kullanıcının isteği, 23.12.2026):** her oturumun ilk cevabından önce GitHub'daki son
-  "Otomatik testler" çalışmasına bak (`gh api "repos/ylmzsav-coder/cinAli/actions/runs?per_page=20"`); başarısızsa
+  "Otomatik testler" ve "Yayınla (GitHub Pages)" çalışmalarına bak (`gh api "repos/ylmzsav-coder/cinAli/actions/runs?per_page=20"`; Pages yayını bozulursa web eski sürümde kalır, 24–25.12.2026'da böyle oldu); başarısızsa
   kullanıcıya söyle ve düzelt (kullanıcı hata e-postalarını gözden kaçırabilir).
   İlk cevabın başında tek satır "🌙 Gece denetimi: …" yaz (kullanıcının isteği, 24.12.2026): gece görevi
   (her gece 03:17, `trig_012rVqH9vFSbQy7B1dNXUnMu`, oturum `session_012A7XBqkYGDTfNKmXgAzNNy`) sonucunu o oturuma yazar;
