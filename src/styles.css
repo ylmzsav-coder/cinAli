@@ -4534,3 +4534,9 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .portrait-page .wordnum-page .wordnum-table { width: 100% !important; max-width: 100%; table-layout: auto; font-size: 0.8rem; }
 .portrait-page .wordnum-page .wordnum-table th, .portrait-page .wordnum-page .wordnum-table td { padding: 4px 3px !important; overflow-wrap: anywhere; word-break: break-word; }
 .portrait-page .wordnum-page .wordnum-table th { overflow-wrap: normal !important; word-break: normal !important; font-size: 0.74rem; }
+/* Kök sayfası üst sırası: bombeli başlık çerçevesi + sağ üstte çıkış (kullanıcının isteği, 25.12.2026) */
+.wordnum-hero-row { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; }
+.wordnum-hero-row .wordnum-hero { flex: 1 1 auto; min-width: 0; margin: 0 !important; padding: 12px 10px !important; display: flex; align-items: center; justify-content: center; }
+.wordnum-hero-row .wordnum-hero .feed-hero-brand { font-size: clamp(1.05rem, 5vw, 1.45rem); line-height: 1.2; white-space: normal; padding-left: 0.08em; }
+.wordnum-exit.exit-square { flex: none; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; min-height: 0; display: inline-flex; align-self: flex-start; }
+.wordnum-exit.exit-square .exit-ico { width: 52px; height: 52px; }

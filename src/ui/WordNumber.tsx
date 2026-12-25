@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { setPortraitPage } from "../display";
+import { ExitIcon } from "./ExitIcon";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type Seven, type SevenGroup } from "../sevens";
 import { EIGHT_GROUPS, FAMOUS_EIGHTS } from "../eights";
 import { ENERGY_WORDS, SEA16_WORDS, SEA17_WORDS, SEAFULL7_WORDS, SEAFULL8_WORDS, MOUNTAIN7_WORDS, MOUNTAIN8_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
@@ -709,17 +710,15 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
   const hasResult = wordNumber(word).letters.length > 0;
   return (
     <div className={`page wordnum-page${typing ? " wordnum-typing" : ""}`}>
-      {/* Üst bölüm: solda başlık, sağda sayfayı hazırlayanın fotoğrafı ve adı */}
+      {/* En üstte: Akış'taki gibi bombeli çerçevede başlık, sağ üst köşede kırmızı çıkış (ana menüye; Geri düğmesi
+          ve 1 2 3 4 kutusu kaldırıldı — kullanıcının isteği, 25.12.2026) */}
+      <div className="wordnum-hero-row">
+        <h1 className="wordnum-title feed-hero wordnum-hero"><span className="feed-hero-brand">{t("wordNumTitle").toLocaleUpperCase(uiLang())}</span></h1>
+        <button type="button" className="wordnum-exit exit-square" onClick={onBack} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
+      </div>
+      {/* Üst bölüm: solda çizgi hesabı, sağda sayfayı hazırlayanın fotoğrafı ve adı */}
       <header className="wordnum-top" ref={topRef}>
         <div className="wordnum-top-text">
-          <div className="page-head">
-            <button type="button" className="link" onClick={onBack}>{t("back")}</button>
-          </div>
-          <h1 className="wordnum-title">
-            {/* 1 2 / 3 4 kutusu: her rakam ayrı renk (simgedeki ABC gibi) */}
-            <span className="wordnum-logo" aria-hidden><b className="d1">1</b><b className="d2">2</b><b className="d3">3</b><b className="d4">4</b></span>
-            {t("wordNumTitle")}
-          </h1>
           {/* Adının kader sayısı: sayfanın en üstünde, başlığın altında; çizgi hesabı kutu içinde */}
           <section className="wordnum-stroke-box" ref={boxRef}>
           <h3 className="wordnum-h">✏️ {t("wordNumStrokeTitle")}</h3>
