@@ -266,7 +266,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
         rows.forEach((x) => { x.style.height = ""; x.style.minHeight = ""; }); l.style.paddingBottom = "";
         const kr = k.getBoundingClientRect();
         if (kr.left < l.getBoundingClientRect().right || kr.height < 10) return; // tek sütun düzeni
-        rows.forEach((x) => { x.style.height = x.style.minHeight = `${kr.height}px`; });
+        // Başarı oranı ve En çok çip düğmeleri daha ince (Kök sayfasındaki gibi; kullanıcının isteği, 25.12.2026)
+        rows.forEach((x) => { const h = x.classList.contains("hub-feed-row") ? kr.height : Math.round(kr.height * 0.68); x.style.height = x.style.minHeight = `${h}px`; });
         const pb = parseFloat(getComputedStyle(l).paddingBottom) || 0;
         const d = f.getBoundingClientRect().bottom - kr.bottom;
         l.style.paddingBottom = `${Math.max(0, pb + d)}px`;
