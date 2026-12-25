@@ -59,7 +59,7 @@ export function WordNumSocial({ topic = "", onShare, shareBusy, shareIcon }: { t
     if (!CLOUD) {
       const r = checkText(v, WORDNUM_COMMENT_MAX);
       if (r !== "ok") { setMsg(t(CHECK_MSG[r])); return; }
-      const next = [...local, { id: Date.now().toString(36), name: loadSettings().name || "?", text: v, at: Date.now(), mine: true }];
+      const next = [...local, { id: Date.now().toString(36), name: loadSettings().name || t("defaultName"), text: v, at: Date.now(), mine: true }];
       setLocal(next); saveLocal(commentsKey, next); setText(""); setMsg(null);
       return;
     }
@@ -105,9 +105,9 @@ export function WordNumSocial({ topic = "", onShare, shareBusy, shareIcon }: { t
               {/* 18 yaşından küçükler yorum yazamaz, okur ve beğenir (kullanıcının kararı, 25.12.2026) */}
               {!isAdult() ? <p className="feed-c-adult">🔞 {t("feedCommentAdultOnly")}</p> : <>
               <div className="wordnum-comment-form">
-                <textarea className="wordnum-comment-input" value={text} maxLength={WORDNUM_COMMENT_MAX} rows={4}
+                <textarea className="wordnum-comment-input" value={text} maxLength={WORDNUM_COMMENT_MAX} rows={2}
                   placeholder={t("wordNumCommentPh")} aria-label={t("wordNumCommentPh")} onChange={(e) => setText(e.target.value)} />
-                <button type="button" className="primary wordnum-comment-send" disabled={busy || !text.trim()} onClick={() => void send()}>{t("wordNumSend")}</button>
+                <button type="button" className="primary wordnum-comment-send" disabled={busy || !text.trim()} onClick={() => void send()} aria-label={t("wordNumSend")} title={t("wordNumSend")}>➤</button>
               </div>
               {/* "Yorumlar herkese açıktır…" yalnızca çevrimiçiyken (çevrimdışı yorumlar yalnızca bu cihazda; kullanıcının isteği, 25.12.2026) */}
               {CLOUD && <p className="muted small">{t("wordNumCommentRules", { n: WORDNUM_COMMENT_MAX })}</p>}

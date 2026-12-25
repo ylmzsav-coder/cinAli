@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang, type StringKey } from "../i18n";
+import { setPortraitPage } from "../display";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type Seven, type SevenGroup } from "../sevens";
 import { EIGHT_GROUPS, FAMOUS_EIGHTS } from "../eights";
 import { ENERGY_WORDS, SEA16_WORDS, SEA17_WORDS, SEAFULL7_WORDS, SEAFULL8_WORDS, MOUNTAIN7_WORDS, MOUNTAIN8_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
@@ -659,6 +660,8 @@ const EXTRA8 = ENERGY_WORDS;
 
 /** Kelimelerin Kök Değeri: harflerin kalem hareketleri toplanır, rakamları tek basamağa indirilir. */
 export function WordNumber({ onBack }: { onBack: () => void }) {
+  // Profilim gibi dikey açılır (kullanıcının isteği, 25.12.2026); çıkınca yatay oyun ekranına döner
+  useEffect(() => { void setPortraitPage(true); return () => { void setPortraitPage(false); }; }, []);
   const [word, setWord] = useState("");
   const resultRef = useRef<HTMLDivElement>(null);
   const [picked, setPicked] = useState(0);

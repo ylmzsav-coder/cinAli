@@ -4517,3 +4517,20 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* 18 yaş altı: yorum alanı yerine bilgi notu */
 .feed-c-adult { margin: 6px 0 0; font-size: 0.88rem; color: #6d5b2e; background: #fff6d6; border-radius: 10px; padding: 6px 10px; }
 .feed-c-more { display: block; margin: 2px 0 6px; padding: 2px 0 !important; font-weight: 700; color: #6b6b6b !important; background: none !important; border: 0 !important; box-shadow: none !important; text-align: left; min-height: 0; }
+/* Kök sayfası yorum paneli: Akış'taki gibi ince (kullanıcının isteği, 25.12.2026) */
+.wordnum-comments { padding: 8px 10px !important; }
+.wordnum-comments .wordnum-h { margin: 0 0 4px; font-size: 1.05rem; }
+.wordnum-comment-form { align-items: center !important; }
+.wordnum-comment-input { min-height: 2.6em; max-height: 9em; padding: 6px 10px !important; font-size: 0.95rem !important; resize: none !important; border-radius: 14px !important; }
+.wordnum-comment-send { flex: none; width: 44px !important; height: 44px; min-height: 0 !important; padding: 0 !important; border-radius: 12px !important; font-size: 1.15rem !important; }
+.wordnum-comment-list li { padding: 6px 10px !important; }
+.wordnum-comment-list li p { margin: 2px 0 0; font-size: 0.95rem; overflow-wrap: anywhere; text-align: left; }
+/* Kök sayfası dikey (kullanıcının isteği, 25.12.2026): kartlar ve tablolar ekrana sığsın */
+.portrait-page .wordnum-page .ev-card { flex-direction: row !important; align-items: center; }
+.portrait-page .wordnum-page .ev-card > .ev-title { white-space: normal; flex-basis: 100%; }
+.portrait-page .wordnum-page .ev-card > .ev-text { flex: 1 1 100%; }
+.portrait-page .wordnum-page .ev-figs { flex: 1 1 100%; flex-wrap: wrap; max-width: 100%; }
+.portrait-page .wordnum-page .ev-figs svg, .portrait-page .wordnum-page .ev-figs img { max-width: 100%; }
+.portrait-page .wordnum-page .wordnum-table { width: 100% !important; max-width: 100%; table-layout: auto; font-size: 0.8rem; }
+.portrait-page .wordnum-page .wordnum-table th, .portrait-page .wordnum-page .wordnum-table td { padding: 4px 3px !important; overflow-wrap: anywhere; word-break: break-word; }
+.portrait-page .wordnum-page .wordnum-table th { overflow-wrap: normal !important; word-break: normal !important; font-size: 0.74rem; }
