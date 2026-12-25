@@ -4431,3 +4431,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .lang-modal .lang-opt:active, .lang-modal .lang-modal-x:active, .chat-terms .modal-actions > button:active { transform: translateY(2px); }
 :root { color-scheme: light dark; }
 @media (prefers-color-scheme: dark) { :root { color-scheme: dark; } } /* Samsung Internet: sayfanın kendi karanlık teması var sayılır, zorla karartmaz */ /* tarayıcının zorla karanlık modu renkleri bozmasın (Samsung tablet, 25.12.2026) */
+/* Uzay ıstakası Çiftetelli ile aynı ölçü: 10 yuva (7 taş + 3 boş), aralıklar toplamı Çiftetelli'ninkine eşit (kullanıcının isteği, 25.12.2026) */
+.space-rack-uzay .space-rack-row, .space-rack-uzay .space-rack-group { gap: calc((5px + 0.6em) / 9) !important; }
+.hub .hub-row3 .space-hub .space-rack-uzay .space-rack-row { gap: calc((5px + 0.6em) / 9) !important; }
+.space-rack-tile.space-rack-empty { background: rgba(80, 45, 15, 0.18); border-color: rgba(120, 75, 30, 0.45); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25); }
