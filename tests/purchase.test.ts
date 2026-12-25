@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { AUTO_PER_PRODUCT, CHIP_PACKS } from "../src/economy/store";
-import { AUTO_PER_ID, PRODUCT_CHIPS, findTx } from "../functions/src/purchase";
+import { AUTO_PER_ID, PRODUCT_CHIPS, findTx } from "../functions/src/purchaseCore";
 
 // Gerçek mağaza: sunucudaki ürün → çip tablosu mağaza paketleriyle aynı olmalı; makbuz RevenueCat kaydında aranır
 describe("mağaza satın alma doğrulaması", () => {
