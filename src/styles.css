@@ -4576,3 +4576,9 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
     white-space: nowrap; font-size: 0.85rem !important; padding: 6px 4px !important; min-height: 0 !important; }
   .wordnum-page .wordnum-social-3 > button .wordnum-like-count { white-space: nowrap; }
 }
+/* Dikey EV kartı: + işareti 1. ve 2. resim arasında (kullanıcının isteği, 25.12.2026) */
+@media (max-width: 560px) {
+  .wordnum-page .ev-card .ev-figs > * { order: 3; }
+  .wordnum-page .ev-card .ev-figs > :first-child { order: 1; }
+  .wordnum-page .ev-card .ev-figs > .ev-plus { order: 2; }
+}
