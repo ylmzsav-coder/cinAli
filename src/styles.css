@@ -4565,3 +4565,5 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordnum-author { position: relative; }
 .wordnum-back-head { margin: 0 0 6px; display: flex; justify-content: flex-start; width: 100%; }
 @media (max-width: 560px) { .wordnum-page .wordnum-back-head { position: absolute; left: 0; top: 0; width: auto; margin: 0; } }
+/* Kök sayfası başlık yazısı turuncu (kullanıcının isteği, 25.12.2026) */
+.wordnum-hero-row .wordnum-hero .feed-hero-brand { color: #ffa726 !important; text-shadow: 0 2px 0 #7a3e00, 0 3px 8px rgba(0, 0, 0, 0.45) !important; }
