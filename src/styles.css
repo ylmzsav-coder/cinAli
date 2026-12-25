@@ -4649,3 +4649,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 @media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn.login-btn { font-size: 0.8rem !important; letter-spacing: 0; padding: 0 8px 0 30px !important; } .wordnum-page .wordnum-power-btn .login-ico { left: 8px; font-size: 1rem; } }
 @media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-author { flex: 0 0 172px !important; width: 172px !important; min-width: 0; } .wordnum-page .wordnum-power-row, .wordnum-page .wordnum-power-btn { min-width: 0 !important; } }
 @media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn.login-btn { font-size: 0.74rem !important; padding: 0 6px 0 32px !important; } .wordnum-page .wordnum-power-btn .login-ico { left: 9px; } }
+/* Kelimelerin Gücü düğmesi ince: ana menüdeki Kök Değeri ve Biyografi düğmesiyle aynı yükseklik (kullanıcının isteği, 25.12.2026) */
+.wordnum-page .wordnum-power-btn.login-btn { min-height: 0 !important; height: 34px !important; font-size: 1rem !important; border-width: 2px !important; }
+.wordnum-page .wordnum-power-btn .login-ico { font-size: 1.1rem; }
+@media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn.login-btn { font-size: 0.74rem !important; } }
