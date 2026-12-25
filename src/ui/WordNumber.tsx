@@ -763,7 +763,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           <div className="wordnum-hero-row wordnum-power-row">
             {/* Ana menüdeki Kelimelerin Kök Değeri düğmesinin aynısı: parlak siyah, solda √ (kullanıcının isteği, 25.12.2026) */}
             <button type="button" className="login-btn login-email wordnum-power-btn" onClick={() => { setPower(true); window.scrollTo(0, 0); }}>
-              <span className="login-ico" aria-hidden>√</span><span className="login-text">{t("wordPowerTitle").toLocaleUpperCase(uiLang())}</span>
+              <span className="login-ico" aria-hidden>√</span><span className="login-text">{t("wordPowerBtn").toLocaleUpperCase(uiLang())}</span>
             </button>
           </div>
         </figure>

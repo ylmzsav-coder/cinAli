@@ -4653,3 +4653,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordnum-page .wordnum-power-btn.login-btn { min-height: 0 !important; height: 34px !important; font-size: 1rem !important; border-width: 2px !important; }
 .wordnum-page .wordnum-power-btn .login-ico { font-size: 1.1rem; }
 @media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn.login-btn { font-size: 0.74rem !important; } }
+@media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn.login-btn { font-size: 0.62rem !important; } }
+@media (max-width: 380px) { .wordnum-page .wordnum-power-btn.login-btn { font-size: 0.88rem !important; } }
+@media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn .login-ico { display: none; } .wordnum-page .wordnum-power-btn.login-btn { padding: 0 6px !important; font-size: 0.66rem !important; } }

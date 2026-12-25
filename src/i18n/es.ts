@@ -297,6 +297,7 @@ const es: Messages = {
   wordNumBioSoon: "Próximamente.",
   wordPowerTitle: "El poder de las palabras",
   wordPowerSoon: "Pronto se compartirán tarjetas aquí.",
+  wordPowerBtn: "Página El poder de las palabras",
   wordNumSpaceNote: "Nota: la probabilidad de que las seis palabras del espacio tengan el mismo valor raíz es de 1 entre 59.049 (aprox. 0,0017 %); que las seis sumen exactamente 16, de aprox. 1 entre 400.000.",
   wordNumWord: "Palabra",
   wordNumStrokes: "Trazos",

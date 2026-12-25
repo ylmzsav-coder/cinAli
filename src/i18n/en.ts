@@ -297,6 +297,7 @@ const en: Messages = {
   wordNumBioSoon: "Coming soon.",
   wordPowerTitle: "The Power of Words",
   wordPowerSoon: "Cards will be shared here soon.",
+  wordPowerBtn: "The Power of Words Page",
   wordNumSpaceNote: "Note: the chance that the six space words share the same root value is 1 in 59,049 (about 0.0017%); that all six total exactly 16 is about 1 in 400,000.",
   wordNumWord: "Word",
   wordNumStrokes: "Strokes",

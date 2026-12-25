@@ -881,7 +881,7 @@ for (const tb of TABLES) {
       // İstanbul Mahalleleri kartları (34 mahalle kök 7, 34 mahalle kök 8) kullanıcının isteğiyle kaldırıldı
       check("Kök Değeri: İstanbul Mahalleleri kartları yok", (await h.locator(".wordnum-mah-table").count()) === 0 && !/Mahalle/.test(await h.locator(".wordnum-page").innerText()));
       // Facebook / Twitter / TikTok kaldırıldı; yerinde "Kelimelerin Gücü" düğmesi (kullanıcının isteği, 25.12.2026)
-      check("Kök Değeri: Facebook, Twitter, TikTok düğmeleri yok; Biyografi'nin altında KELİMELERİN GÜCÜ düğmesi", (await h.locator(".wordnum-tw-btn, .wordnum-tt-btn, .login-fb.wordnum-fb-btn").count()) === 0 && /KELİMELERİN GÜCÜ/.test(await h.locator(".wordnum-power-btn").innerText()));
+      check("Kök Değeri: Facebook, Twitter, TikTok düğmeleri yok; Biyografi'nin altında KELİMELERİN GÜCÜ düğmesi", (await h.locator(".wordnum-tw-btn, .wordnum-tt-btn, .login-fb.wordnum-fb-btn").count()) === 0 && /KELİMELERİN GÜCÜ SAYFASI/.test(await h.locator(".wordnum-power-btn").innerText()));
       await h.locator(".wordnum-power-btn").tap(); await W(h, 200);
       check("Kök Değeri: Kelimelerin Gücü sayfası açılır, Geri ile Kök sayfasına döner", (await h.locator(".wordpower-page").count()) === 1 && /KELİMELERİN GÜCÜ/.test(await h.locator(".wordpower-page h1").innerText()));
       await h.locator(".wordpower-page .wordnum-x").tap(); await W(h, 200);
