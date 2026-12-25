@@ -84,8 +84,12 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    "My personal account"). Sonra (Claude): Claude GitHub uygulamasını organizasyona kurdur, depoyu organizasyona taşıt ve adını
    `worduzayokey.github.io` yaptır; koddaki adresleri (paylaşım bağlantısı, vite `base`, bu dosyadaki linkler) güncelle;
    eski `ylmzsav-coder.github.io/cinAli` adresine yeni adrese yönlendiren sayfa koy.
-7. (Kullanıcı) Tanıtım reklam videoları hazır (21.12.2026): 7 oyunu tanıtan 32 sn'lik film, yatay
+7. (Kullanıcı) Play Store / tanıtım: reklam videoları hazır (21.12.2026): 7 oyunu tanıtan 32 sn'lik film, yatay
    (`WordUzayOkey-reklam-h.mp4`) ve dikey (`WordUzayOkey-reklam-v.mp4`); sohbette gönderildi, depoda yok.
+   Google Play için 4 tanıtım kartı da hazır (25.12.2026; 1080 × 1920, `WordUzayOkey-kart-1…4.png`; sohbette gönderildi,
+   depoda yok): 1) 7 oyun tek uygulamada + "TANIŞ, SOHBET ET, OYNA!", 2) yeni insanlarla tanış, sohbet et, 3) profilden
+   paylaş, takipçini artır, 4) her gün ücretsiz çip yağmuru. Film ve kartlar Play Store sayfasına yüklenecek (madde 10).
+   Dikkat: 2. ve 3. kart çevrimiçi özellikleri anlatıyor; Firebase açılmadan yüklenmesin (Google yanıltıcı sayabilir).
    Kullanıcı paylaşacak. Web adresi değişince (madde 6) videodaki adres de güncellenip yeniden üretilmeli.
 8. (Kullanıcı + Claude) "Şifremi unuttum" hazır (24.12.2026; e-posta giriş panelinde, `resetPassword`, `src/online/cloud.ts`),
    Firebase kurulunca kendiliğinden çalışır. Aktifleştirmek için: Firebase konsolu → Authentication → Sign-in method'da
