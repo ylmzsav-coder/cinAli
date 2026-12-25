@@ -884,7 +884,7 @@ for (const tb of TABLES) {
       check("Kök Değeri: Facebook, Twitter, TikTok düğmeleri yok; Biyografi'nin altında KELİMELERİN GÜCÜ düğmesi", (await h.locator(".wordnum-tw-btn, .wordnum-tt-btn, .login-fb.wordnum-fb-btn").count()) === 0 && /KELİMELERİN GÜCÜ/.test(await h.locator(".wordnum-power-btn").innerText()));
       await h.locator(".wordnum-power-btn").tap(); await W(h, 200);
       check("Kök Değeri: Kelimelerin Gücü sayfası açılır, Geri ile Kök sayfasına döner", (await h.locator(".wordpower-page").count()) === 1 && /KELİMELERİN GÜCÜ/.test(await h.locator(".wordpower-page h1").innerText()));
-      await h.locator(".wordpower-back .link").tap(); await W(h, 200);
+      await h.locator(".wordpower-page .wordnum-x").tap(); await W(h, 200);
       const lastTable = await h.locator(".wordnum-page table").last().getAttribute("class");
       check("Kök Değeri: Okyanuslar tablosu ve Harf sayısal hesabı kaldırıldı; en altta Dağlar", (await h.locator(".wordnum-ocean-table").count()) === 0 && !/Harf sayısal hesabı/.test(await h.locator(".wordnum-page").innerText()) && /wordnum-mountain-table/.test(lastTable || ""));
       // Klavye açılınca yazı kutusu ekranın üstüne kayar (klavyenin altında kalmaz)

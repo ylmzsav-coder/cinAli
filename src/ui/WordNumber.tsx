@@ -719,6 +719,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       {/* En üstte: Akış'taki gibi bombeli çerçevede başlık, sağ üst köşede kırmızı çıkış (ana menüye; Geri düğmesi
           ve 1 2 3 4 kutusu kaldırıldı — kullanıcının isteği, 25.12.2026) */}
       <div className="wordnum-hero-row">
+        {/* Geri yerine başlığın sol köşesinde ✕ (profil penceresindeki gibi; kullanıcının isteği, 25.12.2026) */}
+        <button type="button" className="wordnum-x" onClick={onBack} aria-label={t("close")} title={t("close")}>✕</button>
         <h1 className="wordnum-title feed-hero wordnum-hero"><span className="feed-hero-brand">{t("wordNumTitle").toLocaleUpperCase(uiLang())}</span></h1>
       </div>
       {/* Üst bölüm: solda çizgi hesabı, sağda sayfayı hazırlayanın fotoğrafı ve adı */}
@@ -729,7 +731,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           {/* Yatay ekranda Geri: "Çizgi sayısal hesabı" yazısının yanında (kullanıcının isteği, 25.12.2026); dikeyde Otobiyografi'nin üstünde */}
           <div className="wordnum-stroke-head">
             <h3 className="wordnum-h">✏️ {t("wordNumStrokeTitle")}</h3>
-            <div className="page-head wordnum-back-side"><button type="button" className="link" onClick={onBack}>{t("back")}</button></div>
           </div>
           <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
             enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
@@ -754,7 +755,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             return i < 0 ? full : <><span className="author-label">{full.slice(0, i)}</span><span className="author-name">{name}</span>{full.slice(i + name.length)}</>;
           })()}</figcaption>
           {/* Geri: Otobiyografi düğmesinin hemen üstünde, ana menüye (kullanıcının isteği, 25.12.2026) */}
-          <div className="page-head wordnum-back-head"><button type="button" className="link" onClick={onBack}>{t("back")}</button></div>
           {/* Otobiyografi: Facebook düğmesinin üstünde (kullanıcının isteği, 25.12.2026) */}
           <button type="button" className="login-btn wordnum-fb-btn wordnum-bio-btn" onClick={() => setBioOpen(true)}>
             <span className="login-ico" aria-hidden>📖</span><span className="login-text">{t("wordNumBio")}</span>
@@ -956,9 +956,10 @@ function WordPower({ onBack }: { onBack: () => void }) {
   return (
     <div className="page wordnum-page wordpower-page">
       <div className="wordnum-hero-row">
+        {/* Geri yerine başlığın sol köşesinde ✕ (profil penceresindeki gibi; kullanıcının isteği, 25.12.2026) */}
+        <button type="button" className="wordnum-x" onClick={onBack} aria-label={t("close")} title={t("close")}>✕</button>
         <h1 className="wordnum-title feed-hero wordnum-hero"><span className="feed-hero-brand">{t("wordPowerTitle").toLocaleUpperCase(uiLang())}</span></h1>
       </div>
-      <div className="page-head wordpower-back"><button type="button" className="link" onClick={onBack}>{t("back")}</button></div>
       {POWER_CARDS.length === 0 ? (
         <section className="ev-card wordpower-empty"><p>🗂️ {t("wordPowerSoon")}</p></section>
       ) : POWER_CARDS.map((c) => (

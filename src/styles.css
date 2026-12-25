@@ -4617,3 +4617,16 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordpower-img { display: block; width: 100%; height: auto; border-radius: 12px; margin: 6px 0 10px; }
 /* Yatayda dar sütunda tek satır */
 @media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn .feed-hero-brand { font-size: 1rem !important; white-space: nowrap; } }
+/* Kök ve Kelimelerin Gücü: Geri yerine başlığın sol köşesinde yuvarlak ✕ (profil penceresindeki gibi) */
+.wordnum-hero-row { position: relative; }
+.wordnum-page .wordnum-x {
+  position: absolute; left: 8px; top: 50%; transform: translateY(-50%); z-index: 2;
+  width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%;
+  background: linear-gradient(#43a047, #1b5e20); color: #fff; font-size: 1.2rem; font-weight: 900; line-height: 1;
+  border: 2px solid rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.5), inset 0 0.9em 0.55em -0.35em rgba(255, 255, 255, 0.3), inset 0 -4px 0 rgba(0, 0, 0, 0.2), 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+.wordnum-page .wordnum-x:active { transform: translateY(calc(-50% + 2px)); }
+.wordnum-page > .wordnum-hero-row .wordnum-hero { padding-left: 54px !important; padding-right: 54px !important; }
+.wordnum-page > .wordnum-hero-row .wordnum-hero { padding-left: 52px !important; padding-right: 14px !important; }
+.wordnum-page > .wordnum-hero-row .feed-hero-brand { white-space: nowrap; font-size: clamp(0.95rem, 4.7vw, 1.45rem) !important; }
