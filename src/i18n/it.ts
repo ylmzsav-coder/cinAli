@@ -286,6 +286,7 @@ const it: Messages = {
   wordNumSea16: "Valore radice 7 ({n} mari)",
   wordNumSea17: "Valore radice 8 ({n} mari)",
   wordNumSeaNote: "Alcuni sono contati in turco con il solo nome (es. Kuzey Denizi → KUZEY), altri con il nome completo (… DENİZİ).",
+  wordNumSeaScanned: "Sono stati esaminati 89 mari del mondo: 19 hanno valore radice 7 e 19 valore radice 8.",
   wordNumMountainTitle: "Montagne",
   wordNumMountain7: "{n} montagne con valore radice 7",
   wordNumMountain8: "{n} montagne con valore radice 8",

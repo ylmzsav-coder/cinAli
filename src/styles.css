@@ -4656,3 +4656,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 @media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn.login-btn { font-size: 0.62rem !important; } }
 @media (max-width: 380px) { .wordnum-page .wordnum-power-btn.login-btn { font-size: 0.88rem !important; } }
 @media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn .login-ico { display: none; } .wordnum-page .wordnum-power-btn.login-btn { padding: 0 6px !important; font-size: 0.66rem !important; } }
+.wordnum-sea-scanned { margin: 6px 0 14px; text-align: center; font-weight: 800; color: #ffd54f; }

@@ -286,6 +286,7 @@ const de: Messages = {
   wordNumSea16: "Wurzelwert 7 ({n} Meere)",
   wordNumSea17: "Wurzelwert 8 ({n} Meere)",
   wordNumSeaNote: "Einige werden auf Türkisch mit dem bloßen Namen gezählt (z. B. Kuzey Denizi → KUZEY), einige mit dem vollen Namen (… DENİZİ).",
+  wordNumSeaScanned: "89 Meere der Welt wurden geprüft: 19 haben den Wurzelwert 7, 19 den Wurzelwert 8.",
   wordNumMountainTitle: "Berge",
   wordNumMountain7: "{n} Berge mit Wurzelwert 7",
   wordNumMountain8: "{n} Berge mit Wurzelwert 8",

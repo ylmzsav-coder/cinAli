@@ -286,6 +286,7 @@ const pt: Messages = {
   wordNumSea16: "Valor raiz 7 ({n} mares)",
   wordNumSea17: "Valor raiz 8 ({n} mares)",
   wordNumSeaNote: "Alguns são contados em turco pelo nome simples (ex. Kuzey Denizi → KUZEY), outros pelo nome completo (… DENİZİ).",
+  wordNumSeaScanned: "Foram analisados 89 mares do mundo: 19 têm valor raiz 7 e 19 valor raiz 8.",
   wordNumMountainTitle: "Montanhas",
   wordNumMountain7: "{n} montanhas com valor raiz 7",
   wordNumMountain8: "{n} montanhas com valor raiz 8",

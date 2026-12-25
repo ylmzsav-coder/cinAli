@@ -287,6 +287,7 @@ const tr = {
   wordNumSea16: "Kök değeri 7 ({n} deniz)",
   wordNumSea17: "Kök değeri 8 ({n} deniz)",
   wordNumSeaNote: "Bir kısmı yalın adıyla (ör. Kuzey Denizi → KUZEY), bir kısmı adın tamamıyla (… DENİZİ) sayıldı.",
+  wordNumSeaScanned: "Dünyanın 89 denizi tarandı: 19'unun kök değeri 7, 19'unun kök değeri 8.",
   wordNumMountainTitle: "Dağlar",
   wordNumMountain7: "Kök değeri 7 olan {n} dağ",
   wordNumMountain8: "Kök değeri 8 olan {n} dağ",

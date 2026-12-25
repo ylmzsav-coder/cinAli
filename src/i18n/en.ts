@@ -286,6 +286,7 @@ const en: Messages = {
   wordNumSea16: "Root value 7 ({n} seas)",
   wordNumSea17: "Root value 8 ({n} seas)",
   wordNumSeaNote: "Some are counted in Turkish by the bare name (e.g. Kuzey Denizi → KUZEY), some by the full name (… DENİZİ).",
+  wordNumSeaScanned: "89 of the world's seas were scanned: 19 have root value 7 and 19 have root value 8.",
   wordNumMountainTitle: "Mountains",
   wordNumMountain7: "{n} mountains with root value 7",
   wordNumMountain8: "{n} mountains with root value 8",
