@@ -4540,3 +4540,12 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordnum-hero-row .wordnum-hero .feed-hero-brand { font-size: clamp(1.05rem, 5vw, 1.45rem); line-height: 1.2; white-space: normal; padding-left: 0.08em; }
 .wordnum-exit.exit-square { flex: none; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; min-height: 0; display: inline-flex; align-self: flex-start; }
 .wordnum-exit.exit-square .exit-ico { width: 52px; height: 52px; }
+/* Kök sayfası: Facebook / Twitter / TikTok düğmeleri boydan boya, ince, yazı normal (kullanıcının isteği, 25.12.2026) */
+.portrait-page .wordnum-page .wordnum-top { align-items: stretch !important; }
+.portrait-page .wordnum-page .wordnum-author { width: 100% !important; align-self: stretch !important; display: flex; flex-direction: column; align-items: center; }
+.portrait-page .wordnum-page .wordnum-author img { width: 150px; }
+.wordnum-page .wordnum-fb-btn { width: 100% !important; height: 34px !important; font-size: 1rem !important; font-weight: 800; letter-spacing: 0.02em !important; text-transform: none !important; justify-content: center; }
+.wordnum-page .wordnum-fb-btn .login-text { flex: none; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important; -webkit-text-stroke: 0 !important; }
+.wordnum-page .wordnum-fb-btn .login-ico { position: absolute; left: 10px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important; border-right: 0 !important; }
+.wordnum-page .wordnum-fb-btn { position: relative; }
+.wordnum-page .wordnum-fb-btn .login-ico { top: 50%; transform: translateY(-50%); margin: 0 !important; line-height: 1; display: flex; align-items: center; justify-content: center; height: auto; }

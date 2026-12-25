@@ -881,9 +881,9 @@ for (const tb of TABLES) {
       const fbHref = (await fb.getAttribute("href")) || "";
       check("Kök Değeri: fotoğrafın altında ince 'Facebook' düğmesi ('sayfam' yazısı yok), hazırlayanın Facebook sayfasına gider (İstek ve Öneri kaldırıldı)", /FACEBOOK/i.test(await fb.innerText()) && !/SAYFAM/i.test(await fb.innerText()) && (await fb.boundingBox()).height <= 40 && /^https:\/\/www\.facebook\.com\//.test(fbHref) && (await fb.getAttribute("target")) === "_blank" && (await h.locator(".wordnum-suggest-btn").count()) === 0, fbHref);
       const tw = h.locator(".wordnum-author .wordnum-tw-btn");
-      check("Kök Değeri: Facebook'un altında 'TWITTER' düğmesi, x.com/_yilmazsavas adresine gider", (await tw.count()) === 1 && /TWITTER/.test(await tw.innerText()) && (await tw.getAttribute("href")) === "https://x.com/_yilmazsavas" && (await tw.getAttribute("target")) === "_blank");
+      check("Kök Değeri: Facebook'un altında 'TWITTER' düğmesi, x.com/_yilmazsavas adresine gider", (await tw.count()) === 1 && /TWITTER/i.test(await tw.innerText()) && (await tw.getAttribute("href")) === "https://x.com/_yilmazsavas" && (await tw.getAttribute("target")) === "_blank");
       const tt = h.locator(".wordnum-author .wordnum-tt-btn");
-      check("Kök Değeri: Twitter'ın altında 'TIKTOK' düğmesi, tiktok.com/@_ylmzsav adresine gider", (await tt.count()) === 1 && /TIKTOK/.test(await tt.innerText()) && (await tt.getAttribute("href")) === "https://www.tiktok.com/@_ylmzsav");
+      check("Kök Değeri: Twitter'ın altında 'TIKTOK' düğmesi, tiktok.com/@_ylmzsav adresine gider", (await tt.count()) === 1 && /TIKTOK/i.test(await tt.innerText()) && (await tt.getAttribute("href")) === "https://www.tiktok.com/@_ylmzsav");
       const lastTable = await h.locator(".wordnum-page table").last().getAttribute("class");
       check("Kök Değeri: Okyanuslar tablosu ve Harf sayısal hesabı kaldırıldı; en altta Dağlar", (await h.locator(".wordnum-ocean-table").count()) === 0 && !/Harf sayısal hesabı/.test(await h.locator(".wordnum-page").innerText()) && /wordnum-mountain-table/.test(lastTable || ""));
       // Klavye açılınca yazı kutusu ekranın üstüne kayar (klavyenin altında kalmaz)
