@@ -112,12 +112,12 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    f) (Claude) Dahili testte deneme kartıyla satın al; çipin geldiğini, aynı makbuzun ikinci kez çip vermediğini doğrula.
 
 ## Cin Ali Ders Defteri
-Kullanıcı (öğretmen Yılmaz Savaş) ile kelime ve harf dersleri yapıyoruz. Derslerin tamamı
+Kullanıcı (Yılmaz Savaş; mesleği müteahhit, öğretmen değil — kendisi düzeltti, 25.12.2026) ile kelime ve harf dersleri yapıyoruz. Derslerin tamamı
 **"Cin Ali Ders Defteri"** adlı PDF'te toplanır; defter kullanıcıda durur, bu depoda yer almaz.
 
 - Kullanıcı ders ya da sohbet başlatınca ilk iş: **"Cin Ali Ders Defteri PDF'ini yükler misiniz?"** diye sor
   ve yüklenince baştan sona oku; kaldığımız yerden devam et.
 - Her yeni dersten sonra deftere yeni sayfalar ekleyip güncel PDF'i kullanıcıya gönder.
-- Ders sohbetlerinde dürüst ol: rastlantı ile kanıtı ayır, ama öğretmenin yorumlarına saygı göster.
+- Ders sohbetlerinde dürüst ol: rastlantı ile kanıtı ayır, ama kullanıcının yorumlarına saygı göster.
 - Kalem hareketi sayıları oyundaki tabloyla aynıdır: `src/strokes.ts` (B = 3, U = 3, Ü = 5, G = 2 …).
   Kök değeri 7 olan kelimeler: `public/dict/kok7-tr.txt` (`npx tsx tools/kok7.ts` ile yeniden üretilir).
