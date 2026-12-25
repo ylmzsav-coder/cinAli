@@ -113,7 +113,7 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
   return (
     <section className="stroke-demo" aria-label={t("strokeHowTitle")}>
       <h3 className="wordnum-h">✏️ {t("strokeHowTitle")}</h3>
-      <p className="stroke-rule">{redTotal(t("strokeHowText"))}</p>
+      <p className="stroke-rule">{t("strokeHowText")}</p>
       <div className="stroke-rows">
         <div className="stroke-row">
           <small>{t("strokeApart")}</small>
@@ -214,11 +214,6 @@ function StrokeAlphabet() {
 }
 
 /** Yazının sonundaki toplam sayısı kırmızı ("Toplam 6"; kullanıcının isteği). */
-function redTotal(text: string) {
-  const m = /^([\s\S]*?)(\d+)(\D*)$/.exec(text);
-  return m ? <>{m[1]}<b className="stroke-red">{m[2]}</b>{m[3]}</> : text;
-}
-
 /** Yazıdaki "= 2" gibi sonuç sayıları kırmızı (kullanıcının isteği). */
 function redSums(text: string) {
   return text.split(/(=\s*\d+)/).map((part, i) => {
@@ -231,7 +226,7 @@ export function StrokeExtras() {
   return (
     <section className="stroke-demo stroke-extras" aria-label={t("strokeExtrasTitle")}>
       <div className="stroke-extras-head">
-        <h3 className="wordnum-h">✏️ {t("strokeExtrasTitle")}</h3>
+        {/* "Çizgi çalışması: G, P, B, Ü" başlığı kaldırıldı; düğme ortada (kullanıcının isteği, 25.12.2026) */}
         <StrokeAlphabet />
       </div>
       <div className="stroke-extras-grid">

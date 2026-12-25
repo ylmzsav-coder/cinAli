@@ -321,7 +321,7 @@ const pt: Messages = {
   refBonusTitle: "Presente de convite!",
   refBonusText: "Um amigo convidou você para o Word Uzay Okey. {n} fichas de presente foram adicionadas ao seu cofrinho.",
   strokeHowTitle: "Como se conta? Exemplo: ET",
-  strokeHowText: "A letra E tem 4 traços.\nA letra T tem 2 traços.\nTotal 6",
+  strokeHowText: "A letra E tem 4 traços.\nA letra T tem 2 traços.",
   strokeApart: "Peça por peça",
   strokeJoined: "Unidas",
   strokeAlphabet: "Traços de cada letra",
