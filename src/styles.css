@@ -4429,3 +4429,5 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .modal.chat-terms .modal-actions > button:not(.primary) { background: linear-gradient(#4a4a4a, #111111) !important; color: #fff !important; }
 .chat-terms .modal-actions { gap: 12px !important; }
 .lang-modal .lang-opt:active, .lang-modal .lang-modal-x:active, .chat-terms .modal-actions > button:active { transform: translateY(2px); }
+:root { color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; } } /* Samsung Internet: sayfanın kendi karanlık teması var sayılır, zorla karartmaz */ /* tarayıcının zorla karanlık modu renkleri bozmasın (Samsung tablet, 25.12.2026) */
