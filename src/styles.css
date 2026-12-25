@@ -4630,3 +4630,5 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordnum-page > .wordnum-hero-row .wordnum-hero { padding-left: 54px !important; padding-right: 54px !important; }
 .wordnum-page > .wordnum-hero-row .wordnum-hero { padding-left: 52px !important; padding-right: 14px !important; }
 .wordnum-page > .wordnum-hero-row .feed-hero-brand { white-space: nowrap; font-size: clamp(0.95rem, 4.7vw, 1.45rem) !important; }
+/* ✕ kırmızı (kullanıcının isteği, 25.12.2026) */
+.wordnum-page .wordnum-x { background: linear-gradient(#ef5350, #b71c1c) !important; }
