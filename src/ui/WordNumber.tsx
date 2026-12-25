@@ -149,67 +149,6 @@ function TableShare({ group, tableRef, name, title, topic }: { group: string; ta
   );
 }
 
-/** "Biliyor muydunuz?" kartı: EV kelimesi kendi resmini çizer (E yatar → zemin ve duvarlar, V takla atar → çatı). */
-function EvCard() {
-  // E'nin orta çizgisi %25 kısa (kullanıcının isteği): E'de, yatık E'de (duvarlar) ve evin kapısında aynı oran
-  const g = { stroke: "#222", strokeWidth: 7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
-  // Paylaş: kartın ekran görüntüsü (PNG) paylaşılır; yazı panoya da kopyalanır (kullanıcının isteği)
-  const ref = useRef<HTMLElement>(null);
-  const [note, setNote] = useState<"" | "shared" | "saved">("");
-  const [busy, setBusy] = useState(false);
-  const share = async () => {
-    if (!ref.current || busy) return;
-    setBusy(true);
-    try {
-      const { toCanvas } = await import("html-to-image");
-      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true });
-      const text = [`💡 ${t("evCardTitle")}`, t("evCardText"), t("evCardNote"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
-      const r = await shareCanvas(framedCanvas(canvas), "ev-karti.png", text, t("wordNumShare"));
-      if (r !== "cancel") setNote(r);
-    } catch { /* resim çizilemedi */ }
-    setBusy(false);
-  };
-  return (
-    <>
-    <section ref={ref} className="ev-card" aria-label={t("evCardTitle")}>
-      {/* Başlık en üstte, soldan sağa tek satır (kullanıcının isteği) */}
-      <h3 className="wordnum-h ev-title">💡 {t("evCardTitle")}</h3>
-      <div className="ev-figs" aria-hidden>
-        <svg viewBox="0 0 120 100" className="ev-fig"><g {...g}><line x1="16" y1="12" x2="16" y2="88" /><line x1="16" y1="12" x2="50" y2="12" /><line x1="16" y1="50" x2="37" y2="50" /><line x1="16" y1="88" x2="50" y2="88" /><line x1="68" y1="12" x2="88" y2="88" /><line x1="108" y1="12" x2="88" y2="88" /></g></svg>
-        <span className="ev-arrow ev-arrow-to">→</span>
-        <svg viewBox="0 0 100 70" className="ev-fig"><g {...g}><line x1="10" y1="60" x2="90" y2="60" /><line x1="10" y1="60" x2="10" y2="14" /><line x1="50" y1="60" x2="50" y2="31.5" /><line x1="90" y1="60" x2="90" y2="14" /></g></svg>
-        <span className="ev-arrow ev-plus">+</span>
-        <svg viewBox="0 0 100 70" className="ev-fig"><g {...g}><line x1="10" y1="60" x2="50" y2="14" /><line x1="90" y1="60" x2="50" y2="14" /></g></svg>
-        <span className="ev-arrow ev-arrow-to">→</span>
-        <svg viewBox="0 0 150 120" className="ev-fig ev-house"><g {...g}><line x1="10" y1="56" x2="75" y2="10" stroke="#c62828" /><line x1="140" y1="56" x2="75" y2="10" stroke="#c62828" /><line x1="10" y1="110" x2="140" y2="110" /><line x1="10" y1="110" x2="10" y2="56" /><line x1="75" y1="110" x2="75" y2="82" /><line x1="140" y1="110" x2="140" y2="56" /></g></svg>
-        <span className="ev-arrow ev-arrow-to">→</span>
-        {/* Bitmiş ev: aynı çizgiler, daha kalın; kırmızı çatı, kahverengi duvar ve temel, ortada kapı (kullanıcının isteği) */}
-        <svg viewBox="0 0 150 120" className="ev-fig ev-house">
-          {/* Minik siyah baca: çatının sağında, alt ucu çatının arkasında */}
-          <rect x="104" y="16" width="11" height="22" fill="#212121" />
-          <g strokeLinecap="round" strokeLinejoin="round" fill="none" strokeWidth="11">
-            <polyline points="10,56 75,10 140,56" stroke="#c62828" />
-            <polyline points="10,56 10,110 140,110 140,56" stroke="#6d4c41" />
-          </g>
-          <rect x="63" y="76" width="24" height="34" rx="2" fill="#8d6e63" stroke="#4e342e" strokeWidth="4" />
-          <circle cx="81" cy="94" r="2.6" fill="#ffd54f" />
-        </svg>
-      </div>
-      <div className="ev-text">
-        <p>{t("evCardText")}</p>
-      </div>
-      {/* Dip not: en altta, soldan sağa tam satır (kullanıcının isteği) */}
-      <p className="ev-note">{t("evCardNote")}</p>
-    </section>
-    {/* Beğen | Yorum | Paylaş (kullanıcının isteği); kartın beğeni ve yorumları ayrı */}
-    <div className="ev-share">
-      <WordNumSocial topic="ev" onShare={() => void share()} shareBusy={busy} shareIcon={<svg viewBox="0 0 100 120" className="ev-share-house" aria-hidden><rect x="0" y="0" width="100" height="120" rx="14" fill="#fbf6e8" /><g {...g}><line x1="16" y1="54" x2="50" y2="16" stroke="#c62828" /><line x1="84" y1="54" x2="50" y2="16" stroke="#c62828" /><line x1="16" y1="104" x2="84" y2="104" /><line x1="16" y1="104" x2="16" y2="54" /><line x1="50" y1="104" x2="50" y2="85" /><line x1="84" y1="104" x2="84" y2="54" /></g></svg>} />
-      {note === "saved" && <p className="muted small" role="status">✅ {t("wordNumCardSaved")}</p>}
-    </div>
-    </>
-  );
-}
-
 /** "Biliyor muydunuz?" kartı (EV kartı gibi): 34 deniz → 3 + 4 = 7 → 7 takla atar, 4 olur → 7 ile 4 yan yana: 74 (taranan deniz sayısı). Denizler tablosunun altında (kullanıcının isteği). */
 function Seven7({ flip = false, className = "" }: { flip?: boolean; className?: string }) {
   // Üst çizgi, çapraz ve ortadaki kısa çizgi; ters çevrilince (180°) el yazısı 4 olur
@@ -359,202 +298,6 @@ function Sea74Card() {
       </div>
       <p className="ev-note">{t("sea74Note")}</p>
     </section>
-    </>
-  );
-}
-
-/** "Biliyor muydunuz?" kartı: SU — S su yatağı (dere, kuş bakışı yılan gibi), U bardak; karlı dağlardan eriyen suyla inen dere. */
-/** ET kartı: E sağa takla atınca üç ayaklı masa, üstünde sığır butu; T iki tarafı balta (öğretmenin fikri, özgün SVG). */
-function EtCard() {
-  const g = { stroke: "#222", strokeWidth: 6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
-  const ref = useRef<HTMLElement>(null);
-  const [note, setNote] = useState<"" | "shared" | "saved">("");
-  const [busy, setBusy] = useState(false);
-  const share = async () => {
-    if (!ref.current || busy) return;
-    setBusy(true);
-    try {
-      const { toCanvas } = await import("html-to-image");
-      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true });
-      const text = [`🥩 ${t("etCardTitle")}`, t("etCardText"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
-      const r = await shareCanvas(framedCanvas(canvas), "et-karti.png", text, t("wordNumShare"));
-      if (r !== "cancel") setNote(r);
-    } catch { /* resim çizilemedi */ }
-    setBusy(false);
-  };
-  // İki tarafı balta: ortada sap, üstte iki yana açılan ağızlar
-  const axe = (x: number, y: number, s: number) => (
-    <g transform={`translate(${x} ${y}) scale(${s})`}>
-      <path d="M0 -5 L0 58" stroke="#6d4c41" strokeWidth="6" strokeLinecap="round" />
-      {/* Ağızlar T'nin üst çizgisi gibi yatay ve düz; yalnızca kesen uçları biraz geniş */}
-      <path d="M-3 -3 L-17 -3 L-21 -6 L-21 9 L-17 6 L-3 6 Z" fill="#b0bec5" stroke="#455a64" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M3 -3 L17 -3 L21 -6 L21 9 L17 6 L3 6 Z" fill="#b0bec5" stroke="#455a64" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M-4 -5 L4 -5 L4 8 L-4 8 Z" fill="#455a64" />
-    </g>
-  );
-  return (
-    <>
-    <section ref={ref} className="ev-card oto-card et-card" aria-label={t("etCardTitle")}>
-      <h3 className="wordnum-h ev-title">🥩 {t("etCardTitle")}</h3>
-      <div className="ev-figs oto-figs" aria-hidden>
-        {/* 1) E T */}
-        <svg viewBox="0 0 110 80" className="ev-fig"><g {...g}><path d="M44 12 L14 12 L14 68 L44 68 M14 40 L38 40" /><path d="M62 12 L98 12 M80 12 L80 68" /></g></svg>
-        <span className="ev-arrow">→</span>
-        {/* 2) E sağa takla atar: sırtı üstte, kolları aşağıda; masa */}
-        <svg viewBox="0 0 90 80" className="ev-fig"><g {...g}><path d="M12 22 L78 22 M12 22 L12 66 M45 22 L45 66 M78 22 L78 66" /></g></svg>
-        <span className="ev-arrow">+</span>
-        {/* 3) T iki tarafı balta olur */}
-        <svg viewBox="0 0 60 80" className="ev-fig">{axe(30, 18, 0.95)}</svg>
-        <span className="ev-arrow">→</span>
-        {/* 4) Üç ayaklı masa, üstünde sığır butu; yanında balta */}
-        <svg viewBox="0 0 200 140" className="ev-fig et-big">
-          <rect x="0" y="0" width="200" height="140" fill="#fff8e1" />
-          {/* Masadaki et: 🥩 (kullanıcının seçtiği emoji); tablanın arkasından başlar, her telefonda masaya yaslanır */}
-          <text x="89" y="82" textAnchor="middle" dominantBaseline="text-after-edge" fontSize="38" transform="rotate(24 89 74)">🥩</text>
-          {/* Masa: üst tabla ve üç ayak (E'nin iki kenarı ve orta kolu), ayaklar aynı hizada */}
-          <path d="M30 80 L30 128 M89 80 L89 128 M148 80 L148 128" stroke="#5d4037" strokeWidth="7" strokeLinecap="round" />
-          <rect x="20" y="72" width="138" height="12" rx="2" fill="#8d6e63" stroke="#4e342e" strokeWidth="3" />
-          {/* Balta üstten ete inmek üzere: ağzı etin üstünde, sapı yukarıda; yanında hareket çizgileri */}
-          <g transform="translate(92 18) rotate(258)">{axe(0, 0, 0.72)}</g>
-          <path d="M74 6 Q64 16 68 30 M64 2 Q52 16 58 32" stroke="#90a4ae" strokeWidth="3" fill="none" strokeLinecap="round" strokeDasharray="5 4" />
-        </svg>
-      </div>
-      <div className="ev-text">
-        <p>{t("etCardText")}</p>
-      </div>
-    </section>
-    <div className="ev-share">
-      <WordNumSocial topic="et" onShare={() => void share()} shareBusy={busy} shareIcon={<span aria-hidden>🥩</span>} />
-      {note === "saved" && <p className="muted small" role="status">✅ {t("wordNumCardSaved")}</p>}
-    </div>
-    </>
-  );
-}
-
-function SuCard() {
-  const g = { stroke: "#222", strokeWidth: 6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
-  const river = "M146 58 C126 68 126 80 146 88 S166 104 146 112 S126 128 146 140";
-  const ref = useRef<HTMLElement>(null);
-  const [note, setNote] = useState<"" | "shared" | "saved">("");
-  const [busy, setBusy] = useState(false);
-  const share = async () => {
-    if (!ref.current || busy) return;
-    setBusy(true);
-    try {
-      const { toCanvas } = await import("html-to-image");
-      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true });
-      const text = [`💧 ${t("suCardTitle")}`, t("suCardText"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
-      const r = await shareCanvas(framedCanvas(canvas), "su-karti.png", text, t("wordNumShare"));
-      if (r !== "cancel") setNote(r);
-    } catch { /* resim çizilemedi */ }
-    setBusy(false);
-  };
-  return (
-    <>
-    <section ref={ref} className="ev-card oto-card su-card" aria-label={t("suCardTitle")}>
-      <h3 className="wordnum-h ev-title">💧 {t("suCardTitle")}</h3>
-      <div className="ev-figs oto-figs" aria-hidden>
-        {/* 1) S U */}
-        <svg viewBox="0 0 110 80" className="ev-fig"><g {...g}><path d="M42 20 C38 12 14 10 14 24 C14 38 44 38 44 54 C44 70 18 70 12 60" /><path d="M62 14 L62 66 L98 66 L98 14" /></g></svg>
-        <span className="ev-arrow">→</span>
-        {/* 2) S = dere (yılan gibi kıvrılan su yatağı) */}
-        <svg viewBox="0 0 60 80" className="ev-fig"><path d="M40 8 C14 14 14 28 30 36 S46 56 22 72" stroke="#1565c0" strokeWidth="11" fill="none" strokeLinecap="round" /><path d="M40 8 C14 14 14 28 30 36 S46 56 22 72" stroke="#90caf9" strokeWidth="4" fill="none" strokeLinecap="round" /></svg>
-        <span className="ev-arrow">+</span>
-        {/* 3) U = bardak (içinde su) */}
-        <svg viewBox="0 0 60 80" className="ev-fig"><path d="M14 40 L17 70 L43 70 L46 40 Z" fill="#64b5f6" /><g {...g}><path d="M12 10 L17 70 L43 70 L48 10" /></g></svg>
-        <span className="ev-arrow">→</span>
-        {/* 4) Karlı dağlardan eriyen karla inen dere */}
-        <svg viewBox="0 0 200 140" className="ev-fig su-big">
-          <rect x="0" y="0" width="200" height="75" fill="#e3f2fd" />
-          <rect x="0" y="75" width="200" height="65" fill="#c5e1a5" />
-          <polygon points="0,75 45,10 90,75" fill="#8d8d8d" />
-          <polygon points="60,75 110,6 160,75" fill="#757575" />
-          <polygon points="135,75 172,14 209,75" fill="#8d8d8d" />
-          <polygon points="45,10 29.8,32 35,38 40,31 45,39 50,31 55,38 60.2,32" fill="#fff" />
-          <polygon points="110,6 92.6,30 98,37 103,30 108,38 113,30 118,37 122,30 127.4,30" fill="#fff" />
-          <polygon points="172,14 159.9,34 165,40 170,33 175,40 180,33 184.1,34" fill="#fff" />
-          {/* Eriyen kardan inen ince sular */}
-          <path d="M120 34 Q132 46 146 58" stroke="#42a5f5" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-          <path d="M166 40 Q156 50 146 58" stroke="#42a5f5" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-          <path d={river} stroke="#1565c0" strokeWidth="11" fill="none" strokeLinecap="round" />
-          <path d={river} stroke="#90caf9" strokeWidth="4" fill="none" strokeLinecap="round" />
-        </svg>
-      </div>
-      <div className="ev-text">
-        <p>{t("suCardText")}</p>
-      </div>
-    </section>
-    <div className="ev-share">
-      <WordNumSocial topic="su" onShare={() => void share()} shareBusy={busy} shareIcon={<span aria-hidden>💧</span>} />
-      {note === "saved" && <p className="muted small" role="status">✅ {t("wordNumCardSaved")}</p>}
-    </div>
-    </>
-  );
-}
-
-/** "Biliyor muydunuz?" kartı: OTO kelimesi kendi resmini çizer (iki O tekerlek, ortadaki T dingil; öğretmenin çizimi). */
-function OtoCard() {
-  const g = { stroke: "#222", strokeWidth: 7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, fill: "none" };
-  // Paylaş: EV kartındaki gibi kartın ekran görüntüsü (PNG) paylaşılır (kullanıcının isteği)
-  const ref = useRef<HTMLElement>(null);
-  const [note, setNote] = useState<"" | "shared" | "saved">("");
-  const [busy, setBusy] = useState(false);
-  const share = async () => {
-    if (!ref.current || busy) return;
-    setBusy(true);
-    try {
-      const { toCanvas } = await import("html-to-image");
-      const canvas = await toCanvas(ref.current, { pixelRatio: 2, backgroundColor: "#124a2f", cacheBust: true });
-      const text = [`🚗 ${t("otoCardTitle")}`, t("otoCardText"), "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
-      const r = await shareCanvas(framedCanvas(canvas), "oto-karti.png", text, t("wordNumShare"));
-      if (r !== "cancel") setNote(r);
-    } catch { /* resim çizilemedi */ }
-    setBusy(false);
-  };
-  return (
-    <>
-    <section ref={ref} className="ev-card oto-card" aria-label={t("otoCardTitle")}>
-      <h3 className="wordnum-h ev-title">🚗 {t("otoCardTitle")}</h3>
-      <div className="ev-figs oto-figs" aria-hidden>
-        {/* 1) O T O: büyük T (kullanıcının isteği) */}
-        <svg viewBox="0 0 160 70" className="ev-fig"><g {...g}><circle cx="28" cy="38" r="18" /><line x1="62" y1="16" x2="98" y2="16" /><line x1="80" y1="16" x2="80" y2="58" /><circle cx="132" cy="38" r="18" /></g></svg>
-        <span className="ev-arrow">→</span>
-        {/* 2) T takla atar: ters T (⊥) iki O'nun arasında */}
-        <svg viewBox="0 0 160 70" className="ev-fig"><g {...g}><circle cx="28" cy="38" r="18" /><line x1="62" y1="56" x2="98" y2="56" stroke="#c62828" /><line x1="80" y1="14" x2="80" y2="56" stroke="#c62828" /><circle cx="132" cy="38" r="18" /></g></svg>
-        <span className="ev-arrow">→</span>
-        {/* 3) Ters T'nin yatay çizgisi tekerleklerin (O) içine, ortasına kadar girer */}
-        <svg viewBox="0 0 160 110" className="ev-fig oto-big"><g {...g}><circle cx="30" cy="62" r="22" /><circle cx="30" cy="62" r="5" fill="#222" /><circle cx="130" cy="62" r="22" /><circle cx="130" cy="62" r="5" fill="#222" /><line x1="30" y1="62" x2="130" y2="62" stroke="#c62828" /><line x1="80" y1="10" x2="80" y2="62" stroke="#c62828" /></g></svg>
-        <span className="ev-arrow">→</span>
-        {/* 4) At arabası arkadan: iki tekerlek (O), dingil ters duran büyük T (⊥, haç değil; yatay çizgi tekerleklere girer; kullanıcının isteği) */}
-        <svg viewBox="0 0 160 120" className="ev-fig oto-big oto-cart">
-          <line x1="80" y1="8" x2="80" y2="80" stroke="#c62828" strokeWidth="13" strokeLinecap="round" />
-          {/* Dingil tekerleklerin arkasında kalır: kırmızı kahverengi tekerleklerin üstüne gelmez (kullanıcının isteği) */}
-          <line x1="24" y1="80" x2="136" y2="80" stroke="#c62828" strokeWidth="13" strokeLinecap="round" />
-          <rect x="8" y="42" width="18" height="76" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
-          <rect x="134" y="42" width="18" height="76" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
-          <circle cx="17" cy="80" r="4" fill="#c62828" />
-          <circle cx="143" cy="80" r="4" fill="#c62828" />
-        </svg>
-        <span className="ev-arrow">→</span>
-        {/* 5) Tam araba (üstten): iki OTO = 4 tekerlek; önde mavi T, arkada kırmızı ⊥, dikey çizgiler birleşip şase olur (kullanıcının isteği) */}
-        <svg viewBox="0 0 160 184" className="ev-fig oto-big oto-car4">
-          <line x1="24" y1="36" x2="136" y2="36" stroke="#1565c0" strokeWidth="13" strokeLinecap="round" />
-          <line x1="80" y1="36" x2="80" y2="92" stroke="#1565c0" strokeWidth="13" strokeLinecap="round" />
-          <line x1="80" y1="92" x2="80" y2="148" stroke="#c62828" strokeWidth="13" strokeLinecap="round" />
-          <line x1="24" y1="148" x2="136" y2="148" stroke="#c62828" strokeWidth="13" strokeLinecap="round" />
-          <rect x="8" y="8" width="18" height="56" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" /><rect x="134" y="8" width="18" height="56" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" /><rect x="8" y="120" width="18" height="56" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" /><rect x="134" y="120" width="18" height="56" rx="8" fill="#6d4c41" stroke="#222" strokeWidth="4" />
-          <circle cx="17" cy="36" r="4" fill="#1565c0" /><circle cx="143" cy="36" r="4" fill="#1565c0" />
-          <circle cx="17" cy="148" r="4" fill="#c62828" /><circle cx="143" cy="148" r="4" fill="#c62828" />
-        </svg>
-      </div>
-      <div className="ev-text">
-        <p>{t("otoCardText")}</p>
-      </div>
-    </section>
-    <div className="ev-share">
-      <WordNumSocial topic="oto" onShare={() => void share()} shareBusy={busy} shareIcon={<span aria-hidden>🚗</span>} />
-      {note === "saved" && <p className="muted small" role="status">✅ {t("wordNumCardSaved")}</p>}
-    </div>
     </>
   );
 }
@@ -772,14 +515,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       </header>
       {/* Çizgi çalışması: G, P, B, Ü — çizgi sayısal hesabı kartının altında (Harf sayısal hesabıyla yer değişti; kullanıcının isteği) */}
       <StrokeExtras />
-      {/* Harf sayısal hesabı kaldırıldı (kullanıcının isteği, 25.12.2026) */}
-      <EvCard />
-      {/* SU kartı: EV kartının altında (kullanıcının isteği; öğretmenin çizimi) */}
-      <SuCard />
-      {/* OTO kartı: SU kartının altında (kullanıcının isteği, OTO ile SU yer değişti) */}
-      <OtoCard />
-      {/* ET kartı: OTO kartının altında (kullanıcının isteği; öğretmenin fikri) */}
-      <EtCard />
       {/* Uzay ve ışık tablosunun üstünde: özel sayılar kutusu */}
       <section className="wordnum-special"><p className="wordnum-h">{t("wordNumSpecial")}</p></section>
       <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
@@ -942,7 +677,14 @@ export function alphaNumber(word: string) {
 type PowerCard = { id: string; title: string; img: string };
 const POWER_BASE = Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href;
 const POWER_CACHE = "wordokey.powerCards";
-const POWER_FALLBACK: PowerCard[] = [{ id: "uzay", title: "UZAY › UZA-Y › UZA", img: "power/uzay.jpg" }];
+const POWER_FALLBACK: PowerCard[] = [
+  { id: "ucak", title: "UÇAK › UÇ › AK", img: "power/ucak.jpg" },
+  { id: "uzay", title: "UZAY › UZA-Y › UZA", img: "power/uzay.jpg" },
+  { id: "et", title: "ET › masa ve balta", img: "power/et.jpg" },
+  { id: "oto", title: "OTO › tekerlek ve dingil", img: "power/oto.jpg" },
+  { id: "su", title: "SU › dere ve bardak", img: "power/su.jpg" },
+  { id: "ev", title: "EV › zemin, duvar ve çatı", img: "power/ev.jpg" },
+];
 const powerImg = (c: PowerCard) => new URL(c.img, POWER_BASE).href;
 function cachedPower(): PowerCard[] {
   try { const v = JSON.parse(localStorage.getItem(POWER_CACHE) || "null"); if (Array.isArray(v)) return v as PowerCard[]; } catch { /* yok */ }

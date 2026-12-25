@@ -1,4 +1,8 @@
 [
   { "id": "ucak", "title": "UÇAK › UÇ › AK", "img": "power/ucak.jpg" },
-  { "id": "uzay", "title": "UZAY › UZA-Y › UZA", "img": "power/uzay.jpg" }
+  { "id": "uzay", "title": "UZAY › UZA-Y › UZA", "img": "power/uzay.jpg" },
+  { "id": "et", "title": "ET › masa ve balta", "img": "power/et.jpg" },
+  { "id": "oto", "title": "OTO › tekerlek ve dingil", "img": "power/oto.jpg" },
+  { "id": "su", "title": "SU › dere ve bardak", "img": "power/su.jpg" },
+  { "id": "ev", "title": "EV › zemin, duvar ve çatı", "img": "power/ev.jpg" }
 ]
