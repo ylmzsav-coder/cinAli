@@ -293,7 +293,7 @@ const fr: Messages = {
   wordNumFacebook: "Facebook",
   wordNumTwitter: "Twitter",
   wordNumTiktok: "TikTok",
-  wordNumBio: "Autobiographie",
+  wordNumBio: "Biographie",
   wordNumBioSoon: "Bientôt disponible.",
   wordNumSpaceNote: "Remarque : la probabilité que les six mots de l’espace aient la même valeur racine est de 1 sur 59 049 (environ 0,0017 %) ; que les six totalisent exactement 16, d’environ 1 sur 400 000.",
   wordNumWord: "Mot",
