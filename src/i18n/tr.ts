@@ -1280,7 +1280,7 @@ const tr = {
   feedErrContact: "Telefon numarası, sosyal medya hesabı ve e-posta adresi paylaşılamaz.",
   feedErrImage: "Resim açılamadı.",
   feedErrFull: "Cihazda yer kalmadı; eski paylaşımları sil.",
-  feedGameReq: "Oyun isteği at",
+  feedGameReq: "İstek at",
   feedReqSelf: "Bu senin paylaşımın. Oyun isteğini başka oyuncuların paylaşımlarına ve yorumlarına atabilirsin.",
   feedReqOffline: "Oyun istekleri çevrimiçi akış açılınca gönderilebilecek.",
   feedTabAll: "Ana akış",
