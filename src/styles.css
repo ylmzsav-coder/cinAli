@@ -4559,3 +4559,9 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 }
 .stroke-extras-head > .stroke-more-side[open] > summary::before { content: "▲"; }
 .stroke-extras-head > .stroke-more-side[open] > .stroke-table { align-self: stretch; }
+/* Kök sayfası başlığı: tam satır, zemin daha koyu; Geri fotoğrafın solunda (kullanıcının isteği, 25.12.2026) */
+.wordnum-hero-row .wordnum-hero { flex: 1 1 100% !important;
+  background: linear-gradient(180deg, #24693a 0%, #17502a 50%, #0e3a1d 100%) !important; }
+.wordnum-author { position: relative; }
+.wordnum-back-head { margin: 0 0 6px; display: flex; justify-content: flex-start; width: 100%; }
+@media (max-width: 560px) { .wordnum-page .wordnum-back-head { position: absolute; left: 0; top: 0; width: auto; margin: 0; } }

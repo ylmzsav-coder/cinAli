@@ -1,7 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { setPortraitPage } from "../display";
-import { ExitIcon } from "./ExitIcon";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type Seven, type SevenGroup } from "../sevens";
 import { EIGHT_GROUPS, FAMOUS_EIGHTS } from "../eights";
 import { ENERGY_WORDS, SEA16_WORDS, SEA17_WORDS, SEAFULL7_WORDS, SEAFULL8_WORDS, MOUNTAIN7_WORDS, MOUNTAIN8_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
@@ -714,7 +713,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           ve 1 2 3 4 kutusu kaldırıldı — kullanıcının isteği, 25.12.2026) */}
       <div className="wordnum-hero-row">
         <h1 className="wordnum-title feed-hero wordnum-hero"><span className="feed-hero-brand">{t("wordNumTitle").toLocaleUpperCase(uiLang())}</span></h1>
-        <button type="button" className="wordnum-exit exit-square" onClick={onBack} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
       </div>
       {/* Üst bölüm: solda çizgi hesabı, sağda sayfayı hazırlayanın fotoğrafı ve adı */}
       <header className="wordnum-top" ref={topRef}>
@@ -737,6 +735,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           </section>
         </div>
         <figure className="wordnum-author" style={authorTop ? { marginTop: authorTop } : undefined}>
+          {/* Geri: Facebook düğmesinin sol üstünde, ana menüye (kullanıcının isteği, 25.12.2026; sağ üstteki çıkış kaldırıldı) */}
+          <div className="page-head wordnum-back-head"><button type="button" className="link" onClick={onBack}>{t("back")}</button></div>
           <img src={AUTHOR_IMG} alt={t("wordNumAuthor")} width={172} height={117} />
           {/* "Hazırlayan:" beyaz, ad mavi */}
           <figcaption>{(() => {
