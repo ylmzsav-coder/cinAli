@@ -72,7 +72,7 @@ export const SEA16_WORDS = ["KUZEY", "BEYAZ", "DOĞU ÇİN", "FİLİPİN", "TASM
 export const SEA17_WORDS = ["BERİNG", "LAKADİV", "PECHORA", "UMMAN", "TRAKYA", "İKARYA", "NATUNA", "DOĞU SİBİRYA", "SARI"];
 
 /** Denizler, adın tamamıyla ("… Denizi"): kök değeri 7 olanlar. */
-export const SEAFULL7_WORDS = ["İYON DENİZİ", "SULU DENİZİ", "CAVA DENİZİ", "SAVU DENİZİ", "SOMOV DENİZİ", "LİGURYA DENİZİ", "BALEAR DENİZİ", "ALBORAN DENİZİ", "İRLANDA DENİZİ", "WADDEN DENİZİ", "MERCAN DENİZİ", "WANDEL DENİZİ", "BELLİNGSHAUSEN DENİZİ"];
+export const SEAFULL7_WORDS = ["İYON DENİZİ", "SULU DENİZİ", "CAVA DENİZİ", "SAVU DENİZİ", "SOMOV DENİZİ", "LİGURYA DENİZİ", "BALEAR DENİZİ", "ALBORAN DENİZİ", "İRLANDA DENİZİ", "WADDEN DENİZİ", "MERCAN DENİZİ", "KİLİKYA DENİZİ", "BELLİNGSHAUSEN DENİZİ"];
 
 /** Denizler, adın tamamıyla: kök değeri 8 olanlar. */
 export const SEAFULL8_WORDS = ["KARADENİZ", "EGE DENİZİ", "JAPON DENİZİ", "BALİ DENİZİ", "SCOTİA DENİZİ", "DAVİS DENİZİ", "BARENTS DENİZİ", "CELEBES DENİZİ", "KARAYİP DENİZİ", "HALMAHERA DENİZİ"];

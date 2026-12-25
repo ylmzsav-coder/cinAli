@@ -149,31 +149,6 @@ function TableShare({ group, tableRef, name, title, topic }: { group: string; ta
   );
 }
 
-/** "Biliyor muydunuz?" kartı (EV kartı gibi): 34 deniz → 3 + 4 = 7 → 7 takla atar, 4 olur → 7 ile 4 yan yana: 74 (taranan deniz sayısı). Denizler tablosunun altında (kullanıcının isteği). */
-function Seven7({ flip = false, className = "" }: { flip?: boolean; className?: string }) {
-  // Üst çizgi, çapraz ve ortadaki kısa çizgi; ters çevrilince (180°) el yazısı 4 olur
-  return (
-    <svg viewBox="0 0 60 80" className={`sea74-svg ${flip ? "sea74-four-svg" : "sea74-seven-svg"} ${className}`} aria-hidden>
-      <g transform={flip ? "rotate(180 30 40)" : undefined} fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor">
-        <path d="M10 11 L50 11 L18 71" />
-        <line x1="22" y1="37" x2="45" y2="46" />
-      </g>
-    </svg>
-  );
-}
-
-/** Ortası çizgili el yazısı 4 (öğretmenin çizimi): sol çizgi, alt yatay ve onu kesen dikey çizgi. */
-function Four4() {
-  return (
-    <svg viewBox="0 0 60 80" className="sea74-svg sea74-four-svg sea74-four4" aria-hidden>
-      <g fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" stroke="currentColor">
-        <path d="M30 8 L12 56 L54 56" />
-        <line x1="38" y1="34" x2="40" y2="74" />
-      </g>
-    </svg>
-  );
-}
-
 /** Dalgalanan Türk bayrağı (özgün SVG; ölçüler bayrak kanunundaki oranlara göre): gönder, al bayrak, ay ve yıldız, kumaş kıvrımı. */
 function TurkFlag() {
   // Yıldızın beş köşesi: merkez (583.3, 400), dış yarıçap 100, bir köşesi aya (sola) bakar
@@ -271,34 +246,6 @@ function Ataturk19Card() {
       </div>
       <p className="ev-note">{t("ata19Note")}</p>
     </section>
-  );
-}
-
-function Sea74Card() {
-  // Paylaş düğmesi kullanıcının isteğiyle kaldırıldı
-  return (
-    <>
-    <section className="ev-card sea74-card" aria-label={t("sea74Title")}>
-      <h3 className="wordnum-h ev-title">🌊 {t("sea74Title")}</h3>
-      <div className="ev-figs sea74-figs" aria-hidden>
-        <span className="sea74-tile">34</span>
-        <span className="ev-arrow">→</span>
-        <span className="sea74-tile sea74-sum">3+4=<Seven7 className="sea74-sum7" /></span>
-        <span className="ev-arrow">→</span>
-        {/* Ortası çizgili 7 (öğretmenin çizimi) takla atar (180° döner) ve 4 olur (kullanıcının isteği) */}
-        <span className="sea74-tile sea74-svgtile"><Seven7 className="sea74-anim" /></span>
-        <span className="ev-arrow">→</span>
-        <span className="sea74-tile sea74-big sea74-svgtile"><Seven7 /><Seven7 flip /><Four4 /></span>
-        {/* En sağda 74: göbek çizgili kırmızı 7 ve mavi 4 (kullanıcının isteği) */}
-        <span className="ev-arrow">=</span>
-        <span className="sea74-tile sea74-big sea74-svgtile sea74-final"><Seven7 /><Four4 /></span>
-      </div>
-      <div className="ev-text">
-        <p>{t("sea74Text")}</p>
-      </div>
-      <p className="ev-note">{t("sea74Note")}</p>
-    </section>
-    </>
   );
 }
 
@@ -572,7 +519,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             </tbody>
           </table>
           {g.note && <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>}
-          {g.cls === "wordnum-sea-table" && <Sea74Card />}
           {/* "Atatürk ve 19" ve "19'un sırları" kartları şimdilik sayfadan kaldırıldı (kullanıcının isteği, 22.12.2026;
               "ileride bakarız"): bileşenler (Ataturk19Card, Secrets19Card) ve çevirileri duruyor, geri koymak için bu iki satır yeter. */}
           {SHOW_19_CARDS && g.cls === "wordnum-mountain-table" && <Ataturk19Card />}
