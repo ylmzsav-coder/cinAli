@@ -872,9 +872,8 @@ for (const tb of TABLES) {
       check("Kök Değeri: Facebook'un altında 'TWITTER' düğmesi, x.com/_yilmazsavas adresine gider", (await tw.count()) === 1 && /TWITTER/.test(await tw.innerText()) && (await tw.getAttribute("href")) === "https://x.com/_yilmazsavas" && (await tw.getAttribute("target")) === "_blank");
       const tt = h.locator(".wordnum-author .wordnum-tt-btn");
       check("Kök Değeri: Twitter'ın altında 'TIKTOK' düğmesi, tiktok.com/@_ylmzsav adresine gider", (await tt.count()) === 1 && /TIKTOK/.test(await tt.innerText()) && (await tt.getAttribute("href")) === "https://www.tiktok.com/@_ylmzsav");
-      const orows = await h.locator(".wordnum-ocean-table tbody tr").allInnerTexts();
       const lastTable = await h.locator(".wordnum-page table").last().getAttribute("class");
-      check("Kök Değeri: Okyanuslar tek tabloda (en altta Dağlar): PASİFİK, ARKTİK 16 → 7; GÜNEY, OKYANUS 17 → 8", /wordnum-mountain-table/.test(lastTable || "") && orows.length === 6 && /^PASİFİK/.test(orows[1]) && /^ARKTİK/.test(orows[2]) && /^GÜNEY/.test(orows[4]) && /^OKYANUS/.test(orows[5]) && /17\s+8 ✅/.test(orows[5]), `${orows.length} satır`);
+      check("Kök Değeri: Okyanuslar tablosu ve Harf sayısal hesabı kaldırıldı; en altta Dağlar", (await h.locator(".wordnum-ocean-table").count()) === 0 && !/Harf sayısal hesabı/.test(await h.locator(".wordnum-page").innerText()) && /wordnum-mountain-table/.test(lastTable || ""));
       // Klavye açılınca yazı kutusu ekranın üstüne kayar (klavyenin altında kalmaz)
       await h.evaluate(() => window.scrollTo(0, 0)); await W(h, 200);
       await h.locator(".wordnum-input").tap(); await W(h, 1000);
@@ -891,7 +890,7 @@ for (const tb of TABLES) {
       const note = await h.locator(".wordnum-energy-note").innerText();
       // Sıralama: uzay+ışık, enerji, okyanuslar
       const heads = await h.locator(".wordnum-page > .wordnum-h, .wordnum-page > div > .wordnum-h").allInnerTexts();
-      check("Kök Değeri: balık, kanatlı, kara, ülke ve mahalle listeleri kaldırıldı; enerjinin altında Denizler, Okyanuslar, en sonda Dağlar", !(await h.locator(".wordnum-fish, .wordnum-bird16, .wordnum-bird17, .wordnum-land16, .wordnum-land17, .wordnum-country7, .wordnum-country8").count()) && heads.findIndex((x) => /Denizler/.test(x)) === heads.findIndex((x) => /Enerji/.test(x)) + 1 && heads.findIndex((x) => /Okyanus/.test(x)) === heads.findIndex((x) => /Enerji/.test(x)) + 2 && /Dağlar/.test(heads[heads.length - 1]), heads.join(" | "));
+      check("Kök Değeri: balık, kanatlı, kara, ülke ve mahalle listeleri kaldırıldı; enerjinin altında Denizler, en sonda Dağlar (Okyanuslar kaldırıldı)", !(await h.locator(".wordnum-fish, .wordnum-bird16, .wordnum-bird17, .wordnum-land16, .wordnum-land17, .wordnum-country7, .wordnum-country8").count()) && heads.findIndex((x) => /Denizler/.test(x)) === heads.findIndex((x) => /Enerji/.test(x)) + 1 && !heads.some((x) => /Okyanus/.test(x)) && /Dağlar/.test(heads[heads.length - 1]), heads.join(" | "));
       const spaceNote = await h.locator(".wordnum-table tbody tr").evaluateAll((trs) => trs.map((tr) => tr.className || tr.cells[0].innerText.trim()));
       check("Kelimelerin Kök Değeri: uzay notu (59.049'da 1) uzay altılısının hemen altında, ışık 12'lisinden önce", /59\.049'da 1/.test(await h.locator(".wordnum-space-note").innerText()) && spaceNote.indexOf("wordnum-note-row") === 7 && spaceNote[6] === "KAİNAT" && spaceNote[8] === "wordnum-space-extra" && spaceNote[9] === "wordnum-share-row" && /light/.test(spaceNote[10]), spaceNote.slice(5, 11).join(" | "));
       check("Kelimelerin Kök Değeri: enerji üçlüsü (ŞİMŞEK, YILDIRIM, ENERJİ) hepsi 17 → 8, altında 81'de 1 notu", energy.length === 3 && /ŞİMŞEK/.test(energy[0]) && /YILDIRIM/.test(energy[1]) && /ENERJİ/.test(energy[2]) && energy.every((r) => /17\s+8 ✅/.test(r)) && /81'de 1/.test(note), energy.join(" | ") + " | " + note);

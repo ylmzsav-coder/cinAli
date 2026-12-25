@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { formatNumber, t, uiLang, type StringKey } from "../i18n";
 import { FAMOUS_SEVENS, SEVEN_GROUPS, type Seven, type SevenGroup } from "../sevens";
 import { EIGHT_GROUPS, FAMOUS_EIGHTS } from "../eights";
-import { ENERGY_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, SEA16_WORDS, SEA17_WORDS, SEAFULL7_WORDS, SEAFULL8_WORDS, MOUNTAIN7_WORDS, MOUNTAIN8_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
+import { ENERGY_WORDS, SEA16_WORDS, SEA17_WORDS, SEAFULL7_WORDS, SEAFULL8_WORDS, MOUNTAIN7_WORDS, MOUNTAIN8_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo, StrokeExtras } from "./StrokeDemo";
 import { WordNumSocial } from "./WordNumSocial";
 import { framedCanvas, shareCanvas, shareCard, type CardData } from "./shareCard";
@@ -635,9 +635,7 @@ const EXTRA_GROUPS = [
     // Yalın adlar ve "… Denizi" adları tek listede: yediler ve sekizler (kullanıcının isteği)
     // Toplama göre küçükten büyüğe (8, 17, 26, 35…): aynı toplamlar alt alta (kullanıcının isteği)
     parts: [{ icon: "7️⃣", label: "wordNumSea16", words: byTotal([...SEA16_WORDS, ...SEAFULL7_WORDS]) }, { icon: "8️⃣", label: "wordNumSea17", words: byTotal([...SEA17_WORDS, ...SEAFULL8_WORDS]) }] },
-  // Okyanuslar: iki 16'lı (kök 7), iki 17'li (kök 8); sayı az olduğu için tek tabloda, grupların en altında
-  { cls: "wordnum-ocean-table", noteCls: "", icon: "🌊", title: "wordNumOceanTitle", words: [...OCEAN16_WORDS, ...OCEAN17_WORDS], note: "",
-    parts: [{ icon: "7️⃣", label: "wordNumOcean16", words: OCEAN16_WORDS }, { icon: "8️⃣", label: "wordNumOcean17", words: OCEAN17_WORDS }] },
+  // Okyanuslar tablosu kaldırıldı (kullanıcının isteği, 25.12.2026)
   // Dağlar: grupların en sonunda (kullanıcının isteği: sayfanın en altına)
   { cls: "wordnum-mountain-table", noteCls: "", icon: "⛰️", title: "wordNumMountainTitle", words: [...MOUNTAIN7_WORDS, ...MOUNTAIN8_WORDS], note: "wordNumMountainNote",
     parts: [{ icon: "7️⃣", label: "wordNumMountain7", words: MOUNTAIN7_WORDS }, { icon: "8️⃣", label: "wordNumMountain8", words: MOUNTAIN8_WORDS }] },
@@ -759,8 +757,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       </header>
       {/* Çizgi çalışması: G, P, B, Ü — çizgi sayısal hesabı kartının altında (Harf sayısal hesabıyla yer değişti; kullanıcının isteği) */}
       <StrokeExtras />
-      {/* Harf sayısal hesabı: çizgi çalışmasının altında */}
-      <AlphaCalc />
+      {/* Harf sayısal hesabı kaldırıldı (kullanıcının isteği, 25.12.2026) */}
       <EvCard />
       {/* SU kartı: EV kartının altında (kullanıcının isteği; öğretmenin çizimi) */}
       <SuCard />
@@ -908,30 +905,3 @@ export function alphaNumber(word: string) {
   return { letters, nums, digits, total, root: digitalRoot(total) };
 }
 
-/** Harf sayısal hesabı: kader sayısı kutusunun altında, harf sırasıyla hesap motoru. */
-function AlphaCalc() {
-  const [word, setWord] = useState("");
-  const r = alphaNumber(word);
-  return (
-    <section className="wordnum-alpha">
-      <h3 className="wordnum-h">🔢 {t("wordNumAlphaTitle")}</h3>
-      <input className="wordnum-alpha-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
-        enterKeyHint="done" placeholder={t("wordNumAlphaPh")} aria-label={t("wordNumAlphaTitle")}
-        onChange={(e) => setWord(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />
-      {r.letters.length > 0 && (
-        <div className="wordnum-result" aria-live="polite">
-          <div className="wordnum-letters">
-            {r.letters.map((l, i) => <span key={i} className="wordnum-tile"><b>{l}</b><small>{r.nums[i]}</small></span>)}
-          </div>
-          <p className="wordnum-sum">
-            {r.digits.join(" + ")} = <b>{r.total}</b><RootSteps n={r.total} />
-          </p>
-          <RootCounter total={r.total} root={r.root} />
-          <ResultShare text={resultShareText(t("wordNumAlphaTitle"), r.letters.join(""), r.letters.map((l, i) => `${l} ${r.nums[i]}`).join(" · ") + " → " + r.digits.join(" + "), r.total, r.root)}
-            card={{ title: `🔢 ${t("wordNumAlphaTitle")}`, letters: r.letters, subs: r.nums, line: `${r.digits.join(" + ")} = ${r.total}${stepsText(r.total)}`, total: r.total, root: r.root }} />
-        </div>
-      )}
-      <p className="muted small wordnum-note">{t("wordNumAlphaNote")}</p>
-    </section>
-  );
-}
