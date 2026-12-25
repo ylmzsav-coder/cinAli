@@ -503,6 +503,8 @@ export const feedComment = onCall(async (req) => {
   if (!text) fail("badRequest", {}, "invalid-argument");
   if ([...text].length > FEED_COMMENT_MAX) fail("textTooLong", { n: FEED_COMMENT_MAX }, "invalid-argument");
   const user = await userOf(uid);
+  // 18 yaşından küçükler paylaşır ve beğenir, yorum yazamaz (kullanıcının kararı, 25.12.2026)
+  if (user.adult === false) fail("commentAdultOnly", {}, "permission-denied");
   const ip = req.rawRequest?.ip ?? null;
   await checkText(uid, user, text, str(req.data?.uiLang, 5), ip, "feed");
   const ref = postRef(str(req.data?.id));

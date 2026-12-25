@@ -63,6 +63,8 @@ Bu dosya her yeni oturumun başında okunur.
   `isVoiceType`, `firestore.rules`); Çayhane'de serbest sohbet yok.
 - **Fifty Cent sesli sohbet (Aralık 2026):** Fifty Cent masaları ve özel odaları yazılı + sesli sohbetli
   (`isVoiceType` ve `firestore.rules` listesi aynı tutulur). Sesli sohbet simgesi her yerde 🎤 emojisi (`src/ui/MicIcon.tsx`).
+- **Yaş kuralları (kullanıcının kararı, 25.12.2026):** 15 yaş altı oyuna giremez; 18 yaş altı sohbete katılamaz ve akışta
+  yorum yazamaz, ama paylaşır ve beğenir (`src/age.ts`, `Feed.tsx`, sunucuda `feedComment` → `commentAdultOnly`).
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
 
 ## Firebase kurulunca yapılacaklar ve diğer hatırlatmalar (hatırlatma listesi)

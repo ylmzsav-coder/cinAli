@@ -22,6 +22,7 @@ import { AsyncGamesModal } from "./AsyncGames";
 import { declineInvite, friendsStatus, type TableInvite } from "../online/social";
 import { CLOUD, currentUser } from "../online/cloud";
 import { setPortraitPage } from "../display";
+import { isAdult } from "../age";
 import { VideoTrim } from "./VideoTrim";
 import { Chips } from "./Chips";
 import { BrandLogo } from "./BrandLogo";
@@ -532,7 +533,9 @@ function PostCard({ p: initial, ctx, isNew = false }: { p: FeedPost; ctx: Ctx; i
               </div>
             );
           })}
-          {open && (
+          {/* 18 yaşından küçükler yorum yazamaz; paylaşır ve beğenir (kullanıcının kararı, 25.12.2026) */}
+          {open && !isAdult() && <p className="feed-note-inline feed-c-adult">🔞 {t("feedCommentAdultOnly")}</p>}
+          {open && isAdult() && (
             <form className="feed-c-form" onSubmit={(e) => { e.preventDefault(); void send(); }}>
               <input value={text} maxLength={MAX_COMMENT_TEXT} placeholder={t(p.kind === "duel" ? "feedPhDuelReply" : "feedPhComment")} aria-label={t("feedComment")}
                 onChange={(e) => { setText(e.target.value); setErr(null); }} />

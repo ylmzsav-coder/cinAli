@@ -542,6 +542,13 @@ for (const tb of TABLES) {
     const blocked = await p.locator(".feed-compose .feed-err").count();
     await p.locator(".feed-post .feed-actions button").nth(1).tap(); await p.locator(".feed-c-form input").fill("Ben varım"); await p.locator(".feed-c-form button").tap(); await W(p, 200);
     check("Akış: paylaşım ve yorum görünür, küfürlü yazı paylaşılmaz", (await p.locator(".feed-post").count()) === 1 && blocked === 1 && (await p.locator(".feed-c").count()) === 1);
+    // 18 yaş altı: yorum alanı yerine bilgi notu; beğeni düğmesi duruyor (kullanıcının kararı, 25.12.2026)
+    await p.evaluate(() => localStorage.setItem("wordokey.birthYear", String(new Date().getFullYear() - 16)));
+    await p.locator(".feed-post .feed-actions button").nth(1).tap(); await W(p, 100); await p.locator(".feed-post .feed-actions button").nth(1).tap(); await W(p, 150);
+    check("Akış: 18 yaş altı yorum yazamaz (bilgi notu), beğenebilir", (await p.locator(".feed-c-form").count()) === 0 && (await p.locator(".feed-c-adult").count()) === 1 && (await p.locator(".feed-post .feed-actions button").first().isEnabled()));
+    await p.evaluate(() => localStorage.setItem("wordokey.birthYear", "1980"));
+    await p.locator(".feed-post .feed-actions button").nth(1).tap(); await W(p, 100); await p.locator(".feed-post .feed-actions button").nth(1).tap(); await W(p, 150);
+    check("Akış: 18 yaş ve üstü yine yorum yazabilir", (await p.locator(".feed-c-form").count()) === 1);
     // +18 yazı paylaşılmaz; "Kart paylaş" (eski Özel düğmesinin yerinde) başarı tablosunun resmini paylaşır
     check("paylaşım kutusunda Yazıyor ve Kart paylaş düğmeleri yok (kullanıcının isteği)", (await p.locator(".feed-compose .feed-kinds, .feed-compose .feed-card-btn, .feed-compose button[role=tab]").count()) === 0);
     await p.locator(".feed-compose textarea").fill("+18 sohbet isteyen yazsın"); await p.locator(".feed-compose .feed-share-btn").tap(); await W(p, 200);
