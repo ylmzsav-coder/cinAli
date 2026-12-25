@@ -4508,3 +4508,9 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* Akış başlığı paylaşımlar çoğalınca ezilmesin (overflow: hidden ile küçülüyordu) */
 .feed-hero { flex-shrink: 0 !important; overflow: visible !important; }
 .feed-scroll { grid-auto-rows: max-content; }
+/* Akış üst çubuğu: Ana akış düğmesi her zaman sarı (Profilim sayfasında da; kullanıcının isteği, 25.12.2026) */
+.feed-top .feed-tabs button {
+  background: linear-gradient(#ffd54f, #f5b800) !important; color: #3e2410 !important;
+  border: 2px solid rgba(0, 0, 0, 0.55) !important;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.45), inset 0 0.9em 0.55em -0.35em rgba(255, 255, 255, 0.3), inset 0 -4px 0 rgba(0, 0, 0, 0.22), 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+}
