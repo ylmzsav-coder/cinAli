@@ -829,6 +829,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           {SHOW_19_CARDS && g.cls === "wordnum-mountain-table" && <Secrets19Card />}
         </div>
       ))}
+      {/* Beğen | Yorum: Ünlü 7'lilerin üstünde, bu bölümün en üst sırasında (kullanıcının isteği, 25.12.2026) */}
+      <WordNumSocial />
       {/* Ünlü 7'liler: sayfanın altında, kök 7 ve kök 8 düğmelerinin en üstünde (kullanıcının isteği) */}
       <button type="button" className="big wordnum-famous-btn" aria-expanded={famousOpen} onClick={() => setFamousOpen((o) => !o)}>
         {famousOpen ? `✖ ${t("wordNumHide")}` : `⭐ ${t("famousSevens")}`}
@@ -847,8 +849,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       </button>
       {allOpen && <AllRootList root={7} specials={SPECIAL7} extra={EXTRA7} onCard={setCard} />}
       {all8Open && <AllRootList root={8} specials={SPECIAL8} extra={EXTRA8} onCard={setCard} />}
-      {/* Beğen | Yorum: kök 7 ve kök 8 düğmelerinin altında (kullanıcının isteği) */}
-      <WordNumSocial />
       {/* Kuruluş tarihi: sayfanın en altında */}
       {typeof __ROOT_COUNTS__ !== "undefined" && __ROOT_COUNTS__.all ? (
         <p className="wordnum-dict-total">📖 {t("wordNumDictTotal", { n: formatNumber(__ROOT_COUNTS__.all) })}</p>
