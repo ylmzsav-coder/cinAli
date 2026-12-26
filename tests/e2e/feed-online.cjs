@@ -34,20 +34,20 @@ async function player(browser, name, photo) {
   await A.locator(".leader-feed-mine").tap();
   await A.locator(".feed-compose textarea").fill("Benimle 10.000'lik düello isteyen yorum yazsın!");
   await A.locator(".feed-compose .feed-share-btn").tap();
-  check("A: paylaşım sunucuya gitti ve akışta", await until(async () => (await A.locator(".feed-post").count()) === 1));
+  check("A: paylaşım sunucuya gitti ve akışta", await until(async () => (await A.locator(".feed-post:not(.feed-power)").count()) === 1));
   await A.locator(".feed-compose textarea").fill("ikinci");
   await A.locator(".feed-compose .feed-share-btn").tap();
   check("A: 60 sn dolmadan ikinci paylaşım: sunucu uyarısı", await until(async () => /hızlı/i.test(await A.locator(".feed-compose .feed-err").innerText())));
   await B.locator(".leader-feed-all").tap();
-  check("B: A'nın paylaşımını genel akışta görür", await until(async () => (await B.locator(".feed-post .feed-author-name").first().innerText()) === "Ayse"));
-  check("B: Ayşe'nin profil fotoğrafını akışta görür", await until(async () => /base64/.test(await B.locator(".feed-post .avatar").first().getAttribute("style") || "")));
-  check("B: başkasının paylaşımında şikâyet var, silme yok", (await B.locator(".feed-post .feed-report").count()) === 1 && (await B.locator(".feed-post .feed-del:not(.feed-report)").count()) === 0);
-  await B.locator(".feed-post .feed-actions button").nth(0).tap();
-  await B.locator(".feed-post .feed-actions button").nth(1).tap();
+  check("B: A'nın paylaşımını genel akışta görür", await until(async () => (await B.locator(".feed-post:not(.feed-power) .feed-author-name").first().innerText()) === "Ayse"));
+  check("B: Ayşe'nin profil fotoğrafını akışta görür", await until(async () => /base64/.test(await B.locator(".feed-post:not(.feed-power) .avatar").first().getAttribute("style") || "")));
+  check("B: başkasının paylaşımında şikâyet var, silme yok", (await B.locator(".feed-post:not(.feed-power) .feed-report").count()) === 1 && (await B.locator(".feed-post:not(.feed-power) .feed-del:not(.feed-report)").count()) === 0);
+  await B.locator(".feed-post:not(.feed-power) .feed-actions button").nth(0).tap();
+  await B.locator(".feed-post:not(.feed-power) .feed-actions button").nth(1).tap();
   await B.locator(".feed-c-form input").fill("Ben varım!"); await B.locator(".feed-c-form button").tap();
   check("B: yorum görünür", await until(async () => (await B.locator(".feed-c").count()) === 1));
-  await B.locator(".feed-post .feed-author-name").first().tap();
-  check("B: A'nın sayfası açılır, paylaşımı orada", await until(async () => (await B.locator(".feed-me-name").innerText()) === "Ayse" && (await B.locator(".feed-post").count()) === 1));
+  await B.locator(".feed-post:not(.feed-power) .feed-author-name").first().tap();
+  check("B: A'nın sayfası açılır, paylaşımı orada", await until(async () => (await B.locator(".feed-me-name").innerText()) === "Ayse" && (await B.locator(".feed-post:not(.feed-power)").count()) === 1));
   check("B: A'nın sayfasında 0 Takipçiler 0 Takip", await until(async () => /^0\s*Takipçiler\s*0\s*Takip$/.test((await B.locator(".feed-followers").innerText()).trim())));
   // Ayşe'yi 1.250 kişi listesine eklemiş, Ayşe 2 kişiyi eklemiş gibi kayıt yazılır (binlik ayracı da denenir)
   {
@@ -63,7 +63,7 @@ async function player(browser, name, photo) {
     for (let i = 0; i < writes.length; i += 400) await fetch(`${DB}:commit`, { method: "POST", headers: H, body: JSON.stringify({ writes: writes.slice(i, i + 400) }) });
   }
   await B.locator(".feed-back").tap();
-  await B.locator(".feed-post .feed-author-name").first().tap();
+  await B.locator(".feed-post:not(.feed-power) .feed-author-name").first().tap();
   check("B: kayıtlardan sonra 1.250 Takipçiler 2 Takip", await until(async () => /^1\.250\s*Takipçiler\s*2\s*Takip$/.test((await B.locator(".feed-followers").innerText()).trim())));
   await B.locator(".feed-follow-followers").tap();
   check("B: Takipçiler'e basınca liste açılır", await until(async () => (await B.locator(".feed-follow-row").count()) === 3));
@@ -72,7 +72,7 @@ async function player(browser, name, photo) {
   await B.locator(".feed-follow-row").first().tap();
   check("B: listeden oyuncuya basınca onun sayfası açılır", await until(async () => (await B.locator(".feed-me-name").innerText()) === "Elif" && (await B.locator(".feed-follow-modal").count()) === 0));
   await B.locator(".feed-back").tap();
-  await B.locator(".feed-post .feed-author-name").first().tap();
+  await B.locator(".feed-post:not(.feed-power) .feed-author-name").first().tap();
   await until(async () => (await B.locator(".feed-me-name").innerText()) === "Ayse");
   await B.locator(".feed-follow-following").tap();
   check("B: Takip listesi açılır (kaydı olmayanlar gösterilmez)", await until(async () => (await B.locator(".feed-follow-modal .feed-empty").count()) === 1));
@@ -95,7 +95,7 @@ async function player(browser, name, photo) {
   await B.locator(".feed-note button.primary").tap();
   await B.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/feed-follow.png` : "/dev/null" }).catch(() => {});
   await B.locator(".feed-back").tap();
-  await B.locator(".feed-post .feed-author-name").first().tap();
+  await B.locator(".feed-post:not(.feed-power) .feed-author-name").first().tap();
   check("B: sayfa yeniden açılınca da Takip ediliyor (sunucudan)", await until(async () => /Takip ediliyor/.test(await B.locator(".feed-follow-toggle").innerText())));
   // A: Akış kapanınca ana menüde "Bora seni takip etmeye başladı" penceresi; "Akışına bak" Bora'nın sayfasını açar
   await A.locator(".feed-close").tap();
@@ -108,12 +108,12 @@ async function player(browser, name, photo) {
   await A.locator(".leader-feed-mine").tap();
   // A tarafında yenile: beğeni ve yorum görünür, yorumcuya istek düğmesi
   await A.locator(".feed-close").tap(); await A.locator(".leader-feed-all").tap();
-  check("A: beğeni 1 ve Bora'nın yorumu görünür", await until(async () => /· 1/.test(await A.locator(".feed-post .feed-actions button").nth(0).innerText()) && (await A.locator(".feed-c").count()) === 1));
+  check("A: beğeni 1 ve Bora'nın yorumu görünür", await until(async () => /· 1/.test(await A.locator(".feed-post:not(.feed-power) .feed-actions button").nth(0).innerText()) && (await A.locator(".feed-c").count()) === 1));
   await A.locator(".feed-c .feed-c-req").tap();
   check("A: yorumcuya oyun isteği penceresi", await until(async () => (await A.locator(".game-req-modal").count()) === 1));
   await A.locator(".game-req-modal .link").tap();
   await A.locator(".feed-close").tap(); await A.locator(".leader-feed-mine").tap();
-  check("A: Paylaşımlarım sekmesinde kendi paylaşımı", await until(async () => (await A.locator(".feed-me").count()) === 1 && (await A.locator(".feed-post").count()) === 1));
+  check("A: Paylaşımlarım sekmesinde kendi paylaşımı", await until(async () => (await A.locator(".feed-me").count()) === 1 && (await A.locator(".feed-post:not(.feed-power)").count()) === 1));
   check("A: kendi kartında da 1.251 Takipçiler 2 Takip", await until(async () => /^1\.251\s*Takipçiler\s*2\s*Takip$/.test((await A.locator(".feed-followers").innerText()).trim())));
   await A.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/feed-mine.png` : "/dev/null" }).catch(() => {});
   // Profiline bakanlar kaldırıldı (kullanıcının isteği, Aralık 2026): kartta düğme yok
