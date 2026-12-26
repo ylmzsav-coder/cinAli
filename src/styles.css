@@ -4671,3 +4671,5 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordnum-page .modal-bg { z-index: 60; }
 /* Biyografinin son paragrafı: oyunculara dilek, vurgulu (kullanıcının isteği, 26.12.2026) */
 .wordnum-bio p:last-of-type { color: #ffa726; font-weight: 800; text-align: center; margin-top: 12px; }
+.wordnum-space-h { text-align: center; }
+.wordnum-space-all { display: block; text-align: center; }

@@ -469,7 +469,11 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       <StrokeExtras />
       {/* Uzay ve ışık tablosunun üstünde: özel sayılar kutusu */}
       <section className="wordnum-special"><p className="wordnum-h">{t("wordNumSpecial")}</p></section>
-      <h3 className="wordnum-h">🌌💡 {t("wordNumSpace")}</h3>
+      {/* Başlık iki satır: "… 19 kelime," üstte, "HEPSİ 7" altta ortada (kullanıcının isteği, 26.12.2026) */}
+      {(() => {
+        const full = t("wordNumSpace"), i = full.lastIndexOf(", ");
+        return <h3 className="wordnum-h wordnum-space-h">🌌💡 {i < 0 ? full : <>{full.slice(0, i + 1)}<span className="wordnum-space-all">{full.slice(i + 2).toLocaleUpperCase(uiLang())}</span></>}</h3>;
+      })()}
       <table ref={tableRef} className="wordnum-table">
         <thead>
           <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
