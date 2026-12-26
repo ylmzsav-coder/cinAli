@@ -10,7 +10,7 @@ import { errorText, formatNumber, t, uiLocale } from "../i18n";
 import {
   FEED_EVENT, MAX_COMMENT_TEXT, MAX_POST_TEXT, checkText, favoriteLabel, localFeed, myAuthor, shrinkImage,
   type CheckResult, type FeedApi, type FeedAuthor, type FeedPost, type FeedScope, type FollowKind, type PostKind,
-  fullTime, timeLabel,
+  fullDate, fullTime,
 } from "../feed";
 import { cloudFeed, reportPhoto } from "../online/feed";
 import { loadStats, myChipsWon } from "../stats";
@@ -67,15 +67,11 @@ const failText = (e: unknown) => ((e as Error)?.message === "full" ? t("feedErrF
 
 /** Paylaşım zamanı: dakikada bir kendiliğinden güncellenir; dokununca tam tarih ve saat. */
 function TimeAgo({ at }: { at: number }) {
-  const [, tick] = useState(0);
   const [full, setFull] = useState(false);
-  useEffect(() => {
-    const id = window.setInterval(() => tick((n) => n + 1), 60_000);
-    return () => window.clearInterval(id);
-  }, []);
   return (
     <button type="button" className="feed-time" title={fullTime(at)} onClick={() => setFull((f) => !f)}>
-      <time dateTime={new Date(at).toISOString()}>{full ? fullTime(at) : timeLabel(at)}</time>
+      {/* Her zaman tam tarih ("📅 26 Aralık 2026"); dokununca saat de görünür (kullanıcının isteği, 26.12.2026) */}
+      <time dateTime={new Date(at).toISOString()}>📅 {full ? fullTime(at) : fullDate(at)}</time>
     </button>
   );
 }

@@ -52,6 +52,11 @@ export function timeLabel(at: number, now = Date.now(), locale = uiLocale()): st
   return new Date(at).toLocaleDateString(locale, { day: "numeric", month: "long", ...(sameYear ? {} : { year: "numeric" }) });
 }
 
+/** Tam tarih ("26 Aralık 2026"): akışta her paylaşımın yanında. */
+export function fullDate(at: number, locale = uiLocale()): string {
+  return new Date(at).toLocaleDateString(locale, { day: "numeric", month: "long", year: "numeric" });
+}
+
 /** Tam tarih ve saat ("17 Aralık 2026 12:01"): zamana dokununca görünür. */
 export function fullTime(at: number, locale = uiLocale()): string {
   const d = new Date(at);
