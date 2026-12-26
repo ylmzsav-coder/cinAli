@@ -98,6 +98,8 @@ const es: Messages = {
   okNeed101: "Necesitas al menos 101 para abrir",
   okNeedPairs: "Necesitas al menos 5 parejas",
   okKeepOne: "Guarda al menos una ficha para descartar",
+  okCantAttach: "Esta ficha no encaja en ese grupo",
+  okNothingToLay: "No hay fichas para añadir",
   okeyTermsTitle: "Normas del chat de Okey",
   okeyTerms5: "Los chats de voz y escrito de Okey son para mayores de 18; los menores pueden jugar pero no escribir ni hablar.",
   okeyTermsVoice1: "El Okey tiene chat de voz; las conversaciones no se graban, el audio va directamente entre los jugadores que activan su micrófono.",

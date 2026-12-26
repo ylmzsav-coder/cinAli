@@ -4675,3 +4675,5 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordnum-space-all { display: block; text-align: center; }
 /* Kelimelerin Gücü: kartın paylaşım tarihi, başlığın altında */
 .wordpower-date { margin: -4px 0 10px; color: #c8e6c9; font-size: 0.9rem; font-weight: 700; }
+/* 101: taşı masadaki pere sürükleyince per parlar (kullanıcının isteği, 26.12.2026) */
+.ok-meld.drop-over { outline: 3px solid #ffd54f; outline-offset: 2px; border-radius: 8px; background: rgba(255, 213, 79, 0.18); }

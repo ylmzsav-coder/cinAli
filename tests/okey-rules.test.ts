@@ -5,7 +5,7 @@
 import { describe, expect, it } from "vitest";
 import { MATCH_TURN_SECONDS, NUM_OKEY_STAKES } from "../src/economy/config";
 import {
-  attach, canTakeDiscard, discard, drawDeck, drawDiscard, handSum, isWild, layOn, newGame, open, real,
+  attach, canTakeDiscard, discard, drawDeck, drawDiscard, handSum, isWild, layAll, layOn, layOnto, newGame, open, real,
   type Mode, type OState, type Tile,
 } from "../src/okey/engine";
 
@@ -166,5 +166,35 @@ describe("Okey ve 101 Okey: masalar ve süre", () => {
   });
   it("hamle süresi 38 sn (19 × 2)", () => {
     expect(MATCH_TURN_SECONDS).toBe(38);
+  });
+});
+
+describe("101: okey değiştirme ve işleme (kullanıcının isteği, 26.12.2026)", () => {
+  it("masadaki okeyin yerine geçtiği taşı koyan okeyi eline alır; per aynı kalır", () => {
+    const red12 = T(1, 12), keep = T(3, 2);
+    const w = OKEY();
+    const st = table("101", [red12, keep], { melds: [{ tiles: [T(0, 12), T(2, 12), w, T(3, 12)], kind: "set", owner: 1 }] });
+    st.players[0].opened = true;
+    const n = layOnto(st, 0, red12.id);
+    expect(n.players[0].hand.map((x) => x.id).sort()).toEqual([keep.id, w.id].sort());
+    expect(n.melds[0].tiles.map((x) => x.id)).toContain(red12.id);
+    expect(n.melds[0].tiles.some((x) => isWild(x, n.okey))).toBe(false);
+  });
+  it("seride okeyin yerine geçen taş: 7-OKEY-9'a 8 koyunca okey ele gelir; yanlış taş olmaz", () => {
+    const b8 = T(2, 8), b10 = T(1, 10), keep = T(3, 2), w = OKEY();
+    const st = table("101", [b8, b10, keep], { melds: [{ tiles: [T(2, 7), w, T(2, 9)], kind: "run", owner: 1 }] });
+    st.players[0].opened = true;
+    expect(() => layOnto(st, 0, b10.id)).toThrow();
+    const n = layOnto(st, 0, b8.id);
+    expect(n.players[0].hand.some((x) => x.id === w.id)).toBe(true);
+  });
+  it("\"İşle\" düğmesi okeyi de değiştirir; işlenecek bir şey yoksa uyarı verir", () => {
+    const red12 = T(1, 12), keep = T(3, 2), w = OKEY();
+    const st = table("101", [red12, keep], { melds: [{ tiles: [T(0, 12), T(2, 12), w, T(3, 12)], kind: "set", owner: 1 }] });
+    st.players[0].opened = true;
+    expect(layAll(st).players[0].hand.some((x) => x.id === w.id)).toBe(true);
+    const none = table("101", [T(3, 2), T(3, 6)], { melds: [{ tiles: [T(0, 12), T(2, 12), T(3, 12)], kind: "set", owner: 1 }] });
+    none.players[0].opened = true;
+    expect(() => layAll(none)).toThrow("nothingToLay");
   });
 });

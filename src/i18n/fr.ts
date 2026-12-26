@@ -98,6 +98,8 @@ const fr: Messages = {
   okNeed101: "Il faut au moins 101 pour ouvrir",
   okNeedPairs: "Il faut au moins 5 paires",
   okKeepOne: "Garde au moins une tuile à jeter",
+  okCantAttach: "Cette tuile ne va pas sur ce groupe",
+  okNothingToLay: "Aucune tuile à poser",
   okeyTermsTitle: "Règles du chat Okey",
   okeyTerms5: "Les chats vocal et écrit de l'Okey sont réservés aux plus de 18 ans ; les plus jeunes peuvent jouer mais ni écrire ni parler.",
   okeyTermsVoice1: "L'Okey a un chat vocal ; les conversations ne sont pas enregistrées, le son passe directement entre les joueurs qui activent leur micro.",

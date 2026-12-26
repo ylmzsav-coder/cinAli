@@ -11,7 +11,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { dealStyle, useDealAnimation } from "./deal";
 import { BACK_EVENT } from "../backButton";
 import {
-  VERSION, autoTurn, bestMelds, botStep, canTakeDiscard, discard, drawDeck, drawDiscard, isWild, layAll, newGame, open, pairsOf, takeable,
+  VERSION, autoTurn, bestMelds, botStep, canTakeDiscard, discard, drawDeck, drawDiscard, isWild, layAll, layOnto, newGame, open, pairsOf, takeable,
   type Mode, type OState, type Seat, type Tile,
 } from "../okey/engine";
 import { NUM_OKEY_STAKES, MATCH_TURN_SECONDS } from "../economy/config";
@@ -255,7 +255,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
 
   const err = (e: unknown) => {
     const code = (e as Error).message;
-    const map: Record<string, StringKey> = { notFinished: "okNotFinished", mustOpen: "okMustOpen", cantTake: "okCantTake", need101: "okNeed101", needPairs: "okNeedPairs", keepOne: "okKeepOne" };
+    const map: Record<string, StringKey> = { notFinished: "okNotFinished", mustOpen: "okMustOpen", cantTake: "okCantTake", need101: "okNeed101", needPairs: "okNeedPairs", keepOne: "okKeepOne", cantAttach: "okCantAttach", nothingToLay: "okNothingToLay" };
     setMsg(map[code] ? t(map[code]) : code);
   };
   const act = (f: (s: OState) => OState) => { const cur = savedRef.current; if (!cur) return; try { setState(f(cur.state)); setSel(null); } catch (e) { err(e); } };
@@ -299,6 +299,8 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
       if (d.startsWith("slot:")) moveSlot(id, Number(d.slice(5)));
       else if (d === "discard") doDiscard(id);
       else if (d === "finish") doDiscard(id, true);
+      // 101: taşı masadaki pere bırakınca işler ya da okeyi değiştirir (Word Okey'deki gibi; kullanıcının isteği, 26.12.2026)
+      else if (d.startsWith("meld:") && savedRef.current?.state.current === ME) { if (sound) tileSound("drop"); act((s) => layOnto(s, Number(d.slice(5)), id)); }
     };
     const up = (ev: PointerEvent) => end(ev);
     const cancel = () => end(null);
@@ -467,7 +469,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
               {mode === "101" && (
               <div className="ok-melds" aria-label={t("okTableMelds")}>
                 {st.melds.map((m, i) => (
-                  <span key={i} className={`ok-meld owner-${m.owner}`}>{m.tiles.map((x) => <NumTile key={x.id} tile={x} okey={st.okey} small />)}</span>
+                  <span key={i} className={`ok-meld owner-${m.owner} ${drag?.over === `meld:${i}` ? "drop-over" : ""}`} data-drop={`meld:${i}`}>{m.tiles.map((x) => <NumTile key={x.id} tile={x} okey={st.okey} small />)}</span>
                 ))}
               </div>
             )}

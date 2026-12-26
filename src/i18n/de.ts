@@ -98,6 +98,8 @@ const de: Messages = {
   okNeed101: "Zum Auslegen brauchst du mindestens 101",
   okNeedPairs: "Du brauchst mindestens 5 Paare",
   okKeepOne: "Behalte mindestens einen Stein zum Ablegen",
+  okCantAttach: "Dieser Stein passt nicht an diese Reihe",
+  okNothingToLay: "Keine Steine zum Anlegen",
   okeyTermsTitle: "Okey-Chatregeln",
   okeyTerms5: "Okey-Sprach- und Textchat sind für Spieler über 18; Jüngere dürfen Okey spielen, aber weder chatten noch sprechen.",
   okeyTermsVoice1: "Okey hat Sprachchat; Gespräche werden nicht aufgezeichnet, der Ton geht direkt zwischen Spielern mit eingeschaltetem Mikrofon.",

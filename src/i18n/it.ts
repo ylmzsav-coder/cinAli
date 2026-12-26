@@ -98,6 +98,8 @@ const it: Messages = {
   okNeed101: "Servono almeno 101 per aprire",
   okNeedPairs: "Servono almeno 5 coppie",
   okKeepOne: "Tieni almeno una tessera da scartare",
+  okCantAttach: "Questa tessera non va su quel gruppo",
+  okNothingToLay: "Nessuna tessera da attaccare",
   okeyTermsTitle: "Regole della chat Okey",
   okeyTerms5: "Le chat vocale e scritta di Okey sono per i maggiori di 18 anni; i più giovani possono giocare ma non scrivere né parlare.",
   okeyTermsVoice1: "Okey ha la chat vocale; le conversazioni non vengono registrate, l'audio passa direttamente tra i giocatori che accendono il microfono.",

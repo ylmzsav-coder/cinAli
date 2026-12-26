@@ -397,6 +397,47 @@ export function layOn(st: OState, meldIndex: number, id: number): OState {
   return n;
 }
 
+/** 101 okey değiştirme (kullanıcının isteği, 26.12.2026): masadaki perde okey (ya da sahte okey yerine geçen gerçek okey)
+ *  hangi taşın yerine geçiyorsa o taşı elinde tutan, açmış oyuncu taşını koyup okeyi eline alır. Per aynı kalır. */
+export function swapTarget(meld: Tile[], t: Tile, okey: { c: number; n: number }): number {
+  if (isWild(t, okey)) return -1;
+  const info = meldInfo(meld, okey);
+  if (!info) return -1;
+  for (let i = 0; i < meld.length; i++) {
+    if (!isWild(meld[i], okey)) continue;
+    const nt = meld.slice(); nt[i] = t;
+    const ni = meldInfo(nt, okey);
+    if (ni && ni.kind === info.kind && ni.values.join(",") === info.values.join(",")) return i;
+  }
+  return -1;
+}
+export function swapOkey(st: OState, meldIndex: number, id: number): OState {
+  const p0 = st.players[st.current];
+  if (st.mode !== "101" || !p0.opened || st.step !== "discard") throw new Error("notYourTurn");
+  const t = p0.hand.find((x) => x.id === id);
+  const m = st.melds[meldIndex];
+  if (!t || !m || m.kind === "pair") throw new Error("badTile");
+  const wi = swapTarget(m.tiles, t, st.okey);
+  if (wi < 0) throw new Error("cantAttach");
+  const n = clone(st);
+  const w = m.tiles[wi];
+  const nt = m.tiles.slice(); nt[wi] = t;
+  const hand = n.players[n.current].hand.filter((x) => x.id !== id);
+  hand.push(w);
+  n.players[n.current].hand = hand;
+  n.melds[meldIndex] = { ...m, tiles: nt };
+  n.last = { seat: n.current, kind: "lay" };
+  return n;
+}
+/** Taşı belli bir pere bırakma (sürükle-bırak): önce okey değiştirme, olmazsa işleme. */
+export function layOnto(st: OState, meldIndex: number, id: number): OState {
+  const p0 = st.players[st.current];
+  const t = p0.hand.find((x) => x.id === id);
+  const m = st.melds[meldIndex];
+  if (t && m && m.kind !== "pair" && swapTarget(m.tiles, t, st.okey) >= 0) return swapOkey(st, meldIndex, id);
+  return layOn(st, meldIndex, id);
+}
+
 /** 101: elden yapılabilecek bütün işlemeler ve yeni perler (otomatik; oyuncunun "İşle" düğmesi ve bilgisayar). */
 export function layAll(st: OState): OState {
   let n = st;
@@ -409,6 +450,11 @@ export function layAll(st: OState): OState {
     for (const g of bm.melds) {
       if (n.players[n.current].hand.length - g.length >= 1) { try { n = layMeld(n, g); changed = true; } catch { /* olmadı */ } }
     }
+    // Okey değiştirme: masadaki okeyin yerine geçtiği taş eldeyse koy, okeyi al
+    for (const t of n.players[n.current].hand.filter((x) => !isWild(x, n.okey))) {
+      const mi = n.melds.findIndex((m) => m.kind !== "pair" && swapTarget(m.tiles, t, n.okey) >= 0);
+      if (mi >= 0) { n = swapOkey(n, mi, t.id); changed = true; }
+    }
     // İşleme (okey taşını işlemek yerine elde tut)
     for (const t of n.players[n.current].hand.filter((x) => !isWild(x, n.okey))) {
       const mi = n.melds.findIndex((m) => m.kind !== "pair" && attach(m.tiles, t, n.okey));
@@ -416,6 +462,7 @@ export function layAll(st: OState): OState {
     }
     if (!changed) break;
   }
+  if (n === st) throw new Error("nothingToLay");
   return n;
 }
 
@@ -487,7 +534,7 @@ export function botStep(st: OState): OState {
     if (bm.points >= 101 && p.hand.length - bm.melds.flat().length >= 1) n = open(n, bm.melds);
     else if (pairs.length >= 5 && pairs.length * 2 < p.hand.length) n = open(n, pairs.slice(0, Math.min(pairs.length, Math.floor((p.hand.length - 1) / 2))), true);
   }
-  if (n.players[n.current].opened) n = layAll(n);
+  if (n.players[n.current].opened) { try { n = layAll(n); } catch { /* işlenecek taş yok */ } }
   const hand = n.players[n.current].hand;
   if (n.tookDiscard !== undefined && !n.players[n.current].opened) {
     // alınan taşla açılamadıysa (olmamalı): yine de at

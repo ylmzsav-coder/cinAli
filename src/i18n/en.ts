@@ -98,6 +98,8 @@ const en: Messages = {
   okNeed101: "You need at least 101 to open",
   okNeedPairs: "You need at least 5 pairs",
   okKeepOne: "Keep at least one tile to discard",
+  okCantAttach: "This tile can't be added to that set",
+  okNothingToLay: "No tiles to lay off",
   okeyTermsTitle: "Okey chat rules",
   okeyTerms5: "Okey voice and text chat are for players over 18; younger players can play Okey but cannot chat or talk.",
   okeyTermsVoice1: "Okey has voice chat; conversations are not recorded, audio goes directly between players who turn on their microphone.",
