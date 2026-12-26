@@ -4666,3 +4666,4 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   background: #14583a; box-shadow: -20px 0 0 #14583a, 20px 0 0 #14583a, 0 10px 14px -8px rgba(0, 0, 0, 0.55); }
 /* Kelimelerin Gücü: Beğen / Yorum / Paylaş kart genişliğince, sağda boşluk kalmaz (kullanıcının isteği, 26.12.2026) */
 .wordpower-page .wordnum-social.wordnum-social-3 { width: 100% !important; max-width: none !important; justify-self: stretch; align-self: stretch; }
+.wordnum-scan-list { margin: -6px auto 14px; padding-left: 1.3em; max-width: 640px; color: #fff3c4; font-size: 0.92rem; line-height: 1.45; }
