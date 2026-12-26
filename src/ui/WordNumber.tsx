@@ -446,6 +446,13 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             const full = t("wordNumAuthor"), name = "Yılmaz Savaş", i = full.indexOf(name);
             return i < 0 ? full : <><span className="author-label">{full.slice(0, i)}</span><span className="author-name">{name}</span>{full.slice(i + name.length)}</>;
           })()}</figcaption>
+          {/* Kelimelerin Gücü: düğmelerin 1. sırasında, Biyografi'nin üstünde (kullanıcının isteği, 26.12.2026) */}
+          <div className="wordnum-hero-row wordnum-power-row">
+            {/* Ana menüdeki Kelimelerin Kök Değeri düğmesinin aynısı: parlak siyah, solda √ (kullanıcının isteği, 25.12.2026) */}
+            <button type="button" className="login-btn login-email wordnum-power-btn" onClick={() => { setPower(true); window.scrollTo(0, 0); }}>
+              <span className="login-ico" aria-hidden>√</span><span className="login-text">{t("wordPowerBtn").toLocaleUpperCase(uiLang())}</span>
+            </button>
+          </div>
           {/* Geri: Otobiyografi düğmesinin hemen üstünde, ana menüye (kullanıcının isteği, 25.12.2026) */}
           {/* Otobiyografi: Facebook düğmesinin üstünde (kullanıcının isteği, 25.12.2026) */}
           <button type="button" className="login-btn wordnum-fb-btn wordnum-bio-btn" onClick={() => setBioOpen(true)}>
@@ -455,13 +462,6 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           <a className="login-btn wordnum-fb-btn wordnum-mail-btn" href="mailto:ylmzsav@gmail.com">
             <span className="login-ico" aria-hidden>✉️</span><span className="login-text">{t("wordNumMail")}</span>
           </a>
-          {/* Facebook, Twitter, TikTok kaldırıldı; yerinde "Kelimelerin Gücü" (kullanıcının isteği, 25.12.2026) */}
-          <div className="wordnum-hero-row wordnum-power-row">
-            {/* Ana menüdeki Kelimelerin Kök Değeri düğmesinin aynısı: parlak siyah, solda √ (kullanıcının isteği, 25.12.2026) */}
-            <button type="button" className="login-btn login-email wordnum-power-btn" onClick={() => { setPower(true); window.scrollTo(0, 0); }}>
-              <span className="login-ico" aria-hidden>√</span><span className="login-text">{t("wordPowerBtn").toLocaleUpperCase(uiLang())}</span>
-            </button>
-          </div>
         </figure>
       </header>
       {/* Çizgi çalışması: G, P, B, Ü — çizgi sayısal hesabı kartının altında (Harf sayısal hesabıyla yer değişti; kullanıcının isteği) */}

@@ -876,7 +876,7 @@ for (const tb of TABLES) {
       check("Kök Değeri: kendi yorumu silinir", (await h.locator(".wordnum-comment-list li").count()) === 0);
       await h.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-comment-btn").tap(); await W(h, 150);
       await h.locator(".wordnum-bio-btn").tap(); await W(h, 150);
-      check("Kök Değeri: Biyografi düğmesi, penceresi açılır ve kapanır", (await h.locator(".wordnum-bio").count()) === 1 && (await h.evaluate(() => { const a = document.querySelector(".wordnum-bio-btn"), f = document.querySelector(".wordnum-power-btn"); return !!a && !!f && a.getBoundingClientRect().bottom <= f.getBoundingClientRect().top + 1; })));
+      check("Kök Değeri: Biyografi düğmesi (Kelimelerin Gücü düğmesinin altında), penceresi açılır ve kapanır", (await h.locator(".wordnum-bio").count()) === 1 && (await h.evaluate(() => { const a = document.querySelector(".wordnum-bio-btn"), f = document.querySelector(".wordnum-power-btn"); return !!a && !!f && f.getBoundingClientRect().bottom <= a.getBoundingClientRect().top + 1; })));
       await h.locator(".wordnum-bio .modal-actions button").tap(); await W(h, 150);
       // İstanbul Mahalleleri kartları (34 mahalle kök 7, 34 mahalle kök 8) kullanıcının isteğiyle kaldırıldı
       check("Kök Değeri: İstanbul Mahalleleri kartları yok", (await h.locator(".wordnum-mah-table").count()) === 0 && !/Mahalle/.test(await h.locator(".wordnum-page").innerText()));
