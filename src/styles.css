@@ -4673,3 +4673,5 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordnum-bio p:last-of-type { color: #ffa726; font-weight: 800; text-align: center; margin-top: 12px; }
 .wordnum-space-h { text-align: center; }
 .wordnum-space-all { display: block; text-align: center; }
+/* Kelimelerin Gücü: kartın paylaşım tarihi, başlığın altında */
+.wordpower-date { margin: -4px 0 10px; color: #c8e6c9; font-size: 0.9rem; font-weight: 700; }

@@ -1,8 +1,8 @@
 [
-  { "id": "ucak", "title": "UÇAK › UÇ › AK", "img": "power/ucak.jpg" },
-  { "id": "uzay", "title": "UZAY › UZA-Y › UZA", "img": "power/uzay.jpg" },
-  { "id": "et", "title": "ET › masa ve balta", "img": "power/et.jpg" },
-  { "id": "oto", "title": "OTO › tekerlek ve dingil", "img": "power/oto.jpg" },
-  { "id": "su", "title": "SU › dere ve bardak", "img": "power/su.jpg" },
-  { "id": "ev", "title": "EV › zemin, duvar ve çatı", "img": "power/ev.jpg" }
+  { "id": "ucak", "title": "UÇAK › UÇ › AK", "img": "power/ucak.jpg", "date": "2026-12-25" },
+  { "id": "uzay", "title": "UZAY › UZA-Y › UZA", "img": "power/uzay.jpg", "date": "2026-12-25" },
+  { "id": "et", "title": "ET › masa ve balta", "img": "power/et.jpg", "date": "2026-12-25" },
+  { "id": "oto", "title": "OTO › tekerlek ve dingil", "img": "power/oto.jpg", "date": "2026-12-25" },
+  { "id": "su", "title": "SU › dere ve bardak", "img": "power/su.jpg", "date": "2026-12-25" },
+  { "id": "ev", "title": "EV › zemin, duvar ve çatı", "img": "power/ev.jpg", "date": "2026-12-25" }
 ]

@@ -642,17 +642,22 @@ export function alphaNumber(word: string) {
  * web'de ve Play'deki bütün uygulamalarda görünür (mağaza güncellemesi gerekmez). İnternet yoksa son görülen liste.
  * id: küçük harf/rakam/tire (sunucuda beğeni/yorum konusu "guc_<id>").
  */
-type PowerCard = { id: string; title: string; img: string };
+/** date: paylaşım tarihi (YYYY-AA-GG); her yeni kartta yazılır (kullanıcının isteği, 26.12.2026). */
+type PowerCard = { id: string; title: string; img: string; date?: string };
 const POWER_BASE = Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href;
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
-  { id: "ucak", title: "UÇAK › UÇ › AK", img: "power/ucak.jpg" },
-  { id: "uzay", title: "UZAY › UZA-Y › UZA", img: "power/uzay.jpg" },
-  { id: "et", title: "ET › masa ve balta", img: "power/et.jpg" },
-  { id: "oto", title: "OTO › tekerlek ve dingil", img: "power/oto.jpg" },
-  { id: "su", title: "SU › dere ve bardak", img: "power/su.jpg" },
-  { id: "ev", title: "EV › zemin, duvar ve çatı", img: "power/ev.jpg" },
+  { id: "ucak", title: "UÇAK › UÇ › AK", img: "power/ucak.jpg", date: "2026-12-25" },
+  { id: "uzay", title: "UZAY › UZA-Y › UZA", img: "power/uzay.jpg", date: "2026-12-25" },
+  { id: "et", title: "ET › masa ve balta", img: "power/et.jpg", date: "2026-12-25" },
+  { id: "oto", title: "OTO › tekerlek ve dingil", img: "power/oto.jpg", date: "2026-12-25" },
+  { id: "su", title: "SU › dere ve bardak", img: "power/su.jpg", date: "2026-12-25" },
+  { id: "ev", title: "EV › zemin, duvar ve çatı", img: "power/ev.jpg", date: "2026-12-25" },
 ];
+const powerDate = (d?: string) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(uiLang(), { day: "numeric", month: "long", year: "numeric" }) : "";
+};
 const powerImg = (c: PowerCard) => new URL(c.img, POWER_BASE).href;
 function cachedPower(): PowerCard[] {
   try { const v = JSON.parse(localStorage.getItem(POWER_CACHE) || "null"); if (Array.isArray(v)) return v as PowerCard[]; } catch { /* yok */ }
@@ -705,6 +710,7 @@ function WordPower({ onBack }: { onBack: () => void }) {
       ) : cards.map((c) => (
         <section key={c.id} className="ev-card wordpower-card" aria-label={c.title}>
           <h3 className="wordnum-h">{c.title}</h3>
+          {powerDate(c.date) && <p className="wordpower-date">📅 {powerDate(c.date)}</p>}
           <img src={powerImg(c)} alt={c.title} className="wordpower-img" crossOrigin="anonymous" />
           <WordNumSocial topic={"guc_" + c.id} onShare={() => void share(c)} shareBusy={busy} />
         </section>
