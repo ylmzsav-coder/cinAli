@@ -291,6 +291,7 @@ const it: Messages = {
   wordNumMountain7: "{n} montagne con valore radice 7",
   wordNumMountain8: "{n} montagne con valore radice 8",
   wordNumMountainNote: "I nomi sono contati in turco senza la parola \"Dağı\"; DAĞI = 9 tratti, quindi non cambia mai la radice.",
+  wordNumMountainScanned: "Sono stati esaminati 142 dei monti e delle catene più noti al mondo: 19 hanno valore radice 7 e 19 valore radice 8.",
   wordNumFacebook: "Facebook",
   wordNumTwitter: "Twitter",
   wordNumTiktok: "TikTok",

@@ -291,6 +291,7 @@ const pt: Messages = {
   wordNumMountain7: "{n} montanhas com valor raiz 7",
   wordNumMountain8: "{n} montanhas com valor raiz 8",
   wordNumMountainNote: "Os nomes são contados em turco sem a palavra \"Dağı\"; DAĞI = 9 traços, por isso nunca muda a raiz.",
+  wordNumMountainScanned: "Foram analisadas 142 das montanhas e cordilheiras mais conhecidas do mundo: 19 têm valor raiz 7 e 19 valor raiz 8.",
   wordNumFacebook: "Facebook",
   wordNumTwitter: "Twitter",
   wordNumTiktok: "TikTok",

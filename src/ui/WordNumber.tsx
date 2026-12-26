@@ -525,6 +525,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           {g.note && <p className={`muted small wordnum-group-note ${g.noteCls}`}>{t(g.note)}</p>}
           {/* Taranan deniz sayısı (kullanıcının isteği, 26.12.2026): 91 deniz tarandı (Hazar ve Ölü Deniz dahil; kullanıcının isteği) */}
           {g.cls === "wordnum-sea-table" && <p className="wordnum-sea-scanned">🔎 {t("wordNumSeaScanned")}</p>}
+          {g.cls === "wordnum-mountain-table" && <p className="wordnum-sea-scanned">🔎 {t("wordNumMountainScanned")}</p>}
           {/* "Atatürk ve 19" ve "19'un sırları" kartları şimdilik sayfadan kaldırıldı (kullanıcının isteği, 22.12.2026;
               "ileride bakarız"): bileşenler (Ataturk19Card, Secrets19Card) ve çevirileri duruyor, geri koymak için bu iki satır yeter. */}
           {SHOW_19_CARDS && g.cls === "wordnum-mountain-table" && <Ataturk19Card />}

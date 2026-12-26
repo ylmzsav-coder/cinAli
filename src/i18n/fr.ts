@@ -291,6 +291,7 @@ const fr: Messages = {
   wordNumMountain7: "{n} montagnes de valeur racine 7",
   wordNumMountain8: "{n} montagnes de valeur racine 8",
   wordNumMountainNote: "Les noms sont comptés en turc sans le mot \"Dağı\" ; DAĞI = 9 traits, il ne change donc jamais la racine.",
+  wordNumMountainScanned: "142 des montagnes et chaînes les plus connues du monde ont été analysées : 19 ont la valeur racine 7 et 19 la valeur racine 8.",
   wordNumFacebook: "Facebook",
   wordNumTwitter: "Twitter",
   wordNumTiktok: "TikTok",

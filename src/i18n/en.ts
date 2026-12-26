@@ -291,6 +291,7 @@ const en: Messages = {
   wordNumMountain7: "{n} mountains with root value 7",
   wordNumMountain8: "{n} mountains with root value 8",
   wordNumMountainNote: "Mountain names are counted in Turkish without the word \"Dağı\"; DAĞI = 9 strokes, so adding it never changes the root.",
+  wordNumMountainScanned: "142 of the world's best-known mountains and ranges were scanned: 19 have root value 7 and 19 have root value 8.",
   wordNumFacebook: "Facebook",
   wordNumTwitter: "Twitter",
   wordNumTiktok: "TikTok",

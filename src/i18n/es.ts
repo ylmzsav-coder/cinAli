@@ -291,6 +291,7 @@ const es: Messages = {
   wordNumMountain7: "{n} montañas con valor raíz 7",
   wordNumMountain8: "{n} montañas con valor raíz 8",
   wordNumMountainNote: "Los nombres se cuentan en turco sin la palabra \"Dağı\"; DAĞI = 9 trazos, así que nunca cambia la raíz.",
+  wordNumMountainScanned: "Se analizaron 142 de las montañas y cordilleras más conocidas del mundo: 19 tienen valor raíz 7 y 19 valor raíz 8.",
   wordNumFacebook: "Facebook",
   wordNumTwitter: "Twitter",
   wordNumTiktok: "TikTok",

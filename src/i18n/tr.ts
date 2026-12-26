@@ -292,6 +292,7 @@ const tr = {
   wordNumMountain7: "Kök değeri 7 olan {n} dağ",
   wordNumMountain8: "Kök değeri 8 olan {n} dağ",
   wordNumMountainNote: "Dağ adları \"Dağı\" sözcüğü olmadan sayıldı; DAĞI = 9 hareket olduğundan eklense de kök değişmez.",
+  wordNumMountainScanned: "Dünyanın en bilinen 142 dağı ve sıradağı tarandı: 19'unun kök değeri 7, 19'unun kök değeri 8.",
   wordNumFacebook: "Facebook",
   wordNumTwitter: "Twitter",
   wordNumTiktok: "TikTok",

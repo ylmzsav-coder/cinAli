@@ -291,6 +291,7 @@ const de: Messages = {
   wordNumMountain7: "{n} Berge mit Wurzelwert 7",
   wordNumMountain8: "{n} Berge mit Wurzelwert 8",
   wordNumMountainNote: "Bergnamen werden auf Türkisch ohne das Wort \"Dağı\" gezählt; DAĞI = 9 Striche, ändert die Wurzel also nie.",
+  wordNumMountainScanned: "142 der bekanntesten Berge und Gebirge der Welt wurden geprüft: 19 haben den Wurzelwert 7, 19 den Wurzelwert 8.",
   wordNumFacebook: "Facebook",
   wordNumTwitter: "Twitter",
   wordNumTiktok: "TikTok",
