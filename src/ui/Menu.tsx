@@ -21,7 +21,6 @@ import { SitFriendChoices, SosyeteLobby, TableLobby, TwoLobby } from "./Lobby";
 import { LobbyRulesLink } from "./LobbyRules";
 import { ChatTermsModal } from "./Terms";
 import { LangPicker } from "./LangPicker";
-import { OnlineCount } from "./OnlineCount";
 import { chatTermsAccepted } from "../terms";
 import { KumbaraIcon } from "./Kumbara";
 import { DiceIcon } from "./Dice";
@@ -410,8 +409,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
         <div className="hub-right">
           {/* Ses / müzik / titreşim: sağ sütunun en üstünde, sağ köşede (menü düğmeleri bunun altında) */}
           <div className="toggles hub-toggles">
-            {/* Çevrimiçi oyuncu: İzle kazan'ın sağında, ses düğmelerinin solunda */}
-            <OnlineCount />
             {([
               ["music", "🎵", "🎵"],
               ["sound", "🔊", "🔇"],

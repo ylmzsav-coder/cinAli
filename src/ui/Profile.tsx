@@ -1,4 +1,5 @@
 import { AdButton } from "./AdButton";
+import { OnlineCount } from "./OnlineCount";
 import { PUSH_ON, WEB_PUSH_ON, askWebPush, webPushPermission } from "../push";
 import { W101Icon } from "./BrandLogo";
 import { PhotoCrop } from "./PhotoCrop";
@@ -342,6 +343,8 @@ export function MyStatsModal({ name, onClose, onJoin, onFriendGame, settings: se
           )}
           {/* İzle kazan: ana menüden profilin üstüne, adın sağına taşındı (kullanıcının isteği) */}
           {settings && onSettings && !editName && <AdButton />}
+          {/* Çevrimiçi oyuncu sayısı: İzle kazan'ın sağında (ana menüden taşındı; kullanıcının isteği, 26.12.2026) */}
+          {settings && onSettings && !editName && <OnlineCount />}
           {nameNote && <div className="name-note" role="alert">{nameNote}</div>}
         </div>
         {tab === "settings" && settings && onSettings ? (
