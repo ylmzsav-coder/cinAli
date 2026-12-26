@@ -4667,3 +4667,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* Kelimelerin Gücü: Beğen / Yorum / Paylaş kart genişliğince, sağda boşluk kalmaz (kullanıcının isteği, 26.12.2026) */
 .wordpower-page .wordnum-social.wordnum-social-3 { width: 100% !important; max-width: none !important; justify-self: stretch; align-self: stretch; }
 .wordnum-scan-list { margin: -6px auto 14px; padding-left: 1.3em; max-width: 640px; color: #fff3c4; font-size: 0.92rem; line-height: 1.45; }
+/* Biyografi penceresi sabit başlığın üstünde açılır (başlık pencereyi örtmesin) */
+.wordnum-page .modal-bg { z-index: 60; }
+/* Biyografinin son paragrafı: oyunculara dilek, vurgulu (kullanıcının isteği, 26.12.2026) */
+.wordnum-bio p:last-of-type { color: #ffa726; font-weight: 800; text-align: center; margin-top: 12px; }

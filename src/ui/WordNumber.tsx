@@ -341,6 +341,7 @@ const AUTHOR_BIO: string[] = [
   "2017 yılında UZAY kelimesinin içinde UZA-Y (UZA) kelimesini fark ettim. Uzay, yani evren, sürekli genişliyor, uzuyor. O andan sonra bütün kelimeleri incelemeye başladım ve araştırmalarım hâlâ sürüyor. Benim gözümde kelimeler, içlerinde sakladıkları kelimelerle kendilerini anlatıyor. Örneğin YARATMA kelimesinde ARA, ATMA ve TAM saklı: TAM, ARA, ATMA. Kelime kendi içinde, kendi anlamıyla ilgili bize bir mesaj veriyor. Bunun gibi yüzlerce kelime var. Çizgi hesabını kimseden öğrenmedim, kendim tespit ettim. Kelimeler üzerine farklı çalışmalarım da var; ilerleyen zamanda paylaşacağım.",
   "Okey'i sayılar yerine harflerle, kelimelerle oynama fikri uzun zamandır fikrimdeydi. Bilgisayar mühendisi kuzenime anlattığımda \"Oyunu yapay zekâya anlat, o kursun\" dedi; rahat bir yol bulunca hemen işe koyuldum. Böylece Word Uzay Okey doğdu.",
   "Oyunda dört kategori var. Çayhane'den Sosyete'ye uzanan bu yükseliş serüvenine herkesin katılmasını istiyorum. İlkokulda hep yanımızda olan Cin Ali, şimdi oyunda da yanımızda. En çok istediğim, Cin Ali'nin herkesin ıstakasında olması; o yanımızda olunca daha güçlü oluruz. İnsanların değişik bir oyunla buluşmasını ve kelimelerin gizemlerini fark etmelerini istiyorum. Kök sayfasını da bu yüzden kurdum.",
+  "BÜTÜN WORD OKEY AİLESİNE İYİ OYUNLAR, BOL EĞLENCELER DİLERİM!"
 ];
 const AUTHOR_IMG = `${import.meta.env.BASE_URL}yilmaz-savas.jpg`;
 const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
