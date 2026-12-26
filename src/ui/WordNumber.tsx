@@ -658,6 +658,12 @@ const powerDate = (d?: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
   return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(uiLang(), { day: "numeric", month: "long", year: "numeric" }) : "";
 };
+/** Tarihi gelmemiş kart gösterilmez (ileri tarihli paylaşım; kullanıcının isteği, 26.12.2026). */
+const powerDue = (c: PowerCard) => {
+  if (!c.date) return true;
+  const n = new Date(), today = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+  return c.date <= today;
+};
 const powerImg = (c: PowerCard) => new URL(c.img, POWER_BASE).href;
 function cachedPower(): PowerCard[] {
   try { const v = JSON.parse(localStorage.getItem(POWER_CACHE) || "null"); if (Array.isArray(v)) return v as PowerCard[]; } catch { /* yok */ }
@@ -705,9 +711,9 @@ function WordPower({ onBack }: { onBack: () => void }) {
         <button type="button" className="wordnum-x" onClick={onBack} aria-label={t("close")} title={t("close")}>✕</button>
         <h1 className="wordnum-title feed-hero wordnum-hero"><span className="feed-hero-brand">{t("wordPowerTitle").toLocaleUpperCase(uiLang())}</span></h1>
       </div>
-      {cards.length === 0 ? (
+      {cards.filter(powerDue).length === 0 ? (
         <section className="ev-card wordpower-empty"><p>🗂️ {t("wordPowerSoon")}</p></section>
-      ) : cards.map((c) => (
+      ) : cards.filter(powerDue).map((c) => (
         <section key={c.id} className="ev-card wordpower-card" aria-label={c.title}>
           <h3 className="wordnum-h">{c.title}</h3>
           {powerDate(c.date) && <p className="wordpower-date">📅 {powerDate(c.date)}</p>}
