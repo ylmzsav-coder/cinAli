@@ -78,7 +78,7 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`,
    `VITE_FIREBASE_STORAGE_BUCKET` (README "Sunucu (Firebase)" bölümü).
 3. (Claude) Davet ödülünü sunucuya taşı: davet eden her arkadaş için yalnızca bir kez, arkadaş gerçekten oyuna
-   girince 380 çip alsın (şimdi paylaşınca günde bir kez alıyor). Dikkat: Firebase açılınca cihazdaki davet ödülleri
+   girince 190 çip alsın (arkadaşa verilen 380'in yarısı; kullanıcının isteği, 26.12.2026) (şimdi paylaşınca günde bir kez alıyor). Dikkat: Firebase açılınca cihazdaki davet ödülleri
    tamamen kapanır (`inviteRewardsOn = !CLOUD`, `src/invite.ts`); sunucu sürümü yazılmadan davet ödülü verilmez.
 4. (Claude) Bütün oyunlar çevrimiçi olacak (kullanıcının kararı, Aralık 2026). Şimdilik yalnızca cihazda
    bilgisayara karşı oynananlar (Tavla, Okey, 101 Okey) başta olmak üzere her oyunu sunucuya bağla; hangilerinin

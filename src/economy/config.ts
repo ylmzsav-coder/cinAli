@@ -127,11 +127,11 @@ export type TxReason = "hosgeldin" | "gunluk" | "reklam" | "satin-alma" | "masa-
 export const PROFILE_VIEW_PRICE = 100;
 
 /**
- * Arkadaşını davet et (19 düzeni): davet linkini paylaşan oyuncuya günde bir kez 380 çip (19 × 20; kullanıcının
- * isteğiyle arkadaşa verilenle aynı, Aralık 2026), davet linkiyle gelen yeni oyuncuya hoş geldin hediyesine ek 380 çip.
+ * Arkadaşını davet et (19 düzeni): davet linkiyle gelen yeni oyuncuya hoş geldin hediyesine ek 380 çip (19 × 20);
+ * davet eden oyuncu bunun yarısını alır: günde bir kez 190 çip (19 × 10; kullanıcının isteği, 26.12.2026; önce 380 idi).
  */
-export const INVITE_SHARE_REWARD = 380;
 export const INVITE_FRIEND_BONUS = 380;
+export const INVITE_SHARE_REWARD = INVITE_FRIEND_BONUS / 2;
 
 /** UTC gününe göre anahtar (günlük ödül ve reklam sınırı için). */
 export const dayKey = (d = new Date()) => d.toISOString().slice(0, 10);
