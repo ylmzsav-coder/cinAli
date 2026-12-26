@@ -32,6 +32,8 @@ import { formatDuration, VIDEO_MAX_BYTES, VIDEO_MAX_SEC, VIDEO_PER_DAY, type Vid
 import { tierName } from "./RateRing";
 import { ImageViewer } from "./ImageViewer";
 import { postedSound, preparePostedSound } from "../feedback";
+import { POWER_AUTHOR, POWER_AUTHOR_IMG, PowerSocial, SHARE_LINK, powerDate, powerImg, usePowerCards, type PowerCard } from "./powerCards";
+import { shareCanvas } from "./shareCard";
 
 /** Paylaşım ve yorum sahibine yapılan işler: oyun isteği, sayfasını açma, sahiplik. */
 interface Ctx {
@@ -463,6 +465,39 @@ function fresh(a: FeedAuthor, ctx: Ctx): FeedAuthor {
   return ctx.mine(a) ? { ...a, photo: ctx.me.photo } : a;
 }
 
+/** Ana Akış'ta Kelimelerin Gücü kartı (kullanıcının isteği, 26.12.2026): Beğen | Yorum | Paylaş; beğeni ve yorumlar
+ *  Kelimelerin Gücü sayfasındakiyle aynı. Oyuncular kartı Paylaş ile arkadaşlarına gönderebilir. */
+function PowerPost({ c }: { c: PowerCard }) {
+  const [zoom, setZoom] = useState(false);
+  return (
+    <article className="feed-post feed-power">
+      <div className="feed-author">
+        <img className="feed-power-ava" src={POWER_AUTHOR_IMG} alt="" />
+        <div className="feed-author-info">
+          <span className="feed-author-name">{POWER_AUTHOR}</span>
+          <div className="feed-author-meta"><span className="feed-power-tag">√ {t("wordPowerTitle")}</span>{powerDate(c.date) && <span className="muted">📅 {powerDate(c.date)}</span>}</div>
+        </div>
+      </div>
+      <p className="feed-text">{c.title}</p>
+      <img className="feed-img feed-img-open" src={powerImg(c)} alt={c.title} loading="lazy" crossOrigin="anonymous" onClick={() => setZoom(true)} />
+      {zoom && <ImageViewer src={powerImg(c)} alt={c.title} onClose={() => setZoom(false)} />}
+      <PowerSocial c={c} />
+    </article>
+  );
+}
+
+/** Kendi paylaşımım: "İstek at" yerine Paylaş (kendine oyun isteği anlamsız; kullanıcının isteği, 26.12.2026). */
+async function shareMyPost(p: FeedPost): Promise<void> {
+  const text = [p.text, "", `${t("wordNumShareCta")} ${SHARE_LINK}`].filter((x, i) => x || i > 0).join("\n").trim();
+  const src = p.image ?? p.video?.poster;
+  if (src) {
+    const img = new Image(); img.crossOrigin = "anonymous"; img.src = src; await img.decode();
+    const canvas = document.createElement("canvas"); canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+    canvas.getContext("2d")!.drawImage(img, 0, 0);
+    await shareCanvas(canvas, `word-uzay-okey-${p.id}.png`, text, t("wordNumShare"));
+  } else if (navigator.share) await navigator.share({ text });
+}
+
 function PostCard({ p: initial, ctx, isNew = false }: { p: FeedPost; ctx: Ctx; isNew?: boolean }) {
   const [p, setP] = useState(initial);
   // Yeni yapılan paylaşım: görünür olsun diye ona kaydırılır (parlama CSS'te)
@@ -509,7 +544,9 @@ function PostCard({ p: initial, ctx, isNew = false }: { p: FeedPost; ctx: Ctx; i
       <div className="feed-actions">
         <button type="button" className={p.liked ? "feed-liked" : ""} onClick={like}>👍 {t("feedLike")}{p.likes ? ` · ${p.likes}` : ""}</button>
         <button type="button" onClick={() => setOpen(!open)}>💬 {t("feedComment")}{count ? ` · ${count}` : ""}</button>
-        <button type="button" className="feed-req" onClick={() => ctx.ask(p.author)}>🎮 {t("feedGameReq")}</button>
+        {mine
+          ? <button type="button" className="feed-share" onClick={() => void shareMyPost(p).catch(() => { /* paylaşım iptal / resim yüklenemedi */ })}>📤 {t("wordNumShare")}</button>
+          : <button type="button" className="feed-req" onClick={() => ctx.ask(p.author)}>🎮 {t("feedGameReq")}</button>}
       </div>
       {(open || p.comments.length > 0) && (
         <div className="feed-comments">
@@ -551,6 +588,16 @@ function PostCard({ p: initial, ctx, isNew = false }: { p: FeedPost; ctx: Ctx; i
   );
 }
 
+/** Ana Akış: Kelimelerin Gücü kartları paylaşım tarihine göre diğer paylaşımların arasına girer (en yeni üstte). */
+function feedItems(cards: PowerCard[], posts: FeedPost[]): ({ c: PowerCard } | { p: FeedPost })[] {
+  const at = (c: PowerCard) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c.date || ""); return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : 0; };
+  const out: ({ c: PowerCard } | { p: FeedPost })[] = [];
+  let i = 0;
+  for (const p of posts) { while (i < cards.length && at(cards[i]) >= p.at) out.push({ c: cards[i++] }); out.push({ p }); }
+  while (i < cards.length) out.push({ c: cards[i++] });
+  return out;
+}
+
 type View = { tab: "all" } | { tab: "mine" } | { tab: "player"; a: FeedAuthor; back: "all" | "mine" };
 
 /**
@@ -578,6 +625,7 @@ export function FeedModal({ onClose, draft, onGame, onAsyncGame, onJoin, start =
   // Akış dikey açılır; kapanınca oyun yeniden yatay
   useEffect(() => { void setPortraitPage(true); return () => { void setPortraitPage(false); }; }, []);
   const [posts, setPosts] = useState<FeedPost[] | null>(null);
+  const power = usePowerCards();
   const [more, setMore] = useState<{ more: boolean; next: number }>({ more: false, next: 0 });
   const [loadErr, setLoadErr] = useState<string | null>(null);
   const [followers, setFollowers] = useState<Follow | undefined>(undefined);
@@ -717,8 +765,8 @@ export function FeedModal({ onClose, draft, onGame, onAsyncGame, onJoin, start =
           {view.tab === "mine" && <Composer ctx={ctx} draft={draft} />}
           {loadErr && <p className="feed-err">{loadErr} <button type="button" className="link" onClick={() => void load()}>{t("retry")}</button></p>}
           {posts === null ? <p className="feed-empty muted">…</p>
-            : posts.length === 0 ? <p className="feed-empty muted">{t(view.tab === "player" ? "feedEmptyPlayer" : "feedEmpty")}</p>
-            : posts.map((p) => <PostCard key={p.id} p={p} ctx={ctx} isNew={p.id === freshId} />)}
+            : posts.length === 0 && !(view.tab === "all" && power.length) ? <p className="feed-empty muted">{t(view.tab === "player" ? "feedEmptyPlayer" : "feedEmpty")}</p>
+            : feedItems(view.tab === "all" ? power : [], posts).map((x) => "c" in x ? <PowerPost key={"guc_" + x.c.id} c={x.c} /> : <PostCard key={x.p.id} p={x.p} ctx={ctx} isNew={x.p.id === freshId} />)}
           {posts && more.more && <button type="button" className="feed-more" onClick={() => void load(more.next)}>{t("feedMore")}</button>}
         </div>
         {note && (

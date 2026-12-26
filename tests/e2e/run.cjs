@@ -577,9 +577,8 @@ for (const tb of TABLES) {
     const zoomed = /scale\(2\.5\)/.test((await p.locator(".img-viewer img").getAttribute("style")) || "");
     await p.locator(".img-viewer-x").tap(); await W(p, 150);
     check("Akış: resme dokununca tam ekran açılır, çift dokunuşla büyür, ✕ ile kapanır", opened && zoomed && (await p.locator(".img-viewer").count()) === 0, JSON.stringify({ opened, zoomed }));
-    await p.locator(".feed-post .feed-req").first().tap(); await W(p, 200);
-    check("Akış: kendi paylaşımına oyun isteği atılmaz (bilgi notu çıkar)", (await p.locator(".feed-note").count()) === 1 && (await p.locator(".game-req-modal").count()) === 0);
-    await p.locator(".feed-note button").tap(); await W(p, 200);
+    // Kendi paylaşımında "İstek at" yerine Paylaş (kullanıcının isteği, 26.12.2026)
+    check("Akış: kendi paylaşımında İstek at yerine Paylaş düğmesi", (await p.locator(".feed-post:not(.feed-power) .feed-share").count()) >= 1 && (await p.locator(".feed-post:not(.feed-power) .feed-req").count()) === 0);
     {
       // İki paylaşımdan önce eskisi, sonra yenisi silinir; silinince "Paylaşım silindi" yazar
       const q = await fresh(browser, "Pixel 7 landscape");
@@ -649,7 +648,9 @@ for (const tb of TABLES) {
     await p.locator(".leader-feed-mine").tap(); await W(p, 300);
     await p.locator(".feed-close").tap(); await W(p, 300);
     await p.locator(".leader-feed-all").tap(); await W(p, 300);
-    check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-hero").count()) === 1 && (await p.locator(".feed-post").count()) === 3);
+    check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-hero").count()) === 1 && (await p.locator(".feed-post:not(.feed-power)").count()) === 3);
+    // Kelimelerin Gücü kartları Ana akışta da: Beğen | Yorum | Paylaş (kullanıcının isteği, 26.12.2026)
+    check("Ana akışta Kelimelerin Gücü kartları (Yılmaz Savaş), altında Beğen, Yorum, Paylaş", (await p.locator(".feed-power").count()) >= 1 && (await p.locator(".feed-power").first().locator(".wordnum-social-3 > button").count()) === 3, `${await p.locator(".feed-power").count()}`);
     check("Ana akışta üstteki Ana akış düğmesi gizli (zaten bu sayfa); Profilim sayfasında görünür", (await p.locator(".feed-tabs button").count()) === 0);
     check("Ana akışta paylaşım alanı yok (paylaşım yalnızca Akış sayfasında)", (await p.locator(".feed-compose").count()) === 0);
     check("Ana akışın çatısında WORD UZAY OKEY · ANA AKIŞ · KEŞFET yazısı", /WORD UZAY OKEY[\s\S]*ANA AKIŞ · KEŞFET/.test(await p.locator(".feed-hero").innerText().catch(() => "")));

@@ -67,7 +67,7 @@ Bu dosya her yeni oturumun başında okunur.
   yorum yazamaz (Akış ve Kök sayfası), ama paylaşır ve beğenir (`src/age.ts`, `Feed.tsx`, `WordNumSocial.tsx`; sunucuda `feedComment`, `wordNumComment` → `commentAdultOnly`).
 - **Kelimelerin Gücü kartları (kullanıcının isteği, 25.12.2026):** Kök sayfasındaki "Kelimelerin Gücü Sayfası"nda kullanıcının
   kartları; kartlar uygulamaya gömülü değil, web'den çekilir: `public/power/cards.json` (yeni kart en üste: id, title, img, date = paylaşım tarihi YYYY-AA-GG; her kartta tarih olur, kullanıcının isteği 26.12.2026) ve
-  resim `public/power/<id>.jpg` (1080 × 1350, özgün tasarım). Pages yayınından sonra web'de ve APK'da mağaza güncellemesi olmadan görünür.
+  resim `public/power/<id>.jpg` (1080 × 1350, özgün tasarım). Pages yayınından sonra web'de ve APK'da mağaza güncellemesi olmadan görünür. Kartlar Ana Akış'ta da görünür (Yılmaz Savaş adıyla, Beğen | Yorum | Paylaş; beğeni/yorum Gücü sayfasıyla ortak; `src/ui/powerCards.tsx`); kendi paylaşımında "İstek at" yerine Paylaş (kullanıcının isteği, 26.12.2026).
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
 
 ## Firebase kurulunca yapılacaklar ve diğer hatırlatmalar (hatırlatma listesi)

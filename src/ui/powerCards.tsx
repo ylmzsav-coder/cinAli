@@ -1,0 +1,82 @@
+import { Capacitor } from "@capacitor/core";
+import { useEffect, useState } from "react";
+import { t, uiLang } from "../i18n";
+import { shareCanvas } from "./shareCard";
+import { WordNumSocial } from "./WordNumSocial";
+
+/**
+ * Kelimelerin Gücü kartları (kullanıcının isteği, 25.12.2026): web'den çekilir (public/power/cards.json, yeni kart en üste).
+ * Kök sayfasındaki "Kelimelerin Gücü Sayfası"nda ve Ana Akış'ta görünür (kullanıcının isteği, 26.12.2026); ikisinde de
+ * beğeni ve yorumlar aynıdır (konu "guc_<id>"), Paylaş düğmesi kartın resmini ve oyun bağlantısını paylaşır.
+ */
+export const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
+export const POWER_AUTHOR = "Yılmaz Savaş";
+export const POWER_AUTHOR_IMG = `${import.meta.env.BASE_URL}yilmaz-savas.jpg`;
+/** date: paylaşım tarihi (YYYY-AA-GG); her yeni kartta yazılır (kullanıcının isteği, 26.12.2026). */
+export type PowerCard = { id: string; title: string; img: string; date?: string };
+const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href);
+const POWER_CACHE = "wordokey.powerCards";
+const POWER_FALLBACK: PowerCard[] = [
+  { id: "ucak", title: "UÇAK › UÇ › AK", img: "power/ucak.jpg", date: "2026-12-25" },
+  { id: "uzay", title: "UZAY › UZA-Y › UZA", img: "power/uzay.jpg", date: "2026-12-25" },
+  { id: "et", title: "ET › masa ve balta", img: "power/et.jpg", date: "2026-12-25" },
+  { id: "oto", title: "OTO › tekerlek ve dingil", img: "power/oto.jpg", date: "2026-12-25" },
+  { id: "su", title: "SU › dere ve bardak", img: "power/su.jpg", date: "2026-12-25" },
+  { id: "ev", title: "EV › zemin, duvar ve çatı", img: "power/ev.jpg", date: "2026-12-25" },
+];
+export const powerDate = (d?: string) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
+  return m ? new Date(+m[1], +m[2] - 1, +m[3]).toLocaleDateString(uiLang(), { day: "numeric", month: "long", year: "numeric" }) : "";
+};
+/** Tarihi gelmemiş kart gösterilmez (ileri tarihli paylaşım; kullanıcının isteği, 26.12.2026). */
+export const powerDue = (c: PowerCard) => {
+  if (!c.date) return true;
+  const n = new Date(), today = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`;
+  return c.date <= today;
+};
+export const powerImg = (c: PowerCard) => new URL(c.img, powerBase()).href;
+function cachedPower(): PowerCard[] {
+  try { const v = JSON.parse(localStorage.getItem(POWER_CACHE) || "null"); if (Array.isArray(v)) return v as PowerCard[]; } catch { /* yok */ }
+  return POWER_FALLBACK;
+}
+
+
+/** Kartlar: önce son görülen liste, sonra web'den güncel liste; yalnızca tarihi gelmiş kartlar. */
+export function usePowerCards(): PowerCard[] {
+  const [cards, setCards] = useState<PowerCard[]>(cachedPower);
+  useEffect(() => {
+    let live = true;
+    fetch(new URL("power/cards.json?t=" + Date.now(), powerBase()).href, { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((v: unknown) => {
+        if (!Array.isArray(v)) return;
+        const list = v.filter((c): c is PowerCard => !!c && typeof c.id === "string" && /^[a-z0-9-]{1,32}$/.test(c.id) && typeof c.title === "string" && typeof c.img === "string");
+        if (!live) return;
+        setCards(list);
+        try { localStorage.setItem(POWER_CACHE, JSON.stringify(list)); } catch { /* dolu */ }
+      })
+      .catch(() => { /* internet yok: son görülen liste */ });
+    return () => { live = false; };
+  }, []);
+  return cards.filter(powerDue);
+}
+
+/** Paylaş: kartın resmi tuvale çizilip ortak paylaşım yoluyla gönderilir (Android: Capacitor Share, web: navigator.share). */
+export async function sharePower(c: PowerCard): Promise<void> {
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.src = powerImg(c);
+  await img.decode();
+  const canvas = document.createElement("canvas");
+  canvas.width = img.naturalWidth; canvas.height = img.naturalHeight;
+  canvas.getContext("2d")!.drawImage(img, 0, 0);
+  const text = [`✨ ${t("wordPowerTitle")}: ${c.title}`, "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
+  await shareCanvas(canvas, `kelimelerin-gucu-${c.id}.png`, text, t("wordNumShare"));
+}
+
+/** Kartın Beğen | Yorum | Paylaş satırı (Kelimelerin Gücü sayfası ve Ana Akış). */
+export function PowerSocial({ c }: { c: PowerCard }) {
+  const [busy, setBusy] = useState(false);
+  const share = async () => { if (busy) return; setBusy(true); try { await sharePower(c); } catch { /* resim yüklenemedi */ } setBusy(false); };
+  return <WordNumSocial topic={"guc_" + c.id} onShare={() => void share()} shareBusy={busy} />;
+}

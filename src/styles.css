@@ -4677,3 +4677,8 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordpower-date { margin: -4px 0 10px; color: #c8e6c9; font-size: 0.9rem; font-weight: 700; }
 /* 101: taşı masadaki pere sürükleyince per parlar (kullanıcının isteği, 26.12.2026) */
 .ok-meld.drop-over { outline: 3px solid #ffd54f; outline-offset: 2px; border-radius: 8px; background: rgba(255, 213, 79, 0.18); }
+/* Ana Akış'ta Kelimelerin Gücü kartı (kullanıcının isteği, 26.12.2026) */
+.feed-power-ava { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid #ffd54f; flex: none; }
+.feed-power-tag { background: linear-gradient(#4a4a4a, #111); color: #fff; font-weight: 800; font-size: 0.78rem; padding: 2px 8px; border-radius: 10px; margin-right: 6px; }
+.feed-power .wordnum-social { margin-top: 8px; }
+.feed-actions button.feed-share { background: linear-gradient(#5aa9f5, #1e6fd0) !important; color: #fff !important; font-weight: 800; }
