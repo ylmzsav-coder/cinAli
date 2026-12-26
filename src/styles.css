@@ -4660,5 +4660,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 /* E-posta düğmesi: mavi (kullanıcının isteği, 26.12.2026) */
 .wordnum-page .wordnum-mail-btn { background: linear-gradient(#5aa9f5, #1e6fd0) !important; color: #fff !important; text-decoration: none; margin-top: 8px; }
 /* Kelimelerin Gücü: başlık Akış'taki gibi üstte sabit, kartlar altından kayar (kullanıcının isteği, 26.12.2026) */
+/* Kök sayfası da aynı (kullanıcının isteği, 26.12.2026) */
+.wordnum-page > .wordnum-hero-row:first-child,
 .wordpower-page > .wordnum-hero-row { position: sticky; top: 0; z-index: 20; margin: 0 0 12px !important; padding: 8px 0;
   background: #14583a; box-shadow: -20px 0 0 #14583a, 20px 0 0 #14583a, 0 10px 14px -8px rgba(0, 0, 0, 0.55); }
