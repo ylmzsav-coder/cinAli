@@ -113,6 +113,12 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    e) (Kullanıcı) GitHub: variable `VITE_REVENUECAT_ANDROID_KEY` (RevenueCat "Public SDK key"), secret
       `REVENUECAT_SECRET_KEY` (RevenueCat "Secret key").
    f) (Claude) Dahili testte deneme kartıyla satın al; çipin geldiğini, aynı makbuzun ikinci kez çip vermediğini doğrula.
+11. (Claude) Play Store aşamasında (madde 10 ile birlikte; kullanıcının isteği, 26.12.2026):
+   a) Canlı güncelleme (OTA): uygulamanın ekran kodu (web paketi) GitHub Pages'ten iner; ekran hataları mağaza
+      incelemesini beklemeden birkaç dakikada herkese ulaşır (Google Play kuralına uygun: uygulamanın amacı değişmez;
+      yeni izin, ödeme sistemi gibi büyük değişiklikler yine mağaza güncellemesiyle). Bozuk paket gelirse eski sürüme dönsün.
+   b) "Yeni sürüm var, güncelle" uyarısı (Play In-App Updates); ciddi hatada eski sürümü engelleyen zorunlu güncelleme
+      (sunucuda en düşük sürüm numarası).
 
 ## Cin Ali Ders Defteri
 Kullanıcı (Yılmaz Savaş; mesleği müteahhit, öğretmen değil — kendisi düzeltti, 25.12.2026) ile kelime ve harf dersleri yapıyoruz. Derslerin tamamı
