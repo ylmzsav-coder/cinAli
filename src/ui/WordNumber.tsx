@@ -507,7 +507,11 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       </table>
       {EXTRA_GROUPS.map((g) => (
         <div key={g.cls}>
-          <h3 className="wordnum-h">{g.icon} {t(g.title)}</h3>
+          {/* Enerji üçlüsü başlığı iki satır: "KÖK DEĞERİ 8" altta ortada, Uzay ve ışık gibi (kullanıcının isteği, 26.12.2026) */}
+          {g.cls === "wordnum-energy" ? (() => {
+            const full = t(g.title), i = full.lastIndexOf(", ");
+            return <h3 className="wordnum-h wordnum-space-h">{g.icon} {i < 0 ? full : <>{full.slice(0, i + 1)}<span className="wordnum-space-all">{full.slice(i + 2).toLocaleUpperCase(uiLang())}</span></>}</h3>;
+          })() : <h3 className="wordnum-h">{g.icon} {t(g.title)}</h3>}
           <table className={`wordnum-table wordnum-extra ${g.cls}`}>
             <thead>
               <tr><th>{t("wordNumWord")}</th><th>{t("wordNumStrokes")}</th><th>{t("wordNumTotal")}</th><th>{t("wordNumRoot")}</th></tr>
