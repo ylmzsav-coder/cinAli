@@ -27,7 +27,7 @@ Google Ads kampanyaları Play Console ile bağlanınca Google kendi ölçümün�
 1. **UÇAK › UÇ › AK (15 sn):** "UÇAK kelimesini ikiye böl…" yazısı; taşlar ayrılır, UÇ ve AK çıkar; son: "Türkçenin
    güzelliği! Word Uzay Okey'de keşfet". Müzik hafif. (Hazır: `store/video/kelimelerin-gucu-tr.mp4`, özgün sentez müzikli; telifsiz.)
 2. **Adının kök değeri (20 sn):** ekrana bir ad yazılır (örnek: AYŞE), harflerin kalem hareketleri sayılır, kök değeri
-   çıkar. Son: "Senin adının sayısı kaç? Yorumlara yaz!" (yorum ve paylaşım getirir). (Hazır: `store/video/adinin-kok-degeri-tr.mp4`, 24 sn: önce ET ile nasıl sayılır, sonra YILMAZ = 16 › 7.)
+   çıkar. Son: "Senin adının sayısı kaç? Yorumlara yaz!" (yorum ve paylaşım getirir). (Hazır: `store/video/adinin-kok-degeri-tr.mp4`, 33 sn: ET ile nasıl sayılır, YILMAZ = 16 › 7, Uzay 7'lisi; kart: `store/gorseller/tr/tanitim-kart-7_uzay-7lisi.png`.)
 3. **101 Okey'de okey değiştirme (20 sn):** masadaki okeyin yerine kırmızı 12 konur, okey ele gelir. "Bunu biliyor
    muydun?" başlığı.
 4. **7 oyun tek uygulamada (15 sn):** Okey, 101, Tavla, Pişti, Word Okey, Uzay, Çiftetelli hızlı geçişle; son: "Tanış,

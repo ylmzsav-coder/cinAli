@@ -121,7 +121,7 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
       (sunucuda en düşük sürüm numarası).
 12. (Kullanıcı + Claude) Reklam ve tanıtım hazır (27.12.2026; plan ve video senaryoları `store/reklam-plani.md`):
    Play metni güncel 7 oyunla (`store/google-play-tr.md`; diğer 6 dilin metni eski, Play'e yüklemeden önce güncellenecek),
-   yeni tanıtım kartları (`store/gorseller/tr/tanitim-kart-5…6`), dikey videolar (`store/video/kelimelerin-gucu-tr.mp4` 15 sn, `adinin-kok-degeri-tr.mp4` 24 sn),
+   yeni tanıtım kartları (`store/gorseller/tr/tanitim-kart-5…7`), dikey videolar (`store/video/kelimelerin-gucu-tr.mp4` 15 sn, `adinin-kok-degeri-tr.mp4` 33 sn),
    reklam ölçümü (`src/attribution.ts`: web'de utm_*, APK'da Play Install Referrer; ilk açılışta bir kez kaydedilir).
    Sıra: Firebase açık → Play yüklemesi → 2–4 hafta ücretsiz tanıtım → küçük bütçeli Google Ads uygulama kampanyası.
    Firebase kurulunca (Claude): kaynağı sunucuya yaz (`getSource()`), yönetici panelinde kaynaklara göre oyuncu sayısı göster.
