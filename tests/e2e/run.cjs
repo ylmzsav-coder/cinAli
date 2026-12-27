@@ -278,7 +278,8 @@ for (const tb of TABLES) {
       const cols = nm === "Okey" ? 13 : 15; // 101 Okey: 2 × 15 = 30 yuva (kullanıcının isteği, 24.12.2026)
       check(`${nm}: ıstaka 2 × ${cols} = ${cols * 2} yuva (boydan boya; taş yükseklikle sınırlı); 3 rakip koltuğu`, ui.slots === cols * 2 && ui.cols === cols && ui.tw > ui.sw * 0.6 && ui.seats === 3, JSON.stringify(ui));
       const top = await p.evaluate(() => { const r = (q) => document.querySelector(q)?.getBoundingClientRect(); const s = r(".numokey-game .ct-top .ok-seat.ok-top"), c = r(".numokey-game .ok-chat"), x = r(".numokey-game .ct-leave"); return { seatTop: !!s, chatRight: !!s && !!c && c.left > s.right && c.right <= x.left + 2, mic: !!document.querySelector(".numokey-game .ok-chat .voice-btn") }; });
-      const orange = await p.evaluate(() => { const b = [...document.querySelectorAll(".numokey-game .nt b")].map((x) => getComputedStyle(x).color); return b.includes("rgb(239, 108, 0)") || b.length < 5; });
+      // Eldeki taşlara bağlı değil (elde sarı taş çıkmayabilir): sarı renk değişkeni masada ölçülür
+      const orange = await p.evaluate(() => { const g = document.querySelector(".numokey-game"); const b = document.createElement("b"); b.style.color = "var(--c-sari)"; g.appendChild(b); const c = getComputedStyle(b).color; b.remove(); return c === "rgb(239, 108, 0)"; });
       check(`${nm}: sarı taşlar Word Okey'deki turuncu (#ef6c00)`, orange);
       check(`${nm}: karşıdaki oyuncu üst çubukta, sohbet sağda (çıkışın yanında), sesli sohbet düğmesi var`, top.seatTop && top.chatRight && top.mic, JSON.stringify(top));
       // Hamle süresi 38 sn: sıra bana gelince ıstakada sayaç
