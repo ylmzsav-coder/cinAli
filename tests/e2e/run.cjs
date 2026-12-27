@@ -898,8 +898,11 @@ for (const tb of TABLES) {
       check("Kelimelerin Kök Değeri: yazı kutusuna dokununca kutu ekranın üstüne, sabit başlığın hemen altına kayar (klavyenin altında kalmaz)", inTop >= headBottom && inTop < headBottom + 60, `kutunun üstü ${inTop}px, başlığın altı ${headBottom}px`);
       // Yazarken sağ köşede ✕: klavye kapanır, Kök sayfasında kalınır; karanlık modda da yazı koyu (beyaz kutuda görünür)
       const dark = await h.locator(".wordnum-input").evaluate((el) => getComputedStyle(el).color);
-      await h.locator(".wordnum-kb-x").tap(); await W(h, 300);
-      check("Kök Değeri: yazarken ✕ klavyeyi kapatır, sayfada kalınır; yazı rengi koyu", (await h.locator(".wordnum-page").count()) === 1 && (await h.locator(".wordnum-kb-x").count()) === 0 && dark === "rgb(27, 27, 27)", dark);
+      await h.locator(".wordnum-input").fill("ŞEYTAN"); await W(h, 200);
+      const hadResult = (await h.locator(".wordnum-result").count()) === 1;
+      await h.locator(".wordnum-kb-x").tap(); await W(h, 900);
+      const st = await h.evaluate(() => ({ y: Math.round(window.scrollY), v: document.querySelector(".wordnum-input").value, r: document.querySelectorAll(".wordnum-result").length }));
+      check("Kök Değeri: ✕ yazıyı ve hesap kartını kapatır, klavye kapanır, sayfanın en üstüne döner (ana menüye değil); yazı rengi koyu", hadResult && (await h.locator(".wordnum-page").count()) === 1 && st.v === "" && st.r === 0 && st.y < 5 && (await h.locator(".wordnum-kb-x").count()) === 0 && dark === "rgb(27, 27, 27)", JSON.stringify({ dark, ...st }));
       await h.locator(".wordnum-input").fill("kainat"); await W(h, 150);
       const root = (await h.locator(".wordnum-root b").innerText()).trim();
       const sum = await h.locator(".wordnum-sum").innerText();

@@ -425,14 +425,15 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
           <div className="wordnum-stroke-head">
             <h3 className="wordnum-h">✏️ {t("wordNumStrokeTitle")}</h3>
           </div>
-          <div className="wordnum-input-wrap">
+          <div className={`wordnum-input-wrap${typing || word ? " has-x" : ""}`}>
           <input ref={inputRef} className="wordnum-input" value={word} maxLength={24} autoCapitalize="characters" spellCheck={false}
             enterKeyHint="done" placeholder={t("wordNumPlaceholder")} aria-label={t("wordNumPlaceholder")}
             onChange={(e) => setWord(e.target.value)} onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
             onKeyDown={(e) => { if (e.key === "Enter") e.currentTarget.blur(); }} />
-          {/* Yazarken sağ köşede ✕: klavye kapanır, Kök sayfasında kalınır (ana menüye dönülmez; kullanıcının isteği, 27.12.2026) */}
-          {typing && <button type="button" className="wordnum-kb-x" aria-label={t("close")} title={t("close")}
-            onPointerDown={(e) => e.preventDefault()} onClick={() => inputRef.current?.blur()}>✕</button>}
+                    {/* ✕: yazı ve hesap kartı silinir, klavye kapanır, sayfanın en üstüne dönülür (kullanıcının isteği, 27.12.2026) */}
+          {(typing || word) && <button type="button" className="wordnum-kb-x" aria-label={t("close")} title={t("close")}
+            onPointerDown={(e) => e.preventDefault()}
+            onClick={() => { setWord(""); inputRef.current?.blur(); setTyping(false); window.setTimeout(() => window.scrollTo({ top: 0, behavior: "smooth" }), 60); }}>✕</button>}
           </div>
           {hasResult && (
             <div className="wordnum-result" aria-live="polite" ref={resultRef}>
