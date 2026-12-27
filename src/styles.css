@@ -4700,3 +4700,12 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 }
 .modal.profile-modal .online-n { color: #fff; font-size: 0.75rem; }
 @media (prefers-reduced-motion: reduce) { .modal.profile-modal .online-text b { animation: none; } }
+/* Kök sayfası yazı kutusu: telefon karanlık moddayken yazı beyaza dönüp beyaz kutuda görünmüyordu (27.12.2026) */
+.wordnum-input, .wordnum-alpha-input { color: #1b1b1b !important; -webkit-text-fill-color: #1b1b1b; caret-color: #ef6c00; color-scheme: light; }
+.wordnum-input-wrap { position: relative; }
+.wordnum-input-wrap .wordnum-input { padding-right: 58px; }
+.wordnum-kb-x { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; min-height: 0 !important; padding: 0 !important;
+  border-radius: 50% !important; border: 2px solid rgba(0, 0, 0, 0.55) !important; background: radial-gradient(circle at 35% 30%, #ff6b6b, #c62828) !important;
+  color: #fff !important; font-size: 1.2rem; font-weight: 900; line-height: 1; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35); }
+/* Yazarken kutu sabit başlığın altında kalmasın (başlık yapışkan; 27.12.2026) */
+.wordnum-input { scroll-margin-top: 96px !important; }

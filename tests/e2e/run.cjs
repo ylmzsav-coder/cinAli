@@ -893,7 +893,13 @@ for (const tb of TABLES) {
       await h.evaluate(() => window.scrollTo(0, 0)); await W(h, 200);
       await h.locator(".wordnum-input").tap(); await W(h, 1000);
       const inTop = await h.locator(".wordnum-input").evaluate((el) => Math.round(el.getBoundingClientRect().top));
-      check("Kelimelerin Kök Değeri: yazı kutusuna dokununca kutu ekranın üstüne kayar (klavyenin altında kalmaz)", inTop >= 0 && inTop < 40, `kutunun üstü ${inTop}px`);
+      // Başlık sabit (yapışkan): kutu başlığın hemen altına gelir, başlığın altında kalmaz
+      const headBottom = await h.locator(".wordnum-page > .wordnum-hero-row").first().evaluate((el) => Math.round(el.getBoundingClientRect().bottom));
+      check("Kelimelerin Kök Değeri: yazı kutusuna dokununca kutu ekranın üstüne, sabit başlığın hemen altına kayar (klavyenin altında kalmaz)", inTop >= headBottom && inTop < headBottom + 60, `kutunun üstü ${inTop}px, başlığın altı ${headBottom}px`);
+      // Yazarken sağ köşede ✕: klavye kapanır, Kök sayfasında kalınır; karanlık modda da yazı koyu (beyaz kutuda görünür)
+      const dark = await h.locator(".wordnum-input").evaluate((el) => getComputedStyle(el).color);
+      await h.locator(".wordnum-kb-x").tap(); await W(h, 300);
+      check("Kök Değeri: yazarken ✕ klavyeyi kapatır, sayfada kalınır; yazı rengi koyu", (await h.locator(".wordnum-page").count()) === 1 && (await h.locator(".wordnum-kb-x").count()) === 0 && dark === "rgb(27, 27, 27)", dark);
       await h.locator(".wordnum-input").fill("kainat"); await W(h, 150);
       const root = (await h.locator(".wordnum-root b").innerText()).trim();
       const sum = await h.locator(".wordnum-sum").innerText();
