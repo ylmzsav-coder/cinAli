@@ -15,6 +15,8 @@ public class MainActivity extends BridgeActivity {
     public void onCreate(Bundle savedInstanceState) {
         // Akış sayfaları için ekran yönü eklentisi (dikey / yatay)
         registerPlugin(OrientationPlugin.class);
+        // Reklam ölçümü: Play yükleme kaynağı
+        registerPlugin(InstallReferrerPlugin.class);
         super.onCreate(savedInstanceState);
         hideSystemBars();
     }

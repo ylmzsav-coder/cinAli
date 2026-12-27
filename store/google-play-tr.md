@@ -1,47 +1,63 @@
 # Google Play mağaza metni — Türkçe
 
+Güncellendi: 27.12.2026 (7 oyun: Word Okey, Okey, 101 Okey, Tavla, Pişti, Uzay, Çiftetelli).
+Dikkat: "çevrimiçi", "sohbet", "arkadaş" anlatan cümleler Firebase açılmadan yüklenmez (Google yanıltıcı sayabilir);
+Firebase açılmadan yüklenecekse ⚡ işaretli satırlar çıkarılır.
+
 ## Uygulama adı (en çok 30 karakter)
-Word Uzay Okey
+Word Uzay Okey: Okey ve Tavla
 
 ## Kısa açıklama (en çok 80 karakter)
-Harflerle okey: kelime kur, el aç, ilk bitiren kazanır! Uzay oyunları da var
+Okey, 101 Okey, Tavla, Pişti ve harflerle Word Okey: 7 oyun tek uygulamada!
 
 ## Tam açıklama (en çok 4000 karakter)
-Okeyi severek oynuyorsanız, şimdi aynı heyecanı harflerle yaşayın! Word Uzay Okey'de ıstakanızdaki harf taşlarıyla kelimeler kurar, elinizi açar, yerdeki kelimelere harf işlersiniz. Taşlarını ilk bitiren oyuncu kazanır.
+Okey masasının, tavla tahtasının ve kâğıt oyununun keyfi tek uygulamada! Word Uzay Okey'de 7 oyun var: bildiğimiz Okey ve 101 Okey, Tavla, Pişti, harflerle oynanan Word Okey, Uzay ve Çiftetelli. Tanış, sohbet et, oyna!
 
-🔤 HARFLERLE OKEY
-• Istakanızdaki taşları sürükleyip dizin, kelimelerinizi kurun.
-• Her harfin değeri alfabedeki sırasıdır; yere açtığınız kelimelerin toplamı el açma sınırını geçmelidir.
-• Açtıktan sonra kendi kelimelerinize ya da rakiplerinizin kelimelerine baştan ya da sondan harf ekleyerek yeni kelimeler yapın.
-• Joker taşı her harfin yerine geçer.
-• Her hamle için süre sayacı vardır; oyun hızlı ve heyecanlı akar.
+🀄 OKEY VE 101 OKEY
+• 4 kişilik klasik Okey: 106 taş, okey taşı, gösterge, çift ve per.
+• 101 Okey: 101 ile el aç, yerdeki perlere taş işle, okeyi değiştir.
+• Üç masa: 100, 1.000 ve 5.000 çip; kazanana giriş × 4.
 
-🎲 MASALAR
-• Çayhane: başlangıç masası; iki harfli kelimeler de geçerlidir.
-• Çarli, Sosyete ve Fifty Cent: en az üç harfli kelimelerle oynanan, başarı oranı şartlı üst masalar.
-• Word 101 Masa 1 ve Masa 2: iki kişilik kelime yarışı; 76 taş, herkese 19 taş.
+🎲 TAVLA
+• Zar at, pullarını topla; kapı, kırma ve mars.
+• Her hamle için 57 saniye.
 
-🚀 UZAY OYUNU VE ÇİFTETELLİ
-• Uzay: Gezegenler, Güneş, Ay, Yıldız, Astronot, Uzaylı ve Mekik taşlarıyla 14 farklı figürü toplayın.
-• Çiftetelli: Uzay taşlarıyla 11 çift tamamlayan ilk oyuncu olun.
-• Özgün çizimli taşlar, yıldırım joker.
+🃏 PİŞTİ
+• Klasik deste, pişti ve vale ile masayı topla.
 
-🔢 KELİMELERİN KÖK DEĞERİ
-Adınızı yazın, harflerin kalem hareketlerini sayın, kelimenizin kök değerini öğrenin! Harf sayısal hesabını da görün, sonucu resimli kart olarak arkadaşlarınızla paylaşın.
+🔤 WORD OKEY: HARFLERLE OKEY
+• Istakandaki harf taşlarıyla kelime kur, elini aç, yerdeki kelimelere harf işle.
+• Çayhane, Çarli, Sosyete ve Fifty Cent masaları.
+• Aynı harf (KKK) ve alfabe (ABC) perleri.
 
-🎁 HEDİYELER
+🚀 UZAY VE ÇİFTETELLİ
+• Uzay: gezegen, Güneş, Ay, astronot ve mekik taşlarıyla 14 figürü tamamla.
+• Çiftetelli: 10 çifti ilk tamamlayan kazanır.
+
+⚡ 💬 TANIŞ, SOHBET ET
+• Masada yazılı ve sesli sohbet (18 yaş ve üstü).
+• Profil sayfanda paylaşım yap, takipçini artır; arkadaşına oyun isteği gönder.
+
+√ KELİMELERİN KÖK DEĞERİ VE KELİMELERİN GÜCÜ
+Adını yaz, harflerin kalem hareketlerini say, adının kök değerini öğren! Kelimelerin Gücü kartlarında kelimelerin içinden çıkan kelimeleri keşfet, arkadaşlarınla paylaş.
+
+🎁 HEDİYE ÇİP
 • Yeni oyunculara 999 çip hoş geldin hediyesi.
-• Arkadaşını davet et: davet linkinizle gelen arkadaşınıza hediye çip, size günlük davet ödülü.
-• Çipi biten oyuncuya 12 saat sonra ücretsiz çip.
-• İsterseniz reklam izleyerek ek çip kazanın.
+• Her gün çip yağmuru: çipin azalınca günde bir kez ücretsiz çip.
+• Arkadaşını davet et: arkadaşına 380 çip, sana 190 çip.
+• İstersen reklam izleyerek ek çip kazan.
 
 🏆 İLERLEME
-• Başarı oranınız ve seviyeniz profilinizde görünür.
-• Başarı oranınızı yükselterek üst masalara oturun.
+• Başarı oranın ve seviyen profilinde.
+• "Başarı oranı en yüksekler" ve "En çok çip kazananlar" listeleri.
 
 🌍 7 DİL
-Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca ve Portekizce; her dilin kendi sözlüğü ve harf destesiyle.
+Türkçe, İngilizce, Almanca, Fransızca, İspanyolca, İtalyanca ve Portekizce.
 
 Bilmeniz gerekenler:
 • Oyundaki çipler sanal oyun parasıdır; gerçek paraya çevrilemez, para ya da ödül kazandırmaz.
 • Oyun ücretsizdir; isteğe bağlı uygulama içi satın almalar ve reklamlar içerir.
+• 15 yaşından küçükler oynayamaz.
+
+## Arama kelimeleri (açıklamada geçenler; Play ayrı kelime alanı istemez)
+okey, 101 okey, tavla, pişti, kelime oyunu, harf okey, online okey, sohbetli okey, uzay oyunu, kâğıt oyunu

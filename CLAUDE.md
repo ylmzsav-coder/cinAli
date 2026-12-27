@@ -119,6 +119,12 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
       yeni izin, ödeme sistemi gibi büyük değişiklikler yine mağaza güncellemesiyle). Bozuk paket gelirse eski sürüme dönsün.
    b) "Yeni sürüm var, güncelle" uyarısı (Play In-App Updates); ciddi hatada eski sürümü engelleyen zorunlu güncelleme
       (sunucuda en düşük sürüm numarası).
+12. (Kullanıcı + Claude) Reklam ve tanıtım hazır (27.12.2026; plan ve video senaryoları `store/reklam-plani.md`):
+   Play metni güncel 7 oyunla (`store/google-play-tr.md`; diğer 6 dilin metni eski, Play'e yüklemeden önce güncellenecek),
+   yeni tanıtım kartları (`store/gorseller/tr/tanitim-kart-5…6`), 15 sn dikey video (`store/video/kelimelerin-gucu-tr.mp4`),
+   reklam ölçümü (`src/attribution.ts`: web'de utm_*, APK'da Play Install Referrer; ilk açılışta bir kez kaydedilir).
+   Sıra: Firebase açık → Play yüklemesi → 2–4 hafta ücretsiz tanıtım → küçük bütçeli Google Ads uygulama kampanyası.
+   Firebase kurulunca (Claude): kaynağı sunucuya yaz (`getSource()`), yönetici panelinde kaynaklara göre oyuncu sayısı göster.
 
 ## Cin Ali Ders Defteri
 Kullanıcı (Yılmaz Savaş; mesleği müteahhit, öğretmen değil — kendisi düzeltti, 25.12.2026) ile kelime ve harf dersleri yapıyoruz. Derslerin tamamı

@@ -6,6 +6,7 @@ import { installCrashReporter } from "./crash";
 import { ErrorBoundary } from "./ui/ErrorBoundary";
 import { unlockAudio } from "./feedback";
 import "./styles.css";
+import { captureSource } from "./attribution";
 
 if (Capacitor.isNativePlatform()) {
   // Mobil uygulama: koyu zemin üzerinde açık renkli durum çubuğu
@@ -78,6 +79,8 @@ if (Capacitor.isNativePlatform()) {
 installCrashReporter();
 unlockAudio();
 // Giriş müziğini önceden işle: dokunulunca takılmadan çalar
+// Reklam ölçümü: oyuncunun geldiği kaynak (ilk açılışta bir kez)
+void captureSource();
 import("./music").then((m) => m.prepareMusic()).catch(() => {});
 // El sonu müziklerini de önceden işle (giriş müziğinden sonra, boşta)
 setTimeout(() => void import("./jingles").then((m) => m.prepareJingles()).catch(() => {}), 2000);
