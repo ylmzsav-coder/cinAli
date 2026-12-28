@@ -886,6 +886,11 @@ for (const tb of TABLES) {
       check("Kök Değeri: Facebook, Twitter, TikTok düğmeleri yok; Biyografi'nin altında KELİMELERİN GÜCÜ düğmesi", (await h.locator(".wordnum-tw-btn, .wordnum-tt-btn, .login-fb.wordnum-fb-btn").count()) === 0 && /KELİMELERİN GÜCÜ SAYFASI/.test(await h.locator(".wordnum-power-btn").innerText()));
       await h.locator(".wordnum-power-btn").tap(); await W(h, 200);
       check("Kök Değeri: Kelimelerin Gücü sayfası açılır, Geri ile Kök sayfasına döner", (await h.locator(".wordpower-page").count()) === 1 && /KELİMELERİN GÜCÜ/.test(await h.locator(".wordpower-page h1").innerText()));
+      // Kart numarası: her kartın resminin sağ üst köşesinde kırmızı yuvarlak; en alttaki kart 1, yukarı doğru artar
+      await W(h, 600);
+      const nos = await h.locator(".wordpower-page .power-no").allInnerTexts();
+      const noPos = await h.locator(".wordpower-card").first().evaluate((c) => { const i = c.querySelector(".wordpower-img").getBoundingClientRect(), n = c.querySelector(".power-no").getBoundingClientRect(); return { right: Math.round(i.right - n.right), top: Math.round(n.top - i.top), bg: getComputedStyle(c.querySelector(".power-no")).backgroundImage }; });
+      check("Kelimelerin Gücü: kartlar numaralı (en alttaki 1), numara resmin sağ üst köşesinde kırmızı yuvarlakta", nos.length > 0 && nos.map(Number).join() === nos.map((_, i) => nos.length - i).join() && noPos.right >= 0 && noPos.right < 20 && noPos.top >= 0 && noPos.top < 20 && /198, 40, 40|c62828/i.test(noPos.bg), JSON.stringify({ nos, noPos }));
       await h.locator(".wordpower-page .wordnum-x").tap(); await W(h, 200);
       const lastTable = await h.locator(".wordnum-page table").last().getAttribute("class");
       check("Kök Değeri: Okyanuslar tablosu ve Harf sayısal hesabı kaldırıldı; en altta Dağlar", (await h.locator(".wordnum-ocean-table").count()) === 0 && !/Harf sayısal hesabı/.test(await h.locator(".wordnum-page").innerText()) && /wordnum-mountain-table/.test(lastTable || ""));

@@ -659,11 +659,15 @@ function WordPower({ onBack }: { onBack: () => void }) {
       </div>
       {cards.length === 0 ? (
         <section className="ev-card wordpower-empty"><p>🗂️ {t("wordPowerSoon")}</p></section>
-      ) : cards.map((c) => (
+      ) : cards.map((c, i) => (
         <section key={c.id} className="ev-card wordpower-card" aria-label={c.title}>
           <h3 className="wordnum-h">{c.title}</h3>
           {powerDate(c.date) && <p className="wordpower-date">📅 {powerDate(c.date)}</p>}
-          <img src={powerImg(c)} alt={c.title} className="wordpower-img" crossOrigin="anonymous" />
+          {/* Kart numarası: en alttaki kart 1, yukarı doğru artar; resmin sağ üst köşesinde kırmızı yuvarlak (kullanıcının isteği, 28.12.2026) */}
+          <div className="power-img-wrap">
+            <img src={powerImg(c)} alt={c.title} className="wordpower-img" crossOrigin="anonymous" />
+            <span className="power-no">{cards.length - i}</span>
+          </div>
           <PowerSocial c={c} />
         </section>
       ))}

@@ -4709,3 +4709,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   color: #fff !important; font-size: 1.2rem; font-weight: 900; line-height: 1; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35); }
 /* Yazarken kutu sabit başlığın altında kalmasın (başlık yapışkan; 27.12.2026) */
 .wordnum-input { scroll-margin-top: 96px !important; }
+
+/* Kelimelerin Gücü kart numarası: resmin sağ üst köşesinde kırmızı yuvarlak, beyaz rakam (en alttaki kart 1) */
+.power-img-wrap { position: relative; }
+.power-img-wrap > img { display: block; }
+.power-no { position: absolute; top: 8px; right: 8px; min-width: 38px; height: 38px; padding: 0 6px; border-radius: 19px; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(circle at 35% 30%, #ff6b6b, #c62828 70%); color: #fff; font-weight: 900; font-size: 1.25rem; line-height: 1;
+  box-shadow: 0 3px 0 #7f1010, 0 4px 10px rgba(0,0,0,.35); text-shadow: 0 1px 2px rgba(0,0,0,.35); pointer-events: none; }
+.wordpower-card .power-no { top: 14px; }

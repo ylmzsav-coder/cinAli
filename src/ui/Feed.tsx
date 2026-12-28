@@ -463,7 +463,7 @@ function fresh(a: FeedAuthor, ctx: Ctx): FeedAuthor {
 
 /** Ana Akış'ta Kelimelerin Gücü kartı (kullanıcının isteği, 26.12.2026): Beğen | Yorum | Paylaş; beğeni ve yorumlar
  *  Kelimelerin Gücü sayfasındakiyle aynı. Oyuncular kartı Paylaş ile arkadaşlarına gönderebilir. */
-function PowerPost({ c }: { c: PowerCard }) {
+function PowerPost({ c, no }: { c: PowerCard; no: number }) {
   const [zoom, setZoom] = useState(false);
   return (
     <article className="feed-post feed-power">
@@ -475,7 +475,10 @@ function PowerPost({ c }: { c: PowerCard }) {
         </div>
       </div>
       <p className="feed-text">{c.title}</p>
-      <img className="feed-img feed-img-open" src={powerImg(c)} alt={c.title} loading="lazy" crossOrigin="anonymous" onClick={() => setZoom(true)} />
+      <div className="power-img-wrap">
+        <img className="feed-img feed-img-open" src={powerImg(c)} alt={c.title} loading="lazy" crossOrigin="anonymous" onClick={() => setZoom(true)} />
+        <span className="power-no">{no}</span>
+      </div>
       {zoom && <ImageViewer src={powerImg(c)} alt={c.title} onClose={() => setZoom(false)} />}
       <PowerSocial c={c} />
     </article>
@@ -762,7 +765,7 @@ export function FeedModal({ onClose, draft, onGame, onAsyncGame, onJoin, start =
           {loadErr && <p className="feed-err">{loadErr} <button type="button" className="link" onClick={() => void load()}>{t("retry")}</button></p>}
           {posts === null ? <p className="feed-empty muted">…</p>
             : posts.length === 0 && !(view.tab === "all" && power.length) ? <p className="feed-empty muted">{t(view.tab === "player" ? "feedEmptyPlayer" : "feedEmpty")}</p>
-            : feedItems(view.tab === "all" ? power : [], posts).map((x) => "c" in x ? <PowerPost key={"guc_" + x.c.id} c={x.c} /> : <PostCard key={x.p.id} p={x.p} ctx={ctx} isNew={x.p.id === freshId} />)}
+            : feedItems(view.tab === "all" ? power : [], posts).map((x) => "c" in x ? <PowerPost key={"guc_" + x.c.id} c={x.c} no={power.length - power.indexOf(x.c)} /> : <PostCard key={x.p.id} p={x.p} ctx={ctx} isNew={x.p.id === freshId} />)}
           {posts && more.more && <button type="button" className="feed-more" onClick={() => void load(more.next)}>{t("feedMore")}</button>}
         </div>
         {note && (
