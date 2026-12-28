@@ -17,16 +17,16 @@ export type PowerCard = { id: string; title: string; img: string; date?: string 
 const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href);
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
-  { id: "av-su", title: "AV = SU › suyun yolculuğu", img: "power/av-su-14.jpg", date: "2026-12-28" },
+  { id: "av-su", title: "AV = SU › suyun yolculuğu", img: "power/av-su-15.jpg", date: "2026-12-28" },
   { id: "ucak", title: "UÇAK › UÇ › AK", img: "power/ucak.jpg", date: "2026-12-25" },
   { id: "uzay", title: "UZAY › UZA-Y › UZA", img: "power/uzay.jpg", date: "2026-12-25" },
   { id: "et", title: "ET › masa ve balta", img: "power/et.jpg", date: "2026-12-25" },
   { id: "oto", title: "OTO › tekerlek ve dingil", img: "power/oto.jpg", date: "2026-12-25" },
   { id: "su", title: "SU › dere ve bardak", img: "power/su.jpg", date: "2026-12-25" },
   { id: "ev", title: "EV › zemin, duvar ve çatı", img: "power/ev.jpg", date: "2026-12-25" },
-  { id: "uzay-6lisi", title: "UZAY 6'LISI › hepsi 16, kök değeri 7", img: "power/uzay-6lisi-4.jpg", date: "2026-12-28" },
-  { id: "dag-12lisi", title: "DAĞ 12'LİSİ › hepsi 16, kök değeri 7", img: "power/dag-12lisi-2.jpg", date: "2026-12-28" },
-  { id: "enerji-3lusu", title: "ENERJİ 3'LÜSÜ › hepsi 17, kök değeri 8", img: "power/enerji-3lusu.jpg", date: "2026-12-28" },
+  { id: "uzay-6lisi", title: "UZAY 6'LISI › hepsi 16, kök değeri 7", img: "power/uzay-6lisi-5.jpg", date: "2026-12-28" },
+  { id: "dag-12lisi", title: "DAĞ 12'LİSİ › hepsi 16, kök değeri 7", img: "power/dag-12lisi-3.jpg", date: "2026-12-28" },
+  { id: "enerji-3lusu", title: "ENERJİ 3'LÜSÜ › hepsi 17, kök değeri 8", img: "power/enerji-3lusu-2.jpg", date: "2026-12-28" },
 ];
 export const powerDate = (d?: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
