@@ -18,9 +18,9 @@
     "date": "2026-12-29"
   },
   {
-    "id": "tehlikeli-atcilar",
-    "title": "Tehlikeli ATÇI'lar › 40 haramiler",
-    "img": "power/tehlikeli-atcilar.jpg",
+    "id": "yolda-ot",
+    "title": "YOLDA OT VAR › 19 kelime",
+    "img": "power/yolda-ot.jpg",
     "date": "2026-12-29"
   },
   {
@@ -30,16 +30,16 @@
     "date": "2026-12-29"
   },
   {
+    "id": "tehlikeli-atcilar",
+    "title": "Tehlikeli ATÇI'lar › 40 haramiler",
+    "img": "power/tehlikeli-atcilar.jpg",
+    "date": "2026-12-29"
+  },
+  {
     "id": "av-su",
     "title": "AV = SU › suyun yolculuğu",
     "img": "power/av-su-15.jpg",
     "date": "2026-12-28"
-  },
-  {
-    "id": "yolda-ot",
-    "title": "YOLDA OT VAR › 19 kelime",
-    "img": "power/yolda-ot.jpg",
-    "date": "2026-12-29"
   },
   {
     "id": "arkadas",
