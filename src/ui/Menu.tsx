@@ -538,8 +538,6 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <button type="button" className="leader-btn leader-wordnum hub-kok-btn login-btn login-email" onClick={onWordNum}>
                 {/* Girişteki siyah "E-posta ile bağlan" düğmesinin aynısı: parlak siyah, solda simge, büyük harf yazı (kullanıcının isteği, 24.12.2026) */}
                 <span className="login-ico" aria-hidden>√</span><span className="login-text">{t("wordNumMenu").toLocaleUpperCase(uiLocale())}</span>
-                {/* Kelimelerin Gücü düğmesi gibi: kıpırdayan kırmızı ok, yanıp sönen yazı (kullanıcının isteği, 29.12.2026) */}
-                <svg className="hub-kok-arrow" viewBox="0 0 24 24" aria-hidden><path d="M3 9.5h10V5l8 7-8 7v-4.5H3z" fill="#e53935" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" /></svg>
               </button>
             </div>
           )}
