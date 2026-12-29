@@ -4775,3 +4775,16 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 @media (prefers-reduced-motion: reduce) { .top-pill.shop-top .top-pill-label { animation: none; } }
 /* Profilim ve Ana akış: sarı çok parlıyordu, turuncu zemin (kullanıcının isteği, 29.12.2026) */
 .hub-leaders .leader-feed-all, .hub-leaders .leader-feed-mine { background: linear-gradient(#ffb74d, #f57c00) !important; color: #2a1600 !important; }
+/* Başlangıç ekranı: "Başlamak için dokunun" yerine yeşil parlak HEMEN OYNA düğmesi, beyaz yazı yanıp söner (kullanıcının isteği, 30.12.2026) */
+.splash-tap.splash-play {
+  display: inline-block; padding: 0.55em 1.9em; border-radius: 16px; font-size: clamp(18px, 5vh, 30px); font-weight: 900; letter-spacing: 0.08em;
+  color: #fff; background: linear-gradient(#7ed957 0%, #43a047 48%, #2e7d32 52%, #1b5e20 100%);
+  border: 3px solid #c8f5a8; box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 5px 0 #0f3d12, 0 10px 22px rgba(0, 0, 0, 0.45);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); animation: splash-play-blink 1.6s ease-in-out infinite;
+}
+@keyframes splash-play-blink {
+  0%, 100% { color: #fff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 0 0 rgba(255, 255, 255, 0); }
+  50% { color: #fffde7; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35), 0 0 14px rgba(255, 255, 255, 0.95), 0 0 26px rgba(255, 255, 200, 0.7); }
+}
+.splash-hit:active .splash-play { transform: translateY(3px); box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.55), 0 2px 0 #0f3d12; }
+@media (prefers-reduced-motion: reduce) { .splash-tap.splash-play { animation: none; } }

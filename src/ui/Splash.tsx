@@ -6,7 +6,7 @@ import { birthYear, tooYoung } from "../age";
 import { LegalOverlay } from "./Terms";
 import { useState } from "react";
 import { type Account, type LoginMethod, loadAccount, saveAccount } from "../account";
-import { errorText, t, uiLang } from "../i18n";
+import { errorText, t, uiLang, uiLocale } from "../i18n";
 import { CLOUD, connectEmail, connectFacebook, resetPassword } from "../online/cloud";
 import { BrandLogo, CinAliTile } from "./BrandLogo";
 
@@ -105,7 +105,7 @@ export function Splash({ onStart }: { onStart: () => void }) {
       <div className="splash">
         <button type="button" className="splash-hit" onClick={() => gated(onStart)} aria-label={t("tapToStart")}>
                     <span className="splash-logo"><BrandLogo size="lg" /><CinAliTile /></span>
-          <span className="splash-tap">{t("tapToStart")}</span>
+          <span className="splash-tap splash-play">{t("welcomePlay").toLocaleUpperCase(uiLocale())}</span>
         </button>
         <div className="splash-account">
           {account.method === "guest" ? t("accountGuest") : account.method === "facebook" ? t("accountFacebook") : t("accountEmail", { email: account.email ?? "" })}
