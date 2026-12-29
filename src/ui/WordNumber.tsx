@@ -459,6 +459,8 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
             {/* Ana menüdeki Kelimelerin Kök Değeri düğmesinin aynısı: parlak siyah, solda √ (kullanıcının isteği, 25.12.2026) */}
             <button type="button" className="login-btn login-email wordnum-power-btn" onClick={() => { setPower(true); window.scrollTo(0, 0); }}>
               <span className="login-ico" aria-hidden>√</span><span className="login-text">{t("wordPowerBtn").toLocaleUpperCase(uiLang())}</span>
+              {/* Sağda kırmızı ok: düğme olduğu belli olsun (kullanıcının isteği, 29.12.2026) */}
+              <svg className="wordnum-power-arrow" viewBox="0 0 24 24" aria-hidden><path d="M3 9.5h10V5l8 7-8 7v-4.5H3z" fill="#e53935" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" /></svg>
             </button>
           </div>
           {/* Geri: Otobiyografi düğmesinin hemen üstünde, ana menüye (kullanıcının isteği, 25.12.2026) */}

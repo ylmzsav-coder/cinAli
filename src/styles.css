@@ -4719,3 +4719,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .wordpower-card .power-no { top: 14px; }
 /* Kelimelerin Gücü: resme dokununca tam ekran büyür (kullanıcının isteği, 29.12.2026) */
 .wordpower-img { cursor: zoom-in; }
+
+/* Kelimelerin Gücü düğmesi: sağda kırmızı ok, hafifçe ileri geri kıpırdar (kullanıcının isteği, 29.12.2026) */
+.wordnum-page .wordnum-power-btn.login-btn { padding-right: 48px !important; }
+.wordnum-page .wordnum-power-btn .wordnum-power-arrow { position: absolute; right: 12px; top: 50%; width: 30px; height: 30px; margin-top: -15px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); animation: wordnum-arrow-nudge 1.6s ease-in-out infinite; }
+@keyframes wordnum-arrow-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
+@media (prefers-reduced-motion: reduce) { .wordnum-page .wordnum-power-btn .wordnum-power-arrow { animation: none; } }
+@media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn.login-btn { padding-right: 30px !important; } .wordnum-page .wordnum-power-btn .wordnum-power-arrow { width: 20px; height: 20px; margin-top: -10px; right: 6px; } }
