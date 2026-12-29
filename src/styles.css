@@ -4758,3 +4758,10 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub-kok-btn.login-btn .login-text { animation: wordnum-power-blink 1.8s ease-in-out infinite; }
 @media (max-height: 380px) { .hub-kok-btn .hub-kok-arrow { width: 22px; height: 22px; margin-top: -11px; right: 10px; } }
 @media (prefers-reduced-motion: reduce) { .hub-kok-btn .hub-kok-arrow, .hub-kok-btn.login-btn .login-text { animation: none; } }
+/* Ana menüdeki Profilim düğmesi: sarı zemin parlayıp söner, düğme olduğu belli olsun (kullanıcının isteği, 29.12.2026) */
+.hub-leaders .leader-feed-mine { animation: profile-btn-glow 1.8s ease-in-out infinite; }
+@keyframes profile-btn-glow {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 0 rgba(255, 230, 120, 0)); }
+  50% { filter: brightness(1.28) drop-shadow(0 0 12px rgba(255, 230, 120, 0.95)); }
+}
+@media (prefers-reduced-motion: reduce) { .hub-leaders .leader-feed-mine { animation: none; } }
