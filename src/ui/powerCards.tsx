@@ -17,6 +17,7 @@ export type PowerCard = { id: string; title: string; img: string; date?: string 
 const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href);
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
+  { id: "yaratma", title: "YARATMA › TAM, ARA, ATMA", img: "power/yaratma.jpg", date: "2026-12-29" },
   { id: "bilim", title: "BİLİM › BİL, İLİM, MİL", img: "power/bilim.jpg", date: "2026-12-29" },
   { id: "av-su", title: "AV = SU › suyun yolculuğu", img: "power/av-su-15.jpg", date: "2026-12-28" },
   { id: "ucak", title: "UÇAK › UÇ › AK", img: "power/ucak-2.jpg", date: "2026-12-25" },
