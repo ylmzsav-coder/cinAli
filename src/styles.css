@@ -4750,3 +4750,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 }
 @keyframes rotate-phone-up { 0%, 20% { transform: rotate(-90deg); } 50%, 80% { transform: rotate(0); } 100% { transform: rotate(-90deg); } }
 @keyframes portrait-hint-life { 0% { opacity: 0; } 6% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }
+
+/* Ana menüdeki Kelimelerin Kök Değeri düğmesi: Kelimelerin Gücü düğmesi gibi kırmızı ok + beyazdan kırmızıya yanıp sönen yazı (29.12.2026) */
+.hub-kok-row > .hub-kok-btn.login-btn { position: relative; }
+.hub-kok-btn .hub-kok-arrow { position: absolute; right: 14px; top: 50%; width: 28px; height: 28px; margin-top: -14px;
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); animation: wordnum-arrow-nudge 1.6s ease-in-out infinite; }
+.hub-kok-btn.login-btn .login-text { animation: wordnum-power-blink 1.8s ease-in-out infinite; }
+@media (max-height: 380px) { .hub-kok-btn .hub-kok-arrow { width: 22px; height: 22px; margin-top: -11px; right: 10px; } }
+@media (prefers-reduced-motion: reduce) { .hub-kok-btn .hub-kok-arrow, .hub-kok-btn.login-btn .login-text { animation: none; } }
