@@ -307,7 +307,7 @@ const tr = {
   wordNumMail: "E-posta",
   wordPowerTitle: "Kelimelerin Gücü",
   wordPowerSoon: "Kartlar yakında burada paylaşılacak.",
-  wordPowerBtn: "Kelimelerin Gücü Sayfası",
+  wordPowerBtn: "Kelimelerin Gücü",
   wordNumSpaceNote: "Dip not: Uzayla ilgili 6 ayrı kelimenin aynı kök değerini vermesi 59.049'da 1 ihtimaldir (yaklaşık %0,0017); toplamlarının da tam 16 olması yaklaşık 400.000'de 1'dir.",
   wordNumWord: "Kelime",
   wordNumStrokes: "Hareketler",

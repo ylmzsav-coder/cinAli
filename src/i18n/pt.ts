@@ -306,7 +306,7 @@ const pt: Messages = {
   wordNumMail: "E-mail",
   wordPowerTitle: "O poder das palavras",
   wordPowerSoon: "Em breve, cartões serão compartilhados aqui.",
-  wordPowerBtn: "Página O poder das palavras",
+  wordPowerBtn: "O poder das palavras",
   wordNumSpaceNote: "Nota: a probabilidade de as seis palavras do espaço terem o mesmo valor raiz é de 1 em 59.049 (cerca de 0,0017%); de as seis somarem exatamente 16, de cerca de 1 em 400.000.",
   wordNumWord: "Palavra",
   wordNumStrokes: "Traços",

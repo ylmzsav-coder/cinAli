@@ -306,7 +306,7 @@ const de: Messages = {
   wordNumMail: "E-Mail",
   wordPowerTitle: "Die Kraft der Wörter",
   wordPowerSoon: "Karten werden bald hier geteilt.",
-  wordPowerBtn: "Seite: Die Kraft der Wörter",
+  wordPowerBtn: "Die Kraft der Wörter",
   wordNumSpaceNote: "Hinweis: Die Wahrscheinlichkeit, dass die sechs Weltraum-Wörter denselben Wurzelwert haben, liegt bei 1 zu 59.049 (etwa 0,0017 %); dass alle sechs genau 16 ergeben, bei etwa 1 zu 400.000.",
   wordNumWord: "Wort",
   wordNumStrokes: "Striche",
