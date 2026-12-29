@@ -89,7 +89,7 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    "My personal account"). Sonra (Claude): Claude GitHub uygulamasını organizasyona kurdur, depoyu organizasyona taşıt ve adını
    `worduzayokey.github.io` yaptır; koddaki adresleri (paylaşım bağlantısı, vite `base`, bu dosyadaki linkler) güncelle;
    eski `ylmzsav-coder.github.io/cinAli` adresine yeni adrese yönlendiren sayfa koy.
-7. (Kullanıcı) Play Store / tanıtım: reklam videoları hazır (21.12.2026): 7 oyunu tanıtan 32 sn'lik film, yatay
+7. (Kullanıcı) Play Store / tanıtım: reklam videoları hazır (21.12.2026): 7 oyunu tanıtan 45 sn'lik film (29.12.2026: profil sahnesinden sonra Kelimelerin Gücü reklam kartı eklendi; kartta O FM, ARKADAŞ, Tehlikeli ATÇI'lar, AV = SU, UZAY 6'LISI; dört tanıtım kartının logosu WORD UZAY OKEY oldu), yatay
    (`WordUzayOkey-reklam-h.mp4`) ve dikey (`WordUzayOkey-reklam-v.mp4`); sohbette gönderildi, depoda yok.
    Google Play için 4 tanıtım kartı da hazır (25.12.2026; 1080 × 1920, `WordUzayOkey-kart-1…4.png`; sohbette gönderildi,
    depoda yok): 1) 7 oyun tek uygulamada + "TANIŞ, SOHBET ET, OYNA!", 2) yeni insanlarla tanış, sohbet et, 3) profilden
