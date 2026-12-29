@@ -4727,3 +4727,10 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 @keyframes wordnum-arrow-nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(4px); } }
 @media (prefers-reduced-motion: reduce) { .wordnum-page .wordnum-power-btn .wordnum-power-arrow { animation: none; } }
 @media (min-width: 561px) and (orientation: landscape) { .wordnum-page .wordnum-power-btn.login-btn { padding-right: 30px !important; } .wordnum-page .wordnum-power-btn .wordnum-power-arrow { width: 20px; height: 20px; margin-top: -10px; right: 6px; } }
+/* Kelimelerin Gücü düğmesinin yazısı beyazdan kırmızıya yanıp söner (İzle kazan gibi; kullanıcının isteği, 29.12.2026) */
+.wordnum-page .wordnum-power-btn .login-text { animation: wordnum-power-blink 1.8s ease-in-out infinite; }
+@keyframes wordnum-power-blink {
+  0%, 100% { color: #ffffff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+  50% { color: #ff4d4d; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), 0 0 10px rgba(255, 60, 60, 0.75); }
+}
+@media (prefers-reduced-motion: reduce) { .wordnum-page .wordnum-power-btn .login-text { animation: none; } }
