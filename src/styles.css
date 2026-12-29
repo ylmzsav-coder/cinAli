@@ -4765,3 +4765,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   50% { filter: brightness(1.28) drop-shadow(0 0 12px rgba(255, 230, 120, 0.95)); }
 }
 @media (prefers-reduced-motion: reduce) { .hub-leaders .leader-feed-mine, .hub-leaders .leader-feed-all { animation: none; } }
+/* Ana menüdeki Mağaza düğmesi: yazı beyazdan kırmızıya yanıp söner (Kelimelerin Gücü gibi; kullanıcının isteği, 29.12.2026) */
+.top-pill.shop-top .top-pill-label { animation: shop-label-blink 1.8s ease-in-out infinite; }
+/* renk başka yerde !important beyaz; yanıp sönme -webkit-text-fill-color ile */
+@keyframes shop-label-blink {
+  0%, 100% { -webkit-text-fill-color: #ffffff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35); }
+  50% { -webkit-text-fill-color: #ff4d4d; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), 0 0 10px rgba(255, 60, 60, 0.75); }
+}
+@media (prefers-reduced-motion: reduce) { .top-pill.shop-top .top-pill-label { animation: none; } }
