@@ -4734,3 +4734,19 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   50% { color: #ff4d4d; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), 0 0 10px rgba(255, 60, 60, 0.75); }
 }
 @media (prefers-reduced-motion: reduce) { .wordnum-page .wordnum-power-btn .login-text { animation: none; } }
+
+/* Dikey sayfa (Kök, Akış) web'de yatay açılırsa (tarayıcı yönü kilitleyemedi): altta "telefonu dikey çevirin" notu;
+   dokunuşu engellemez, 7 sn sonra kaybolur (29.12.2026) */
+.portrait-hint { display: none; }
+@media (orientation: landscape) and (max-height: 560px) and (pointer: coarse) {
+  .portrait-page .portrait-hint {
+    display: flex; position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 2000; align-items: center; gap: 12px;
+    padding: 10px 20px 10px 14px; border-radius: 999px; font-size: 1rem; font-weight: 800; color: #fff; white-space: nowrap;
+    background: rgba(10, 61, 38, 0.95); border: 2px solid #ffd54f; box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    pointer-events: none; animation: portrait-hint-life 7s ease forwards;
+  }
+  .portrait-hint p { margin: 0; }
+  .portrait-hint .rotate-phone { font-size: 30px; animation: rotate-phone-up 2s ease-in-out infinite; }
+}
+@keyframes rotate-phone-up { 0%, 20% { transform: rotate(-90deg); } 50%, 80% { transform: rotate(0); } 100% { transform: rotate(-90deg); } }
+@keyframes portrait-hint-life { 0% { opacity: 0; } 6% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }

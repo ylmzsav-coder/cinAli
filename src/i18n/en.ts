@@ -477,6 +477,7 @@ const en: Messages = {
   drawBeforeLay: "Draw a tile first (from the deck or from the left), then lay your word. Your selected tiles stay selected.",
   tapToStart: "Tap to start",
   rotateDevice: "For the best experience, turn your phone sideways",
+  rotatePortrait: "Turn your phone upright for this page",
   music: "Music",
   noValidGroups: "No valid words on your rack. Place each word's tiles side by side with gaps between words.",
   dropToDiscard: "Drop to discard",

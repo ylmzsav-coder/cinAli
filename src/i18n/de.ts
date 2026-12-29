@@ -477,6 +477,7 @@ const de: Messages = {
   drawBeforeLay: "Ziehe zuerst einen Stein (vom Stapel oder von links), dann lege dein Wort aus. Deine Auswahl bleibt erhalten.",
   tapToStart: "Zum Starten tippen",
   rotateDevice: "Für das beste Erlebnis dreh dein Handy quer",
+  rotatePortrait: "Dreh dein Handy für diese Seite hochkant",
   music: "Musik",
   noValidGroups: "Keine gültigen Wörter auf der Ablage. Lege die Steine eines Wortes nebeneinander, mit Lücken zwischen den Wörtern.",
   dropToDiscard: "Zum Abwerfen loslassen",

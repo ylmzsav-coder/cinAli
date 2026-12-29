@@ -477,6 +477,7 @@ const it: Messages = {
   drawBeforeLay: "Prima pesca una tessera (dal mazzo o da sinistra), poi cala la parola. La selezione resta.",
   tapToStart: "Tocca per iniziare",
   rotateDevice: "Per un'esperienza migliore, ruota il telefono in orizzontale",
+  rotatePortrait: "Ruota il telefono in verticale per questa pagina",
   music: "Musica",
   noValidGroups: "Nessuna parola valida sul leggio. Metti vicine le tessere di ogni parola, con spazi tra le parole.",
   dropToDiscard: "Rilascia per scartare",

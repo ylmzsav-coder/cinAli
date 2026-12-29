@@ -477,6 +477,7 @@ const fr: Messages = {
   drawBeforeLay: "Piochez d'abord une tuile (dans la pioche ou à gauche), puis posez votre mot. Votre sélection est conservée.",
   tapToStart: "Touchez pour commencer",
   rotateDevice: "Pour une meilleure expérience, tournez votre téléphone",
+  rotatePortrait: "Tournez votre téléphone à la verticale pour cette page",
   music: "Musique",
   noValidGroups: "Aucun mot valide sur le chevalet. Placez les tuiles de chaque mot côte à côte, avec des espaces entre les mots.",
   dropToDiscard: "Lâchez pour défausser",

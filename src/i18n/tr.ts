@@ -478,6 +478,7 @@ const tr = {
   drawBeforeLay: "Önce taş çekin: desteden ya da soldan bir taş alın, sonra kelimeyi yere koyun. Seçtiğiniz taşlar seçili duruyor.",
   tapToStart: "Başlamak için dokunun",
   rotateDevice: "En iyi deneyim için telefonunuzu yatay çevirin",
+  rotatePortrait: "Bu sayfa için telefonunuzu dikey çevirin",
   music: "Müzik",
   noValidGroups: "Istakada geçerli kelime yok. Kelimeleri yan yana dizin; kelimeler arasında boşluk bırakın.",
   dropToDiscard: "Atmak için bırakın",

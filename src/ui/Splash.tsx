@@ -187,3 +187,14 @@ export function RotateHint() {
     </div>
   );
 }
+
+/** Dikey sayfa (Kök, Akış) açıkken telefon yatay tutulursa gösterilir; tarayıcı yönü kilitleyemediğinde
+ *  (ör. Instagram/Samsung tarayıcısı) kullanıcıya telefonu dikey çevirmesini söyler (yalnızca CSS ile görünür; 29.12.2026). */
+export function PortraitHint() {
+  return (
+    <div className="portrait-hint" role="alert">
+      <div className="rotate-phone portrait" aria-hidden>📱</div>
+      <p>{t("rotatePortrait")}</p>
+    </div>
+  );
+}

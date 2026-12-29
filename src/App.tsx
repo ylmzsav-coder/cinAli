@@ -24,7 +24,7 @@ import { newDuel } from "./game/duel";
 import { onDuelNotificationTap, syncDuelNotifications } from "./duelNotify";
 import { onPushTap, syncPush } from "./push";
 import { DUEL_STAKES, DUEL_PRIZE, DUEL2_MIN_RATE, DUEL2_STAKES } from "./economy/config";
-import { RotateHint, Splash } from "./ui/Splash";
+import { PortraitHint, RotateHint, Splash } from "./ui/Splash";
 import type { TwoMode } from "./ui/TwoPlayer";
 import { enterFullscreenLandscape } from "./display";
 import { startMusic, stopMusic } from "./music";
@@ -534,6 +534,7 @@ export function App() {
         </div>
       )}
       <RotateHint />
+      <PortraitHint />
     </>
   );
 

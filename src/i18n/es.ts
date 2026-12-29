@@ -477,6 +477,7 @@ const es: Messages = {
   drawBeforeLay: "Primero roba una ficha (del mazo o de la izquierda) y luego coloca tu palabra. Tu selección se mantiene.",
   tapToStart: "Toca para empezar",
   rotateDevice: "Para una mejor experiencia, gira tu teléfono en horizontal",
+  rotatePortrait: "Gira tu teléfono en vertical para esta página",
   music: "Música",
   noValidGroups: "No hay palabras válidas en el atril. Pon las fichas de cada palabra juntas, con huecos entre palabras.",
   dropToDiscard: "Suelta para descartar",

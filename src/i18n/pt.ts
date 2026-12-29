@@ -477,6 +477,7 @@ const pt: Messages = {
   drawBeforeLay: "Primeiro compre uma peça (do monte ou da esquerda) e depois baixe sua palavra. Sua seleção continua marcada.",
   tapToStart: "Toque para começar",
   rotateDevice: "Para a melhor experiência, vire o celular na horizontal",
+  rotatePortrait: "Vire o celular na vertical para esta página",
   music: "Música",
   noValidGroups: "Não há palavras válidas no suporte. Coloque as peças de cada palavra lado a lado, com espaços entre as palavras.",
   dropToDiscard: "Solte para descartar",
