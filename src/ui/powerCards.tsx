@@ -24,7 +24,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "inanc-et", title: "İnancın dilinde ET › 38 kelime", img: "power/inanc-et-2.jpg", date: "2026-12-29" },
   { id: "et-is-alani", title: "Gözde iş alanları ve kazanç yolları › 38 kelimede ET", img: "power/et-is-alani-17.jpg", date: "2026-12-29" },
   { id: "yolda-ot", title: "YOLDA OT VAR › 19 kelime", img: "power/yolda-ot-2.jpg", date: "2026-12-29" },
-  { id: "av-su", title: "AV = SU › suyun yolculuğu", img: "power/av-su-16.jpg", date: "2026-12-28" },
+  { id: "av-su", title: "AV = SU › suyun yolculuğu", img: "power/av-su-16.jpg", date: "2026-12-29" },
   { id: "arkadas", title: "ARKADAŞ › ARKA, DAŞ, TAŞ", img: "power/arkadas-2.jpg", date: "2026-12-29" },
   { id: "yaratma", title: "YARATMA › TAM, ARA, ATMA", img: "power/yaratma-2.jpg", date: "2026-12-29" },
   { id: "bilim", title: "BİLİM › BİL, İLİM, MİL", img: "power/bilim-2.jpg", date: "2026-12-29" },
