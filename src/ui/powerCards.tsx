@@ -18,7 +18,7 @@ const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL("."
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
   { id: "tehlikeli-atcilar", title: "Tehlikeli ATÇI'lar › 40 haramiler", img: "power/tehlikeli-atcilar-2.jpg", date: "2026-12-29" },
-  { id: "atci-meslek", title: "Meslek adlarında ATÇI › 19 meslek", img: "power/atci-meslek-4.jpg", date: "2026-12-29" },
+  { id: "atci-meslek", title: "Meslek adlarında ATÇI › 19 meslek", img: "power/atci-meslek-5.jpg", date: "2026-12-29" },
   { id: "haram-et", title: "Kötülüğün dilinde de ET › haram ET", img: "power/haram-et-4.jpg", date: "2026-12-29" },
   { id: "inanc-et", title: "İnancın dilinde ET › 38 kelime", img: "power/inanc-et.jpg", date: "2026-12-29" },
   { id: "et-is-alani", title: "Gözde iş alanlarında ET › 19 iş alanı", img: "power/et-is-alani.jpg", date: "2026-12-29" },
