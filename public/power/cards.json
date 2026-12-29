@@ -1,5 +1,11 @@
 [
   {
+    "id": "bilim",
+    "title": "BİLİM › BİL, İLİM, MİL",
+    "img": "power/bilim.jpg",
+    "date": "2026-12-29"
+  },
+  {
     "id": "av-su",
     "title": "AV = SU › suyun yolculuğu",
     "img": "power/av-su-15.jpg",
