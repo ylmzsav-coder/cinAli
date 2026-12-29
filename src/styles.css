@@ -4759,10 +4759,10 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 @media (max-height: 380px) { .hub-kok-btn .hub-kok-arrow { width: 22px; height: 22px; margin-top: -11px; right: 10px; } }
 @media (prefers-reduced-motion: reduce) { .hub-kok-btn .hub-kok-arrow, .hub-kok-btn.login-btn .login-text { animation: none; } }
 /* Ana menüdeki Profilim düğmesi: sarı zemin parlayıp söner, düğme olduğu belli olsun (kullanıcının isteği, 29.12.2026) */
-.hub-leaders .leader-feed-mine, .hub-leaders .leader-feed-all { animation: profile-btn-glow 1.8s ease-in-out infinite; } /* Ana akış da (29.12.2026) */
+.hub-leaders .leader-feed-mine, .hub-leaders .leader-feed-all { animation: profile-btn-glow 2.6s ease-in-out infinite; } /* Ana akış da (29.12.2026) */
 @keyframes profile-btn-glow {
   0%, 100% { filter: brightness(1) drop-shadow(0 0 0 rgba(255, 230, 120, 0)); }
-  50% { filter: brightness(1.28) drop-shadow(0 0 12px rgba(255, 230, 120, 0.95)); }
+  50% { filter: brightness(1.08) drop-shadow(0 0 6px rgba(255, 220, 110, 0.5)); } /* yumuşatıldı: göz alıyordu (29.12.2026) */
 }
 @media (prefers-reduced-motion: reduce) { .hub-leaders .leader-feed-mine, .hub-leaders .leader-feed-all { animation: none; } }
 /* Ana menüdeki Mağaza düğmesi: yazı beyazdan kırmızıya yanıp söner (Kelimelerin Gücü gibi; kullanıcının isteği, 29.12.2026) */
@@ -4773,3 +4773,5 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
   50% { -webkit-text-fill-color: #ff4d4d; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), 0 0 10px rgba(255, 60, 60, 0.75); }
 }
 @media (prefers-reduced-motion: reduce) { .top-pill.shop-top .top-pill-label { animation: none; } }
+/* Profilim ve Ana akış: sarı çok parlıyordu, turuncu zemin (kullanıcının isteği, 29.12.2026) */
+.hub-leaders .leader-feed-all, .hub-leaders .leader-feed-mine { background: linear-gradient(#ffb74d, #f57c00) !important; color: #2a1600 !important; }
