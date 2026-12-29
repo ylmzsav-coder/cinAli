@@ -652,6 +652,12 @@ for (const tb of TABLES) {
     check("Ana akış düğmesi genel akışı açar, paylaşımlar orada", (await p.locator(".feed-hero").count()) === 1 && (await p.locator(".feed-post:not(.feed-power)").count()) === 3);
     // Kelimelerin Gücü kartları Ana akışta da: Beğen | Yorum | Paylaş (kullanıcının isteği, 26.12.2026)
     check("Ana akışta Kelimelerin Gücü kartları (Yılmaz Savaş), altında Beğen, Yorum, Paylaş", (await p.locator(".feed-power").count()) >= 1 && (await p.locator(".feed-power").first().locator(".wordnum-social-3 > button").count()) === 3, `${await p.locator(".feed-power").count()}`);
+    // Ana akışta da Kelimelerin Gücü resmine dokununca tam ekran büyür (kullanıcının isteği, 29.12.2026)
+    await p.locator(".feed-power .feed-img").first().scrollIntoViewIfNeeded(); await p.locator(".feed-power .feed-img").first().tap(); await W(p, 400);
+    const fz = await p.locator(".img-viewer img").boundingBox().catch(() => null), fvp = p.viewportSize();
+    check("Ana akış: Kelimelerin Gücü resmine dokununca tam ekran büyür", !!fz && (fz.height >= fvp.height * 0.85 || fz.width >= fvp.width * 0.85), JSON.stringify({ fz, fvp }));
+    await p.locator(".img-viewer-x").tap(); await W(p, 300);
+    check("Ana akış: büyütme ✕ ile kapandı", (await p.locator(".img-viewer").count()) === 0);
     check("Ana akışta üstteki Ana akış düğmesi gizli (zaten bu sayfa); Profilim sayfasında görünür", (await p.locator(".feed-tabs button").count()) === 0);
     check("Ana akışta paylaşım alanı yok (paylaşım yalnızca Akış sayfasında)", (await p.locator(".feed-compose").count()) === 0);
     check("Ana akışın çatısında WORD UZAY OKEY · ANA AKIŞ · KEŞFET yazısı", /WORD UZAY OKEY[\s\S]*ANA AKIŞ · KEŞFET/.test(await p.locator(".feed-hero").innerText().catch(() => "")));
@@ -892,11 +898,11 @@ for (const tb of TABLES) {
       const noPos = await h.locator(".wordpower-card").first().evaluate((c) => { const i = c.querySelector(".wordpower-img").getBoundingClientRect(), n = c.querySelector(".power-no").getBoundingClientRect(); return { right: Math.round(i.right - n.right), top: Math.round(n.top - i.top), bg: getComputedStyle(c.querySelector(".power-no")).backgroundImage }; });
       check("Kelimelerin Gücü: kartlar numaralı (en alttaki 1), numara resmin sağ üst köşesinde kırmızı yuvarlakta", nos.length > 0 && nos.map(Number).join() === nos.map((_, i) => nos.length - i).join() && noPos.right >= 0 && noPos.right < 20 && noPos.top >= 0 && noPos.top < 20 && /198, 40, 40|c62828/i.test(noPos.bg), JSON.stringify({ nos, noPos }));
       await h.locator(".wordpower-img").first().tap(); await W(h, 300);
-      const zoomBox = await h.locator(".power-zoom img").boundingBox().catch(() => null);
+      const zoomBox = await h.locator(".img-viewer img").boundingBox().catch(() => null);
       const vp = h.viewportSize();
-      check("Kelimelerin Gücü: resme dokununca tam ekran büyür, dokununca kapanır", !!zoomBox && (zoomBox.height >= vp.height * 0.85 || zoomBox.width >= vp.width * 0.85), JSON.stringify({ zoomBox, vp }));
-      await h.locator(".power-zoom").tap(); await W(h, 200);
-      check("Kelimelerin Gücü: büyütme kapandı", (await h.locator(".power-zoom").count()) === 0);
+      check("Kelimelerin Gücü: resme dokununca tam ekran büyür, ✕ ile kapanır", !!zoomBox && (zoomBox.height >= vp.height * 0.85 || zoomBox.width >= vp.width * 0.85), JSON.stringify({ zoomBox, vp }));
+      await h.locator(".img-viewer-x").tap(); await W(h, 200);
+      check("Kelimelerin Gücü: büyütme kapandı", (await h.locator(".img-viewer").count()) === 0);
       await h.locator(".wordpower-page .wordnum-x").tap(); await W(h, 200);
       const lastTable = await h.locator(".wordnum-page table").last().getAttribute("class");
       check("Kök Değeri: Okyanuslar tablosu ve Harf sayısal hesabı kaldırıldı; en altta Dağlar", (await h.locator(".wordnum-ocean-table").count()) === 0 && !/Harf sayısal hesabı/.test(await h.locator(".wordnum-page").innerText()) && /wordnum-mountain-table/.test(lastTable || ""));

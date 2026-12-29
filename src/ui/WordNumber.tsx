@@ -5,6 +5,7 @@ import { FAMOUS_SEVENS, SEVEN_GROUPS, type Seven, type SevenGroup } from "../sev
 import { EIGHT_GROUPS, FAMOUS_EIGHTS } from "../eights";
 import { ENERGY_WORDS, SEA16_WORDS, SEA17_WORDS, SEAFULL7_WORDS, SEAFULL8_WORDS, MOUNTAIN7_WORDS, MOUNTAIN8_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../strokes";
 import { StrokeDemo, StrokeExtras } from "./StrokeDemo";
+import { ImageViewer } from "./ImageViewer";
 import { WordNumSocial } from "./WordNumSocial";
 import { PowerSocial, powerDate, powerImg, usePowerCards, type PowerCard } from "./powerCards";
 import { framedCanvas, shareCanvas, shareCard, type CardData } from "./shareCard";
@@ -650,16 +651,11 @@ export function alphaNumber(word: string) {
  */
 function WordPower({ onBack }: { onBack: () => void }) {
   const cards = usePowerCards();
-  // Resme dokununca tam ekran büyür; dokununca ya da ✕ ile kapanır (kullanıcının isteği, 29.12.2026)
+  // Resme dokununca tam ekran büyür (Ana akıştaki gibi: iki parmakla yakınlaştırma, ✕ ile kapanır) (kullanıcının isteği, 29.12.2026)
   const [zoom, setZoom] = useState<PowerCard | null>(null);
   return (
     <div className="page wordnum-page wordpower-page">
-      {zoom && (
-        <div className="power-zoom" role="dialog" aria-label={zoom.title} onClick={() => setZoom(null)}>
-          <img src={powerImg(zoom)} alt={zoom.title} crossOrigin="anonymous" />
-          <button type="button" className="power-zoom-x" aria-label={t("close")} onClick={() => setZoom(null)}>✕</button>
-        </div>
-      )}
+      {zoom && <ImageViewer src={powerImg(zoom)} alt={zoom.title} onClose={() => setZoom(null)} />}
       <div className="wordnum-hero-row">
         {/* Geri yerine başlığın sol köşesinde ✕ (profil penceresindeki gibi; kullanıcının isteği, 25.12.2026) */}
         <button type="button" className="wordnum-x" onClick={onBack} aria-label={t("close")} title={t("close")}>✕</button>
