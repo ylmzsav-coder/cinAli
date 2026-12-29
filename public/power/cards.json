@@ -30,6 +30,12 @@
     "date": "2026-12-29"
   },
   {
+    "id": "av-su",
+    "title": "AV = SU › suyun yolculuğu",
+    "img": "power/av-su-15.jpg",
+    "date": "2026-12-28"
+  },
+  {
     "id": "yolda-ot",
     "title": "YOLDA OT VAR › 19 kelime",
     "img": "power/yolda-ot.jpg",
@@ -52,12 +58,6 @@
     "title": "BİLİM › BİL, İLİM, MİL",
     "img": "power/bilim.jpg",
     "date": "2026-12-29"
-  },
-  {
-    "id": "av-su",
-    "title": "AV = SU › suyun yolculuğu",
-    "img": "power/av-su-15.jpg",
-    "date": "2026-12-28"
   },
   {
     "id": "ucak",

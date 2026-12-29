@@ -891,6 +891,12 @@ for (const tb of TABLES) {
       const nos = await h.locator(".wordpower-page .power-no").allInnerTexts();
       const noPos = await h.locator(".wordpower-card").first().evaluate((c) => { const i = c.querySelector(".wordpower-img").getBoundingClientRect(), n = c.querySelector(".power-no").getBoundingClientRect(); return { right: Math.round(i.right - n.right), top: Math.round(n.top - i.top), bg: getComputedStyle(c.querySelector(".power-no")).backgroundImage }; });
       check("Kelimelerin Gücü: kartlar numaralı (en alttaki 1), numara resmin sağ üst köşesinde kırmızı yuvarlakta", nos.length > 0 && nos.map(Number).join() === nos.map((_, i) => nos.length - i).join() && noPos.right >= 0 && noPos.right < 20 && noPos.top >= 0 && noPos.top < 20 && /198, 40, 40|c62828/i.test(noPos.bg), JSON.stringify({ nos, noPos }));
+      await h.locator(".wordpower-img").first().tap(); await W(h, 300);
+      const zoomBox = await h.locator(".power-zoom img").boundingBox().catch(() => null);
+      const vp = h.viewportSize();
+      check("Kelimelerin Gücü: resme dokununca tam ekran büyür, dokununca kapanır", !!zoomBox && (zoomBox.height >= vp.height * 0.85 || zoomBox.width >= vp.width * 0.85), JSON.stringify({ zoomBox, vp }));
+      await h.locator(".power-zoom").tap(); await W(h, 200);
+      check("Kelimelerin Gücü: büyütme kapandı", (await h.locator(".power-zoom").count()) === 0);
       await h.locator(".wordpower-page .wordnum-x").tap(); await W(h, 200);
       const lastTable = await h.locator(".wordnum-page table").last().getAttribute("class");
       check("Kök Değeri: Okyanuslar tablosu ve Harf sayısal hesabı kaldırıldı; en altta Dağlar", (await h.locator(".wordnum-ocean-table").count()) === 0 && !/Harf sayısal hesabı/.test(await h.locator(".wordnum-page").innerText()) && /wordnum-mountain-table/.test(lastTable || ""));
