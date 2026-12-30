@@ -29,10 +29,10 @@ export function wordNumber(word: string) {
   return { letters, parts, total, root: digitalRoot(total) };
 }
 
-/** Uzayla ilgili altı kelime: hepsi 16 hareket, sayısı 7. */
-export const SPACE_WORDS = ["ZAMAN", "DÜNYA", "GÜNEŞ", "EVREN", "KAİNAT", "GALAKSİ", "ANDROMEDA"]; // GÜNEŞ ışık listesinden geri geldi, DÜNYA'nın altına (kullanıcının isteği, 30.12.2026) // GÜNEŞ ışık listesine geçti, yerine ANDROMEDA (25 → 7; kullanıcının isteği, 30.12.2026)
-/** Uzay altılısının altında ayrı satır: KARA DELİK (3+3+3+3+2+4+2+2+3 = 25 → 7); altılının "hepsi 16" özelliği korunur. */
-export const SPACE_EXTRA_WORDS = ["KARA DELİK"];
+/** Uzay 19'lusu: hepsinin kök değeri 7 (16 ya da 25 hareket); Kelimelerin Gücü'ndeki UZAY 19'LU kartıyla aynı sıra (kullanıcının isteği, 30.12.2026). */
+export const SPACE_WORDS = ["ZAMAN", "DÜNYA", "GÜNEŞ", "EVREN", "KAİNAT", "GALAKSİ", "GÖKADA", "PLANET", "GÖKTAŞI", "ASTRONOT", "KUASAR", "KOZMİK", "İSTASYON", "MEKİK", "KAPSÜL", "ANDROMEDA", "KARA DELİK", "TAKIMYILDIZ", "ÇOBANYILDIZI"];
+/** Eskiden listenin altında ayrı satırdı; KARA DELİK artık SPACE_WORDS içinde. */
+export const SPACE_EXTRA_WORDS: string[] = [];
 
 /** Enerji üçlüsü: üçü de 17 hareket, kök değeri 8 (birbiriyle ilgili üç kelimede aynı kök: 81'de 1 ihtimal). */
 export const ENERGY_WORDS = ["ŞİMŞEK", "YILDIRIM", "ENERJİ"];

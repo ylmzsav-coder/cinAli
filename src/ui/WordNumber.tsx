@@ -353,7 +353,7 @@ const SPACE = new Set([...SPACE_WORDS, ...SPACE_EXTRA_WORDS]);
 // beyaz taşlarda, kendi harf sayısının grubunda yer alır (sözlükte olmasalar da listeye eklenir).
 const SPECIAL7: { cls: string; words: string[] }[] = [];
 const SPECIAL8: { cls: string; words: string[] }[] = [];
-const EXTRA7 = [...SPACE_WORDS, ...LIGHT_WORDS];
+const EXTRA7 = [...SPACE_WORDS.filter((w) => !w.includes(" ")), ...LIGHT_WORDS];
 const EXTRA8 = ENERGY_WORDS;
 
 /** Kelimelerin Kök Değeri: harflerin kalem hareketleri toplanır, rakamları tek basamağa indirilir. */

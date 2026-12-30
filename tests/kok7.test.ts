@@ -3,21 +3,22 @@ import { describe, expect, it } from "vitest";
 import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
 
 describe("Kelimelerin Kök Değeri", () => {
-  it("uzay yedilisi: kök değeri 7; ANDROMEDA 25, diğerleri 16 hareket; GÜNEŞ DÜNYA'nın altında", () => {
-    for (const w of SPACE_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, w === "ANDROMEDA" ? 25 : 16, 7]);
-    expect(SPACE_WORDS).toEqual(["ZAMAN", "DÜNYA", "GÜNEŞ", "EVREN", "KAİNAT", "GALAKSİ", "ANDROMEDA"]);
+  it("uzay 19'lusu: kök değeri 7; son dördü 25, diğerleri 16 hareket; UZAY 19'LU kartıyla aynı sıra", () => {
+    const LONG = ["ANDROMEDA", "KARA DELİK", "TAKIMYILDIZ", "ÇOBANYILDIZI"];
+    for (const w of SPACE_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, LONG.includes(w) ? 25 : 16, 7]);
+    expect(SPACE_WORDS).toEqual(["ZAMAN", "DÜNYA", "GÜNEŞ", "EVREN", "KAİNAT", "GALAKSİ", "GÖKADA", "PLANET", "GÖKTAŞI", "ASTRONOT", "KUASAR", "KOZMİK", "İSTASYON", "MEKİK", "KAPSÜL", "ANDROMEDA", "KARA DELİK", "TAKIMYILDIZ", "ÇOBANYILDIZI"]);
   });
-  it("KARA DELİK: 3+3+3+3+2+4+2+2+3 = 25, kök değeri 7 (altılının altında ayrı satır)", () => {
-    expect(SPACE_EXTRA_WORDS).toEqual(["KARA DELİK"]);
+  it("KARA DELİK: 3+3+3+3+2+4+2+2+3 = 25, kök değeri 7 (artık uzay listesinin içinde)", () => {
+    expect(SPACE_EXTRA_WORDS).toEqual([]);
     const r = wordNumber("KARA DELİK");
     expect([r.parts, r.total, r.root]).toEqual([[3, 3, 3, 3, 2, 4, 2, 2, 3], 25, 7]);
   });
-  it("ışık 11'lisi: hepsinin kök değeri 7; uzayla birlikte 18 kelime (GÜNEŞ uzayda, KOR yok)", () => {
+  it("ışık 11'lisi: hepsinin kök değeri 7; uzayla birlikte 30 kelime (GÜNEŞ uzayda, KOR yok)", () => {
     expect(LIGHT_WORDS.length).toBe(11);
     expect(LIGHT_WORDS).not.toContain("GÜNEŞ");
     expect(LIGHT_WORDS).not.toContain("KOR");
     expect(SPACE_WORDS).toContain("GÜNEŞ");
-    expect(SPACE_WORDS.length + LIGHT_WORDS.length).toBe(18);
+    expect(SPACE_WORDS.length + LIGHT_WORDS.length).toBe(30);
     for (const w of LIGHT_WORDS) expect([w, wordNumber(w).root]).toEqual([w, 7]);
     // Düzen kullanıcının isteğiyle (30.12.2026)
     expect(LIGHT_WORDS).toEqual(["AMPÜL", "ABAJUR", "IŞIK", "IŞIN", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK", "ELEKTİRİK"]);
@@ -75,7 +76,9 @@ describe("Kelimelerin Kök Değeri", () => {
     expect(head).toBe(`# ${words.length}`);
     expect(saved.length).toBe(want.length);
     expect(saved).toEqual(want);
-    for (const w of SPACE_WORDS) if (w !== "ANDROMEDA") expect(saved).toContain(w); // ANDROMEDA özel ad, sözlükte yok
+    // Sözlükte olmayanlar: özel ad (ANDROMEDA), iki kelimelik (KARA DELİK) ve sözlüğe girmemiş terimler
+    const notInDict = ["ANDROMEDA", "KARA DELİK", "GÖKADA", "GÖKTAŞI", "KUASAR", "ÇOBANYILDIZI"];
+    for (const w of SPACE_WORDS) if (!notInDict.includes(w)) expect(saved).toContain(w);
   });
   it("kayıtlı sekizler listesi sözlükle güncel; enerji üçlüsü içinde (npx tsx tools/kok7.ts)", () => {
     const words = readFileSync("public/dict/tr.txt", "utf8").split("\n").map((w) => w.trim()).filter(Boolean);
