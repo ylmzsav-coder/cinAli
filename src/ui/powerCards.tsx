@@ -17,7 +17,7 @@ export type PowerCard = { id: string; title: string; img: string; date?: string 
 const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href);
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
-  { id: "isik-12lisi", title: "IŞIK 12'LİSİ › hepsinin kök değeri 7", img: "power/isik-12lisi-1.jpg", date: "2026-12-30" },
+  { id: "isik-12lisi", title: "IŞIK 12'LİSİ › hepsinin kök değeri 7", img: "power/isik-12lisi-2.jpg", date: "2026-12-30" },
   { id: "tehlikeli-atcilar", title: "Tehlikeli ATÇI'lar › 40 haramiler", img: "power/tehlikeli-atcilar-3.jpg", date: "2026-12-29" },
   { id: "atci-meslek", title: "Meslek adlarında ATÇI › 19 meslek", img: "power/atci-meslek-6.jpg", date: "2026-12-29" },
   { id: "haram-et", title: "Kötülüğün dilinde de ET › 38 kelime", img: "power/haram-et-5.jpg", date: "2026-12-29" },
