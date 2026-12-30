@@ -35,7 +35,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "ev", title: "EV › zemin, duvar ve çatı", img: "power/ev-3.jpg", date: "2026-12-25" },
   { id: "enerji-3lusu", title: "ENERJİ 3'LÜSÜ › hepsi 17, kök değeri 8", img: "power/enerji-3lusu-3.jpg", date: "2026-12-28" },
   { id: "dag-12lisi", title: "DAĞ 12'LİSİ › hepsi 16, kök değeri 7", img: "power/dag-12lisi-4.jpg", date: "2026-12-28" },
-  { id: "uzay-6lisi", title: "UZAY 6'LISI › hepsinin kök değeri 7", img: "power/uzay-6lisi-7.jpg", date: "2026-12-28" },
+  { id: "uzay-6lisi", title: "UZAY 6'LISI › hepsinin kök değeri 7", img: "power/uzay-6lisi-8.jpg", date: "2026-12-28" },
 ];
 export const powerDate = (d?: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");

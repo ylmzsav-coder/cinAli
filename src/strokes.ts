@@ -30,7 +30,7 @@ export function wordNumber(word: string) {
 }
 
 /** Uzayla ilgili altı kelime: hepsi 16 hareket, sayısı 7. */
-export const SPACE_WORDS = ["ZAMAN", "GALAKSİ", "ANDROMEDA", "DÜNYA", "EVREN", "KAİNAT"]; // GÜNEŞ ışık listesine geçti, yerine ANDROMEDA (25 → 7; kullanıcının isteği, 30.12.2026)
+export const SPACE_WORDS = ["ZAMAN", "DÜNYA", "EVREN", "KAİNAT", "GALAKSİ", "ANDROMEDA"]; // GÜNEŞ ışık listesine geçti, yerine ANDROMEDA (25 → 7; kullanıcının isteği, 30.12.2026)
 /** Uzay altılısının altında ayrı satır: KARA DELİK (3+3+3+3+2+4+2+2+3 = 25 → 7); altılının "hepsi 16" özelliği korunur. */
 export const SPACE_EXTRA_WORDS = ["KARA DELİK"];
 
