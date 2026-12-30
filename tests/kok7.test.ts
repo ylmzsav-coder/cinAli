@@ -3,23 +3,24 @@ import { describe, expect, it } from "vitest";
 import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
 
 describe("Kelimelerin Kök Değeri", () => {
-  it("uzay altılısı: kök değeri 7; ANDROMEDA 25, diğerleri 16 hareket", () => {
+  it("uzay yedilisi: kök değeri 7; ANDROMEDA 25, diğerleri 16 hareket; GÜNEŞ DÜNYA'nın altında", () => {
     for (const w of SPACE_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, w === "ANDROMEDA" ? 25 : 16, 7]);
+    expect(SPACE_WORDS).toEqual(["ZAMAN", "DÜNYA", "GÜNEŞ", "EVREN", "KAİNAT", "GALAKSİ", "ANDROMEDA"]);
   });
   it("KARA DELİK: 3+3+3+3+2+4+2+2+3 = 25, kök değeri 7 (altılının altında ayrı satır)", () => {
     expect(SPACE_EXTRA_WORDS).toEqual(["KARA DELİK"]);
     const r = wordNumber("KARA DELİK");
     expect([r.parts, r.total, r.root]).toEqual([[3, 3, 3, 3, 2, 4, 2, 2, 3], 25, 7]);
   });
-  it("ışık 12'lisi: hepsinin kök değeri 7; uzayla birlikte 18 kelime (GÜNEŞ en üstte, KOR yok)", () => {
-    expect(LIGHT_WORDS.length).toBe(12);
-    expect(LIGHT_WORDS[0]).toBe("GÜNEŞ");
+  it("ışık 11'lisi: hepsinin kök değeri 7; uzayla birlikte 18 kelime (GÜNEŞ uzayda, KOR yok)", () => {
+    expect(LIGHT_WORDS.length).toBe(11);
+    expect(LIGHT_WORDS).not.toContain("GÜNEŞ");
     expect(LIGHT_WORDS).not.toContain("KOR");
-    expect(SPACE_WORDS).not.toContain("GÜNEŞ");
+    expect(SPACE_WORDS).toContain("GÜNEŞ");
     expect(SPACE_WORDS.length + LIGHT_WORDS.length).toBe(18);
     for (const w of LIGHT_WORDS) expect([w, wordNumber(w).root]).toEqual([w, 7]);
     // Düzen kullanıcının isteğiyle (30.12.2026)
-    expect(LIGHT_WORDS).toEqual(["GÜNEŞ", "AMPÜL", "ABAJUR", "IŞIK", "IŞIN", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK", "ELEKTİRİK"]);
+    expect(LIGHT_WORDS).toEqual(["AMPÜL", "ABAJUR", "IŞIK", "IŞIN", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK", "ELEKTİRİK"]);
   });
   it("enerji üçlüsü: ŞİMŞEK, YILDIRIM, ENERJİ hepsi 17 hareket, kök değeri 8", () => {
     expect(ENERGY_WORDS).toEqual(["ŞİMŞEK", "YILDIRIM", "ENERJİ"]);

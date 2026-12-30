@@ -30,7 +30,7 @@ export function wordNumber(word: string) {
 }
 
 /** Uzayla ilgili altı kelime: hepsi 16 hareket, sayısı 7. */
-export const SPACE_WORDS = ["ZAMAN", "DÜNYA", "EVREN", "KAİNAT", "GALAKSİ", "ANDROMEDA"]; // GÜNEŞ ışık listesine geçti, yerine ANDROMEDA (25 → 7; kullanıcının isteği, 30.12.2026)
+export const SPACE_WORDS = ["ZAMAN", "DÜNYA", "GÜNEŞ", "EVREN", "KAİNAT", "GALAKSİ", "ANDROMEDA"]; // GÜNEŞ ışık listesinden geri geldi, DÜNYA'nın altına (kullanıcının isteği, 30.12.2026) // GÜNEŞ ışık listesine geçti, yerine ANDROMEDA (25 → 7; kullanıcının isteği, 30.12.2026)
 /** Uzay altılısının altında ayrı satır: KARA DELİK (3+3+3+3+2+4+2+2+3 = 25 → 7); altılının "hepsi 16" özelliği korunur. */
 export const SPACE_EXTRA_WORDS = ["KARA DELİK"];
 
@@ -55,8 +55,8 @@ export const LAND16_WORDS = ["KAPLAN", "ZEBRA", "CEYLAN", "KARACA", "BUZAĞI", "
 /** Kara 17'lisi: aynı kara hayvanlarından tam 17 hareketli (kök 8) olanlar. */
 export const LAND17_WORDS = ["SUAYGIRI", "KOKARCA", "KUNDUZ", "KARINCA"];
 
-/** Işıkla ilgili on iki kelime: hepsinin kök değeri 7 (ELEKTİRİK ve AMPÜL kullanıcının yazılışıyla). KOR çıktı, GÜNEŞ en üste geldi; sıra kullanıcının isteğiyle (30.12.2026). */
-export const LIGHT_WORDS = ["GÜNEŞ", "AMPÜL", "ABAJUR", "IŞIK", "IŞIN", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK", "ELEKTİRİK"];
+/** Işıkla ilgili on bir kelime: hepsinin kök değeri 7 (ELEKTİRİK ve AMPÜL kullanıcının yazılışıyla). KOR çıktı; GÜNEŞ uzay listesine taşındı; sıra kullanıcının isteğiyle (30.12.2026). */
+export const LIGHT_WORDS = ["AMPÜL", "ABAJUR", "IŞIK", "IŞIN", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK", "ELEKTİRİK"];
 
 /** Ülke 7'lileri (kök 7): tam 16 olan sekiz ülke, altında toplamı 7 olan dört ülke. */
 export const COUNTRY7_WORDS = ["BOLİVYA", "FRANSA", "İSVİÇRE", "JAPONYA", "KENYA", "MALAVİ", "SURİYE", "UGANDA", "ÇİN", "ÇAD", "FAS", "LAOS"];

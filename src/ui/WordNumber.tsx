@@ -349,7 +349,7 @@ const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
 
 const SPACE = new Set([...SPACE_WORDS, ...SPACE_EXTRA_WORDS]);
 /** Bütün yediler / sekizler listesinin başındaki renkli taşlar. */
-// En başta ayrı kutu yok: uzay altılısı, ışık 12'lisi ve enerji üçlüsü diğer kelimeler gibi
+// En başta ayrı kutu yok: uzay sekizlisi, ışık 11'lisi ve enerji üçlüsü diğer kelimeler gibi
 // beyaz taşlarda, kendi harf sayısının grubunda yer alır (sözlükte olmasalar da listeye eklenir).
 const SPECIAL7: { cls: string; words: string[] }[] = [];
 const SPECIAL8: { cls: string; words: string[] }[] = [];
