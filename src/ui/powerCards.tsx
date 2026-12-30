@@ -25,7 +25,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "et-is-alani", title: "Gözde iş alanları ve kazanç yolları › 38 kelimede ET", img: "power/et-is-alani-19.jpg", date: "2026-12-29" },
   { id: "yolda-ot", title: "YOLDA OT VAR › 19 kelime", img: "power/yolda-ot-4.jpg", date: "2026-12-29" },
   { id: "dag-kok8", title: "DAĞ 19'LUSU › hepsinin kök değeri 8", img: "power/dag-kok8-6.jpg", date: "2026-12-30" },
-  { id: "dag-12lisi", title: "DAĞ 19'LUSU › hepsinin kök değeri 7", img: "power/dag-12lisi-8.jpg", date: "2026-12-28" },
+  { id: "dag-12lisi", title: "DAĞ 19'LUSU › hepsinin kök değeri 7", img: "power/dag-12lisi-9.jpg", date: "2026-12-28" },
   { id: "enerji-3lusu", title: "ENERJİ 19'LU › hepsinin kök değeri 8", img: "power/enerji-3lusu-14.jpg", date: "2026-12-28" },
   { id: "isik-12lisi", title: "ENERJİ 19'LU › hepsinin kök değeri 7", img: "power/isik-12lisi-12.jpg", date: "2026-12-30" },
   { id: "uzay-6lisi", title: "UZAY 19'LU › hepsinin kök değeri 7", img: "power/uzay-6lisi-15.jpg", date: "2026-12-28" },
