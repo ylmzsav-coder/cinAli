@@ -4755,7 +4755,7 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub-kok-row > .hub-kok-btn.login-btn { position: relative; }
 .hub-kok-btn .hub-kok-arrow { position: absolute; right: 14px; top: 50%; width: 28px; height: 28px; margin-top: -14px;
   filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5)); animation: wordnum-arrow-nudge 1.6s ease-in-out infinite; }
-.hub-kok-btn.login-btn .login-text { animation: wordnum-power-blink 1.8s ease-in-out infinite; }
+/* Kök değeri yazısı yanıp sönmez: fazla parlıyordu, eski hâline döndü (kullanıcının isteği, 30.12.2026) */
 @media (max-height: 380px) { .hub-kok-btn .hub-kok-arrow { width: 22px; height: 22px; margin-top: -11px; right: 10px; } }
 @media (prefers-reduced-motion: reduce) { .hub-kok-btn .hub-kok-arrow, .hub-kok-btn.login-btn .login-text { animation: none; } }
 /* Ana menüdeki Profilim düğmesi: sarı zemin parlayıp söner, düğme olduğu belli olsun (kullanıcının isteği, 29.12.2026) */
