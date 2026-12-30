@@ -56,7 +56,7 @@ export const LAND16_WORDS = ["KAPLAN", "ZEBRA", "CEYLAN", "KARACA", "BUZAĞI", "
 export const LAND17_WORDS = ["SUAYGIRI", "KOKARCA", "KUNDUZ", "KARINCA"];
 
 /** Işıkla ilgili on iki kelime: hepsinin kök değeri 7 (ELEKTİRİK ve AMPÜL kullanıcının yazılışıyla). KOR çıktı, GÜNEŞ en üste geldi; sıra kullanıcının isteğiyle (30.12.2026). */
-export const LIGHT_WORDS = ["GÜNEŞ", "ELEKTİRİK", "AMPÜL", "IŞIN", "IŞIK", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK", "ABAJUR"];
+export const LIGHT_WORDS = ["GÜNEŞ", "ELEKTİRİK", "AMPÜL", "ABAJUR", "IŞIK", "IŞIN", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK"];
 
 /** Ülke 7'lileri (kök 7): tam 16 olan sekiz ülke, altında toplamı 7 olan dört ülke. */
 export const COUNTRY7_WORDS = ["BOLİVYA", "FRANSA", "İSVİÇRE", "JAPONYA", "KENYA", "MALAVİ", "SURİYE", "UGANDA", "ÇİN", "ÇAD", "FAS", "LAOS"];

@@ -19,7 +19,7 @@ describe("Kelimelerin Kök Değeri", () => {
     expect(SPACE_WORDS.length + LIGHT_WORDS.length).toBe(18);
     for (const w of LIGHT_WORDS) expect([w, wordNumber(w).root]).toEqual([w, 7]);
     // Düzen kullanıcının isteğiyle (30.12.2026)
-    expect(LIGHT_WORDS).toEqual(["GÜNEŞ", "ELEKTİRİK", "AMPÜL", "IŞIN", "IŞIK", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK", "ABAJUR"]);
+    expect(LIGHT_WORDS).toEqual(["GÜNEŞ", "ELEKTİRİK", "AMPÜL", "ABAJUR", "IŞIK", "IŞIN", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK"]);
   });
   it("enerji üçlüsü: ŞİMŞEK, YILDIRIM, ENERJİ hepsi 17 hareket, kök değeri 8", () => {
     expect(ENERGY_WORDS).toEqual(["ŞİMŞEK", "YILDIRIM", "ENERJİ"]);
