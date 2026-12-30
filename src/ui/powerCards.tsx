@@ -36,7 +36,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "ev", title: "EV › zemin, duvar ve çatı", img: "power/ev-5.jpg", date: "2026-12-25" },
   { id: "dag-kok8", title: "DAĞ 19'LUSU › hepsinin kök değeri 8", img: "power/dag-kok8-6.jpg", date: "2026-12-30" },
   { id: "dag-12lisi", title: "DAĞ 19'LUSU › hepsinin kök değeri 7", img: "power/dag-12lisi-8.jpg", date: "2026-12-28" },
-  { id: "enerji-3lusu", title: "ENERJİ 17'LİSİ › hepsinin kök değeri 8", img: "power/enerji-3lusu-13.jpg", date: "2026-12-28" },
+  { id: "enerji-3lusu", title: "ENERJİ 19'LU › hepsinin kök değeri 8", img: "power/enerji-3lusu-14.jpg", date: "2026-12-28" },
   { id: "isik-12lisi", title: "ENERJİ 11'LİSİ › hepsinin kök değeri 7", img: "power/isik-12lisi-9.jpg", date: "2026-12-30" },
   { id: "uzay-6lisi", title: "UZAY 8'LİSİ › hepsinin kök değeri 7", img: "power/uzay-6lisi-14.jpg", date: "2026-12-28" }
 ];
