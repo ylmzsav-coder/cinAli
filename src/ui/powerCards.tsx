@@ -24,21 +24,21 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "inanc-et", title: "İnancın dilinde ET › 38 kelime", img: "power/inanc-et-8.jpg", date: "2026-12-29" },
   { id: "et-is-alani", title: "Gözde iş alanları ve kazanç yolları › 38 kelimede ET", img: "power/et-is-alani-19.jpg", date: "2026-12-29" },
   { id: "yolda-ot", title: "YOLDA OT VAR › 19 kelime", img: "power/yolda-ot-4.jpg", date: "2026-12-29" },
+  { id: "dag-kok8", title: "DAĞ 19'LUSU › hepsinin kök değeri 8", img: "power/dag-kok8-6.jpg", date: "2026-12-30" },
+  { id: "dag-12lisi", title: "DAĞ 19'LUSU › hepsinin kök değeri 7", img: "power/dag-12lisi-8.jpg", date: "2026-12-28" },
+  { id: "enerji-3lusu", title: "ENERJİ 19'LU › hepsinin kök değeri 8", img: "power/enerji-3lusu-14.jpg", date: "2026-12-28" },
+  { id: "isik-12lisi", title: "ENERJİ 19'LU › hepsinin kök değeri 7", img: "power/isik-12lisi-12.jpg", date: "2026-12-30" },
+  { id: "uzay-6lisi", title: "UZAY 19'LU › hepsinin kök değeri 7", img: "power/uzay-6lisi-15.jpg", date: "2026-12-28" },
   { id: "av-su", title: "AV = SU › suyun yolculuğu", img: "power/av-su-18.jpg", date: "2026-12-29" },
   { id: "arkadas", title: "ARKADAŞ › ARKA, DAŞ, TAŞ", img: "power/arkadas-4.jpg", date: "2026-12-29" },
   { id: "yaratma", title: "YARATMA › TAM, ARA, ATMA", img: "power/yaratma-4.jpg", date: "2026-12-29" },
   { id: "bilim", title: "BİLİM › BİL, İLİM, MİL", img: "power/bilim-4.jpg", date: "2026-12-29" },
   { id: "ucak", title: "UÇAK › UÇ › AK", img: "power/ucak-5.jpg", date: "2026-12-25" },
   { id: "uzay", title: "UZAY › UZA-Y › UZA", img: "power/uzay-5.jpg", date: "2026-12-25" },
-  { id: "et", title: "ET › masa ve balta", img: "power/et-5.jpg", date: "2026-12-25" },
   { id: "oto", title: "OTO › tekerlek ve dingil", img: "power/oto-5.jpg", date: "2026-12-25" },
+  { id: "et", title: "ET › masa ve balta", img: "power/et-5.jpg", date: "2026-12-25" },
   { id: "su", title: "SU › dere ve bardak", img: "power/su-5.jpg", date: "2026-12-25" },
-  { id: "ev", title: "EV › zemin, duvar ve çatı", img: "power/ev-5.jpg", date: "2026-12-25" },
-  { id: "dag-kok8", title: "DAĞ 19'LUSU › hepsinin kök değeri 8", img: "power/dag-kok8-6.jpg", date: "2026-12-30" },
-  { id: "dag-12lisi", title: "DAĞ 19'LUSU › hepsinin kök değeri 7", img: "power/dag-12lisi-8.jpg", date: "2026-12-28" },
-  { id: "enerji-3lusu", title: "ENERJİ 19'LU › hepsinin kök değeri 8", img: "power/enerji-3lusu-14.jpg", date: "2026-12-28" },
-  { id: "isik-12lisi", title: "ENERJİ 19'LU › hepsinin kök değeri 7", img: "power/isik-12lisi-12.jpg", date: "2026-12-30" },
-  { id: "uzay-6lisi", title: "UZAY 19'LU › hepsinin kök değeri 7", img: "power/uzay-6lisi-15.jpg", date: "2026-12-28" }
+  { id: "ev", title: "EV › zemin, duvar ve çatı", img: "power/ev-5.jpg", date: "2026-12-25" }
 ];
 export const powerDate = (d?: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
