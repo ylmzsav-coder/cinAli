@@ -3,21 +3,23 @@ import { describe, expect, it } from "vitest";
 import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
 
 describe("Kelimelerin Kök Değeri", () => {
-  it("uzay altılısı: hepsi 16 hareket, kök değeri 7", () => {
-    for (const w of SPACE_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 16, 7]);
+  it("uzay altılısı: kök değeri 7; ANDROMEDA 25, diğerleri 16 hareket", () => {
+    for (const w of SPACE_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, w === "ANDROMEDA" ? 25 : 16, 7]);
   });
   it("KARA DELİK: 3+3+3+3+2+4+2+2+3 = 25, kök değeri 7 (altılının altında ayrı satır)", () => {
     expect(SPACE_EXTRA_WORDS).toEqual(["KARA DELİK"]);
     const r = wordNumber("KARA DELİK");
     expect([r.parts, r.total, r.root]).toEqual([[3, 3, 3, 3, 2, 4, 2, 2, 3], 25, 7]);
   });
-  it("ışık 12'lisi: hepsinin kök değeri 7; uzayla birlikte 18 kelime (GÜNEŞ yalnızca uzayda)", () => {
+  it("ışık 12'lisi: hepsinin kök değeri 7; uzayla birlikte 18 kelime (GÜNEŞ en üstte, KOR yok)", () => {
     expect(LIGHT_WORDS.length).toBe(12);
-    expect(LIGHT_WORDS).not.toContain("GÜNEŞ");
+    expect(LIGHT_WORDS[0]).toBe("GÜNEŞ");
+    expect(LIGHT_WORDS).not.toContain("KOR");
+    expect(SPACE_WORDS).not.toContain("GÜNEŞ");
     expect(SPACE_WORDS.length + LIGHT_WORDS.length).toBe(18);
     for (const w of LIGHT_WORDS) expect([w, wordNumber(w).root]).toEqual([w, 7]);
-    // Düzen: önce tam 16'lar, sonra toplamı 7 olanlar, en altta 25 (ELEKTİRİK)
-    expect(LIGHT_WORDS.map((w) => wordNumber(w).total)).toEqual([16, 16, 16, 16, 16, 16, 7, 7, 7, 7, 7, 25]);
+    // Düzen kullanıcının isteğiyle (30.12.2026)
+    expect(LIGHT_WORDS).toEqual(["GÜNEŞ", "ELEKTİRİK", "IŞIK", "IŞIN", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK", "ABAJUR", "AMPÜL"]);
   });
   it("enerji üçlüsü: ŞİMŞEK, YILDIRIM, ENERJİ hepsi 17 hareket, kök değeri 8", () => {
     expect(ENERGY_WORDS).toEqual(["ŞİMŞEK", "YILDIRIM", "ENERJİ"]);
@@ -72,7 +74,7 @@ describe("Kelimelerin Kök Değeri", () => {
     expect(head).toBe(`# ${words.length}`);
     expect(saved.length).toBe(want.length);
     expect(saved).toEqual(want);
-    for (const w of SPACE_WORDS) expect(saved).toContain(w);
+    for (const w of SPACE_WORDS) if (w !== "ANDROMEDA") expect(saved).toContain(w); // ANDROMEDA özel ad, sözlükte yok
   });
   it("kayıtlı sekizler listesi sözlükle güncel; enerji üçlüsü içinde (npx tsx tools/kok7.ts)", () => {
     const words = readFileSync("public/dict/tr.txt", "utf8").split("\n").map((w) => w.trim()).filter(Boolean);
