@@ -37,7 +37,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "dag-kok8", title: "DAĞ 19'LUSU › hepsinin kök değeri 8", img: "power/dag-kok8-4.jpg", date: "2026-12-30" },
   { id: "dag-12lisi", title: "DAĞ 19'LUSU › hepsinin kök değeri 7", img: "power/dag-12lisi-6.jpg", date: "2026-12-28" },
   { id: "enerji-3lusu", title: "ENERJİ 3'LÜSÜ › hepsi 17, kök değeri 8", img: "power/enerji-3lusu-6.jpg", date: "2026-12-28" },
-  { id: "isik-12lisi", title: "IŞIK 12'LİSİ › hepsinin kök değeri 7", img: "power/isik-12lisi-4.jpg", date: "2026-12-30" },
+  { id: "isik-12lisi", title: "IŞIK 12'LİSİ › hepsinin kök değeri 7", img: "power/isik-12lisi-5.jpg", date: "2026-12-30" },
   { id: "uzay-6lisi", title: "UZAY 6'LISI › hepsinin kök değeri 7", img: "power/uzay-6lisi-10.jpg", date: "2026-12-28" }
 ];
 export const powerDate = (d?: string) => {
