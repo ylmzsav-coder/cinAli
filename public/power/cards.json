@@ -1,11 +1,5 @@
 [
   {
-    "id": "isik-12lisi",
-    "title": "IŞIK 12'LİSİ › hepsinin kök değeri 7",
-    "img": "power/isik-12lisi-2.jpg",
-    "date": "2026-12-30"
-  },
-  {
     "id": "tehlikeli-atcilar",
     "title": "Tehlikeli ATÇI'lar › 40 haramiler",
     "img": "power/tehlikeli-atcilar-3.jpg",
@@ -118,5 +112,11 @@
     "title": "UZAY 6'LISI › hepsinin kök değeri 7",
     "img": "power/uzay-6lisi-9.jpg",
     "date": "2026-12-28"
+  },
+  {
+    "id": "isik-12lisi",
+    "title": "IŞIK 12'LİSİ › hepsinin kök değeri 7",
+    "img": "power/isik-12lisi-2.jpg",
+    "date": "2026-12-30"
   }
 ]

@@ -17,7 +17,6 @@ export type PowerCard = { id: string; title: string; img: string; date?: string 
 const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href);
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
-  { id: "isik-12lisi", title: "IŞIK 12'LİSİ › hepsinin kök değeri 7", img: "power/isik-12lisi-2.jpg", date: "2026-12-30" },
   { id: "tehlikeli-atcilar", title: "Tehlikeli ATÇI'lar › 40 haramiler", img: "power/tehlikeli-atcilar-3.jpg", date: "2026-12-29" },
   { id: "atci-meslek", title: "Meslek adlarında ATÇI › 19 meslek", img: "power/atci-meslek-6.jpg", date: "2026-12-29" },
   { id: "haram-et", title: "Kötülüğün dilinde de ET › 38 kelime", img: "power/haram-et-5.jpg", date: "2026-12-29" },
@@ -37,6 +36,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "enerji-3lusu", title: "ENERJİ 3'LÜSÜ › hepsi 17, kök değeri 8", img: "power/enerji-3lusu-3.jpg", date: "2026-12-28" },
   { id: "dag-12lisi", title: "DAĞ 12'LİSİ › hepsi 16, kök değeri 7", img: "power/dag-12lisi-4.jpg", date: "2026-12-28" },
   { id: "uzay-6lisi", title: "UZAY 6'LISI › hepsinin kök değeri 7", img: "power/uzay-6lisi-9.jpg", date: "2026-12-28" },
+  { id: "isik-12lisi", title: "IŞIK 12'LİSİ › hepsinin kök değeri 7", img: "power/isik-12lisi-2.jpg", date: "2026-12-30" }
 ];
 export const powerDate = (d?: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
