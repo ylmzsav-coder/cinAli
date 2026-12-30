@@ -20,7 +20,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "o-fm", title: "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö", img: "power/o-fm-7.jpg", date: "2026-12-30" },
   { id: "tehlikeli-atcilar", title: "Tehlikeli ATÇI'lar › 40 haramiler", img: "power/tehlikeli-atcilar-3.jpg", date: "2026-12-29" },
   { id: "atci-meslek", title: "Meslek adlarında ATÇI › 19 meslek", img: "power/atci-meslek-6.jpg", date: "2026-12-29" },
-  { id: "haram-et", title: "Kötülüğün dilinde de ET › 31 kelime", img: "power/haram-et-10.jpg", date: "2026-12-29" },
+  { id: "haram-et", title: "Kötülüğün dilinde de ET › 31 kelime", img: "power/haram-et-11.jpg", date: "2026-12-29" },
   { id: "inanc-et", title: "İnancın dilinde ET › 38 kelime", img: "power/inanc-et-4.jpg", date: "2026-12-29" },
   { id: "et-is-alani", title: "Gözde iş alanları ve kazanç yolları › 38 kelimede ET", img: "power/et-is-alani-17.jpg", date: "2026-12-29" },
   { id: "yolda-ot", title: "YOLDA OT VAR › 19 kelime", img: "power/yolda-ot-2.jpg", date: "2026-12-29" },
