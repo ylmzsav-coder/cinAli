@@ -402,12 +402,6 @@
     "date": "2026-12-31"
   },
   {
-    "id": "araba-kok1",
-    "title": "SKODA 10'U › hepsinin kök değeri 10",
-    "img": "power/araba-kok1-4.jpg",
-    "date": "2026-12-31"
-  },
-  {
     "id": "soguk-kok2",
     "title": "SOĞUK 7'Sİ › hepsinin kök değeri 2",
     "img": "power/soguk-kok2-3.jpg",
@@ -460,6 +454,12 @@
     "title": "AV = SU › suyun yolculuğu",
     "img": "power/av-su-18.jpg",
     "date": "2026-12-29"
+  },
+  {
+    "id": "araba-kok1",
+    "title": "SKODA 10'U › hepsinin kök değeri 10",
+    "img": "power/araba-kok1-4.jpg",
+    "date": "2026-12-31"
   },
   {
     "id": "arkadas",
