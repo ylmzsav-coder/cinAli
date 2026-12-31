@@ -31,7 +31,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "kara-kok6", title: "JAGUAR 7'Sİ › hepsinin kök değeri 6", img: "power/kara-kok6-5.jpg", date: "2026-12-31" },
   { id: "kara-kok5", title: "AT 10'LUSU › hepsinin kök değeri 5", img: "power/kara-kok5-4.jpg", date: "2026-12-31" },
   { id: "kara-kok4", title: "KOYUN 13'Ü › hepsinin kök değeri 4", img: "power/kara-kok4-2.jpg", date: "2026-12-31" },
-  { id: "kara-kok3", title: "İNEK 14'Ü › hepsinin kök değeri 3", img: "power/kara-kok3-2.jpg", date: "2026-12-31" },
+  { id: "kara-kok3", title: "İNEK 13'Ü › hepsinin kök değeri 3", img: "power/kara-kok3-3.jpg", date: "2026-12-31" },
   { id: "kara-kok2", title: "DANA 10'U › hepsinin kök değeri 2", img: "power/kara-kok2-2.jpg", date: "2026-12-31" },
   { id: "kara-kok1", title: "BOĞA 4'Ü › hepsinin kök değeri 10", img: "power/kara-kok1-4.jpg", date: "2026-12-31" },
   { id: "balik-kok9", title: "LEVREK 6'SI › hepsinin kök değeri 9", img: "power/balik-kok9-4.jpg", date: "2026-12-31" },
