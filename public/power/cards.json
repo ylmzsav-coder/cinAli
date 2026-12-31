@@ -1,5 +1,11 @@
 [
   {
+    "id": "o-fm",
+    "title": "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö",
+    "img": "power/o-fm-9.jpg",
+    "date": "2026-12-30"
+  },
+  {
     "id": "yaprak-2lisi",
     "title": "YAPRAK 2'LİSİ › ikisi de 20, kök değeri 2",
     "img": "power/yaprak-2lisi-1.jpg",
@@ -40,12 +46,6 @@
     "title": "TELESKOP 3'LÜSÜ › hepsi 19, kök değeri 1",
     "img": "power/teleskop-3lusu-1.jpg",
     "date": "2026-12-31"
-  },
-  {
-    "id": "o-fm",
-    "title": "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö",
-    "img": "power/o-fm-9.jpg",
-    "date": "2026-12-30"
   },
   {
     "id": "tehlikeli-atcilar",

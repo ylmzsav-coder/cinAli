@@ -17,6 +17,7 @@ export type PowerCard = { id: string; title: string; img: string; date?: string 
 const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href);
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
+  { id: "o-fm", title: "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö", img: "power/o-fm-9.jpg", date: "2026-12-30" },
   { id: "yaprak-2lisi", title: "YAPRAK 2'LİSİ › ikisi de 20, kök değeri 2", img: "power/yaprak-2lisi-1.jpg", date: "2026-12-31" },
   { id: "sis-bulut", title: "SİS BULUT › ikisinin de kök değeri 4", img: "power/sis-bulut-1.jpg", date: "2026-12-31" },
   { id: "ruzgar-yagmur", title: "RÜZGAR YAĞMUR › ikisi de 19, kök değeri 1", img: "power/ruzgar-yagmur-1.jpg", date: "2026-12-31" },
@@ -24,7 +25,6 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "harita-3lusu", title: "HARİTA 3'LÜSÜ › hepsi 16, kök değeri 7", img: "power/harita-3lusu-1.jpg", date: "2026-12-31" },
   { id: "rasathane-3lusu", title: "RASATHANE 3'LÜSÜ › hepsi 25, kök değeri 7", img: "power/rasathane-3lusu-1.jpg", date: "2026-12-31" },
   { id: "teleskop-3lusu", title: "TELESKOP 3'LÜSÜ › hepsi 19, kök değeri 1", img: "power/teleskop-3lusu-1.jpg", date: "2026-12-31" },
-  { id: "o-fm", title: "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö", img: "power/o-fm-9.jpg", date: "2026-12-30" },
   { id: "tehlikeli-atcilar", title: "Tehlikeli ATÇI'lar › 40 haramiler", img: "power/tehlikeli-atcilar-5.jpg", date: "2026-12-29" },
   { id: "atci-meslek", title: "Meslek adlarında ATÇI › 19 meslek", img: "power/atci-meslek-8.jpg", date: "2026-12-29" },
   { id: "haram-et", title: "Kötülüğün dilinde de ET › 19 kelime", img: "power/haram-et-30.jpg", date: "2026-12-29" },
@@ -75,6 +75,9 @@ export const powerDue = (c: PowerCard) => {
   return c.date <= today;
 };
 export const powerImg = (c: PowerCard) => new URL(c.img, powerBase()).href;
+/** O FM kartı her zaman en üstte (en büyük numara) durur (kullanıcının isteği, 31.12.2026). */
+const PINNED_TOP = "o-fm";
+export const pinTop = (l: PowerCard[]) => [...l.filter((c) => c.id === PINNED_TOP), ...l.filter((c) => c.id !== PINNED_TOP)];
 function cachedPower(): PowerCard[] {
   try { const v = JSON.parse(localStorage.getItem(POWER_CACHE) || "null"); if (Array.isArray(v)) return v as PowerCard[]; } catch { /* yok */ }
   return POWER_FALLBACK;
@@ -83,7 +86,7 @@ function cachedPower(): PowerCard[] {
 
 /** Kartlar: önce son görülen liste, sonra web'den güncel liste; yalnızca tarihi gelmiş kartlar. */
 export function usePowerCards(): PowerCard[] {
-  const [cards, setCards] = useState<PowerCard[]>(cachedPower);
+  const [cards, setCards] = useState<PowerCard[]>(() => pinTop(cachedPower()));
   useEffect(() => {
     let live = true;
     fetch(new URL("power/cards.json?t=" + Date.now(), powerBase()).href, { cache: "no-store" })
@@ -92,7 +95,7 @@ export function usePowerCards(): PowerCard[] {
         if (!Array.isArray(v)) return;
         const list = v.filter((c): c is PowerCard => !!c && typeof c.id === "string" && /^[a-z0-9-]{1,32}$/.test(c.id) && typeof c.title === "string" && typeof c.img === "string");
         if (!live) return;
-        setCards(list);
+        setCards(pinTop(list));
         try { localStorage.setItem(POWER_CACHE, JSON.stringify(list)); } catch { /* dolu */ }
       })
       .catch(() => { /* internet yok: son görülen liste */ });
