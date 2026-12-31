@@ -1,47 +1,66 @@
 # Google Play Store-Eintrag — Deutsch
 
+Aktualisiert: 31.12.2026 (9 Spiele: Word Okey, Okey, 101 Okey, Backgammon, Pişti, Batak, Uzay, Çiftetelli, Der Wurzelwert der Wörter).
+Hinweis: Zeilen über Online-Spiel, Chat und Freunde (mit ⚡ markiert) erst hochladen, wenn Firebase läuft (Google könnte sie als irreführend werten).
+
 ## App-Name (max. 30 Zeichen)
-Word Uzay Okey
+Word Uzay Okey: Okey & Spiele
 
 ## Kurzbeschreibung (max. 80 Zeichen)
-Rommé mit Buchstaben: Wörter bilden, auslegen, als Erster fertig sein!
+Okey, 101 Okey, Backgammon, Pişti, Batak und Word Okey: 9 Spiele in einer App!
 
 ## Vollständige Beschreibung (max. 4000 Zeichen)
-Du magst Rommé mit Steinen? Dann erlebe die gleiche Spannung jetzt mit Buchstaben! In Word Uzay Okey bildest du aus den Buchstabensteinen auf deinem Brett Wörter, legst sie auf den Tisch und hängst Buchstaben an die Wörter, die schon dort liegen. Wer zuerst alle Steine los ist, gewinnt.
+Der Spaß am Okey-Tisch, am Backgammon-Brett und beim Kartenspiel in einer App! Word Uzay Okey hat 9 Spiele: klassisches Okey und 101 Okey, Backgammon, Pişti, Batak, Word Okey mit Buchstaben, Uzay, Çiftetelli und Der Wurzelwert der Wörter. Kennenlernen, chatten, spielen!
 
-🔤 ROMMÉ MIT BUCHSTABEN
-• Ziehe und ordne die Steine auf deinem Brett und bilde deine Wörter.
-• Jeder Buchstabe zählt so viel wie seine Stelle im Alphabet; dein erstes Auslegen muss die Mindestpunktzahl erreichen.
-• Danach hängst du Buchstaben vorne oder hinten an jedes Wort auf dem Tisch – deine eigenen oder die deiner Gegner – und bildest neue Wörter.
-• Der Joker ersetzt jeden Buchstaben.
-• Ein Zugtimer hält jedes Spiel schnell und spannend.
+🀄 OKEY UND 101 OKEY
+• Klassisches Okey für 4 Spieler: 106 Steine, Okey-Stein, Anzeiger, Paare und Reihen.
+• 101 Okey: mit 101 auslegen, Steine an Reihen auf dem Tisch anlegen, den Okey tauschen.
+• Drei Tische: 100, 1.000 und 5.000 Chips; der Gewinner erhält Einsatz × 4.
 
-🎲 TISCHE
-• Teehaus: der Einsteigertisch; auch Wörter mit zwei Buchstaben zählen.
-• Çarli, Schickeria und Fifty Cent: höhere Tische für Wörter ab drei Buchstaben, freigeschaltet durch deine Gewinnquote.
-• Word 101 Tisch 1 und Tisch 2: ein Wortduell für zwei.
+🎲 BACKGAMMON
+• Würfeln und Steine abtragen; Punkte, Schlagen und Gammon.
+• 57 Sekunden für jeden Zug.
 
-🚀 WELTRAUMSPIEL UND ÇİFTETELLİ
-• Uzay: sammle 14 verschiedene Figuren – die Planeten, Sonne, Mond, Stern, Astronaut, Alien und Raumfähre.
-• Çiftetelli: vervollständige als Erster 11 Paare mit den Weltraumsteinen.
-• Eigene Zeichnungen auf jedem Stein, mit einem Blitz-Joker.
+🃏 PIŞTI
+• Klassisches Kartenspiel: den Stapel mit gleicher Karte oder Bube nehmen, Pişti punkten.
 
-🔢 WURZELWERT DER WÖRTER
-Gib deinen Namen ein, zähle die Stiftbewegungen jedes Buchstabens und entdecke den Wurzelwert deines Wortes! Sieh dir auch die Buchstaben-Zahlenrechnung an und teile das Ergebnis als Bildkarte mit deinen Freunden.
+♠️ BATAK
+• Batak mit Reizen für 4 Spieler: Gebot gewinnen, Trumpf wählen, Stiche machen.
+• Farbe bedienen, höher gehen, Trumpfpflicht; nach 4 Runden gewinnt die höchste Punktzahl.
 
-🎁 GESCHENKE
+🔤 WORD OKEY: OKEY MIT BUCHSTABEN
+• Bilde Wörter aus den Buchstabensteinen auf deinem Brett, lege aus und hänge Buchstaben an Wörter auf dem Tisch.
+• Tische Çayhane, Çarli, High Society und Fifty Cent.
+• Reihen aus gleichen Buchstaben (KKK) und aus dem Alphabet (ABC).
+
+🚀 UZAY UND ÇİFTETELLİ
+• Uzay: vervollständige 14 Figuren mit Planeten, Sonne, Mond, Astronaut und Raumfähre.
+• Çiftetelli: wer zuerst 10 Paare hat, gewinnt.
+
+⚡ 💬 KENNENLERNEN UND CHATTEN
+• Text- und Sprachchat am Tisch (ab 18 Jahren).
+• Teile Beiträge auf deinem Profil, gewinne Follower und sende Freunden Spielanfragen.
+
+√ DER WURZELWERT DER WÖRTER UND DIE KRAFT DER WÖRTER
+Schreib deinen Namen, zähle die Stiftstriche der Buchstaben und finde den Wurzelwert deines Namens! Entdecke auf den Karten „Die Kraft der Wörter“ die Wörter in den Wörtern und teile sie mit Freunden.
+
+🎁 GESCHENK-CHIPS
 • 999 Willkommens-Chips für neue Spieler.
-• Freunde einladen: Geschenk-Chips für Freunde, die über deinen Link kommen, und eine tägliche Einladungsprämie für dich.
-• Kostenlose Chips 12 Stunden, nachdem deine Chips aufgebraucht sind.
-• Wenn du möchtest, sieh dir eine Werbung an und erhalte zusätzliche Chips.
+• Täglicher Chip-Regen: einmal am Tag gratis Chips, wenn sie knapp werden.
+• Lade Freunde ein: 380 Chips für deinen Freund, 190 Chips für dich.
+• Sieh dir auf Wunsch Werbung an und erhalte extra Chips.
 
 🏆 FORTSCHRITT
-• Deine Gewinnquote und deine Stufe stehen in deinem Profil.
-• Steigere deine Gewinnquote, um an höheren Tischen zu spielen.
+• Gewinnquote und Stufe auf deinem Profil.
+• Bestenlisten „Höchste Gewinnquote“ und „Meiste gewonnene Chips“.
 
 🌍 7 SPRACHEN
-Türkisch, Englisch, Deutsch, Französisch, Spanisch, Italienisch und Portugiesisch, jede mit eigenem Wörterbuch und eigenem Buchstabensatz.
+Türkisch, Englisch, Deutsch, Französisch, Spanisch, Italienisch und Portugiesisch.
 
 Gut zu wissen:
-• Chips sind virtuelles Spielgeld; sie können nicht in echtes Geld umgetauscht werden und bringen weder Geld noch Preise.
+• Chips sind virtuelles Spielgeld; sie können nicht in echtes Geld getauscht werden und bringen weder Geld noch Preise.
 • Das Spiel ist kostenlos und enthält optionale In-App-Käufe und Werbung.
+• Spieler unter 15 Jahren können nicht spielen.
+
+## Suchbegriffe (in der Beschreibung enthalten; Play hat kein eigenes Stichwortfeld)
+okey, 101 okey, backgammon, pişti, batak, pik, wortspiel, buchstaben okey, online okey, okey mit chat, weltraumspiel, kartenspiel

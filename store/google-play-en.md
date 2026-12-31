@@ -1,47 +1,66 @@
 # Google Play store listing — English
 
+Updated: 31.12.2026 (9 games: Word Okey, Okey, 101 Okey, Backgammon, Pishti, Batak, Uzay, Çiftetelli, The Root Value of Words).
+Note: lines about online play, chat and friends (marked ⚡) are not uploaded before Firebase is live (Google may treat them as misleading).
+
 ## App name (max 30 characters)
-Word Uzay Okey
+Word Uzay Okey: Okey & Games
 
 ## Short description (max 80 characters)
-Rummy with letters: build words, meld, be first to go out! Plus two space games
+Okey, 101 Okey, Backgammon, Pishti, Batak and Word Okey: 9 games in one app!
 
 ## Full description (max 4000 characters)
-Love rummy tile games? Now enjoy the same thrill with letters! In Word Uzay Okey you build words from the letter tiles on your rack, meld them on the table and add letters to the words already there. The first player to use up all their tiles wins.
+The fun of the okey table, the backgammon board and card games in one app! Word Uzay Okey has 9 games: classic Okey and 101 Okey, Backgammon, Pishti, Batak, Word Okey played with letters, Uzay, Çiftetelli and The Root Value of Words. Meet, chat, play!
 
-🔤 RUMMY WITH LETTERS
-• Drag and arrange the tiles on your rack and build your words.
-• Each letter is worth its position in the alphabet; your first meld must reach the opening score.
-• After opening, add letters to the start or end of any word on the table — yours or your opponents' — to make new words.
-• The joker stands in for any letter.
-• A move timer keeps every game fast and exciting.
+🀄 OKEY AND 101 OKEY
+• Classic 4-player Okey: 106 tiles, the okey tile, the indicator, pairs and sets.
+• 101 Okey: open your hand with 101, add tiles to the sets on the table, swap the okey.
+• Three tables: 100, 1,000 and 5,000 chips; the winner takes entry × 4.
 
-🎲 TABLES
-• Tea House: the starter table; two-letter words count too.
-• Çarli, High Society and Fifty Cent: higher tables for three-letter words and up, opened by your win rate.
-• Word 101 Table 1 and Table 2: a two-player word duel.
+🎲 BACKGAMMON
+• Roll the dice and bear off your checkers; points, hits and gammons.
+• 57 seconds for every move.
 
-🚀 SPACE GAME AND ÇİFTETELLİ
-• Space: collect 14 different figures — the planets, Sun, Moon, Star, Astronaut, Alien and Shuttle.
-• Çiftetelli: be the first to complete 11 pairs with the space tiles.
-• Original artwork on every tile, with a lightning joker.
+🃏 PISHTI
+• Classic deck: take the pile with a matching card or a jack, score a pishti.
 
-🔢 THE ROOT VALUE OF WORDS
-Type your name, count the pen strokes of each letter and discover the root value of your word! See the letter number calculation too, and share the result as a picture card with your friends.
+♠️ BATAK
+• 4-player Batak with bidding: win the bid, choose trumps, take the tricks.
+• Follow suit, go higher and trump rules; after 4 hands the highest score wins.
 
-🎁 GIFTS
+🔤 WORD OKEY: OKEY WITH LETTERS
+• Build words with the letter tiles on your rack, open your hand and add letters to the words on the table.
+• Tea House, Çarli, High Society and Fifty Cent tables.
+• Same-letter (KKK) and alphabet (ABC) sets.
+
+🚀 UZAY AND ÇİFTETELLİ
+• Uzay: complete 14 figures with planet, Sun, Moon, astronaut and shuttle tiles.
+• Çiftetelli: the first to complete 10 pairs wins.
+
+⚡ 💬 MEET AND CHAT
+• Text and voice chat at the table (18 and over).
+• Share posts on your profile, grow your followers and send game requests to your friends.
+
+√ THE ROOT VALUE OF WORDS AND THE POWER OF WORDS
+Type your name, count the pen strokes of its letters and discover the root value of your name! Explore the words hidden inside words on the Power of Words cards and share them with your friends.
+
+🎁 GIFT CHIPS
 • 999 welcome chips for new players.
-• Invite a friend: gift chips for friends who join with your link, and a daily invite reward for you.
-• Free chips 12 hours after you run out.
+• Daily chip rain: free chips once a day when you are running low.
+• Invite a friend: 380 chips for your friend, 190 chips for you.
 • Watch an ad for extra chips if you like.
 
 🏆 PROGRESS
-• Your win rate and level are shown on your profile.
-• Raise your win rate to sit at the higher tables.
+• Your win rate and level on your profile.
+• "Highest win rate" and "Most chips won" leaderboards.
 
 🌍 7 LANGUAGES
-Turkish, English, German, French, Spanish, Italian and Portuguese, each with its own dictionary and letter set.
+Turkish, English, German, French, Spanish, Italian and Portuguese.
 
 Good to know:
 • Chips are virtual play money; they cannot be exchanged for real money and do not win money or prizes.
 • The game is free to play and contains optional in-app purchases and ads.
+• Players under 15 cannot play.
+
+## Search keywords (used in the description; Play has no separate keyword field)
+okey, 101 okey, backgammon, pishti, batak, spades, word game, letter okey, online okey, okey with chat, space game, card game
