@@ -893,8 +893,13 @@ for (const tb of TABLES) {
         const top = document.querySelector(".batak-top");
         return !!k && !!s && !!c && s.left > k.right && s.right < c.left && Math.abs((s.left + s.right) / 2 - (k.right + c.left) / 2) < 12 && top.scrollWidth <= top.clientWidth + 1;
       }));
+      check("Batak: eldeki kâğıtlar büyük ve geniş (en az 25 % ekran yüksekliği), 13 kâğıt ekrana sığar", await q.evaluate(() => {
+        const cs = [...document.querySelectorAll(".bk-hand .pc")].map((c) => c.getBoundingClientRect());
+        const last = cs[cs.length - 1];
+        return cs.length === 13 && cs[0].height >= innerHeight * 0.25 && cs[0].left >= 0 && last.right <= innerWidth && document.querySelector(".bk-hand-row").getBoundingClientRect().bottom <= innerHeight + 1;
+      }));
       if (process.env.SHOT) await q.screenshot({ path: process.env.SHOT });
-      let illegalSeen = false, played = 0, dragged = null;
+      let illegalSeen = false, played = 0, dragged = null, trickBig = null;
       for (let k = 0; k < 400 && !(await q.locator(".batak-hand-end").count()); k++) {
         if (dragged === null && (await q.locator(".bk-card.legal").count())) {
           // Pişti'deki gibi parmakla sürükleyip masanın ortasına bırakınca kâğıt atılır
@@ -909,6 +914,14 @@ for (const tb of TABLES) {
           dragged = ghost && (await q.locator(".bk-hand .pc").count()) === n - 1 && (await q.locator(".pisti-ghost").count()) === 0;
           played++; continue;
         }
+        if (trickBig === null && (await q.locator(".bk-trick .pc").count()) >= 3) {
+          trickBig = await q.evaluate(() => {
+            const cs = [...document.querySelectorAll(".bk-trick .pc")].map((c) => c.getBoundingClientRect());
+            const top = document.querySelector(".batak-top").getBoundingClientRect().bottom, hint = document.querySelector(".batak-hint").getBoundingClientRect().top;
+            return cs[0].height >= innerHeight * 0.2 && cs.every((r) => r.top >= top - 2 && r.bottom <= hint + 2);
+          });
+          if (process.env.SHOT2) await q.screenshot({ path: process.env.SHOT2 });
+        }
         const ill = q.locator(".bk-card.illegal");
         if (!illegalSeen && (await ill.count()) && (await q.locator(".bk-card.legal").count())) {
           const n = await q.locator(".bk-hand .pc").count();
@@ -917,10 +930,11 @@ for (const tb of TABLES) {
           await q.locator(".ct-msg").tap().catch(() => {});
         }
         const legal = q.locator(".bk-card.legal");
-        if (await legal.count()) { await legal.first().tap(); await legal.first().tap().catch(() => {}); played++; }
+        if (await legal.count()) { await legal.first().tap({ timeout: 1500 }).catch(() => {}); await legal.first().tap({ timeout: 600 }).catch(() => {}); played++; }
         await W(q, 120);
       }
       check("Batak: kâğıt parmakla masanın ortasına sürüklenip bırakılınca atılır (Pişti gibi)", dragged === true);
+      check("Batak: yerdeki kâğıtlar büyük (en az 20 % ekran yüksekliği; önce 17 %), üst çubuğa ve ele taşmaz", trickBig === true);
       check("Batak: kurala uymayan kâğıt soluk, dokununca atılmaz ve uyarı çıkar", illegalSeen);
       const tbl = await q.locator(".batak-hand-end .batak-result tbody tr").evaluateAll((rs) => rs.map((r) => [...r.cells].map((c) => c.textContent.trim())));
       const sumTricks = tbl.reduce((a, r) => a + Number(r[2]), 0);

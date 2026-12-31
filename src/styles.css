@@ -4852,8 +4852,8 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .bk-hand-row { position: relative; flex: none; display: flex; align-items: flex-end; justify-content: center; gap: 8px; padding: 4px 8px 2px; border-radius: 16px; border: 3px solid transparent; }
 .bk-hand-row.timed { border-color: var(--tc, transparent); }
 .bk-hand-row > .bk-seat { align-self: center; flex: none; flex-direction: column; text-align: center; }
-.bk-hand { display: flex; justify-content: center; min-width: 0; }
-.bk-hand .pc + .pc { margin-left: calc(var(--cw) * -0.38); }
+.bk-hand { display: flex; justify-content: center; min-width: 0; flex: 1; }
+.bk-hand .pc + .pc { margin-left: calc(var(--cw) * -0.3); }
 .bk-hand .hand-card { cursor: grab; touch-action: none; }
 .bk-table.drop-over .bk-trick::before { content: ""; position: absolute; left: -70px; top: -80px; width: 140px; height: 160px; border-radius: 14px; border: 2px dashed #ffd54f; background: rgba(255, 213, 79, 0.15); }
 .bk-hand .hand-card.illegal { filter: brightness(0.6) saturate(0.6); }
@@ -4865,12 +4865,12 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .batak-result tr.bidder td:first-child { font-weight: 900; }
 .batak-result th, .batak-result td { padding: 2px 8px; }
 @media (max-height: 380px) { .bk-name { max-width: 7em; font-size: 0.78rem; } .bk-panel { padding: 6px 10px; gap: 4px; } .bk-bids button { padding: 4px 6px; font-size: 0.9rem; } }
-.batak-game { --ch: min(22dvh, 32vw, 118px); }
-.bk-trick { top: calc(50% + 10px); --tch: min(17dvh, 20vw, 88px); }
-.bk-trick .bk-from-bottom { transform: translate(0, 28%); }
-.bk-trick .bk-from-top { transform: translate(0, -28%); }
-.bk-trick .bk-from-left { transform: translate(-58%, 0) rotate(-8deg); }
-.bk-trick .bk-from-right { transform: translate(58%, 0) rotate(8deg); }
+.batak-game { --ch: min(30dvh, 34vw, 150px); }
+.bk-trick { top: 50%; --tch: min(22dvh, 24vw, 120px); }
+.bk-trick .bk-from-bottom { transform: translate(0, 36%); z-index: 1; }
+.bk-trick .bk-from-top { transform: translate(0, -36%); }
+.bk-trick .bk-from-left { transform: translate(-95%, 0) rotate(-8deg); }
+.bk-trick .bk-from-right { transform: translate(95%, 0) rotate(8deg); }
 .modal.batak-hand-end, .modal.batak-over { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 6px; text-align: center; }
 .modal.batak-hand-end > h3, .modal.batak-hand-end > p { margin: 0; }
 .batak-result { width: 100%; }
