@@ -1,8 +1,12 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
+import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, digitalRoot, wordNumber } from "../src/strokes";
 
 describe("Kelimelerin Kök Değeri", () => {
+  it("kök sayısı 1'den 10'a kadar: 10, 19, 28, 37 → 10 (1'e inmez); 1 → 1, 29 → 11 → 2", () => {
+    expect([1, 9, 10, 11, 16, 19, 28, 29, 37, 39].map(digitalRoot)).toEqual([1, 9, 10, 2, 7, 10, 10, 2, 10, 3]);
+    expect(wordNumber("SKODA").root).toBe(10);
+  });
   it("uzay 19'lusu: kök değeri 7; 16, 25 ya da 34 (ZAMAN TÜNELİ) hareket; UZAY 19'LU kartıyla aynı sıra", () => {
     const LONG = ["ANDROMEDA", "KARA DELİK", "ZAMAN YOLU", "TAKIMYILDIZ", "ÇOBANYILDIZI"];
     for (const w of SPACE_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, w === "ZAMAN TÜNELİ" ? 34 : LONG.includes(w) ? 25 : 16, 7]);

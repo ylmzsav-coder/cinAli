@@ -254,10 +254,10 @@ function Ataturk19Card() {
 const SHOW_19_CARDS = false as boolean;
 
 /** Bir kelimenin hesabı: harf taşları, toplam ve kök değeri. */
-/** Ara adımlar yazı olarak: " → 3 + 7 = 10 → 1 + 0 = 1". */
+/** Ara adımlar yazı olarak: " → 3 + 7 = 10". */
 function stepsText(n: number): string {
   let out = "";
-  while (n > 9) { const next = [...String(n)].reduce((a, d) => a + Number(d), 0); out += ` → ${[...String(n)].join(" + ")} = ${next}`; n = next; }
+  while (n > 10) { const next = [...String(n)].reduce((a, d) => a + Number(d), 0); out += ` → ${[...String(n)].join(" + ")} = ${next}`; n = next; }
   return out;
 }
 
@@ -280,10 +280,10 @@ function resultShareText(title: string, word: string, line: string, total: numbe
   return [`🔢 ${title} — Word Uzay Okey`, `${word}: ${line} = ${total}${stepsText(total)}`, `${t("wordNumTotal")}: ${total} · ${t("wordNumRoot")}: ${root}`, "", `${t("wordNumShareCta")} ${SHARE_LINK}`].join("\n");
 }
 
-/** Tek basamağa inene dek her adım: 37 → 3 + 7 = 10 → 1 + 0 = 1. */
+/** Kök sayısına (1–10) inene dek her adım: 37 → 3 + 7 = 10. */
 function RootSteps({ n }: { n: number }) {
   const steps: [number, number][] = [];
-  while (n > 9) { const next = [...String(n)].reduce((a, d) => a + Number(d), 0); steps.push([n, next]); n = next; }
+  while (n > 10) { const next = [...String(n)].reduce((a, d) => a + Number(d), 0); steps.push([n, next]); n = next; }
   return <>{steps.map(([from, to], i) => <span key={i} className="wordnum-step"> → {[...String(from)].join(" + ")} = <b>{to}</b></span>)}</>;
 }
 
@@ -356,7 +356,7 @@ const SPECIAL8: { cls: string; words: string[] }[] = [];
 const EXTRA7 = [...SPACE_WORDS.filter((w) => !w.includes(" ")), ...LIGHT_WORDS];
 const EXTRA8 = ENERGY_WORDS;
 
-/** Kelimelerin Kök Değeri: harflerin kalem hareketleri toplanır, rakamları tek basamağa indirilir. */
+/** Kelimelerin Kök Değeri: harflerin kalem hareketleri toplanır, rakamları kök sayısına (1–10) indirilir. */
 export function WordNumber({ onBack }: { onBack: () => void }) {
   // Profilim gibi dikey açılır (kullanıcının isteği, 25.12.2026); çıkınca yatay oyun ekranına döner
   useEffect(() => { void setPortraitPage(true); return () => { void setPortraitPage(false); }; }, []);
@@ -634,7 +634,7 @@ function FamousSevens({ list = FAMOUS_SEVENS, groupNames = SEVEN_GROUPS, title =
 
 /** Türk alfabesi (29 harf): harfin sırası 1'den 29'a. */
 const TR_ALPHABET = "ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ";
-/** Harf sırası hesabı: her harfin alfabedeki sırası yazılır, sayıların rakamları tek tek toplanır, tek basamağa indirilir. */
+/** Harf sırası hesabı: her harfin alfabedeki sırası yazılır, sayıların rakamları tek tek toplanır, kök sayısına (1–10) indirilir. */
 export function alphaNumber(word: string) {
   const letters = [...word.toLocaleUpperCase("tr")].filter((c) => TR_ALPHABET.includes(c));
   const nums = letters.map((c) => TR_ALPHABET.indexOf(c) + 1);

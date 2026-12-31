@@ -14,10 +14,10 @@ const kok = new URL("../../", import.meta.url).pathname;
 const tablo = readFileSync(kok + "src/strokes.ts", "utf8").match(/STROKES[^{]*\{([\s\S]*?)\};/)[1];
 export const SAYI = Object.fromEntries([...tablo.matchAll(/(\p{Lu}):\s*(\d)/gu)].map((m) => [m[1], +m[2]]));
 
-/** 28 → "28 › 2+8 = 10 › 1+0 = 1" */
+/** 28 → "28 › 2+8 = 10": kök sayısı 1'den 10'a kadardır; 10 kalır, 1'e inmez (kullanıcının kararı, 31.12.2026). */
 export function indirge(n) {
   let s = `<b>${n}</b>`;
-  while (n > 9) { const r = [...String(n)]; n = r.reduce((a, b) => a + +b, 0); s += ` › ${r.join("+")} = ${n > 9 ? n : `<b>${n}</b>`}`; }
+  while (n > 10) { const r = [...String(n)]; n = r.reduce((a, b) => a + +b, 0); s += ` › ${r.join("+")} = ${n > 10 ? n : `<b>${n}</b>`}`; }
   return s;
 }
 const etiket = (c, h, k) => `<div class="et">${harfSvg(c, false, `height="${k ? h * 1.25 : h}"`, k)}<span>=</span><b>${SAYI[c]}</b></div>`;

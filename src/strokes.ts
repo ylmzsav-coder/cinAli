@@ -1,6 +1,7 @@
 /**
  * Kelimenin Sayısı: her harf, kalemin kaç hareketle yazıldığına göre sayılır (büyük harf).
- * Toplamın rakamları tek basamak kalana dek toplanır (sayı kökü).
+ * Toplamın rakamları 10 ya da daha küçük olana dek toplanır (sayı kökü): kök sayısı 1'den 10'a kadardır,
+ * 10 kalır, 1'e inmez (kullanıcının kararı, 31.12.2026; önce 1'den 9'a idi).
  * U 3 hareket (sol dikey, alt yatay, sağ dikey: | _ |); Ü = U + iki nokta = 5.
  * B 3 hareket (dikey çizgi, üst kavis, alt kavis).
  */
@@ -17,9 +18,11 @@ export function strokeLetters(word: string): string[] {
   return [...word.toLocaleUpperCase("tr")].filter((ch) => ch in STROKES);
 }
 
-/** Sayı kökü: 25 → 7, 16 → 7. */
+/** Sayı kökü (1–10): 25 → 7, 16 → 7, 19 → 10, 28 → 10. */
 export function digitalRoot(n: number): number {
-  return n <= 0 ? 0 : 1 + ((n - 1) % 9);
+  if (n <= 0) return 0;
+  while (n > 10) n = [...String(n)].reduce((a, d) => a + Number(d), 0);
+  return n;
 }
 
 export function wordNumber(word: string) {
