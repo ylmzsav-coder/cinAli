@@ -13,19 +13,18 @@ describe("Kelimelerin Kök Değeri", () => {
     const r = wordNumber("KARA DELİK");
     expect([r.parts, r.total, r.root]).toEqual([[3, 3, 3, 3, 2, 4, 2, 2, 3], 25, 7]);
   });
-  it("ışık 11'lisi: hepsinin kök değeri 7; uzayla birlikte 30 kelime (GÜNEŞ uzayda, KOR yok)", () => {
-    expect(LIGHT_WORDS.length).toBe(11);
+  it("ışık 19'u: hepsinin kök değeri 7; IŞIK 19'U kartıyla aynı sıra (GÜNEŞ uzayda, KOR yok)", () => {
+    expect(LIGHT_WORDS.length).toBe(19);
     expect(LIGHT_WORDS).not.toContain("GÜNEŞ");
     expect(LIGHT_WORDS).not.toContain("KOR");
     expect(SPACE_WORDS).toContain("GÜNEŞ");
-    expect(SPACE_WORDS.length + LIGHT_WORDS.length).toBe(30);
     for (const w of LIGHT_WORDS) expect([w, wordNumber(w).root]).toEqual([w, 7]);
-    // Düzen kullanıcının isteğiyle (30.12.2026)
-    expect(LIGHT_WORDS).toEqual(["AMPÜL", "ABAJUR", "IŞIK", "IŞIN", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK", "ELEKTİRİK"]);
+    // Kelimelerin Gücü'ndeki IŞIK 19'U kartıyla aynı (kullanıcının isteği, 31.12.2026)
+    expect(LIGHT_WORDS).toEqual(["IŞIK", "IŞIN", "VOLT", "VAT", "FİŞ", "AMPÜL", "ABAJUR", "AMPER", "ŞALTER", "LİTYUM", "GİGAVAT", "DİRENÇ", "İLETİM", "TRİSTÖR", "ŞOFBEN", "ELEKTİRİK", "TRANSFORMATÖR", "HİDROELEKTRİK", "ELEKTROMANYETİK"]);
   });
-  it("enerji üçlüsü: ŞİMŞEK, YILDIRIM, ENERJİ hepsi 17 hareket, kök değeri 8", () => {
-    expect(ENERGY_WORDS).toEqual(["ŞİMŞEK", "YILDIRIM", "ENERJİ"]);
-    for (const w of ENERGY_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, 17, 8]);
+  it("enerji 19'u: hepsinin kök değeri 8; ENERJİ 19'U kartıyla aynı sıra", () => {
+    expect(ENERGY_WORDS).toEqual(["ŞİMŞEK", "YILDIRIM", "ENERJİ", "FENER", "SANTRAL", "PLAZMA", "HALOJEN", "OSİLATÖR", "TELEVİZYON", "JENERATÖR", "AYDINLATMA", "TOPRAKLAMA", "ELEKTROLİZ", "POWERBANK", "ENDÜKTANS", "LED", "ISITICI", "OHM", "DUY"]);
+    for (const w of ENERGY_WORDS) expect([w, wordNumber(w).root]).toEqual([w, 8]);
   });
   it("deniz 16'lısı hepsi 16 → 7, balık 17'lisi hepsi 17 → 8", () => {
     expect(SEA_WORDS.length).toBe(8);

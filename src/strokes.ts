@@ -34,8 +34,8 @@ export const SPACE_WORDS = ["ZAMAN", "DÜNYA", "GÜNEŞ", "EVREN", "KAİNAT", "G
 /** Eskiden listenin altında ayrı satırdı; KARA DELİK artık SPACE_WORDS içinde. */
 export const SPACE_EXTRA_WORDS: string[] = [];
 
-/** Enerji üçlüsü: üçü de 17 hareket, kök değeri 8 (birbiriyle ilgili üç kelimede aynı kök: 81'de 1 ihtimal). */
-export const ENERGY_WORDS = ["ŞİMŞEK", "YILDIRIM", "ENERJİ"];
+/** Enerji 19'u: hepsinin kök değeri 8; Kelimelerin Gücü'ndeki ENERJİ 19'U kartıyla aynı sıra (kullanıcının isteği, 31.12.2026). */
+export const ENERGY_WORDS = ["ŞİMŞEK", "YILDIRIM", "ENERJİ", "FENER", "SANTRAL", "PLAZMA", "HALOJEN", "OSİLATÖR", "TELEVİZYON", "JENERATÖR", "AYDINLATMA", "TOPRAKLAMA", "ELEKTROLİZ", "POWERBANK", "ENDÜKTANS", "LED", "ISITICI", "OHM", "DUY"];
 
 /** Deniz 16'lısı: 83 deniz canlısı adından kök değeri 7 olanların tam 16 hareketli sekizi. */
 export const SEA_WORDS = ["BALİNA", "AHTAPOT", "SÜBYE", "İSKORPİT", "TRANÇA", "MORİNA", "KOFANA", "SİNARİT"];
@@ -56,7 +56,7 @@ export const LAND16_WORDS = ["KAPLAN", "ZEBRA", "CEYLAN", "KARACA", "BUZAĞI", "
 export const LAND17_WORDS = ["SUAYGIRI", "KOKARCA", "KUNDUZ", "KARINCA"];
 
 /** Işıkla ilgili on bir kelime: hepsinin kök değeri 7 (ELEKTİRİK ve AMPÜL kullanıcının yazılışıyla). KOR çıktı; GÜNEŞ uzay listesine taşındı; sıra kullanıcının isteğiyle (30.12.2026). */
-export const LIGHT_WORDS = ["AMPÜL", "ABAJUR", "IŞIK", "IŞIN", "VOLT", "VAT", "AMPER", "ŞALTER", "EKRAN", "PARLAK", "ELEKTİRİK"];
+export const LIGHT_WORDS = ["IŞIK", "IŞIN", "VOLT", "VAT", "FİŞ", "AMPÜL", "ABAJUR", "AMPER", "ŞALTER", "LİTYUM", "GİGAVAT", "DİRENÇ", "İLETİM", "TRİSTÖR", "ŞOFBEN", "ELEKTİRİK", "TRANSFORMATÖR", "HİDROELEKTRİK", "ELEKTROMANYETİK"];
 
 /** Ülke 7'lileri (kök 7): tam 16 olan sekiz ülke, altında toplamı 7 olan dört ülke. */
 export const COUNTRY7_WORDS = ["BOLİVYA", "FRANSA", "İSVİÇRE", "JAPONYA", "KENYA", "MALAVİ", "SURİYE", "UGANDA", "ÇİN", "ÇAD", "FAS", "LAOS"];

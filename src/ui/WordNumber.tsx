@@ -349,7 +349,7 @@ const SHARE_LINK = "https://ylmzsav-coder.github.io/cinAli/";
 
 const SPACE = new Set([...SPACE_WORDS, ...SPACE_EXTRA_WORDS]);
 /** Bütün yediler / sekizler listesinin başındaki renkli taşlar. */
-// En başta ayrı kutu yok: uzay sekizlisi, ışık 11'lisi ve enerji üçlüsü diğer kelimeler gibi
+// En başta ayrı kutu yok: uzay 19'u, ışık 19'u ve enerji 19'u diğer kelimeler gibi
 // beyaz taşlarda, kendi harf sayısının grubunda yer alır (sözlükte olmasalar da listeye eklenir).
 const SPECIAL7: { cls: string; words: string[] }[] = [];
 const SPECIAL8: { cls: string; words: string[] }[] = [];
@@ -516,7 +516,7 @@ export function WordNumber({ onBack }: { onBack: () => void }) {
       </table>
       {EXTRA_GROUPS.map((g) => (
         <div key={g.cls}>
-          {/* Enerji üçlüsü başlığı iki satır: "KÖK DEĞERİ 8" altta ortada, Uzay ve ışık gibi (kullanıcının isteği, 26.12.2026) */}
+          {/* Enerji 19'u başlığı iki satır: "KÖK DEĞERİ 8" altta ortada, Uzay ve ışık gibi (kullanıcının isteği, 26.12.2026) */}
           {g.cls === "wordnum-energy" ? (() => {
             const full = t(g.title), i = full.lastIndexOf(", ");
             return <h3 className="wordnum-h wordnum-space-h">{g.icon} {i < 0 ? full : <>{full.slice(0, i + 1)}<span className="wordnum-space-all">{full.slice(i + 2).toLocaleUpperCase(uiLang())}</span></>}</h3>;
