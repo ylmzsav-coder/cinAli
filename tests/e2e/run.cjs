@@ -819,9 +819,9 @@ for (const tb of TABLES) {
     {
       const q = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
       check("Tavla düğmesi Pişti'nin yanında; Kelimelerin Kök Değeri sağda Pişti / Tavla'nın altında tek şerit", (await q.locator(".hub-wordnum-split .tavla-hub").count()) === 1 && (await q.locator(".hub-right .hub-kok-row .leader-wordnum").count()) === 1 && (await q.locator(".hub-leaders .leader-wordnum").count()) === 0);
-      check("Kök Değeri şeridi ikiye bölündü: solda Kök Değeri, sağda Batak; Batak'a dokununca 'yakında'", await (async () => {
+      check("Kök Değeri şeridi ikiye bölündü: solda Batak, sağda Kök Değeri (küçük harf); Batak'a dokununca 'yakında'", await (async () => {
         const row = await q.locator(".hub-kok-row > button").evaluateAll((bs) => bs.map((b) => [b.className, Math.round(b.getBoundingClientRect().left), Math.round(b.getBoundingClientRect().width)]));
-        if (row.length !== 2 || !/leader-wordnum/.test(row[0][0]) || !/batak-hub/.test(row[1][0]) || row[0][1] >= row[1][1] || Math.abs(row[0][2] - row[1][2]) > 4) return false;
+        if (row.length !== 2 || !/batak-hub/.test(row[0][0]) || !/leader-wordnum/.test(row[1][0]) || row[0][1] >= row[1][1] || !/Kelimelerin Kök Değeri/.test(await q.locator(".hub-kok-btn").innerText()) || Math.abs(row[0][2] - row[1][2]) > 4) return false;
         await q.locator(".batak-hub").tap(); await W(q, 200);
         const ok = /Batak çok yakında/.test(await q.locator(".toast").innerText());
         await q.locator(".toast").waitFor({ state: "detached", timeout: 4000 }).catch(() => {});
