@@ -19,7 +19,6 @@ const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
   { id: "o-fm", title: "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö", img: "power/o-fm-9.jpg", date: "2026-12-30" },
   { id: "luks-3lusu", title: "LÜKS 3'LÜSÜ › hepsi 21, kök değeri 3", img: "power/luks-3lusu-2.jpg", date: "2026-12-31" },
-  { id: "kirtasiye-kok9", title: "DEFTER 4'Ü › hepsinin kök değeri 9", img: "power/kirtasiye-kok9-2.jpg", date: "2026-12-31" },
   { id: "kirtasiye-kok8", title: "PERGEL 5'İ › hepsinin kök değeri 8", img: "power/kirtasiye-kok8-2.jpg", date: "2026-12-31" },
   { id: "kirtasiye-kok7", title: "KALEM 9'U › hepsinin kök değeri 7", img: "power/kirtasiye-kok7-2.jpg", date: "2026-12-31" },
   { id: "kirtasiye-kok6", title: "CETVEL 15'İ › hepsinin kök değeri 6", img: "power/kirtasiye-kok6-2.jpg", date: "2026-12-31" },
