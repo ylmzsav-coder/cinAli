@@ -1,6 +1,6 @@
 # Google Play mağaza metni — Türkçe
 
-Güncellendi: 27.12.2026 (7 oyun: Word Okey, Okey, 101 Okey, Tavla, Pişti, Uzay, Çiftetelli).
+Güncellendi: 31.12.2026 (9 oyun: Word Okey, Okey, 101 Okey, Tavla, Pişti, Batak, Uzay, Çiftetelli, Kelimelerin Kök Değeri).
 Dikkat: "çevrimiçi", "sohbet", "arkadaş" anlatan cümleler Firebase açılmadan yüklenmez (Google yanıltıcı sayabilir);
 Firebase açılmadan yüklenecekse ⚡ işaretli satırlar çıkarılır.
 
@@ -8,10 +8,10 @@ Firebase açılmadan yüklenecekse ⚡ işaretli satırlar çıkarılır.
 Word Uzay Okey: Okey ve Tavla
 
 ## Kısa açıklama (en çok 80 karakter)
-Okey, 101 Okey, Tavla, Pişti ve harflerle Word Okey: 7 oyun tek uygulamada!
+Okey, 101 Okey, Tavla, Pişti, Batak ve Word Okey: 9 oyun tek uygulamada!
 
 ## Tam açıklama (en çok 4000 karakter)
-Okey masasının, tavla tahtasının ve kâğıt oyununun keyfi tek uygulamada! Word Uzay Okey'de 7 oyun var: bildiğimiz Okey ve 101 Okey, Tavla, Pişti, harflerle oynanan Word Okey, Uzay ve Çiftetelli. Tanış, sohbet et, oyna!
+Okey masasının, tavla tahtasının ve kâğıt oyununun keyfi tek uygulamada! Word Uzay Okey'de 9 oyun var: bildiğimiz Okey ve 101 Okey, Tavla, Pişti, Batak, harflerle oynanan Word Okey, Uzay, Çiftetelli ve Kelimelerin Kök Değeri. Tanış, sohbet et, oyna!
 
 🀄 OKEY VE 101 OKEY
 • 4 kişilik klasik Okey: 106 taş, okey taşı, gösterge, çift ve per.
@@ -24,6 +24,10 @@ Okey masasının, tavla tahtasının ve kâğıt oyununun keyfi tek uygulamada! 
 
 🃏 PİŞTİ
 • Klasik deste, pişti ve vale ile masayı topla.
+
+♠️ BATAK
+• 4 kişilik ihaleli Batak: ihaleyi al, kozu seç, elleri topla.
+• Renk izleme, yükseltme ve koz kuralları; 4 el sonunda en çok sayı kazanır.
 
 🔤 WORD OKEY: HARFLERLE OKEY
 • Istakandaki harf taşlarıyla kelime kur, elini aç, yerdeki kelimelere harf işle.
@@ -60,4 +64,4 @@ Bilmeniz gerekenler:
 • 15 yaşından küçükler oynayamaz.
 
 ## Arama kelimeleri (açıklamada geçenler; Play ayrı kelime alanı istemez)
-okey, 101 okey, tavla, pişti, kelime oyunu, harf okey, online okey, sohbetli okey, uzay oyunu, kâğıt oyunu
+okey, 101 okey, tavla, pişti, batak, ihaleli batak, kelime oyunu, harf okey, online okey, sohbetli okey, uzay oyunu, kâğıt oyunu

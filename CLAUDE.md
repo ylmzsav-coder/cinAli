@@ -95,10 +95,10 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    "My personal account"). Sonra (Claude): Claude GitHub uygulamasını organizasyona kurdur, depoyu organizasyona taşıt ve adını
    `worduzayokey.github.io` yaptır; koddaki adresleri (paylaşım bağlantısı, vite `base`, bu dosyadaki linkler) güncelle;
    eski `ylmzsav-coder.github.io/cinAli` adresine yeni adrese yönlendiren sayfa koy.
-7. (Kullanıcı) Play Store / tanıtım: reklam videoları hazır (21.12.2026): 7 oyunu tanıtan 45 sn'lik film (29.12.2026: profil sahnesinden sonra Kelimelerin Gücü reklam kartı eklendi; kartta O FM, ARKADAŞ, Tehlikeli ATÇI'lar, AV = SU, UZAY 6'LISI; dört tanıtım kartının logosu WORD UZAY OKEY oldu), yatay
+7. (Kullanıcı) Play Store / tanıtım: reklam videoları hazır (21.12.2026): 9 oyunu tanıtan 51 sn'lik film (31.12.2026: Batak ve Kök Değeri sahnesi eklendi; 29.12.2026: profil sahnesinden sonra Kelimelerin Gücü reklam kartı eklendi; kartta O FM, ARKADAŞ, Tehlikeli ATÇI'lar, AV = SU, UZAY 6'LISI; dört tanıtım kartının logosu WORD UZAY OKEY oldu), yatay
    (`WordUzayOkey-reklam-h.mp4`) ve dikey (`WordUzayOkey-reklam-v.mp4`); sohbette gönderildi, depoda yok.
    Google Play için 4 tanıtım kartı da hazır (25.12.2026; 1080 × 1920, `WordUzayOkey-kart-1…4.png`; sohbette gönderildi,
-   depoda yok): 1) 7 oyun tek uygulamada + "TANIŞ, SOHBET ET, OYNA!", 2) yeni insanlarla tanış, sohbet et, 3) profilden
+   depoda yok): 1) 9 oyun tek uygulamada + "TANIŞ, SOHBET ET, OYNA!", 2) yeni insanlarla tanış, sohbet et, 3) profilden
    paylaş, takipçini artır, 4) her gün ücretsiz çip yağmuru. Film ve kartlar Play Store sayfasına yüklenecek (madde 10).
    Dikkat: 2. ve 3. kart çevrimiçi özellikleri anlatıyor; Firebase açılmadan yüklenmesin (Google yanıltıcı sayabilir).
    Kullanıcı paylaşacak. Web adresi değişince (madde 6) videodaki adres de güncellenip yeniden üretilmeli.
@@ -125,8 +125,8 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
       yeni izin, ödeme sistemi gibi büyük değişiklikler yine mağaza güncellemesiyle). Bozuk paket gelirse eski sürüme dönsün.
    b) "Yeni sürüm var, güncelle" uyarısı (Play In-App Updates); ciddi hatada eski sürümü engelleyen zorunlu güncelleme
       (sunucuda en düşük sürüm numarası).
-12. (Kullanıcı + Claude) Reklam ve tanıtım hazır (27.12.2026; plan ve video senaryoları `store/reklam-plani.md`):
-   Play metni güncel 7 oyunla (`store/google-play-tr.md`; diğer 6 dilin metni eski, Play'e yüklemeden önce güncellenecek),
+12. (Kullanıcı + Claude) Reklam ve tanıtım hazır (27.12.2026, 31.12.2026: 9 oyuna güncellendi; plan ve video senaryoları `store/reklam-plani.md`):
+   Play metni güncel 9 oyunla (`store/google-play-tr.md`; diğer 6 dilin metni eski, Play'e yüklemeden önce güncellenecek),
    yeni tanıtım kartları (`store/gorseller/tr/tanitim-kart-5…7`), dikey videolar (`store/video/kelimelerin-gucu-tr.mp4` 15 sn, `adinin-kok-degeri-tr.mp4` 36 sn),
    reklam ölçümü (`src/attribution.ts`: web'de utm_*, APK'da Play Install Referrer; ilk açılışta bir kez kaydedilir).
    Sıra: Firebase açık → Play yüklemesi → 2–4 hafta ücretsiz tanıtım → küçük bütçeli Google Ads uygulama kampanyası.
