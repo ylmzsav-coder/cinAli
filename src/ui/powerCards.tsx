@@ -18,6 +18,9 @@ const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL("."
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
   { id: "o-fm", title: "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö", img: "power/o-fm-9.jpg", date: "2026-12-30" },
+  { id: "kedi-kok9", title: "PARS 4'Ü › hepsinin kök değeri 9", img: "power/kedi-kok9-1.jpg", date: "2026-12-31" },
+  { id: "kedi-kok6", title: "LEOPAR 3'LÜSÜ › hepsinin kök değeri 6", img: "power/kedi-kok6-1.jpg", date: "2026-12-31" },
+  { id: "kedi-kok3", title: "ASLAN 3'LÜSÜ › hepsinin kök değeri 3", img: "power/kedi-kok3-1.jpg", date: "2026-12-31" },
   { id: "kus-kok9", title: "LEYLEK 6'SI › hepsinin kök değeri 9", img: "power/kus-kok9-1.jpg", date: "2026-12-31" },
   { id: "kus-kok8", title: "BAYKUŞ 9'U › hepsinin kök değeri 8", img: "power/kus-kok8-1.jpg", date: "2026-12-31" },
   { id: "kus-kok7", title: "KARTAL 5'İ › hepsinin kök değeri 7", img: "power/kus-kok7-1.jpg", date: "2026-12-31" },
