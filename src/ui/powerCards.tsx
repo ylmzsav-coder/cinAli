@@ -17,7 +17,6 @@ export type PowerCard = { id: string; title: string; img: string; date?: string 
 const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href);
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
-  { id: "enerji-kok6", title: "ENERJİ 19'U › hepsinin kök değeri 6", img: "power/enerji-kok6-1.jpg", date: "2026-12-31" },
   { id: "prizma-3lusu", title: "PRİZMA 3'LÜSÜ › hepsi 17, kök değeri 8", img: "power/prizma-3lusu-1.jpg", date: "2026-12-31" },
   { id: "harita-3lusu", title: "HARİTA 3'LÜSÜ › hepsi 16, kök değeri 7", img: "power/harita-3lusu-1.jpg", date: "2026-12-31" },
   { id: "rasathane-3lusu", title: "RASATHANE 3'LÜSÜ › hepsi 25, kök değeri 7", img: "power/rasathane-3lusu-1.jpg", date: "2026-12-31" },
@@ -31,6 +30,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "yolda-ot", title: "YOLDA OT VAR › 19 kelime", img: "power/yolda-ot-4.jpg", date: "2026-12-29" },
   { id: "dag-kok8", title: "DAĞ 19'LUSU › hepsinin kök değeri 8", img: "power/dag-kok8-6.jpg", date: "2026-12-30" },
   { id: "dag-12lisi", title: "DAĞ 19'LUSU › hepsinin kök değeri 7", img: "power/dag-12lisi-9.jpg", date: "2026-12-28" },
+  { id: "enerji-kok6", title: "ENERJİ 19'U › hepsinin kök değeri 6", img: "power/enerji-kok6-1.jpg", date: "2026-12-31" },
   { id: "enerji-3lusu", title: "ENERJİ 19'U › hepsinin kök değeri 8", img: "power/enerji-3lusu-15.jpg", date: "2026-12-28" },
   { id: "isik-12lisi", title: "IŞIK 19'U › hepsinin kök değeri 7", img: "power/isik-12lisi-14.jpg", date: "2026-12-30" },
   { id: "uzay-6lisi", title: "UZAY 19'U › hepsinin kök değeri 7", img: "power/uzay-6lisi-16.jpg", date: "2026-12-28" },
@@ -43,7 +43,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "oto", title: "OTO › tekerlek ve dingil", img: "power/oto-5.jpg", date: "2026-12-25" },
   { id: "et", title: "ET › masa ve balta", img: "power/et-5.jpg", date: "2026-12-25" },
   { id: "su", title: "SU › dere ve bardak", img: "power/su-5.jpg", date: "2026-12-25" },
-  { id: "ev", title: "EV › zemin, duvar ve çatı", img: "power/ev-5.jpg", date: "2026-12-25" }
+  { id: "ev", title: "EV › zemin, duvar ve çatı", img: "power/ev-5.jpg", date: "2026-12-25" },
 ];
 export const powerDate = (d?: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || "");
