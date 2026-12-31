@@ -1,4 +1,4 @@
-import { MATCH_TURN_SECONDS, NUM_OKEY_STAKES, TAVLA_STAKES, TAVLA_TURN_SECONDS, matchStakes } from "../economy/config";
+import { BATAK_STAKES, MATCH_TURN_SECONDS, NUM_OKEY_STAKES, TAVLA_STAKES, TAVLA_TURN_SECONDS, matchStakes } from "../economy/config";
 import { MATCH_SEATS, RETIRED_TABLES, SOSYETE_OPEN_NEED, TABLES, turnSecondsFor, winnerPrize } from "../economy/tables";
 import { gameLang } from "../game/lang";
 import { t } from "../i18n";
@@ -52,6 +52,16 @@ export function Rules({ onBack, onLicenses }: { onBack: () => void; onLicenses?:
                 <td><Chips amount={x.entry} /></td>
                 <td><Chips amount={x.prize} /></td>
                 <td>{t("feeSec", { n: TAVLA_TURN_SECONDS })}</td>
+                <td>–</td>
+              </tr>
+            ))}
+            {BATAK_STAKES.map((x) => (
+              <tr key={`batak-${x.entry}`}>
+                <td>{t("batakTitle")}</td>
+                <td>4</td>
+                <td><Chips amount={x.entry} /></td>
+                <td><Chips amount={x.prize} /></td>
+                <td>{t("feeSec", { n: MATCH_TURN_SECONDS })}</td>
                 <td>–</td>
               </tr>
             ))}

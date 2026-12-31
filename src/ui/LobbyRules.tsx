@@ -57,12 +57,12 @@ export function wordOkeyRules(): string[] {
 /** Bir oyunun tanıtım metninden kural maddesi ("Oyun: …"; son satırdaki "İyi eğlenceler" atılır). */
 const introRule = (title: StringKey, text: StringKey) => `${t(title)}: ${t(text).split("\n").slice(0, -1).join(" ")}`;
 /**
- * Kurallar sayfası: Word Okey, Uzay, Çiftetelli, Pişti, Tavla, Okey ve 101 Okey.
+ * Kurallar sayfası: Word Okey, Uzay, Çiftetelli, Pişti, Tavla, Batak, Okey ve 101 Okey.
  * Word 101 masaları ana menüden kaldırıldığı için (Aralık 2026) kuralları da listeden çıktı.
  */
 export const allRules = () => [
   ...wordOkeyRules(), t("rule_uzay"), t("rule_cifte"),
-  introRule("pistiTitle", "pistiIntroText"), introRule("tavlaTitle", "tavlaIntroText"),
+  introRule("pistiTitle", "pistiIntroText"), introRule("tavlaTitle", "tavlaIntroText"), introRule("batakTitle", "batakIntroText"),
   introRule("okTitle", "okIntroText"), introRule("ok101Title", "ok101IntroText"),
 ];
 

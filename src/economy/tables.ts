@@ -373,12 +373,12 @@ export function friendTableForRate(rate: number): TableConfig {
 
 /** Profildeki arkadaş listesinden oyun isteği gönderilebilen oyunlar. */
 // Word 101 oyun isteğinden de kaldırıldı (kullanıcının kararı, 24.12.2026)
-export const GAME_REQUEST_GAMES = ["okey", "uzay", "cifte", "pisti", "tavla", "numokey", "okey101"] as const;
+export const GAME_REQUEST_GAMES = ["okey", "uzay", "cifte", "pisti", "tavla", "batak", "numokey", "okey101"] as const;
 export type GameRequestGame = (typeof GAME_REQUEST_GAMES)[number];
 /** Çevrimiçi masası olan oyunlar (diğerleri bilgisayara karşı oynanır; istek "yakında"). */
 export const ONLINE_GAMES: readonly GameRequestGame[] = ["okey", "uzay", "cifte", "pisti"];
 /**
- * Son eklenen oyunlar (Tavla, Okey, 101 Okey; kullanıcının isteği Aralık 2026): istek listesinde seçilir,
+ * Son eklenen oyunlar (Tavla, Batak, Okey, 101 Okey; kullanıcının isteği Aralık 2026): istek listesinde seçilir,
  * seçince o oyunun "Arkadaşla oyna" bekleme masası açılır (çevrimiçi masaları gelene kadar arkadaş gelmezse bilgisayar oturur).
  */
-export const LOCAL_REQUEST_GAMES: readonly GameRequestGame[] = ["tavla", "numokey", "okey101"];
+export const LOCAL_REQUEST_GAMES: readonly GameRequestGame[] = ["tavla", "batak", "numokey", "okey101"];

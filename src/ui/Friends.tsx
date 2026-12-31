@@ -7,6 +7,7 @@ import { GAME_REQUEST_GAMES, LOCAL_REQUEST_GAMES, ONLINE_GAMES, type GameRequest
 import { tierName } from "./RateRing";
 import { NumOkeyIcon } from "./NumOkey";
 import { TavlaHubIcon } from "./Tavla";
+import { BatakHubIcon } from "./Batak";
 
 /** Kırmızı güneş (Çiftetelli): özgün SVG. */
 const RedSun = () => (
@@ -41,6 +42,7 @@ export const gameLabel = (g: GameRequestGame | "w101") => // "w101": süren eski
   : g === "uzay" ? <><Earth /> {t("spaceTitle")}</>
   : g === "pisti" ? <><span className="game-ico pisti-ico" aria-hidden>🂡</span> {t("pistiTitle")}</>
   : g === "tavla" ? <><TavlaHubIcon /> {t("tavlaTitle")}</>
+  : g === "batak" ? <><BatakHubIcon /> {t("batakTitle")}</>
   : g === "numokey" ? <><NumOkeyIcon mode="okey" /> {t("okTitle")}</>
   : g === "okey101" ? <><NumOkeyIcon mode="101" /> {t("ok101Title")}</>
   : <><RedSun /> {t("ciftetelliButton")}</>;

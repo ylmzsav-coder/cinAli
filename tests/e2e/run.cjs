@@ -753,7 +753,7 @@ for (const tb of TABLES) {
     const kb = await p.evaluate(() => { const el = document.querySelector(".kumbara-balance"); return { icon: !!el?.querySelector(".kumbara-icon"), label: el?.querySelector(".kumbara-label")?.textContent ?? "" }; });
     const KB = { tr: "Kumbara", en: "Money box", de: "Spardose", fr: "Tirelire", es: "Hucha", it: "Salvadanaio", pt: "Cofrinho" };
     check(`Menü (${lang}): çipler kumbarada — resim ve "${KB[lang]}" yazısı`, kb.icon && kb.label === KB[lang], JSON.stringify(kb));
-    check(`Kurallar (${lang}): 32 madde (Word Okey, Uzay, Çiftetelli, Pişti, Tavla, Okey, 101 Okey; Word 101 maddeleri yok), 22 satırlık masa tablosu (10 Word Okey + 2 Uzay + 2 Çiftetelli + 1 Pişti + 1 Tavla + 3 Okey + 3 101 Okey), taşma yok`, r.rows === 22 && r.items === 32 && !r.hscroll && !r.raw && !r.w101 && r.okey, JSON.stringify(r));
+    check(`Kurallar (${lang}): 33 madde (Word Okey, Uzay, Çiftetelli, Pişti, Tavla, Batak, Okey, 101 Okey; Word 101 maddeleri yok), 23 satırlık masa tablosu (10 Word Okey + 2 Uzay + 2 Çiftetelli + 1 Pişti + 1 Tavla + 1 Batak + 3 Okey + 3 101 Okey), taşma yok`, r.rows === 23 && r.items === 33 && !r.hscroll && !r.raw && !r.w101 && r.okey, JSON.stringify(r));
     await p.context().close();
   }
   }

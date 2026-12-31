@@ -614,7 +614,7 @@ export function App() {
     case "tavla":
       return <Tavla friend={friendStart} settings={settings} onBack={() => { setFriendStart(false); setScreen("hub"); }} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "batak":
-      return <Batak settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
+      return <Batak friend={friendStart} settings={settings} onBack={() => { setFriendStart(false); setScreen("hub"); }} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "uzay":
       return <Uzay settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
         onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
@@ -700,8 +700,8 @@ export function App() {
       onJoinInvite={CLOUD ? (code) => { setOnline({ kind: "join", code }); setScreen("online"); } : undefined}
       onAsyncGame={CLOUD ? (tableId) => { setOnline({ kind: "resume", tableId }); setScreen("online"); } : undefined}
       onFriendGame={CLOUD ? (f, game, async) => {
-        // Tavla, Okey, 101 Okey: o oyunun "Arkadaşla oyna" bekleme masası açılır
-        if (game === "tavla" || game === "numokey" || game === "okey101") { setFriendStart(true); setScreen(game); return; }
+        // Tavla, Batak, Okey, 101 Okey: o oyunun "Arkadaşla oyna" bekleme masası açılır
+        if (game === "tavla" || game === "batak" || game === "numokey" || game === "okey101") { setFriendStart(true); setScreen(game); return; }
         // Arkadaşa oyun isteği: kendi seviyesinin iki kişilik özel odası açılır, arkadaşa davet gider.
         const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" || game === "pisti" ? matchTable(game, matchStakes(game)[0].entry, true) : duelTable(DUEL_STAKES[0].entry);
         if (!table) return;
@@ -738,7 +738,7 @@ export function App() {
       onWordNum={() => setScreen("wordnum")}
       onPisti={() => setScreen("pisti")}
       onTavla={() => { setFriendStart(false); setScreen("tavla"); }}
-      onBatak={() => setScreen("batak")}
+      onBatak={() => { setFriendStart(false); setScreen("batak"); }}
       onNumOkey={(m) => { setFriendStart(false); setScreen(m === "okey" ? "numokey" : "okey101"); }}
       onTerms={() => setScreen("terms")}
       onPrivacy={() => setScreen("privacy")}

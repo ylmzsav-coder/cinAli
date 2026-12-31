@@ -52,7 +52,7 @@ Bu dosya her yeni oturumun başında okunur.
 - **Okey ve 101 Okey (kullanıcının kararı, Aralık 2026):** ana menüde Word 101 Masa 1 ve Masa 2 düğmelerinin yerinde
   rakamlı (bildiğimiz) Okey ve 101 Okey; 4 kişi, masalar 100 / 1.000 / 5.000, kazanana giriş × 4, hamle 38 sn, yazılı ve sesli sohbet.
   Masada karşıdaki oyuncu üst çubukta ortada; sohbet ve mikrofon sağda, çıkışın yanında.
-  Arkadaşa oyun isteği listesinde son eklenen oyunlar da var (Pişti, Tavla, Okey, 101 Okey).
+  Arkadaşa oyun isteği listesinde son eklenen oyunlar da var (Pişti, Tavla, Batak, Okey, 101 Okey).
   101 Okey'de okey değiştirme var: açmış oyuncu masadaki okeyin yerine geçtiği taşı koyup okeyi alır; taş pere sürüklenerek de işlenir (kullanıcının isteği, 26.12.2026; `swapOkey`, `layOnto`). Okey ıstakası 2 × 13 = 26 yuva; 101 Okey ıstakası 2 × 15 = 30 yuva (21 taş için; kullanıcının isteği, 24.12.2026). Şimdilik cihazda bilgisayarlara karşı
   (`src/okey/engine.ts`, `src/ui/NumOkey.tsx`). Word 101 kodu duruyor; menü düğmeleri ve arkadaşa oyun isteği kaldırıldı,
   sunucu yeni Word 101 masası açmaz, Word 101 testleri silindi (kullanıcının kararı, 24.12.2026).
@@ -72,7 +72,7 @@ Bu dosya her yeni oturumun başında okunur.
   sağda Kök Değeri (küçük harf yazı). Batak ihaleli ve tekli: 4 kişi, 13'er kâğıt, ihale en az 4 (herkes pas derse dağıtan 4 alır),
   ihaleyi alan kozu seçer; renk izleme ve yükseltme zorunlu, renk yoksa koz zorunlu, koz açılmadan kozla başlanmaz. Sayı: ihaleyi alan
   çıkarırsa aldığı el, batarsa −ihale; diğerleri aldığı el. 4 el oynanır. Tek masa giriş 100, kazanana 400 (`BATAK_STAKES`), hamle 38 sn,
-  yazılı sohbet. Şimdilik cihazda bilgisayarlara karşı (`src/batak/engine.ts`, `src/ui/Batak.tsx`). Toplam 9 oyun (Word Okey, Okey, 101 Okey,
+  yazılı sohbet. Kurallar sayfasında maddesi ve masa satırı var; arkadaşa oyun isteğinde seçilir. Şimdilik cihazda bilgisayarlara karşı (`src/batak/engine.ts`, `src/ui/Batak.tsx`). Toplam 9 oyun (Word Okey, Okey, 101 Okey,
   Tavla, Pişti, Batak, Uzay, Çiftetelli, Kelimelerin Kök Değeri; kullanıcının sayımı).
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
 
