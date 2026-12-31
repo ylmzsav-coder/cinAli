@@ -1,16 +1,16 @@
 # Ficha de Google Play — Español
 
-Actualizado: 31.12.2026 (9 juegos: Word Okey, Okey, 101 Okey, Backgammon, Pişti, Batak, Uzay, Çiftetelli, El valor raíz de las palabras).
+Actualizado: 31.12.2026 (8 juegos: Word Okey, Okey, 101 Okey, Backgammon, Pişti, Batak, Uzay, Çiftetelli; además la página El valor raíz de las palabras).
 Nota: las líneas sobre juego en línea, chat y amigos (marcadas con ⚡) no se suben hasta que Firebase esté activo (Google podría considerarlas engañosas).
 
 ## Nombre de la aplicación (máx. 30 caracteres)
 Word Uzay Okey: Okey y juegos
 
 ## Descripción breve (máx. 80 caracteres)
-Okey, 101 Okey, backgammon, Pişti, Batak y Word Okey: ¡9 juegos en una app!
+Okey, 101 Okey, backgammon, Pişti, Batak y Word Okey: ¡8 juegos en una app!
 
 ## Descripción completa (máx. 4000 caracteres)
-¡La diversión de la mesa de okey, el tablero de backgammon y los juegos de cartas en una sola app! Word Uzay Okey tiene 9 juegos: el Okey y el 101 Okey clásicos, backgammon, Pişti, Batak, Word Okey con letras, Uzay, Çiftetelli y El valor raíz de las palabras. ¡Conoce gente, chatea y juega!
+¡La diversión de la mesa de okey, el tablero de backgammon y los juegos de cartas en una sola app! Word Uzay Okey tiene 8 juegos: el Okey y el 101 Okey clásicos, backgammon, Pişti, Batak, Word Okey con letras, Uzay y Çiftetelli. Y además, la página El valor raíz de las palabras. ¡Conoce gente, chatea y juega!
 
 🀄 OKEY Y 101 OKEY
 • Okey clásico para 4 jugadores: 106 fichas, la ficha okey, el indicador, parejas y combinaciones.

@@ -30,7 +30,7 @@ Google Ads kampanyaları Play Console ile bağlanınca Google kendi ölçümün�
    çıkar. Son: "Senin adının sayısı kaç? Yorumlara yaz!" (yorum ve paylaşım getirir). (Hazır: `store/video/adinin-kok-degeri-tr.mp4`, 36 sn: ET ile nasıl sayılır, YILMAZ = 16 › 7, Uzay 6'lısı; kart: `store/gorseller/tr/tanitim-kart-7_uzay-6lisi.png`.)
 3. **101 Okey'de okey değiştirme (20 sn):** masadaki okeyin yerine kırmızı 12 konur, okey ele gelir. "Bunu biliyor
    muydun?" başlığı.
-4. **9 oyun tek uygulamada (15 sn):** Okey, 101, Tavla, Pişti, Batak, Word Okey, Uzay, Çiftetelli, Kelimelerin Kök Değeri hızlı geçişle; son: "Tanış,
+4. **8 oyun tek uygulamada (15 sn):** Okey, 101, Tavla, Pişti, Batak, Word Okey, Uzay, Çiftetelli (sonunda Kelimelerin Kök Değeri) hızlı geçişle; son: "Tanış,
    sohbet et, oyna!" (⚡ çevrimiçi açılınca).
 5. **Tavla son zar (15 sn):** kritik an, mars ile kazanma; "Sen olsan hangi pulu oynardın?".
 6. **Günlük çip yağmuru (10 sn):** ekranda çip yağar; "Her gün ücretsiz çip".

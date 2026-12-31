@@ -1,6 +1,6 @@
 # Google Play mağaza metni — Türkçe
 
-Güncellendi: 31.12.2026 (9 oyun: Word Okey, Okey, 101 Okey, Tavla, Pişti, Batak, Uzay, Çiftetelli, Kelimelerin Kök Değeri).
+Güncellendi: 31.12.2026 (8 oyun: Word Okey, Okey, 101 Okey, Tavla, Pişti, Batak, Uzay, Çiftetelli; ayrıca Kelimelerin Kök Değeri sayfası).
 Dikkat: "çevrimiçi", "sohbet", "arkadaş" anlatan cümleler Firebase açılmadan yüklenmez (Google yanıltıcı sayabilir);
 Firebase açılmadan yüklenecekse ⚡ işaretli satırlar çıkarılır.
 
@@ -8,10 +8,10 @@ Firebase açılmadan yüklenecekse ⚡ işaretli satırlar çıkarılır.
 Word Uzay Okey: Okey ve Tavla
 
 ## Kısa açıklama (en çok 80 karakter)
-Okey, 101 Okey, Tavla, Pişti, Batak ve Word Okey: 9 oyun tek uygulamada!
+Okey, 101 Okey, Tavla, Pişti, Batak ve Word Okey: 8 oyun tek uygulamada!
 
 ## Tam açıklama (en çok 4000 karakter)
-Okey masasının, tavla tahtasının ve kâğıt oyununun keyfi tek uygulamada! Word Uzay Okey'de 9 oyun var: bildiğimiz Okey ve 101 Okey, Tavla, Pişti, Batak, harflerle oynanan Word Okey, Uzay, Çiftetelli ve Kelimelerin Kök Değeri. Tanış, sohbet et, oyna!
+Okey masasının, tavla tahtasının ve kâğıt oyununun keyfi tek uygulamada! Word Uzay Okey'de 8 oyun var: bildiğimiz Okey ve 101 Okey, Tavla, Pişti, Batak, harflerle oynanan Word Okey, Uzay ve Çiftetelli. Üstelik Kelimelerin Kök Değeri sayfası da seni bekliyor. Tanış, sohbet et, oyna!
 
 🀄 OKEY VE 101 OKEY
 • 4 kişilik klasik Okey: 106 taş, okey taşı, gösterge, çift ve per.

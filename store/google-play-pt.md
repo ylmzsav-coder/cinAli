@@ -1,16 +1,16 @@
 # Página do Google Play — Português
 
-Atualizado: 31.12.2026 (9 jogos: Word Okey, Okey, 101 Okey, Gamão, Pişti, Batak, Uzay, Çiftetelli, O valor raiz das palavras).
+Atualizado: 31.12.2026 (8 jogos: Word Okey, Okey, 101 Okey, Gamão, Pişti, Batak, Uzay, Çiftetelli; além da página O valor raiz das palavras).
 Nota: as linhas sobre jogo online, chat e amigos (marcadas com ⚡) só são enviadas quando o Firebase estiver ativo (o Google pode considerá-las enganosas).
 
 ## Nome do app (máx. 30 caracteres)
 Word Uzay Okey: Okey e jogos
 
 ## Descrição curta (máx. 80 caracteres)
-Okey, 101 Okey, Gamão, Pişti, Batak e Word Okey: 9 jogos num só app!
+Okey, 101 Okey, Gamão, Pişti, Batak e Word Okey: 8 jogos num só app!
 
 ## Descrição completa (máx. 4000 caracteres)
-A diversão da mesa de okey, do tabuleiro de gamão e dos jogos de cartas num só app! O Word Uzay Okey tem 9 jogos: Okey e 101 Okey clássicos, Gamão, Pişti, Batak, Word Okey com letras, Uzay, Çiftetelli e O valor raiz das palavras. Conheça pessoas, converse, jogue!
+A diversão da mesa de okey, do tabuleiro de gamão e dos jogos de cartas num só app! O Word Uzay Okey tem 8 jogos: Okey e 101 Okey clássicos, Gamão, Pişti, Batak, Word Okey com letras, Uzay e Çiftetelli. E ainda a página O valor raiz das palavras. Conheça pessoas, converse, jogue!
 
 🀄 OKEY E 101 OKEY
 • Okey clássico para 4 jogadores: 106 peças, a peça okey, o indicador, pares e combinações.
