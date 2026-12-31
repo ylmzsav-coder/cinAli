@@ -18,6 +18,7 @@ const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL("."
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
   { id: "o-fm", title: "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö", img: "power/o-fm-9.jpg", date: "2026-12-30" },
+  { id: "av-su", title: "AV = SU › suyun yolculuğu", img: "power/av-su-18.jpg", date: "2026-12-29" },
   { id: "uzay-5lisi", title: "UZAY 5'LİSİ › hepsi 25, kök değeri 7", img: "power/uzay-5lisi-2.jpg", date: "2026-12-31" },
   { id: "nasa-4lusu", title: "NASA 4'LÜSÜ › hepsi 16, kök değeri 7", img: "power/nasa-4lusu-2.jpg", date: "2026-12-31" },
   { id: "uzay-10lusu", title: "UZAY 13'LÜSÜ › hepsi 16, kök değeri 7", img: "power/uzay-10lusu-7.jpg", date: "2026-12-31" },
@@ -92,7 +93,6 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "enerji-3lusu", title: "ENERJİ 19'U › hepsinin kök değeri 8", img: "power/enerji-3lusu-17.jpg", date: "2026-12-28" },
   { id: "isik-12lisi", title: "IŞIK 19'U › hepsinin kök değeri 7", img: "power/isik-12lisi-15.jpg", date: "2026-12-30" },
   { id: "uzay-6lisi", title: "UZAY 19'U › hepsinin kök değeri 7", img: "power/uzay-6lisi-19.jpg", date: "2026-12-28" },
-  { id: "av-su", title: "AV = SU › suyun yolculuğu", img: "power/av-su-18.jpg", date: "2026-12-29" },
   { id: "araba-kok1", title: "SKODA 10'U › hepsinin kök değeri 10", img: "power/araba-kok1-4.jpg", date: "2026-12-31" },
   { id: "arkadas", title: "ARKADAŞ › ARK, KAR, KARDAŞ", img: "power/arkadas-8.jpg", date: "2026-12-29" },
   { id: "yaratma", title: "YARATMA › TAM, ARA, ATMA", img: "power/yaratma-4.jpg", date: "2026-12-29" },
