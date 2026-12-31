@@ -824,7 +824,7 @@ for (const tb of TABLES) {
         return row.length === 2 && /batak-hub/.test(row[0][0]) && /leader-wordnum/.test(row[1][0]) && row[0][1] < row[1][1] && /Kelimelerin Kök Değeri/.test(await q.locator(".hub-kok-btn").innerText()) && Math.abs(row[0][2] - row[1][2]) <= 4;
       })());
       check("Pişti düğmesinde kupa 1 (A♥) ve sinek 9 (9♣): toplam 19", /A♥/.test(await q.locator(".pisti-hub").innerText()) && /9♣/.test(await q.locator(".pisti-hub").innerText()) && !/J♠/.test(await q.locator(".pisti-hub").innerText()));
-      check("Tavla ve Pişti düğmeleri akçaağaç renginde (açık ahşap)", await q.evaluate(() => /241, 217, 171|243, 220, 174/.test(getComputedStyle(document.querySelector(".tavla-hub")).backgroundImage) && /241, 217, 171|243, 220, 174/.test(getComputedStyle(document.querySelector(".pisti-hub")).backgroundImage)));
+      check("Tavla, Pişti, Batak düğmeleri: içi akçaağaç, dış çıta Tavla kırmızı, Pişti mavi, Batak siyah", await q.evaluate(() => [[".tavla-hub", "229, 57, 53"], [".pisti-hub", "30, 136, 229"], [".batak-hub", "58, 58, 58"]].every(([s, c]) => { const e = document.querySelector(s); return getComputedStyle(e).backgroundImage.includes(c) && getComputedStyle(e, "::before").backgroundImage.includes("243, 220, 174"); })));
       await q.evaluate(() => { localStorage.setItem("wordokey.botThinkMs", "60"); localStorage.setItem("wordokey.tavlaIntroHide", '"1"'); });
       await q.locator(".tavla-hub").tap(); await W(q, 400);
       await q.locator(".sosyete-sit").first().tap(); await W(q, 400);
