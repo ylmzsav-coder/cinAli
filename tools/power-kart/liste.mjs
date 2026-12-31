@@ -13,7 +13,7 @@ const k = JSON.parse(readFileSync(girdi, "utf8"));
 const say = (w) => [...w].reduce((s, c) => s + (c === " " ? 0 : SAYI[c]), 0), kok = (n) => 1 + ((n - 1) % 9);
 const KOK = kok(say(k.kelimeler[0][0]));
 for (const [w] of k.kelimeler) if (kok(say(w)) !== KOK) throw new Error(`${w}: kök değeri ${kok(say(w))}, ${KOK} değil`);
-const n = k.kelimeler.length, adim = Math.min(96, 762 / n), h = adim - 6, t = Math.min(46, h * 0.6);
+const n = k.kelimeler.length, adim = Math.min(127, 762 / n), h = adim - (n < 8 ? 12 : 6), t = Math.min(n < 8 ? 58 : 46, h * 0.6);
 let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
 const yildiz = Array.from({ length: 70 }, () => `<circle cx="${r() * 1080}" cy="${r() * 1350}" r="${0.6 + r() * 2}" fill="#e8c98a" opacity="${0.25 + r() * 0.5}"/>`).join("");
 const satir = ([w, e], i) => `<div class="r" style="top:${286 + i * adim}px"><i class="n">${i + 1}</i><i class="e">${e}</i>${[...w].map((c) => c === " " ? `<i style="width:14px"></i>` : `<i class="t">${c}<b>${SAYI[c]}</b></i>`).join("")}
