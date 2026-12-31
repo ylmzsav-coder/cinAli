@@ -71,7 +71,7 @@ Bu dosya her yeni oturumun başında okunur.
 - **Kart harf stili (kullanıcının isteği, 31.12.2026):** Kelimelerin Gücü kartlarında (eski ve yeni) "Nasıl hesaplanır?" bölümü Kök sayfasındaki
   çizimle aynı stildedir: hareketler ayrık ve renkli, numara beyaz yuvarlakta siyah rakam, altında birleşik siyah harf ve kırmızı sayı. Yeni kart
   hazırlarken `tools/power-kart/harfler.mjs` (`harfSvg`) kullanılır; hazır resme uygulamak için `tools/power-kart/nasil.mjs`. Resim değişince dosya adındaki sürüm artırılır.
-- **Batak (kullanıcının isteği, 31.12.2026):** ana menüde Kelimelerin Kök Değeri şeridi ikiye bölündü: solda Batak (Tavla'nın altında, akçaağaç),
+- **Batak (kullanıcının isteği, 31.12.2026):** ana menüde Kelimelerin Kök Değeri şeridi ikiye bölündü: solda Batak (Tavla'nın altında, akçaağaç yüzey, dış kenarı Okey düğmesi gibi kahverengi çıtalı),
   sağda Kök Değeri (küçük harf yazı). Batak ihaleli ve tekli: 4 kişi, 13'er kâğıt, ihale en az 4 (herkes pas derse dağıtan 4 alır),
   ihaleyi alan kozu seçer; renk izleme ve yükseltme zorunlu, renk yoksa koz zorunlu, koz açılmadan kozla başlanmaz. Sayı: ihaleyi alan
   çıkarırsa aldığı el, batarsa −ihale; diğerleri aldığı el. 4 el oynanır. Tek masa giriş 100, kazanana 400 (`BATAK_STAKES`), hamle 38 sn,
