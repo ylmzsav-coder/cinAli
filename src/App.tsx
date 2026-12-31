@@ -18,6 +18,7 @@ import { DuelSetup, Hub, Practice } from "./ui/Menu";
 import { Uzay } from "./ui/Uzay";
 import { Pisti } from "./ui/Pisti";
 import { Tavla } from "./ui/Tavla";
+import { Batak } from "./ui/Batak";
 import { NumOkey } from "./ui/NumOkey";
 import { Cifte } from "./ui/Cifte";
 import { newDuel } from "./game/duel";
@@ -42,7 +43,7 @@ import { syncPhoto } from "./online/feed";
 import { Shop } from "./ui/Shop";
 import { Tables } from "./ui/Tables";
 
-type Screen = "hub" | "practice" | "duel" | "duel2" | "uzay" | "cifte" | "pisti" | "tavla" | "numokey" | "okey101" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
+type Screen = "hub" | "practice" | "duel" | "duel2" | "uzay" | "cifte" | "pisti" | "tavla" | "batak" | "numokey" | "okey101" | "tables" | "shop" | "rules" | "game" | "online" | "lobby" | "terms" | "privacy" | "community" | "licenses" | "admin" | "wordnum";
 
 const paidGames = new Set<number>();
 
@@ -446,7 +447,7 @@ export function App() {
   }, []);
   useEffect(() => {
     const onBack = () => {
-      if (screen === "game" || screen === "online" || screen === "hub" || screen === "uzay" || screen === "cifte" || screen === "pisti" || screen === "tavla" || screen === "numokey" || screen === "okey101") return;
+      if (screen === "game" || screen === "online" || screen === "hub" || screen === "uzay" || screen === "cifte" || screen === "pisti" || screen === "tavla" || screen === "batak" || screen === "numokey" || screen === "okey101") return;
       if (screen === "licenses") setScreen("rules");
       else setScreen("hub");
     };
@@ -612,6 +613,8 @@ export function App() {
       return <NumOkey key={screen} friend={friendStart} mode={screen === "numokey" ? "okey" : "101"} settings={settings} onBack={() => { setFriendStart(false); setScreen("hub"); }} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "tavla":
       return <Tavla friend={friendStart} settings={settings} onBack={() => { setFriendStart(false); setScreen("hub"); }} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
+    case "batak":
+      return <Batak settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "uzay":
       return <Uzay settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
         onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
@@ -735,6 +738,7 @@ export function App() {
       onWordNum={() => setScreen("wordnum")}
       onPisti={() => setScreen("pisti")}
       onTavla={() => { setFriendStart(false); setScreen("tavla"); }}
+      onBatak={() => setScreen("batak")}
       onNumOkey={(m) => { setFriendStart(false); setScreen(m === "okey" ? "numokey" : "okey101"); }}
       onTerms={() => setScreen("terms")}
       onPrivacy={() => setScreen("privacy")}

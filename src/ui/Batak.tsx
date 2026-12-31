@@ -1,0 +1,414 @@
+/**
+ * Batak ekranı (ihaleli, 4 kişi): masa seçimi (tek masa), oyun masası, el sonu ve oyun sonu pencereleri.
+ * Şimdilik cihazda üç bilgisayara karşı oynanır. Kâğıda dokununca kalkar, bir daha dokununca atılır;
+ * kurala uymayan kâğıtlar soluk görünür. Oyun bitmeden masadan çıkılırsa yenilgi sayılır.
+ * Kâğıt yüzleri Pişti'deki kamu malı (CC0) klasik destedir (public/cards).
+ */
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { BACK_EVENT } from "../backButton";
+import { botStep, canPass, newBatak, chooseTrump, HAND, legalCards, minBid, nextHand, placeBid, playCard, ROUNDS, SUITS, VERSION, type BState, type Card, type Play, type Suit } from "../batak/engine";
+import { BATAK_STAKES, MATCH_TURN_SECONDS } from "../economy/config";
+import { wallet } from "../economy/wallet";
+import { useWallet } from "../economy/useWallet";
+import { formatChips, kumbaraBorder } from "../economy/tables";
+import { myRate, recordMatch } from "../stats";
+import { botNames, t, tk } from "../i18n";
+import { tileSound, pop } from "../feedback";
+import { dealStyle, useDealAnimation } from "./deal";
+import type { Settings } from "../storage";
+import { Avatar } from "./Profile";
+import { Chips } from "./Chips";
+import { KumbaraIcon } from "./Kumbara";
+import { ExitIcon } from "./ExitIcon";
+import { MatchChat } from "./MatchChat";
+import { WinKumbara } from "./WinKumbara";
+import { LobbyRulesLink } from "./LobbyRules";
+import { SitFriendChoices, TableLobby } from "./Lobby";
+import { AUTO_NEXT_SECONDS } from "./Game";
+import { shortLeft } from "./timeLeft";
+import { stopJingle } from "../jingles";
+import { PlayingCard, preloadCards } from "./Pisti";
+
+const ME = 0;
+const SAVE_KEY = "wordokey.batak";
+const INTRO_KEY = "wordokey.batakIntroHide";
+const DEAL_STEP = 45;
+/** Bilgisayarın düşünme süresi (ms); test için localStorage'dan kısaltılabilir. */
+const botMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(900, Number(v)); } catch { /* yok */ } return 900; };
+/** Biten el ortada bu kadar görünür (ms). */
+const TRICK_SHOW_MS = 1100;
+/** El sonu penceresi kendiliğinden bu kadar sonra kapanır (sn). */
+const HAND_END_SECONDS = 6;
+
+export const SUIT_SYM: Record<Suit, string> = { S: "♠", H: "♥", D: "♦", C: "♣" };
+const redSuit = (s: Suit) => s === "H" || s === "D";
+/** Koltukların masadaki yeri: 0 ben (alt), 1 sağ, 2 üst, 3 sol (oyun sağa doğru döner). */
+const POS = ["bottom", "right", "top", "left"] as const;
+
+interface Saved { state: BState; entry: number; prize: number; settled?: boolean; payout?: number }
+const read = <T,>(k: string): T | null => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : null; } catch { return null; } };
+const write = (k: string, v: unknown) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* yok */ } };
+const loadSaved = (): Saved | null => { const s = read<Saved>(SAVE_KEY); return s?.state?.v === VERSION ? s : null; };
+
+/** Ana menüdeki Batak düğmesinin kâğıtları: maça Papaz ve karo As. */
+export function BatakHubIcon() {
+  return <span className="pisti-hub-cards" aria-hidden><span>K♠</span><span className="red">A♦</span></span>;
+}
+
+export function Batak({ settings, onBack, onShop, friend = false }: { settings: Settings; onBack: () => void; onShop: () => void; friend?: boolean }) {
+  const bank = useWallet();
+  const [forfeited] = useState(() => {
+    const s = loadSaved();
+    if (s && s.state.phase !== "over") { recordMatch(`batak:${s.state.seed}`, false); write(SAVE_KEY, null); return true; }
+    return false;
+  });
+  const [saved, setSaved] = useState<Saved | null>(() => loadSaved());
+  const STAKE = BATAK_STAKES[0];
+  const [intro, setIntro] = useState(false);
+  const [introHide, setIntroHide] = useState(false);
+  const [sitWait, setSitWait] = useState(false);
+  const [friendWait, setFriendWait] = useState(friend);
+  const [leaveAsk, setLeaveAsk] = useState(false);
+  const [msg, setMsg] = useState<string | null>(null);
+  const [selected, setSelected] = useState<number | null>(null);
+  const name = settings.name || t("defaultName");
+  const sound = settings.sound !== false;
+  useEffect(() => { preloadCards(); }, []);
+
+  const save = (s: Saved | null) => { setSaved(s); write(SAVE_KEY, s); };
+  const forfeit = (s: Saved | null) => { if (s && s.state.phase !== "over") recordMatch(`batak:${s.state.seed}`, false); write(SAVE_KEY, null); };
+  const savedRef = useRef(saved);
+  savedRef.current = saved;
+  useEffect(() => () => { const s = savedRef.current; if (s && s.state.phase !== "over") forfeit(s); }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => stopJingle(), []);
+  useEffect(() => {
+    const onHwBack = () => { const s = savedRef.current; if (s && s.state.phase !== "over") setLeaveAsk(true); else exit(); };
+    window.addEventListener(BACK_EVENT, onHwBack);
+    return () => window.removeEventListener(BACK_EVENT, onHwBack);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!msg) return;
+    const id = setTimeout(() => setMsg(null), 2800);
+    return () => clearTimeout(id);
+  }, [msg]);
+
+  const exit = () => { save(null); onBack(); };
+  const start = () => {
+    if (!wallet.spend(STAKE.entry, "masa-giris", "batak")) { setMsg(t("ctNeedChips", { need: STAKE.entry.toLocaleString() })); return; }
+    const pool = botNames().slice().sort(() => Math.random() - 0.5);
+    const state = newGame([name, pool[0], pool[1], pool[2]]);
+    setSelected(null);
+    stopJingle();
+    save({ state, entry: STAKE.entry, prize: STAKE.prize });
+  };
+
+  // Oyun bitince ödeme: kazanana ödül, berabere biterse giriş iadesi
+  useEffect(() => {
+    if (!saved || saved.settled || saved.state.phase !== "over") return;
+    const w = saved.state.winner;
+    const amount = w === ME ? saved.prize : w === null ? saved.entry : 0;
+    if (amount > 0) wallet.add(amount, w === ME ? "masa-odul" : "iade", "batak");
+    if (w !== null && w !== undefined) recordMatch(`batak:${saved.state.seed}`, w === ME, w === ME ? amount : 0);
+    save({ ...saved, settled: true, payout: amount });
+  }, [saved]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const state = saved?.state;
+  // Biten el kısa süre ortada görünür (sonra alanın tarafına süpürülür)
+  const [shownTrick, setShownTrick] = useState<{ key: number; plays: Play[]; winner: number } | null>(null);
+  const seenTurn = useRef<number | null>(state?.turns ?? null);
+  useEffect(() => {
+    if (!state || seenTurn.current === state.turns) return;
+    seenTurn.current = state.turns;
+    if (state.phase === "play" || state.phase === "handEnd" || state.phase === "over") {
+      const done = state.trick.length === 0 && state.lastTrick && state.lastWinner !== null;
+      if (sound) tileSound("discard");
+      if (done) {
+        const key = state.turns;
+        setShownTrick({ key, plays: state.lastTrick!, winner: state.lastWinner! });
+        if (state.lastWinner === ME && sound) pop();
+        const id = setTimeout(() => setShownTrick((x) => (x?.key === key ? null : x)), TRICK_SHOW_MS);
+        return () => clearTimeout(id);
+      }
+    }
+  }, [state?.turns]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Bilgisayarın sırası
+  const dealing = useDealAnimation(state && state.phase === "bid" && state.players.every((p) => p.bid === null) ? `batak:${state.seed}:${state.round}` : null, HAND, sound,
+    { stepMs: DEAL_STEP, tileMs: 360 });
+  useEffect(() => {
+    if (!saved || !state || state.phase === "over" || state.phase === "handEnd" || state.current === ME) return;
+    const dealWait = dealing && !(typeof navigator !== "undefined" && navigator.webdriver) ? HAND * DEAL_STEP + 400 : 0;
+    const trickWait = state.phase === "play" && state.trick.length === 0 && state.lastTrick ? TRICK_SHOW_MS : 0;
+    const id = setTimeout(() => save({ ...saved, state: botStep(state) }), botMs() + dealWait + trickWait);
+    return () => clearTimeout(id);
+  }, [state, dealing]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Hamle süresi: 38 sn; dolarsa bilgisayar yerine oynar
+  const myTurn = !!state && (state.phase === "bid" || state.phase === "trump" || state.phase === "play") && state.current === ME;
+  const turnKey = myTurn ? state!.turns : null;
+  const [deadline, setDeadline] = useState<number | null>(null);
+  const [now, setNow] = useState(() => Date.now());
+  useEffect(() => {
+    setDeadline(turnKey === null ? null : Date.now() + MATCH_TURN_SECONDS * 1000);
+    setNow(Date.now());
+  }, [turnKey]);
+  useEffect(() => {
+    if (deadline === null) return;
+    const id = window.setInterval(() => setNow(Date.now()), 250);
+    return () => window.clearInterval(id);
+  }, [deadline]);
+  useEffect(() => {
+    if (deadline === null || now < deadline || !saved || !myTurn) return;
+    setDeadline(null);
+    setSelected(null);
+    setMsg(t("ctTimeUp"));
+    save({ ...saved, state: botStep(saved.state) });
+  }, [now, deadline]); // eslint-disable-line react-hooks/exhaustive-deps
+  const secondsLeft = deadline === null ? null : Math.max(0, Math.ceil((deadline - now) / 1000));
+  const timeFrac = deadline === null ? null : Math.min(1, Math.max(0, (deadline - now) / (MATCH_TURN_SECONDS * 1000)));
+
+  const act = (f: (s: BState) => BState) => {
+    if (!saved) return;
+    try {
+      save({ ...saved, state: f(saved.state) });
+    } catch (e) {
+      setMsg(tk(`batakErr_${(e as Error).message}`));
+    }
+  };
+  const legalIds = new Set(state && myTurn && state.phase === "play" ? legalCards(state).map((c) => c.id) : []);
+  const onCardTap = (c: Card) => {
+    if (!myTurn || !state || state.phase !== "play" || shownTrick) return;
+    if (!legalIds.has(c.id)) { setMsg(t("batakErr_batakRule")); return; }
+    if (selected === c.id) { setSelected(null); act((s) => playCard(s, c.id)); }
+    else setSelected(c.id);
+  };
+
+  if (!state && (sitWait || friendWait)) {
+    const f = friendWait;
+    return <TableLobby name={name} entry={STAKE.entry} prize={STAKE.prize} className="pisti-lobby batak-lobby" players={4} friends={f}
+      onStart={() => { setSitWait(false); setFriendWait(false); start(); }} onLeave={() => { setSitWait(false); setFriendWait(false); }} />;
+  }
+  if (!state) {
+    return (
+      <div className="lobby ozel-lobby duel-lobby ct-lobby pisti-lobby batak-lobby">
+        <div className="lobby-felt">
+          <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
+          <div className="seat-top room-seat"><BatakHubIcon /> {t("batakTitle")} · {t("batakFourPlayers")}</div>
+          <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
+          <div className="lobby-panel">
+            <div className="lobby-info">
+              <div className="room-tag">💬 {t("sosyeteChat")}</div>
+              <div className="room-stake ozel-stake single" role="radiogroup" aria-label={t("entry")}>
+                <button type="button" role="radio" aria-checked className="on">
+                  <span><Chips amount={STAKE.entry} /></span>
+                  <span className="room-stake-arrow">→ <Chips amount={STAKE.prize} /></span>
+                </button>
+              </div>
+              <SitFriendChoices onSit={() => (wallet.snapshot.balance < STAKE.entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => setFriendWait(true)} note={t("sosyeteFriendNote")} />
+              <LobbyRulesLink onOpen={() => setIntro(true)} />
+              {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t("batakForfeited")}</p>}
+              {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
+            </div>
+          </div>
+        </div>
+        {intro && (
+          <div className="modal-bg duel-intro-bg" onClick={() => setIntro(false)}>
+            <div className="modal duel-intro pisti-intro batak-intro" role="dialog" aria-label={t("batakTitle")} onClick={(e) => e.stopPropagation()}>
+              <h3>♠ {t("batakIntroTitle")}</h3>
+              {t("batakIntroText").split("\n").map((line, i) => <p key={i}>{line}</p>)}
+              <label className="duel-intro-hide"><input type="checkbox" checked={introHide} onChange={(e) => setIntroHide(e.target.checked)} /> {t("duelIntroHide")}</label>
+              <div className="modal-actions"><button type="button" className="primary duel-intro-ok" onClick={() => { if (introHide) write(INTRO_KEY, "1"); setIntro(false); }}>{t("duelIntroOk")}</button></div>
+            </div>
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  const over = state.phase === "over";
+  const me = state.players[ME];
+  const tc = timeFrac === null ? undefined : timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)";
+  const cur = state.players[state.current];
+  const hint = over || state.phase === "handEnd" ? ""
+    : state.phase === "bid" ? (myTurn ? t("batakBidTitle") : t("batakBidOther", { name: cur.name }))
+    : state.phase === "trump" ? (myTurn ? t("batakChooseTrump") : t("batakTrumpOther", { name: cur.name }))
+    : myTurn ? t("batakHint") : t("batakHintOther", { name: cur.name });
+  const trickPlays = shownTrick ? shownTrick.plays : state.trick;
+  const bidLabel = (i: number) => {
+    const p = state.players[i];
+    if (state.phase === "bid") return p.bid === null ? null : p.bid === 0 ? t("batakPass") : String(p.bid);
+    if (i === state.bidder) return `${t("batakBidShort")} ${state.bid}`;
+    return null;
+  };
+  const seat = (i: number) => {
+    const p = state.players[i];
+    const b = bidLabel(i);
+    const turn = !over && state.phase !== "handEnd" && state.current === i;
+    return (
+      <div key={i} className={`bk-seat bk-${POS[i]} ${turn ? "turn" : ""} ${i === state.bidder && state.phase !== "bid" ? "bidder" : ""}`} data-seat={i}>
+        <Avatar name={p.name} seat={i} size="sm" />
+        <span className="bk-seat-info">
+          <span className="bk-name">{p.name}</span>
+          <span className="bk-stats">
+            {b && <b className="bk-bid">{b}</b>}
+            {state.phase !== "bid" && <span className="bk-tricks" title={t("batakTricks")}>🂠 {p.tricks}</span>}
+            <span className="bk-score" title={t("batakScore")}>★ {p.score}</span>
+          </span>
+        </span>
+        {i !== ME && <span className="bk-backs" aria-label={String(p.hand.length)}>{p.hand.length}</span>}
+      </div>
+    );
+  };
+
+  return (
+    <div className="ct-game pisti-game batak-game">
+      <div className="ct-top seat-up pisti-top batak-top">
+        <span className="ct-title"><span className="pisti-logo" aria-hidden>♠</span> <span className="ct-title-text">{t("batakTitle")}</span>
+          <span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>
+        <span className="bk-round">{t("batakRound", { n: state.round, m: ROUNDS })}</span>
+        {state.trump && <span className={`bk-trump ${redSuit(state.trump) ? "red" : ""}`} aria-label={`${t("batakTrump")} ${SUIT_SYM[state.trump]}`}>{t("batakTrump")}: <b>{SUIT_SYM[state.trump]}</b></span>}
+        <span className="bk-top-gap" />
+        <MatchChat room="batak" names={state.players.map((p) => p.name)} sound={sound} onNote={setMsg} />
+        <button type="button" className="ct-leave exit-square" onClick={() => (over ? exit() : setLeaveAsk(true))} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
+      </div>
+
+      <div className="bk-table">
+        {[1, 2, 3].map(seat)}
+        <div className="bk-trick" aria-live="polite">
+          {trickPlays.map((p) => (
+            <PlayingCard key={p.card.id} card={p.card}
+              className={`bk-played bk-from-${POS[p.seat]} ${shownTrick ? `sweep-${POS[shownTrick.winner]}` : ""} ${shownTrick?.winner === p.seat ? "win" : ""}`} />
+          ))}
+          {state.phase === "bid" && myTurn && !dealing && (
+            <div className="bk-panel" role="group" aria-label={t("batakBidTitle")}>
+              <b>{t("batakBidTitle")}</b>
+              <div className="bk-bids">
+                {canPass(state) && <button type="button" className="bk-pass" onClick={() => act((s) => placeBid(s, 0))}>{t("batakPass")}</button>}
+                {Array.from({ length: HAND - minBid(state) + 1 }, (_, k) => minBid(state) + k).map((n) => (
+                  <button key={n} type="button" className="bk-num" onClick={() => act((s) => placeBid(s, n))}>{n}</button>
+                ))}
+              </div>
+            </div>
+          )}
+          {state.phase === "trump" && myTurn && (
+            <div className="bk-panel" role="group" aria-label={t("batakChooseTrump")}>
+              <b>{t("batakChooseTrump")}</b>
+              <div className="bk-suits">
+                {SUITS.map((s) => <button key={s} type="button" className={`bk-suit ${redSuit(s) ? "red" : ""}`} data-suit={s} onClick={() => act((x) => chooseTrump(x, s))}>{SUIT_SYM[s]}</button>)}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <p className="ct-hint pisti-hint batak-hint">{hint}</p>
+      <div className={`bk-hand-row ${myTurn ? "turn" : ""} ${timeFrac !== null ? "timed" : ""} ${dealing ? "dealing" : ""}`} style={tc ? ({ "--tc": tc } as CSSProperties) : undefined}>
+        {seat(ME)}
+        <div className="bk-hand">
+          {me.hand.map((c, i) => (
+            <PlayingCard key={c.id} card={c} style={dealing ? dealStyle(i, DEAL_STEP) : undefined}
+              className={`hand-card bk-card ${selected === c.id ? "selected" : ""} ${myTurn && state.phase === "play" ? (legalIds.has(c.id) ? "legal" : "illegal") : ""}`}
+              onClick={() => onCardTap(c)} />
+          ))}
+        </div>
+        {secondsLeft !== null && timeFrac !== null && (
+          <span className={`timer-badge pisti-timer ${secondsLeft <= 10 ? "urgent" : ""}`} style={{ background: tc }} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {shortLeft(secondsLeft)}</span>
+        )}
+      </div>
+
+      {msg && <div className="ct-msg" role="status" onClick={() => setMsg(null)}>{msg}</div>}
+
+      {leaveAsk && (
+        <div className="modal-bg" onClick={() => setLeaveAsk(false)}>
+          <div className="modal quit-modal" role="alertdialog" onClick={(e) => e.stopPropagation()}>
+            <h3>🚪 {t("ctLeaveTitle")}</h3>
+            <p>{t("ctLeaveAsk", { n: saved!.entry.toLocaleString() })}</p>
+            <div className="modal-actions">
+              <button type="button" className="danger" onClick={() => { setLeaveAsk(false); forfeit(saved); exit(); }}>{t("ctLeaveYes")}</button>
+              <button type="button" onClick={() => setLeaveAsk(false)}>{t("ctLeaveLater")}</button>
+            </div>
+          </div>
+        </div>
+      )}
+      {state.phase === "handEnd" && !shownTrick && <HandEnd state={state} onNext={() => act(nextHand)} />}
+      {over && !shownTrick && <BatakOver state={state} entry={saved!.entry} prize={saved!.prize} settled={!!saved!.settled} payout={saved!.payout} sound={sound}
+        vibration={settings.vibration !== false} again={start} onMenu={exit} />}
+    </div>
+  );
+}
+
+const newGame = (names: string[]) => newBatak(names, [false, true, true, true], Date.now() % 1_000_000);
+
+/** El dökümü tablosu: ihale, alınan el, bu elin sayısı ve toplam. */
+function ResultTable({ state, last }: { state: BState; last: boolean }) {
+  const r = state.results[state.results.length - 1];
+  return (
+    <table className="pisti-result batak-result">
+      <thead><tr><th /><th>{t("batakBidShort")}</th><th>{t("batakTricks")}</th><th>{t("batakThisHand")}</th><th>{t("pistiTotal")}</th></tr></thead>
+      <tbody>
+        {state.players.map((p, i) => (
+          <tr key={i} className={i === r.bidder ? "bidder" : ""}>
+            <td>{p.name}</td>
+            <td>{i === r.bidder ? `${r.bid} ${SUIT_SYM[r.trump]}` : "–"}</td>
+            <td>{r.tricks[i]}</td>
+            <td className={r.delta[i] < 0 ? "neg" : ""}>{r.delta[i] > 0 ? `+${r.delta[i]}` : r.delta[i]}</td>
+            <td><b>{p.score}</b></td>
+          </tr>
+        ))}
+      </tbody>
+      {last && <caption>{t("batakRound", { n: state.round, m: ROUNDS })}</caption>}
+    </table>
+  );
+}
+
+function HandEnd({ state, onNext }: { state: BState; onNext: () => void }) {
+  const [left, setLeft] = useState(HAND_END_SECONDS);
+  const ref = useRef(onNext);
+  ref.current = onNext;
+  useEffect(() => {
+    let n = HAND_END_SECONDS;
+    const id = window.setInterval(() => { n -= 1; setLeft(n); if (n <= 0) { window.clearInterval(id); ref.current(); } }, 1000);
+    return () => window.clearInterval(id);
+  }, [state.round]);
+  const r = state.results[state.results.length - 1];
+  const made = r.delta[r.bidder] >= 0;
+  return (
+    <div className="modal-bg">
+      <div className="modal ct-over pisti-over batak-hand-end" role="dialog">
+        <h3>{t("batakHandEnd", { n: state.round })}</h3>
+        <p>{made ? `✅ ${t("batakMade", { name: state.players[r.bidder].name })}` : `💥 ${t("batakSank", { name: state.players[r.bidder].name })}`}</p>
+        <ResultTable state={state} last={false} />
+        <div className="modal-actions"><button type="button" className="primary bk-next" onClick={onNext}>{t("batakNextHand")} · {left}</button></div>
+      </div>
+    </div>
+  );
+}
+
+function BatakOver({ state, entry, prize, settled, payout, sound, vibration, again, onMenu }: { state: BState; entry: number; prize: number; settled: boolean; payout?: number; sound: boolean; vibration: boolean; again: () => void; onMenu: () => void }) {
+  const w = state.winner ?? null;
+  const [left, setLeft] = useState<number>(AUTO_NEXT_SECONDS);
+  const ref = useRef(again);
+  ref.current = again;
+  useEffect(() => {
+    let n = AUTO_NEXT_SECONDS;
+    const id = window.setInterval(() => { n -= 1; setLeft(n); if (n <= 0) { window.clearInterval(id); ref.current(); } }, 1000);
+    return () => window.clearInterval(id);
+  }, [state.seed]);
+  return (
+    <div className="modal-bg">
+      <div className="modal ct-over pisti-over batak-over" role="dialog">
+        <div className="pisti-over-head">
+          {w === ME && settled && (payout ?? prize) > 0 ? <WinKumbara prize={payout ?? prize} from=".batak-top" sound={sound} vibration={vibration} />
+            : <h3>{w === ME ? `🎉 ${t("pistiWin")}` : w === null ? `🤝 ${t("ctDrawn")}` : t("pistiLost", { name: state.players[w].name })}</h3>}
+          {w !== ME && <p>{w === null ? <>{t("ctRefund")} <Chips amount={entry} /></> : t("ctLostChips", { n: entry.toLocaleString() })}</p>}
+        </div>
+        <ResultTable state={state} last />
+        <div className="modal-actions">
+          <button type="button" className="primary ct-again" onClick={again}>{t("ctAgain")}{left > 0 ? ` · ${left}` : ""}</button>
+          <button type="button" className="ct-menu" onClick={onMenu}>{t("ctMenu")}</button>
+        </div>
+        {left > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: left })}</p>}
+      </div>
+    </div>
+  );
+}

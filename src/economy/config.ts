@@ -17,6 +17,10 @@ export const CIFTE_STAKES: readonly { entry: number; prize: number }[] = [
 export const PISTI_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 25, prize: 50 },
 ];
+/** Batak: 4 kişi, tek masa, giriş 100, kazanana 400 (giriş × 4, Okey gibi; 31.12.2026). */
+export const BATAK_STAKES: readonly { entry: number; prize: number }[] = [
+  { entry: 100, prize: 400 },
+];
 /** Tavla: tek masa, giriş 100, kazanana 200 (kullanıcının kararı, Aralık 2026; önce 25 → 50 idi). */
 export const TAVLA_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 100, prize: 200 },

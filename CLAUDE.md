@@ -69,7 +69,11 @@ Bu dosya her yeni oturumun başında okunur.
   kartları; kartlar uygulamaya gömülü değil, web'den çekilir: `public/power/cards.json` (yeni kart en üste: id, title, img, date = paylaşım tarihi YYYY-AA-GG; her kartta tarih olur, kullanıcının isteği 26.12.2026) ve
   resim `public/power/<id>.jpg` (1080 × 1350, özgün tasarım). Pages yayınından sonra web'de ve APK'da mağaza güncellemesi olmadan görünür. Kartlar Ana Akış'ta da görünür (Yılmaz Savaş adıyla, Beğen | Yorum | Paylaş; beğeni/yorum Gücü sayfasıyla ortak; `src/ui/powerCards.tsx`); kendi paylaşımında "İstek at" yerine Paylaş (kullanıcının isteği, 26.12.2026). O FM kartı her zaman en üstte, en büyük numarayla durur; yeni kartlar onun altına eklenir (`pinTop`, kullanıcının isteği, 31.12.2026). Kartlar numaralı: resmin sağ üst köşesinde kırmızı yuvarlakta beyaz rakam, en alttaki kart 1, yukarı doğru artar (kullanıcının isteği, 28.12.2026; sayfadaki sıra = `cards.json` sırası). Kartların alt yazısı "Kelimelerin Gücü sayfası · Word Uzay Okey · Yılmaz Savaş" (yeni kartlar da böyle; kullanıcının isteği, 29.12.2026). Kartların üstündeki "√ KELİMELERİN GÜCÜ" logosu çim yeşili zemin, turuncu yazı (tüm kartlar ve yeni kartlar; nefti yeşil koyu kaldı; kullanıcının isteği, 30.12.2026). Gücü sayfasında resme dokununca tam ekran büyür (kullanıcının isteği, 29.12.2026). Kök sayfasındaki Kelimelerin Gücü düğmesinin sağında kıpırdayan kırmızı ok var, yazısı beyazdan kırmızıya yanıp söner (İzle kazan gibi); düğme olduğu belli olsun (29.12.2026). Ana menüdeki Kelimelerin Kök Değeri düğmesi sade: ok yok, yazı yanıp sönmez (fazla parlıyordu; kullanıcının isteği, 30.12.2026).
 - **Batak (kullanıcının isteği, 31.12.2026):** ana menüde Kelimelerin Kök Değeri şeridi ikiye bölündü: solda Batak (Tavla'nın altında, akçaağaç),
-  sağda Kök Değeri (küçük harf yazı). Batak oyunu henüz yok; düğme "Batak çok yakında!" der (`batak-hub`, `src/ui/Menu.tsx`).
+  sağda Kök Değeri (küçük harf yazı). Batak ihaleli ve tekli: 4 kişi, 13'er kâğıt, ihale en az 4 (herkes pas derse dağıtan 4 alır),
+  ihaleyi alan kozu seçer; renk izleme ve yükseltme zorunlu, renk yoksa koz zorunlu, koz açılmadan kozla başlanmaz. Sayı: ihaleyi alan
+  çıkarırsa aldığı el, batarsa −ihale; diğerleri aldığı el. 4 el oynanır. Tek masa giriş 100, kazanana 400 (`BATAK_STAKES`), hamle 38 sn,
+  yazılı sohbet. Şimdilik cihazda bilgisayarlara karşı (`src/batak/engine.ts`, `src/ui/Batak.tsx`). Toplam 9 oyun (Word Okey, Okey, 101 Okey,
+  Tavla, Pişti, Batak, Uzay, Çiftetelli, Kelimelerin Kök Değeri; kullanıcının sayımı).
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
 
 ## Firebase kurulunca yapılacaklar ve diğer hatırlatmalar (hatırlatma listesi)
@@ -83,7 +87,7 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    girince 190 çip alsın (arkadaşa verilen 380'in yarısı; kullanıcının isteği, 26.12.2026) (şimdi paylaşınca günde bir kez alıyor). Dikkat: Firebase açılınca cihazdaki davet ödülleri
    tamamen kapanır (`inviteRewardsOn = !CLOUD`, `src/invite.ts`); sunucu sürümü yazılmadan davet ödülü verilmez.
 4. (Claude) Bütün oyunlar çevrimiçi olacak (kullanıcının kararı, Aralık 2026). Şimdilik yalnızca cihazda
-   bilgisayara karşı oynananlar (Tavla, Okey, 101 Okey) başta olmak üzere her oyunu sunucuya bağla; hangilerinin
+   bilgisayara karşı oynananlar (Tavla, Okey, 101 Okey, Batak) başta olmak üzere her oyunu sunucuya bağla; hangilerinin
    eksik olduğunu kodda denetle.
 5. (Claude) Sunucu testlerini (`npm run test:server`) ve çevrimiçi E2E testlerini çalıştır, çıkan hataları düzelt.
 6. (Kullanıcı, kuzeni yardım edecek) Web adresi `worduzayokey.github.io` olacak (kullanıcının seçimi, 21.12.2026; Firebase'den

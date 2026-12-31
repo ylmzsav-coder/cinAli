@@ -819,13 +819,9 @@ for (const tb of TABLES) {
     {
       const q = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
       check("Tavla düğmesi Pişti'nin yanında; Kelimelerin Kök Değeri sağda Pişti / Tavla'nın altında tek şerit", (await q.locator(".hub-wordnum-split .tavla-hub").count()) === 1 && (await q.locator(".hub-right .hub-kok-row .leader-wordnum").count()) === 1 && (await q.locator(".hub-leaders .leader-wordnum").count()) === 0);
-      check("Kök Değeri şeridi ikiye bölündü: solda Batak, sağda Kök Değeri (küçük harf); Batak'a dokununca 'yakında'", await (async () => {
+      check("Kök Değeri şeridi ikiye bölündü: solda Batak, sağda Kök Değeri (küçük harf)", await (async () => {
         const row = await q.locator(".hub-kok-row > button").evaluateAll((bs) => bs.map((b) => [b.className, Math.round(b.getBoundingClientRect().left), Math.round(b.getBoundingClientRect().width)]));
-        if (row.length !== 2 || !/batak-hub/.test(row[0][0]) || !/leader-wordnum/.test(row[1][0]) || row[0][1] >= row[1][1] || !/Kelimelerin Kök Değeri/.test(await q.locator(".hub-kok-btn").innerText()) || Math.abs(row[0][2] - row[1][2]) > 4) return false;
-        await q.locator(".batak-hub").tap(); await W(q, 200);
-        const ok = /Batak çok yakında/.test(await q.locator(".toast").innerText());
-        await q.locator(".toast").waitFor({ state: "detached", timeout: 4000 }).catch(() => {});
-        return ok;
+        return row.length === 2 && /batak-hub/.test(row[0][0]) && /leader-wordnum/.test(row[1][0]) && row[0][1] < row[1][1] && /Kelimelerin Kök Değeri/.test(await q.locator(".hub-kok-btn").innerText()) && Math.abs(row[0][2] - row[1][2]) <= 4;
       })());
       check("Pişti düğmesinde kupa 1 (A♥) ve sinek 9 (9♣): toplam 19", /A♥/.test(await q.locator(".pisti-hub").innerText()) && /9♣/.test(await q.locator(".pisti-hub").innerText()) && !/J♠/.test(await q.locator(".pisti-hub").innerText()));
       check("Tavla ve Pişti düğmeleri akçaağaç renginde (açık ahşap)", await q.evaluate(() => /241, 217, 171|243, 220, 174/.test(getComputedStyle(document.querySelector(".tavla-hub")).backgroundImage) && /241, 217, 171|243, 220, 174/.test(getComputedStyle(document.querySelector(".pisti-hub")).backgroundImage)));
@@ -871,6 +867,50 @@ for (const tb of TABLES) {
       const st1 = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
       const bal2 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
       check("Tavla kazanınca 200 çip; profile işlenir (oynanan, kazanılan oyun ve kazanılan çip artar; en çok oynanan oyun için sayılır)", bal2 - bal1 === 200 && (st1.gamesPlayed ?? 0) === (st0.gamesPlayed ?? 0) + 1 && (st1.gamesWon ?? 0) === (st0.gamesWon ?? 0) + 1 && (st1.chipsWon ?? 0) === (st0.chipsWon ?? 0) + 200 && (st1.byGame?.tavla ?? 0) === 1, JSON.stringify({ bal1, bal2, st1 }));
+      await q.context().close();
+    }
+    // Batak (4 kişi, ihaleli): tek masa (giriş 100, kazanana 400); ihale, koz, kurala uymayan kâğıt atılamaz, el sonu dökümü
+    {
+      const q = await fresh(browser, "Pixel 7 landscape", { balance: 1000 });
+      await q.evaluate(() => localStorage.setItem("wordokey.chatTerms.batak", "2026-12-01"));
+      await q.locator(".batak-hub").tap(); await W(q, 300);
+      check("Batak: lobide tek masa 100 → 400, 4 kişi", /4 kişi/.test(await q.locator(".batak-lobby .seat-top").innerText()) && (await q.locator(".batak-lobby .room-stake button").count()) === 1);
+      await q.locator(".batak-lobby .sosyete-sit").tap(); await W(q, 200);
+      await q.locator("button", { hasText: "Şimdi başlat" }).tap(); await W(q, 400);
+      const bal = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet")).balance);
+      check("Batak masası: herkese 13 kâğıt, girişte 100 çip düşer, ihale düğmeleri 4 … 13 ve Pas", (await q.locator(".bk-hand .pc").count()) === 13 && bal === 900
+        && (await q.locator(".bk-bids .bk-num").count()) === 10 && (await q.locator(".bk-bids .bk-pass").count()) === 1);
+      await q.locator(".bk-bids .bk-num").first().tap(); await W(q, 300);
+      // Bilgisayarlar söyler; ihale bizde kalırsa kozu seçeriz
+      for (let k = 0; k < 20 && !(await q.locator(".bk-trump").count()); k++) {
+        if (await q.locator(".bk-suit").count()) await q.locator(".bk-suit").first().tap();
+        await W(q, 150);
+      }
+      check("Batak: ihale bitince koz üst çubukta görünür", /Koz/.test(await q.locator(".bk-trump").innerText()));
+      let illegalSeen = false, played = 0;
+      for (let k = 0; k < 400 && !(await q.locator(".batak-hand-end").count()); k++) {
+        const ill = q.locator(".bk-card.illegal");
+        if (!illegalSeen && (await ill.count()) && (await q.locator(".bk-card.legal").count())) {
+          const n = await q.locator(".bk-hand .pc").count();
+          await ill.first().tap(); await W(q, 100);
+          illegalSeen = (await q.locator(".bk-hand .pc").count()) === n && /atılamaz/.test(await q.locator(".ct-msg").innerText().catch(() => ""));
+          await q.locator(".ct-msg").tap().catch(() => {});
+        }
+        const legal = q.locator(".bk-card.legal");
+        if (await legal.count()) { await legal.first().tap(); await legal.first().tap().catch(() => {}); played++; }
+        await W(q, 120);
+      }
+      check("Batak: kurala uymayan kâğıt soluk, dokununca atılmaz ve uyarı çıkar", illegalSeen);
+      const tbl = await q.locator(".batak-hand-end .batak-result tbody tr").evaluateAll((rs) => rs.map((r) => [...r.cells].map((c) => c.textContent.trim())));
+      const sumTricks = tbl.reduce((a, r) => a + Number(r[2]), 0);
+      check("Batak: 13 el oynanınca el sonu dökümü (4 oyuncu, alınan eller toplamı 13; ihaleyi alanın satırında ihale ve koz)", tbl.length === 4 && sumTricks === 13 && tbl.filter((r) => /^\d+ [♠♥♦♣]$/.test(r[1])).length === 1, JSON.stringify(tbl));
+      await q.locator(".bk-next").tap(); await W(q, 300);
+      check("Batak: sonraki elde yeniden 13 kâğıt, El 2/4", (await q.locator(".bk-hand .pc").count()) === 13 && /El 2\/4/.test(await q.locator(".bk-round").innerText()));
+      await q.locator(".ct-leave").tap(); await W(q, 150);
+      await q.locator(".quit-modal .danger").tap(); await W(q, 300);
+      const st = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
+      check("Batak: oyun bitmeden çıkılırsa yenilgi sayılır ve profile Batak olarak işlenir", (st.byGame?.batak ?? 0) === 1 && (await q.locator(".batak-hub").count()) === 1);
+      check("Batak: hata yok", q.errors.length === 0, q.errors.join(" | "));
       await q.context().close();
     }
     // Kelimelerin Kök Değeri: kalem hareketleri toplanır, rakamları tek basamağa iner; uzay tablosu altı kelime, hepsi 16 → 7

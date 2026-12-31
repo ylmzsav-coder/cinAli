@@ -42,6 +42,7 @@ import { ChipRain } from "./ChipRain";
 import { RAIN_MIN_GAMES } from "../economy/config";
 import { MicIcon } from "./MicIcon";
 import { TavlaHubIcon } from "./Tavla";
+import { BatakHubIcon } from "./Batak";
 import { LeaderButtons, type LeaderKind, LeadersModal } from "./Leaders";
 import { FeedModal } from "./Feed";
 import { InviteModal, InviteBonusModal } from "./Invite";
@@ -76,6 +77,7 @@ interface HubProps {
   /** Pişti (Pratik düğmesinin yerinde) */
   onPisti?: () => void;
   onTavla?: () => void;
+  onBatak?: () => void;
   /** Rakamlı Okey / 101 Okey masası */
   onNumOkey?: (mode: "okey" | "101") => void;
   onTerms: () => void;
@@ -91,7 +93,7 @@ interface HubProps {
   onAsyncGame?: (tableId: string) => void;
 }
 
-export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, activeDuels, onShop, onRules, onWordNum, onPisti, onTavla, onNumOkey, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame, onAsyncGame }: HubProps) {
+export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, onSitTable, onTwo, onDuel, onDuel2, onUzay, onCifte, activeDuels, onShop, onRules, onWordNum, onPisti, onTavla, onBatak, onNumOkey, onTerms, onPrivacy, onCommunity, onAdmin, onJoinInvite, onFriendGame, onAsyncGame }: HubProps) {
   const w = useWallet();
   const [toast, setToast] = useState<string | null>(null);
   const [inviteOpen, setInviteOpen] = useState(false);
@@ -220,7 +222,7 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
   const [duel2Terms, setDuel2Terms] = useState(false);
   const [duel1Terms, setDuel1Terms] = useState(false);
   // Diğer sohbetli masalar (Okey, 101, Uzay, Çiftetelli, Pişti, Tavla): ilk girişte sohbet kuralları kartı
-  type ChatRoom = "uzay" | "cifte" | "pisti" | "tavla" | "okey";
+  type ChatRoom = "uzay" | "cifte" | "pisti" | "tavla" | "okey" | "batak";
   const [roomTerms, setRoomTerms] = useState<{ room: ChatRoom; go: () => void } | null>(null);
   const withTerms = (room: ChatRoom, go: () => void) => (isAdult() && !chatTermsAccepted(room) ? setRoomTerms({ room, go }) : go());
   const [feedbackOpen, setFeedbackOpen] = useState(false);
@@ -535,8 +537,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {/* Kelimelerin Kök Değeri: Pişti ve Tavla'nın altında; solda Kök Değeri, sağda Batak (kullanıcının isteği) */}
           {onWordNum && (
             <div className="hub-row hub-kok-row">
-              {/* Kök Değeri şeridi ikiye bölündü: solda Batak, sağda Kök Değeri; yer değişti, 31.12.2026 (oyun yakında; kullanıcının isteği, 31.12.2026) */}
-              <button type="button" className="big wordnum-hub batak-hub" onClick={() => setToast(t("batakSoon"))}><span className="pisti-hub-cards" aria-hidden><span>K♠</span><span className="red">A♦</span></span> {t("batakTitle")}</button>
+              {/* Kök Değeri şeridi ikiye bölündü: solda Batak, sağda Kök Değeri; yer değişti, 31.12.2026 (kullanıcının isteği, 31.12.2026) */}
+              {onBatak && <button type="button" className="big wordnum-hub batak-hub" onClick={() => withTerms("batak", onBatak)}><BatakHubIcon /> {t("batakTitle")}</button>}
               <button type="button" className="leader-btn leader-wordnum hub-kok-btn login-btn login-email" onClick={onWordNum}>
                 {/* Girişteki siyah "E-posta ile bağlan" düğmesinin aynısı: parlak siyah, solda simge, büyük harf yazı (kullanıcının isteği, 24.12.2026) */}
                 <span className="login-ico" aria-hidden>√</span><span className="login-text">{t("wordNumMenu")}</span>
