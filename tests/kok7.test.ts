@@ -3,10 +3,10 @@ import { describe, expect, it } from "vitest";
 import { BIRD16_WORDS, BIRD17_WORDS, LAND16_WORDS, LAND17_WORDS, MAH16_WORDS, MAH17_WORDS, OCEAN16_WORDS, OCEAN17_WORDS, COUNTRY7_WORDS, COUNTRY8_WORDS, ENERGY_WORDS, FISH_WORDS, SEA_WORDS, LIGHT_WORDS, SPACE_EXTRA_WORDS, SPACE_WORDS, wordNumber } from "../src/strokes";
 
 describe("Kelimelerin Kök Değeri", () => {
-  it("uzay 19'lusu: kök değeri 7; son dördü 25, diğerleri 16 hareket; UZAY 19'LU kartıyla aynı sıra", () => {
-    const LONG = ["ANDROMEDA", "KARA DELİK", "TAKIMYILDIZ", "ÇOBANYILDIZI"];
-    for (const w of SPACE_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, LONG.includes(w) ? 25 : 16, 7]);
-    expect(SPACE_WORDS).toEqual(["ZAMAN", "DÜNYA", "GÜNEŞ", "EVREN", "KAİNAT", "GALAKSİ", "GÖKADA", "PLANET", "GÖKTAŞI", "ASTRONOT", "KUASAR", "KOZMİK", "İSTASYON", "MEKİK", "KAPSÜL", "ANDROMEDA", "KARA DELİK", "TAKIMYILDIZ", "ÇOBANYILDIZI"]);
+  it("uzay 19'lusu: kök değeri 7; 16, 25 ya da 34 (ZAMAN TÜNELİ) hareket; UZAY 19'LU kartıyla aynı sıra", () => {
+    const LONG = ["ANDROMEDA", "KARA DELİK", "ZAMAN YOLU", "TAKIMYILDIZ", "ÇOBANYILDIZI"];
+    for (const w of SPACE_WORDS) expect([w, wordNumber(w).total, wordNumber(w).root]).toEqual([w, w === "ZAMAN TÜNELİ" ? 34 : LONG.includes(w) ? 25 : 16, 7]);
+    expect(SPACE_WORDS).toEqual(["ZAMAN", "DÜNYA", "GÜNEŞ", "EVREN", "KAİNAT", "GALAKSİ", "GÖKADA", "PLANET", "GÖKTAŞI", "ASTRONOT", "KUASAR", "KOZMİK", "MEKİK", "ANDROMEDA", "KARA DELİK", "ZAMAN YOLU", "TAKIMYILDIZ", "ÇOBANYILDIZI", "ZAMAN TÜNELİ"]);
   });
   it("KARA DELİK: 3+3+3+3+2+4+2+2+3 = 25, kök değeri 7 (artık uzay listesinin içinde)", () => {
     expect(SPACE_EXTRA_WORDS).toEqual([]);
@@ -77,7 +77,7 @@ describe("Kelimelerin Kök Değeri", () => {
     expect(saved.length).toBe(want.length);
     expect(saved).toEqual(want);
     // Sözlükte olmayanlar: özel ad (ANDROMEDA), iki kelimelik (KARA DELİK) ve sözlüğe girmemiş terimler
-    const notInDict = ["ANDROMEDA", "KARA DELİK", "GÖKADA", "GÖKTAŞI", "KUASAR", "ÇOBANYILDIZI"];
+    const notInDict = ["ANDROMEDA", "KARA DELİK", "ZAMAN YOLU", "ZAMAN TÜNELİ", "GÖKADA", "GÖKTAŞI", "KUASAR", "ÇOBANYILDIZI"];
     for (const w of SPACE_WORDS) if (!notInDict.includes(w)) expect(saved).toContain(w);
   });
   it("kayıtlı sekizler listesi sözlükle güncel; enerji üçlüsü içinde (npx tsx tools/kok7.ts)", () => {
