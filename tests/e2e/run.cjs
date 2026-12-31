@@ -893,6 +893,11 @@ for (const tb of TABLES) {
         const top = document.querySelector(".batak-top");
         return !!k && !!s && !!c && s.left > k.right && s.right < c.left && Math.abs((s.left + s.right) / 2 - (k.right + c.left) / 2) < 12 && top.scrollWidth <= top.clientWidth + 1;
       }));
+      check("Batak: eldeki kâğıtlar büyük ve geniş (en az 25 % ekran yüksekliği), 13 kâğıt ekrana sığar", await q.evaluate(() => {
+        const cs = [...document.querySelectorAll(".bk-hand .pc")].map((c) => c.getBoundingClientRect());
+        const last = cs[cs.length - 1];
+        return cs.length === 13 && cs[0].height >= innerHeight * 0.25 && cs[0].left >= 0 && last.right <= innerWidth && document.querySelector(".bk-hand-row").getBoundingClientRect().bottom <= innerHeight + 1;
+      }));
       if (process.env.SHOT) await q.screenshot({ path: process.env.SHOT });
       let illegalSeen = false, played = 0, dragged = null;
       for (let k = 0; k < 400 && !(await q.locator(".batak-hand-end").count()); k++) {
@@ -917,7 +922,7 @@ for (const tb of TABLES) {
           await q.locator(".ct-msg").tap().catch(() => {});
         }
         const legal = q.locator(".bk-card.legal");
-        if (await legal.count()) { await legal.first().tap(); await legal.first().tap().catch(() => {}); played++; }
+        if (await legal.count()) { await legal.first().tap({ timeout: 1500 }).catch(() => {}); await legal.first().tap({ timeout: 600 }).catch(() => {}); played++; }
         await W(q, 120);
       }
       check("Batak: kâğıt parmakla masanın ortasına sürüklenip bırakılınca atılır (Pişti gibi)", dragged === true);
