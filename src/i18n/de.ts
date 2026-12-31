@@ -104,6 +104,8 @@ const de: Messages = {
   okeyTerms5: "Okey-Sprach- und Textchat sind für Spieler über 18; Jüngere dürfen Okey spielen, aber weder chatten noch sprechen.",
   okeyTermsVoice1: "Okey hat Sprachchat; Gespräche werden nicht aufgezeichnet, der Ton geht direkt zwischen Spielern mit eingeschaltetem Mikrofon.",
   pistiTitle: "Pişti",
+  batakTitle: "Batak",
+  batakSoon: "Batak kommt bald!",
   pistiIntroTitle: "So spielt man Pişti",
   pistiIntroText: "Pişti wird zu zweit mit 52 Karten gespielt. 4 Karten kommen in die Mitte (3 verdeckt, die oberste offen); jeder erhält 4 Karten. Sind die Hände leer, werden erneut je 4 Karten gegeben; insgesamt 6 Mal.\nWenn du dran bist, ziehe eine deiner Karten mit dem Finger in die Mitte (oder tippe eine Karte zweimal an).\nPasst deine Karte zur obersten Karte in der Mitte oder ist sie ein Bube (J), nimmst du alle Karten aus der Mitte.\nLiegt nur eine Karte in der Mitte und du nimmst sie mit dem gleichen Wert, ist das ein PIŞTI: 10 Punkte. Bube auf Bube ist ein BUBEN-PIŞTI: 20 Punkte.\nPunkte: jedes Ass 1, jeder Bube 1, Kreuz 2 zählt 2, Karo 10 zählt 3; wer die meisten Karten hat, bekommt 3 Punkte dazu (bei Gleichstand niemand).\nIst der Stapel leer, gehen die restlichen Karten an den, der zuletzt genommen hat. Mehr Punkte gewinnen; bei Gleichstand Unentschieden, die Einsätze werden erstattet.\nDu hast 38 Sekunden pro Zug; danach wird automatisch eine Karte gespielt. Wer den Tisch vor Spielende verlässt, hat verloren.\nEin Tisch: Einsatz 25 Chips, 50 für den Gewinner. Spieler, deren meistgespieltes Spiel Pişti ist, kommen nicht in die Liste der höchsten Gewinnquoten.\nViel Spaß!",
   pistiHint: "Ziehe deine Karte in die Mitte",

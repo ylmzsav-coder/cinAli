@@ -104,6 +104,8 @@ const es: Messages = {
   okeyTerms5: "Los chats de voz y escrito de Okey son para mayores de 18; los menores pueden jugar pero no escribir ni hablar.",
   okeyTermsVoice1: "El Okey tiene chat de voz; las conversaciones no se graban, el audio va directamente entre los jugadores que activan su micrófono.",
   pistiTitle: "Pişti",
+  batakTitle: "Batak",
+  batakSoon: "¡Batak llega pronto!",
   pistiIntroTitle: "Cómo se juega al Pişti",
   pistiIntroText: "El Pişti se juega entre 2 con una baraja de 52 cartas. Se ponen 4 cartas en el centro (3 boca abajo, la de arriba boca arriba); cada uno recibe 4 cartas. Cuando se acaban las manos se reparten 4 más a cada uno; 6 repartos en total.\nEn tu turno, arrastra una de tus cartas al centro con el dedo (o toca una carta y vuelve a tocarla).\nSi tu carta coincide con la de arriba del centro, o es una J, te llevas todas las cartas del centro.\nSi en el centro hay una sola carta y la tomas con una del mismo valor, haces PIŞTI: 10 puntos. J sobre J es PIŞTI DE J: 20 puntos.\nPuntos: cada As 1, cada J 1, el 2 de tréboles 2, el 10 de diamantes 3; quien se lleve más cartas suma 3 puntos (nadie si hay empate).\nAl acabarse la baraja, las cartas del centro van al último que se llevó cartas. Gana quien tenga más puntos; en empate se devuelven las entradas.\nTienes 38 segundos por jugada; al terminar se juega una carta automáticamente. Dejar la mesa antes de terminar cuenta como derrota.\nHay una sola mesa: entrada 25 fichas, 50 al ganador. Los jugadores cuyo juego más jugado es el Pişti no pueden entrar en la lista de mayor porcentaje de victorias.\n¡Diviértete!",
   pistiHint: "Arrastra tu carta al centro",

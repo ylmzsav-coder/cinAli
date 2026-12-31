@@ -532,13 +532,15 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <button type="button" className="big wordnum-hub pisti-hub" onClick={() => withTerms("pisti", onPisti)}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>9♣</span></span> {t("pistiTitle")}</button>
             </div>
           )}
-          {/* Kelimelerin Kök Değeri: Pişti ve Tavla'nın altında uzun şerit (kullanıcının isteği) */}
+          {/* Kelimelerin Kök Değeri: Pişti ve Tavla'nın altında; solda Kök Değeri, sağda Batak (kullanıcının isteği) */}
           {onWordNum && (
             <div className="hub-row hub-kok-row">
               <button type="button" className="leader-btn leader-wordnum hub-kok-btn login-btn login-email" onClick={onWordNum}>
                 {/* Girişteki siyah "E-posta ile bağlan" düğmesinin aynısı: parlak siyah, solda simge, büyük harf yazı (kullanıcının isteği, 24.12.2026) */}
                 <span className="login-ico" aria-hidden>√</span><span className="login-text">{t("wordNumMenu").toLocaleUpperCase(uiLocale())}</span>
               </button>
+              {/* Kök Değeri şeridi ikiye bölündü: sağda Batak (oyun yakında; kullanıcının isteği, 31.12.2026) */}
+              <button type="button" className="big wordnum-hub batak-hub" onClick={() => setToast(t("batakSoon"))}><span className="pisti-hub-cards" aria-hidden><span>K♠</span><span className="red">A♦</span></span> {t("batakTitle")}</button>
             </div>
           )}
         </div>

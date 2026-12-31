@@ -104,6 +104,8 @@ const it: Messages = {
   okeyTerms5: "Le chat vocale e scritta di Okey sono per i maggiori di 18 anni; i più giovani possono giocare ma non scrivere né parlare.",
   okeyTermsVoice1: "Okey ha la chat vocale; le conversazioni non vengono registrate, l'audio passa direttamente tra i giocatori che accendono il microfono.",
   pistiTitle: "Pişti",
+  batakTitle: "Batak",
+  batakSoon: "Batak arriva presto!",
   pistiIntroTitle: "Come si gioca a Pişti",
   pistiIntroText: "Pişti si gioca in 2 con un mazzo di 52 carte. 4 carte vanno al centro (3 coperte, quella in cima scoperta); ognuno riceve 4 carte. Finite le mani si danno altre 4 carte a testa; 6 distribuzioni in tutto.\nAl tuo turno trascina una tua carta al centro col dito (o tocca una carta due volte).\nSe la tua carta è uguale a quella in cima al centro, o è un Fante (J), prendi tutte le carte del centro.\nSe al centro c'è una sola carta e la prendi con lo stesso valore fai PIŞTI: 10 punti. Fante su Fante è PIŞTI DI FANTE: 20 punti.\nPunti: ogni Asso 1, ogni Fante 1, il 2 di fiori 2, il 10 di quadri 3; chi prende più carte ha 3 punti in più (nessuno se pari).\nFinito il mazzo, le carte rimaste vanno all'ultimo che ha preso. Vince chi ha più punti; in caso di parità le quote vengono rimborsate.\nHai 38 secondi per mossa; poi una carta viene giocata in automatico. Lasciare il tavolo prima della fine conta come sconfitta.\nUn solo tavolo: entrata 25 fiches, 50 al vincitore. I giocatori il cui gioco più giocato è il Pişti non possono entrare nella classifica delle percentuali di vittoria più alte.\nBuon divertimento!",
   pistiHint: "Trascina la carta al centro",

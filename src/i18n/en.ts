@@ -104,6 +104,8 @@ const en: Messages = {
   okeyTerms5: "Okey voice and text chat are for players over 18; younger players can play Okey but cannot chat or talk.",
   okeyTermsVoice1: "Okey has voice chat; conversations are not recorded, audio goes directly between players who turn on their microphone.",
   pistiTitle: "Pishti",
+  batakTitle: "Batak",
+  batakSoon: "Batak is coming soon!",
   pistiIntroTitle: "How to play Pishti",
   pistiIntroText: "Pishti is played by 2 players with a 52-card deck. 4 cards go to the middle (3 face down, the top one face up); everyone gets 4 cards. When the hands are empty, 4 more cards each are dealt; the deck is dealt 6 times.\nOn your turn, drag one of your cards to the middle with your finger (or tap a card and tap it again).\nIf your card matches the top card in the middle, or is a Jack (J), you take all the cards in the middle.\nIf there is a single card in the middle and you take it with the same rank, that's a PISHTI: 10 points. Taking a Jack with a Jack is a JACK PISHTI: 20 points.\nPoints: each Ace 1, each Jack 1, the 2 of clubs 2, the 10 of diamonds 3; whoever takes the most cards gets 3 more points (nobody if tied).\nWhen the deck runs out, the cards left in the middle go to the last player who took. The higher score wins; a tie is a draw and entry fees are refunded.\nYou have 38 seconds per move; when time runs out a card is played automatically. Leaving the table before the game ends counts as a loss.\nThere is one table: entry 25 chips, 50 to the winner. Players whose most-played game is Pishti cannot enter the “Highest win rates” list.\nHave fun!",
   pistiHint: "Drag your card to the middle",

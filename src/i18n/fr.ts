@@ -104,6 +104,8 @@ const fr: Messages = {
   okeyTerms5: "Les chats vocal et écrit de l'Okey sont réservés aux plus de 18 ans ; les plus jeunes peuvent jouer mais ni écrire ni parler.",
   okeyTermsVoice1: "L'Okey a un chat vocal ; les conversations ne sont pas enregistrées, le son passe directement entre les joueurs qui activent leur micro.",
   pistiTitle: "Pişti",
+  batakTitle: "Batak",
+  batakSoon: "Batak arrive bientôt !",
   pistiIntroTitle: "Comment jouer au Pişti",
   pistiIntroText: "Le Pişti se joue à 2 avec un jeu de 52 cartes. 4 cartes vont au centre (3 face cachée, celle du dessus visible) ; chacun reçoit 4 cartes. Quand les mains sont vides, on redonne 4 cartes à chacun ; 6 donnes en tout.\nÀ ton tour, fais glisser une de tes cartes au centre avec le doigt (ou touche une carte deux fois).\nSi ta carte a la même valeur que celle du dessus, ou si c'est un Valet (J), tu ramasses toutes les cartes du centre.\nS'il n'y a qu'une carte au centre et que tu la prends avec la même valeur, c'est un PIŞTI : 10 points. Valet sur Valet : PIŞTI DE VALET, 20 points.\nPoints : chaque As 1, chaque Valet 1, le 2 de trèfle 2, le 10 de carreau 3 ; celui qui a le plus de cartes gagne 3 points de plus (personne en cas d'égalité).\nQuand le paquet est vide, les cartes restantes vont au dernier qui a ramassé. Le plus de points gagne ; en cas d'égalité, les mises sont remboursées.\nTu as 38 secondes par coup ; ensuite une carte est jouée automatiquement. Quitter la table avant la fin compte comme une défaite.\nUne seule table : mise 25 jetons, 50 au gagnant. Les joueurs dont le jeu le plus joué est le Pişti ne peuvent pas entrer dans le classement des meilleurs taux de réussite.\nAmuse-toi bien !",
   pistiHint: "Fais glisser ta carte au centre",
