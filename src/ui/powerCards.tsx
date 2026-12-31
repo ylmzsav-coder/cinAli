@@ -17,6 +17,7 @@ export type PowerCard = { id: string; title: string; img: string; date?: string 
 const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href);
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
+  { id: "enerji-kok6", title: "ENERJİ 19'U › hepsinin kök değeri 6", img: "power/enerji-kok6-1.jpg", date: "2026-12-31" },
   { id: "prizma-3lusu", title: "PRİZMA 3'LÜSÜ › hepsi 17, kök değeri 8", img: "power/prizma-3lusu-1.jpg", date: "2026-12-31" },
   { id: "harita-3lusu", title: "HARİTA 3'LÜSÜ › hepsi 16, kök değeri 7", img: "power/harita-3lusu-1.jpg", date: "2026-12-31" },
   { id: "rasathane-3lusu", title: "RASATHANE 3'LÜSÜ › hepsi 25, kök değeri 7", img: "power/rasathane-3lusu-1.jpg", date: "2026-12-31" },
