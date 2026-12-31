@@ -12,7 +12,7 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 
 const kok = new URL("../../", import.meta.url).pathname;
 const tablo = readFileSync(kok + "src/strokes.ts", "utf8").match(/STROKES[^{]*\{([\s\S]*?)\};/)[1];
-const SAYI = Object.fromEntries([...tablo.matchAll(/(\p{Lu}):\s*(\d)/gu)].map((m) => [m[1], +m[2]]));
+export const SAYI = Object.fromEntries([...tablo.matchAll(/(\p{Lu}):\s*(\d)/gu)].map((m) => [m[1], +m[2]]));
 
 /** 28 → "28 › 2+8 = 10 › 1+0 = 1" */
 export function indirge(n) {
@@ -53,7 +53,7 @@ export function html(is, foto) {
 }
 
 const [, , isler, cikti] = process.argv;
-if (isler) {
+if (isler && process.argv[1].endsWith("nasil.mjs")) {
   const b = await chromium.launch();
   const g = await b.newPage({ viewport: { width: 1080, height: 1350 } });
   for (const is of JSON.parse(readFileSync(isler, "utf8"))) {
