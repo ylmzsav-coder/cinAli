@@ -20,7 +20,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "o-fm", title: "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö", img: "power/o-fm-9.jpg", date: "2026-12-30" },
   { id: "balik-kok9", title: "LEVREK 6'SI › hepsinin kök değeri 9", img: "power/balik-kok9-1.jpg", date: "2026-12-31" },
   { id: "balik-kok8", title: "LÜFER 6'SI › hepsinin kök değeri 8", img: "power/balik-kok8-1.jpg", date: "2026-12-31" },
-  { id: "balik-kok7", title: "İSKORPİT 6'SI › hepsinin kök değeri 7", img: "power/balik-kok7-1.jpg", date: "2026-12-31" },
+  { id: "balik-kok7", title: "İSKORPİT 5'İ › hepsinin kök değeri 7", img: "power/balik-kok7-2.jpg", date: "2026-12-31" },
   { id: "balik-kok6", title: "KEFAL 6'SI › hepsinin kök değeri 6", img: "power/balik-kok6-2.jpg", date: "2026-12-31" },
   { id: "balik-kok5", title: "ORKİNOS 2'Sİ › hepsinin kök değeri 5", img: "power/balik-kok5-1.jpg", date: "2026-12-31" },
   { id: "balik-kok4", title: "HAMSİ 7'Sİ › hepsinin kök değeri 4", img: "power/balik-kok4-2.jpg", date: "2026-12-31" },
