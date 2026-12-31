@@ -887,6 +887,13 @@ for (const tb of TABLES) {
         await W(q, 150);
       }
       check("Batak: ihale bitince koz üst çubukta görünür", /Koz/.test(await q.locator(".bk-trump").innerText()));
+      check("Batak: karşıdaki oyuncu üst çubukta, Koz ile Sohbet'in ortasında, taşma yok", await q.evaluate(() => {
+        const r = (sel) => document.querySelector(sel)?.getBoundingClientRect();
+        const k = r(".batak-top .bk-trump"), s = r(".batak-top > .bk-seat.bk-top"), c = r(".batak-top .match-chat-btn, .batak-top .chat-btn, .batak-top [class*=chat]");
+        const top = document.querySelector(".batak-top");
+        return !!k && !!s && !!c && s.left > k.right && s.right < c.left && Math.abs((s.left + s.right) / 2 - (k.right + c.left) / 2) < 12 && top.scrollWidth <= top.clientWidth + 1;
+      }));
+      if (process.env.SHOT) await q.screenshot({ path: process.env.SHOT });
       let illegalSeen = false, played = 0, dragged = null;
       for (let k = 0; k < 400 && !(await q.locator(".batak-hand-end").count()); k++) {
         if (dragged === null && (await q.locator(".bk-card.legal").count())) {

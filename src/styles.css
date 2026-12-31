@@ -4871,9 +4871,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .bk-trick .bk-from-top { transform: translate(0, -28%); }
 .bk-trick .bk-from-left { transform: translate(-58%, 0) rotate(-8deg); }
 .bk-trick .bk-from-right { transform: translate(58%, 0) rotate(8deg); }
-.bk-seat.bk-top { left: calc(50% - 14vw); transform: translateX(-100%); }
 .modal.batak-hand-end, .modal.batak-over { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 6px; text-align: center; }
 .modal.batak-hand-end > h3, .modal.batak-hand-end > p { margin: 0; }
 .batak-result { width: 100%; }
 .batak-result th { white-space: nowrap; }
-.bk-seat.bk-top { left: max(16vw, 96px); transform: none; }
+/* Karşıdaki oyuncu (üst) üst çubukta, Koz ile Sohbet'in ortasında (kullanıcının isteği, 31.12.2026) */
+.batak-top > .bk-seat.bk-top { position: static; transform: none; flex: none; padding: 1px 8px; gap: 5px; max-width: 30vw; }
+.batak-top > .bk-seat.bk-top .avatar { width: 1.9em; height: 1.9em; }
+.batak-top > .bk-seat.bk-top .bk-backs { height: 2.1em; }

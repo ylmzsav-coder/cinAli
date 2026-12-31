@@ -310,12 +310,14 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
         <span className="bk-round">{t("batakRound", { n: state.round, m: ROUNDS })}</span>
         {state.trump && <span className={`bk-trump ${redSuit(state.trump) ? "red" : ""}`} aria-label={`${t("batakTrump")} ${SUIT_SYM[state.trump]}`}>{t("batakTrump")}: <b>{SUIT_SYM[state.trump]}</b></span>}
         <span className="bk-top-gap" />
+        {seat(2)}
+        <span className="bk-top-gap" />
         <MatchChat room="batak" names={state.players.map((p) => p.name)} sound={sound} onNote={setMsg} />
         <button type="button" className="ct-leave exit-square" onClick={() => (over ? exit() : setLeaveAsk(true))} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
       </div>
 
       <div ref={tableRef} className={`bk-table ${drag?.ok ? "drop-over" : ""}`}>
-        {[1, 2, 3].map(seat)}
+        {[1, 3].map(seat)}
         <div className="bk-trick" aria-live="polite">
           {trickPlays.map((p) => (
             <PlayingCard key={p.card.id} card={p.card}
