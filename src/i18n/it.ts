@@ -305,6 +305,7 @@ const it: Messages = {
   wordNumBioSoon: "Presto disponibile.",
   wordNumMail: "E-mail",
   wordPowerTitle: "Il potere delle parole",
+  wordPowerNote: "Stessa radice, parole collegate: ogni parola ha una radice da 1 a 9 sommando i tratti di penna delle sue lettere; qui le parole dello stesso tema con la stessa radice stanno insieme.",
   wordPowerSoon: "Presto qui verranno condivise le schede.",
   wordPowerBtn: "Il potere delle parole",
   wordNumSpaceNote: "Nota: dal tempo al buco nero, dall’astronauta alla stella del pastore: tutte le 19 parole dello spazio hanno valore radice 7!",

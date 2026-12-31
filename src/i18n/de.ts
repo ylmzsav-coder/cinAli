@@ -305,6 +305,7 @@ const de: Messages = {
   wordNumBioSoon: "Folgt bald.",
   wordNumMail: "E-Mail",
   wordPowerTitle: "Die Kraft der Wörter",
+  wordPowerNote: "Gleiche Wurzel, verwandte Wörter: Jedes Wort erhält durch die Summe der Stiftstriche seiner Buchstaben eine Wurzel von 1 bis 9; hier stehen Wörter eines Themas mit gleicher Wurzel zusammen.",
   wordPowerSoon: "Karten werden bald hier geteilt.",
   wordPowerBtn: "Die Kraft der Wörter",
   wordNumSpaceNote: "Hinweis: Von der Zeit bis zum Schwarzen Loch, vom Astronauten bis zum Abendstern: Alle 19 Weltraum-Wörter haben den Wurzelwert 7!",

@@ -305,6 +305,7 @@ const en: Messages = {
   wordNumBioSoon: "Coming soon.",
   wordNumMail: "Email",
   wordPowerTitle: "The Power of Words",
+  wordPowerNote: "Same root, related words: each word falls into a root from 1 to 9 by adding up the pen strokes of its letters; here, words on the same topic with the same root are grouped together.",
   wordPowerSoon: "Cards will be shared here soon.",
   wordPowerBtn: "The Power of Words",
   wordNumSpaceNote: "Note: from time to black holes, from astronauts to the evening star: all 19 space words have root value 7!",
