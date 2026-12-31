@@ -18,6 +18,15 @@ const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL("."
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
   { id: "o-fm", title: "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö", img: "power/o-fm-9.jpg", date: "2026-12-30" },
+  { id: "kara-kok9", title: "YAK 3'LÜSÜ › hepsinin kök değeri 9", img: "power/kara-kok9-1.jpg", date: "2026-12-31" },
+  { id: "kara-kok8", title: "KUNDUZ 4'Ü › hepsinin kök değeri 8", img: "power/kara-kok8-1.jpg", date: "2026-12-31" },
+  { id: "kara-kok7", title: "FİL 9'U › hepsinin kök değeri 7", img: "power/kara-kok7-1.jpg", date: "2026-12-31" },
+  { id: "kara-kok6", title: "KOÇ 8'İ › hepsinin kök değeri 6", img: "power/kara-kok6-1.jpg", date: "2026-12-31" },
+  { id: "kara-kok5", title: "GERGEDAN 11'İ › hepsinin kök değeri 5", img: "power/kara-kok5-1.jpg", date: "2026-12-31" },
+  { id: "kara-kok4", title: "KOYUN 13'Ü › hepsinin kök değeri 4", img: "power/kara-kok4-1.jpg", date: "2026-12-31" },
+  { id: "kara-kok3", title: "İNEK 14'Ü › hepsinin kök değeri 3", img: "power/kara-kok3-1.jpg", date: "2026-12-31" },
+  { id: "kara-kok2", title: "DANA 10'U › hepsinin kök değeri 2", img: "power/kara-kok2-1.jpg", date: "2026-12-31" },
+  { id: "kara-kok1", title: "BOĞA 4'Ü › hepsinin kök değeri 1", img: "power/kara-kok1-1.jpg", date: "2026-12-31" },
   { id: "balik-kok9", title: "LEVREK 6'SI › hepsinin kök değeri 9", img: "power/balik-kok9-2.jpg", date: "2026-12-31" },
   { id: "balik-kok8", title: "LÜFER 6'SI › hepsinin kök değeri 8", img: "power/balik-kok8-1.jpg", date: "2026-12-31" },
   { id: "balik-kok7", title: "İSKORPİT 5'İ › hepsinin kök değeri 7", img: "power/balik-kok7-2.jpg", date: "2026-12-31" },
