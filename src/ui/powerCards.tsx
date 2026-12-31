@@ -30,6 +30,8 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "inanc-et", title: "İnancın dilinde ET › 38 kelime", img: "power/inanc-et-8.jpg", date: "2026-12-29" },
   { id: "et-is-alani", title: "Gözde iş alanları ve kazanç yolları › 38 kelimede ET", img: "power/et-is-alani-19.jpg", date: "2026-12-29" },
   { id: "yolda-ot", title: "YOLDA OT VAR › 19 kelime", img: "power/yolda-ot-4.jpg", date: "2026-12-29" },
+  { id: "deniz-kok8", title: "DENİZ 19'U › hepsinin kök değeri 8", img: "power/deniz-kok8-1.jpg", date: "2026-12-31" },
+  { id: "deniz-kok7", title: "DENİZ 19'U › hepsinin kök değeri 7", img: "power/deniz-kok7-1.jpg", date: "2026-12-31" },
   { id: "dag-kok8", title: "DAĞ 19'LUSU › hepsinin kök değeri 8", img: "power/dag-kok8-6.jpg", date: "2026-12-30" },
   { id: "dag-12lisi", title: "DAĞ 19'LUSU › hepsinin kök değeri 7", img: "power/dag-12lisi-9.jpg", date: "2026-12-28" },
   { id: "sonbahar-kokleri", title: "SONBAHAR KÖKLERİ › 9 kökte sonbahar kelimeleri", img: "power/sonbahar-kokleri-1.jpg", date: "2026-12-31" },
