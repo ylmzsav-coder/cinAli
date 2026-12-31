@@ -17,6 +17,10 @@ export type PowerCard = { id: string; title: string; img: string; date?: string 
 const powerBase = () => (Capacitor.isNativePlatform() ? SHARE_LINK : new URL(".", document.baseURI).href);
 const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
+  { id: "prizma-3lusu", title: "PRİZMA 3'LÜSÜ › hepsi 17, kök değeri 8", img: "power/prizma-3lusu-1.jpg", date: "2026-12-31" },
+  { id: "harita-3lusu", title: "HARİTA 3'LÜSÜ › hepsi 16, kök değeri 7", img: "power/harita-3lusu-1.jpg", date: "2026-12-31" },
+  { id: "rasathane-3lusu", title: "RASATHANE 3'LÜSÜ › hepsi 25, kök değeri 7", img: "power/rasathane-3lusu-1.jpg", date: "2026-12-31" },
+  { id: "teleskop-3lusu", title: "TELESKOP 3'LÜSÜ › hepsi 19, kök değeri 1", img: "power/teleskop-3lusu-1.jpg", date: "2026-12-31" },
   { id: "o-fm", title: "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö", img: "power/o-fm-9.jpg", date: "2026-12-30" },
   { id: "tehlikeli-atcilar", title: "Tehlikeli ATÇI'lar › 40 haramiler", img: "power/tehlikeli-atcilar-5.jpg", date: "2026-12-29" },
   { id: "atci-meslek", title: "Meslek adlarında ATÇI › 19 meslek", img: "power/atci-meslek-8.jpg", date: "2026-12-29" },
