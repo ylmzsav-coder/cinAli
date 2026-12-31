@@ -4866,11 +4866,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .batak-result th, .batak-result td { padding: 2px 8px; }
 @media (max-height: 380px) { .bk-name { max-width: 7em; font-size: 0.78rem; } .bk-panel { padding: 6px 10px; gap: 4px; } .bk-bids button { padding: 4px 6px; font-size: 0.9rem; } }
 .batak-game { --ch: min(30dvh, 34vw, 150px); }
-.bk-trick { top: calc(50% + 10px); --tch: min(17dvh, 20vw, 88px); }
-.bk-trick .bk-from-bottom { transform: translate(0, 28%); }
-.bk-trick .bk-from-top { transform: translate(0, -28%); }
-.bk-trick .bk-from-left { transform: translate(-58%, 0) rotate(-8deg); }
-.bk-trick .bk-from-right { transform: translate(58%, 0) rotate(8deg); }
+.bk-trick { top: 50%; --tch: min(22dvh, 24vw, 120px); }
+.bk-trick .bk-from-bottom { transform: translate(0, 36%); z-index: 1; }
+.bk-trick .bk-from-top { transform: translate(0, -36%); }
+.bk-trick .bk-from-left { transform: translate(-95%, 0) rotate(-8deg); }
+.bk-trick .bk-from-right { transform: translate(95%, 0) rotate(8deg); }
 .modal.batak-hand-end, .modal.batak-over { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 6px; text-align: center; }
 .modal.batak-hand-end > h3, .modal.batak-hand-end > p { margin: 0; }
 .batak-result { width: 100%; }
