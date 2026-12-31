@@ -19,6 +19,7 @@ import { Uzay } from "./ui/Uzay";
 import { Pisti } from "./ui/Pisti";
 import { Tavla } from "./ui/Tavla";
 import { Batak } from "./ui/Batak";
+import { tableLabel } from "./ui/tableLabel";
 import { NumOkey } from "./ui/NumOkey";
 import { Cifte } from "./ui/Cifte";
 import { newDuel } from "./game/duel";
@@ -614,7 +615,8 @@ export function App() {
     case "tavla":
       return <Tavla friend={friendStart} settings={settings} onBack={() => { setFriendStart(false); setScreen("hub"); }} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
     case "batak":
-      return <Batak friend={friendStart} settings={settings} onBack={() => { setFriendStart(false); setScreen("hub"); }} onShop={() => { setShopBack("hub"); setScreen("shop"); }} />;
+      return <Batak settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
+        onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
     case "uzay":
       return <Uzay settings={settings} onBack={() => setScreen("hub")} onShop={() => { setShopBack("hub"); setScreen("shop"); }}
         onOnline={CLOUD ? (kind, table) => { setOnline({ kind, table }); setScreen("online"); } : undefined} />;
@@ -700,10 +702,10 @@ export function App() {
       onJoinInvite={CLOUD ? (code) => { setOnline({ kind: "join", code }); setScreen("online"); } : undefined}
       onAsyncGame={CLOUD ? (tableId) => { setOnline({ kind: "resume", tableId }); setScreen("online"); } : undefined}
       onFriendGame={CLOUD ? (f, game, async) => {
-        // Tavla, Batak, Okey, 101 Okey: o oyunun "Arkadaşla oyna" bekleme masası açılır
-        if (game === "tavla" || game === "batak" || game === "numokey" || game === "okey101") { setFriendStart(true); setScreen(game); return; }
+        // Tavla, Okey, 101 Okey: o oyunun "Arkadaşla oyna" bekleme masası açılır
+        if (game === "tavla" || game === "numokey" || game === "okey101") { setFriendStart(true); setScreen(game); return; }
         // Arkadaşa oyun isteği: kendi seviyesinin iki kişilik özel odası açılır, arkadaşa davet gider.
-        const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" || game === "pisti" ? matchTable(game, matchStakes(game)[0].entry, true) : duelTable(DUEL_STAKES[0].entry);
+        const table = game === "okey" ? friendTableForRate(myRate().rate) : game === "uzay" || game === "cifte" || game === "pisti" || game === "batak" ? matchTable(game, matchStakes(game)[0].entry, true) : duelTable(DUEL_STAKES[0].entry);
         if (!table) return;
         // async: bekleyen oyun (hamle 36 saat; masa sunucuda bekler)
         setOnline({ kind: "create", table, inviteUid: f.uid, async });
@@ -716,7 +718,7 @@ export function App() {
         online
           ? online.kind === "join" || online.kind === "resume"
             ? t("privateTable")
-            : t("resumeTable", { name: t(`table_${online.table.id}` as "table_caylak") })
+            : t("resumeTable", { name: tableLabel(online.table.id) })
           : inProgress
           ? activeTable
             ? t("resumeTable", { name: t(`table_${activeTable.id}` as "table_caylak") })
@@ -738,7 +740,7 @@ export function App() {
       onWordNum={() => setScreen("wordnum")}
       onPisti={() => setScreen("pisti")}
       onTavla={() => { setFriendStart(false); setScreen("tavla"); }}
-      onBatak={() => { setFriendStart(false); setScreen("batak"); }}
+      onBatak={() => setScreen("batak")}
       onNumOkey={(m) => { setFriendStart(false); setScreen(m === "okey" ? "numokey" : "okey101"); }}
       onTerms={() => setScreen("terms")}
       onPrivacy={() => setScreen("privacy")}

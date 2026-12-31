@@ -410,8 +410,8 @@ export const joinPrivateTable = onCall(async (req) => {
       uids: [...table.uids, uid],
       version: table.version + 1,
     };
-    // İki kişilik özel oda dolunca oyun kendiliğinden başlar (kurucunun "Şimdi başlat"a basması gerekmez)
-    if (next.seats.length >= (cfg.players ?? 4) && (cfg.players ?? 4) === 2) {
+    // Özel oda dolunca oyun kendiliğinden başlar (kurucunun "Şimdi başlat"a basması gerekmez); Batak'ta 4 kişi
+    if (next.seats.length >= (cfg.players ?? 4)) {
       // Bekleyen oyunda ilk hamleyi daveti kabul eden (son oturan) yapar
       const started = startGame(next, Date.now() % 1_000_000, next.async ? next.seats.length - 1 : undefined);
       await persist(t, snap.id, started.table, started.state, new Map());

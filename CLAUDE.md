@@ -72,7 +72,9 @@ Bu dosya her yeni oturumun başında okunur.
   sağda Kök Değeri (küçük harf yazı). Batak ihaleli ve tekli: 4 kişi, 13'er kâğıt, ihale en az 4 (herkes pas derse dağıtan 4 alır),
   ihaleyi alan kozu seçer; renk izleme ve yükseltme zorunlu, renk yoksa koz zorunlu, koz açılmadan kozla başlanmaz. Sayı: ihaleyi alan
   çıkarırsa aldığı el, batarsa −ihale; diğerleri aldığı el. 4 el oynanır. Tek masa giriş 100, kazanana 400 (`BATAK_STAKES`), hamle 38 sn,
-  yazılı sohbet. Karşıdaki oyuncu üst çubukta, Koz ile Sohbet'in ortasında. Kâğıt Pişti'deki gibi parmakla ortaya sürüklenerek ya da iki dokunuşla atılır (kullanıcının isteği, 31.12.2026). Kurallar sayfasında maddesi ve masa satırı var; arkadaşa oyun isteğinde seçilir. Şimdilik cihazda bilgisayarlara karşı (`src/batak/engine.ts`, `src/ui/Batak.tsx`). Toplam 8 oyun (Word Okey, Okey, 101 Okey,
+  yazılı sohbet. Karşıdaki oyuncu üst çubukta, Koz ile Sohbet'in ortasında. Kâğıt Pişti'deki gibi parmakla ortaya sürüklenerek ya da iki dokunuşla atılır (kullanıcının isteği, 31.12.2026). Kurallar sayfasında maddesi ve masa satırı var; arkadaşa oyun isteğinde seçilir. Çevrimiçi masası hazır (kullanıcının isteği, 31.12.2026; Pişti gibi: `src/batak/view.ts`, `functions/src/games.ts`; masalar `batak100` ve
+  4 kişilik arkadaş odası `batakozel100`, boş koltuklara bilgisayar oturur; bekleyen oyun (36 saat) yok); Firebase açılana kadar cihazda
+  bilgisayarlara karşı oynanır (`src/batak/engine.ts`, `src/ui/Batak.tsx`). Toplam 8 oyun (Word Okey, Okey, 101 Okey,
   Tavla, Pişti, Batak, Uzay, Çiftetelli; Kelimelerin Kök Değeri oyun sayılmaz; kullanıcının sayımı, 31.12.2026).
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
 
@@ -87,7 +89,7 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    girince 190 çip alsın (arkadaşa verilen 380'in yarısı; kullanıcının isteği, 26.12.2026) (şimdi paylaşınca günde bir kez alıyor). Dikkat: Firebase açılınca cihazdaki davet ödülleri
    tamamen kapanır (`inviteRewardsOn = !CLOUD`, `src/invite.ts`); sunucu sürümü yazılmadan davet ödülü verilmez.
 4. (Claude) Bütün oyunlar çevrimiçi olacak (kullanıcının kararı, Aralık 2026). Şimdilik yalnızca cihazda
-   bilgisayara karşı oynananlar (Tavla, Okey, 101 Okey, Batak) başta olmak üzere her oyunu sunucuya bağla; hangilerinin
+   bilgisayara karşı oynananlar (Tavla, Okey, 101 Okey; Batak 31.12.2026'da bağlandı) başta olmak üzere her oyunu sunucuya bağla; hangilerinin
    eksik olduğunu kodda denetle.
 5. (Claude) Sunucu testlerini (`npm run test:server`) ve çevrimiçi E2E testlerini çalıştır, çıkan hataları düzelt.
 6. (Kullanıcı, kuzeni yardım edecek) Web adresi `worduzayokey.github.io` olacak (kullanıcının seçimi, 21.12.2026; Firebase'den

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { botStep, chooseTrump, HAND, legalCards, newBatak, nextHand, placeBid, playCard, ROUNDS, winningPlay, type BState, type Card } from "../src/batak/engine";
+import { batakFrame, batakView, rotatedBatak } from "../src/batak/view";
 
 const c = (s: Card["s"], r: number): Card => ({ id: "SHDC".indexOf(s) * 13 + r, s, r });
 const names = ["Ben", "A", "B", "C"];
@@ -109,5 +110,27 @@ describe("Batak", () => {
   it("kurala uymayan kâğıt atılamaz", () => {
     const s = mid([[1, c("H", 10)]], [c("H", 5), c("H", 12), c("S", 3)]);
     expect(() => playCard(s, c("H", 5).id)).toThrow("batakRule");
+  });
+
+  it("çevrimiçi görünüm: eller ve tohum yok; kare kare gösterim gerçek oyunla aynı; koltuk döndürme tutarlı", () => {
+    let s = newBatak(names, [true, true, true, true], 42);
+    let guard = 0;
+    while (s.phase !== "over" && guard++ < 1000) {
+      const states: BState[] = [];
+      while (s.phase === "bid" || s.phase === "trump") s = botStep(s);
+      states.push(s);
+      while (s.phase === "play") { s = botStep(s); states.push(s); }
+      const last = batakView(s);
+      expect(JSON.stringify(last)).not.toMatch(/"hand"|"seed"/);
+      expect(last.log).toHaveLength(52);
+      states.forEach((st, n) => expect(batakFrame(last, n)).toEqual({ ...batakView(st), log: last.log }));
+      const r = rotatedBatak(last, 2);
+      expect(r.players[0]).toEqual(last.players[2]);
+      expect(r.results.at(-1)!.delta[0]).toBe(last.results.at(-1)!.delta[2]);
+      expect(r.players[r.bidder!].name).toBe(last.players[last.bidder!].name);
+      for (let seat = 0; seat < 4; seat++) expect(rotatedBatak(rotatedBatak(last, seat), (4 - seat) % 4)).toEqual(last);
+      if (s.phase === "handEnd") s = nextHand(s);
+    }
+    expect(s.phase).toBe("over");
   });
 });

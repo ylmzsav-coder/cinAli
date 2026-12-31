@@ -71,12 +71,14 @@ export function GameRequestModal({ name, online, onPick, onClose, className = ""
         {online === false && <p className="muted small">{t("asyncLiveNeedsOnline")}</p>}
         <div className="game-req-list">
           {GAME_REQUEST_GAMES.map((g) => {
-            const live = ONLINE_GAMES.includes(g) || LOCAL_REQUEST_GAMES.includes(g);
+            // Batak 4 kişilik: bekleyen oyun (36 saatlik hamle) olmaz, yalnızca canlı oynanır
+            const liveOnly = wait && g === "batak";
+            const live = (ONLINE_GAMES.includes(g) || LOCAL_REQUEST_GAMES.includes(g)) && !liveOnly;
             return (
               <button key={g} type="button" className={`big game-req-${g} ${live ? "primary" : ""}`} disabled={!live}
                 onClick={() => { onClose(); onPick(g, wait); }}>
                 <span>{gameLabel(g)}</span>
-                {!live && <small className="game-req-soon">{t("gameRequestSoon")}</small>}
+                {!live && <small className="game-req-soon">{t(liveOnly ? "asyncModeLive" : "gameRequestSoon")}</small>}
               </button>
             );
           })}

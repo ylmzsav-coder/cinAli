@@ -37,7 +37,7 @@ async function player(browser, name) {
     localStorage.setItem("wordokey.birthYear", "1980");
     localStorage.setItem("wordokey.welcomeSeen", "1");
     // Sohbetli masaların ilk giriş kartı (Uzay, Çiftetelli, Pişti, Tavla, Okey) testleri durdurmasın
-    [".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01"));
+    [".uzay", ".cifte", ".pisti", ".tavla", ".okey", ".batak"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01"));
     localStorage.setItem("wordokey.news.words3", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-12-09" }));
     localStorage.setItem("cinali.settings", JSON.stringify({ name, uiLang: "tr", gameLang: "tr", music: false, sound: false, vibration: false }));
@@ -69,7 +69,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     for (const p of P) {
       await p.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
       await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-      await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
+      await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey", ".batak"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
       await W(p, 600);
     }
     for (const p of P) {
@@ -208,8 +208,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
     await W(p, 800);
   }
-  await C.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
-  await D.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
+  await C.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey", ".batak"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
+  await D.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey", ".batak"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
   for (const p of [C, D]) {
     await p.locator(".usta-hub").tap(); await W(p, 400);
     await p.locator(".sosyete-sit").tap();
@@ -246,7 +246,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   for (const p of [E, F]) {
     await p.evaluate(() => window.__woTest.call("testSetStats", { played: 10, won: 9 }));
     await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-    await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
+    await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey", ".batak"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
     await W(p, 800);
   }
   await E.locator(".usta-hub").tap(); await W(E, 400);
@@ -359,7 +359,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
         // Seviye sınırı: her masaya kendi seviyesinin oranı (Çayhane %20, Çarli %40, Fifty Cent %60, Sosyete %90)
         await p.evaluate((st) => window.__woTest.call("testSetStats", st), { Çayhane: { played: 10, won: 2 }, Çarli: { played: 10, won: 4 }, "Fifty Cent": { played: 10, won: 6 }, Sosyete: { played: 10, won: 9 } }[room.name]);
         await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-        await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
+        await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey", ".batak"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
         await W(p, 800);
       }
       for (const p of [L, M]) { await room.sit(p); await until(async () => (await p.locator(".waiting-seats, .online-lobby .lobby-felt, .okey-rack").count()) > 0, 20000); }
@@ -479,7 +479,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       // Çiftetelli: yazılı sohbet (sunucu filtreli) ve sesli sohbet
       for (const p of [U, V]) {
         await p.evaluate(() => window.__woTest.call("heartbeat", { name: "x", adult: true }));
-        await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
+        await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey", ".batak"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
       }
       check("Çiftetelli: masada 💬 sohbet ve 🎤 sesli sohbet düğmesi var", (await U.locator(".ct-chat-btn").count()) === 1 && (await U.locator(".voice-btn").count()) === 1 && (await V.locator(".voice-btn").count()) === 1);
       await U.locator(".ct-chat-btn").tap(); await W(U, 300);
@@ -556,6 +556,58 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     const four = await until(async () => (await V.locator(`.${code0}-game .ct-seat`).count()) === seatsN - 1, 40000);
     check(`${nm}: ${seatsN} kişilik masa bilgisayarlarla başladı`, four);
     check(`${nm} çevrimiçi testinde tarayıcı hatası yok`, !U.errors.length && !V.errors.length, [...U.errors, ...V.errors].slice(0, 2).join(" | "));
+    for (const p of [U, V]) await p.context().close();
+  }
+
+  // ---- Batak: 4 kişilik çevrimiçi masa (iki gerçek oyuncu + iki bilgisayar) ----
+  {
+    console.log("\n== Çevrimiçi: Batak arkadaşlarla oyna (4 kişilik özel oda)");
+    const U = await player(browser, "Umut"), V = await player(browser, "Vildan");
+    await U.locator(".batak-hub").tap(); await W(U, 400);
+    await U.locator(".sosyete-friend").tap();
+    const gotCode = await until(async () => /^[A-Z0-9]{6}$/.test((await U.locator(".invite-code").innerText()).trim()));
+    check("Batak: özel oda 4 kişilik, davet kodu göründü", gotCode && (await U.locator(".waiting-seats > *").count()) === 4 && /Batak/.test(await U.locator(".page.menu .muted").first().innerText()));
+    const code = (await U.locator(".invite-code").innerText()).trim();
+    await V.goto(BASE + "#join=" + code);
+    await V.reload();
+    await W(V, 800);
+    if (await V.locator(".splash-hit").count()) await V.locator(".splash-hit").tap();
+    await until(async () => /Vildan/.test(await U.locator(".waiting-seats").innerText()), 20000);
+    await U.getByRole("button", { name: "Şimdi başlat" }).tap();
+    check("Batak: iki oyuncu ve iki bilgisayarla başladı, herkeste 13 kâğıt", await until(async () => (await U.locator(".bk-hand .pc").count()) === 13 && (await V.locator(".bk-hand .pc").count()) === 13, 20000));
+    check("Batak: Vildan Umut'un sağında, Umut Vildan'ın solunda", /Vildan/.test(await U.locator(".bk-right .bk-name").innerText()) && /Umut/.test(await V.locator(".bk-left .bk-name").innerText()));
+    // İkisi de sırası gelince oynar: pas (olmazsa en küçük ihale), koz ilk düğme, kurala uyan ilk kâğıt
+    const act1 = async (p) => {
+      const tap = async (sel) => { if (!(await p.locator(sel).count())) return false; await p.locator(sel).first().tap({ force: true, timeout: 2000 }).catch(() => {}); return true; };
+      if (await tap(".bk-pass") || await tap(".bk-num") || await tap(".bk-suit")) return;
+      if (await tap(".bk-card.selected.legal")) { await W(p, 150); return; }
+      await tap(".bk-card.legal");
+    };
+    const left = async (p) => p.locator(".bk-hand .pc").count();
+    let maxTrick = 0;
+    const end = Date.now() + 150000;
+    while (Date.now() < end && !((await U.locator(".batak-hand-end").count()) && (await V.locator(".batak-hand-end").count()))) {
+      await Promise.all([act1(U), act1(V)]);
+      maxTrick = Math.max(maxTrick, await U.locator(".bk-trick .bk-played").count());
+      await W(U, 60);
+    }
+    const table = async (p) => p.locator(".batak-hand-end tbody tr").evaluateAll((rs) => rs.map((r) => [...r.cells].map((c) => c.textContent.trim())));
+    const tu = await table(U), tv = await table(V);
+    check("Batak: bir el sonuna kadar oynandı; el sonu dökümü iki ekranda aynı (alınan eller toplamı 13)", tu.length === 4 && tu.reduce((a, r) => a + Number(r[2]), 0) === 13 && JSON.stringify([...tu].sort()) === JSON.stringify([...tv].sort()), JSON.stringify(tu) + ` kalan ${await left(U)}/${await left(V)}`);
+    check("Batak: atılan kâğıtlar ortada tek tek göründü", maxTrick >= 3, `en çok ${maxTrick}`);
+    check("Batak: 12 sn sonra ikinci el kendiliğinden dağıtıldı", await until(async () => /El 2\/4/.test(await U.locator(".bk-round").innerText()) && (await U.locator(".bk-hand .pc").count()) === 13 && (await V.locator(".bk-hand .pc").count()) === 13, 25000));
+    const tid = await U.evaluate(() => window.__woTest.activeTable());
+    await U.evaluate(async (id) => window.__woTest.call("testRunTimeouts", { tableId: id, winnerUid: await window.__woTest.uid() }), tid);
+    check("Batak: oyun bitti, sonuç iki ekranda da göründü", await until(async () => (await U.locator(".batak-over").count()) > 0 && (await V.locator(".batak-over").count()) > 0, 20000));
+    await V.locator(".batak-over .ct-menu").tap();
+    check("Batak: Menü ile ana ekrana dönüldü", await until(async () => (await V.locator(".batak-hub").count()) > 0, 8000));
+    // Rastgele masa: Otur → bekleme odası → bilgisayarlarla başlar
+    await V.locator(".batak-hub").tap(); await W(V, 400);
+    await V.locator(".sosyete-sit").tap();
+    check("Batak: Otur 4 kişilik çevrimiçi bekleme odasını açtı", await until(async () => (await V.locator(".online-lobby .lobby-seat").count()) === 4, 15000));
+    await V.locator(".online-lobby .lobby-panel .primary").first().tap();
+    check("Batak: masa bilgisayarlarla başladı", await until(async () => (await V.locator(".batak-game .bk-seat").count()) === 4, 20000));
+    check("Batak çevrimiçi testinde tarayıcı hatası yok", !U.errors.length && !V.errors.length, [...U.errors, ...V.errors].slice(0, 2).join(" | "));
     for (const p of [U, V]) await p.context().close();
   }
 

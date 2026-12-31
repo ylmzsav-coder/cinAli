@@ -128,9 +128,9 @@ export function newBatak(names: string[], bots: boolean[], seed: number): BState
 }
 
 /** Söylenebilecek en küçük ihale (öncekinden bir fazla, en az 4). */
-export const minBid = (s: BState) => Math.max(MIN_BID, s.bid + 1);
+export const minBid = (s: Pick<BState, "bid">) => Math.max(MIN_BID, s.bid + 1);
 /** Pas diyebilir mi: herkes pas dediyse dağıtan diyemez. */
-export const canPass = (s: BState) => !(s.current === s.dealer && s.bidder === null);
+export const canPass = (s: Pick<BState, "current" | "dealer" | "bidder">) => !(s.current === s.dealer && s.bidder === null);
 
 /** İhale: n = 0 pas, değilse minBid … 13. */
 export function placeBid(state: BState, n: number): BState {
@@ -175,8 +175,9 @@ export function winningPlay(trick: Play[], trump: Suit | null): Play | null {
 }
 
 /** Atılabilecek kâğıtlar (kurallara göre). */
-export function legalCards(s: BState, seat = s.current): Card[] {
-  const hand = s.players[seat].hand;
+export const legalCards = (s: BState, seat = s.current): Card[] => legalFrom(s, s.players[seat].hand);
+/** Aynı kural, açık görünüm ve kendi eliyle (çevrimiçi masada istemci başkasının elini bilmez). */
+export function legalFrom(s: Pick<BState, "phase" | "trick" | "trump" | "trumpBroken">, hand: Card[]): Card[] {
   if (s.phase !== "play") return [];
   if (!s.trick.length) {
     if (!s.trumpBroken) {

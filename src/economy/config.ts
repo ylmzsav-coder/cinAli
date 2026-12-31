@@ -36,8 +36,8 @@ export const NUM_OKEY_STAKES: readonly { entry: number; prize: number }[] = [
 ];
 /** Tavla hamle süresi: 57 sn (19 × 3; kullanıcının isteği, Aralık 2026). */
 export const TAVLA_TURN_SECONDS = 57;
-/** Oyunun masa ücretleri: Uzay (MATCH_STAKES), Çiftetelli (CIFTE_STAKES) ya da Pişti (PISTI_STAKES). */
-export const matchStakes = (game: "uzay" | "cifte" | "pisti") => (game === "cifte" ? CIFTE_STAKES : game === "pisti" ? PISTI_STAKES : MATCH_STAKES);
+/** Oyunun masa ücretleri: Uzay (MATCH_STAKES), Çiftetelli (CIFTE_STAKES), Pişti (PISTI_STAKES) ya da Batak (BATAK_STAKES). */
+export const matchStakes = (game: "uzay" | "cifte" | "pisti" | "batak") => (game === "cifte" ? CIFTE_STAKES : game === "pisti" ? PISTI_STAKES : game === "batak" ? BATAK_STAKES : MATCH_STAKES);
 /** Word 101 masaları: giriş → birinciye ödül. */
 export const DUEL_STAKES: readonly { entry: number; prize: number }[] = [
   { entry: 100, prize: 200 },

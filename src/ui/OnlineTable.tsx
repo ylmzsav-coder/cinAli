@@ -21,6 +21,8 @@ import { MatchGame } from "./MatchGame";
 import { UZAY } from "./Uzay";
 import { CIFTE } from "./Cifte";
 import { Pisti } from "./Pisti";
+import { Batak } from "./Batak";
+import { rotatedBatak, type BatakView } from "../batak/view";
 import { rotatedPisti, type PistiView } from "../pisti/view";
 import { rotatedMatch, type MatchView } from "../match/rules";
 import { tableLabel as labelOf } from "./tableLabel";
@@ -210,7 +212,7 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
     if (!doc_) return;
     // Sözlük Word Okey ve Word 101 için gerekir (Uzay ve Çiftetelli'de kelime yok)
     const g = gameOf(tableById(doc_.type));
-    if (g === "uzay" || g === "cifte" || g === "pisti") return;
+    if (g === "uzay" || g === "cifte" || g === "pisti" || g === "batak") return;
     setGameLang(doc_.lang);
     loadDictionary(doc_.lang).then(setDict, () => setError(t("dictError")));
   }, [doc_?.lang]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -229,6 +231,22 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
       startedRef.current = false;
     });
   }, [now, doc_, tableId]);
+
+  // Süre bekçisi: sırası gelen oyuncu bağlantısını kaybetse ya da uygulamayı kapatsa da oyun durmasın;
+  // süre dolunca masadaki her oyuncu sunucuya haber verir (süreyi sunucu denetler, işlem bir kez yapılır)
+  const liveDeadline = doc_?.status === "playing" ? doc_.deadline : null;
+  useEffect(() => {
+    if (!tableId || !liveDeadline) return;
+    let id = 0;
+    const arm = (ms: number) => {
+      id = window.setTimeout(() => {
+        void call("claimTimeout", { tableId }).catch(() => {});
+        arm(4000);
+      }, Math.min(ms, 2_000_000_000));
+    };
+    arm(Math.max(0, liveDeadline - Date.now()) + 2500);
+    return () => window.clearTimeout(id);
+  }, [tableId, liveDeadline]);
 
   const remote: RemoteControl | null = useMemo(
     () =>
@@ -453,6 +471,32 @@ export function OnlineTable({ entry, settings, onChat, onExit, onDone, onAgain, 
           send: (cardId) => call("act", { tableId, action: { type: "play", cardId } }),
           chat, voice,
           timeout: () => call("claimTimeout", { tableId }),
+          leave: () => void leave(),
+          done: onDone,
+          again: onAgain && !goInvite && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined,
+        }} />
+      {strip}
+      </>
+    );
+  }
+  // Batak: 4 kişilik kâğıt masası
+  if (game === "batak") {
+    if (!doc_.view || !rack || !tableId) return <div className="page"><p className="muted">{t("connecting")}</p></div>;
+    return (
+      <>
+      <Batak settings={settings} onBack={onExit} onShop={onExit}
+        online={{
+          id: tableId,
+          view: rotatedBatak(JSON.parse(doc_.view) as BatakView, rack.seat),
+          hand: rack.rack as never,
+          deadline: doc_.deadline,
+          entry: cfg.entry,
+          prize: winnerPrize(cfg),
+          payout: doc_.payouts?.[uid],
+          send: (action) => call("act", { tableId, action }),
+          // Masada tek gerçek oyuncu varsa el sonunda beklemeden sonraki ele geçebilir
+          nextHand: doc_.uids.length === 1 ? () => call("nextHand", { tableId }) : undefined,
+          chat,
           leave: () => void leave(),
           done: onDone,
           again: onAgain && !goInvite && entry.kind === "public" && doc_.status === "finished" ? () => onAgain(entry.table) : undefined,

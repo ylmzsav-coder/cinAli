@@ -20,7 +20,7 @@ describe("oyun isteği", () => {
   });
   it("8 oyun listelenir (son eklenen Pişti, Tavla, Okey, 101 Okey dahil); çevrimiçi masası olanlar", () => {
     expect(GAME_REQUEST_GAMES).toEqual(["okey", "uzay", "cifte", "pisti", "tavla", "batak", "numokey", "okey101"]); // Word 101 yok
-    expect(LOCAL_REQUEST_GAMES).toEqual(["tavla", "batak", "numokey", "okey101"]);
-    expect(ONLINE_GAMES).toEqual(["okey", "uzay", "cifte", "pisti"]);
+    expect(LOCAL_REQUEST_GAMES).toEqual(["tavla", "numokey", "okey101"]);
+    expect(ONLINE_GAMES).toEqual(["okey", "uzay", "cifte", "pisti", "batak"]);
   });
 });

@@ -1,19 +1,20 @@
 /**
  * Batak ekranı (ihaleli, 4 kişi): masa seçimi (tek masa), oyun masası, el sonu ve oyun sonu pencereleri.
- * Şimdilik cihazda üç bilgisayara karşı oynanır. Kâğıt Pişti'deki gibi parmakla ortaya sürüklenip bırakılarak
+ * Sunucu açıkken (CLOUD) masa çevrimiçidir; değilse cihazda üç bilgisayara karşı oynanır. Kâğıt Pişti'deki gibi parmakla ortaya sürüklenip bırakılarak
  * ya da dokununca kalkar, bir daha dokununca atılarak oynanır;
  * kurala uymayan kâğıtlar soluk görünür. Oyun bitmeden masadan çıkılırsa yenilgi sayılır.
  * Kâğıt yüzleri Pişti'deki kamu malı (CC0) klasik destedir (public/cards).
  */
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
-import { botStep, canPass, newBatak, chooseTrump, HAND, legalCards, minBid, nextHand, placeBid, playCard, ROUNDS, SUITS, VERSION, type BState, type Card, type Play, type Suit } from "../batak/engine";
+import { botStep, canPass, newBatak, chooseTrump, HAND, legalFrom, minBid, nextHand, placeBid, playCard, ROUNDS, SUITS, VERSION, type BState, type Card, type Play, type Suit } from "../batak/engine";
+import { batakFrame, batakView, type BatakView } from "../batak/view";
 import { BATAK_STAKES, MATCH_TURN_SECONDS } from "../economy/config";
 import { wallet } from "../economy/wallet";
 import { useWallet } from "../economy/useWallet";
-import { formatChips, kumbaraBorder } from "../economy/tables";
+import { formatChips, kumbaraBorder, matchTable, type TableConfig } from "../economy/tables";
 import { myRate, recordMatch } from "../stats";
-import { botNames, t, tk } from "../i18n";
+import { botNames, errorText, t, tk } from "../i18n";
 import { tileSound, pop } from "../feedback";
 import { dealStyle, useDealAnimation } from "./deal";
 import type { Settings } from "../storage";
@@ -22,6 +23,7 @@ import { Chips } from "./Chips";
 import { KumbaraIcon } from "./Kumbara";
 import { ExitIcon } from "./ExitIcon";
 import { MatchChat } from "./MatchChat";
+import type { ChatChannel } from "./Game";
 import { WinKumbara } from "./WinKumbara";
 import { LobbyRulesLink } from "./LobbyRules";
 import { SitFriendChoices, TableLobby } from "./Lobby";
@@ -40,6 +42,8 @@ const botMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"
 const TRICK_SHOW_MS = 1100;
 /** El sonu penceresi kendiliğinden bu kadar sonra kapanır (sn). */
 const HAND_END_SECONDS = 6;
+/** Çevrimiçi masada art arda atılan iki kâğıt arası (ms): sunucuda bilgisayarlar bir anda oynar, ekranda tek tek görünür. */
+const REPLAY_MS = 650;
 
 export const SUIT_SYM: Record<Suit, string> = { S: "♠", H: "♥", D: "♦", C: "♣" };
 const redSuit = (s: Suit) => s === "H" || s === "D";
@@ -51,24 +55,64 @@ const read = <T,>(k: string): T | null => { try { const v = localStorage.getItem
 const write = (k: string, v: unknown) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch { /* yok */ } };
 const loadSaved = (): Saved | null => { const s = read<Saved>(SAVE_KEY); return s?.state?.v === VERSION ? s : null; };
 
+export type BatakAction = { type: "bid"; n: number } | { type: "trump"; suit: Suit } | { type: "play"; cardId: number };
+/** Çevrimiçi masa: görünüm sunucudan gelir (kendi koltuğumuz 0), hamle sunucuya gider. */
+export interface BatakOnline {
+  id: string;
+  view: BatakView;
+  hand: Card[];
+  deadline: number | null;
+  entry: number;
+  prize: number;
+  payout?: number;
+  send: (action: BatakAction) => Promise<unknown>;
+  /** Yalnızca masada tek gerçek oyuncu varken: el sonunda beklemeden sonraki el */
+  nextHand?: () => Promise<unknown>;
+  leave: () => void;
+  done: () => void;
+  again?: () => void;
+  chat?: ChatChannel;
+}
+
+/**
+ * Çevrimiçi masada sunucudan bir kerede gelen kâğıtları sırayla gösterir: görünümün o anki karesi ve
+ * her şey gösterildi mi (live). Masaya geri dönünce (elin ortasında) eski kâğıtlar yeniden oynatılmaz.
+ */
+function useReplay(raw: BatakView | null, on: boolean, hold: boolean): { view: BatakView | null; live: boolean } {
+  const total = raw?.log.length ?? 0, round = raw?.round ?? 0;
+  const [pos, setPos] = useState(() => ({ round, n: total >= 4 ? total : 0 }));
+  const lastAt = useRef(0);
+  const n = !on ? total : pos.round === round ? Math.min(pos.n, total) : 0;
+  useEffect(() => {
+    if (!on || !raw || n >= total || hold) return;
+    // Kendi attığımız kâğıt beklemeden görünür; biten el süpürülene kadar beklenir
+    const gap = n > 0 && n % 4 === 0 ? TRICK_SHOW_MS + 60 : raw.log[n].seat === ME ? 0 : REPLAY_MS;
+    const id = setTimeout(() => { lastAt.current = Date.now(); setPos({ round, n: n + 1 }); }, Math.max(0, lastAt.current + gap - Date.now()));
+    return () => clearTimeout(id);
+  }, [on, round, n, total, hold]); // eslint-disable-line react-hooks/exhaustive-deps
+  return { view: raw && batakFrame(raw, n), live: n >= total };
+}
+
 /** Ana menüdeki Batak düğmesinin kâğıtları: maça Papaz ve karo As. */
 export function BatakHubIcon() {
   return <span className="pisti-hub-cards" aria-hidden><span>K♠</span><span className="red">A♦</span></span>;
 }
 
-export function Batak({ settings, onBack, onShop, friend = false }: { settings: Settings; onBack: () => void; onShop: () => void; friend?: boolean }) {
+export function Batak({ settings, onBack, onShop, online, onOnline }: { settings: Settings; onBack: () => void; onShop: () => void;
+  online?: BatakOnline; onOnline?: (kind: "public" | "create", table: TableConfig) => void }) {
   const bank = useWallet();
   const [forfeited] = useState(() => {
+    if (online) return false;
     const s = loadSaved();
     if (s && s.state.phase !== "over") { recordMatch(`batak:${s.state.seed}`, false); write(SAVE_KEY, null); return true; }
     return false;
   });
-  const [saved, setSaved] = useState<Saved | null>(() => loadSaved());
+  const [saved, setSaved] = useState<Saved | null>(() => (online ? null : loadSaved()));
   const STAKE = BATAK_STAKES[0];
   const [intro, setIntro] = useState(false);
   const [introHide, setIntroHide] = useState(false);
   const [sitWait, setSitWait] = useState(false);
-  const [friendWait, setFriendWait] = useState(friend);
+  const [friendWait, setFriendWait] = useState(false);
   const [leaveAsk, setLeaveAsk] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
@@ -76,14 +120,20 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
   const sound = settings.sound !== false;
   useEffect(() => { preloadCards(); }, []);
 
-  const save = (s: Saved | null) => { setSaved(s); write(SAVE_KEY, s); };
-  const forfeit = (s: Saved | null) => { if (s && s.state.phase !== "over") recordMatch(`batak:${s.state.seed}`, false); write(SAVE_KEY, null); };
+  const save = (s: Saved | null) => { if (online) return; setSaved(s); write(SAVE_KEY, s); };
+  const forfeit = (s: Saved | null) => { if (online) return; if (s && s.state.phase !== "over") recordMatch(`batak:${s.state.seed}`, false); write(SAVE_KEY, null); };
   const savedRef = useRef(saved);
   savedRef.current = saved;
+  // Görünüm: çevrimiçi sunucudan, cihazda durumdan
+  const raw: BatakView | null = online ? online.view : saved ? batakView(saved.state) : null;
+  const rawRef = useRef(raw);
+  rawRef.current = raw;
+  const onlineRef = useRef(online);
+  onlineRef.current = online;
   useEffect(() => () => { const s = savedRef.current; if (s && s.state.phase !== "over") forfeit(s); }, []); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => stopJingle(), []);
   useEffect(() => {
-    const onHwBack = () => { const s = savedRef.current; if (s && s.state.phase !== "over") setLeaveAsk(true); else exit(); };
+    const onHwBack = () => { const v = rawRef.current; if (v && v.phase !== "over") setLeaveAsk(true); else exit(); };
     window.addEventListener(BACK_EVENT, onHwBack);
     return () => window.removeEventListener(BACK_EVENT, onHwBack);
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
@@ -93,8 +143,17 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
     return () => clearTimeout(id);
   }, [msg]);
 
-  const exit = () => { save(null); onBack(); };
-  const start = () => {
+  const exit = () => {
+    const o = onlineRef.current;
+    if (o) { if (rawRef.current && rawRef.current.phase !== "over") o.leave(); else o.done(); return; }
+    save(null);
+    onBack();
+  };
+  /** friendRoom: arkadaşlarla oynanan 4 kişilik özel oda (boş koltuklara bilgisayar oturur). */
+  const start = (friendRoom = false) => {
+    if (online) { online.again?.(); return; }
+    const tb = onOnline ? matchTable("batak", STAKE.entry, friendRoom) : undefined;
+    if (onOnline && tb) { onOnline(friendRoom ? "create" : "public", tb); return; }
     if (!wallet.spend(STAKE.entry, "masa-giris", "batak")) { setMsg(t("ctNeedChips", { need: STAKE.entry.toLocaleString() })); return; }
     const pool = botNames().slice().sort(() => Math.random() - 0.5);
     const state = newGame([name, pool[0], pool[1], pool[2]]);
@@ -105,7 +164,7 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
 
   // Oyun bitince ödeme: kazanana ödül, berabere biterse giriş iadesi
   useEffect(() => {
-    if (!saved || saved.settled || saved.state.phase !== "over") return;
+    if (online || !saved || saved.settled || saved.state.phase !== "over") return;
     const w = saved.state.winner;
     const amount = w === ME ? saved.prize : w === null ? saved.entry : 0;
     if (amount > 0) wallet.add(amount, w === ME ? "masa-odul" : "iade", "batak");
@@ -113,13 +172,19 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
     save({ ...saved, settled: true, payout: amount });
   }, [saved]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const state = saved?.state;
+  // Dağıtım: yeni elin başında (çevrimiçi masada bilgisayarlar o ana kadar ihale söylemiş olabilir)
+  const freshDeal = !!raw && raw.log.length === 0 && (online ? raw.phase === "bid" && raw.players[ME].bid === null : raw.phase === "bid" && raw.players.every((p) => p.bid === null));
+  const dealing = useDealAnimation(freshDeal ? `batak:${online ? online.id : saved!.state.seed}:${raw!.round}` : null, HAND, sound,
+    { stepMs: DEAL_STEP, tileMs: 360 });
+  const { view: state, live } = useReplay(raw, !!online, dealing);
+  const hand: Card[] = online ? online.hand : saved?.state.players[ME].hand ?? [];
   // Biten el kısa süre ortada görünür (sonra alanın tarafına süpürülür)
   const [shownTrick, setShownTrick] = useState<{ key: number; plays: Play[]; winner: number } | null>(null);
   const seenTurn = useRef<number | null>(state?.turns ?? null);
   useEffect(() => {
     if (!state || seenTurn.current === state.turns) return;
     seenTurn.current = state.turns;
+    setShownTrick(null);
     if (state.phase === "play" || state.phase === "handEnd" || state.phase === "over") {
       const done = state.trick.length === 0 && state.lastTrick && state.lastWinner !== null;
       if (sound) tileSound("discard");
@@ -134,32 +199,35 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
   }, [state?.turns]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Bilgisayarın sırası
-  const dealing = useDealAnimation(state && state.phase === "bid" && state.players.every((p) => p.bid === null) ? `batak:${state.seed}:${state.round}` : null, HAND, sound,
-    { stepMs: DEAL_STEP, tileMs: 360 });
   useEffect(() => {
-    if (!saved || !state || state.phase === "over" || state.phase === "handEnd" || state.current === ME) return;
+    if (online || !saved || !state || state.phase === "over" || state.phase === "handEnd" || state.current === ME) return;
     const dealWait = dealing && !(typeof navigator !== "undefined" && navigator.webdriver) ? HAND * DEAL_STEP + 400 : 0;
     const trickWait = state.phase === "play" && state.trick.length === 0 && state.lastTrick ? TRICK_SHOW_MS : 0;
-    const id = setTimeout(() => save({ ...saved, state: botStep(state) }), botMs() + dealWait + trickWait);
+    const id = setTimeout(() => save({ ...saved, state: botStep(saved.state) }), botMs() + dealWait + trickWait);
     return () => clearTimeout(id);
-  }, [state, dealing]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [saved, dealing]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Hamle süresi: 38 sn; dolarsa bilgisayar yerine oynar
-  const myTurn = !!state && (state.phase === "bid" || state.phase === "trump" || state.phase === "play") && state.current === ME;
+  // Çevrimiçi: gönderilen hamlenin cevabı gelene kadar ikinci hamle yapılamaz
+  const [sentTurn, setSentTurn] = useState<number | null>(null);
+  const myTurn = !!state && live && (!online || sentTurn !== state.turns) && (state.phase === "bid" || state.phase === "trump" || state.phase === "play") && state.current === ME;
   const turnKey = myTurn ? state!.turns : null;
   const [deadline, setDeadline] = useState<number | null>(null);
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    setDeadline(turnKey === null ? null : Date.now() + MATCH_TURN_SECONDS * 1000);
+    setDeadline(turnKey === null ? null : online ? online.deadline : Date.now() + MATCH_TURN_SECONDS * 1000);
     setNow(Date.now());
-  }, [turnKey]);
+  }, [turnKey, online?.deadline]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (deadline === null) return;
     const id = window.setInterval(() => setNow(Date.now()), 250);
     return () => window.clearInterval(id);
   }, [deadline]);
   useEffect(() => {
-    if (deadline === null || now < deadline || !saved || !myTurn) return;
+    if (deadline === null || now < deadline || !myTurn) return;
+    // Çevrimiçi masada süreyi sunucu uygular (OnlineTable'daki süre bekçisi haber verir)
+    if (online) { if (now >= deadline + 1500) { setDeadline(null); setSelected(null); setMsg(t("ctTimeUp")); } return; }
+    if (!saved) return;
     setDeadline(null);
     setSelected(null);
     setMsg(t("ctTimeUp"));
@@ -168,20 +236,35 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
   const secondsLeft = deadline === null ? null : Math.max(0, Math.ceil((deadline - now) / 1000));
   const timeFrac = deadline === null ? null : Math.min(1, Math.max(0, (deadline - now) / (MATCH_TURN_SECONDS * 1000)));
 
-  const act = (f: (s: BState) => BState) => {
+  const act = (a: BatakAction) => {
+    if (online) {
+      const turn = state!.turns;
+      setSentTurn(turn);
+      online.send(a).catch((e: { details?: { code?: string } }) => {
+        setSentTurn((x) => (x === turn ? null : x));
+        const code = e?.details?.code ?? "";
+        setMsg(code === "ct_noTile" || code === "notYourTurn" ? t("batakErr_notNow") : code.startsWith("ct_") ? tk(`batakErr_${code.slice(3)}`) : errorText(e));
+      });
+      return;
+    }
     if (!saved) return;
     try {
-      save({ ...saved, state: f(saved.state) });
+      const s = saved.state;
+      save({ ...saved, state: a.type === "bid" ? placeBid(s, a.n) : a.type === "trump" ? chooseTrump(s, a.suit) : playCard(s, a.cardId) });
     } catch (e) {
       setMsg(tk(`batakErr_${(e as Error).message}`));
     }
   };
-  const legalIds = new Set(state && myTurn && state.phase === "play" ? legalCards(state).map((c) => c.id) : []);
+  const goNextHand = () => {
+    if (online) { online.nextHand?.().catch((e) => setMsg(errorText(e))); return; }
+    if (saved?.state.phase === "handEnd") save({ ...saved, state: nextHand(saved.state) });
+  };
+  const legalIds = new Set(state && myTurn && state.phase === "play" ? legalFrom(state, hand).map((c) => c.id) : []);
   const onCardTap = (c: Card) => {
     if (!myTurn || !state || state.phase !== "play" || shownTrick) return;
     if (!legalIds.has(c.id)) { setMsg(t("batakErr_batakRule")); return; }
     if (suppress.current) return;
-    if (selected === c.id) { setSelected(null); act((s) => playCard(s, c.id)); }
+    if (selected === c.id) { setSelected(null); act({ type: "play", cardId: c.id }); }
     else setSelected(c.id);
   };
 
@@ -216,7 +299,7 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
       if (!active) return;
       suppress.current = true;
       setTimeout(() => (suppress.current = false), 120);
-      if (ok && d?.ok) { setSelected(null); act((s) => playCard(s, d.id)); }
+      if (ok && d?.ok) { setSelected(null); act({ type: "play", cardId: d.id }); }
     };
     const up = () => end(true);
     const cancel = () => end(false);
@@ -246,7 +329,7 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
                   <span className="room-stake-arrow">→ <Chips amount={STAKE.prize} /></span>
                 </button>
               </div>
-              <SitFriendChoices onSit={() => (wallet.snapshot.balance < STAKE.entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => setFriendWait(true)} note={t("sosyeteFriendNote")} />
+              <SitFriendChoices onSit={() => (onOnline || wallet.snapshot.balance < STAKE.entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => (onOnline ? start(true) : setFriendWait(true))} note={t("sosyeteFriendNote")} />
               <LobbyRulesLink onOpen={() => setIntro(true)} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t("batakForfeited")}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
@@ -268,7 +351,7 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
   }
 
   const over = state.phase === "over";
-  const me = state.players[ME];
+  const entryNow = online ? online.entry : saved!.entry, prizeNow = online ? online.prize : saved!.prize;
   const tc = timeFrac === null ? undefined : timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)";
   const cur = state.players[state.current];
   const hint = over || state.phase === "handEnd" ? ""
@@ -297,7 +380,7 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
             <span className="bk-score" title={t("batakScore")}>★ {p.score}</span>
           </span>
         </span>
-        {i !== ME && <span className="bk-backs" aria-label={String(p.hand.length)}>{p.hand.length}</span>}
+        {i !== ME && <span className="bk-backs" aria-label={String(p.handCount)}>{p.handCount}</span>}
       </div>
     );
   };
@@ -312,7 +395,7 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
         <span className="bk-top-gap" />
         {seat(2)}
         <span className="bk-top-gap" />
-        <MatchChat room="batak" names={state.players.map((p) => p.name)} sound={sound} onNote={setMsg} />
+        <MatchChat room="batak" chat={online?.chat} names={state.players.map((p) => p.name)} sound={sound} onNote={setMsg} />
         <button type="button" className="ct-leave exit-square" onClick={() => (over ? exit() : setLeaveAsk(true))} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
       </div>
 
@@ -327,9 +410,9 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
             <div className="bk-panel" role="group" aria-label={t("batakBidTitle")}>
               <b>{t("batakBidTitle")}</b>
               <div className="bk-bids">
-                {canPass(state) && <button type="button" className="bk-pass" onClick={() => act((s) => placeBid(s, 0))}>{t("batakPass")}</button>}
+                {canPass(state) && <button type="button" className="bk-pass" onClick={() => act({ type: "bid", n: 0 })}>{t("batakPass")}</button>}
                 {Array.from({ length: HAND - minBid(state) + 1 }, (_, k) => minBid(state) + k).map((n) => (
-                  <button key={n} type="button" className="bk-num" onClick={() => act((s) => placeBid(s, n))}>{n}</button>
+                  <button key={n} type="button" className="bk-num" onClick={() => act({ type: "bid", n })}>{n}</button>
                 ))}
               </div>
             </div>
@@ -338,7 +421,7 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
             <div className="bk-panel" role="group" aria-label={t("batakChooseTrump")}>
               <b>{t("batakChooseTrump")}</b>
               <div className="bk-suits">
-                {SUITS.map((s) => <button key={s} type="button" className={`bk-suit ${redSuit(s) ? "red" : ""}`} data-suit={s} onClick={() => act((x) => chooseTrump(x, s))}>{SUIT_SYM[s]}</button>)}
+                {SUITS.map((s) => <button key={s} type="button" className={`bk-suit ${redSuit(s) ? "red" : ""}`} data-suit={s} onClick={() => act({ type: "trump", suit: s })}>{SUIT_SYM[s]}</button>)}
               </div>
             </div>
           )}
@@ -349,7 +432,7 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
       <div className={`bk-hand-row ${myTurn ? "turn" : ""} ${timeFrac !== null ? "timed" : ""} ${dealing ? "dealing" : ""}`} style={tc ? ({ "--tc": tc } as CSSProperties) : undefined}>
         {seat(ME)}
         <div className="bk-hand">
-          {me.hand.map((c, i) => (
+          {hand.map((c, i) => (
             <PlayingCard key={c.id} card={c} style={dealing ? dealStyle(i, DEAL_STEP) : undefined}
               className={`hand-card bk-card ${selected === c.id ? "selected" : ""} ${myTurn && state.phase === "play" ? (legalIds.has(c.id) ? "legal" : "illegal") : ""} ${drag?.id === c.id ? "dragged" : ""}`}
               onPointerDown={(e) => startDrag(e, c)} onClick={() => onCardTap(c)} />
@@ -361,7 +444,7 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
       </div>
 
       {msg && <div className="ct-msg" role="status" onClick={() => setMsg(null)}>{msg}</div>}
-      {drag && (() => { const dc = me.hand.find((c) => c.id === drag.id); return dc && (
+      {drag && (() => { const dc = hand.find((c) => c.id === drag.id); return dc && (
         <div className={`pisti-ghost ${drag.ok ? "ok" : ""}`} style={{ left: drag.x, top: drag.y, width: drag.w, height: drag.h }} aria-hidden>
           <PlayingCard card={dc} />
         </div>
@@ -371,7 +454,7 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
         <div className="modal-bg" onClick={() => setLeaveAsk(false)}>
           <div className="modal quit-modal" role="alertdialog" onClick={(e) => e.stopPropagation()}>
             <h3>🚪 {t("ctLeaveTitle")}</h3>
-            <p>{t("ctLeaveAsk", { n: saved!.entry.toLocaleString() })}</p>
+            <p>{t("ctLeaveAsk", { n: entryNow.toLocaleString() })}</p>
             <div className="modal-actions">
               <button type="button" className="danger" onClick={() => { setLeaveAsk(false); forfeit(saved); exit(); }}>{t("ctLeaveYes")}</button>
               <button type="button" onClick={() => setLeaveAsk(false)}>{t("ctLeaveLater")}</button>
@@ -379,9 +462,9 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
           </div>
         </div>
       )}
-      {state.phase === "handEnd" && !shownTrick && <HandEnd state={state} onNext={() => act(nextHand)} />}
-      {over && !shownTrick && <BatakOver state={state} entry={saved!.entry} prize={saved!.prize} settled={!!saved!.settled} payout={saved!.payout} sound={sound}
-        vibration={settings.vibration !== false} again={start} onMenu={exit} />}
+      {state.phase === "handEnd" && !shownTrick && <HandEnd state={state} until={online ? online.deadline : undefined} onNext={online && !online.nextHand ? undefined : goNextHand} />}
+      {over && !shownTrick && <BatakOver state={state} entry={entryNow} prize={prizeNow} settled={online ? true : !!saved!.settled} payout={online ? online.payout : saved!.payout} sound={sound}
+        vibration={settings.vibration !== false} again={!online || online.again ? () => start() : undefined} onMenu={exit} />}
     </div>
   );
 }
@@ -389,8 +472,9 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
 const newGame = (names: string[]) => newBatak(names, [false, true, true, true], Date.now() % 1_000_000);
 
 /** El dökümü tablosu: ihale, alınan el, bu elin sayısı ve toplam. */
-function ResultTable({ state, last }: { state: BState; last: boolean }) {
+function ResultTable({ state, last }: { state: BatakView; last: boolean }) {
   const r = state.results[state.results.length - 1];
+  if (!r) return null;
   return (
     <table className="pisti-result batak-result">
       <thead><tr><th /><th>{t("batakBidShort")}</th><th>{t("batakTricks")}</th><th>{t("batakThisHand")}</th><th>{t("pistiTotal")}</th></tr></thead>
@@ -410,15 +494,22 @@ function ResultTable({ state, last }: { state: BState; last: boolean }) {
   );
 }
 
-function HandEnd({ state, onNext }: { state: BState; onNext: () => void }) {
-  const [left, setLeft] = useState(HAND_END_SECONDS);
+/** until: çevrimiçi masada sonraki elin dağıtılacağı an (sunucu dağıtır); yoksa cihazda HAND_END_SECONDS sonra. */
+function HandEnd({ state, until, onNext }: { state: BatakView; until?: number | null; onNext?: () => void }) {
+  const [end] = useState(() => Date.now() + HAND_END_SECONDS * 1000);
+  const at = until ?? end;
+  const secs = () => Math.max(0, Math.ceil((at - Date.now()) / 1000));
+  const [left, setLeft] = useState(secs);
   const ref = useRef(onNext);
   ref.current = onNext;
   useEffect(() => {
-    let n = HAND_END_SECONDS;
-    const id = window.setInterval(() => { n -= 1; setLeft(n); if (n <= 0) { window.clearInterval(id); ref.current(); } }, 1000);
+    setLeft(secs());
+    const id = window.setInterval(() => {
+      setLeft(secs());
+      if (secs() <= 0) { window.clearInterval(id); if (until === undefined) ref.current?.(); }
+    }, 500);
     return () => window.clearInterval(id);
-  }, [state.round]);
+  }, [at]); // eslint-disable-line react-hooks/exhaustive-deps
   const r = state.results[state.results.length - 1];
   const made = r.delta[r.bidder] >= 0;
   return (
@@ -427,22 +518,23 @@ function HandEnd({ state, onNext }: { state: BState; onNext: () => void }) {
         <h3>{t("batakHandEnd", { n: state.round })}</h3>
         <p>{made ? `✅ ${t("batakMade", { name: state.players[r.bidder].name })}` : `💥 ${t("batakSank", { name: state.players[r.bidder].name })}`}</p>
         <ResultTable state={state} last={false} />
-        <div className="modal-actions"><button type="button" className="primary bk-next" onClick={onNext}>{t("batakNextHand")} · {left}</button></div>
+        <div className="modal-actions">{onNext ? <button type="button" className="primary bk-next" onClick={onNext}>{t("batakNextHand")} · {left}</button> : <p className="muted bk-next-wait">{t("batakNextHand")} · {left}</p>}</div>
       </div>
     </div>
   );
 }
 
-function BatakOver({ state, entry, prize, settled, payout, sound, vibration, again, onMenu }: { state: BState; entry: number; prize: number; settled: boolean; payout?: number; sound: boolean; vibration: boolean; again: () => void; onMenu: () => void }) {
+function BatakOver({ state, entry, prize, settled, payout, sound, vibration, again, onMenu }: { state: BatakView; entry: number; prize: number; settled: boolean; payout?: number; sound: boolean; vibration: boolean; again?: () => void; onMenu: () => void }) {
   const w = state.winner ?? null;
-  const [left, setLeft] = useState<number>(AUTO_NEXT_SECONDS);
+  const [left, setLeft] = useState<number>(again ? AUTO_NEXT_SECONDS : 0);
   const ref = useRef(again);
   ref.current = again;
   useEffect(() => {
+    if (!ref.current) return;
     let n = AUTO_NEXT_SECONDS;
-    const id = window.setInterval(() => { n -= 1; setLeft(n); if (n <= 0) { window.clearInterval(id); ref.current(); } }, 1000);
+    const id = window.setInterval(() => { n -= 1; setLeft(n); if (n <= 0) { window.clearInterval(id); ref.current?.(); } }, 1000);
     return () => window.clearInterval(id);
-  }, [state.seed]);
+  }, []);
   return (
     <div className="modal-bg">
       <div className="modal ct-over pisti-over batak-over" role="dialog">
@@ -453,7 +545,7 @@ function BatakOver({ state, entry, prize, settled, payout, sound, vibration, aga
         </div>
         <ResultTable state={state} last />
         <div className="modal-actions">
-          <button type="button" className="primary ct-again" onClick={again}>{t("ctAgain")}{left > 0 ? ` · ${left}` : ""}</button>
+          {again && <button type="button" className="primary ct-again" onClick={again}>{t("ctAgain")}{left > 0 ? ` · ${left}` : ""}</button>}
           <button type="button" className="ct-menu" onClick={onMenu}>{t("ctMenu")}</button>
         </div>
         {left > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: left })}</p>}

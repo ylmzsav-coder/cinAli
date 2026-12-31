@@ -1,6 +1,6 @@
 /**
  * Çevrimiçi masalardaki oyunlar: masa yönetimi (oturma, başlatma, süre, ödeme) ortak,
- * kurallar oyuna özgü. Her oyun bu arayüzle bağlanır: Word Okey, Uzay, Çiftetelli.
+ * kurallar oyuna özgü. Her oyun bu arayüzle bağlanır: Word Okey, Uzay, Çiftetelli, Pişti, Batak.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -18,6 +18,8 @@ import { MatchError, type CState } from "../../src/match/engine";
 import { fail } from "./common";
 import { autoStep as pistiAuto, botStep as pistiBot, newPisti, playCard, type PState } from "../../src/pisti/engine";
 import { pistiView } from "../../src/pisti/view";
+import { botStep as batakBot, chooseTrump, newBatak, nextHand as batakNextHand, placeBid, playCard as batakPlay, type BState, type Suit } from "../../src/batak/engine";
+import { batakView } from "../../src/batak/view";
 import { duelAutoMove, duelBotStep, duelDiscard, duelDraw, duelEndTurn, duelExtend, duelOpen, duelPass, duelTake, newDuel } from "../../src/game/duel";
 
 // ---- Sözlükler (sıcak örnekte bir kez yüklenir) -------------------------
@@ -282,7 +284,46 @@ const pisti: OnlineGame = {
   rated: true,
 };
 
-const GAMES: Record<string, OnlineGame> = { okey, w101, uzay: matchGame("uzay"), cifte: matchGame("cifte"), pisti };
+// ---- Batak (4 kişilik, ihaleli; 4 el) --------------------------------------
+const batakTurn = (s: BState) => s.phase === "bid" || s.phase === "trump" || s.phase === "play";
+const batak: OnlineGame = {
+  create: (seats, _cfg, seed) => newBatak(seats.map((s) => s.name), seats.map((s) => s.bot), seed),
+  runBots(s: BState) {
+    for (let guard = 0; batakTurn(s) && s.players[s.current].bot && guard < 400; guard++) s = batakBot(s);
+    return s;
+  },
+  act(s: BState, raw) {
+    const a = raw as { type?: string; n?: number; suit?: Suit; cardId?: number };
+    try {
+      const next = a?.type === "bid" ? placeBid(s, Number(a.n)) : a?.type === "trump" ? chooseTrump(s, a.suit as Suit)
+        : a?.type === "play" ? batakPlay(s, Number(a.cardId)) : fail("badRequest", {}, "invalid-argument");
+      return { next, manual: true };
+    } catch (e) {
+      if (e instanceof MatchError) fail(`ct_${e.message}`);
+      throw e;
+    }
+  },
+  timeout(s: BState) {
+    if (s.phase === "over") return null;
+    // El arası bitti: sonraki el dağıtılır; oyun sırasında süre dolunca bilgisayar yerine oynar
+    return s.phase === "handEnd" ? { next: batakNextHand(s), auto: false } : { next: batakBot(s), auto: true };
+  },
+  awaiting: batakTurn,
+  current: (s: BState) => s.current,
+  over: (s: BState) => s.phase === "over",
+  noWinner: (s: BState) => s.phase === "over" && (s.winner === null || s.winner === undefined),
+  outcome: (s: BState, seat) => (s.phase !== "over" || s.winner === null || s.winner === undefined ? null : s.winner === seat ? "won" : "lost"),
+  payout: (cfg, s: BState, seat) => (s.phase === "over" && s.winner === seat ? winnerPrize(cfg) : 0),
+  deadline: (s: BState, now, cfg) => (s.phase === "over" ? null : s.phase === "handEnd" ? now + HAND_BREAK_MS : now + turnSecondsFor(cfg) * 1000),
+  view: (s: BState) => batakView(s),
+  rack: (s: BState, i) => s.players[i].hand,
+  setBot: (s: BState, i) => { s.players[i].bot = true; },
+  nextHand: (s: BState) => (s.phase === "handEnd" ? batakNextHand(s) : null),
+  winFor: (s: BState, seat) => ({ ...s, phase: "over", winner: seat }),
+  rated: true,
+};
+
+const GAMES: Record<string, OnlineGame> = { okey, w101, uzay: matchGame("uzay"), cifte: matchGame("cifte"), pisti, batak };
 /** Masanın oyunu. */
 export function gameFor(cfg: TableConfig): OnlineGame {
   return GAMES[gameOf(cfg)] ?? fail("badRequest", {}, "invalid-argument");

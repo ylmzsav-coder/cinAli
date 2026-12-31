@@ -30,8 +30,8 @@ export interface TableConfig {
   game?: GameKind;
 }
 
-/** Çevrimiçi oynanan oyunlar: Word Okey, Uzay, Çiftetelli, Word 101. */
-export type GameKind = "okey" | "uzay" | "cifte" | "w101" | "pisti";
+/** Çevrimiçi oynanan oyunlar: Word Okey, Uzay, Çiftetelli, Word 101, Pişti, Batak. */
+export type GameKind = "okey" | "uzay" | "cifte" | "w101" | "pisti" | "batak";
 export const gameOf = (t: TableConfig | undefined): GameKind => t?.game ?? "okey";
 
 /** Sosyete (profesyonel masa) giriş şartı: başarı oranı en az yüzde 76. */
@@ -228,7 +228,7 @@ export function privateOf(t: TableConfig): TableConfig {
  * Arkadaş da masanın başarı oranı şartını karşılamalıdır.
  */
 export function friendsAllowed(t: TableConfig | undefined): boolean {
-  return !!t && ((!!t.game && t.players === 2) || [...SOSYETE_PRIVATE_TABLES, ...ROOM_PRIVATE_TABLES].some((x) => x.id === t.id));
+  return !!t && ((!!t.game && (t.players === 2 || t.game === "batak")) || [...SOSYETE_PRIVATE_TABLES, ...ROOM_PRIVATE_TABLES].some((x) => x.id === t.id));
 }
 
 /** Özel masa (davet kodlu) kurulabilen türler: yalnızca arkadaşla oynanabilen masalar. */
@@ -243,8 +243,8 @@ export function turnSecondsFor(t: TableConfig): number {
 }
 
 /** Sohbetli masa ya da Çarli: kimse bitiremezse boşta kalan oyuncunun girişi yanar. */
-// Çiftetelli ve Uzay sohbetli ama ödeme kuralı değişmez (boşta kalanın girişi yanmaz)
-export const isChatType = (type: string | undefined) => { const tb = tableById(type); return !!((tb?.chat && tb.game !== "cifte" && tb.game !== "uzay" && tb.game !== "pisti") || tb?.idleBurn); };
+// Çiftetelli, Uzay, Pişti ve Batak sohbetli ama ödeme kuralı değişmez (boşta kalanın girişi yanmaz)
+export const isChatType = (type: string | undefined) => { const tb = tableById(type); return !!((tb?.chat && tb.game !== "cifte" && tb.game !== "uzay" && tb.game !== "pisti" && tb.game !== "batak") || tb?.idleBurn); };
 /** Serbest yazılı sohbet olan masa: Sosyete, Fifty Cent, Çarli (özel odaları dahil), Word 101 Masa 1-2, Çiftetelli ve Uzay. Çayhane'de yok. */
 export const isTextChatType = (type: string | undefined) => !!tableById(type)?.chat || !!type?.startsWith("w101_");
 /**
@@ -258,14 +258,14 @@ export const isVoiceType = (type: string | undefined) => { const tb = privateTab
  * Uzay ve Çiftetelli masaları: oyunun masası (uzay100/250/500 … ve cifte100/250/500 …, ikisi de 2 kişilik, ödül giriş × 2) ve
  * arkadaşla oynanan 2 kişilik özel oda (uzayozel100 …, ödül giriş × 2). Başarı oranı şartı yok.
  */
-export const MATCH_SEATS = { uzay: 2, cifte: 2, pisti: 2 } as const;
-/** Çipli 2 kişilik masa oyunları (Uzay, Çiftetelli, Pişti). */
+export const MATCH_SEATS = { uzay: 2, cifte: 2, pisti: 2, batak: 4 } as const;
+/** Çipli masa oyunları (Uzay, Çiftetelli, Pişti 2 kişilik; Batak 4 kişilik, arkadaş odası da 4 kişilik ve ödül giriş × 4). */
 export type MatchKind = keyof typeof MATCH_SEATS;
-export const isMatchKind = (g: string | undefined): g is MatchKind => g === "uzay" || g === "cifte" || g === "pisti";
-export const MATCH_TABLES: TableConfig[] = (["uzay", "cifte", "pisti"] as const).flatMap((g) =>
+export const isMatchKind = (g: string | undefined): g is MatchKind => g === "uzay" || g === "cifte" || g === "pisti" || g === "batak";
+export const MATCH_TABLES: TableConfig[] = (["uzay", "cifte", "pisti", "batak"] as const).flatMap((g) =>
   matchStakes(g).flatMap((x): TableConfig[] => [
     { id: `${g}${x.entry}`, name: `${g} ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: MATCH_SEATS[g] === 2 ? x.entry * 2 : x.prize, players: MATCH_SEATS[g], game: g, turnSeconds: MATCH_TURN_SECONDS, chat: true },
-    { id: `${g}ozel${x.entry}`, name: `${g} özel ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.entry * 2, players: 2, game: g, turnSeconds: MATCH_TURN_SECONDS, chat: true },
+    { id: `${g}ozel${x.entry}`, name: `${g} özel ${x.entry}`, entry: x.entry, hands: 1, level: "orta", prize: x.entry * MATCH_SEATS[g], players: MATCH_SEATS[g], game: g, turnSeconds: MATCH_TURN_SECONDS, chat: true },
   ]),
 );
 /** Uzay / Çiftetelli masası: giriş ve tür (friend: arkadaşla oynanan özel oda) göre. */
@@ -376,9 +376,9 @@ export function friendTableForRate(rate: number): TableConfig {
 export const GAME_REQUEST_GAMES = ["okey", "uzay", "cifte", "pisti", "tavla", "batak", "numokey", "okey101"] as const;
 export type GameRequestGame = (typeof GAME_REQUEST_GAMES)[number];
 /** Çevrimiçi masası olan oyunlar (diğerleri bilgisayara karşı oynanır; istek "yakında"). */
-export const ONLINE_GAMES: readonly GameRequestGame[] = ["okey", "uzay", "cifte", "pisti"];
+export const ONLINE_GAMES: readonly GameRequestGame[] = ["okey", "uzay", "cifte", "pisti", "batak"];
 /**
- * Son eklenen oyunlar (Tavla, Batak, Okey, 101 Okey; kullanıcının isteği Aralık 2026): istek listesinde seçilir,
+ * Son eklenen oyunlar (Tavla, Okey, 101 Okey; kullanıcının isteği Aralık 2026): istek listesinde seçilir,
  * seçince o oyunun "Arkadaşla oyna" bekleme masası açılır (çevrimiçi masaları gelene kadar arkadaş gelmezse bilgisayar oturur).
  */
-export const LOCAL_REQUEST_GAMES: readonly GameRequestGame[] = ["tavla", "batak", "numokey", "okey101"];
+export const LOCAL_REQUEST_GAMES: readonly GameRequestGame[] = ["tavla", "numokey", "okey101"];
