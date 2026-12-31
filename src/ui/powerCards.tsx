@@ -54,7 +54,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "isik-12lisi", title: "IŞIK 19'U › hepsinin kök değeri 7", img: "power/isik-12lisi-14.jpg", date: "2026-12-30" },
   { id: "uzay-6lisi", title: "UZAY 19'U › hepsinin kök değeri 7", img: "power/uzay-6lisi-17.jpg", date: "2026-12-28" },
   { id: "av-su", title: "AV = SU › suyun yolculuğu", img: "power/av-su-18.jpg", date: "2026-12-29" },
-  { id: "arkadas", title: "ARKADAŞ › ARKA, DAŞ, TAŞ", img: "power/arkadas-6.jpg", date: "2026-12-29" },
+  { id: "arkadas", title: "ARKADAŞ › ARKA, DAŞ, TAŞ", img: "power/arkadas-7.jpg", date: "2026-12-29" },
   { id: "yaratma", title: "YARATMA › TAM, ARA, ATMA", img: "power/yaratma-4.jpg", date: "2026-12-29" },
   { id: "bilim", title: "BİLİM › BİL, İLİM, MİL", img: "power/bilim-4.jpg", date: "2026-12-29" },
   { id: "ucak", title: "UÇAK › UÇ › AK", img: "power/ucak-5.jpg", date: "2026-12-25" },
