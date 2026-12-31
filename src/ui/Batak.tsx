@@ -1,6 +1,7 @@
 /**
  * Batak ekranı (ihaleli, 4 kişi): masa seçimi (tek masa), oyun masası, el sonu ve oyun sonu pencereleri.
- * Şimdilik cihazda üç bilgisayara karşı oynanır. Kâğıda dokununca kalkar, bir daha dokununca atılır;
+ * Şimdilik cihazda üç bilgisayara karşı oynanır. Kâğıt Pişti'deki gibi parmakla ortaya sürüklenip bırakılarak
+ * ya da dokununca kalkar, bir daha dokununca atılarak oynanır;
  * kurala uymayan kâğıtlar soluk görünür. Oyun bitmeden masadan çıkılırsa yenilgi sayılır.
  * Kâğıt yüzleri Pişti'deki kamu malı (CC0) klasik destedir (public/cards).
  */
@@ -179,8 +180,49 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
   const onCardTap = (c: Card) => {
     if (!myTurn || !state || state.phase !== "play" || shownTrick) return;
     if (!legalIds.has(c.id)) { setMsg(t("batakErr_batakRule")); return; }
+    if (suppress.current) return;
     if (selected === c.id) { setSelected(null); act((s) => playCard(s, c.id)); }
     else setSelected(c.id);
+  };
+
+  // Sürükleme (Pişti'deki gibi): kâğıt parmağı izler; masanın ortasına yaklaşınca bırakıldığı an atılır
+  const [drag, setDrag] = useState<{ id: number; x: number; y: number; sx: number; sy: number; w: number; h: number; ok: boolean } | null>(null);
+  const dragRef = useRef(drag);
+  dragRef.current = drag;
+  const suppress = useRef(false);
+  const tableRef = useRef<HTMLDivElement>(null);
+  const reach = (x: number, y: number, sy: number, h: number) => {
+    const r = tableRef.current?.getBoundingClientRect();
+    const inMid = !!r && x > r.left + r.width * 0.2 && x < r.right - r.width * 0.2 && y > r.top + r.height * 0.15 && y < r.bottom + 10;
+    return inMid || sy - y > h * 0.9;
+  };
+  const startDrag = (e: React.PointerEvent, c: Card) => {
+    if (!myTurn || !state || state.phase !== "play" || shownTrick || (e.pointerType === "mouse" && e.button !== 0)) return;
+    if (!legalIds.has(c.id)) return;
+    const r = (e.currentTarget as HTMLElement).getBoundingClientRect();
+    const d0 = { id: c.id, x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY, w: r.width, h: r.height, ok: false };
+    let active = false;
+    const move = (ev: PointerEvent) => {
+      if (!active && Math.hypot(ev.clientX - d0.sx, ev.clientY - d0.sy) < 8) return;
+      active = true;
+      setDrag({ ...d0, x: ev.clientX, y: ev.clientY, ok: reach(ev.clientX, ev.clientY, d0.sy, d0.h) });
+    };
+    const end = (ok: boolean) => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", cancel);
+      const d = dragRef.current;
+      setDrag(null);
+      if (!active) return;
+      suppress.current = true;
+      setTimeout(() => (suppress.current = false), 120);
+      if (ok && d?.ok) { setSelected(null); act((s) => playCard(s, d.id)); }
+    };
+    const up = () => end(true);
+    const cancel = () => end(false);
+    window.addEventListener("pointermove", move);
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", cancel);
   };
 
   if (!state && (sitWait || friendWait)) {
@@ -272,7 +314,7 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
         <button type="button" className="ct-leave exit-square" onClick={() => (over ? exit() : setLeaveAsk(true))} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
       </div>
 
-      <div className="bk-table">
+      <div ref={tableRef} className={`bk-table ${drag?.ok ? "drop-over" : ""}`}>
         {[1, 2, 3].map(seat)}
         <div className="bk-trick" aria-live="polite">
           {trickPlays.map((p) => (
@@ -307,8 +349,8 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
         <div className="bk-hand">
           {me.hand.map((c, i) => (
             <PlayingCard key={c.id} card={c} style={dealing ? dealStyle(i, DEAL_STEP) : undefined}
-              className={`hand-card bk-card ${selected === c.id ? "selected" : ""} ${myTurn && state.phase === "play" ? (legalIds.has(c.id) ? "legal" : "illegal") : ""}`}
-              onClick={() => onCardTap(c)} />
+              className={`hand-card bk-card ${selected === c.id ? "selected" : ""} ${myTurn && state.phase === "play" ? (legalIds.has(c.id) ? "legal" : "illegal") : ""} ${drag?.id === c.id ? "dragged" : ""}`}
+              onPointerDown={(e) => startDrag(e, c)} onClick={() => onCardTap(c)} />
           ))}
         </div>
         {secondsLeft !== null && timeFrac !== null && (
@@ -317,6 +359,11 @@ export function Batak({ settings, onBack, onShop, friend = false }: { settings: 
       </div>
 
       {msg && <div className="ct-msg" role="status" onClick={() => setMsg(null)}>{msg}</div>}
+      {drag && (() => { const dc = me.hand.find((c) => c.id === drag.id); return dc && (
+        <div className={`pisti-ghost ${drag.ok ? "ok" : ""}`} style={{ left: drag.x, top: drag.y, width: drag.w, height: drag.h }} aria-hidden>
+          <PlayingCard card={dc} />
+        </div>
+      ); })()}
 
       {leaveAsk && (
         <div className="modal-bg" onClick={() => setLeaveAsk(false)}>

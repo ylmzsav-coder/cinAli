@@ -887,8 +887,21 @@ for (const tb of TABLES) {
         await W(q, 150);
       }
       check("Batak: ihale bitince koz üst çubukta görünür", /Koz/.test(await q.locator(".bk-trump").innerText()));
-      let illegalSeen = false, played = 0;
+      let illegalSeen = false, played = 0, dragged = null;
       for (let k = 0; k < 400 && !(await q.locator(".batak-hand-end").count()); k++) {
+        if (dragged === null && (await q.locator(".bk-card.legal").count())) {
+          // Pişti'deki gibi parmakla sürükleyip masanın ortasına bırakınca kâğıt atılır
+          const n = await q.locator(".bk-hand .pc").count();
+          const b0 = await q.locator(".bk-card.legal").first().boundingBox();
+          const tb = await q.locator(".bk-table").boundingBox();
+          const sx = b0.x + b0.width / 2, sy = b0.y + b0.height / 2, ex = tb.x + tb.width / 2, ey = tb.y + tb.height / 2;
+          await q.mouse.move(sx, sy); await q.mouse.down();
+          for (let s = 1; s <= 8; s++) await q.mouse.move(sx + ((ex - sx) * s) / 8, sy + ((ey - sy) * s) / 8);
+          const ghost = (await q.locator(".pisti-ghost.ok").count()) === 1;
+          await q.mouse.up(); await W(q, 150);
+          dragged = ghost && (await q.locator(".bk-hand .pc").count()) === n - 1 && (await q.locator(".pisti-ghost").count()) === 0;
+          played++; continue;
+        }
         const ill = q.locator(".bk-card.illegal");
         if (!illegalSeen && (await ill.count()) && (await q.locator(".bk-card.legal").count())) {
           const n = await q.locator(".bk-hand .pc").count();
@@ -900,6 +913,7 @@ for (const tb of TABLES) {
         if (await legal.count()) { await legal.first().tap(); await legal.first().tap().catch(() => {}); played++; }
         await W(q, 120);
       }
+      check("Batak: kâğıt parmakla masanın ortasına sürüklenip bırakılınca atılır (Pişti gibi)", dragged === true);
       check("Batak: kurala uymayan kâğıt soluk, dokununca atılmaz ve uyarı çıkar", illegalSeen);
       const tbl = await q.locator(".batak-hand-end .batak-result tbody tr").evaluateAll((rs) => rs.map((r) => [...r.cells].map((c) => c.textContent.trim())));
       const sumTricks = tbl.reduce((a, r) => a + Number(r[2]), 0);

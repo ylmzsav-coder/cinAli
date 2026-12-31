@@ -4854,7 +4854,8 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .bk-hand-row > .bk-seat { align-self: center; flex: none; flex-direction: column; text-align: center; }
 .bk-hand { display: flex; justify-content: center; min-width: 0; }
 .bk-hand .pc + .pc { margin-left: calc(var(--cw) * -0.38); }
-.bk-hand .hand-card { cursor: pointer; touch-action: manipulation; }
+.bk-hand .hand-card { cursor: grab; touch-action: none; }
+.bk-table.drop-over .bk-trick::before { content: ""; position: absolute; left: -70px; top: -80px; width: 140px; height: 160px; border-radius: 14px; border: 2px dashed #ffd54f; background: rgba(255, 213, 79, 0.15); }
 .bk-hand .hand-card.illegal { filter: brightness(0.6) saturate(0.6); }
 .bk-hand .hand-card.legal { transform: translateY(-6px); }
 .bk-hand .hand-card.selected { transform: translateY(-22px); z-index: 2; }
