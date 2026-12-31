@@ -19,7 +19,6 @@ const POWER_CACHE = "wordokey.powerCards";
 const POWER_FALLBACK: PowerCard[] = [
   { id: "o-fm", title: "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö", img: "power/o-fm-9.jpg", date: "2026-12-30" },
   { id: "luks-3lusu", title: "LÜKS 3'LÜSÜ › hepsi 21, kök değeri 3", img: "power/luks-3lusu-1.jpg", date: "2026-12-31" },
-  { id: "araba-kok1", title: "SKODA 10'U › hepsinin kök değeri 1", img: "power/araba-kok1-3.jpg", date: "2026-12-31" },
   { id: "kirtasiye-kok9", title: "DEFTER 4'Ü › hepsinin kök değeri 9", img: "power/kirtasiye-kok9-1.jpg", date: "2026-12-31" },
   { id: "kirtasiye-kok8", title: "PERGEL 5'İ › hepsinin kök değeri 8", img: "power/kirtasiye-kok8-1.jpg", date: "2026-12-31" },
   { id: "kirtasiye-kok7", title: "KALEM 9'U › hepsinin kök değeri 7", img: "power/kirtasiye-kok7-1.jpg", date: "2026-12-31" },
@@ -85,6 +84,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "soguk-kok5", title: "BUZUL 13'Ü › hepsinin kök değeri 5", img: "power/soguk-kok5-1.jpg", date: "2026-12-31" },
   { id: "soguk-kok4", title: "SERİN 13'Ü › hepsinin kök değeri 4", img: "power/soguk-kok4-2.jpg", date: "2026-12-31" },
   { id: "soguk-kok3", title: "AYAZ 13'Ü › hepsinin kök değeri 3", img: "power/soguk-kok3-1.jpg", date: "2026-12-31" },
+  { id: "araba-kok1", title: "SKODA 10'U › hepsinin kök değeri 1", img: "power/araba-kok1-3.jpg", date: "2026-12-31" },
   { id: "soguk-kok2", title: "SOĞUK 7'Sİ › hepsinin kök değeri 2", img: "power/soguk-kok2-2.jpg", date: "2026-12-31" },
   { id: "soguk-kok1", title: "SOĞUKLUK 7'Sİ › hepsinin kök değeri 1", img: "power/soguk-kok1-2.jpg", date: "2026-12-31" },
   { id: "buhar-5lisi", title: "BUHAR 5'LİSİ › hepsinin kök değeri 6", img: "power/buhar-5lisi-2.jpg", date: "2026-12-31" },
