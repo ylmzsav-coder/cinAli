@@ -333,7 +333,6 @@ const fr: Messages = {
   wordNumBioSoon: "Bientôt disponible.",
   wordNumMail: "E-mail",
   wordPowerTitle: "Le pouvoir des mots",
-  wordPowerNote: "Même racine, mots liés : chaque mot reçoit une racine de 1 à 9 en additionnant les traits de stylo de ses lettres ; ici, les mots d'un même thème et de même racine sont réunis.",
   wordPowerSoon: "Des cartes seront bientôt partagées ici.",
   wordPowerBtn: "Le pouvoir des mots",
   wordNumSpaceNote: "Remarque : du temps au trou noir, de l’astronaute à l’étoile du berger : les 19 mots de l’espace ont tous la valeur racine 7 !",

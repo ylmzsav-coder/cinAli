@@ -333,7 +333,6 @@ const pt: Messages = {
   wordNumBioSoon: "Em breve.",
   wordNumMail: "E-mail",
   wordPowerTitle: "O poder das palavras",
-  wordPowerNote: "Mesma raiz, palavras relacionadas: cada palavra cai numa raiz de 1 a 9 somando os traços de caneta das suas letras; aqui ficam juntas as palavras do mesmo tema com a mesma raiz.",
   wordPowerSoon: "Em breve, cartões serão compartilhados aqui.",
   wordPowerBtn: "O poder das palavras",
   wordNumSpaceNote: "Nota: do tempo ao buraco negro, do astronauta à estrela-d’alva: as 19 palavras do espaço têm valor raiz 7!",

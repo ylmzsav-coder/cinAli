@@ -661,9 +661,7 @@ function WordPower({ onBack }: { onBack: () => void }) {
       <div className="wordnum-hero-row">
         {/* Geri yerine başlığın sol köşesinde ✕ (profil penceresindeki gibi; kullanıcının isteği, 25.12.2026) */}
         <button type="button" className="wordnum-x" onClick={onBack} aria-label={t("close")} title={t("close")}>✕</button>
-        <h1 className="wordnum-title feed-hero wordnum-hero wordpower-hero"><span className="feed-hero-brand">{t("wordPowerTitle").toLocaleUpperCase(uiLang())}</span>
-          {/* Dip not başlık düğmesinin içinde, sayfa kayarken hep görünür (kullanıcının isteği, 31.12.2026) */}
-          <span className="wordpower-note">{t("wordPowerNote")}</span></h1>
+        <h1 className="wordnum-title feed-hero wordnum-hero"><span className="feed-hero-brand">{t("wordPowerTitle").toLocaleUpperCase(uiLang())}</span></h1>
       </div>
       {cards.length === 0 ? (
         <section className="ev-card wordpower-empty"><p>🗂️ {t("wordPowerSoon")}</p></section>

@@ -334,7 +334,6 @@ const tr = {
   wordNumBioSoon: "Yakında eklenecek.",
   wordNumMail: "E-posta",
   wordPowerTitle: "Kelimelerin Gücü",
-  wordPowerNote: "Aynı kök, ilişkili kelimeler: her kelime, harflerinin kalem hareketleri toplanarak 1'den 9'a bir köke düşer; burada aynı konudan aynı köke düşen kelimeler bir arada.",
   wordPowerSoon: "Kartlar yakında burada paylaşılacak.",
   wordPowerBtn: "Kelimelerin Gücü",
   wordNumSpaceNote: "Dip not: Zamandan kara deliğe, astronottan çoban yıldızına: uzayın dilindeki 19 kelimenin kök değeri 7!",
