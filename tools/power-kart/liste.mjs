@@ -3,6 +3,7 @@
  *   node tools/power-kart/liste.mjs kart.json cikti.jpg
  * kart.json: { baslik: ["KALEM", "8'İ"], alt: "Kırtasiyeden sekiz ürün", sol: "✏️", sag: "📚", ornek: "KALEM", kelimeler: [["KALEM","✏️"], …] }
  * İsteğe bağlı: hepsi ("ikisinin de"; yoksa "hepsinin"), dip: ["satır", …] (alttaki beyaz not; <b> kırmızı),
+ *   ek: "css" (renk temasını tamamen değiştirmek için eklenen CSS, örn. sarı zemin / kırmızı yazı),
  *   renk: { ust, orta, dis, cizgi, sayi, ad } (üst ışık, orta, kenar, satır çizgisi, hesap, başlık rengi); satır numarası her zaman yeşil zemin, beyaz rakam.
  */
 import { readFileSync } from "node:fs";
@@ -44,7 +45,7 @@ h1{left:0;width:1080px;text-align:center;top:124px;font-size:88px;font-weight:90
 .q{color:${R.sayi};white-space:nowrap;margin-left:auto;margin-right:9px;font-size:${t * 0.58}px;text-shadow:0 2px 2px #0006}
 .k{width:${t * 0.9}px;height:${t * 0.9}px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ff6b60,#d32f2f 65%);font-size:${t * (KOK > 9 ? 0.48 : 0.55)}px;line-height:${t * 0.9}px;text-align:center;box-shadow:0 2px 6px #0006}
 .dip{left:0;width:1080px;text-align:center;top:1309px;font-size:21px;font-weight:700;color:#dfe3ee}
-.not{left:69px;width:942px;height:${dipH}px;top:${dipY}px;border-radius:18px;background:#fffdf6;box-shadow:0 5px 0 #c9b98b;color:#1b1b1b;font-size:24px;line-height:32px;text-align:center;padding-top:12px}.not b{color:#c62828}</style>
+.not{left:69px;width:942px;height:${dipH}px;top:${dipY}px;border-radius:18px;background:#fffdf6;box-shadow:0 5px 0 #c9b98b;color:#1b1b1b;font-size:24px;line-height:32px;text-align:center;padding-top:12px}.not b{color:#c62828}${k.ek ?? ""}</style>
 <div class="a fon"></div><svg class="a" style="left:0;top:0" width="1080" height="1350">${yildiz}</svg>
 <div class="a logo"><b>√</b><span>KELİMELERİN GÜCÜ</span></div><div class="a em" style="left:32px">${k.sol}</div><div class="a em" style="left:937px">${k.sag}</div>
 <h1 class="a">${k.baslik[0]} <b>${k.baslik[1]}</b></h1><div class="a sub">${k.alt}, ${k.hepsi ?? "hepsinin"} kök değeri <b>${KOK}</b></div>
