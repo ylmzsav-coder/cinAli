@@ -6,6 +6,9 @@
  *   kutu: 200 ("Nasıl hesaplanır?" kutusunun yüksekliği; küçülünce satırlar büyür), t: 64 (taş boyu; taşarsa uyarı verir),
  *   vurgu: "TELE" (kelimelerin baştaki ortak kısmı kırmızı taşla),
  *   ek: "css" (renk temasını tamamen değiştirmek için eklenen CSS, örn. sarı zemin / kırmızı yazı),
+ *   sutun: 2 (satırlar iki sütunda; 19 kelimelik kartlar için),
+ *   karisik: true (kelimelerin kök değeri farklı olabilir; her satır kendi kökünü gösterir, alt yazıya "hepsinin kök değeri" eklenmez),
+ *   vurguSon: "ILMAZ" (kelimelerin sondaki ortak kısmı kırmızı taşla),
  *   renk: { ust, orta, dis, cizgi, sayi, ad } (üst ışık, orta, kenar, satır çizgisi, hesap, başlık rengi); satır numarası her zaman yeşil zemin, beyaz rakam.
  */
 import { readFileSync } from "node:fs";
@@ -17,10 +20,10 @@ const [, , girdi, cikti] = process.argv;
 const k = JSON.parse(readFileSync(girdi, "utf8"));
 const say = (w) => [...w].reduce((s, c) => s + (c === " " ? 0 : SAYI[c]), 0), kok = (n) => { while (n > 10) n = [...String(n)].reduce((a, b) => a + +b, 0); return n; };
 const KOK = kok(say(k.kelimeler[0][0]));
-for (const [w] of k.kelimeler) if (kok(say(w)) !== KOK) throw new Error(`${w}: kök değeri ${kok(say(w))}, ${KOK} değil`);
-const n = k.kelimeler.length, dip = k.dip ?? [], dipH = dip.length ? dip.length * 32 + 24 : 0, dipB = dipH ? dipH + 18 : 0;
+for (const [w] of k.kelimeler) if (!k.karisik && kok(say(w)) !== KOK) throw new Error(`${w}: kök değeri ${kok(say(w))}, ${KOK} değil`);
+const S2 = k.sutun === 2, n = S2 ? Math.ceil(k.kelimeler.length / 2) : k.kelimeler.length, dip = k.dip ?? [], dipH = dip.length ? dip.length * 32 + 24 : 0, dipB = dipH ? dipH + 18 : 0;
 const adim = Math.min(k.kutu ? Math.min(170, (1294 - 286 - k.kutu - 40 - dipB) / n) : Math.min(127, (1008 - 27 - (n > 12 ? 156 : 219) - dipB) / n), k.t ? k.t * 1.75 + 12 : 999), h = adim - (n < 8 ? 12 : n > 12 ? 4 : 6);
-const uzun = Math.max(...k.kelimeler.map(([w]) => [...w].length)), t = k.t ?? Math.min(n < 8 ? 58 : 46, h * (n > 12 ? 0.68 : 0.6), 870 / (1.03 * uzun + 8));
+const uzun = Math.max(...k.kelimeler.map(([w]) => [...w].length)), t = k.t ?? Math.min(n < 8 ? 58 : 46, h * (n > 12 ? 0.68 : 0.6), (S2 ? 400 : 870) / (1.03 * uzun + 8));
 const son = 286 + n * adim, kutuH = k.kutu ?? Math.min(330, 1294 - son - 20 - dipB), pay = (1294 - son - kutuH - dipB) / (dipH ? 3 : 2);
 const kutuY = n < 6 ? son + pay : 1294 - dipB - kutuH, dipY = n < 6 ? kutuY + kutuH + 18 + pay : 1294 - dipH;
 const R = { ust: "#a9849b", orta: "#7a5cb4", dis: "#2a1a5a", cizgi: "#cfc6ec", no: "#d9ccf5", sayi: "#fff", ad: "#fffbe6", ...k.renk };
@@ -30,8 +33,9 @@ const yildiz = Array.from({ length: 70 }, () => `<circle cx="${r() * 1080}" cy="
 const sonuc = (w) => { const n = say(w); if (n <= 10) return [...w].filter((c) => c !== " ").map((c) => SAYI[c]).join(" + ") + " ="; return indirge(n).replace(/<\/?b>/g, "").replace(/\+/g, " + ").replace(/\d+$/, "").trim(); };
 /** vurgu: kelimenin baştaki ortak kısmı kırmızı taş, beyaz harf (örn. "TELE"; TELGRAF'ta TEL). */
 const ortak = (w) => { let j = 0; const v = k.vurgu ?? ""; while (j < v.length && w[j] === v[j]) j++; return j; };
-const satir = ([w, e], i) => `<div class="r" style="top:${286 + i * adim}px"><i class="n">${i + 1}</i><i class="e">${e}</i>${[...w].map((c, j) => c === " " ? `<i style="width:14px"></i>` : `<i class="t${j < ortak(w) ? " v" : ""}">${c}<b>${SAYI[c]}</b></i>`).join("")}
-  <span class="q">= ${sonuc(w)}</span><i class="k">${KOK}</i></div>`;
+const sonEk = (w, j) => !!k.vurguSon && w.endsWith(k.vurguSon) && j >= [...w].length - [...k.vurguSon].length;
+const satir = ([w, e], i) => `<div class="r" style="top:${286 + (i % n) * adim}px${S2 ? `;width:${464}px;left:${70 + Math.floor(i / n) * 476}px;padding:0 8px` : ""}"><i class="n">${i + 1}</i><i class="e">${e}</i>${[...w].map((c, j) => c === " " ? `<i style="width:14px"></i>` : `<i class="t${j < ortak(w) || sonEk(w, j) ? " v" : ""}">${c}<b>${SAYI[c]}</b></i>`).join("")}
+  <span class="q">= ${sonuc(w)}</span><i class="k"${kok(say(w)) > 9 ? ` style="font-size:${t * 0.48}px"` : ""}>${kok(say(w))}</i></div>`;
 const govde = `<style>.a,.r{position:absolute}.r i,.k,.n{font-style:normal}
 .fon{inset:0;background:radial-gradient(ellipse 620px 330px at 50% 0,${R.ust} 0,${R.ust}00 100%),radial-gradient(ellipse 760px 900px at 50% 28%,${R.orta} 0,${R.dis} 100%)}
 .fon::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#0007)}
@@ -52,7 +56,7 @@ h1{left:0;width:1080px;text-align:center;top:124px;font-size:88px;font-weight:90
 .not{left:69px;width:942px;height:${dipH}px;top:${dipY}px;border-radius:18px;background:#fffdf6;box-shadow:0 5px 0 #c9b98b;color:#1b1b1b;font-size:24px;line-height:32px;text-align:center;padding-top:12px}.not b{color:#c62828}.t.v{background:linear-gradient(#ef5350,#c62828);color:#fff;box-shadow:0 4px 0 #8e1b1b}${k.ek ?? ""}</style>
 <div class="a fon"></div><svg class="a" style="left:0;top:0" width="1080" height="1350">${yildiz}</svg>
 <div class="a logo"><b>√</b><span>KELİMELERİN GÜCÜ</span></div><div class="a em" style="left:32px">${k.sol}</div><div class="a em" style="left:937px">${k.sag}</div>
-<h1 class="a">${k.baslik[0]} <b>${k.baslik[1]}</b></h1><div class="a sub">${k.alt}, ${k.hepsi ?? "hepsinin"} kök değeri <b>${KOK}</b></div>
+<h1 class="a">${k.baslik[0]} <b>${k.baslik[1]}</b></h1><div class="a sub">${k.karisik ? k.alt : `${k.alt}, ${k.hepsi ?? "hepsinin"} kök değeri <b>${KOK}</b>`}</div>
 ${k.kelimeler.map(satir).join("")}${dipH ? `<div class="a not">${dip.join("<br>")}</div>` : ""}<div class="a dip">Kelimelerin Gücü sayfası · Word Uzay Okey · Yılmaz Savaş</div>`;
 const kutu = nasil({ w: k.ornek, panel: 1, y0: kutuY, y1: kutuY + kutuH, x0: 70, x1: 1010 }, "");
 const b = await chromium.launch();
