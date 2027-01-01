@@ -1,15 +1,15 @@
 [
   {
-    "id": "o-fm",
-    "title": "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö",
-    "img": "power/o-fm-9.jpg",
-    "date": "2026-12-30"
-  },
-  {
     "id": "uzay-10lusu",
     "title": "UZAY 13'LÜSÜ › hepsi 16, kök değeri 7",
     "img": "power/uzay-10lusu-7.jpg",
     "date": "2026-12-31"
+  },
+  {
+    "id": "o-fm",
+    "title": "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö",
+    "img": "power/o-fm-9.jpg",
+    "date": "2026-12-30"
   },
   {
     "id": "super-enerji",
@@ -69,12 +69,6 @@
     "id": "balik-kok6",
     "title": "KEFAL 6'SI › hepsinin kök değeri 6",
     "img": "power/balik-kok6-4.jpg",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "balik-kok5",
-    "title": "ORKİNOS 2'Sİ › hepsinin kök değeri 5",
-    "img": "power/balik-kok5-3.jpg",
     "date": "2026-12-31"
   },
   {
