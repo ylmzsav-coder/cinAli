@@ -49,7 +49,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "soguk-kok2", title: "SOĞUK 7'si › hepsinin kök değeri 2", img: "power/soguk-kok2-6.jpg", date: "2026-12-31" },
   { id: "soguk-kok1", title: "SOĞUKLUK 7'si › hepsinin kök değeri 10", img: "power/soguk-kok1-8.jpg", date: "2026-12-31" },
   { id: "soguk-kok7", title: "DONMAK 7'si › hepsinin kök değeri 7", img: "power/soguk-kok7-12.jpg", date: "2026-12-31" },
-  { id: "isi-kok6", title: "ISI 19'u › hepsinin kök değeri 6", img: "power/isi-kok6-9.jpg", date: "2026-12-31" },
+  { id: "isi-kok6", title: "ISI 19'u › hepsinin kök değeri 6", img: "power/isi-kok6-10.jpg", date: "2026-12-31" },
   { id: "enerji-kok6", title: "ENERJİ 19'u › hepsinin kök değeri 6", img: "power/enerji-kok6-8.jpg", date: "2026-12-31" },
   { id: "enerji-3lusu", title: "ENERJİ 19'u › hepsinin kök değeri 8", img: "power/enerji-3lusu-22.jpg", date: "2026-12-28" },
   { id: "isik-12lisi", title: "IŞIK 19'u › hepsinin kök değeri 7", img: "power/isik-12lisi-20.jpg", date: "2026-12-30" },
