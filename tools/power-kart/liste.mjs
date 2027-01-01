@@ -3,6 +3,7 @@
  *   node tools/power-kart/liste.mjs kart.json cikti.jpg
  * kart.json: { baslik: ["KALEM", "8'İ"], alt: "Kırtasiyeden sekiz ürün", sol: "✏️", sag: "📚", ornek: "KALEM", kelimeler: [["KALEM","✏️"], …] }
  * İsteğe bağlı: hepsi ("ikisinin de"; yoksa "hepsinin"), dip: ["satır", …] (alttaki beyaz not; <b> kırmızı),
+ *   vurgu: "TELE" (kelimelerin baştaki ortak kısmı kırmızı taşla),
  *   ek: "css" (renk temasını tamamen değiştirmek için eklenen CSS, örn. sarı zemin / kırmızı yazı),
  *   renk: { ust, orta, dis, cizgi, sayi, ad } (üst ışık, orta, kenar, satır çizgisi, hesap, başlık rengi); satır numarası her zaman yeşil zemin, beyaz rakam.
  */
@@ -26,7 +27,9 @@ let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
 const yildiz = Array.from({ length: 70 }, () => `<circle cx="${r() * 1080}" cy="${r() * 1350}" r="${0.6 + r() * 2}" fill="#e8c98a" opacity="${0.25 + r() * 0.5}"/>`).join("");
 /** Satır sonu: "16 › 1 + 6 =" (sonuç kırmızı yuvarlakta); tek adımda bitenlerde "= 10". */
 const sonuc = (n) => { const p = indirge(n).replace(/<\/?b>/g, "").replace(/\+/g, " + "); return n === KOK ? p : p.replace(/\d+$/, "").trim(); };
-const satir = ([w, e], i) => `<div class="r" style="top:${286 + i * adim}px"><i class="n">${i + 1}</i><i class="e">${e}</i>${[...w].map((c) => c === " " ? `<i style="width:14px"></i>` : `<i class="t">${c}<b>${SAYI[c]}</b></i>`).join("")}
+/** vurgu: kelimenin baştaki ortak kısmı kırmızı taş, beyaz harf (örn. "TELE"; TELGRAF'ta TEL). */
+const ortak = (w) => { let j = 0; const v = k.vurgu ?? ""; while (j < v.length && w[j] === v[j]) j++; return j; };
+const satir = ([w, e], i) => `<div class="r" style="top:${286 + i * adim}px"><i class="n">${i + 1}</i><i class="e">${e}</i>${[...w].map((c, j) => c === " " ? `<i style="width:14px"></i>` : `<i class="t${j < ortak(w) ? " v" : ""}">${c}<b>${SAYI[c]}</b></i>`).join("")}
   <span class="q">= ${sonuc(say(w))}</span><i class="k">${KOK}</i></div>`;
 const govde = `<style>.a,.r{position:absolute}.r i,.k,.n{font-style:normal}
 .fon{inset:0;background:radial-gradient(ellipse 620px 330px at 50% 0,${R.ust} 0,${R.ust}00 100%),radial-gradient(ellipse 760px 900px at 50% 28%,${R.orta} 0,${R.dis} 100%)}
@@ -45,7 +48,7 @@ h1{left:0;width:1080px;text-align:center;top:124px;font-size:88px;font-weight:90
 .q{color:${R.sayi};white-space:nowrap;margin-left:auto;margin-right:9px;font-size:${t * 0.58}px;text-shadow:0 2px 2px #0006}
 .k{width:${t * 0.9}px;height:${t * 0.9}px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ff6b60,#d32f2f 65%);font-size:${t * (KOK > 9 ? 0.48 : 0.55)}px;line-height:${t * 0.9}px;text-align:center;box-shadow:0 2px 6px #0006}
 .dip{left:0;width:1080px;text-align:center;top:1309px;font-size:21px;font-weight:700;color:#dfe3ee}
-.not{left:69px;width:942px;height:${dipH}px;top:${dipY}px;border-radius:18px;background:#fffdf6;box-shadow:0 5px 0 #c9b98b;color:#1b1b1b;font-size:24px;line-height:32px;text-align:center;padding-top:12px}.not b{color:#c62828}${k.ek ?? ""}</style>
+.not{left:69px;width:942px;height:${dipH}px;top:${dipY}px;border-radius:18px;background:#fffdf6;box-shadow:0 5px 0 #c9b98b;color:#1b1b1b;font-size:24px;line-height:32px;text-align:center;padding-top:12px}.not b{color:#c62828}.t.v{background:linear-gradient(#ef5350,#c62828);color:#fff;box-shadow:0 4px 0 #8e1b1b}${k.ek ?? ""}</style>
 <div class="a fon"></div><svg class="a" style="left:0;top:0" width="1080" height="1350">${yildiz}</svg>
 <div class="a logo"><b>√</b><span>KELİMELERİN GÜCÜ</span></div><div class="a em" style="left:32px">${k.sol}</div><div class="a em" style="left:937px">${k.sag}</div>
 <h1 class="a">${k.baslik[0]} <b>${k.baslik[1]}</b></h1><div class="a sub">${k.alt}, ${k.hepsi ?? "hepsinin"} kök değeri <b>${KOK}</b></div>
