@@ -71,6 +71,7 @@ Bu dosya her yeni oturumun başında okunur.
 - **Kart harf stili (kullanıcının isteği, 31.12.2026):** Kelimelerin Gücü kartlarında (eski ve yeni) "Nasıl hesaplanır?" bölümü Kök sayfasındaki
   çizimle aynı stildedir: hareketler ayrık ve renkli, numara beyaz yuvarlakta siyah rakam, altında birleşik siyah harf ve kırmızı sayı. Yeni kart
   hazırlarken `tools/power-kart/harfler.mjs` (`harfSvg`) kullanılır; hazır resme uygulamak için `tools/power-kart/nasil.mjs`; listeden kelime çıkınca/eklenince kart `tools/power-kart/liste.mjs` ile baştan çizilir. Resim değişince dosya adındaki sürüm artırılır.
+- **Kart satır numaraları (kullanıcının isteği, 01.01.2027):** Kelimelerin Gücü kartlarında soldaki sıra numarası sütunu UZAY 13'LÜSÜ'ndeki gibi **yeşil zemin üstüne beyaz rakam**dır (ince açık kenarlı yeşil yuvarlak). Bütün kartlar böyle yapıldı; yeni kartlar da bu düzende hazırlanır (`tools/power-kart/liste.mjs` varsayılanı).
 - **Kök sayısı 1'den 10'a kadardır (kullanıcının kararı, 31.12.2026; önce 1–9 idi):** toplamı 10, 19, 28, 37 … olan kelimeler **10**'da kalır, 1'e inmez
   (19 → 1 + 9 = 10). Uygulama (`digitalRoot`, `src/strokes.ts`), kartlar ve kart araçları bu kurala uyar.
 - **Batak (kullanıcının isteği, 31.12.2026):** ana menüde Kelimelerin Kök Değeri şeridi ikiye bölündü: solda Batak (Tavla'nın altında, akçaağaç yüzey; Tavla, Pişti ve Batak düğmelerinin dış kenarı Okey düğmesi gibi çıtalı: Tavla ve Pişti koyu yeşil, Batak siyah; 01.01.2027: önce Tavla kırmızı, Pişti mavi idi),
