@@ -4886,8 +4886,10 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .batak-top > .bk-seat.bk-top .bk-backs { height: 2.1em; }
 
 /* G, P, B, Ü tek alanda: dört renkli harf yan yana (01.01.2027) */
-.stroke-one .stroke-line { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin: 8px 0; }
+.stroke-one .stroke-line { display: flex; justify-content: center; gap: 6px; flex-wrap: nowrap; margin: 8px 0; }
 .stroke-one .stroke-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.stroke-one .stroke-pair .stroke-letter { width: 64px; height: 82px; }
+.stroke-extras .stroke-one .stroke-cell { flex: 1 1 0; min-width: 0; max-width: 92px; }
+.stroke-extras .stroke-one .stroke-pair { padding: 3px; }
+.stroke-extras .stroke-one .stroke-pair .stroke-letter { width: 100%; height: auto; aspect-ratio: 72 / 92; }
 .stroke-one .stroke-notes { margin: 6px 0; padding-left: 18px; font-size: 0.92rem; line-height: 1.4; text-align: left; }
 .stroke-one .stroke-notes li { margin: 3px 0; }
