@@ -144,11 +144,13 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
 
 ## Cin Ali Ders Defteri
 Kullanıcı (Yılmaz Savaş; mesleği müteahhit, öğretmen değil — kendisi düzeltti, 25.12.2026) ile kelime ve harf dersleri yapıyoruz. Derslerin tamamı
-**"Cin Ali Ders Defteri"** adlı PDF'te toplanır; defter kullanıcıda durur, bu depoda yer almaz.
+**"Cin Ali Ders Defteri"** adlı PDF'te toplanır. Defter bu (herkese açık) depoda yer almaz; kullanıcının gizli
+deposunda durur: `ylmzsav-coder/cin-ali-defter` (01.01.2027'den beri; talimatlar oradaki CLAUDE.md'de).
 
-- Kullanıcı ders ya da sohbet başlatınca ilk iş: **"Cin Ali Ders Defteri PDF'ini yükler misiniz?"** diye sor
-  ve yüklenince baştan sona oku; kaldığımız yerden devam et.
-- Her yeni dersten sonra deftere yeni sayfalar ekleyip güncel PDF'i kullanıcıya gönder.
+- Kullanıcı ders, sohbet ya da "defter" deyince: `add_repo` ile o gizli depoyu ekle, güncel PDF'i oradan aç;
+  kullanıcıdan PDF yüklemesini isteme. Defterin içeriği bu depoya hiçbir zaman kopyalanmaz.
+- Fikir ve kelime sohbetlerinin sonunda "Deftere ekleyeyim mi?" diye sor; evet denince sohbeti karşılıklı diyalog
+  olarak ekle, güncel PDF'i kullanıcıya gönder ve gizli depoya commit + push yap.
 - Ders sohbetlerinde dürüst ol: rastlantı ile kanıtı ayır, ama kullanıcının yorumlarına saygı göster.
 - Kalem hareketi sayıları oyundaki tabloyla aynıdır: `src/strokes.ts` (B = 3, U = 3, Ü = 5, G = 2 …).
   Kök değeri 7 olan kelimeler: `public/dict/kok7-tr.txt` (`npx tsx tools/kok7.ts` ile yeniden üretilir).
