@@ -30,6 +30,12 @@
     "date": "2027-01-01"
   },
   {
+    "id": "luks-3lusu",
+    "title": "LÜKS 5'lisi › hepsi 21, kök değeri 3",
+    "img": "power/luks-5lisi-3.jpg",
+    "date": "2026-12-31"
+  },
+  {
     "id": "tele-kok10",
     "title": "TELE 3'ü › hepsi 19, kök değeri 10",
     "img": "power/tele-kok10-2.jpg",
@@ -57,12 +63,6 @@
     "id": "nasa-4lusu",
     "title": "NASA 4'lüsü › hepsi 16, kök değeri 7",
     "img": "power/nasa-4lusu-5.jpg",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "luks-3lusu",
-    "title": "LÜKS 5'lisi › hepsi 21, kök değeri 3",
-    "img": "power/luks-5lisi-3.jpg",
     "date": "2026-12-31"
   },
   {
