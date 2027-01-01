@@ -1,6 +1,6 @@
 /**
  * Kelimelerin Gücü kartlarında "Nasıl hesaplanır?" harfleri: Kök sayfasındaki (src/ui/StrokeDemo.tsx) çizimle aynı stil.
- * Hareketler birbirinden ayrık ve renkli; numara beyaz yuvarlakta siyah rakam, çevresi hareketin renginde.
+ * Hareketler birbirinden ayrık ve renkli; numara yok (01.01.2027'den beri), her hareketin rengi ayrı.
  * Altta harfin birleşik siyah hali ve kırmızı hareket sayısı. Harfler 60×80'lik kutuda çizilir.
  * kuyruk: kelimede Ç/Ş varsa bütün harfler aynı boyda çizilsin diye alt boşluk bırakılır.
  * Her hareket: [yol, dx, dy, rozetX, rozetY] (dx, dy: parça parça halde kayma).
@@ -58,5 +58,6 @@ export function harfSvg(ch, parca, attrs = "", kuyruk = "ÇŞ".includes(ch)) {
     const y = l ? 21 + by * 0.73 : by;
     n += `<circle cx="${bx}" cy="${y}" r="9" fill="#fff" stroke="${RENK[i]}" stroke-width="2.6"/><text x="${bx}" y="${y + 4.6}" text-anchor="middle" font-size="13" font-weight="800" fill="#111">${i + 1}</text>`;
   });
-  return `<svg viewBox="-8 -10 76 ${alt + 8}" ${attrs}>${p}${parca ? n : ""}</svg>`;
+  // Numaralar çizilmez: her hareketin ayrı rengi yeterli (kullanıcının isteği, 01.01.2027).
+  return `<svg viewBox="-8 -10 76 ${alt + 8}" ${attrs}>${p}</svg>`;
 }
