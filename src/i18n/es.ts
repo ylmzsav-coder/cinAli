@@ -371,6 +371,7 @@ const es: Messages = {
   strokeGTitle: "Error frecuente: la G tiene 2 trazos, no 1",
   strokeGText: "1) La curva empieza arriba, baja y vuelve a subir: un trazo. 2) Se levanta el lápiz; la barra recta de derecha a izquierda: segundo trazo.",
   strokeGShort: "La G tiene dos trazos",
+  strokeOneTitle: "G, P, B, Ü: trazo a trazo",
   strokePBTitle: "P y B juntas: una es 2, la otra 3",
   strokePBText: "Las dos empiezan con una línea vertical. La P tiene una curva: 1 + 1 = 2. La B tiene dos, trazadas por separado: 1 + 1 + 1 = 3.",
   strokeUTitle: "La Ü importa: 5 trazos",

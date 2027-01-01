@@ -371,6 +371,7 @@ const it: Messages = {
   strokeGTitle: "Errore comune: la G ha 2 tratti, non 1",
   strokeGText: "1) La curva parte dall'alto, scende e risale: un tratto. 2) Si solleva la penna; la barra dritta da destra a sinistra: secondo tratto.",
   strokeGShort: "La G ha due tratti",
+  strokeOneTitle: "G, P, B, Ü: tratto per tratto",
   strokePBTitle: "P e B a confronto: una fa 2, l'altra 3",
   strokePBText: "Entrambe iniziano con una linea verticale. La P ha una curva: 1 + 1 = 2. La B ne ha due, tracciate separatamente: 1 + 1 + 1 = 3.",
   strokeUTitle: "La Ü conta: 5 tratti",

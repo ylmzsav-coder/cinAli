@@ -172,22 +172,6 @@ export function StrokeDemo({ compact = false }: { compact?: boolean }) {
   );
 }
 
-/** Çizgi çalışması: G (2 hareket), P ve B (2 ve 3) ve Ü (5) — ET örneğinin altında ayrı alan. */
-function UStudy() {
-  return (
-    <div className="stroke-g stroke-u">
-      <h4>⭐ {t("strokeUTitle")}</h4>
-      <p>{redSums(t("strokeUText"))}</p>
-      <div className="stroke-rows">
-        <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><PathLetter strokes={U_STROKES} apart label="Ü" /></div></div>
-        <span className="stroke-arrow" aria-hidden>→</span>
-        <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><PathLetter strokes={U_STROKES} apart={false} label="Ü" /></div></div>
-      </div>
-      <p className="stroke-sum"><b>U</b> = <b className="stroke-red">3</b> · <b>Ü</b> = 3 + 1 + 1 = <b className="stroke-red">5</b></p>
-    </div>
-  );
-}
-
 /** Bütün harflerin hareket sayısı (açılır liste): Çizgi çalışması başlığının sağında (kullanıcının isteği). */
 function StrokeAlphabet() {
   const groups = new Map<number, string[]>();
@@ -229,26 +213,21 @@ export function StrokeExtras() {
         {/* "Çizgi çalışması: G, P, B, Ü" başlığı kaldırıldı; düğme ortada (kullanıcının isteği, 25.12.2026) */}
         <StrokeAlphabet />
       </div>
-      <div className="stroke-extras-grid">
-        <div className="stroke-g">
-          <h4>✏️ {t("strokeGShort")}</h4>
-          <p>{redSums(t("strokeGText"))}</p>
-          <div className="stroke-rows">
-            <div className="stroke-row"><small>{t("strokeApart")}</small><div className="stroke-pair"><GLetter apart /></div></div>
-            <span className="stroke-arrow" aria-hidden>→</span>
-            <div className="stroke-row"><small>{t("strokeJoined")}</small><div className="stroke-pair"><GLetter apart={false} /></div></div>
-          </div>
-          <p className="stroke-sum"><b>G</b> = 1 + 1 = <b className="stroke-red">2</b> · <b>Ğ</b> = 2 + 1 = <b className="stroke-red">3</b></p>
+      {/* G, P, B, Ü tek alanda, yalnız renkli parça parça çizim; siyah birleşik harf yok (kullanıcının isteği, 01.01.2027) */}
+      <div className="stroke-g stroke-u stroke-one">
+        <h4>✏️ {t("strokeOneTitle")}</h4>
+        <div className="stroke-line">
+          <div className="stroke-cell"><div className="stroke-pair"><GLetter apart /></div><b className="stroke-total">G = <span className="stroke-red">2</span></b></div>
+          <div className="stroke-cell"><div className="stroke-pair"><PathLetter strokes={P_STROKES} apart label="P" /></div><b className="stroke-total">P = <span className="stroke-red">2</span></b></div>
+          <div className="stroke-cell"><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /></div><b className="stroke-total">B = <span className="stroke-red">3</span></b></div>
+          <div className="stroke-cell"><div className="stroke-pair"><PathLetter strokes={U_STROKES} apart label="Ü" /></div><b className="stroke-total">Ü = <span className="stroke-red">5</span></b></div>
         </div>
-        <div className="stroke-g">
-          <h4>🔍 {t("strokePBTitle")}</h4>
-          <p>{redSums(t("strokePBText"))}</p>
-          <div className="stroke-rows">
-            <div className="stroke-row"><small>P</small><div className="stroke-pair"><PathLetter strokes={P_STROKES} apart label="P" /><PathLetter strokes={P_STROKES} apart={false} label="P" /></div><b className="stroke-total">P = <span className="stroke-red">2</span></b></div>
-            <div className="stroke-row"><small>B</small><div className="stroke-pair"><PathLetter strokes={B_STROKES} apart label="B" /><PathLetter strokes={B_STROKES} apart={false} label="B" /></div><b className="stroke-total">B = <span className="stroke-red">3</span></b></div>
-          </div>
-        </div>
-        <UStudy />
+        <ul className="stroke-notes">
+          <li><b>G</b>: {redSums(t("strokeGText"))}</li>
+          <li><b>P, B</b>: {redSums(t("strokePBText"))}</li>
+          <li><b>Ü</b>: {redSums(t("strokeUText"))}</li>
+        </ul>
+        <p className="stroke-sum"><b>Ğ</b> = 2 + 1 = <b className="stroke-red">3</b> · <b>U</b> = <b className="stroke-red">3</b> · <b>Ü</b> = 3 + 1 + 1 = <b className="stroke-red">5</b></p>
       </div>
     </section>
   );
