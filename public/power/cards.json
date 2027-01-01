@@ -96,42 +96,6 @@
     "date": "2026-12-31"
   },
   {
-    "id": "kus-kok6",
-    "title": "ÖRDEK 3'LÜSÜ › hepsinin kök değeri 6",
-    "img": "power/kus-kok6-4.jpg",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "kus-kok5",
-    "title": "SERÇE 6'SI › hepsinin kök değeri 5",
-    "img": "power/kus-kok5-3.jpg",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "kus-kok4",
-    "title": "GÜVERCİN 6'SI › hepsinin kök değeri 4",
-    "img": "power/kus-kok4-3.jpg",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "kus-kok3",
-    "title": "KUĞU 4'Ü › hepsinin kök değeri 3",
-    "img": "power/kus-kok3-3.jpg",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "kus-kok2",
-    "title": "BÜLBÜL 4'Ü › hepsinin kök değeri 2",
-    "img": "power/kus-kok2-3.jpg",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "kus-kok1",
-    "title": "PAPAĞAN 3'Ü › hepsinin kök değeri 10",
-    "img": "power/kus-kok1-5.jpg",
-    "date": "2026-12-31"
-  },
-  {
     "id": "yaprak-2lisi",
     "title": "YAPRAK 2'LİSİ › ikisi de 20, kök değeri 2",
     "img": "power/yaprak-2lisi-2.jpg",
@@ -147,24 +111,6 @@
     "id": "ruzgar-yagmur",
     "title": "RÜZGAR YAĞMUR › ikisi de 19, kök değeri 10",
     "img": "power/ruzgar-yagmur-3.jpg",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "prizma-3lusu",
-    "title": "PRİZMA 3'LÜSÜ › hepsi 17, kök değeri 8",
-    "img": "power/prizma-3lusu-2.jpg",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "harita-3lusu",
-    "title": "HARİTA 3'LÜSÜ › hepsi 16, kök değeri 7",
-    "img": "power/harita-3lusu-2.jpg",
-    "date": "2026-12-31"
-  },
-  {
-    "id": "rasathane-3lusu",
-    "title": "RASATHANE 3'LÜSÜ › hepsi 25, kök değeri 7",
-    "img": "power/rasathane-3lusu-2.jpg",
     "date": "2026-12-31"
   },
   {
