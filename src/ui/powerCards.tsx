@@ -25,8 +25,6 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "tele-kok10", title: "TELE 3'ü › hepsi 19, kök değeri 10", img: "power/tele-kok10-2.jpg", date: "2027-01-01" },
   { id: "tele-kok9", title: "TELE 4'ü › hepsinin kök değeri 9", img: "power/tele-kok9-2.jpg", date: "2027-01-01" },
   { id: "tele-kok8", title: "TELE 3'ü › hepsinin kök değeri 8", img: "power/tele-kok8-2.jpg", date: "2027-01-01" },
-  { id: "tele-kok5", title: "TELE 3'ü › hepsinin kök değeri 5", img: "power/tele-kok5-2.jpg", date: "2027-01-01" },
-  { id: "tele-kok2", title: "TELE 3'ü › hepsi 29, kök değeri 2", img: "power/tele-kok2-2.jpg", date: "2027-01-01" },
   { id: "yaprak-2lisi", title: "YAPRAK 2'lisi › ikisi de 20, kök değeri 2", img: "power/yaprak-2lisi-4.jpg", date: "2026-12-31" },
   { id: "sis-bulut", title: "SİS BULUT › ikisinin de kök değeri 4", img: "power/sis-bulut-4.jpg", date: "2026-12-31" },
   { id: "ruzgar-yagmur", title: "RÜZGAR YAĞMUR › ikisi de 19, kök değeri 10", img: "power/ruzgar-yagmur-4.jpg", date: "2026-12-31" },
