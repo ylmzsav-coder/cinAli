@@ -3,6 +3,7 @@
  *   node tools/power-kart/liste.mjs kart.json cikti.jpg
  * kart.json: { baslik: ["KALEM", "8'İ"], alt: "Kırtasiyeden sekiz ürün", sol: "✏️", sag: "📚", ornek: "KALEM", kelimeler: [["KALEM","✏️"], …] }
  * İsteğe bağlı: hepsi ("ikisinin de"; yoksa "hepsinin"), dip: ["satır", …] (alttaki beyaz not; <b> kırmızı),
+ *   kutu: 200 ("Nasıl hesaplanır?" kutusunun yüksekliği; küçülünce satırlar büyür), t: 64 (taş boyu; taşarsa uyarı verir),
  *   vurgu: "TELE" (kelimelerin baştaki ortak kısmı kırmızı taşla),
  *   ek: "css" (renk temasını tamamen değiştirmek için eklenen CSS, örn. sarı zemin / kırmızı yazı),
  *   renk: { ust, orta, dis, cizgi, sayi, ad } (üst ışık, orta, kenar, satır çizgisi, hesap, başlık rengi); satır numarası her zaman yeşil zemin, beyaz rakam.
@@ -18,9 +19,9 @@ const say = (w) => [...w].reduce((s, c) => s + (c === " " ? 0 : SAYI[c]), 0), ko
 const KOK = kok(say(k.kelimeler[0][0]));
 for (const [w] of k.kelimeler) if (kok(say(w)) !== KOK) throw new Error(`${w}: kök değeri ${kok(say(w))}, ${KOK} değil`);
 const n = k.kelimeler.length, dip = k.dip ?? [], dipH = dip.length ? dip.length * 32 + 24 : 0, dipB = dipH ? dipH + 18 : 0;
-const adim = Math.min(127, (1008 - 27 - (n > 12 ? 156 : 219) - dipB) / n), h = adim - (n < 8 ? 12 : n > 12 ? 4 : 6);
-const uzun = Math.max(...k.kelimeler.map(([w]) => [...w].length)), t = Math.min(n < 8 ? 58 : 46, h * (n > 12 ? 0.68 : 0.6), 870 / (1.03 * uzun + 8));
-const son = 286 + n * adim, kutuH = Math.min(330, 1294 - son - 20 - dipB), pay = (1294 - son - kutuH - dipB) / (dipH ? 3 : 2);
+const adim = Math.min(k.kutu ? Math.min(170, (1294 - 286 - k.kutu - 40 - dipB) / n) : Math.min(127, (1008 - 27 - (n > 12 ? 156 : 219) - dipB) / n), k.t ? k.t * 1.75 + 12 : 999), h = adim - (n < 8 ? 12 : n > 12 ? 4 : 6);
+const uzun = Math.max(...k.kelimeler.map(([w]) => [...w].length)), t = k.t ?? Math.min(n < 8 ? 58 : 46, h * (n > 12 ? 0.68 : 0.6), 870 / (1.03 * uzun + 8));
+const son = 286 + n * adim, kutuH = k.kutu ?? Math.min(330, 1294 - son - 20 - dipB), pay = (1294 - son - kutuH - dipB) / (dipH ? 3 : 2);
 const kutuY = n < 6 ? son + pay : 1294 - dipB - kutuH, dipY = n < 6 ? kutuY + kutuH + 18 + pay : 1294 - dipH;
 const R = { ust: "#a9849b", orta: "#7a5cb4", dis: "#2a1a5a", cizgi: "#cfc6ec", no: "#d9ccf5", sayi: "#fff", ad: "#fffbe6", ...k.renk };
 let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -42,10 +43,10 @@ h1{left:0;width:1080px;text-align:center;top:124px;font-size:88px;font-weight:90
 .r{left:70px;width:940px;height:${h}px;border:2px solid ${R.cizgi};border-radius:16px;background:linear-gradient(90deg,#ffffff24,#ffffff0c 50%,#ffffff1c);box-shadow:0 0 12px #7fa8ff44;display:flex;align-items:center;padding:0 16px;color:#fff}
 /* Satır numarası: yeşil zemin, beyaz rakam (bütün kartlar; kullanıcının isteği, 01.01.2027) */
 .n{box-sizing:border-box;width:${t * 0.7}px;height:${t * 0.7}px;border-radius:50%;background:linear-gradient(#66c452,#26802a);border:2px solid #e8f5e9;color:#fff;font-weight:800;font-size:${t * 0.4}px;line-height:${t * 0.7 - 4}px;text-align:center;box-shadow:0 1px 3px #0006}
-.e{width:${t * 1.55}px;text-align:center;font-size:${t * 0.8}px}
-.t{position:relative;width:${t * 0.9}px;height:${t}px;margin-right:${t * 0.13}px;border-radius:7px;background:linear-gradient(#fffdf5,#efe6cd);box-shadow:0 4px 0 #b9a878;color:#1b1b1b;font-size:${t * 0.66}px;line-height:${t * 0.96}px;text-align:center}
+.e{flex:none;width:${t * 1.55}px;text-align:center;font-size:${t * 0.8}px}
+.t{position:relative;flex:none;width:${t * 0.9}px;height:${t}px;margin-right:${t * 0.13}px;border-radius:7px;background:linear-gradient(#fffdf5,#efe6cd);box-shadow:0 4px 0 #b9a878;color:#1b1b1b;font-size:${t * 0.66}px;line-height:${t * 0.96}px;text-align:center}
 .t b{position:absolute;right:${-t * 0.16}px;bottom:${-t * 0.16}px;width:${t * 0.48}px;height:${t * 0.48}px;border-radius:50%;background:#e53935;border:2px solid #fff;color:#fff;font:800 ${t * 0.28}px/${t * 0.48 - 4}px Inter}
-.q{color:${R.sayi};white-space:nowrap;margin-left:auto;margin-right:9px;font-size:${t * 0.58}px;text-shadow:0 2px 2px #0006}
+.q{flex:none;color:${R.sayi};white-space:nowrap;margin-left:auto;margin-right:9px;font-size:${t * 0.58}px;text-shadow:0 2px 2px #0006}
 .k{width:${t * 0.9}px;height:${t * 0.9}px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ff6b60,#d32f2f 65%);font-size:${t * (KOK > 9 ? 0.48 : 0.55)}px;line-height:${t * 0.9}px;text-align:center;box-shadow:0 2px 6px #0006}
 .dip{left:0;width:1080px;text-align:center;top:1309px;font-size:21px;font-weight:700;color:#dfe3ee}
 .not{left:69px;width:942px;height:${dipH}px;top:${dipY}px;border-radius:18px;background:#fffdf6;box-shadow:0 5px 0 #c9b98b;color:#1b1b1b;font-size:24px;line-height:32px;text-align:center;padding-top:12px}.not b{color:#c62828}.t.v{background:linear-gradient(#ef5350,#c62828);color:#fff;box-shadow:0 4px 0 #8e1b1b}${k.ek ?? ""}</style>
@@ -60,5 +61,7 @@ await g.setContent(kutu.replace("</style>", "</style>" + govde));
 await g.evaluate(() => document.fonts.ready);
 // Uzun başlık iki yandaki simgelere değmesin
 await g.evaluate(() => { const h = document.querySelector("h1"), r = document.createRange(); r.selectNodeContents(h); const w = r.getBoundingClientRect().width; if (w > 760) h.style.fontSize = `${88 * 760 / w}px`; });
+const tasan = await g.evaluate(() => [...document.querySelectorAll(".r")].filter((r) => r.scrollWidth > r.clientWidth + 1).length);
+if (tasan) console.error(`UYARI: ${tasan} satır taşıyor (t küçültülmeli)`);
 await g.screenshot({ path: cikti, type: "jpeg", quality: 93 });
 await b.close();
