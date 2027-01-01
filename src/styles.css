@@ -4806,11 +4806,11 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .hub .hub-kok-row > .hub-kok-btn.login-btn { text-transform: none !important; letter-spacing: 0.01em; font-size: clamp(0.72rem, 1.7vw, 1.15rem) !important; }
 @media (max-width: 720px) { .hub .hub-kok-row > .hub-kok-btn.login-btn { font-size: clamp(0.62rem, 1.9vw, 0.9rem) !important; } }
 
-/* Tavla, Pişti, Batak düğmeleri: dış kenarda renkli çıta (Tavla koyu yeşil, Pişti sarı, Batak siyah), içte akçaağaç yüzey;
+/* Tavla, Pişti, Batak düğmeleri: dış kenarda renkli çıta (Tavla ve Pişti koyu yeşil, Batak siyah), içte akçaağaç yüzey;
    biçimi Okey düğmesi gibi (kullanıcının isteği, 31.12.2026) */
 .hub .hub-right button.wordnum-hub:is(.tavla-hub, .pisti-hub, .batak-hub) { position: relative; isolation: isolate; background: linear-gradient(180deg, var(--cita1), var(--cita2)) !important; }
 .hub .tavla-hub { --cita1: #2e7d32; --cita2: #0b3d14; } /* koyu yeşil (kullanıcının isteği, 01.01.2027; önce kırmızı) */
-.hub .pisti-hub { --cita1: #fdd835; --cita2: #f9a825; } /* sarı (kullanıcının isteği, 01.01.2027; önce mavi) */
+.hub .pisti-hub { --cita1: #2e7d32; --cita2: #0b3d14; } /* Tavla gibi koyu yeşil (kullanıcının isteği, 01.01.2027; önce mavi, sonra sarı) */
 .hub .batak-hub { --cita1: #3a3a3a; --cita2: #0c0c0c; }
 .hub .hub-right button.wordnum-hub:is(.tavla-hub, .pisti-hub, .batak-hub)::before { content: ""; position: absolute; z-index: -1; inset: 4px 11px 5px; border-radius: 5px; border: 1px solid rgba(0, 0, 0, 0.45); pointer-events: none;
   background: repeating-linear-gradient(92deg, rgba(160, 110, 50, 0.12) 0 2px, transparent 2px 10px), linear-gradient(#f3dcae, #e2bd82 55%, #cfa466);
