@@ -21,6 +21,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "nasa-4lusu", title: "NASA 4'lüsü › hepsi 16, kök değeri 7", img: "power/nasa-4lusu-5.jpg", date: "2026-12-31" },
   { id: "luks-3lusu", title: "LÜKS 5'lisi › hepsi 21, kök değeri 3", img: "power/luks-5lisi-3.jpg", date: "2026-12-31" },
   { id: "uzay-10lusu", title: "UZAY 13'lüsü › hepsi 16, kök değeri 7", img: "power/uzay-10lusu-9.jpg", date: "2026-12-31" },
+  { id: "isigin-7-rengi", title: "IŞIĞIN 7 RENGİ › GÜNEŞ 7, IŞIK 7, GÖKKUŞAĞI 7 renk", img: "power/isigin-7-rengi-1.jpg", date: "2027-01-01" },
   { id: "tele-kok10", title: "TELE 3'ü › hepsi 19, kök değeri 10", img: "power/tele-kok10-2.jpg", date: "2027-01-01" },
   { id: "tele-kok9", title: "TELE 4'ü › hepsinin kök değeri 9", img: "power/tele-kok9-2.jpg", date: "2027-01-01" },
   { id: "tele-kok8", title: "TELE 3'ü › hepsinin kök değeri 8", img: "power/tele-kok8-2.jpg", date: "2027-01-01" },
@@ -78,9 +79,9 @@ export const powerDue = (c: PowerCard) => {
   return c.date <= today;
 };
 export const powerImg = (c: PowerCard) => new URL(c.img, powerBase()).href;
-/** En üstte sabit duran kartlar, bu sırayla: O FM, İLLERİN MEŞHURLARI, UZAY 13'lüsü, AUDİ 10'u
+/** En üstte sabit duran kartlar, bu sırayla: O FM, İLLERİN MEŞHURLARI, UZAY 13'lüsü, AUDİ 10'u, IŞIĞIN 7 RENGİ
  *  (kart eklense de silinse de yerleri değişmez; kullanıcının isteği, 01.01.2027; önce UZAY 74 numaradaydı). */
-export const PINNED_TOP = ["o-fm", "iller-meshur", "uzay-10lusu", "araba-kok1"];
+export const PINNED_TOP = ["o-fm", "iller-meshur", "uzay-10lusu", "araba-kok1", "isigin-7-rengi"];
 export const pinTop = (l: PowerCard[]) => [...PINNED_TOP.flatMap((id) => l.filter((c) => c.id === id)), ...l.filter((c) => !PINNED_TOP.includes(c.id))];
 /** Görünen listeyi sıralar: sabit kartlar en üstte, sonra cards.json sırası (numara = liste uzunluğu − sıra). */
 export const orderPower = (l: PowerCard[]): PowerCard[] => pinTop(l);
