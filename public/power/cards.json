@@ -204,12 +204,6 @@
     "date": "2026-12-31"
   },
   {
-    "id": "soguk-kok8",
-    "title": "SOĞUTMA 7'Sİ › hepsinin kök değeri 8",
-    "img": "power/soguk-kok8-5.jpg",
-    "date": "2026-12-31"
-  },
-  {
     "id": "soguk-kok6",
     "title": "KIŞ 13'Ü › hepsinin kök değeri 6",
     "img": "power/soguk-kok6-5.jpg",
@@ -231,6 +225,12 @@
     "id": "soguk-kok3",
     "title": "AYAZ 13'Ü › hepsinin kök değeri 3",
     "img": "power/soguk-kok3-2.jpg",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "soguk-kok8",
+    "title": "SOĞUTMA 7'Sİ › hepsinin kök değeri 8",
+    "img": "power/soguk-kok8-5.jpg",
     "date": "2026-12-31"
   },
   {
