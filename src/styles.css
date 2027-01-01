@@ -4893,3 +4893,6 @@ button.sosyete-sit:active { background: #f1ead6 !important; }
 .stroke-extras .stroke-one .stroke-pair .stroke-letter { width: 100%; height: auto; aspect-ratio: 72 / 92; }
 .stroke-one .stroke-notes { margin: 6px 0; padding-left: 18px; font-size: 0.92rem; line-height: 1.4; text-align: left; }
 .stroke-one .stroke-notes li { margin: 3px 0; }
+
+/* Uzay Okeyi ve Çiftetelli adları daha okunur: kalın, sarı, gölgeli (kullanıcının isteği, 01.01.2027) */
+.hub .hub-row3 .space-hub .sr-title { font-size: 30cqh !important; font-weight: 800 !important; color: #ffd54f; letter-spacing: 0.02em; text-shadow: 0 1px 0 #000, 0 0 6px #000a, 0 2px 4px #000c; }
