@@ -360,12 +360,6 @@
     "date": "2026-12-31"
   },
   {
-    "id": "soguk-kok7",
-    "title": "DONMAK 7'Sİ › hepsinin kök değeri 7",
-    "img": "power/soguk-kok7-9.jpg",
-    "date": "2026-12-31"
-  },
-  {
     "id": "soguk-kok6",
     "title": "KIŞ 13'Ü › hepsinin kök değeri 6",
     "img": "power/soguk-kok6-5.jpg",
@@ -405,6 +399,12 @@
     "id": "buhar-5lisi",
     "title": "BUHAR 5'LİSİ › hepsinin kök değeri 6",
     "img": "power/buhar-5lisi-3.jpg",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "soguk-kok7",
+    "title": "DONMAK 7'Sİ › hepsinin kök değeri 7",
+    "img": "power/soguk-kok7-9.jpg",
     "date": "2026-12-31"
   },
   {
