@@ -36,7 +36,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "dag-kok8", title: "DAĞ 19'LUSU › hepsinin kök değeri 8", img: "power/dag-kok8-7.jpg", date: "2026-12-30" },
   { id: "dag-12lisi", title: "DAĞ 19'LUSU › hepsinin kök değeri 7", img: "power/dag-12lisi-10.jpg", date: "2026-12-28" },
   { id: "soguk-kok9", title: "BUZ 13'Ü › hepsinin kök değeri 9", img: "power/soguk-kok9-3.jpg", date: "2026-12-31" },
-  { id: "soguk-kok8", title: "SOĞUTMA 7'Sİ › hepsinin kök değeri 8", img: "power/soguk-kok8-6.jpg", date: "2026-12-31" },
+  { id: "soguk-kok8", title: "KARTOPU 7'Sİ › hepsinin kök değeri 8", img: "power/soguk-kok8-7.jpg", date: "2026-12-31" },
   { id: "buhar-5lisi", title: "BUHAR 5'LİSİ › hepsinin kök değeri 6", img: "power/buhar-5lisi-4.jpg", date: "2026-12-31" },
   { id: "soguk-kok6", title: "KIŞ 13'Ü › hepsinin kök değeri 6", img: "power/soguk-kok6-6.jpg", date: "2026-12-31" },
   { id: "soguk-kok5", title: "BUZUL 13'Ü › hepsinin kök değeri 5", img: "power/soguk-kok5-3.jpg", date: "2026-12-31" },
