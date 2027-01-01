@@ -1063,6 +1063,7 @@ const pt: Messages = {
   rateBadgeValue: "{n}%",
   rateBadgeLabel: "VITÓRIAS",
   rateTag: "Taxa de vitórias {n}%",
+  wordOkeyTag: "Okey de palavras",
   cayhaneRookie: "Novatos",
   sosyeteChatTag: "Chat grátis",
   sosyeteVoiceTag: "Chat de voz",

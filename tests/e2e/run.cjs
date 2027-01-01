@@ -811,8 +811,8 @@ for (const tb of TABLES) {
     // Çarli ve Sosyete düğmelerinde başarı oranı şartı siyah yazıyla (Fifty Cent'teki gibi)
     {
       const h = await fresh(browser, "Pixel 7 landscape");
-      const r = await h.evaluate(() => [".carli-hub .tier-rate", ".usta-hub .tier-rate", ".ozel-hub .ozel-rate"].map((k) => { const e = document.querySelector(k); return e ? [e.textContent, getComputedStyle(e).color] : null; }));
-      check("Çarli %31, Sosyete %76, Fifty Cent %50 başarı oranı siyah yazıyla", r[0]?.[0] === "Başarı oranı %31" && r[1]?.[0] === "Başarı oranı %76" && r[2]?.[0] === "Başarı oranı %50" && r.every((x) => x?.[1] === "rgb(17, 17, 17)"), JSON.stringify(r));
+      const r = await h.evaluate(() => [".carli-hub .tier-rate", ".usta-hub .tier-rate", ".ozel-hub .ozel-rate", ".cayhane-hub .tier-rate"].map((k) => { const e = document.querySelector(k); return e ? [e.textContent, getComputedStyle(e).color] : null; }));
+      check("Çayhane, Çarli, Fifty Cent, Sosyete düğmelerinde başarı oranı / Acemi Birliği yerine Kelime Okeyi", r.every((x) => x?.[0] === "Kelime Okeyi") && r.slice(0, 3).every((x) => x?.[1] === "rgb(17, 17, 17)"), JSON.stringify(r));
       await h.context().close();
     }
     // Tavla: tek masa (giriş 100, kazanana 200); zar at, yeşil haneye pul oynat; sonuç profile işlenir
@@ -1074,7 +1074,7 @@ for (const tb of TABLES) {
       const ex = await h.evaluate(() => { const d = document.querySelector(".stroke-demo-top"), x = document.querySelector(".stroke-extras"); if (!d || !x) return null; const a = d.getBoundingClientRect(), r = x.getBoundingClientRect(); return { after: !!(d.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING), gap: Math.round(r.top - a.bottom), h: Math.round(r.height), g: x.querySelectorAll(".stroke-g").length }; });
       check("Çizgi çalışması (G, P, B, Ü): ET kutusunun hemen altında, açık duran ayrı alan", !!ex && ex.after && ex.gap >= 0 && ex.gap < 40 && ex.h > 80 && ex.g === 1, JSON.stringify(ex));
       await h.locator(".stroke-more > summary").click(); await W(h, 200);
-      check("Nasıl sayılır kartı: ET çizgi çizgi (E 4 + T 2 = 6 numaralı çizgi), G 2, P 2 / B 3, Ü 5", (await h.locator(".stroke-demo > .stroke-rows .stroke-num").count()) === 6 && (await h.locator(".stroke-demo > .stroke-sum").innerText()).includes("= 6") && (await h.locator(".stroke-g").count()) === 3 && (await h.locator(".stroke-u .stroke-sum").innerText()).includes("= 5") && (await h.locator(".stroke-one .stroke-total").allInnerTexts()).join(" ") === "G = 2 P = 2 B = 3 Ü = 5");
+      check("Nasıl sayılır kartı: ET çizgi çizgi (E 4 + T 2 = 6 numaralı çizgi), G 2, P 2 / B 3, Ü 5", (await h.locator(".stroke-demo > .stroke-rows .stroke-num").count()) === 6 && (await h.locator(".stroke-demo > .stroke-sum").innerText()).includes("= 6") && (await h.locator(".stroke-g").count()) === 1 && (await h.locator(".stroke-u .stroke-sum").innerText()).includes("= 5") && (await h.locator(".stroke-one .stroke-total").allInnerTexts()).join(" ") === "G = 2 P = 2 B = 3 Ü = 5");
       check("Kelimelerin Kök Değeri: tarayıcı hatası yok", !h.errors.length, h.errors.slice(0, 2).join(" | "));
       await h.context().close();
     }

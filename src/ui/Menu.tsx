@@ -486,12 +486,12 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub cayhane-hub`} onClick={() => setCayhaneOpen(true)}>
               <WCorner /><WBadge n={1} />
               <span className="cayhane-top"><TeapotIcon /> {t("playCaylak")}</span>
-              <span className="tier-rate rookie-tag"><span aria-hidden>🪖</span> {t("cayhaneRookie")}</span>
+              <span className="tier-rate">{t("wordOkeyTag")}</span>
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub carli-hub`} onClick={() => setCarliOpen(true)}>
               <WCorner /><WBadge n={2} />
               <span className="carli-top"><DiceIcon /> {t("playCarli")}</span>
-              <span className="tier-rate">{t("rateTag", { n: tableById("carli")!.minRate ?? 31 })}</span>
+              <span className="tier-rate">{t("wordOkeyTag")}</span>
             </button>
           </div>
           <div className="hub-row">
@@ -499,13 +499,14 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
               <WCorner /><WBadge n={3} />
               {/* Sesli sohbet: 💬 yerine solda yalnızca 🎤 (Sosyete gibi; kullanıcının isteği) */}
               <span className="ozel-top"><span className="ozel-car" aria-hidden>🚘</span> {t("ozelShort")}</span>
-              <span className="ozel-rate">{t("rateTag", { n: tableById("ozel2")!.minRate ?? 50 })}</span>
+              <span className="ozel-rate">{t("wordOkeyTag")}</span>
             </button>
             <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub usta-hub`} onClick={() => openSosyete()}>
               <WCorner /><WBadge n={4} />
               {/* Sesli sohbet: sol üst köşede beyaz mikrofon (Çarli'deki sohbet simgesi boyunda) */}
               <span className="sosyete-top"><span className="top-hat" aria-hidden><TopHatIcon size="1.25em" /></span> <span className="sosyete-name">{t("playUsta")}</span></span>
-              <span className="tier-rate">{t("rateTag", { n: tableById("usta")!.minRate ?? 76 })}</span>
+              {/* Başarı oranı / Acemi Birliği yazıları yerine "Kelime Okeyi" (kullanıcının isteği, 01.01.2027) */}
+              <span className="tier-rate">{t("wordOkeyTag")}</span>
             </button>
           </div>
           {/* Uzay ve Çiftetelli: 💬 ve 🎤 yok, ad kalır, ıstaka büyük (kullanıcının isteği, 24.12.2026) */}

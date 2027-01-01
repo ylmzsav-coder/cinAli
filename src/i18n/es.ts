@@ -1063,6 +1063,7 @@ const es: Messages = {
   rateBadgeValue: "{n} %",
   rateBadgeLabel: "VICTORIAS",
   rateTag: "Victorias {n} %",
+  wordOkeyTag: "Okey de palabras",
   cayhaneRookie: "Novatos",
   sosyeteChatTag: "Chat gratis",
   sosyeteVoiceTag: "Chat de voz",

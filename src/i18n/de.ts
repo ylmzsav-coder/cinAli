@@ -1063,6 +1063,7 @@ const de: Messages = {
   rateBadgeValue: "{n} %",
   rateBadgeLabel: "SIEGQUOTE",
   rateTag: "Siegquote {n} %",
+  wordOkeyTag: "Wort-Okey",
   cayhaneRookie: "Rekruten",
   sosyeteChatTag: "Gratis-Chat",
   sosyeteVoiceTag: "Sprachchat",
