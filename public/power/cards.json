@@ -6,9 +6,21 @@
     "date": "2026-12-30"
   },
   {
+    "id": "iller-meshur",
+    "title": "İLLERİN MEŞHURLARI › il ile meşhuru aynı kök değerinde",
+    "img": "power/iller-meshur-3.jpg",
+    "date": "2027-01-01"
+  },
+  {
     "id": "uzay-10lusu",
     "title": "UZAY 13'lüsü › hepsi 16, kök değeri 7",
     "img": "power/uzay-10lusu-8.jpg",
+    "date": "2026-12-31"
+  },
+  {
+    "id": "araba-kok1",
+    "title": "AUDİ 10'u › hepsinin kök değeri 10",
+    "img": "power/araba-kok1-9.jpg",
     "date": "2026-12-31"
   },
   {
@@ -39,12 +51,6 @@
     "id": "tele-kok2",
     "title": "TELE 3'ü › hepsi 29, kök değeri 2",
     "img": "power/tele-kok2-2.jpg",
-    "date": "2027-01-01"
-  },
-  {
-    "id": "iller-meshur",
-    "title": "İLLERİN MEŞHURLARI › il ile meşhuru aynı kök değerinde",
-    "img": "power/iller-meshur-3.jpg",
     "date": "2027-01-01"
   },
   {
@@ -250,12 +256,6 @@
     "title": "AV = SU › suyun yolculuğu",
     "img": "power/av-su-18.jpg",
     "date": "2026-12-29"
-  },
-  {
-    "id": "araba-kok1",
-    "title": "AUDİ 10'u › hepsinin kök değeri 10",
-    "img": "power/araba-kok1-9.jpg",
-    "date": "2026-12-31"
   },
   {
     "id": "arkadas",
