@@ -142,9 +142,9 @@ yaptığını söyleyince o maddeyi listeden sil (commit + push). Liste boşalı
    Sıra: Firebase açık → Play yüklemesi → 2–4 hafta ücretsiz tanıtım → küçük bütçeli Google Ads uygulama kampanyası.
    Firebase kurulunca (Claude): kaynağı sunucuya yaz (`getSource()`), yönetici panelinde kaynaklara göre oyuncu sayısı göster.
 
-## Cin Ali Ders Defteri
+## Kelimelerin Gücü (ders defteri)
 Kullanıcı (Yılmaz Savaş; mesleği müteahhit, öğretmen değil — kendisi düzeltti, 25.12.2026) ile kelime ve harf dersleri yapıyoruz. Derslerin tamamı
-**"Cin Ali Ders Defteri"** adlı PDF'te toplanır. Defter bu (herkese açık) depoda yer almaz; kullanıcının gizli
+**"Kelimelerin Gücü"** adlı defterde (PDF, `Kelimelerin-Gucu.pdf`) toplanır (kullanıcının kararı, 02.01.2027; önce "Cin Ali Ders Defteri" idi). Defter bu (herkese açık) depoda yer almaz; kullanıcının gizli
 deposunda durur: `ylmzsav-coder/cin-ali-defter` (01.01.2027'den beri; talimatlar oradaki CLAUDE.md'de).
 
 - Kullanıcı ders, sohbet ya da "defter" deyince: `add_repo` ile o gizli depoyu ekle, güncel PDF'i oradan aç;
