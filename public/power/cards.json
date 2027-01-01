@@ -1,15 +1,15 @@
 [
   {
-    "id": "uzay-10lusu",
-    "title": "UZAY 13'LÜSÜ › hepsi 16, kök değeri 7",
-    "img": "power/uzay-10lusu-7.jpg",
-    "date": "2026-12-31"
-  },
-  {
     "id": "o-fm",
     "title": "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö",
     "img": "power/o-fm-9.jpg",
     "date": "2026-12-30"
+  },
+  {
+    "id": "uzay-10lusu",
+    "title": "UZAY 13'LÜSÜ › hepsi 16, kök değeri 7",
+    "img": "power/uzay-10lusu-7.jpg",
+    "date": "2026-12-31"
   },
   {
     "id": "super-enerji",
