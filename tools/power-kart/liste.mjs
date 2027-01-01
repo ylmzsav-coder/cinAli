@@ -26,12 +26,12 @@ const kutuY = n < 6 ? son + pay : 1294 - dipB - kutuH, dipY = n < 6 ? kutuY + ku
 const R = { ust: "#a9849b", orta: "#7a5cb4", dis: "#2a1a5a", cizgi: "#cfc6ec", no: "#d9ccf5", sayi: "#fff", ad: "#fffbe6", ...k.renk };
 let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
 const yildiz = Array.from({ length: 70 }, () => `<circle cx="${r() * 1080}" cy="${r() * 1350}" r="${0.6 + r() * 2}" fill="#e8c98a" opacity="${0.25 + r() * 0.5}"/>`).join("");
-/** Satır sonu: "16 › 1 + 6 =" (sonuç kırmızı yuvarlakta); tek adımda bitenlerde "= 10". */
-const sonuc = (n) => { const p = indirge(n).replace(/<\/?b>/g, "").replace(/\+/g, " + "); return n === KOK ? p : p.replace(/\d+$/, "").trim(); };
+/** Satır sonu: "16 › 1 + 6 =" (sonuç kırmızı yuvarlakta); toplamı 10'u geçmeyenlerde harf sayıları: "3 + 1 + 2 + 1 =" (kullanıcının isteği, 01.01.2027). */
+const sonuc = (w) => { const n = say(w); if (n <= 10) return [...w].filter((c) => c !== " ").map((c) => SAYI[c]).join(" + ") + " ="; return indirge(n).replace(/<\/?b>/g, "").replace(/\+/g, " + ").replace(/\d+$/, "").trim(); };
 /** vurgu: kelimenin baştaki ortak kısmı kırmızı taş, beyaz harf (örn. "TELE"; TELGRAF'ta TEL). */
 const ortak = (w) => { let j = 0; const v = k.vurgu ?? ""; while (j < v.length && w[j] === v[j]) j++; return j; };
 const satir = ([w, e], i) => `<div class="r" style="top:${286 + i * adim}px"><i class="n">${i + 1}</i><i class="e">${e}</i>${[...w].map((c, j) => c === " " ? `<i style="width:14px"></i>` : `<i class="t${j < ortak(w) ? " v" : ""}">${c}<b>${SAYI[c]}</b></i>`).join("")}
-  <span class="q">= ${sonuc(say(w))}</span><i class="k">${KOK}</i></div>`;
+  <span class="q">= ${sonuc(w)}</span><i class="k">${KOK}</i></div>`;
 const govde = `<style>.a,.r{position:absolute}.r i,.k,.n{font-style:normal}
 .fon{inset:0;background:radial-gradient(ellipse 620px 330px at 50% 0,${R.ust} 0,${R.ust}00 100%),radial-gradient(ellipse 760px 900px at 50% 28%,${R.orta} 0,${R.dis} 100%)}
 .fon::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#0007)}
