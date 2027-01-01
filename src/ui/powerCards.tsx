@@ -116,6 +116,16 @@ export const powerImg = (c: PowerCard) => new URL(c.img, powerBase()).href;
 /** O FM kartı her zaman en üstte (en büyük numara) durur (kullanıcının isteği, 31.12.2026). */
 const PINNED_TOP = "o-fm";
 export const pinTop = (l: PowerCard[]) => [...l.filter((c) => c.id === PINNED_TOP), ...l.filter((c) => c.id !== PINNED_TOP)];
+/** Sabit numaralı kartlar: kart eklense de silinse de hep bu numarada durur (UZAY 13'LÜSÜ = 74; kullanıcının isteği, 01.01.2027). */
+export const PINNED_AT: Record<string, number> = { "uzay-10lusu": 74 };
+/** Görünen listeyi sıralar: O FM en üstte, sabit numaralı kartlar kendi numaralarında (numara = liste uzunluğu − sıra). */
+export function orderPower(l: PowerCard[]): PowerCard[] {
+  const out = pinTop(l).filter((c) => !(c.id in PINNED_AT));
+  const pins = l.filter((c) => c.id in PINNED_AT).sort((a, b) => PINNED_AT[b.id] - PINNED_AT[a.id]);
+  const n = out.length + pins.length;
+  for (const c of pins) out.splice(Math.max(c.id === PINNED_TOP ? 0 : 1, Math.min(out.length, n - PINNED_AT[c.id])), 0, c);
+  return out;
+}
 function cachedPower(): PowerCard[] {
   try { const v = JSON.parse(localStorage.getItem(POWER_CACHE) || "null"); if (Array.isArray(v)) return v as PowerCard[]; } catch { /* yok */ }
   return POWER_FALLBACK;
@@ -139,7 +149,7 @@ export function usePowerCards(): PowerCard[] {
       .catch(() => { /* internet yok: son görülen liste */ });
     return () => { live = false; };
   }, []);
-  return cards.filter(powerDue);
+  return orderPower(cards.filter(powerDue));
 }
 
 /** Paylaş: kartın resmi tuvale çizilip ortak paylaşım yoluyla gönderilir (Android: Capacitor Share, web: navigator.share). */
