@@ -73,7 +73,7 @@ Bu dosya her yeni oturumun başında okunur.
   hazırlarken `tools/power-kart/harfler.mjs` (`harfSvg`) kullanılır; hazır resme uygulamak için `tools/power-kart/nasil.mjs`; listeden kelime çıkınca/eklenince kart `tools/power-kart/liste.mjs` ile baştan çizilir. Resim değişince dosya adındaki sürüm artırılır.
 - **Kök sayısı 1'den 10'a kadardır (kullanıcının kararı, 31.12.2026; önce 1–9 idi):** toplamı 10, 19, 28, 37 … olan kelimeler **10**'da kalır, 1'e inmez
   (19 → 1 + 9 = 10). Uygulama (`digitalRoot`, `src/strokes.ts`), kartlar ve kart araçları bu kurala uyar.
-- **Batak (kullanıcının isteği, 31.12.2026):** ana menüde Kelimelerin Kök Değeri şeridi ikiye bölündü: solda Batak (Tavla'nın altında, akçaağaç yüzey; Tavla, Pişti ve Batak düğmelerinin dış kenarı Okey düğmesi gibi çıtalı: Tavla kırmızı, Pişti mavi, Batak siyah),
+- **Batak (kullanıcının isteği, 31.12.2026):** ana menüde Kelimelerin Kök Değeri şeridi ikiye bölündü: solda Batak (Tavla'nın altında, akçaağaç yüzey; Tavla, Pişti ve Batak düğmelerinin dış kenarı Okey düğmesi gibi çıtalı: Tavla koyu yeşil, Pişti sarı, Batak siyah; 01.01.2027: önce Tavla kırmızı, Pişti mavi idi),
   sağda Kök Değeri (küçük harf yazı). Batak ihaleli ve tekli: 4 kişi, 13'er kâğıt, ihale en az 4 (herkes pas derse dağıtan 4 alır),
   ihaleyi alan kozu seçer; renk izleme ve yükseltme zorunlu, renk yoksa koz zorunlu, koz açılmadan kozla başlanmaz. Sayı: ihaleyi alan
   çıkarırsa aldığı el, batarsa −ihale; diğerleri aldığı el. 4 el oynanır. Tek masa giriş 100, kazanana 400 (`BATAK_STAKES`), hamle 38 sn,
