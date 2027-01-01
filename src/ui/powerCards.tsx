@@ -21,7 +21,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "nasa-4lusu", title: "NASA 4'lüsü › hepsi 16, kök değeri 7", img: "power/nasa-4lusu-6.jpg", date: "2026-12-31" },
   { id: "luks-3lusu", title: "LÜKS 5'lisi › hepsi 21, kök değeri 3", img: "power/luks-5lisi-4.jpg", date: "2026-12-31" },
   { id: "uzay-10lusu", title: "UZAY 13'lüsü › hepsi 16, kök değeri 7", img: "power/uzay-10lusu-11.jpg", date: "2026-12-31" },
-  { id: "isigin-7-rengi", title: "IŞIĞIN 7 RENGİ › GÜNEŞ 7, IŞIK 7, GÖKKUŞAĞI 7 renk", img: "power/isigin-7-rengi-2.jpg", date: "2027-01-01" },
+  { id: "isigin-7-rengi", title: "IŞIĞIN 7 RENGİ › GÜNEŞ 7, IŞIK 7, GÖKKUŞAĞI 7 renk", img: "power/isigin-7-rengi-3.jpg", date: "2027-01-01" },
   { id: "tele-kok10", title: "TELE 3'ü › hepsi 19, kök değeri 10", img: "power/tele-kok10-3.jpg", date: "2027-01-01" },
   { id: "tele-kok9", title: "TELE 2'si › ikisi de 36, kök değeri 9", img: "power/tele-kok9-4.jpg", date: "2027-01-01" },
   { id: "tele-kok8", title: "TELE 3'ü › hepsinin kök değeri 8", img: "power/tele-kok8-3.jpg", date: "2027-01-01" },
