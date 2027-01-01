@@ -20,7 +20,7 @@ const POWER_FALLBACK: PowerCard[] = [
   { id: "o-fm", title: "O FM › ORHAN, FERDİ, MÜSLÜM · M F Ö", img: "power/o-fm-9.jpg", date: "2026-12-30" },
   { id: "nasa-4lusu", title: "NASA 4'lüsü › hepsi 16, kök değeri 7", img: "power/nasa-4lusu-5.jpg", date: "2026-12-31" },
   { id: "luks-3lusu", title: "LÜKS 5'lisi › hepsi 21, kök değeri 3", img: "power/luks-5lisi-3.jpg", date: "2026-12-31" },
-  { id: "uzay-10lusu", title: "UZAY 13'lüsü › hepsi 16, kök değeri 7", img: "power/uzay-10lusu-9.jpg", date: "2026-12-31" },
+  { id: "uzay-10lusu", title: "UZAY 13'lüsü › hepsi 16, kök değeri 7", img: "power/uzay-10lusu-10.jpg", date: "2026-12-31" },
   { id: "isigin-7-rengi", title: "IŞIĞIN 7 RENGİ › GÜNEŞ 7, IŞIK 7, GÖKKUŞAĞI 7 renk", img: "power/isigin-7-rengi-1.jpg", date: "2027-01-01" },
   { id: "tele-kok10", title: "TELE 3'ü › hepsi 19, kök değeri 10", img: "power/tele-kok10-2.jpg", date: "2027-01-01" },
   { id: "tele-kok9", title: "TELE 2'si › ikisi de 36, kök değeri 9", img: "power/tele-kok9-3.jpg", date: "2027-01-01" },

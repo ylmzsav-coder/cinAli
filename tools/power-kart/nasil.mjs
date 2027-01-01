@@ -39,7 +39,7 @@ export function html(is, foto) {
     ic = harf.map((c, i) => {
       const yan = h < 130;
       return `<div class="kart" style="left:${is.x0 - 2 + i * ad}px;top:${is.y0 - 2}px;width:${is.cw + 4}px;height:${h}px">${yan
-        ? `<div style="display:flex;justify-content:center;align-items:center;gap:8px">${harfSvg(c, true, `height="${h - 32}"`, k)}${harfSvg(c, false, `height="${h - 54}"`, k)}</div><div class="et k">${c} <span>=</span> <b>${SAYI[c]}</b></div>`
+        ? `<div style="display:flex;justify-content:center;align-items:center;gap:8px">${harfSvg(c, true, `height="${h - 32}"`, k)}</div><div class="et k">${c} <span>=</span> <b>${SAYI[c]}</b></div>`
         : `${harfSvg(c, true, `width="${is.cw - 4}" height="${h - 54}"`, k)}${etiket(c, 36, k)}`}</div>`;
     }).join("");
   }
