@@ -1,5 +1,6 @@
 import { isOwner } from "../economy/wallet";
-import { MicIcon } from "./MicIcon";
+import { RoomTag } from "./RoomTag";
+import { roomHasChat } from "../chatDemo";
 import { useEffect, useState } from "react";
 import type { TableConfig } from "../economy/tables";
 import { friendsAllowed, rateAllows, tableById, winnerPrize } from "../economy/tables";
@@ -97,7 +98,7 @@ export function TableLobby({ table, name, onStart, onLeave, entry, prize, player
   return (
     <div className={`lobby ${className}`}>
       <div className="lobby-felt">
-        <button type="button" className="leave-round" onClick={onLeave}>{t("leaveTableShort")}</button>
+        <button type="button" className="leave-round" onClick={onLeave}>{t("back")}</button>
         {(seats > 2 ? ["seat-top", "seat-left", "seat-right"] : ["seat-top"]).map((pos, i) => {
           const who = others?.[i];
           if (who) return <TakenSeat key={pos} className={pos} name={who} seat={i + 1} />;
@@ -153,7 +154,7 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
   return (
     <div className={`lobby ozel-lobby sosyete-lobby ${cayhane ? "cayhane-lobby" : carli ? "carli-lobby" : ""}`}>
       <div className="lobby-felt">
-        <button type="button" className="leave-round" onClick={onClose}>{t("leaveTableShort")}</button>
+        <button type="button" className="leave-round" onClick={onClose}>{t("back")}</button>
         <div className="seat-top room-seat">
           {cayhane ? <><span className="room-radar small" aria-hidden><span><TeapotIcon size="1.2em" /></span></span> {t("playCaylak")}</> : carli ? <><span className="room-radar small" aria-hidden><span><DiceIcon size="1.2em" /></span></span> {t("carliTitle")}</> : <><span className="room-radar small" aria-hidden><span><TopHatIcon size="1.2em" /></span></span> {t("playUsta")}</>}{room !== "carli" && <> · {t("ctFourPlayers")}</>}
         </div>
@@ -163,7 +164,7 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
         </div>
         <div className="lobby-panel">
           <div className="lobby-info">
-            {!cayhane && <div className="room-tag">💬 <MicIcon size="1em" /> {t("sosyeteChat")}</div>}
+            {(!cayhane || !roomHasChat()) && <RoomTag voice />}
             <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("stakeLabel")}>
               {ids.map((k) => {
                 const x = tableById(k)!;
@@ -178,7 +179,7 @@ export function SosyeteLobby({ name, onClose, onPick, room = "sosyete" }: { name
             {allowed ? (
               // Rastgele oyuncularla otur ya da arkadaşla iki kişilik özel odada (davet kodu) oyna
               <SitFriendChoices onSit={() => onPick(tb, "random")} onFriend={() => onPick(tb, "friend")}
-                note={cayhane ? t("friendRoomNote") : t("sosyeteFriendNote")} />
+                note={t(cayhane || !roomHasChat() ? "friendRoomNote" : "sosyeteFriendNote")} />
             ) : (
               <div className="rate-block" role="alert">
                 <b>⛔ {rateBlockMessage(tb, me).title}</b>
@@ -212,7 +213,7 @@ export function TwoLobby({ name, onClose, onPick }: {
   return (
     <div className="lobby ozel-lobby">
       <div className="lobby-felt">
-        <button type="button" className="leave-round" onClick={onClose}>{t("leaveTableShort")}</button>
+        <button type="button" className="leave-round" onClick={onClose}>{t("back")}</button>
         <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>🚘</span></span> {t("ozelTitle")}</div>
         <div className="lobby-me">
           <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
@@ -220,7 +221,7 @@ export function TwoLobby({ name, onClose, onPick }: {
         </div>
         <div className="lobby-panel">
           <div className="lobby-info">
-            <div className="room-tag">💬 <MicIcon size="1em" /> {t("sosyeteChat")}</div>
+            <RoomTag voice />
             <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("stakeLabel")}>
                 {ids.map((k) => {
                   const x = tableById(k)!;
@@ -233,7 +234,7 @@ export function TwoLobby({ name, onClose, onPick }: {
                 })}
               </div>
             {allowed ? (
-              <SitFriendChoices onSit={() => onPick(tb, "random")} onFriend={() => onPick(tb, "friend")} note={t("sosyeteFriendNote")} />
+              <SitFriendChoices onSit={() => onPick(tb, "random")} onFriend={() => onPick(tb, "friend")} note={t(roomHasChat() ? "sosyeteFriendNote" : "friendRoomNote")} />
             ) : (
               <div className="rate-block" role="alert">
                 <b>⛔ {rateBlockMessage(tb, me).title}</b>

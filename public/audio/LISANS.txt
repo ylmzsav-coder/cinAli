@@ -1,1 +1,3 @@
 tavla-zar, tavla-pul, tavla-kir, tavla-topla (.m4a): ElevenLabs Sound Effects ile bu oyun için üretildi (02.01.2027, ücretli Starter planı; ticari kullanım hakkı ElevenLabs koşullarına göre).
+
+kagit-at, kagit-dagit, kagit-topla (.m4a): earshot ile bu oyun için üretildi (02.01.2027; kamu malı kayıtlardan öğrenilmiş modellerle hesaplanır, her üründe serbestçe kullanılabilir). Pişti ve Batak kâğıt sesleri.

@@ -14,6 +14,8 @@ const check = (label, ok, extra = "") => {
   if (!ok) fails++;
 };
 const W = (p, ms) => p.waitForTimeout(ms);
+/** Word Okey odaları menüdeki Word Okey düğmesinin ardındaki oda seçiminde. */
+const oda = async (p, ad) => { if (!(await p.locator(".rooms-lobby").count())) { await p.locator(".wordokey-hub").tap(); await p.locator(".rooms-lobby").waitFor(); } await p.locator(`.${ad}-hub`).tap(); };
 /** Koşul sağlanana kadar bekler (en çok ms). */
 async function until(fn, ms = 15000, step = 250) {
   const end = Date.now() + ms;
@@ -37,6 +39,7 @@ async function player(browser, name) {
     localStorage.setItem("wordokey.birthYear", "1980");
     localStorage.setItem("wordokey.welcomeSeen", "1");
     // Sohbetli masaların ilk giriş kartı (Uzay, Çiftetelli, Pişti, Tavla, Okey) testleri durdurmasın
+    ["tavla", "pisti", "batak", "uzay", "cifte", "numokey", "okey101"].forEach((g) => localStorage.setItem(`wordokey.${g}IntroHide`, "1"));
     [".uzay", ".cifte", ".pisti", ".tavla", ".okey", ".batak"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01"));
     localStorage.setItem("wordokey.news.words3", "1");
     localStorage.setItem("wordokey.legalConsent", JSON.stringify({ v: "2026-12-09" }));
@@ -73,7 +76,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       await W(p, 600);
     }
     for (const p of P) {
-      await p.locator(".usta-hub").tap(); await W(p, 400);
+      await oda(p, "usta"); await W(p, 400);
       await p.locator(".sosyete-sit").tap();
       await until(async () => (await p.locator(".waiting-seats, .online-lobby .lobby-felt").first().count()) > 0);
     }
@@ -115,10 +118,10 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   check("iki oyuncunun kumbarası sunucudan geldi (hoş geldin hediyesi)", a0 > 0 && b0 > 0, `${a0} / ${b0}`);
 
   // Ali oturur, bekleme masası açılır; Bea aynı masaya oturur
-  await A.locator(".cayhane-hub").tap(); await W(A, 400);
+  await oda(A, "cayhane"); await W(A, 400);
   await A.locator(".cayhane-lobby .room-stake button").last().tap(); await A.locator(".cayhane-lobby .sosyete-sit").tap();
   await until(async () => (await A.locator(".waiting-seats, .online-lobby .lobby-felt").first().count()) > 0);
-  await B.locator(".cayhane-hub").tap(); await W(B, 400);
+  await oda(B, "cayhane"); await W(B, 400);
   await B.locator(".cayhane-lobby .room-stake button").last().tap(); await B.locator(".cayhane-lobby .sosyete-sit").tap();
   const both = await until(async () => {
     const t = await A.locator(".waiting-seats, .online-lobby .lobby-felt").first().innerText();
@@ -211,7 +214,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   await C.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey", ".batak"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
   await D.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey", ".batak"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
   for (const p of [C, D]) {
-    await p.locator(".usta-hub").tap(); await W(p, 400);
+    await oda(p, "usta"); await W(p, 400);
     await p.locator(".sosyete-sit").tap();
     await until(async () => (await p.locator(".waiting-seats, .online-lobby .lobby-felt").first().count()) > 0);
   }
@@ -249,7 +252,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     await p.evaluate(() => ["", ".uzay", ".cifte", ".pisti", ".tavla", ".okey", ".batak"].forEach((r) => localStorage.setItem("wordokey.chatTerms" + r, "2026-12-01")));
     await W(p, 800);
   }
-  await E.locator(".usta-hub").tap(); await W(E, 400);
+  await oda(E, "usta"); await W(E, 400);
   await E.locator(".sosyete-friend").tap();
   const gotCode = await until(async () => /^[A-Z0-9]{6}$/.test((await E.locator(".invite-code").innerText()).trim()));
   const code = gotCode ? (await E.locator(".invite-code").innerText()).trim() : "";
@@ -345,10 +348,10 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       return (await r.json()).fields?.activeTable?.stringValue ?? null;
     };
     const ROOMS = [
-      { name: "Çayhane", n: 4, sit: async (p) => { await p.locator(".cayhane-hub").tap(); await W(p, 400); await p.locator(".cayhane-lobby .room-stake button").last().tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); } },
-      { name: "Çarli", n: 4, sit: async (p) => { await p.locator(".carli-hub").tap(); await W(p, 400); await p.locator(".carli-lobby .room-stake button").nth(0).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); } },
-      { name: "Sosyete", n: 4, sit: async (p) => { await p.locator(".usta-hub").tap(); await W(p, 400); await p.locator(".sosyete-lobby .room-stake button").nth(0).tap(); await p.locator(".sosyete-sit").tap(); } },
-      { name: "Fifty Cent", n: 4, sit: async (p) => { await p.locator(".ozel-hub").tap(); await W(p, 400); if (await p.locator(".chat-terms .primary").count()) { await p.locator(".chat-terms .primary").tap(); await W(p, 300); } await p.locator(".ozel-stake button").nth(0).tap(); await p.locator(".ozel-lobby .sosyete-sit").tap(); } },
+      { name: "Çayhane", n: 4, sit: async (p) => { await oda(p, "cayhane"); await W(p, 400); await p.locator(".cayhane-lobby .room-stake button").last().tap(); await p.locator(".cayhane-lobby .sosyete-sit").tap(); } },
+      { name: "Çarli", n: 4, sit: async (p) => { await oda(p, "carli"); await W(p, 400); await p.locator(".carli-lobby .room-stake button").nth(0).tap(); await p.locator(".carli-lobby .sosyete-sit").tap(); } },
+      { name: "Sosyete", n: 4, sit: async (p) => { await oda(p, "usta"); await W(p, 400); await p.locator(".sosyete-lobby .room-stake button").nth(0).tap(); await p.locator(".sosyete-sit").tap(); } },
+      { name: "Fifty Cent", n: 4, sit: async (p) => { await oda(p, "ozel"); await W(p, 400); if (await p.locator(".chat-terms .primary").count()) { await p.locator(".chat-terms .primary").tap(); await W(p, 300); } await p.locator(".ozel-stake button").nth(0).tap(); await p.locator(".ozel-lobby .sosyete-sit").tap(); } },
     ];
     const NAMES = [["Lale", "Mert"], ["Nil", "Oğuz"], ["Pelin", "Rıza"], ["Sena", "Tarık"]];
     for (const [k, room] of ROOMS.entries()) {
@@ -373,14 +376,14 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
       check(`${room.name}: ikisi aynı masada`, !!t1 && t1 === (await tableOf(M)));
       const lUid = await L.evaluate(() => window.__woTest.uid());
       await L.evaluate(([id, u]) => window.__woTest.call("testRunTimeouts", { tableId: id, winnerUid: u }), [t1, lUid]);
-      check(`${room.name}: oyun bitti, ikisinde de 'Oyuna devam et' ve 'Masadan ayrıl' var`,
+      check(`${room.name}: oyun bitti, ikisinde de 'Tekrar oyna' ve 'Menü' var`,
         await until(async () => (await L.locator(".next-leave").count()) > 0 && (await M.locator(".next-continue").count()) > 0, 15000));
       await L.locator(".next-leave").tap();
-      check(`${room.name}: ${ln} 'Masadan ayrıl' dedi → ana menüye döndü`, await until(async () => (await L.locator(".hub-main").count()) > 0, 10000));
-      // Diğeri hiçbir şeye dokunmaz: sayaç bitince yeni masa aranır; kimse yoksa bilgisayar oturur
-      // (bütün masalarda 38 sn bekleme)
+      check(`${room.name}: ${ln} 'Menü' dedi → ana menüye döndü`, await until(async () => (await L.locator(".hub-main").count()) > 0, 10000));
+      // Diğeri 'Tekrar oyna' der: yeni masa aranır; kimse yoksa bilgisayar oturur (bütün masalarda 38 sn bekleme; kendiliğinden başlamaz)
+      await M.locator(".next-continue").tap();
       const fresh = await until(async () => { const t2 = await tableOf(M); return (await M.locator(".okey-rack").count()) > 0 && (await M.locator(".next-continue").count()) === 0 && !!t2 && t2 !== t1; }, 60000);
-      check(`${room.name}: ${mn} dokunmadı, sayaç bitince yeni masa açıldı, 38 sn içinde kimse gelmeyince bilgisayarla oyun başladı`, fresh);
+      check(`${room.name}: ${mn} 'Tekrar oyna' dedi, yeni masa açıldı, 38 sn içinde kimse gelmeyince bilgisayarla oyun başladı`, fresh);
       // Adlar tam eşleşmeyle karşılaştırılır ("Bot Lale" bilgisayar oyuncusu, Lale değildir)
       const list = (await M.locator(".name-btn").allInnerTexts()).map((x) => x.trim());
       check(`${room.name}: yeni masada ${ln} yok, boş yerlerde bilgisayar var`, !list.includes(ln) && list.some((x) => x.startsWith("Bot ")), list.join(", "));
@@ -415,7 +418,7 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
   console.log("\n== Çevrimiçi: Kök Değeri sayfası — beğeni ve herkese açık yorumlar");
   {
     const A = await player(browser, "Yazar"), B = await player(browser, "Okur");
-    for (const p of [A, B]) { await p.locator(".leader-wordnum").tap(); await W(p, 400); }
+    for (const p of [A, B]) { await p.locator(".hub-kok-btn").tap(); await W(p, 400); }
     await until(async () => /Beğen/.test(await A.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").innerText()), 10000);
     await A.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").tap();
     await until(async () => /Beğendin/.test(await A.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").innerText()), 10000);
@@ -431,8 +434,8 @@ const tilesOnRack = (p) => p.locator(".okey-rack .rack-slot .tile");
     // Diğer oyuncu: sayfayı yeniden açınca beğeni sayısını ve yorumu görür
     await B.reload(); await W(B, 800);
     if (await B.locator(".splash-hit").count()) await B.locator(".splash-hit").tap();
-    await until(async () => (await B.locator(".leader-wordnum").count()) > 0, 15000);
-    await B.locator(".leader-wordnum").tap();
+    await until(async () => (await B.locator(".hub-kok-btn").count()) > 0, 15000);
+    await B.locator(".hub-kok-btn").tap();
     await until(async () => (await B.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn .wordnum-like-count").count()) > 0, 15000);
     const likeTxt = await B.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-like-btn").innerText(), comTxt = await B.locator(".wordnum-social:not(.wordnum-social-3) .wordnum-comment-btn").innerText();
     check("diğer oyuncu beğeni ve yorum sayısını görür", /🤍 Beğen\s*·\s*[1-9]/.test(likeTxt) && /Yorum\s*·?\s*[1-9]/.test(comTxt), `${likeTxt} | ${comTxt}`);

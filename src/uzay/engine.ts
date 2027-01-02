@@ -28,10 +28,10 @@ export const SYM_NAME: Record<Sym, string> = {
   uranus: "URANUS", neptune: "NEPTUNE", sun: "SUN", moon: "MOON", star: "STAR", astronaut: "ASTRONAUT", alien: "ALIEN", shuttle: "SHUTTLE", bulb: "LIGHTNING",
 };
 
-/** Türkçe oyunda Güneş, Ay, Yıldız, Astronot, Uzaylı ve Mekik Türkçe adlarıyla yazılır; gezegenler İngilizce kalır. */
-export const SYM_NAME_TR: Partial<Record<Sym, string>> = { sun: "GÜNEŞ", moon: "AY", star: "YILDIZ", astronaut: "ASTRONOT", alien: "UZAYLI", shuttle: "MEKİK", bulb: "YILDIRIM" };
+/** Türkçe oyunda bütün taşlar Türkçe adlarıyla yazılır (önce gezegenler İngilizceydi: yarısı Türkçe yarısı İngilizce kalıyordu, 02.01.2027). */
+export const SYM_NAME_TR: Partial<Record<Sym, string>> = { mercury: "MERKÜR", venus: "VENÜS", world: "DÜNYA", mars: "MARS", jupiter: "JÜPİTER", saturn: "SATÜRN", uranus: "URANÜS", neptune: "NEPTÜN", sun: "GÜNEŞ", moon: "AY", star: "YILDIZ", astronaut: "ASTRONOT", alien: "UZAYLI", shuttle: "MEKİK", bulb: "YILDIRIM" };
 
-/** Taşın adı, dile göre (yalnızca Türkçede altı taş Türkçe). */
+/** Taşın adı, dile göre. */
 export const symName = (s: Sym, lang: string) => (lang === "tr" && SYM_NAME_TR[s]) || SYM_NAME[s];
 
 /** Her figürden kaç taş. */

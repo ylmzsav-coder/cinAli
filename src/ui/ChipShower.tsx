@@ -27,6 +27,9 @@ export function ChipShower({ target, onDone, from = ".opp, .topbar-center .name-
       const sources = srcEls.length ? srcEls.map((e) => center(e.getBoundingClientRect())) : [{ x: innerWidth / 2, y: 0 }];
       const PER = Math.max(8, Math.round(30 / sources.length));
       let last = 0;
+      // Çipler sonuç penceresinin arkasından geçer: "Kazandın" yazısının üstünü kapatmaz
+      const box = document.querySelector(".modal")?.getBoundingClientRect();
+      if (box) el.style.clipPath = `path(evenodd, "M0 0H${innerWidth}V${innerHeight}H0Z M${box.left} ${box.top}V${box.bottom}H${box.right}V${box.top}Z")`;
       sources.forEach((from, si) => {
         for (let i = 0; i < PER; i++) {
           const coin = document.createElement("span");

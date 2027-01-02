@@ -1,9 +1,6 @@
 import { BACK_EVENT } from "../backButton";
 import { DUEL_STAKES, DUEL2_STAKES } from "../economy/config";
-import { HubRackIcon } from "./NumOkey";
-import { SpaceRackIcon } from "./SpaceRackIcon";
-import { UzayIcon } from "../uzay/art";
-import { isAdult } from "../age";
+import { GameIcon, type GameId } from "./GameIcon";
 import { canCloseGame, closeGame } from "../exit";
 import { FEEDBACK_EMAIL, FEEDBACK_MAX, type FeedbackType, feedbackMailto, submitFeedback } from "../feedbackBox";
 import { stopMusic } from "../music";
@@ -12,16 +9,15 @@ import { useEffect, useRef, useState } from "react";
 import { useWallet } from "../economy/useWallet";
 import { REFILL_CHIPS, WELCOME_CHIPS, WELCOME_GAMES, isOwner, setOwner, wallet } from "../economy/wallet";
 import { LANGS, LangCode } from "../game/lang";
-import { errorText, formatNumber, t, uiLocale } from "../i18n";
+import { errorText, formatNumber, t } from "../i18n";
 import { type SavedGame, Settings } from "../storage";
-import { BrandLogo, WBadge, WCorner } from "./BrandLogo";
+import { BrandLogo } from "./BrandLogo";
 import { CartIcon } from "./CartIcon";
 import { type TwoMode } from "./TwoPlayer";
 import { SitFriendChoices, SosyeteLobby, TableLobby, TwoLobby } from "./Lobby";
 import { LobbyRulesLink } from "./LobbyRules";
 import { ChatTermsModal } from "./Terms";
 import { LangPicker } from "./LangPicker";
-import { chatTermsAccepted } from "../terms";
 import { KumbaraIcon } from "./Kumbara";
 import { DiceIcon } from "./Dice";
 import { Chips } from "./Chips";
@@ -41,8 +37,6 @@ import { TopHatIcon } from "./TopHat";
 import { ChipRain } from "./ChipRain";
 import { RAIN_MIN_GAMES } from "../economy/config";
 import { MicIcon } from "./MicIcon";
-import { TavlaHubIcon } from "./Tavla";
-import { BatakHubIcon } from "./Batak";
 import { LeaderButtons, type LeaderKind, LeadersModal } from "./Leaders";
 import { FeedModal } from "./Feed";
 import { InviteModal, InviteBonusModal } from "./Invite";
@@ -130,14 +124,14 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
       else if (carliOpen) setCarliOpen(false);
       else if (cayhaneOpen) setCayhaneOpen(false);
       else if (ozelOpen) setOzelOpen(false);
+      else if (roomsOpen) setRoomsOpen(false);
       else setCloseAsk(true);
     };
     window.addEventListener(BACK_EVENT, onBack);
     return () => window.removeEventListener(BACK_EVENT, onBack);
   });
-  // Sosyete sohbetli masa: yetişkin oyuncu ilk girişte sohbet kurallarını onaylar (Fifty Cent ile aynı kurallar)
-  const [sosyeteTerms, setSosyeteTerms] = useState(false);
-  const openSosyete = () => (isAdult() && !chatTermsAccepted("sosyete") ? setSosyeteTerms(true) : setSosyeteOpen(true));
+  // Word Okey: ana menüde tek düğme; dört oda (Çayhane, Çarli, Fifty Cent, Sosyete) içeride seçilir. Odadan "Geri" bu seçime döner.
+  const [roomsOpen, setRoomsOpen] = useState(false);
   const ownerTaps = useRef(0);
   // Sunucuda yönetici olarak tanımlı hesap: Yönetici paneli düğmesi sahip modu olmadan da görünür
   // (son yanıt cihazda saklanır, düğme açılışta hemen görünsün; asıl yetki kontrolü sunucuda)
@@ -217,14 +211,9 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
       .finally(() => { refillBusy.current = false; });
   }, [refillAt, now, refillFailed]);
   const [closeAsk, setCloseAsk] = useState(false);
-  // Fifty Cent sohbet kuralları (ilk girişte, Sosyete gibi)
-  const [ozelTerms, setOzelTerms] = useState(false);
   const [duel2Terms, setDuel2Terms] = useState(false);
   const [duel1Terms, setDuel1Terms] = useState(false);
-  // Diğer sohbetli masalar (Okey, 101, Uzay, Çiftetelli, Pişti, Tavla): ilk girişte sohbet kuralları kartı
-  type ChatRoom = "uzay" | "cifte" | "pisti" | "tavla" | "okey" | "batak";
-  const [roomTerms, setRoomTerms] = useState<{ room: ChatRoom; go: () => void } | null>(null);
-  const withTerms = (room: ChatRoom, go: () => void) => (isAdult() && !chatTermsAccepted(room) ? setRoomTerms({ room, go }) : go());
+  // Sohbet kuralları artık oyuna girerken değil, sohbet ilk açıldığında sorulur (MatchChat, Game)
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   // Liderlik tabloları (Profilim ve Kumbara'nın altındaki iki düğme)
   const [leaders, setLeaders] = useState<LeaderKind | null>(null);
@@ -293,6 +282,11 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
 
   const changeUi = (code: LangCode) =>
     onSettings({ ...settings, uiLang: code, gameLang: LANGS[code].playable ? code : settings.gameLang });
+
+  /** Ana menüdeki oyun düğmesi: bütün oyunlarda aynı düzen. */
+  const game = (id: GameId, cls: string, label: string, go?: () => void) => (
+    <button type="button" className={`big game-hub ${cls}`} onClick={go}><span className="game-hub-ico"><GameIcon game={id} size="100%" /></span><span className="game-hub-name">{label}</span></button>
+  );
 
   return (
     <div className="page hub">
@@ -400,11 +394,8 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
             <TwoLobby name={settings.name || t("defaultName")} onClose={() => setOzelOpen(false)}
               onPick={(tb, mode) => { setOzelOpen(false); if (mode === "friend") onTwo(privateOf(tb), "friend"); else onSitTable(tb); }} />
           )}
-          {ozelTerms && <ChatTermsModal room="fifty" onAccept={() => { setOzelTerms(false); setOzelOpen(true); }} onClose={() => setOzelTerms(false)} onRead={() => { setOzelTerms(false); onTerms(); }} onPrivacy={() => { setOzelTerms(false); onPrivacy(); }} onCommunity={() => { setOzelTerms(false); onCommunity(); }} />}
           {duel1Terms && <ChatTermsModal room="duel1" onAccept={() => { setDuel1Terms(false); onDuel(); }} onClose={() => setDuel1Terms(false)} onRead={() => { setDuel1Terms(false); onTerms(); }} onPrivacy={() => { setDuel1Terms(false); onPrivacy(); }} onCommunity={() => { setDuel1Terms(false); onCommunity(); }} />}
           {duel2Terms && <ChatTermsModal room="duel2" onAccept={() => { setDuel2Terms(false); onDuel2(); }} onClose={() => setDuel2Terms(false)} onRead={() => { setDuel2Terms(false); onTerms(); }} onPrivacy={() => { setDuel2Terms(false); onPrivacy(); }} onCommunity={() => { setDuel2Terms(false); onCommunity(); }} />}
-          {roomTerms && <ChatTermsModal room={roomTerms.room} onAccept={() => { const go = roomTerms.go; setRoomTerms(null); go(); }} onClose={() => setRoomTerms(null)} onRead={() => { setRoomTerms(null); onTerms(); }} onPrivacy={() => { setRoomTerms(null); onPrivacy(); }} onCommunity={() => { setRoomTerms(null); onCommunity(); }} />}
-          {sosyeteTerms && <ChatTermsModal room="sosyete" onAccept={() => { setSosyeteTerms(false); setSosyeteOpen(true); }} onClose={() => setSosyeteTerms(false)} onRead={() => { setSosyeteTerms(false); onTerms(); }} onPrivacy={() => { setSosyeteTerms(false); onPrivacy(); }} onCommunity={() => { setSosyeteTerms(false); onCommunity(); }} />}
           {statsOpen && <MyStatsModal name={settings.name} onClose={() => setStatsOpen(false)} onTerms={onTerms} onPrivacy={onPrivacy} onCommunity={onCommunity} onAdmin={isOwner() || (CLOUD && serverAdmin) ? onAdmin : undefined} onInvite={() => setInviteOpen(true)} onJoin={onJoinInvite} onFriendGame={onFriendGame}
             onAsyncGame={onAsyncGame} settings={settings} onSettings={onSettings} onShop={onShop} />}
         </div>
@@ -481,69 +472,48 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           {toast && <div className="toast">{toast}</div>}
           {rain && <ChipRain text={rain} onDone={() => setRain(null)} />}
           {canResume && <button type="button" className="primary big" onClick={onResume}>{resumeLabel}</button>}
-          {/* Masalar: [Çayhane, Çarli] [Fifty Cent, Sosyete]; ardından [Mağaza, Kurallar] */}
+          {/* 8 oyun, hepsi aynı düzende: solda oyunun simgesi, yanında adı. Word Okey en üstte, tam genişlikte; odaları içeride seçilir. */}
+          <div className="hub-row hub-word-row">{game("wordokey", "wordokey-hub primary", "Word Okey", () => setRoomsOpen(true))}</div>
           <div className="hub-row">
-            <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub cayhane-hub`} onClick={() => setCayhaneOpen(true)}>
-              <WCorner /><WBadge n={1} />
-              <span className="cayhane-top"><TeapotIcon /> {t("playCaylak")}</span>
-              <span className="tier-rate">{t("wordOkeyTag")}</span>
-            </button>
-            <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub carli-hub`} onClick={() => setCarliOpen(true)}>
-              <WCorner /><WBadge n={2} />
-              <span className="carli-top"><DiceIcon /> {t("playCarli")}</span>
-              <span className="tier-rate">{t("wordOkeyTag")}</span>
-            </button>
+            {game("okey", "numokey-hub", t("okTitle"), () => onNumOkey?.("okey"))}
+            {game("okey101", "okey101-hub", t("ok101Title"), () => onNumOkey?.("101"))}
           </div>
           <div className="hub-row">
-            <button type="button" className="big ozel-hub caylak-hub" onClick={() => (isAdult() && !chatTermsAccepted("fifty") ? setOzelTerms(true) : setOzelOpen(true))}>
-              <WCorner /><WBadge n={3} />
-              {/* Sesli sohbet: 💬 yerine solda yalnızca 🎤 (Sosyete gibi; kullanıcının isteği) */}
-              <span className="ozel-top"><span className="ozel-car" aria-hidden>🚘</span> {t("ozelShort")}</span>
-              <span className="ozel-rate">{t("wordOkeyTag")}</span>
-            </button>
-            <button type="button" className={`${canResume ? "big" : "primary big"} caylak-hub usta-hub`} onClick={() => openSosyete()}>
-              <WCorner /><WBadge n={4} />
-              {/* Sesli sohbet: sol üst köşede beyaz mikrofon (Çarli'deki sohbet simgesi boyunda) */}
-              <span className="sosyete-top"><span className="top-hat" aria-hidden><TopHatIcon size="1.25em" /></span> <span className="sosyete-name">{t("playUsta")}</span></span>
-              {/* Başarı oranı / Acemi Birliği yazıları yerine "Kelime Okeyi" (kullanıcının isteği, 01.01.2027) */}
-              <span className="tier-rate">{t("wordOkeyTag")}</span>
-            </button>
+            {game("uzay", "uzay-duel-row", t("spaceHubTitle"), onUzay)}
+            {game("cifte", "ciftetelli-hub", t("ciftetelliButton"), onCifte)}
           </div>
-          {/* Uzay ve Çiftetelli: 💬 ve 🎤 yok, ad kalır, ıstaka büyük (kullanıcının isteği, 24.12.2026) */}
-          {/* Uzay ve Çiftetelli (aynı renk ve desen); Mağaza ve Kurallar üst çubukta. Şikayet / Öneri profil penceresinde. */}
-          <div className="hub-row hub-row3">
-            <button type="button" className="big space-hub uzay-duel-row" onClick={() => withTerms("uzay", onUzay)}><span className="sr-corner" aria-hidden><UzayIcon size="1em" /></span><span className="sr-title">{t("spaceHubTitle")}</span><span className="sr-rack"><SpaceRackIcon mode="uzay" /></span></button>
-            {/* Çiftetelli: Uzay düğmesiyle aynı renk ve desen; oyun Uzay taşlarıyla gelecek (şimdilik "yakında") */}
-            <button type="button" className="big space-hub ciftetelli-hub" onClick={() => withTerms("cifte", onCifte)}><span className="sr-corner" aria-hidden>🌙</span><span className="sr-title">{t("ciftetelliButton")}</span><span className="sr-rack"><SpaceRackIcon mode="cifte" /></span></button>
+          <div className="hub-row">
+            {onTavla && game("tavla", "tavla-hub", t("tavlaTitle"), onTavla)}
+            {onPisti && game("pisti", "pisti-hub", t("pistiTitle"), onPisti)}
           </div>
-          {/* Okey ve 101 Okey: Uzay / Çiftetelli'nin altında (yer değişti, kullanıcının isteği, 24.12.2026); yazı, 🎤 ve 💬 yok */}
-          {/* Rakamlı Okey ve 101 Okey (Word 101 Masa 1 ve Masa 2'nin yerine; masalar 100 / 1.000 / 10.000) */}
-          <div className="hub-row duel-row">
-              <button type="button" className="big duel-hub caylak-hub numokey-hub" aria-label={t("okTitle")} onClick={() => withTerms("okey", () => onNumOkey?.("okey"))}>
-                <span className="w101-name hub-rack-wrap"><HubRackIcon label={t("okTitle").toLocaleUpperCase(uiLocale())} /></span>
+          <div className="hub-row hub-kok-row">
+            {onBatak && game("batak", "batak-hub", t("batakTitle"), onBatak)}
+            {/* Kelimelerin Kök Değeri oyun değildir: √ simgesi, koyu zemin */}
+            {onWordNum && (
+              <button type="button" className="big game-hub hub-kok-btn" onClick={onWordNum}>
+                <span className="game-hub-ico root-ico" aria-hidden>√</span><span className="game-hub-name">{t("wordNumMenu")}</span>
               </button>
-              <button type="button" className="big duel-hub caylak-hub okey101-hub" aria-label="101" onClick={() => withTerms("okey", () => onNumOkey?.("101"))}>
-                <span className="w101-name hub-rack-wrap"><HubRackIcon mode="101" label="101" /></span>
-              </button>
+            )}
           </div>
-          {/* En alt sıra: solda Tavla, sağda Pişti (Kelimelerin Kök Değeri sol sütuna taşındı) */}
-          {onPisti && (
-            <div className="hub-row hub-wordnum-row hub-wordnum-split">
-              {/* Solda Tavla, sağda Pişti (yer değişti, kullanıcının isteği, 24.12.2026) */}
-              {onTavla ? <button type="button" className="big wordnum-hub tavla-hub" onClick={() => withTerms("tavla", onTavla)}><TavlaHubIcon /> {t("tavlaTitle")}</button> : <span className="hub-slot-empty" aria-hidden />}
-              {/* Pişti düğmesindeki kâğıtlar: kupa 1 (As) ve sinek 9 — toplam 19 (kullanıcının isteği) */}
-              <button type="button" className="big wordnum-hub pisti-hub" onClick={() => withTerms("pisti", onPisti)}><span className="pisti-hub-cards" aria-hidden><span className="red">A♥</span><span>9♣</span></span> {t("pistiTitle")}</button>
-            </div>
-          )}
-          {/* Kelimelerin Kök Değeri: Pişti ve Tavla'nın altında; solda Kök Değeri, sağda Batak (kullanıcının isteği) */}
-          {onWordNum && (
-            <div className="hub-row hub-kok-row">
-              {/* Kök Değeri şeridi ikiye bölündü: solda Batak, sağda Kök Değeri; yer değişti, 31.12.2026 (kullanıcının isteği, 31.12.2026) */}
-              {onBatak && <button type="button" className="big wordnum-hub batak-hub" onClick={() => withTerms("batak", onBatak)}><BatakHubIcon /> {t("batakTitle")}</button>}
-              <button type="button" className="leader-btn leader-wordnum hub-kok-btn login-btn login-email" onClick={onWordNum}>
-                {/* Girişteki siyah "E-posta ile bağlan" düğmesinin aynısı: parlak siyah, solda simge, büyük harf yazı (kullanıcının isteği, 24.12.2026) */}
-                <span className="login-ico" aria-hidden>√</span><span className="login-text">{t("wordNumMenu")}</span>
-              </button>
+          {roomsOpen && !sosyeteOpen && !carliOpen && !cayhaneOpen && !ozelOpen && (
+            <div className="lobby rooms-lobby" role="dialog" aria-label={t("roomPickTitle")}>
+              <div className="lobby-felt">
+                <button type="button" className="leave-round" onClick={() => setRoomsOpen(false)}>{t("back")}</button>
+                <div className="rooms-head"><h2><GameIcon game="wordokey" size="1.5em" /> {t("roomPickTitle")}</h2><p>{t("roomPickNote")}</p></div>
+                <div className="rooms-grid">
+                  {([
+                    ["cayhane-hub", <TeapotIcon />, t("playCaylak"), "caylak25", () => setCayhaneOpen(true)],
+                    ["carli-hub", <DiceIcon />, t("playCarli"), "carli", () => setCarliOpen(true)],
+                    ["ozel-hub", <CarIcon />, t("ozelShort"), "ozel2", () => setOzelOpen(true)],
+                    ["usta-hub", <TopHatIcon size="1.25em" />, t("playUsta"), "usta", () => setSosyeteOpen(true)],
+                  ] as const).map(([cls, icon, label, id, open]) => (
+                    <button key={cls} type="button" className={`big room-card ${cls}`} onClick={open}>
+                      <span className="room-card-ico" aria-hidden>{icon}</span><b>{label}</b>
+                      <small>{t("roomEntryFrom", { n: formatNumber(tableById(id)!.entry) })}</small>
+                    </button>
+                  ))}
+                </div>
+              </div>
             </div>
           )}
         </div>
@@ -592,8 +562,19 @@ export function Hub({ settings, onSettings, canResume, resumeLabel, onResume, on
           setOwner(false);
           setToast("🔒 Sahip modu kapalı");
         }
-      }}>{t("legal")} {t("copyright", { year: COPYRIGHT_YEAR })}{typeof __APP_VERSION__ !== "undefined" && ` · v ${__APP_VERSION__}`}{isOwner() && " · 🔓 Sahip modu"}</p>
+      }}>{t("legal")} {t("copyright", { year: COPYRIGHT_YEAR })}{typeof __APP_VERSION__ !== "undefined" && ` · v ${__APP_VERSION__.split(" · ")[0]}`}{isOwner() && " · 🔓 Sahip modu"}</p>
     </div>
+  );
+}
+
+/** Fifty Cent odasının simgesi: klasik araba (özgün çizim; önce hazır emojiydi). */
+function CarIcon() {
+  return (
+    <svg viewBox="0 0 48 32" width="1.5em" height="1em" aria-hidden>
+      <path d="M3 22 C3 16, 7 15, 12 14 L17 7 C18 5.5, 19 5, 21 5 H31 C33 5, 34 5.6, 35 7 L39 14 C44 14.5, 46 17, 46 22 C46 24, 45 25, 43 25 H5 C4 25, 3 24, 3 22 Z" fill="#c62828" stroke="#5d0f0f" strokeWidth="1.6" />
+      <path d="M17 13.5 L20.4 8.4 H26 V13.5 Z M28.5 13.5 V8.4 H32 L35.4 13.5 Z" fill="#cfe8f5" />
+      <circle cx="13" cy="25" r="5" fill="#222" /><circle cx="13" cy="25" r="2.2" fill="#ddd" /><circle cx="36" cy="25" r="5" fill="#222" /><circle cx="36" cy="25" r="2.2" fill="#ddd" />
+    </svg>
   );
 }
 
@@ -616,7 +597,7 @@ export function Practice({ settings, onStart, onBack }: { settings: Settings; on
   return (
     <div className="lobby ozel-lobby duel-lobby practice-lobby">
       <div className="lobby-felt">
-        <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
+        <button type="button" className="leave-round" onClick={onBack}>{t("back")}</button>
         <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span>🎓</span></span> {t("practiceTitle")} · {t("duelTwoPlayers")}</div>
         <div className="lobby-me">
           <Avatar name={name} seat={0} size="md" rate={myRate().rate} />
@@ -663,7 +644,7 @@ export function DuelSetup({ settings, onStart, onBack, second, onOnline, canSit 
   return (
     <div className="lobby ozel-lobby duel-lobby">
       <div className="lobby-felt">
-        <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
+        <button type="button" className="leave-round" onClick={onBack}>{t("back")}</button>
         <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span><span className="brand-tile room-w" style={{ color: "#1e8e3e" }}>W</span></span></span> {t(second ? "duel2Title" : "duelTitle")} · {t("duelTwoPlayers")}</div>
         <div className="lobby-me">
           <Avatar name={name} seat={0} size="md" rate={myRate().rate} />

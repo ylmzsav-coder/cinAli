@@ -6,7 +6,11 @@ import type { VoiceControl } from "../online/voice";
 import { VoiceButton } from "./Voice";
 import { TeaGlass } from "./GiftIcon";
 import { type CSSProperties, useEffect, useMemo, useRef, useState } from "react";
-import { CartIcon } from "./CartIcon";
+import { BotTag } from "./BotTag";
+import { chatDemo } from "../chatDemo";
+import { chatTermsAccepted } from "../terms";
+import { isAdult } from "../age";
+import { ChatTermsModal, LegalOverlay, type LegalKind } from "./Terms";
 import { BOT_PROFILES, BotLevel, bestArrangement, botStep, hardLettersFirst } from "../game/bot";
 import { Dictionary } from "../game/dictionary";
 import { duelHasMove, duelBotStep, duelCanExtend, duelNeedOf, duelEndTurn, duelExtend, duelOpen, duelPass, duelDraw, duelDiscard, duelAutoMove, duelTake } from "../game/duel";
@@ -181,7 +185,6 @@ interface Props {
   onSuspend?: () => void;
   /** Word 101: "Biten oyunlarım" listesinden aynı rakiple yeni oyun. */
   /** Oyundan mağazayı aç (yerel oyunda). */
-  onShop?: () => void;
   /** Çipli masa adı. */
   tableName?: string;
   /** Kimse bitiremedi: ücretsiz yeni oyun ya da iadeyle çıkış. */
@@ -203,9 +206,8 @@ interface Props {
 }
 
 /** Oyun bitince yeni oyuna kadar bekleme (sn). */
-export const AUTO_NEXT_SECONDS = 9;
 
-export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onSuspend, onShop, tableName, carry, tableId, duelArrange = false, seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
+export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom = false, voice, playerMenu, dict, state, level, speed, turnSeconds, sound, vibration, onChange, onExit, onNewGame, onContinue, onLeave, onSuspend, tableName, carry, tableId, duelArrange = false, seatRates, seatChips, payout, prize = 0, idleStreak = 0 }: Props) {
   // Başarı oranı rozetleri: sizinki her zaman (güncel), çevrimiçi rakiplerinki sunucudan
   const rates = state.players.map((p, i) => (i === ME && !p.isBot ? myRate().rate : seatRates?.[i] ?? null));
   const chipsTotals = state.players.map((p, i) => (i === ME && !p.isBot ? myChipsWon() : seatChips?.[i] ?? null));
@@ -325,6 +327,12 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   const [profileSeat, setProfileSeat] = useState<number | null>(null);
   const [localChat, setLocalChat] = useState<ChatEvent[]>([]);
   const [chatOpen, setChatOpen] = useState(false);
+  // Bilgisayara karşı oyunda sohbet düğmesi yok; çevrimiçi masada 18 yaş üstü oyuncu sohbeti ilk açışta kuralları onaylar
+  const hasChat = !!chat || chatDemo();
+  const [chatTerms, setChatTerms] = useState(false);
+  const [chatLegal, setChatLegal] = useState<LegalKind | null>(null);
+  const termsRoom = tableId?.startsWith("usta") ? "sosyete" : "fifty";
+  const toggleChat = () => (!chatOpen && isAdult() && !chatTermsAccepted(termsRoom) ? setChatTerms(true) : setChatOpen((v) => !v));
   const lastSentRef = useRef(0);
   const chatEvents = chat ? chat.events : localChat;
   const [chatNow, setChatNow] = useState(() => Date.now());
@@ -460,26 +468,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
   // kazanınca çipler "+… çip kazandınız" yazısına akar
   const winKumbara = false as boolean;
   const endFitRef = useFitToScreen<HTMLDivElement>(0.55, showScores || state.phase === "handOver" || state.phase === "gameOver");
-  // Oyun bitince 9 sn sayaç: masadan ayrılmazsa aynı masada yeni oyun başlar (Word 101'de rövanş)
-  const autoNext = state.phase !== "gameOver" ? undefined : state.duel ? (remote ? undefined : onContinue) : (carry ? carry.onReplay : onContinue);
-  const [autoLeft, setAutoLeft] = useState<number | null>(null);
-  const autoRef = useRef(autoNext);
-  autoRef.current = autoNext;
-  // Akışta paylaş: Akış sayfası açılmaz, paylaşım arka planda yapılır; oyun sonu sayacı durmadan sürer
+  // Akışta paylaş: Akış sayfası açılmaz, paylaşım arka planda yapılır
   const [shooting, setShooting] = useState(false);
   const [moment, setMoment] = useState<{ seed: number; done?: boolean; err?: string } | null>(null);
-  const hasAuto = !!autoNext;
-  useEffect(() => {
-    if (!hasAuto) { setAutoLeft(null); return; }
-    let n = AUTO_NEXT_SECONDS;
-    setAutoLeft(n);
-    const id = window.setInterval(() => {
-      n -= 1;
-      setAutoLeft(n);
-      if (n <= 0) { window.clearInterval(id); autoRef.current?.(); }
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [hasAuto, state.seed]);
   const kumbaraBase = playBalanceRef.current ?? Math.max(0, w.balance - (payout ?? 0));
 
   // ---- Kazanana çip yağmuru: çipler rakiplerden ödül yazısına uçar, metal bardağa dökülme sesi ----
@@ -882,7 +873,6 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
     window.addEventListener(BACK_EVENT, onBack);
     return () => window.removeEventListener(BACK_EVENT, onBack);
   });
-  const [surrenderAsk, setSurrenderAsk] = useState(false);
   // Düello hamle süresi (36 saat): kalan süre her dakika güncellenir; dolarsa sırası gelen kaybeder
   // ---- Kelime anlamı: yerdeki kelimeye dokununca Vikisözlük'ten ----
   const [meaning, setMeaning] = useState<{ word: string; status: "loading" | "ok" | "none" | "error" | "same" | "run"; data?: Meaning } | null>(null);
@@ -1184,7 +1174,7 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               {p.name} {playerMenu.isMuted(i) && <span aria-label={t("mutedTag")}>🔇</span>}{playerMenu.isBlocked?.(i) && <span aria-label={t("blockedTag")}>🚫</span>}
             </button>
           ) : (
-            <button type="button" className="name-btn" onClick={() => setProfileSeat(i)}>{p.name}</button>
+            <button type="button" className="name-btn" onClick={() => setProfileSeat(i)}>{p.name}{p.isBot && <BotTag />}</button>
           )}{" "}
           <span className="muted">({seatLabel(i)})</span>
         </div>
@@ -1229,24 +1219,15 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
           )}
         </div>
         <div className="topbar-center">
-          {onShop && (
-            <button type="button" className="buy-btn" onClick={onShop}>
-              <CartIcon />
-              {t("buyChips")}
-            </button>
-          )}
-          {/* Karşıdaki oyuncu: üst çubukta, Satın al'ın sağında */}
+          {/* Karşıdaki oyuncu: üst çubukta, ortada. Çip satışı yalnızca Mağaza'da (oyun ekranından kaldırıldı) */}
           <div className="topbar-opp">{renderOpp(duo ? 1 : 2, true)}</div>
         </div>
         <div className="topbar-actions">
           {/* Sosyete: sesli sohbet (oyuncular mikrofonu açınca konuşulur) */}
-          {voice && <VoiceButton voice={voice} onNote={(text, error) => setMessage({ text, error })} />}
+          {hasChat && voice && <VoiceButton voice={voice} onNote={(text, error) => setMessage({ text, error })} />}
           {/* Sarı mesaj düğmesi: bütün masalarda aynı (Sosyete ve Fifty Cent'te serbest yazı, diğerlerinde hazır mesaj ve emoji) */}
-          <button type="button" className={`chat-btn chat-room-btn ${chatOpen ? "on" : ""}`} onClick={() => setChatOpen((v) => !v)}
-            aria-label={t("chatOpen")} aria-expanded={chatOpen}>💬<span className="chat-room-label"> {t("chatNow")}</span></button>
-          {onLeave && !handOver && (
-            <button type="button" className="scores-btn surrender-btn" onClick={() => setSurrenderAsk(true)} title={t("surrender")}>🏳️<span className="scores-label">{t("surrender")}</span></button>
-          )}
+          {hasChat && <button type="button" className={`chat-btn chat-room-btn ${chatOpen ? "on" : ""}`} onClick={toggleChat}
+            aria-label={t("chatOpen")} aria-expanded={chatOpen}>💬<span className="chat-room-label"> {t("chatNow")}</span></button>}
           <button type="button" className="scores-btn" onClick={() => setShowScores(true)} title={t("scores")}>📊<span className="scores-label">{t("scores")}</span></button>
           {/* Oyundan çık: ana menüdeki Kapat gibi en sağ köşede (bütün salonlarda) */}
           {onLeave && !handOver && (
@@ -1555,27 +1536,21 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
         </div>
       )}
 
-      {surrenderAsk && onLeave && (
-        <div className="modal-bg" onClick={() => setSurrenderAsk(false)}>
-          <div className="modal quit-modal" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={t("surrenderTitle")}>
-            <h3>🏳️ {t("surrenderTitle")}</h3>
-            <p>{remote ? t("surrenderOnline") : duel ? t("surrenderDuel") : t("surrenderChip")}</p>
-            <div className="modal-actions">
-              <button type="button" className="danger" onClick={() => { setSurrenderAsk(false); onLeave(); }}>🏳️ {t("surrenderYes")}</button>
-              <button type="button" onClick={() => setSurrenderAsk(false)}>{t("cancel")}</button>
-            </div>
-          </div>
-        </div>
+      {chatTerms && (
+        <ChatTermsModal room={termsRoom} onAccept={() => { setChatTerms(false); setChatOpen(true); }} onClose={() => setChatTerms(false)}
+          onRead={() => { setChatTerms(false); setChatLegal("terms"); }} onPrivacy={() => { setChatTerms(false); setChatLegal("privacy"); }}
+          onCommunity={() => { setChatTerms(false); setChatLegal("community"); }} />
       )}
+      {chatLegal && <LegalOverlay kind={chatLegal} onClose={() => setChatLegal(null)} />}
 
       {quitAsk && onLeave && (
         <div className="modal-bg" onClick={() => setQuitAsk(false)}>
-          <div className="modal quit-modal" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={t("quitTitle")}>
-            <h3>🚪 {t("quitTitle")}</h3>
+          <div className="modal quit-modal" onClick={(e) => e.stopPropagation()} role="alertdialog" aria-label={t("ctLeaveTitle")}>
+            <h3>🚪 {t("ctLeaveTitle")}</h3>
             <p>{remote ? t("leaveConfirm") : t("quitChip")}</p>
             <div className="modal-actions">
-              <button type="button" className="danger" onClick={() => { setQuitAsk(false); onLeave(); }}>{t("quitYes")}</button>
-              <button type="button" onClick={() => setQuitAsk(false)}>{t("cancel")}</button>
+              <button type="button" className="danger" onClick={() => { setQuitAsk(false); onLeave(); }}>{t("ctLeaveYes")}</button>
+              <button type="button" onClick={() => setQuitAsk(false)}>{t("ctLeaveLater")}</button>
             </div>
           </div>
         </div>
@@ -1676,10 +1651,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
               // Word 101: rövanş (aynı rakiple yeni oyun) ya da menü; 9 sn içinde menüye dönülmezse rövanş başlar
               <>
                 <div className="modal-actions">
-                  {onContinue && <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("duelRematch")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>}
+                  {onContinue && <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("duelRematch")}</button>}
                   <button type="button" className="next-leave" onClick={onNewGame}>{t("menu")}</button>
                 </div>
-                {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto no-shot">{t("autoNextIn", { n: autoLeft })}</p>}
               </>
             ) : state.phase === "gameOver" ? (
               <>
@@ -1687,10 +1661,9 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                   <>
                     <div className="banner">{t("noWinnerCarry", { n: carry.entry })}</div>
                     <div className="modal-actions">
-                      <button type="button" className="primary next-continue" onClick={carry.onReplay}>🔁 {t("noWinnerReplay")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>
+                      <button type="button" className="primary next-continue" onClick={carry.onReplay}>🔁 {t("noWinnerReplay")}</button>
                       <button type="button" className="next-leave" onClick={carry.onLeave}>🚪 {t("noWinnerLeave", { n: carry.entry })}</button>
                     </div>
-                    {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto no-shot">{t("autoNextIn", { n: autoLeft })}</p>}
                   </>
                 ) : (
                   <>
@@ -1731,13 +1704,12 @@ export function Game({ remote, chat, chatEnabled = true, onChatEnabled, chatRoom
                       <>
                         {/* no-shot: paylaşılan oyun sonu resminde düğmeler görünmez (kullanıcının isteği) */}
                         <div className="modal-actions no-shot">
-                          <button type="button" className="primary next-continue" onClick={onContinue}>🔁 {t("continueGame")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>
-                          <button type="button" className="next-leave" onClick={onNewGame}>🚪 {t("leaveTableEnd")}</button>
+                          <button type="button" className="primary next-continue" onClick={onContinue}>{t("ctAgain")}</button>
+                          <button type="button" className="next-leave" onClick={onNewGame}>{t("ctMenu")}</button>
                         </div>
-                        {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto no-shot">{t("autoNextIn", { n: autoLeft })}</p>}
                       </>
                     ) : (
-                      <button type="button" className="primary next-leave no-shot" onClick={onNewGame}>🚪 {t("leaveTableEnd")}</button>
+                      <button type="button" className="primary next-leave no-shot" onClick={onNewGame}>{t("ctMenu")}</button>
                     )}
                   </>
                 )}

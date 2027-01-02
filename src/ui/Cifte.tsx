@@ -5,7 +5,6 @@
 import { MatchGame, type Home, type Variant } from "./MatchGame";
 import { SymTile } from "./Uzay";
 import { CSYMBOLS, FIGS, TARGET, type CfState, type CfTile, type CSym, autoStep, botStep, discardCifte, drawCifte, takeCifte, newCifte, pairCount, VERSION } from "../cifte/engine";
-import { UzayIcon } from "../uzay/art";
 
 const JOKER = "jstar";
 const BLANK = "blank";
@@ -54,7 +53,6 @@ type S = Variant["newGame"] extends (...a: never[]) => infer R ? R : never;
 
 export const CIFTE: Variant = {
   id: "cifte", saveKey: "wordokey.cifte", stakeKey: "wordokey.cifteStake", introKey: "wordokey.cifteIntroHide", version: VERSION,
-  Icon: UzayIcon,
   cols: COLS,
   seats: 2,
   keys: { title: "ciftetelliButton", introTitle: "cfIntroTitle", introText: "cfIntroText", progress: "cfProgress", hintFirst: "uzHintFirst", forfeited: "cfForfeited", win: "cfWin", lost: "cfLost" },

@@ -469,7 +469,7 @@ function SettingsPanel({ settings, onSettings }: { settings: Settings; onSetting
         )}
       </ul>
       <BlockedList />
-      <p className="muted small app-version">Word Uzay Okey · v {typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__ : ""}</p>
+      <p className="muted small app-version">Word Uzay Okey · v {typeof __APP_VERSION__ !== "undefined" ? __APP_VERSION__.split(" · ")[0] : ""}</p>
     </div>
   );
 }

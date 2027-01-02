@@ -9,13 +9,14 @@ import { chatTermsAccepted } from "../terms";
 import { ChatTermsModal, LegalOverlay, type LegalKind } from "./Terms";
 import { VoiceButton } from "./Voice";
 import type { ChatChannel } from "./Game";
+import { chatDemo } from "../chatDemo";
 
 const ME = 0;
 
 /**
  * Çiftetelli ve Uzay masasında sohbet: hazır mesaj ve emoji (herkes), serbest yazışma (18+, küfür filtresi
- * sunucuda) ve sesli sohbet düğmesi (çevrimiçi). Çevrimiçi değilken (bilgisayara karşı) mesajlar
- * cihazda kalır, bilgisayar bazen cevap verir.
+ * sunucuda) ve sesli sohbet düğmesi (çevrimiçi). Bilgisayara karşı oyunda hiç görünmez
+ * (yalnızca deneme ayarıyla, bkz. chatDemo.ts).
  */
 export function MatchChat({ room = "cifte", chat, voice, names, sound, onNote }: {
   room?: "cifte" | "uzay" | "pisti" | "tavla" | "okey" | "batak";
@@ -99,6 +100,9 @@ export function MatchChat({ room = "cifte", chat, voice, names, sound, onNote }:
 
   // 18 yaş üstü oyuncu sohbeti ilk açışta kuralları onaylar
   const toggle = () => (open ? setOpen(false) : isAdult() && !chatTermsAccepted(room) ? setTerms(true) : setOpen(true));
+
+  // Bilgisayara karşı oyunda sohbet düğmesi yok: karşıda okuyacak kimse olmaz (02.01.2027)
+  if (!chat && !chatDemo()) return null;
 
   return (
     <>

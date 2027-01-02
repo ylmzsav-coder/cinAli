@@ -37,6 +37,8 @@ type Kind = "win" | "lose";
 const buffers: Partial<Record<Kind, AudioBuffer>> = {};
 const pending: Partial<Record<Kind, Promise<AudioBuffer | null>>> = {};
 const LENGTH: Record<Kind, number> = { win: 7, lose: 5 };
+/** Çalma seviyesi: kaybetme kaydı kazanma kaydından 8 dB yüksekti; ikisi de oyun sesleriyle aynı düzeye (yaklaşık −18 LUFS) getirilir. */
+const PLAY_GAIN: Record<Kind, number> = { win: 0.85, lose: 0.33 };
 const VOL: Record<Kind, number> = { win: 0.6, lose: 2.2 };
 
 function render(kind: Kind): Promise<AudioBuffer | null> {
@@ -89,6 +91,7 @@ function play(kind: Kind) {
   if (!a) return;
   stopJingle();
   const g = a.createGain();
+  g.gain.value = PLAY_GAIN[kind];
   g.connect(a.destination);
   current = g;
   void render(kind).then((buf) => {

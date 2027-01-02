@@ -51,7 +51,7 @@ Bu dosya her yeni oturumun başında okunur.
   Tavla hamle süresi 57 sn (19 × 3; kullanıcının isteği, `TAVLA_TURN_SECONDS`); diğer masalar 38 sn.
 - **Rakibin hamlesi izlenebilir olmalı (kullanıcının isteği, 02.01.2027):** Tavla'da rakip pulu bir kez hafifçe kalkıp yavaşça kayar (yanıp sönmez, beklemez);
   kalktığı yerde kesik daire, gelen pulda sarı halka kalır (`BOT_MS`, `LIFT_MS`, `SLIDE_MS`, `src/ui/Tavla.tsx`). Çift atınca da iki zar görünür (dört değil). Kırılan pul ortaya fırlar, çubuk kırmızı yanar, "KIRIK" yazar; ne yapılacağı ipucunda söylenir. Tavla sesleri (zar, pul, kırma, toplama) ElevenLabs ile üretildi (`public/audio/tavla-*.m4a`, `tavlaSound`, `src/feedback.ts`); API anahtarı depoya yazılmaz.
-  Tavla bitince yeni oyun kendiliğinden başlamaz (9 sn sayaç yok), yalnızca "Tekrar oyna" ile; diğer oyunlarda sayaç sürer.
+  Oyun bitince yeni oyun kendiliğinden başlamaz (sayaç yok), yalnızca "Tekrar oyna" ile (bütün oyunlar).
   Pul, zarların toplamıyla tek seferde oynatılabilir (4-3'te 7 hane; çiftte 4 zara kadar; ara haneler kurala uygunsa; `reach`, `moveTo`, `src/tavla/engine.ts`).
   Okey ve 101 Okey'de bilgisayar 1 sn'de çeker, 1,5 sn'de atar; son atılan taş sarı çerçevelidir (`just-thrown`, `src/ui/NumOkey.tsx`). Bu süreler kısaltılmaz.
 - **Okey ve 101 Okey (kullanıcının kararı, Aralık 2026):** ana menüde Word 101 Masa 1 ve Masa 2 düğmelerinin yerinde
@@ -90,6 +90,18 @@ Bu dosya her yeni oturumun başında okunur.
   bilgisayarlara karşı oynanır (`src/batak/engine.ts`, `src/ui/Batak.tsx`). Toplam 8 oyun (Word Okey, Okey, 101 Okey,
   Tavla, Pişti, Batak, Uzay, Çiftetelli; Kelimelerin Kök Değeri oyun sayılmaz; kullanıcının sayımı, 31.12.2026).
 - Firebase sunucu ayarları henüz girilmedi: "Firebase'e yayınla" adımı başarılı görünse de atlanır, çevrimiçi oyun kapalıdır.
+
+- **Yayın öncesi düzeltmeler (kullanıcının isteği, 02.01.2027; yukarıdaki eski kararlarla çelişirse bu madde geçerlidir):**
+  Ana menüde 8 oyun aynı düzende düğmedir (simge + ad, `GameIcon`, `src/ui/GameIcon.tsx`; ıstaka ve kâğıt çizimli eski düğmeler kalktı); Word Okey tek düğme,
+  Çayhane / Çarli / Fifty Cent / Sosyete onun içindeki oda seçiminde. Hiçbir oyunda yeni oyun kendiliğinden başlamaz (9 sn sayaç kalktı), yalnızca "Tekrar oyna" ile;
+  oyun sonu düğmeleri her oyunda "Tekrar oyna" ve "Ana menü". Çıkış tek düğme ("Teslim ol" kalktı); oyun içinde "Satın al" yok.
+  Bilgisayar oyuncunun adının yanında robot simgesi (`BotTag`) durur. Sunucu kapalıyken sohbet, mikrofon, Facebook ve e-posta girişi gösterilmez
+  (açılınca kendiliğinden gelir; denemek için `wordokey.chatDemo` = "1"); sohbet kuralları oyuna girişte değil, sohbet ilk açılınca sorulur.
+  Her oyunun resimli rehberi vardır (`GameGuide`), ilk girişte bir kez açılır. Okey ve 101 Okey'de Seri/Çift diz ıstakanın yanında, deste sağda "At"ın yanında, gösterge ile okey taşı adıyla yan yana;
+  Okey'de bitirme taşı ortadaki alana bırakılır. Batak'ta tek gösterge ("2 / 4 el"). Uzay ve Çiftetelli'de gezegen adları Türkçe, dizilen taş yeşil çerçeveli, joker iki oyunda da YILDIRIM.
+  Kâğıt oyunlarının sesleri `public/audio/kagit-*.m4a`; kazanma ve kaybetme müziği bütün oyunlarda aynı (`useEndMusic`). Hitap "sen".
+  Ekran boyutları: her ekran 568 × 320 telefondan 1920 × 950 bilgisayara kadar denendi. 1000 × 600 ve üstünde kök yazı boyutu büyür (`src/styles.css` sonundaki
+  "Ekran boyutları" bölümü); yeni ölçüler px yerine rem ile yazılır ki bilgisayarda da büyüsün.
 
 ## Firebase kurulunca yapılacaklar ve diğer hatırlatmalar (hatırlatma listesi)
 Kullanıcının isteği (Aralık 2026): her oturumun ilk cevabında bu listeyi kısaca hatırlat. Kullanıcı bir maddeyi

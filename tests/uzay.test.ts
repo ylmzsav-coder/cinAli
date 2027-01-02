@@ -27,7 +27,7 @@ describe("Uzay", () => {
     }
   });
 
-  it("adlar: gezegenler İngilizce; Türkçede GÜNEŞ, AY, YILDIZ, ASTRONOT, UZAYLI, MEKİK", () => {
+  it("adlar: Türkçede hepsi Türkçe: DÜNYA, GÜNEŞ, AY, YILDIZ, ASTRONOT, UZAYLI, MEKİK", () => {
     expect(SYM_NAME.world).toBe("WORLD");
     expect(SYM_NAME.alien).toBe("ALIEN");
     expect(SYM_NAME.shuttle).toBe("SHUTTLE");
@@ -37,7 +37,7 @@ describe("Uzay", () => {
     expect(symName("astronaut", "tr")).toBe("ASTRONOT");
     expect(symName("alien", "tr")).toBe("UZAYLI");
     expect(symName("shuttle", "tr")).toBe("MEKİK");
-    expect(symName("world", "tr")).toBe("WORLD");
+    expect(symName("world", "tr")).toBe("DÜNYA");
     expect(symName("alien", "en")).toBe("ALIEN");
     expect(symName("bulb", "tr")).toBe("YILDIRIM");
     expect(SYM_NAME.bulb).toBe("LIGHTNING");

@@ -3,6 +3,7 @@
  * ve karşılama kartındaki "📖 Oyun kuralları" bağlantısı + penceresi (Uzay ve Çiftetelli'deki gibi).
  */
 import { useState } from "react";
+import { GameGuide } from "./GameGuide";
 import { RULES } from "../game/engine";
 import { SOSYETE_OPEN_NEED, TOP_SCORER_BONUS_RATE } from "../economy/tables";
 import { gameLang, type LangCode } from "../game/lang";
@@ -78,21 +79,13 @@ export function RuleList({ items }: { items: string[] }) {
   );
 }
 
-/** Karşılama kartındaki "📖 Oyun kuralları" bağlantısı; onOpen verilmezse Word Okey kuralları pencerede açılır. */
+/** Karşılama kartındaki "📖 Oyun kuralları" bağlantısı; onOpen verilmezse Word Okey anlatımı açılır (resimli adımlar + bütün kurallar). */
 export function LobbyRulesLink({ onOpen }: { onOpen?: () => void }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <button type="button" className="link ct-rules-link" onClick={() => (onOpen ? onOpen() : setOpen(true))}>📖 {t("ctRules")}</button>
-      {open && (
-        <div className="modal-bg duel-intro-bg" onClick={() => setOpen(false)}>
-          <div className="modal duel-intro lobby-rules" role="dialog" aria-label={t("ctRules")} onClick={(e) => e.stopPropagation()}>
-            <h3>📖 {t("ctRules")}</h3>
-            <RuleList items={wordOkeyRules()} />
-            <div className="modal-actions"><button type="button" className="primary lobby-rules-ok" onClick={() => setOpen(false)}>{t("duelIntroOk")}</button></div>
-          </div>
-        </div>
-      )}
+      {open && <GameGuide game="wordokey" onClose={() => setOpen(false)} />}
     </>
   );
 }

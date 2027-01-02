@@ -1,4 +1,3 @@
-import { MicIcon } from "./MicIcon";
 /**
  * Çek-at oyunu ekranı (Uzay, Çiftetelli): masa seçimi (giriş ücreti), oyun ekranı ve sonuç penceresi.
  * Sunucu açıkken (CLOUD) masa çevrimiçidir: gerçek oyuncularla eşleşilir, boş koltuklara bilgisayar oturur;
@@ -30,7 +29,11 @@ import { RocketLaunch } from "./RocketLaunch";
 import { LobbyRulesLink } from "./LobbyRules";
 import { playLose, stopJingle } from "../jingles";
 import { SitFriendChoices, TableLobby } from "./Lobby";
-import { AUTO_NEXT_SECONDS } from "./Game";
+import { BotTag } from "./BotTag";
+import { GameGuide, useGuide } from "./GameGuide";
+import { GameIcon } from "./GameIcon";
+import { RoomTag } from "./RoomTag";
+import { roomHasChat } from "../chatDemo";
 import { momentShareError, shareMomentNow } from "./Feed";
 import { captureElement } from "../feed";
 import type { MatchAction } from "../match/rules";
@@ -72,7 +75,6 @@ export interface Variant {
   stakeKey: string;
   introKey: string;
   version: number;
-  Icon: (p: { size?: string }) => ReactNode;
   keys: { title: StringKey; introTitle: StringKey; introText: StringKey; progress: StringKey; hintFirst: StringKey; forfeited: StringKey; win: StringKey; lost: StringKey };
   newGame: (names: string[], bots: boolean[], seed: number) => AnyState;
   botStep: (s: AnyState) => AnyState;
@@ -205,7 +207,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   online?: MatchOnline;
   /** Çevrimiçi: lobide Otur / Arkadaşla oyna masayı sunucuda açar. */
   onOnline?: (kind: "public" | "create", table: TableConfig) => void }) {
-  const { Tile, Icon, keys: K } = V;
+  const { Tile, keys: K } = V;
   const bank = useWallet();
   // Oyun bitmeden çıkılmışsa (uygulama kapatıldı, geri tuşu vb.) oyuncu yenilmiş sayılır: yarım oyun silinir
   const [forfeited] = useState(() => {
@@ -222,8 +224,6 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   // Oyunun masa ücretleri (Çiftetelli 100/250/500, Uzay 100/250/500); kayıtlı ücret listede yoksa ilki
   const STAKES = matchStakes(V.id);
   const [entry, setEntry] = useState(() => { const r = read<number>(V.stakeKey); return STAKES.some((x) => x.entry === r) ? r! : STAKES[0].entry; });
-  const [intro, setIntro] = useState(false) /* sohbetli masa: ilk girişte nasıl oynanır yerine sohbet kuralları kartı (Menu) */;
-  const [introHide, setIntroHide] = useState(false);
   const [friendWait, setFriendWait] = useState(false);
   const [sitWait, setSitWait] = useState(false);
   const [selected, setSelected] = useState<number | null>(null);
@@ -236,6 +236,8 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   const [msg, setMsg] = useState<string | null>(null);
   const name = settings.name || t("defaultName");
   const sound = settings.sound !== false;
+
+  const guide = useGuide(V.introKey, !online && !localSaved);
 
   const save = (s: Saved | null) => { if (online) return; setSaved(s); write(V.saveKey, s); };
   // Yarım oyunu bırakma: yenilgi yazılır, kayıt silinir (masadan ayrıl, geri tuşu, ekrandan çıkış)
@@ -318,27 +320,10 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
     reshufflesRef.current = reshuffles;
   }, [reshuffles]);
 
-  // Oyun bitince 9 sn sayaç: sonuç penceresi açıkken masadan ayrılmazsa aynı girişle yeni oyun başlar
-  const endShown = saved?.state.phase === "over" && !(saved.state.winner === ME && rocket !== "done");
-  const [autoLeft, setAutoLeft] = useState<number | null>(null);
-  // Akışta paylaş: Akış sayfası açılmaz, paylaşım arka planda yapılır; oyun sonu sayacı durmadan sürer
+  // Akışta paylaş: Akış sayfası açılmaz, paylaşım arka planda yapılır
   const [shooting, setShooting] = useState(false);
   const [moment, setMoment] = useState<{ seed: number; done?: boolean; err?: string } | null>(null);
   const overRef = useRef<HTMLDivElement>(null);
-  const againRef = useRef<() => void>(() => {});
-  againRef.current = () => { if (saved) start(saved.entry, saved.state.players.length < (V.seats ?? 4)); };
-  useEffect(() => {
-    if (!endShown || (online && !online.again)) { setAutoLeft(null); return; }
-    let n = AUTO_NEXT_SECONDS;
-    setAutoLeft(n);
-    const id = window.setInterval(() => {
-      n -= 1;
-      setAutoLeft(n);
-      if (n <= 0) { window.clearInterval(id); againRef.current(); }
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [endShown, saved?.state.seed]);
-
   // Oyun bitince ödeme: kazanana ödül, berabere biterse giriş iadesi
   useEffect(() => {
     if (online || !saved || saved.settled || saved.state.phase !== "over") return;
@@ -462,12 +447,12 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
     return (
       <div className={`lobby ozel-lobby duel-lobby ct-lobby ${V.id}-lobby`}>
         <div className="lobby-felt">
-          <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
-          <div className="seat-top room-seat"><span className="room-radar small" aria-hidden><span><Icon size="1.1em" /></span></span> {t(K.title)} · {t(V.seats === 2 ? "ctTwoPlayers" : "ctFourPlayers")}</div>
+          <button type="button" className="leave-round" onClick={onBack}>{t("back")}</button>
+          <div className="seat-top room-seat"><GameIcon game={V.id} /> {t(K.title)} · {t(V.seats === 2 ? "ctTwoPlayers" : "ctFourPlayers")}</div>
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
-              <div className="room-tag">💬 <MicIcon size="1em" /> {t("sosyeteChat")}</div>
+              <RoomTag voice />
               <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
                 {STAKES.map((x) => (
                   <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => { setEntry(x.entry); write(V.stakeKey, x.entry); }}>
@@ -477,23 +462,14 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
                 ))}
               </div>
               {/* Otur: çevrimiçi masa (sunucu açıkken), değilse bilgisayarlarla cihazda */}
-              <SitFriendChoices onSit={() => (onOnline || wallet.snapshot.balance < entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => (onOnline ? start(entry, true) : setFriendWait(true))} note={t("sosyeteFriendNote")} />
-              <LobbyRulesLink onOpen={() => setIntro(true)} />
+              <SitFriendChoices onSit={() => (onOnline || wallet.snapshot.balance < entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => (onOnline ? start(entry, true) : setFriendWait(true))} note={t(roomHasChat() ? "sosyeteFriendNote" : "friendRoomNote")} />
+              <LobbyRulesLink onOpen={guide.show} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t(K.forfeited)}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
             </div>
           </div>
         </div>
-        {intro && (
-          <div className="modal-bg duel-intro-bg" onClick={() => setIntro(false)}>
-            <div className="modal duel-intro" role="dialog" aria-label={t(K.title)} onClick={(e) => e.stopPropagation()}>
-              <h3><Icon /> {t(K.introTitle)}</h3>
-              {t(K.introText).split("\n").map((line, i) => <p key={i}>{line}</p>)}
-              <label className="duel-intro-hide"><input type="checkbox" checked={introHide} onChange={(e) => setIntroHide(e.target.checked)} /> {t("duelIntroHide")}</label>
-              <div className="modal-actions"><button type="button" className="primary duel-intro-ok" onClick={() => { if (introHide) write(V.introKey, "1"); setIntro(false); }}>{t("duelIntroOk")}</button></div>
-            </div>
-          </div>
-        )}
+        {guide.open && <GameGuide game={V.id} onClose={guide.close} />}
       </div>
     );
   }
@@ -664,7 +640,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
     return (
       <div key={i} className={`ct-seat ct-${pos} ${state.current === i && !over ? "turn" : ""}`}>
         <Avatar name={p.name} seat={i} size="sm" />
-        <span className="ct-seat-name">{p.name} · {p.rack.length}</span>
+        <span className="ct-seat-name">{p.name}{p.bot && <BotTag />} · {p.rack.length}</span>
         {n !== 2 && <span className={`ct-pile${useful ? " helpful" : ""}`}>{top ? <Tile tile={top} small extra={i === prevOf(ME, n) && canDraw ? "ct-drag-src" : ""}
           onPointerDown={i === prevOf(ME, n) && canDraw ? (e) => startDrag(e, "take") : undefined}
           onClick={i === prevOf(ME, n) && canDraw ? () => { if (!suppressClick.current) pull("take"); } : undefined} /> : <span className="ct-empty" />}</span>}
@@ -678,7 +654,7 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
   return (
     <div className={`ct-game ${V.id}-game${n === 2 ? " ct-duo" : ""}`}>
       <div className="ct-top seat-up">
-        <span className="ct-title"><Icon /> <span className="ct-title-text">{t(K.title)}</span><span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(topSeat, "top")}
+        <span className="ct-title"><GameIcon game={V.id} /> <span className="ct-title-text">{t(K.title)}</span><span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>{seatView(topSeat, "top")}
         <span className="ct-pairs" aria-live="polite">{t(K.progress, { n: pairs, total: V.target })}</span>
         {/* Masadan ayrıl: ana menüdeki Kapat gibi en sağ köşede */}
         <MatchChat room={V.id} chat={online?.chat} voice={online?.voice} names={state.players.map((p) => p.name)} sound={sound} onNote={setMsg} />
@@ -704,8 +680,8 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
           <div className="ct-center-row">
             {!V.home && <button type="button" className="ct-sort" onClick={() => { let ids: Slots; if (V.home) ids = layoutSlots(Array(RACK_SLOTS).fill(null), V.sortRack(rack), V.home); else { ids = V.sortRack(rack).map((x) => x.id); while (ids.length < RACK_SLOTS) ids.push(null); } setSlots(ids); setSelected(null); }}>↕ {t("ctSort")}</button>}
             <button type="button" className={`ct-deck ${myTurn && state.phase === "draw" ? "ready" : ""}`} disabled={!canDraw} onPointerDown={(e) => startDrag(e, "deck")} onClick={() => { if (!suppressClick.current) pull("deck"); }} aria-label={t("ctDeck")}>
-              <span className="ct-deck-n">{state.deck.length}</span>
-              <span>{t("ctDeckDraw")}</span>
+              <span className="ct-deck-draw">{t("ctDeckDraw")}</span>
+              <small className="ct-deck-n">{t("deckLeftN", { n: state.deck.length })}</small>
             </button>
             <button type="button" data-drop="discard" className={`ct-discard ${canDiscard && (selected !== null || dragging?.kind === "tile") ? "ready" : ""} ${dragging?.target === "discard" ? "over" : ""}`}
               disabled={!(myTurn && state.phase === "discard")}
@@ -776,13 +752,12 @@ export function MatchGame({ variant: V, settings, onBack, onShop, online, onOnli
           <div ref={overRef} className="modal ct-over" role="dialog">
             {/* Kazanınca Word Okey'deki gibi: çipler rakiplerden uçup Kumbara'ya düşer */}
             {w === ME && saved.settled && (saved.payout ?? 0) > 0 ? <WinKumbara prize={saved.payout!} from=".ct-seat" sound={sound} vibration={settings.vibration !== false} />
-              : <h3>{w === ME ? `🎉 ${t(K.win)}` : w === null ? `🤝 ${t("ctDrawn")}` : <><Icon /> {t(K.lost, { name: state.players[w].name })}</>}</h3>}
+              : <h3>{w === ME ? `🎉 ${t(K.win)}` : w === null ? `🤝 ${t("ctDrawn")}` : t(K.lost, { name: state.players[w].name })}</h3>}
             {w !== ME && <p>{w === null ? <>{t("ctRefund")} <Chips amount={saved.entry} /></> : t("ctLostChips", { n: saved.entry.toLocaleString() })}</p>}
             <div className="modal-actions no-shot">
-              {(!online || online.again) && <button type="button" className="primary ct-again" onClick={() => start(saved.entry, saved.state.players.length < (V.seats ?? 4))}>{t("ctAgain")}{autoLeft !== null && autoLeft > 0 ? ` · ${autoLeft}` : ""}</button>}
+              {(!online || online.again) && <button type="button" className="primary ct-again" onClick={() => start(saved.entry, saved.state.players.length < (V.seats ?? 4))}>{t("ctAgain")}</button>}
               <button type="button" className="ct-menu" onClick={exit}>{t("ctMenu")}</button>
             </div>
-            {autoLeft !== null && autoLeft > 0 && <p className="muted small next-auto no-shot">{t("autoNextIn", { n: autoLeft })}</p>}
             {msg && <p className="duel-soon">{msg}</p>}
             {/* Kazanılan oyunun anı: pencerenin ekran görüntüsü Akış'ta paylaşılabilir (oyuncu isterse) */}
             {w === ME && (

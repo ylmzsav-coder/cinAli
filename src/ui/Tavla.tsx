@@ -24,6 +24,12 @@ import { WinKumbara } from "./WinKumbara";
 import { LobbyRulesLink } from "./LobbyRules";
 import { SitFriendChoices, TableLobby } from "./Lobby";
 import { shortLeft } from "./timeLeft";
+import { BotTag } from "./BotTag";
+import { GameGuide, useGuide } from "./GameGuide";
+import { GameIcon } from "./GameIcon";
+import { RoomTag } from "./RoomTag";
+import { roomHasChat } from "../chatDemo";
+import { useEndMusic } from "./endMusic";
 import { stopJingle } from "../jingles";
 
 const ME: Seat = 0;
@@ -62,15 +68,6 @@ export function Die({ n, used = false, className = "" }: { n: number; used?: boo
   );
 }
 
-/** Ana menüdeki Tavla düğmesinin simgesi: iki zar (özgün çizim). */
-export function TavlaHubIcon() {
-  return (
-    <span className="tavla-hub-dice" aria-hidden>
-      <Die n={6} /><Die n={3} />
-    </span>
-  );
-}
-
 /** Tahtadaki sütun sırası: üst sıra 12→23, alt sıra 11→0 (ortada kırık pullar). */
 const TOP = [12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
 const BOTTOM = [11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0];
@@ -84,8 +81,6 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
   });
   const [saved, setSaved] = useState<Saved | null>(() => loadSaved());
   const stake = TAVLA_STAKES[0];
-  const [intro, setIntro] = useState(false) /* sohbetli masa: ilk girişte nasıl oynanır yerine sohbet kuralları kartı (Menu) */;
-  const [introHide, setIntroHide] = useState(false);
   const [sitWait, setSitWait] = useState(false);
   const [friendWait, setFriendWait] = useState(friend);
   const [leaveAsk, setLeaveAsk] = useState(false);
@@ -93,6 +88,8 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
   const [sel, setSel] = useState<number | null>(null);
   const name = settings.name || t("defaultName");
   const sound = settings.sound !== false;
+  const guide = useGuide(INTRO_KEY, !saved && !friend);
+  useEndMusic(saved?.state.phase === "over", saved?.state.winner === null || saved?.state.winner === undefined ? null : saved.state.winner === ME, sound);
 
   const save = (s: Saved | null) => { setSaved(s); write(SAVE_KEY, s); };
   const forfeit = (s: Saved | null) => { if (s && s.state.phase !== "over") recordMatch(`tavla:${s.state.seed}`, false); write(SAVE_KEY, null); };
@@ -359,35 +356,26 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
     return (
       <div className="lobby ozel-lobby duel-lobby ct-lobby pisti-lobby tavla-lobby">
         <div className="lobby-felt">
-          <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
-          <div className="seat-top room-seat"><TavlaHubIcon /> {t("tavlaTitle")} · {t("ctTwoPlayers")}</div>
+          <button type="button" className="leave-round" onClick={onBack}>{t("back")}</button>
+          <div className="seat-top room-seat"><GameIcon game="tavla" /> {t("tavlaTitle")} · {t("ctTwoPlayers")}</div>
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
-              <div className="room-tag">💬 {t("sosyeteChat")}</div>
+              <RoomTag />
               <div className="room-stake ozel-stake single" role="radiogroup" aria-label={t("entry")}>
                 <button type="button" role="radio" aria-checked className="on">
                   <span><Chips amount={stake.entry} /></span>
                   <span className="room-stake-arrow">→ <Chips amount={stake.prize} /></span>
                 </button>
               </div>
-              <SitFriendChoices onSit={() => (wallet.snapshot.balance < stake.entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => setFriendWait(true)} note={t("sosyeteFriendNote")} />
-              <LobbyRulesLink onOpen={() => setIntro(true)} />
+              <SitFriendChoices onSit={() => (wallet.snapshot.balance < stake.entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => setFriendWait(true)} note={t(roomHasChat() ? "sosyeteFriendNote" : "friendRoomNote")} />
+              <LobbyRulesLink onOpen={guide.show} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t("tavlaForfeited")}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
             </div>
           </div>
         </div>
-        {intro && (
-          <div className="modal-bg duel-intro-bg" onClick={() => setIntro(false)}>
-            <div className="modal duel-intro tavla-intro" role="dialog" aria-label={t("tavlaTitle")} onClick={(e) => e.stopPropagation()}>
-              <h3>🎲 {t("tavlaIntroTitle")}</h3>
-              {t("tavlaIntroText").split("\n").map((line, i) => <p key={i}>{line}</p>)}
-              <label className="duel-intro-hide"><input type="checkbox" checked={introHide} onChange={(e) => setIntroHide(e.target.checked)} /> {t("duelIntroHide")}</label>
-              <div className="modal-actions"><button type="button" className="primary duel-intro-ok" onClick={() => { if (introHide) write(INTRO_KEY, "1"); setIntro(false); }}>{t("duelIntroOk")}</button></div>
-            </div>
-          </div>
-        )}
+        {guide.open && <GameGuide game={"tavla"} onClose={guide.close} />}
       </div>
     );
   }
@@ -449,7 +437,7 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
   return (
     <div className="ct-game tavla-game">
       <div className="ct-top seat-up pisti-top">
-        <span className="ct-title"><TavlaHubIcon /> <span className="ct-title-text">{t("tavlaTitle")}</span>
+        <span className="ct-title"><GameIcon game="tavla" /> <span className="ct-title-text">{t("tavlaTitle")}</span>
           <span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>
         {/* Sohbet düğmesi üst çubuğun ortasında (kullanıcının isteği) */}
         <span className="tv-chat"><MatchChat room="tavla" names={[...st.names]} sound={sound} onNote={setMsg} /></span>
@@ -465,8 +453,8 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
         <div className="tv-side">
           <div className={`tv-seat opp ${st.current === opp && !over ? "turn" : ""}`}>
             <Avatar name={st.names[opp]} seat={1} size="sm" />
-            <span className="tv-seat-name">{st.names[opp]}</span>
-            <small>{t("tavlaPips")} {pips(st, opp)} · {t("tavlaOff")} {st.off[opp]}</small>
+            <span className="tv-seat-name">{st.names[opp]}{st.bots[opp] && <BotTag />}</span>
+            <small><span>{t("tavlaPips")} {pips(st, opp)}</span><span>{t("tavlaOff")} {st.off[opp]}</span></small>
           </div>
           <div className="tv-center">
             {myTurn && st.phase === "roll" ? (
@@ -487,7 +475,7 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
           <div className={`tv-seat me ${myTurn ? "turn" : ""} ${timeFrac !== null ? "timed" : ""}`} style={tc ? ({ "--tc": tc } as CSSProperties) : undefined}>
             <Avatar name={st.names[ME]} seat={0} size="sm" />
             <span className="tv-seat-name">{st.names[ME]}</span>
-            <small>{t("tavlaPips")} {pips(st, ME)} · {t("tavlaOff")} {st.off[ME]}</small>
+            <small><span>{t("tavlaPips")} {pips(st, ME)}</span><span>{t("tavlaOff")} {st.off[ME]}</span></small>
             {secondsLeft !== null && <span className={`timer-badge tv-timer ${secondsLeft <= 10 ? "urgent" : ""}`} style={{ background: tc }} role="timer" aria-label={t("ctTimer", { n: secondsLeft })}>⏱ {shortLeft(secondsLeft)}</span>}
           </div>
         </div>

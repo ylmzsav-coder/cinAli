@@ -1,4 +1,3 @@
-import { MicIcon } from "./MicIcon";
 /**
  * Rakamlı Okey ve 101 Okey ekranı (4 kişi: oyuncu + 3 bilgisayar; tek masa, giriş 100, kazanana 400).
  * Word 101 masalarının yerine (kullanıcının isteği, Aralık 2026). Taşlar ıstakada parmakla sürüklenerek dizilir;
@@ -27,13 +26,17 @@ import { Chips } from "./Chips";
 import { KumbaraIcon } from "./Kumbara";
 import { ExitIcon } from "./ExitIcon";
 import { MatchChat } from "./MatchChat";
-import type { VoiceControl } from "../online/voice";
 import { WinKumbara, WIN_COUNT_FINISH } from "./WinKumbara";
 import { momentShareError, shareMomentNow } from "./Feed";
 import { captureElement } from "../feed";
 import { LobbyRulesLink } from "./LobbyRules";
 import { SitFriendChoices, TableLobby } from "./Lobby";
-import { AUTO_NEXT_SECONDS } from "./Game";
+import { BotTag } from "./BotTag";
+import { GameGuide, useGuide } from "./GameGuide";
+import { GameIcon } from "./GameIcon";
+import { useEndMusic } from "./endMusic";
+import { RoomTag } from "./RoomTag";
+import { roomHasChat } from "../chatDemo";
 import { shortLeft } from "./timeLeft";
 import { stopJingle } from "../jingles";
 
@@ -59,57 +62,7 @@ export function NumTile({ tile, okey, small = false, className = "", style, onPo
       role="img" aria-label={tile.fake ? "★" : `${tile.n}`}>
       {tile.fake ? <b className="nt-star">★</b> : <b style={{ color: COLORS[tile.c] }}>{tile.n}</b>}
       {!tile.fake && <i className="nt-dot" style={{ background: COLORS[tile.c] }} />}
-      {wild && <em className="nt-okey">OK</em>}
-    </span>
-  );
-}
-
-/** Ana menü simgesi: iki rakamlı taş. */
-/** Ana menü Okey ve 101 Okey düğmeleri: akçaağaç ıstakada bitmiş el (kullanıcının isteği). Renk sırası COLORS gibi. */
-type RackRows = ([number, number] | null)[][];
-/** Ana menüdeki Okey / 101 düğmesi için yeniden çizilmiş geniş ıstaka (kullanıcının isteği, 24.12.2026):
- *  düğmeyi baştan başa doldurur; taşlar iri, sayılar okunaklı (nokta yok, bozulma olmasın). */
-const HUB_OKEY: RackRows = [ // 14 taşlık bitmiş el, 13 yuva
-  [[1, 2], [2, 2], [3, 2], null, null, [5, 1], [5, 3], [5, 0], null, null, [11, 1], [12, 1], [13, 1]],
-  [null, null, null, null, [9, 3], [10, 3], [11, 3], [12, 3], [13, 3], null, null, null, null],
-];
-const HUB_101: RackRows = [ // 21 taşlık bitmiş el, 15 yuva
-  [[7, 3], [8, 3], [9, 3], [10, 3], [11, 3], null, [11, 2], [11, 1], [11, 0], null, null, null, [1, 2], [2, 2], [3, 2]],
-  [[12, 2], [12, 1], [12, 3], [12, 0], null, [5, 1], [6, 1], [7, 1], null, [13, 2], [13, 1], [13, 0], null, null, null],
-];
-export function HubRackIcon({ mode = "okey", label }: { mode?: Mode; label?: string }) {
-  const rows = mode === "okey" ? HUB_OKEY : HUB_101;
-  const n = rows[0].length, W = mode === "okey" ? 21 : 18, G = 2, H = 25, PX = 7, PY = 3, SH = 3;
-  // Düğme yaklaşık 5 : 1; ıstaka da o oranda (Okey 13 yuva iri taş, 101 15 yuva) ki düğmeyi doldursun
-  const VW = n * (W + G) - G + PX * 2, RH = H + SH + 2, VH = PY + RH * 2 + 1;
-  const id = `hubRack${mode}`;
-  return (
-    <svg className="hub-rack-ico" viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMid meet" aria-hidden>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f3dcae" /><stop offset="0.55" stopColor="#e2bd82" /><stop offset="1" stopColor="#cfa466" /></linearGradient>
-      </defs>
-      <rect x="0.75" y="0.75" width={VW - 1.5} height={VH - 1.5} rx="6" fill={`url(#${id})`} stroke="#8a5a2b" strokeWidth="1.5" />
-      {[0, 1].map((r) => <rect key={r} x="2" y={PY + r * RH + H + 1} width={VW - 4} height={SH} rx="2" fill="#c08a4e" />)}
-      {rows.map((row, r) => row.map((tl, i) => tl && (
-        <g key={`${r}-${i}`} transform={`translate(${PX + i * (W + G)} ${PY + r * RH})`}>
-          <rect width={W} height={H} rx="3" fill="#fffaf0" stroke="#b89f6a" strokeWidth="1" />
-          <text x={W / 2} y={H / 2 + 0.5} textAnchor="middle" dominantBaseline="central" fontFamily="Arial, Helvetica, sans-serif"
-            fontSize={tl[0] > 9 ? W * 0.64 : 15} fontWeight="900" letterSpacing={tl[0] > 9 ? -0.8 : 0} fill={COLORS[tl[1]]}>{tl[0]}</text>
-        </g>
-      )))}
-      {/* Ad rozeti: alt sıranın sağındaki boş yuvalarda (taşları örtmez) */}
-      {label && (() => { const k = mode === "okey" ? 4 : 3, w = k * (W + G) - G - 4, x = VW - PX - w - 2, y = PY + RH + 3;
-        return <g><rect x={x} y={y} width={w} height={H - 6} rx={(H - 6) / 2} fill="#c62828" stroke="#fff" strokeWidth="1.2" />
-          <text x={x + w / 2} y={y + (H - 6) / 2 + 0.5} textAnchor="middle" dominantBaseline="central" fontFamily="Arial, Helvetica, sans-serif" fontSize="12.5" fontWeight="900" letterSpacing="0.6" fill="#fff">{label}</text></g>; })()}
-    </svg>
-  );
-}
-
-export function NumOkeyIcon({ mode }: { mode: Mode }) {
-  return (
-    <span className="numokey-ico" aria-hidden>
-      {mode === "okey" ? <><span style={{ color: COLORS[2] }}>4</span><span style={{ color: COLORS[1] }}>5</span><span style={{ color: COLORS[3] }}>6</span></>
-        : <><span style={{ color: COLORS[2] }}>1</span><span style={{ color: COLORS[3] }}>0</span><span style={{ color: COLORS[1] }}>1</span></>}
+      {wild && <em className="nt-okey" aria-label={t("okOkeyIs")}>★</em>}
     </span>
   );
 }
@@ -165,17 +118,13 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
     return false;
   });
   const [saved, setSaved] = useState<Saved | null>(() => loadSaved());
-  const [intro, setIntro] = useState(false) /* sohbetli masa: ilk girişte nasıl oynanır yerine sohbet kuralları kartı (Menu) */;
-  const [introHide, setIntroHide] = useState(false);
+  const game = mode === "okey" ? "okey" as const : "okey101" as const;
   const [sitWait, setSitWait] = useState(false);
   const [friendWait, setFriendWait] = useState(friend);
   const [leaveAsk, setLeaveAsk] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [sel, setSel] = useState<number | null>(null);
   const name = settings.name || t("defaultName");
-  // Sesli sohbet: çevrimiçi masa gelene kadar cihazda mikrofon açılınca "bekleniyor" (bilgisayarlar konuşmaz)
-  const [voiceOn, setVoiceOn] = useState(false);
-  const voice: VoiceControl = { state: voiceOn ? "waiting" : "off", peerOn: false, error: null, toggle: () => setVoiceOn((v) => !v) };
   const sound = settings.sound !== false;
 
   const save = (s: Saved | null) => { setSaved(s); write(SAVE_KEY, s); };
@@ -219,6 +168,8 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
   }, [saved]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const st = saved?.state;
+  const guide = useGuide(INTRO_KEY, !st && !friend);
+  useEndMusic(st?.phase === "over", st?.winner === null || st?.winner === undefined ? null : st.winner === ME, sound);
   const myTurn = !!st && st.phase === "play" && st.current === ME;
   const hand = st?.players[ME].hand ?? [];
   const slots = saved ? syncSlots(saved.slots, hand, colsOf(mode)) : [];
@@ -366,12 +317,12 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
     return (
       <div className="lobby ozel-lobby duel-lobby ct-lobby pisti-lobby numokey-lobby">
         <div className="lobby-felt">
-          <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
-          <div className="seat-top room-seat"><NumOkeyIcon mode={mode} /> {title} · {t("okFourPlayers")}</div>
+          <button type="button" className="leave-round" onClick={onBack}>{t("back")}</button>
+          <div className="seat-top room-seat"><GameIcon game={game} /> {title} · {t("okFourPlayers")}</div>
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
-              <div className="room-tag">💬 <MicIcon size="1em" /> {t("sosyeteChat")}</div>
+              <RoomTag voice />
               <div className="room-stake ozel-stake" role="radiogroup" aria-label={t("entry")}>
                 {NUM_OKEY_STAKES.map((x) => (
                   <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => pickStake(x.entry)}>
@@ -380,23 +331,14 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
                   </button>
                 ))}
               </div>
-              <SitFriendChoices onSit={() => (wallet.snapshot.balance < stake.entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => setFriendWait(true)} note={t("okFriendNote")} />
-              <LobbyRulesLink onOpen={() => setIntro(true)} />
+              <SitFriendChoices onSit={() => (wallet.snapshot.balance < stake.entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => setFriendWait(true)} note={t(roomHasChat() ? "okFriendNote" : "friendRoomNote4")} />
+              <LobbyRulesLink onOpen={guide.show} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t("okForfeited")}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
             </div>
           </div>
         </div>
-        {intro && (
-          <div className="modal-bg duel-intro-bg" onClick={() => setIntro(false)}>
-            <div className="modal duel-intro numokey-intro" role="dialog" aria-label={title} onClick={(e) => e.stopPropagation()}>
-              <h3>🀄 {t(mode === "okey" ? "okIntroTitle" : "ok101IntroTitle")}</h3>
-              {t(mode === "okey" ? "okIntroText" : "ok101IntroText").split("\n").map((line, i) => <p key={i}>{line}</p>)}
-              <label className="duel-intro-hide"><input type="checkbox" checked={introHide} onChange={(e) => setIntroHide(e.target.checked)} /> {t("duelIntroHide")}</label>
-              <div className="modal-actions"><button type="button" className="primary duel-intro-ok" onClick={() => { if (introHide) write(INTRO_KEY, "1"); setIntro(false); }}>{t("duelIntroOk")}</button></div>
-            </div>
-          </div>
-        )}
+        {guide.open && <GameGuide game={game} onClose={guide.close} />}
       </div>
     );
   }
@@ -418,7 +360,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
     return (
       <div className={`ok-seat ok-${pos} ${st.current === s && !over ? "turn" : ""}`}>
         <Avatar name={p.name} seat={s} size="sm" />
-        <span className="ok-seat-name">{p.name}</span>
+        <span className="ok-seat-name">{p.name}{p.bot && <BotTag />}</span>
         <small>{p.hand.length} {t("okTiles")}{mode === "101" && p.opened ? ` · ${t("okOpened")}` : ""}</small>
         {top && s !== 3 && <span className="ok-seat-discard"><NumTile key={top.id} tile={top} okey={st.okey} small className={freshSeat === s ? "just-thrown" : ""} /></span>}
       </div>
@@ -440,16 +382,13 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
   return (
     <div className={`ct-game numokey-game mode-${mode}`}>
       <div className="ct-top seat-up pisti-top">
-        <span className="ct-title"><NumOkeyIcon mode={mode} /> <span className="ct-title-text">{title}</span>
+        <span className="ct-title"><GameIcon game={game} /> <span className="ct-title-text">{title}</span>
           <span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>
         {/* Karşıdaki oyuncu üst çubukta ortada; sohbet ve mikrofon sağda, çıkışın yanında */}
         <span className="ok-top-seat">
-          {/* Seri diz ve Çift diz üst çubukta, karşıdaki oyuncunun iki yanında (kullanıcının isteği) */}
-          <button type="button" className="ok-sort" onClick={() => arrange("runs")}>{t("okSortRuns")}</button>
           {seatBox(2, "top")}
-          <button type="button" className="ok-sort" onClick={() => arrange("pairs")}>{t("okSortPairs")}</button>
         </span>
-        <span className="ok-chat"><MatchChat room="okey" voice={voice} names={st.players.map((p) => p.name)} sound={sound} onNote={setMsg} /></span>
+        <span className="ok-chat"><MatchChat room="okey" names={st.players.map((p) => p.name)} sound={sound} onNote={setMsg} /></span>
         <button type="button" className="ct-leave exit-square" onClick={() => (over ? exit() : setLeaveAsk(true))} aria-label={t("exitShort")} title={t("exitShort")}><ExitIcon /></button>
       </div>
 
@@ -463,14 +402,17 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
             {leftTile ? <NumTile key={leftTile.id} tile={leftTile} okey={st.okey} className={freshSeat === 3 ? "just-thrown" : ""} /> : <span className="nt-empty" />}
           </button>
             <div className={`ok-indicator ${mode === "okey" && myTurn && st.step === "discard" ? "finish-ready" : ""} ${drag?.over === "finish" ? "drop-over" : ""}`} {...(mode === "okey" ? { "data-drop": "finish" } : {})}>
-              <NumTile tile={st.indicator} />
-              <small>{mode === "okey" ? t("okFinishHere") : t("okIndicator")}</small>
+              {/* Gösterge ve onun gösterdiği okey taşı yan yana, adlarıyla */}
+              <span className="ok-ind-one"><NumTile tile={st.indicator} /><small>{t("okIndicator")}</small></span>
+              <svg className="ok-ind-arrow" viewBox="0 0 12 12" aria-hidden><path d="M1 6 H10 M6.5 2.5 L10 6 L6.5 9.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              <span className="ok-ind-one is-okey"><NumTile tile={{ id: -1, c: st.okey.c, n: st.okey.n }} okey={st.okey} /><small>{t("okOkeyIs")}</small></span>
             </div>
           </div>
         </div>
         <div className="ok-center">
           <div className="ok-mid">
-            {mode === "okey" && <div className="ok-center-deck">{deckZone}</div>}
+            {/* Okey: bitirme alanı ortada, yazısıyla (göstergeye bırakmak da bitirir) */}
+            {mode === "okey" && <div className={`ok-finish ${myTurn && st.step === "discard" ? "ready" : ""} ${drag?.over === "finish" ? "drop-over" : ""}`} data-drop="finish" onClick={() => { if (sel !== null) doDiscard(sel, true); }}><svg viewBox="0 0 24 24" aria-hidden><path d="M5 21 V4 H18 L15 8.5 L18 13 H5" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" /></svg><span>{t("okFinishHere")}</span></div>}
               {mode === "101" && (
               <div className="ok-melds" aria-label={t("okTableMelds")}>
                 {st.melds.map((m, i) => (
@@ -492,8 +434,8 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
         </div>
         <div className="ok-side right">
           {seatBox(1, "right")}
-          {/* 101: deste sağda "At" alanının yanında; Okey: ortada (yere per açılmaz, masa boş kalıyordu) */}
-          {mode === "101" && <div className="ok-side-row">{deckZone}</div>}
+          {/* Deste ve "At" alanı iki oyunda da aynı yerde: sağda, yan yana (orta: Okey'de bitirme alanı, 101'de açılan perler) */}
+          <div className="ok-side-row">{deckZone}</div>
         </div>
       </div>
 
@@ -513,6 +455,11 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
             );
           })}
         </section>
+        {/* Seri diz ve Çift diz ıstakanın yanında, parmakla rahat basılacak boyda (önce üst çubuktaydı; küçük telefonda mikrofonun altında kalıyordu) */}
+        <div className="ok-sorts">
+          <button type="button" className="ok-sort" onClick={() => arrange("runs")}>{t("okSortRuns")}</button>
+          <button type="button" className="ok-sort" onClick={() => arrange("pairs")}>{t("okSortPairs")}</button>
+        </div>
       </div>
 
       {msg && <div className="ct-msg" role="status" onClick={() => setMsg(null)}>{msg}</div>}
@@ -538,14 +485,6 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
 
 function OkeyOver({ st, entry, prize, settled, payout, sound, vibration, again, onMenu }: { st: OState; entry: number; prize: number; settled: boolean; payout?: number; sound: boolean; vibration: boolean; again: () => void; onMenu: () => void }) {
   const w = st.winner;
-  const [left, setLeft] = useState<number>(AUTO_NEXT_SECONDS);
-  const againRef = useRef(again);
-  againRef.current = again;
-  useEffect(() => {
-    let n = AUTO_NEXT_SECONDS;
-    const id = window.setInterval(() => { n -= 1; setLeft(n); if (n <= 0) { window.clearInterval(id); againRef.current(); } }, 1000);
-    return () => window.clearInterval(id);
-  }, [st.seed]);
   // Kazanılan oyunun anı: pencerenin resmi Akış'ta paylaşılabilir; düğmeler resimde görünmez (no-shot; kullanıcının isteği)
   const overRef = useRef<HTMLDivElement>(null);
   const [shooting, setShooting] = useState(false);
@@ -588,10 +527,9 @@ function OkeyOver({ st, entry, prize, settled, payout, sound, vibration, again, 
           </>
         )}
         <div className="modal-actions no-shot">
-          <button type="button" className="primary ct-again" onClick={again}>{t("ctAgain")}{left > 0 ? ` · ${left}` : ""}</button>
+          <button type="button" className="primary ct-again" onClick={again}>{t("ctAgain")}</button>
           <button type="button" className="ct-menu" onClick={onMenu}>{t("ctMenu")}</button>
         </div>
-        {left > 0 && <p className="muted small next-auto no-shot">{t("autoNextIn", { n: left })}</p>}
       </div>
     </div>
   );

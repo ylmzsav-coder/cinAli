@@ -4,7 +4,7 @@
  */
 import { MatchGame, type Home, type TileProps, type Variant } from "./MatchGame";
 import { SYMBOLS, symName, TARGET, type Sym, type UState, type UTile, autoStep, botStep, discardUzay, distinctCount, helps, newUzay, VERSION } from "../uzay/engine";
-import { SymArt, UzayIcon } from "../uzay/art";
+import { SymArt } from "../uzay/art";
 import { t, uiLang } from "../i18n";
 
 export function SymTile({ tile, selected, onClick, small, paired, extra, onPointerDown }: TileProps) {
@@ -17,17 +17,17 @@ export function SymTile({ tile, selected, onClick, small, paired, extra, onPoint
       </button>
     );
   }
-  // Çiftetelli jokeri YILDIZ: Uzay jokeri gibi kırmızı zemin, üstünde sarı yıldız; J yalnızca sağ üst köşede
+  // Çiftetelli jokeri de Uzay jokeriyle aynı YILDIRIM taşıdır (önce yıldızdı; Uzay'da yıldız sıradan taş olduğu için karışıyordu)
   const cfJoker = (tile.fig as string) === "jstar";
-  const art: Sym = cfJoker ? "star" : sym;
+  const art: Sym = cfJoker ? "bulb" : sym;
   const joker = sym === "bulb" || cfJoker;
   const name = symName(art, uiLang());
   return (
     <button type="button" className={`ct-tile uz-tile uz-${cfJoker ? "bulb uz-jstar" : sym} ${selected ? "sel" : ""} ${small ? "small" : ""} ${paired ? "paired" : ""} ${extra ?? ""}`} onClick={onClick} onPointerDown={onPointerDown} data-id={tile.id} aria-label={name} aria-pressed={selected}>
       {joker && <span className="uz-joker-j" aria-hidden="true">J</span>}
-      {joker && !cfJoker && <span className="uz-joker-j bl" aria-hidden="true">J</span>}
+      {joker && <span className="uz-joker-j bl" aria-hidden="true">J</span>}
       <span className="ct-art"><SymArt sym={art} /></span>
-      <span className="ct-name">{name}</span>
+      <span className={`ct-name ${name.length > 7 ? "long" : ""}`}>{name}</span>
     </button>
   );
 }
@@ -77,7 +77,6 @@ type S = Variant["newGame"] extends (...a: never[]) => infer R ? R : never;
 
 export const UZAY: Variant = {
   id: "uzay", saveKey: "wordokey.uzay", stakeKey: "wordokey.uzayStake", introKey: "wordokey.uzayIntroHide", version: VERSION,
-  Icon: UzayIcon,
   seats: 2,
   cols: COLS,
   keys: { title: "spaceTitle", introTitle: "uzIntroTitle", introText: "uzIntroText", progress: "uzProgress", hintFirst: "uzHintFirst", forfeited: "uzForfeited", win: "uzWin", lost: "uzLost" },

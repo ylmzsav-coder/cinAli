@@ -15,7 +15,7 @@ import { useWallet } from "../economy/useWallet";
 import { formatChips, kumbaraBorder, matchTable, type TableConfig } from "../economy/tables";
 import { myRate, recordMatch } from "../stats";
 import { botNames, t, tk, type StringKey } from "../i18n";
-import { tileSound, pop } from "../feedback";
+import { cardSound, pop, prepareCardSounds } from "../feedback";
 import { dealStyle, useDealAnimation } from "./deal";
 import type { Settings } from "../storage";
 import { Avatar } from "./Profile";
@@ -28,7 +28,12 @@ import type { VoiceControl } from "../online/voice";
 import { WinKumbara } from "./WinKumbara";
 import { LobbyRulesLink } from "./LobbyRules";
 import { SitFriendChoices, TableLobby } from "./Lobby";
-import { AUTO_NEXT_SECONDS } from "./Game";
+import { BotTag } from "./BotTag";
+import { GameGuide, useGuide } from "./GameGuide";
+import { GameIcon } from "./GameIcon";
+import { RoomTag } from "./RoomTag";
+import { roomHasChat } from "../chatDemo";
+import { useEndMusic } from "./endMusic";
 import { shortLeft } from "./timeLeft";
 import { stopJingle } from "../jingles";
 
@@ -40,7 +45,7 @@ const INTRO_KEY = "wordokey.pistiIntroHide";
 const PISTI_DEAL_STEP = 170;
 /** Dağıtım sesi: her kâğıt inerken, hamlede kâğıdı masaya bırakınca çıkan sesin aynısı. */
 const dealDropSound = (count: number, stepMs: number, landMs: number) => {
-  for (let i = 0; i < count; i++) setTimeout(() => tileSound("discard"), i * stepMs + landMs);
+  for (let i = 0; i < count; i++) setTimeout(() => cardSound("deal"), i * stepMs + landMs);
 };
 /** Bilgisayarın düşünme süresi (ms); test için localStorage'dan kısaltılabilir. */
 const botMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(1200, Number(v)); } catch { /* yok */ } return 1200; };
@@ -106,15 +111,13 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
   const [localSaved, setSaved] = useState<Saved | null>(() => (online ? null : loadSaved()));
   const STAKES = matchStakes("pisti");
   const [entry, setEntry] = useState(() => { const r = read<number>(STAKE_KEY); return STAKES.some((x) => x.entry === r) ? r! : STAKES[0].entry; });
-  const [intro, setIntro] = useState(false) /* sohbetli masa: ilk girişte nasıl oynanır yerine sohbet kuralları kartı (Menu) */;
-  const [introHide, setIntroHide] = useState(false);
   const [sitWait, setSitWait] = useState(false);
   const [friendWait, setFriendWait] = useState(false);
   const [leaveAsk, setLeaveAsk] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const name = settings.name || t("defaultName");
-  useEffect(() => { preloadCards(); }, []);
+  useEffect(() => { preloadCards(); prepareCardSounds(); }, []);
   const sound = settings.sound !== false;
 
   // Görünüm: çevrimiçi sunucudan, cihazda durumdan
@@ -124,6 +127,9 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
   const prizeNow = online ? online.prize : localSaved?.prize ?? entry * 2;
   const settled = online ? view?.phase === "over" : !!localSaved?.settled;
   const payoutNow = online ? online.payout : localSaved?.payout;
+
+  const guide = useGuide(INTRO_KEY, !online && !view);
+  useEndMusic(view?.phase === "over", view?.winner === null || view?.winner === undefined ? null : view.winner === ME, sound);
 
   const save = (s: Saved | null) => { if (online) return; setSaved(s); write(SAVE_KEY, s); };
   const forfeit = (s: Saved | null) => { if (online) return; if (s && s.state.phase !== "over") recordMatch(`pisti:${s.state.seed}`, false); write(SAVE_KEY, null); };
@@ -182,7 +188,7 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
     if (!view || lastKey === null || seenTurn.current === lastKey) { seenTurn.current = lastKey; return; }
     seenTurn.current = lastKey;
     const l = view.last!;
-    if (sound) tileSound(l.took ? "open" : "discard");
+    if (sound) cardSound(l.took ? "take" : "play");
     if (!l.took) return;
     if (l.pisti && sound) pop();
     setFlash({ key: lastKey, card: l.card, toMe: l.seat === ME, pisti: l.pisti, took: l.took });
@@ -317,12 +323,12 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
     return (
       <div className="lobby ozel-lobby duel-lobby ct-lobby pisti-lobby">
         <div className="lobby-felt">
-          <button type="button" className="leave-round" onClick={onBack}>{t("leaveTableShort")}</button>
-          <div className="seat-top room-seat"><span className="pisti-logo" aria-hidden>🂡</span> {t("pistiTitle")} · {t("ctTwoPlayers")}</div>
+          <button type="button" className="leave-round" onClick={onBack}>{t("back")}</button>
+          <div className="seat-top room-seat"><GameIcon game="pisti" /> {t("pistiTitle")} · {t("ctTwoPlayers")}</div>
           <div className="lobby-me"><Avatar name={name} seat={0} size="md" /><span>{name}</span></div>
           <div className="lobby-panel">
             <div className="lobby-info">
-              <div className="room-tag">💬 {t("sosyeteChat")}</div>
+              <RoomTag />
               <div className={`room-stake ozel-stake${STAKES.length === 1 ? " single" : ""}`} role="radiogroup" aria-label={t("entry")}>
                 {STAKES.map((x) => (
                   <button key={x.entry} type="button" role="radio" aria-checked={entry === x.entry} className={entry === x.entry ? "on" : ""} onClick={() => { setEntry(x.entry); write(STAKE_KEY, x.entry); }}>
@@ -331,23 +337,14 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
                   </button>
                 ))}
               </div>
-              <SitFriendChoices onSit={() => (onOnline || wallet.snapshot.balance < entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => (onOnline ? start(entry, true) : setFriendWait(true))} note={t("sosyeteFriendNote")} />
-              <LobbyRulesLink onOpen={() => setIntro(true)} />
+              <SitFriendChoices onSit={() => (onOnline || wallet.snapshot.balance < entry ? start() : (setMsg(null), setSitWait(true)))} onFriend={() => (onOnline ? start(entry, true) : setFriendWait(true))} note={t(roomHasChat() ? "sosyeteFriendNote" : "friendRoomNote")} />
+              <LobbyRulesLink onOpen={guide.show} />
               {forfeited && !msg && <p className="duel-soon ct-forfeit">⚠️ {t("pistiForfeited")}</p>}
               {msg && <p className="duel-soon">{msg} <button type="button" className="link" onClick={onShop}>{t("shop")}</button></p>}
             </div>
           </div>
         </div>
-        {intro && (
-          <div className="modal-bg duel-intro-bg" onClick={() => setIntro(false)}>
-            <div className="modal duel-intro pisti-intro" role="dialog" aria-label={t("pistiTitle")} onClick={(e) => e.stopPropagation()}>
-              <h3>🂡 {t("pistiIntroTitle")}</h3>
-              {t("pistiIntroText").split("\n").map((line, i) => <p key={i}>{line}</p>)}
-              <label className="duel-intro-hide"><input type="checkbox" checked={introHide} onChange={(e) => setIntroHide(e.target.checked)} /> {t("duelIntroHide")}</label>
-              <div className="modal-actions"><button type="button" className="primary duel-intro-ok" onClick={() => { if (introHide) write(INTRO_KEY, "1"); setIntro(false); }}>{t("duelIntroOk")}</button></div>
-            </div>
-          </div>
-        )}
+        {guide.open && <GameGuide game={"pisti"} onClose={guide.close} />}
       </div>
     );
   }
@@ -359,15 +356,18 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
   const tc = timeFrac === null ? undefined : timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)";
   const hint = over ? "" : myTurn ? t("pistiHint") : t("pistiHintOther", { name: opp.name });
   const dragging = drag ? hand.find((c) => c.id === drag.id) : undefined;
+  /** Oyuncunun sayısı, adının yanında: toplam sayı ve altında topladığı kâğıt (varsa Pişti). */
+  const score = (i: 0 | 1) => { const p = view.players[i]; return <span className={`pisti-score ${i ? "opp" : "me"}`} aria-live="polite"><b>{p.total}</b><small>{t("pistiCards")}: {p.cards}{p.pisti ? ` · ${t("pistiPistiCol")} ${p.pisti}` : ""}</small></span>; };
 
   return (
     <div className="ct-game pisti-game">
       <div className="ct-top seat-up pisti-top">
-        <span className="ct-title"><span className="pisti-logo" aria-hidden>🂡</span> <span className="ct-title-text">{t("pistiTitle")}</span>
+        <span className="ct-title"><GameIcon game="pisti" /> <span className="ct-title-text">{t("pistiTitle")}</span>
           <span className="table-kumbara tier-kumbara" style={kumbaraBorder(myRate().rate)} aria-label={`${t("kumbara")} ${formatChips(bank.balance)}`}><KumbaraIcon size="1.5em" /><b>{formatChips(bank.balance)}</b></span></span>
         <div className={`pisti-seat pisti-opp ${view.current === 1 && !over ? "turn" : ""} ${dealing ? "dealing" : ""}`}>
           <Avatar name={opp.name} seat={1} size="sm" />
-          <span className="pisti-seat-name">{opp.name}</span>
+          <span className="pisti-seat-name">{opp.name}{opp.bot && <BotTag />}</span>
+          {score(1)}
           <span className="pisti-opp-hand" aria-label={`${opp.handCount}`}>{Array.from({ length: opp.handCount }, (_, k) => <PlayingCard key={k} back className="mini" style={dealing ? dealStyle(2 * k, PISTI_DEAL_STEP) : undefined} />)}</span>
         </div>
         <MatchChat room="pisti" chat={online?.chat} voice={online?.voice} names={view.players.map((p) => p.name)} sound={sound} onNote={setMsg} />
@@ -375,11 +375,8 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
       </div>
 
       <div className="pisti-table">
-        {/* Sol: sayılar (rakip üstte, ben altta) */}
-        <div className="pisti-scores" aria-live="polite">
-          <div className="pisti-score opp"><span>{opp.name}</span><b>{opp.total}</b><small>{t("pistiCards")}: {opp.cards}{opp.pisti ? ` · ${t("pistiPistiCol")} ${opp.pisti}` : ""}</small></div>
-          <div className="pisti-score me"><span>{me.name}</span><b>{me.total}</b><small>{t("pistiCards")}: {me.cards}{me.pisti ? ` · ${t("pistiPistiCol")} ${me.pisti}` : ""}</small></div>
-        </div>
+        {/* Sayılar artık adların yanında (rakip üst çubukta, ben elimin solunda); burası ortalamak için boş */}
+        <span aria-hidden />
         {/* Orta: yığın (kâğıt buraya bırakılır) */}
         <div ref={pileRef} className={`pisti-pile ${drag?.ok ? "drop-over" : ""} ${myTurn ? "ready" : ""} ${dealing && view.turns === 0 ? "dealing" : ""}`} data-drop="pile">
           {Array.from({ length: view.closed }, (_, k) => <PlayingCard key={`c${k}`} back className="pile-closed" style={{ transform: `translate(${(k - 1) * 6}px, ${(k - 1) * 4}px) rotate(${(k - 1) * 8}deg)`, ...(dealing ? dealStyle(8 + k, PISTI_DEAL_STEP) : {}) }} />)}
@@ -405,7 +402,7 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
 
       <p className="ct-hint pisti-hint">{hint}</p>
       <div className={`pisti-hand-row ${myTurn ? "turn" : ""} ${timeFrac !== null ? "timed" : ""} ${dealing ? "dealing" : ""}`} style={tc ? ({ "--tc": tc } as CSSProperties) : undefined}>
-        <span className="pisti-me"><Avatar name={me.name} seat={0} size="sm" /></span>
+        <span className="pisti-me"><Avatar name={me.name} seat={0} size="sm" /><span className="pisti-seat-name">{me.name}</span>{score(0)}</span>
         <div className="pisti-hand">
           {hand.map((c, i) => (
             <PlayingCard key={c.id} card={c} style={dealing ? dealStyle(2 * i + 1, PISTI_DEAL_STEP) : undefined}
@@ -438,27 +435,14 @@ export function Pisti({ settings, onBack, onShop, online, onOnline }: { settings
         </div>
       )}
       {over && <PistiOver view={view} entry={entryNow} prize={prizeNow} settled={settled} payout={payoutNow} sound={sound} vibration={settings.vibration !== false}
-        again={!online || online.again ? () => start(entryNow) : undefined} onMenu={exit} seed={view.turns + (localSaved?.state.seed ?? 0)} />}
+        again={!online || online.again ? () => start(entryNow) : undefined} onMenu={exit} />}
     </div>
   );
 }
 
-/** Sonuç penceresi: sayı dökümü, kazanan, çip; 9 sn sonra aynı girişle yeni oyun. */
-function PistiOver({ view, entry, prize, settled, payout, sound, vibration, again, onMenu, seed }: { view: PistiView; entry: number; prize: number; settled: boolean; payout?: number; sound: boolean; vibration: boolean; again?: () => void; onMenu: () => void; seed: number }) {
+/** Sonuç penceresi: sayı dökümü, kazanan, çip. Yeni oyun yalnızca "Tekrar oyna" ile başlar. */
+function PistiOver({ view, entry, prize, settled, payout, sound, vibration, again, onMenu }: { view: PistiView; entry: number; prize: number; settled: boolean; payout?: number; sound: boolean; vibration: boolean; again?: () => void; onMenu: () => void }) {
   const w = view.winner;
-  const [left, setLeft] = useState<number | null>(again ? AUTO_NEXT_SECONDS : null);
-  const againRef = useRef(again);
-  againRef.current = again;
-  useEffect(() => {
-    if (!againRef.current) return;
-    let n = AUTO_NEXT_SECONDS;
-    const id = window.setInterval(() => {
-      n -= 1;
-      setLeft(n);
-      if (n <= 0) { window.clearInterval(id); againRef.current?.(); }
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [seed]);
   const rows: [string, (p: PistiView["players"][number]) => number][] = [
     [t("pistiCards"), (p) => p.cards],
     [t("pistiPoints"), (p) => p.points],
@@ -481,10 +465,9 @@ function PistiOver({ view, entry, prize, settled, payout, sound, vibration, agai
           </tbody>
         </table>
         <div className="modal-actions">
-          {again && <button type="button" className="primary ct-again" onClick={again}>{t("ctAgain")}{left !== null && left > 0 ? ` · ${left}` : ""}</button>}
+          {again && <button type="button" className="primary ct-again" onClick={again}>{t("ctAgain")}</button>}
           <button type="button" className="ct-menu" onClick={onMenu}>{t("ctMenu")}</button>
         </div>
-        {left !== null && left > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: left })}</p>}
       </div>
     </div>
   );

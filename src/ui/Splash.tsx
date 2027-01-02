@@ -5,7 +5,7 @@ import { hasConsent } from "../consent";
 import { birthYear, tooYoung } from "../age";
 import { LegalOverlay } from "./Terms";
 import { useState } from "react";
-import { type Account, type LoginMethod, loadAccount, saveAccount } from "../account";
+import { type Account, loadAccount, saveAccount } from "../account";
 import { errorText, t, uiLang, uiLocale } from "../i18n";
 import { CLOUD, connectEmail, connectFacebook, resetPassword } from "../online/cloud";
 import { BrandLogo, CinAliTile } from "./BrandLogo";
@@ -18,9 +18,8 @@ import { BrandLogo, CinAliTile } from "./BrandLogo";
  */
 export function Splash({ onStart }: { onStart: () => void }) {
   const [account, setAccount] = useState<Account | null>(loadAccount);
-  const [panel, setPanel] = useState<null | "email" | "soon">(null);
+  const [panel, setPanel] = useState<null | "email">(null);
   const [legal, setLegal] = useState<null | "terms" | "privacy" | "community">(null);
-  const [soonMethod, setSoonMethod] = useState<LoginMethod>("email");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -48,11 +47,6 @@ export function Splash({ onStart }: { onStart: () => void }) {
     });
 
   const facebook = async () => {
-    if (!CLOUD) {
-      setSoonMethod("facebook");
-      setPanel("soon");
-      return;
-    }
     setBusy(true);
     setErr(null);
     try {
@@ -121,13 +115,14 @@ export function Splash({ onStart }: { onStart: () => void }) {
     <div className={`splash ${panel !== null ? "with-panel" : ""}`}>
             <span className="splash-logo"><BrandLogo size="lg" /><CinAliTile /></span>
       {panel === null && (
-        <div className="login-buttons">
-          <button type="button" className="login-btn login-fb" disabled={busy} onClick={() => void facebook()}>
+        <div className={`login-buttons ${CLOUD ? "" : "guest-only"}`}>
+          {/* Facebook ve e-posta ile giriş sunucu ister: sunucu açılana kadar gösterilmez (çalışmayan düğme kalmasın) */}
+          {CLOUD && <><button type="button" className="login-btn login-fb" disabled={busy} onClick={() => void facebook()}>
             <span className="login-ico" aria-hidden>f</span><span className="login-text">{t("loginFacebook")}</span>
           </button>
-          <button type="button" className="login-btn login-email" disabled={busy} onClick={() => { setErr(null); if (CLOUD) setPanel("email"); else { setSoonMethod("email"); setPanel("soon"); } }}>
+          <button type="button" className="login-btn login-email" disabled={busy} onClick={() => { setErr(null); setPanel("email"); }}>
             <span className="login-ico" aria-hidden>@</span><span className="login-text">{t("loginEmail")}</span>
-          </button>
+          </button></>}
           <button type="button" className="login-btn login-guest" disabled={busy} onClick={() => finish({ method: "guest" })}>
             <span className="login-text">{t("loginGuest")}</span>
           </button>
@@ -145,19 +140,6 @@ export function Splash({ onStart }: { onStart: () => void }) {
       {legal && <LegalOverlay kind={legal} onClose={() => setLegal(null)} />}
       {ageNext && <AgeGate onDone={() => { const go = ageNext; setAgeNext(null); go(); }} onClose={() => setAgeNext(null)} />}
       {consentGate}
-
-      {panel === "soon" && (
-        <div className="login-panel">
-          <h3>{soonMethod === "facebook" ? t("loginFacebook") : t("loginEmail")}</h3>
-          <p>{t("loginSoon")}</p>
-          <div className="login-panel-actions">
-            <button type="button" className="login-btn login-guest" onClick={() => finish({ method: "guest" })}>
-              <span className="login-text">{t("loginGuestContinue")}</span>
-            </button>
-            <button type="button" className="link" onClick={() => setPanel(null)}>{t("back")}</button>
-          </div>
-        </div>
-      )}
 
       {panel === "email" && (
         <form className="login-panel" onSubmit={(e) => { e.preventDefault(); void emailLogin(false); }}>

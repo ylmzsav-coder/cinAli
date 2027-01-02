@@ -223,6 +223,26 @@ export function tavlaSound(kind: TavlaSound) {
   src.start();
 }
 
+/** Kâğıt sesleri (Pişti, Batak): dağıtma, masaya bırakma, eli toplama (public/audio/kagit-*.m4a; lisans notu LISANS.txt). Önce taş sesi çıkıyordu. */
+export type CardSound = "deal" | "play" | "take";
+const CARD_GAIN: Record<CardSound, number> = { deal: 0.45, play: 0.9, take: 0.8 };
+const CARD_FILE: Record<CardSound, string> = { deal: "kagit-dagit", play: "kagit-at", take: "kagit-topla" };
+const cardBufs: Partial<Record<CardSound, AudioBuffer>> = {};
+export function prepareCardSounds() {
+  for (const k of Object.keys(CARD_GAIN) as CardSound[]) if (!cardBufs[k]) void loadRecording(CARD_FILE[k]).then((b) => { if (b) cardBufs[k] = b; });
+}
+export function cardSound(kind: CardSound) {
+  const a = audio(), buf = cardBufs[kind];
+  if (!a) return;
+  if (!buf) { if (kind !== "deal") slide(a, a.currentTime + 0.005); return; } // kayıt yüklenemezse kısa kayma sesi
+  const src = a.createBufferSource(), g = a.createGain();
+  g.gain.value = CARD_GAIN[kind];
+  src.buffer = buf;
+  src.playbackRate.value = 0.94 + Math.random() * 0.12;
+  src.connect(g).connect(a.destination);
+  src.start();
+}
+
 export function tileSound(kind: TileSound) {
   const a = audio();
   if (!a) return;
