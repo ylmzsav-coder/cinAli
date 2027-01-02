@@ -5,7 +5,7 @@
  * kurala uymayan kâğıtlar soluk görünür. Oyun bitmeden masadan çıkılırsa yenilgi sayılır.
  * Kâğıt yüzleri Pişti'deki kamu malı (CC0) klasik destedir (public/cards).
  */
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
 import { botStep, canPass, newBatak, chooseTrump, HAND, legalFrom, minBid, nextHand, placeBid, playCard, ROUNDS, SUITS, VERSION, type BState, type Card, type Play, type Suit } from "../batak/engine";
 import { batakFrame, batakView, type BatakView } from "../batak/view";
@@ -38,8 +38,9 @@ const INTRO_KEY = "wordokey.batakIntroHide";
 const DEAL_STEP = 45;
 /** Bilgisayarın düşünme süresi (ms); test için localStorage'dan kısaltılabilir. */
 const botMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(900, Number(v)); } catch { /* yok */ } return 900; };
-/** Biten el ortada bu kadar görünür (ms). */
-const TRICK_SHOW_MS = 1100;
+/** Biten el: kâğıtlar önce ortada durur (kazanan kâğıt parlar), sonra eli alan oyuncuya uçar; toplam TRICK_SHOW_MS
+ *  (kim aldığı belli olsun; kullanıcının isteği, 02.01.2027; önce 1,1 sn sonra birden kayboluyordu). */
+const TRICK_HOLD_MS = 900, TRICK_FLY_MS = 650, TRICK_SHOW_MS = 2000;
 /** El sonu penceresi kendiliğinden bu kadar sonra kapanır (sn). */
 const HAND_END_SECONDS = 6;
 /** Çevrimiçi masada art arda atılan iki kâğıt arası (ms): sunucuda bilgisayarlar bir anda oynar, ekranda tek tek görünür. */
@@ -198,6 +199,21 @@ export function Batak({ settings, onBack, onShop, online, onOnline }: { settings
     }
   }, [state?.turns]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Biten elin kâğıtları eli alan oyuncunun yerine uçar
+  useLayoutEffect(() => {
+    const table = tableRef.current;
+    if (!shownTrick || !table || window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const to = table.closest(".batak-game")?.querySelector(`[data-seat="${shownTrick.winner}"]`)?.getBoundingClientRect();
+    if (!to) return;
+    const anims = [...table.querySelectorAll<HTMLElement>(".bk-played")].map((el) => {
+      const r = el.getBoundingClientRect(), base = getComputedStyle(el).transform.replace("none", "");
+      const dx = to.left + to.width / 2 - r.left - r.width / 2, dy = to.top + to.height / 2 - r.top - r.height / 2;
+      return el.animate([{ transform: `translate(0, 0) ${base} scale(1)`, opacity: 1 }, { transform: `translate(${dx * 0.9}px, ${dy * 0.9}px) ${base} scale(0.5)`, opacity: 1, offset: 0.85 }, { transform: `translate(${dx}px, ${dy}px) ${base} scale(0.3)`, opacity: 0 }],
+        { delay: TRICK_HOLD_MS, duration: TRICK_FLY_MS, easing: "ease-in-out", fill: "forwards" });
+    });
+    return () => anims.forEach((a) => a.cancel());
+  }, [shownTrick?.key]); // eslint-disable-line react-hooks/exhaustive-deps
+
   // Bilgisayarın sırası
   useEffect(() => {
     if (online || !saved || !state || state.phase === "over" || state.phase === "handEnd" || state.current === ME) return;
@@ -354,7 +370,7 @@ export function Batak({ settings, onBack, onShop, online, onOnline }: { settings
   const entryNow = online ? online.entry : saved!.entry, prizeNow = online ? online.prize : saved!.prize;
   const tc = timeFrac === null ? undefined : timeFrac > 0.5 ? "var(--timer-green)" : timeFrac > 0.2 ? "var(--timer-yellow)" : "var(--timer-red)";
   const cur = state.players[state.current];
-  const hint = over || state.phase === "handEnd" ? ""
+  const hint = shownTrick ? (shownTrick.winner === ME ? t("batakTookMe") : t("batakTook", { name: state.players[shownTrick.winner].name })) : over || state.phase === "handEnd" ? ""
     : state.phase === "bid" ? (myTurn ? t("batakBidTitle") : t("batakBidOther", { name: cur.name }))
     : state.phase === "trump" ? (myTurn ? t("batakChooseTrump") : t("batakTrumpOther", { name: cur.name }))
     : myTurn ? t("batakHint") : t("batakHintOther", { name: cur.name });
@@ -370,7 +386,8 @@ export function Batak({ settings, onBack, onShop, online, onOnline }: { settings
     const b = bidLabel(i);
     const turn = !over && state.phase !== "handEnd" && state.current === i;
     return (
-      <div key={i} className={`bk-seat bk-${POS[i]} ${turn ? "turn" : ""} ${i === state.bidder && state.phase !== "bid" ? "bidder" : ""}`} data-seat={i}>
+      <div key={i} className={`bk-seat bk-${POS[i]} ${turn ? "turn" : ""} ${i === state.bidder && state.phase !== "bid" ? "bidder" : ""} ${shownTrick?.winner === i ? "took" : ""}`} data-seat={i}>
+        {shownTrick?.winner === i && <b key={shownTrick.key} className="bk-plus" aria-hidden>+1</b>}
         <Avatar name={p.name} seat={i} size="sm" />
         <span className="bk-seat-info">
           <span className="bk-name">{p.name}</span>
@@ -404,7 +421,7 @@ export function Batak({ settings, onBack, onShop, online, onOnline }: { settings
         <div className="bk-trick" aria-live="polite">
           {trickPlays.map((p) => (
             <PlayingCard key={p.card.id} card={p.card}
-              className={`bk-played bk-from-${POS[p.seat]} ${shownTrick ? `sweep-${POS[shownTrick.winner]}` : ""} ${shownTrick?.winner === p.seat ? "win" : ""}`} />
+              className={`bk-played bk-from-${POS[p.seat]} ${shownTrick?.winner === p.seat ? "win" : ""}`} />
           ))}
           {state.phase === "bid" && myTurn && !dealing && (
             <div className="bk-panel" role="group" aria-label={t("batakBidTitle")}>
@@ -428,7 +445,7 @@ export function Batak({ settings, onBack, onShop, online, onOnline }: { settings
         </div>
       </div>
 
-      <p className="ct-hint pisti-hint batak-hint">{hint}</p>
+      <p className={`ct-hint pisti-hint batak-hint ${shownTrick ? "took" : ""}`}>{hint}</p>
       <div className={`bk-hand-row ${myTurn ? "turn" : ""} ${timeFrac !== null ? "timed" : ""} ${dealing ? "dealing" : ""}`} style={tc ? ({ "--tc": tc } as CSSProperties) : undefined}>
         {seat(ME)}
         <div className="bk-hand">

@@ -42,7 +42,9 @@ const ME: Seat = 0;
 const colsOf = (mode: Mode) => (mode === "101" ? 15 : 13);
 // Renkler Word Okey taşlarıyla aynı: turuncu (eski adıyla sarı), mavi, kırmızı, siyah
 const COLORS = ["var(--c-sari)", "var(--c-mavi)", "var(--c-kirmizi)", "var(--c-siyah)"];
-const botMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(800, Number(v)); } catch { /* yok */ } return 800; };
+/** Bilgisayarın hızı: 1 sn'de çeker, 1,5 sn sonra atar; kimin hangi taşı attığı izlenebilsin (kullanıcının isteği, 02.01.2027; önce 0,5 + 0,8 sn idi). */
+const BOT_MS = { draw: 1000, discard: 1500 } as const;
+const botMs = (step: keyof typeof BOT_MS) => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(BOT_MS[step], Number(v)); } catch { /* yok */ } return BOT_MS[step]; };
 
 interface Saved { state: OState; entry: number; prize: number; slots: (number | null)[]; settled?: boolean; payout?: number }
 const read = <T,>(k: string): T | null => { try { const v = localStorage.getItem(k); return v ? (JSON.parse(v) as T) : null; } catch { return null; } };
@@ -231,7 +233,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
       const n = botStep(cur.state);
       if (sound && n.last?.kind === "discard") tileSound("discard");
       setState(n);
-    }, st.step === "draw" ? botMs() * 0.6 : botMs());
+    }, botMs(st.step));
     return () => clearTimeout(id);
   }, [st]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -402,6 +404,9 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
   const over = st.phase === "over";
   const me = st.players[ME];
   const leftTile = st.players[3].discards[st.players[3].discards.length - 1];
+  // Masaya en son atılan taş (rakibin): yenisi atılana ya da alınana kadar parlak çerçeveyle işaretli kalır
+  const prevSeat = ((st.current + 3) % 4) as Seat;
+  const freshSeat = !over && prevSeat !== ME && (st.step === "draw" || st.last?.kind === "draw-deck") ? prevSeat : null;
   const canTake = myTurn && st.step === "draw" && !!takeable(st) && canTakeDiscard(st);
   const byId = new Map(hand.map((x) => [x.id, x]));
   const bm = mode === "101" && myTurn && st.step === "discard" && !me.opened ? bestMelds(hand, st.okey) : null;
@@ -415,7 +420,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
         <Avatar name={p.name} seat={s} size="sm" />
         <span className="ok-seat-name">{p.name}</span>
         <small>{p.hand.length} {t("okTiles")}{mode === "101" && p.opened ? ` · ${t("okOpened")}` : ""}</small>
-        {top && s !== 3 && <span className="ok-seat-discard"><NumTile tile={top} okey={st.okey} small /></span>}
+        {top && s !== 3 && <span className="ok-seat-discard"><NumTile key={top.id} tile={top} okey={st.okey} small className={freshSeat === s ? "just-thrown" : ""} /></span>}
       </div>
     );
   };
@@ -455,7 +460,7 @@ export function NumOkey({ mode, settings, onBack, onShop, friend = false }: { mo
           {/* Gösterge, soldakinin attığı taşın yanında; orta masa açılan perlere kalır (kullanıcının isteği) */}
           <div className="ok-side-row">
           <button type="button" className={`ok-pick ${canTake ? "can" : ""}`} onClick={() => { if (!suppress.current) doDrawDiscard(); }} onPointerDown={(e) => startPull(e, "discard")} style={{ touchAction: "none" }} aria-disabled={!canTake} aria-label={t("okTakeDiscard")}>
-            {leftTile ? <NumTile tile={leftTile} okey={st.okey} /> : <span className="nt-empty" />}
+            {leftTile ? <NumTile key={leftTile.id} tile={leftTile} okey={st.okey} className={freshSeat === 3 ? "just-thrown" : ""} /> : <span className="nt-empty" />}
           </button>
             <div className={`ok-indicator ${mode === "okey" && myTurn && st.step === "discard" ? "finish-ready" : ""} ${drag?.over === "finish" ? "drop-over" : ""}`} {...(mode === "okey" ? { "data-drop": "finish" } : {})}>
               <NumTile tile={st.indicator} />

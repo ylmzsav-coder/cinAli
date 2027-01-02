@@ -49,6 +49,11 @@ Bu dosya her yeni oturumun başında okunur.
   Pişti'nin yanında (Kelimelerin Kök Değeri sol sütuna, liderlik düğmelerinin altına uzun şerit olarak taşındı).
   Şimdilik cihazda bilgisayara karşı oynanır (`src/tavla/engine.ts`).
   Tavla hamle süresi 57 sn (19 × 3; kullanıcının isteği, `TAVLA_TURN_SECONDS`); diğer masalar 38 sn.
+- **Rakibin hamlesi izlenebilir olmalı (kullanıcının isteği, 02.01.2027):** Tavla'da rakip pulu bir kez hafifçe kalkıp yavaşça kayar (yanıp sönmez, beklemez);
+  kalktığı yerde kesik daire, gelen pulda sarı halka kalır (`BOT_MS`, `LIFT_MS`, `SLIDE_MS`, `src/ui/Tavla.tsx`). Çift atınca da iki zar görünür (dört değil). Kırılan pul ortaya fırlar, çubuk kırmızı yanar, "KIRIK" yazar; ne yapılacağı ipucunda söylenir. Tavla sesleri (zar, pul, kırma, toplama) ElevenLabs ile üretildi (`public/audio/tavla-*.m4a`, `tavlaSound`, `src/feedback.ts`); API anahtarı depoya yazılmaz.
+  Tavla bitince yeni oyun kendiliğinden başlamaz (9 sn sayaç yok), yalnızca "Tekrar oyna" ile; diğer oyunlarda sayaç sürer.
+  Pul, zarların toplamıyla tek seferde oynatılabilir (4-3'te 7 hane; çiftte 4 zara kadar; ara haneler kurala uygunsa; `reach`, `moveTo`, `src/tavla/engine.ts`).
+  Okey ve 101 Okey'de bilgisayar 1 sn'de çeker, 1,5 sn'de atar; son atılan taş sarı çerçevelidir (`just-thrown`, `src/ui/NumOkey.tsx`). Bu süreler kısaltılmaz.
 - **Okey ve 101 Okey (kullanıcının kararı, Aralık 2026):** ana menüde Word 101 Masa 1 ve Masa 2 düğmelerinin yerinde
   rakamlı (bildiğimiz) Okey ve 101 Okey; 4 kişi, masalar 100 / 1.000 / 5.000, kazanana giriş × 4, hamle 38 sn, yazılı ve sesli sohbet.
   Masada karşıdaki oyuncu üst çubukta ortada; sohbet ve mikrofon sağda, çıkışın yanında.
@@ -80,7 +85,7 @@ Bu dosya her yeni oturumun başında okunur.
   sağda Kök Değeri (küçük harf yazı). Batak ihaleli ve tekli: 4 kişi, 13'er kâğıt, ihale en az 4 (herkes pas derse dağıtan 4 alır),
   ihaleyi alan kozu seçer; renk izleme ve yükseltme zorunlu, renk yoksa koz zorunlu, koz açılmadan kozla başlanmaz. Sayı: ihaleyi alan
   çıkarırsa aldığı el, batarsa −ihale; diğerleri aldığı el. 4 el oynanır. Tek masa giriş 100, kazanana 400 (`BATAK_STAKES`), hamle 38 sn,
-  yazılı sohbet. Karşıdaki oyuncu üst çubukta, Koz ile Sohbet'in ortasında; eldeki kâğıtlar büyük ve geniş (ekran yüksekliğinin %30'u), yerdeki kâğıtlar %22 ve birbirini kapatmayacak kadar açık. Kâğıt Pişti'deki gibi parmakla ortaya sürüklenerek ya da iki dokunuşla atılır (kullanıcının isteği, 31.12.2026). Kurallar sayfasında maddesi ve masa satırı var; arkadaşa oyun isteğinde seçilir. Çevrimiçi masası hazır (kullanıcının isteği, 31.12.2026; Pişti gibi: `src/batak/view.ts`, `functions/src/games.ts`; masalar `batak100` ve
+  yazılı sohbet. Karşıdaki oyuncu üst çubukta, Koz ile Sohbet'in ortasında; eldeki kâğıtlar büyük ve geniş (ekran yüksekliğinin %30'u), yerdeki kâğıtlar %22 ve birbirini kapatmayacak kadar açık. Biten elde kazanan kâğıt parlar, kâğıtlar eli alan oyuncuya uçar, yanında "+1" ve altta "… eli aldı" yazar (kullanıcının isteği, 02.01.2027; `TRICK_SHOW_MS`). Kâğıt Pişti'deki gibi parmakla ortaya sürüklenerek ya da iki dokunuşla atılır (kullanıcının isteği, 31.12.2026). Kurallar sayfasında maddesi ve masa satırı var; arkadaşa oyun isteğinde seçilir. Çevrimiçi masası hazır (kullanıcının isteği, 31.12.2026; Pişti gibi: `src/batak/view.ts`, `functions/src/games.ts`; masalar `batak100` ve
   4 kişilik arkadaş odası `batakozel100`, boş koltuklara bilgisayar oturur; bekleyen oyun (36 saat) yok); Firebase açılana kadar cihazda
   bilgisayarlara karşı oynanır (`src/batak/engine.ts`, `src/ui/Batak.tsx`). Toplam 8 oyun (Word Okey, Okey, 101 Okey,
   Tavla, Pişti, Batak, Uzay, Çiftetelli; Kelimelerin Kök Değeri oyun sayılmaz; kullanıcının sayımı, 31.12.2026).
