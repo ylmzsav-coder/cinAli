@@ -186,6 +186,38 @@ export function move(st: TState, from: number, to: number): TState {
   return n;
 }
 
+/**
+ * Bir pulun bu turda gidebileceği bütün haneler (tek zarla ya da zarların toplamıyla) ve oraya giden adımlar.
+ * 4-3'te aynı pul tek seferde 7 hane gidebilir; her ara adım kurala uygun olmalıdır (ara hane kapalıysa o yol sayılmaz).
+ * Aynı haneye iki yoldan gidilebiliyorsa az adımlı olan, eşitse yolda pul kıran seçilir.
+ */
+export function reach(st: TState, from: number): Map<number, Step[]> {
+  const out = new Map<number, Step[]>();
+  const hits = (p: Step[]) => p.filter((m) => m.hit).length;
+  let level: { st: TState; at: number; path: Step[] }[] = [{ st, at: from, path: [] }];
+  while (level.length) {
+    const next: typeof level = [];
+    for (const x of level) {
+      if (x.at === OFF || x.st.phase !== "move") continue;
+      for (const to of new Set(legalSteps(x.st).filter((m) => m.from === x.at).map((m) => m.to))) {
+        const n = move(x.st, x.at, to), path = [...x.path, n.moved[n.moved.length - 1]], old = out.get(to);
+        if (!old || (old.length === path.length && hits(path) > hits(old))) out.set(to, path);
+        next.push({ st: n, at: to, path });
+      }
+    }
+    level = next;
+  }
+  return out;
+}
+
+/** Pulu hedefe götürür: gerekirse birden çok zarı art arda oynar. */
+export function moveTo(st: TState, from: number, to: number): TState {
+  if (st.phase !== "move") throw new Error("notYourTurn");
+  const path = reach(st, from).get(to);
+  if (!path) throw new Error("badMove");
+  return path.reduce((n, m) => move(n, m.from, m.to), st);
+}
+
 /** Turu bitir: kalan zar oynanamıyorsa sıra rakibe geçer. */
 export function endTurn(st: TState): TState {
   if (st.phase !== "move") return st;

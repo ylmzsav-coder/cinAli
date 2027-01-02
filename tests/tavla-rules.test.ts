@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { TAVLA_STAKES, TAVLA_TURN_SECONDS } from "../src/economy/config";
-import { BAR, OFF, endTurn, legalSteps, move, newTavla, roll, undoTurn, type TState } from "../src/tavla/engine";
+import { BAR, OFF, endTurn, legalSteps, move, moveTo, newTavla, reach, roll, undoTurn, type TState } from "../src/tavla/engine";
 
 // Boş tahta; oyuncu 0 (pozitif, 23 → 0 yönünde, evi 0–5) sırada. Oyuncu 1 negatif, evi 18–23.
 const base = (dice: number[] = []): TState => ({ ...newTavla(["A", "B"], [false, true], 1), points: Array(24).fill(0), bar: [0, 0], off: [0, 0], current: 0, phase: "move", dice, rolled: dice.slice(0, 2), moved: [], opening: undefined });
@@ -133,4 +133,34 @@ describe("Tavla: masa", () => {
   it("hamle süresi 57 sn (19 × 3)", () => {
     expect(TAVLA_TURN_SECONDS).toBe(57);
   });
+});
+
+describe("Tavla: zarların toplamıyla tek seferde oynama", () => {
+  const at = (dice: number[], set: Record<number, number>) => { const st = base(dice); for (const k in set) st.points[k] = set[k]; return st; };
+  const keys = (st: TState, from: number) => [...reach(st, from).keys()].sort((a, b) => a - b);
+  it("4-3: aynı pul 7 hane gider, iki zar da kullanılır", () => {
+    const st = at([4, 3], { 12: 15, 0: -15 });
+    expect(keys(st, 12)).toEqual([5, 8, 9]);
+    const n = moveTo(st, 12, 5);
+    expect([n.points[5], n.dice.length, n.moved.length]).toEqual([1, 0, 2]);
+  });
+  it("iki ara hane de kapalıysa 7 oynanamaz; biri açıksa oynanır", () => {
+    expect(reach(at([4, 3], { 12: 15, 8: -2, 9: -2, 0: -11 }), 12).size).toBe(0);
+    expect(keys(at([4, 3], { 12: 15, 8: -2, 0: -13 }), 12)).toEqual([5, 9]);
+  });
+  it("yolda rakibin tek pulu varsa kırılır", () => {
+    const n = moveTo(at([4, 3], { 12: 15, 9: -1, 0: -14 }), 12, 5);
+    expect([n.bar[1], n.points[9], n.points[5]]).toEqual([1, 0, 1]);
+  });
+  it("çiftte dört zar birden; kapı araya girerse orada durur", () => {
+    expect(keys(at([2, 2, 2, 2], { 12: 15, 0: -15 }), 12)).toEqual([4, 6, 8, 10]);
+    expect(keys(at([2, 2, 2, 2], { 12: 15, 6: -2, 0: -13 }), 12)).toEqual([8, 10]);
+  });
+  it("kırık pul girip devam edebilir; iki kırık varsa edemez", () => {
+    const a = at([3, 5], { 12: 14, 0: -15 }); a.bar[0] = 1;
+    expect(keys(a, BAR)).toEqual([16, 19, 21]);
+    const b = at([3, 5], { 12: 13, 0: -15 }); b.bar[0] = 2;
+    expect(keys(b, BAR)).toEqual([19, 21]);
+  });
+  it("gidilemeyen haneye oynanmaz", () => { expect(() => moveTo(at([4, 3], { 12: 15, 0: -15 }), 12, 6)).toThrow("badMove"); });
 });

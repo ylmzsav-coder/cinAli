@@ -6,7 +6,7 @@
  */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { BACK_EVENT } from "../backButton";
-import { BAR, OFF, VERSION, autoFinishTurn, botStep, endTurn, legalSteps, move, newTavla, pips, roll, turnDone, undoTurn, type Seat, type TState } from "../tavla/engine";
+import { BAR, OFF, VERSION, autoFinishTurn, botStep, endTurn, legalSteps, moveTo, newTavla, pips, reach, roll, turnDone, undoTurn, type Seat, type TState } from "../tavla/engine";
 import { TAVLA_STAKES, TAVLA_TURN_SECONDS } from "../economy/config";
 import { wallet } from "../economy/wallet";
 import { useWallet } from "../economy/useWallet";
@@ -33,10 +33,10 @@ const INTRO_KEY = "wordokey.tavlaIntroHide";
 const HIT_MS = 1000;
 /** Bilgisayarın hızı (ms): zar atma, zarı gösterip ilk pulu oynatma, pullar arası, turu bitirme. Hangi pulun nereye gittiği
  *  izlenebilsin (kullanıcının isteği, 02.01.2027; önce 900 / 675 / 675 / 720 idi). Test için localStorage'dan kısaltılabilir. */
-const BOT_MS = { roll: 1000, first: 1300, next: 2300, end: 2200, hit: HIT_MS } as const;
+const BOT_MS = { roll: 800, first: 1000, next: 1300, end: 1250, hit: HIT_MS } as const;
 const botMs = (k: keyof typeof BOT_MS) => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(BOT_MS[k], Number(v)); } catch { /* yok */ } return BOT_MS[k]; };
-/** Rakip pulu önce kalkacağı yerde büyüyüp bekler (nereden oynadığı görülsün), sonra yeni hanesine kayar; BOT_MS.next ve end bundan uzundur */
-const LIFT_MS = 800, SLIDE_MS = 900;
+/** Rakip pulu bir kez hafifçe kalkar ve yeni hanesine kayar (iki kez yanıp sönmesi vakit kaybıydı; kullanıcının isteği, 02.01.2027); BOT_MS.next ve end bundan uzundur */
+const LIFT_MS = 200, SLIDE_MS = 850;
 /** Hamleler bitince tur kendiliğinden geçer (bu sürede "Geri al" yapılabilir). */
 const AUTO_OK_MS = 3500;
 
@@ -195,7 +195,7 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
 
   const steps = myTurn && st!.phase === "move" ? legalSteps(st!) : [];
   const sources = new Set(steps.map((m) => m.from));
-  const targets = new Set(sel === null ? [] : steps.filter((m) => m.from === sel).map((m) => m.to));
+  const targets = new Set(sel === null || !sources.has(sel) ? [] : reach(st!, sel).keys()); // zarların toplamıyla gidilen haneler de (kullanıcının isteği, 02.01.2027)
 
   const doRoll = () => {
     if (!myTurn || st!.phase !== "roll") return;
@@ -206,7 +206,7 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
     const cur = savedRef.current;
     if (!cur) return;
     try {
-      save({ ...cur, state: move(cur.state, from, to) });
+      save({ ...cur, state: moveTo(cur.state, from, to) });
       setSel(null);
     } catch (e) { setMsg(tk(`ctErr_${(e as Error).message}`)); }
   };
@@ -223,7 +223,7 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
   const startDrag = (e: React.PointerEvent, from: number) => {
     if (!myTurn || st!.phase !== "move" || !sources.has(from) || (e.pointerType === "mouse" && e.button !== 0)) return;
     if (sel !== null && sel !== from && targets.has(from)) return; // seçili pulun hedefine dokunma: tıklama oynatır
-    const legal = new Set(steps.filter((m) => m.from === from).map((m) => m.to));
+    const legal = new Set(reach(st!, from).keys());
     e.preventDefault(); // tarayıcının metin seçme / sürükleme davranışı sürüklemeyi iptal etmesin
     const sx = e.clientX, sy = e.clientY;
     let active = false;
@@ -284,6 +284,8 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
     shownMoves.current = { turns: st.turns, n };
     if (!fresh) return;
     const m = st.moved[n - 1], bot = st.current !== ME;
+    // Birkaç zar birden oynandıysa yolda kırılan pul da gösterilir
+    const hit = st.moved.slice(prev.turns === st.turns ? prev.n : 0).filter((x) => x.hit).pop();
     const calm = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     const wait = bot && !calm ? LIFT_MS + SLIDE_MS : 0;
     const anims: Animation[] = [], extra: HTMLElement[] = [];
@@ -294,7 +296,7 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
     if (hitBar) hitBar.dataset.wait = "1";
     const snd = window.setTimeout(() => {
       if (hitBar) delete hitBar.dataset.wait;
-      if (sound) tavlaSound(m.hit ? "kir" : m.to === OFF ? "topla" : "pul");
+      if (sound) tavlaSound(hit ? "kir" : m.to === OFF ? "topla" : "pul");
       if (m.hit && bot) setMsg(`💥 ${t("tavlaHitMsg", { name: st.names[st.current] })}`);
     }, Math.max(0, wait - 40));
     if (!calm) {
@@ -317,13 +319,12 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
         const dy = from.matches(".tv-chk, .tv-from") || m.from === BAR || m.from >= 12 ? a.top - b.top : a.bottom - b.bottom;
         const at = `translate(calc(-50% + ${dx}px), ${dy}px)`, lift = LIFT_MS / wait, on = { zIndex: 20, opacity: 1 };
         anims.push(el.animate([
-          { ...on, transform: `${at} scale(1)`, offset: 0 }, { ...on, transform: `${at} scale(1.35)`, offset: lift * 0.35 },
-          { ...on, transform: `${at} scale(1.1)`, offset: lift * 0.65 }, { ...on, transform: `${at} scale(1.35)`, offset: lift, easing: "ease-in-out" },
+          { ...on, transform: `${at} scale(1)`, offset: 0 }, { ...on, transform: `${at} scale(1.25)`, offset: lift, easing: "ease-in-out" },
           { ...on, transform: "translate(-50%, 0) scale(1)", offset: 1 },
         ], { duration: wait }));
       }
-      if (m.hit) {
-        const top = m.to >= 12, box = last(`[data-pt="${m.to}"]`), bar = last(bot ? ".tv-bar.bottom" : ".tv-bar.top"), victim = last(`${bot ? ".tv-bar.bottom" : ".tv-bar.top"} .tv-chk`);
+      if (hit) {
+        const top = hit.to >= 12, box = last(`[data-pt="${hit.to}"]`), bar = last(bot ? ".tv-bar.bottom" : ".tv-bar.top"), victim = last(`${bot ? ".tv-bar.bottom" : ".tv-bar.top"} .tv-chk`);
         if (box && victim) {
           const a = box.getBoundingClientRect(), b = victim.getBoundingClientRect(), total = wait + HIT_MS;
           const dx = a.left + a.width / 2 - b.left - b.width / 2, dy = top ? a.top - b.top : a.bottom - b.bottom;
