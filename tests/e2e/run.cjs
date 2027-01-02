@@ -867,6 +867,12 @@ for (const tb of TABLES) {
       const st1 = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}"));
       const bal2 = await q.evaluate(() => JSON.parse(localStorage.getItem("cinali.wallet") || "{}").balance);
       check("Tavla kazanınca 200 çip; profile işlenir (oynanan, kazanılan oyun ve kazanılan çip artar; en çok oynanan oyun için sayılır)", bal2 - bal1 === 200 && (st1.gamesPlayed ?? 0) === (st0.gamesPlayed ?? 0) + 1 && (st1.gamesWon ?? 0) === (st0.gamesWon ?? 0) + 1 && (st1.chipsWon ?? 0) === (st0.chipsWon ?? 0) + 200 && (st1.byGame?.tavla ?? 0) === 1, JSON.stringify({ bal1, bal2, st1 }));
+      // Oyun bitince yeni oyun kendiliğinden başlamaz, çip düşmez; Menü'ye dönünce yenilgi yazılmaz (kullanıcının isteği, 02.01.2027)
+      await W(q, 10500);
+      check("Tavla bitince yeni oyun kendiliğinden başlamaz (sayaç yok, çip düşmez)", (await q.locator(".tavla-over .ct-again").count()) === 1 && (await q.locator(".tavla-over .next-auto").count()) === 0 && (await bal(q)) === bal2, `${await bal(q)} / ${bal2}`);
+      const lost0 = await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}").gamesLost ?? 0);
+      await q.locator(".tavla-over .ct-menu").tap(); await W(q, 500);
+      check("Tavla bitince Menü: çip ve yenilgi değişmez", (await bal(q)) === bal2 && (await q.evaluate(() => JSON.parse(localStorage.getItem("wordokey.stats") || "{}").gamesLost ?? 0)) === lost0);
       await q.context().close();
     }
     // Batak (4 kişi, ihaleli): tek masa (giriş 100, kazanana 400); ihale, koz, kurala uymayan kâğıt atılamaz, el sonu dökümü

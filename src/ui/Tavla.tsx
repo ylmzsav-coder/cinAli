@@ -23,7 +23,6 @@ import { MatchChat } from "./MatchChat";
 import { WinKumbara } from "./WinKumbara";
 import { LobbyRulesLink } from "./LobbyRules";
 import { SitFriendChoices, TableLobby } from "./Lobby";
-import { AUTO_NEXT_SECONDS } from "./Game";
 import { shortLeft } from "./timeLeft";
 import { stopJingle } from "../jingles";
 
@@ -513,21 +512,9 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
   );
 }
 
-/** Sonuç penceresi: kazanan, mars, çip; 9 sn sonra yeni oyun. */
+/** Sonuç penceresi: kazanan, mars, çip. Yeni oyun yalnızca "Tekrar oyna" ile başlar (kullanıcının isteği, 02.01.2027: kendiliğinden başlayıp giriş çipini alıyordu). */
 function TavlaOver({ st, entry, prize, settled, payout, sound, vibration, again, onMenu }: { st: TState; entry: number; prize: number; settled: boolean; payout?: number; sound: boolean; vibration: boolean; again: () => void; onMenu: () => void }) {
   const w = st.winner;
-  const [left, setLeft] = useState<number>(AUTO_NEXT_SECONDS);
-  const againRef = useRef(again);
-  againRef.current = again;
-  useEffect(() => {
-    let n = AUTO_NEXT_SECONDS;
-    const id = window.setInterval(() => {
-      n -= 1;
-      setLeft(n);
-      if (n <= 0) { window.clearInterval(id); againRef.current(); }
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [st.seed]);
   return (
     <div className="modal-bg">
       <div className="modal ct-over pisti-over tavla-over" role="dialog">
@@ -545,10 +532,9 @@ function TavlaOver({ st, entry, prize, settled, payout, sound, vibration, again,
           </tbody>
         </table>
         <div className="modal-actions">
-          <button type="button" className="primary ct-again" onClick={again}>{t("ctAgain")}{left > 0 ? ` · ${left}` : ""}</button>
+          <button type="button" className="primary ct-again" onClick={again}>{t("ctAgain")}</button>
           <button type="button" className="ct-menu" onClick={onMenu}>{t("ctMenu")}</button>
         </div>
-        {left > 0 && <p className="muted small next-auto">{t("autoNextIn", { n: left })}</p>}
       </div>
     </div>
   );
