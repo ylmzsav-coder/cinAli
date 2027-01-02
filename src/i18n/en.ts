@@ -119,6 +119,8 @@ const en: Messages = {
   batakTrumpOther: "{name} is choosing trumps…",
   batakHint: "Your turn: tap a card, tap again to play it",
   batakHintOther: "{name}'s turn",
+  batakTook: "{name} took the trick",
+  batakTookMe: "You took the trick!",
   batakPass: "Pass",
   batakBidShort: "Bid",
   batakTricks: "Tricks",

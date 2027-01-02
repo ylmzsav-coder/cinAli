@@ -119,6 +119,8 @@ const fr: Messages = {
   batakTrumpOther: "{name} choisit l'atout…",
   batakHint: "À toi : touche une carte, touche-la encore pour la jouer",
   batakHintOther: "Au tour de {name}",
+  batakTook: "{name} remporte le pli",
+  batakTookMe: "Tu remportes le pli !",
   batakPass: "Passe",
   batakBidShort: "Enchère",
   batakTricks: "Plis",

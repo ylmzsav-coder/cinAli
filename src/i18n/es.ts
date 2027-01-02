@@ -119,6 +119,8 @@ const es: Messages = {
   batakTrumpOther: "{name} elige el triunfo…",
   batakHint: "Tu turno: toca una carta y tócala otra vez para jugarla",
   batakHintOther: "Turno de {name}",
+  batakTook: "{name} se lleva la baza",
+  batakTookMe: "¡Te llevas la baza!",
   batakPass: "Paso",
   batakBidShort: "Puja",
   batakTricks: "Bazas",

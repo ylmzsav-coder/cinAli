@@ -119,6 +119,8 @@ const pt: Messages = {
   batakTrumpOther: "{name} escolhe o trunfo…",
   batakHint: "A tua vez: toca numa carta e toca outra vez para jogar",
   batakHintOther: "Vez de {name}",
+  batakTook: "{name} levou a vaza",
+  batakTookMe: "Você levou a vaza!",
   batakPass: "Passo",
   batakBidShort: "Lance",
   batakTricks: "Vazas",

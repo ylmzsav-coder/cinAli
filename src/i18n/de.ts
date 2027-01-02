@@ -119,6 +119,8 @@ const de: Messages = {
   batakTrumpOther: "{name} wählt Trumpf…",
   batakHint: "Du bist dran: Karte antippen, nochmal tippen zum Ausspielen",
   batakHintOther: "{name} ist dran",
+  batakTook: "{name} hat den Stich",
+  batakTookMe: "Der Stich geht an dich!",
   batakPass: "Passe",
   batakBidShort: "Gebot",
   batakTricks: "Stiche",

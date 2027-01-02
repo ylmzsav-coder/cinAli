@@ -119,6 +119,8 @@ const it: Messages = {
   batakTrumpOther: "{name} sceglie la briscola…",
   batakHint: "Tocca a te: tocca una carta, toccala ancora per giocarla",
   batakHintOther: "Tocca a {name}",
+  batakTook: "{name} prende la mano",
+  batakTookMe: "La mano è tua!",
   batakPass: "Passo",
   batakBidShort: "Asta",
   batakTricks: "Prese",

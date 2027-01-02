@@ -120,6 +120,8 @@ const tr = {
   batakTrumpOther: "{name} kozu seçiyor…",
   batakHint: "Sıra sende: kâğıda dokun, bir daha dokununca atılır",
   batakHintOther: "Sıra {name}'de",
+  batakTook: "{name} eli aldı",
+  batakTookMe: "Eli sen aldın!",
   batakPass: "Pas",
   batakBidShort: "İhale",
   batakTricks: "El",
