@@ -13,7 +13,7 @@ import { useWallet } from "../economy/useWallet";
 import { formatChips, kumbaraBorder } from "../economy/tables";
 import { myRate, recordMatch } from "../stats";
 import { botNames, t, tk } from "../i18n";
-import { tileSound } from "../feedback";
+import { prepareTavlaSounds, tavlaSound } from "../feedback";
 import type { Settings } from "../storage";
 import { Avatar } from "./Profile";
 import { Chips } from "./Chips";
@@ -30,8 +30,14 @@ import { stopJingle } from "../jingles";
 const ME: Seat = 0;
 const SAVE_KEY = "wordokey.tavla";
 const INTRO_KEY = "wordokey.tavlaIntroHide";
-/** Bilgisayarın düşünme süresi (ms); test için localStorage'dan kısaltılabilir. */
-const botMs = () => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(900, Number(v)); } catch { /* yok */ } return 900; };
+/** Kırılan pulun hanesinden ortaya fırlaması; rakip kırdıysa sonraki hamlesi bu kadar geç gelir */
+const HIT_MS = 1000;
+/** Bilgisayarın hızı (ms): zar atma, zarı gösterip ilk pulu oynatma, pullar arası, turu bitirme. Hangi pulun nereye gittiği
+ *  izlenebilsin (kullanıcının isteği, 02.01.2027; önce 900 / 675 / 675 / 720 idi). Test için localStorage'dan kısaltılabilir. */
+const BOT_MS = { roll: 1000, first: 1300, next: 2300, end: 2200, hit: HIT_MS } as const;
+const botMs = (k: keyof typeof BOT_MS) => { try { const v = localStorage.getItem("wordokey.botThinkMs"); if (v !== null) return Math.min(BOT_MS[k], Number(v)); } catch { /* yok */ } return BOT_MS[k]; };
+/** Rakip pulu önce kalkacağı yerde büyüyüp bekler (nereden oynadığı görülsün), sonra yeni hanesine kayar; BOT_MS.next ve end bundan uzundur */
+const LIFT_MS = 800, SLIDE_MS = 900;
 /** Hamleler bitince tur kendiliğinden geçer (bu sürede "Geri al" yapılabilir). */
 const AUTO_OK_MS = 3500;
 
@@ -130,19 +136,21 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
   const st = saved?.state;
   const myTurn = !!st && st.phase !== "over" && st.current === ME;
 
-  // Pul sesi: her hamlede
-  const movedCount = (st?.moved.length ?? 0) + (st?.turns ?? 0) * 10;
-  const lastSound = useRef(movedCount);
+  useEffect(() => prepareTavlaSounds(), []);
+  // Zar sesi: kim atarsa atsın
+  const rollKey = st && st.phase === "move" && !st.moved.length ? `${st.seed}:${st.turns}` : null;
+  const lastRoll = useRef(rollKey);
   useEffect(() => {
-    if (lastSound.current === movedCount) return;
-    lastSound.current = movedCount;
-    if (sound && st?.moved.length) tileSound("discard");
-  }, [movedCount]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (rollKey === null || lastRoll.current === rollKey) return;
+    lastRoll.current = rollKey;
+    if (sound) tavlaSound("zar");
+  }, [rollKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Bilgisayarın sırası: zar atar, pulları tek tek oynar, turu bitirir
   useEffect(() => {
     if (!saved || !st || st.phase === "over" || st.current === ME) return;
-    const wait = st.phase === "roll" ? botMs() : turnDone(st) ? botMs() * 0.8 : botMs() * 0.75;
+    const wait = botMs(st.phase === "roll" ? "roll" : turnDone(st) ? "end" : st.moved.length ? "next" : "first") + (st.moved[st.moved.length - 1]?.hit ? botMs("hit") : 0);
+    if (st.blocked && st.phase === "move" && !st.moved.length) setMsg(t("tavlaOppBlocked", { name: st.names[st.current] }));
     const id = setTimeout(() => save({ ...saved, state: botStep(st) }), wait);
     return () => clearTimeout(id);
   }, [st]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -152,8 +160,8 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
   useEffect(() => {
     if (!done || !saved) return;
     const blocked = !st!.moved.length;
-    if (blocked) setMsg(t("tavlaBlocked"));
-    const id = setTimeout(() => save({ ...saved, state: endTurn(saved.state) }), blocked ? 1800 : AUTO_OK_MS);
+    if (blocked) setMsg(t(st!.bar[ME] > 0 ? "tavlaBarBlocked" : "tavlaBlocked"));
+    const id = setTimeout(() => save({ ...saved, state: endTurn(saved.state) }), blocked ? 2600 : AUTO_OK_MS);
     return () => clearTimeout(id);
   }, [done, st]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -192,7 +200,6 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
 
   const doRoll = () => {
     if (!myTurn || st!.phase !== "roll") return;
-    if (sound) tileSound("open");
     save({ ...saved!, state: roll(st!) });
   };
   /** Pulu from'dan to'ya oynat (sürüklemede de en güncel durumla). */
@@ -267,6 +274,81 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
     return () => ro.disconnect();
   }, [!!st]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Hamle gösterimi: rakip pulu yerinde bekleyip kayar; kırılan pul, vuran pul gelene kadar yerinde durur, sonra ortaya fırlar
+  const moveKey = st ? `${st.seed}:${st.turns}:${st.moved.length}` : "";
+  const shownMoves = useRef({ turns: -1, n: 0 });
+  useLayoutEffect(() => {
+    const board = boardRef.current;
+    if (!board || !st) return;
+    const prev = shownMoves.current, n = st.moved.length;
+    const fresh = n > 0 && (prev.turns === st.turns ? n > prev.n : true); // geri alınca gösterilmez
+    shownMoves.current = { turns: st.turns, n };
+    if (!fresh) return;
+    const m = st.moved[n - 1], bot = st.current !== ME;
+    const calm = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    const wait = bot && !calm ? LIFT_MS + SLIDE_MS : 0;
+    const anims: Animation[] = [], extra: HTMLElement[] = [];
+    const last = (q: string) => { const a = board.querySelectorAll<HTMLElement>(q); return a[a.length - 1]; };
+    // Ses ve yazı, pul yerine varınca
+    // Çubuk, pul kırılana kadar kırmızı yanmaz (önceden kırık pul varsa yanık kalır)
+    const hitBar = m.hit && wait && st.bar[bot ? ME : 1] === 1 ? last(bot ? ".tv-bar.bottom" : ".tv-bar.top") : undefined;
+    if (hitBar) hitBar.dataset.wait = "1";
+    const snd = window.setTimeout(() => {
+      if (hitBar) delete hitBar.dataset.wait;
+      if (sound) tavlaSound(m.hit ? "kir" : m.to === OFF ? "topla" : "pul");
+      if (m.hit && bot) setMsg(`💥 ${t("tavlaHitMsg", { name: st.names[st.current] })}`);
+    }, Math.max(0, wait - 40));
+    if (!calm) {
+      const src = m.from === BAR ? ".tv-bar.top" : `[data-pt="${m.from}"]`;
+      const from = last(`${src} .tv-from`) ?? last(`${src} .tv-chk`) ?? last(src);
+      let el = last(`[data-pt="${m.to}"] .tv-chk`);
+      if (bot && m.to === OFF && from) {
+        // Toplanan pul: geçici bir pul kutuya kadar kayar
+        const tray = last(".tv-tray.top"), size = Math.max(14, Math.min(dim.col * 0.9, dim.half / 5)), r = tray.getBoundingClientRect(), b = board.getBoundingClientRect();
+        el = document.createElement("span");
+        el.className = "tv-chk black came";
+        Object.assign(el.style, { width: `${size}px`, height: `${size}px`, left: `${r.left + r.width / 2 - b.left - board.clientLeft}px`, top: `${r.top + 6 - b.top - board.clientTop}px`, opacity: "0" });
+        board.appendChild(el);
+        extra.push(el);
+      }
+      if (bot && el && from) {
+        const a = from.getBoundingClientRect(), b = el.getBoundingClientRect();
+        const dx = a.left + a.width / 2 - b.left - b.width / 2;
+        // Hane boşaldıysa pul hanenin kenarından (üst sırada üstten, alt sırada alttan) kalkar
+        const dy = from.matches(".tv-chk, .tv-from") || m.from === BAR || m.from >= 12 ? a.top - b.top : a.bottom - b.bottom;
+        const at = `translate(calc(-50% + ${dx}px), ${dy}px)`, lift = LIFT_MS / wait, on = { zIndex: 20, opacity: 1 };
+        anims.push(el.animate([
+          { ...on, transform: `${at} scale(1)`, offset: 0 }, { ...on, transform: `${at} scale(1.35)`, offset: lift * 0.35 },
+          { ...on, transform: `${at} scale(1.1)`, offset: lift * 0.65 }, { ...on, transform: `${at} scale(1.35)`, offset: lift, easing: "ease-in-out" },
+          { ...on, transform: "translate(-50%, 0) scale(1)", offset: 1 },
+        ], { duration: wait }));
+      }
+      if (m.hit) {
+        const top = m.to >= 12, box = last(`[data-pt="${m.to}"]`), bar = last(bot ? ".tv-bar.bottom" : ".tv-bar.top"), victim = last(`${bot ? ".tv-bar.bottom" : ".tv-bar.top"} .tv-chk`);
+        if (box && victim) {
+          const a = box.getBoundingClientRect(), b = victim.getBoundingClientRect(), total = wait + HIT_MS;
+          const dx = a.left + a.width / 2 - b.left - b.width / 2, dy = top ? a.top - b.top : a.bottom - b.bottom;
+          const at = `translate(calc(-50% + ${dx}px), ${dy}px)`, k = (ms: number) => (wait + ms) / total;
+          const mid = `translate(calc(-50% + ${dx / 2}px), calc(${dy / 2}px))`;
+          anims.push(victim.animate([
+            { transform: `${at} scale(1)`, zIndex: 15, offset: 0 }, ...(wait ? [{ transform: `${at} scale(1)`, zIndex: 15, offset: k(0) }] : []),
+            { transform: `${at} scale(1.5) rotate(-12deg)`, zIndex: 25, offset: k(HIT_MS * 0.2) }, { transform: `${mid} scale(1.8) rotate(10deg)`, zIndex: 25, offset: k(HIT_MS * 0.6) },
+            { transform: "translate(-50%, 0) scale(1)", zIndex: 25, offset: 1 },
+          ], { duration: total }));
+          // Vurulan hanede kırmızı patlama; "KIRIK" yazısı pul ortaya varınca belirir
+          const boom = document.createElement("span");
+          boom.className = `tv-boom ${top ? "top" : "bottom"}`;
+          box.appendChild(boom);
+          extra.push(boom);
+          anims.push(boom.animate([{ transform: "translateX(-50%) scale(0.4)", opacity: 1 }, { transform: "translateX(-50%) scale(2.4)", opacity: 0 }], { duration: 700, delay: wait }));
+          const tag = bar?.querySelector<HTMLElement>(".tv-hit-tag");
+          if (tag) anims.push(tag.animate([{ opacity: 0 }, { opacity: 0, offset: 0.95 }, { opacity: 1 }], { duration: total }));
+        }
+      }
+    }
+    return () => { window.clearTimeout(snd); if (hitBar) delete hitBar.dataset.wait; anims.forEach((x) => x.cancel()); extra.forEach((x) => x.remove()); };
+  }, [moveKey]); // eslint-disable-line react-hooks/exhaustive-deps
+
   if (!st && sitWait) {
     return <TableLobby name={name} entry={stake.entry} prize={stake.prize} className="pisti-lobby tavla-lobby" players={2} friends={false} onStart={() => { setSitWait(false); start(); }} onLeave={() => setSitWait(false)} />;
   }
@@ -313,30 +395,34 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
   const over = st.phase === "over";
   const opp = 1 as Seat;
   const chk = Math.max(14, Math.min(dim.col * 0.9, dim.half / 5));
-  const lastTo = new Set(st.lastSeat === opp && st.current === ME ? st.last.map((m) => m.to) : []);
-  const lastFrom = new Set(st.lastSeat === opp && st.current === ME ? st.last.map((m) => m.from) : []);
-  const hint = over ? "" : !myTurn ? t("tavlaHintOther", { name: st.names[opp] }) : st.phase === "roll" ? t("tavlaHintRoll") : done ? (st.moved.length ? t("tavlaHintDone") : t("tavlaBlocked")) : t("tavlaHintMove");
-  // Atılan zarlardan hangileri kullanıldı
-  const diceShown = st.phase === "roll" ? [] : st.rolled[0] === st.rolled[1] ? [0, 1, 2, 3].map((k) => ({ n: st.rolled[0], used: k >= st.dice.length })) : st.rolled.map((n) => ({ n, used: !st.dice.includes(n) }));
+  // Rakibin bu turdaki (oynarken) ya da son turdaki (sıra bizdeyken) hamleleri: gelen pullar halkalı, çıkılan hane kesik çizgili
+  const oppLast = st.current === opp ? st.moved : st.lastSeat === opp ? st.last : [];
+  const arrived = (i: number) => oppLast.reduce((n, m) => n + (m.to === i ? 1 : 0) - (m.from === i ? 1 : 0), 0);
+  const hint = over ? "" : !myTurn ? t("tavlaHintOther", { name: st.names[opp] }) : st.phase === "roll" ? t("tavlaHintRoll") : done ? (st.moved.length ? t("tavlaHintDone") : t(st.bar[ME] > 0 ? "tavlaBarBlocked" : "tavlaBlocked")) : t(st.bar[ME] > 0 ? "tavlaHintBar" : "tavlaHintMove");
+  // Atılan zarlardan hangileri kullanıldı. Çiftte de iki zar görünür (kullanıcının isteği, 02.01.2027; önce dört zardı): her zar iki hamledir
+  const diceShown = st.phase === "roll" ? [] : st.rolled[0] === st.rolled[1] ? [0, 1].map((k) => ({ n: st.rolled[0], used: st.dice.length <= k * 2 })) : st.rolled.map((n) => ({ n, used: !st.dice.includes(n) }));
 
   const stack = (i: number, top: boolean) => {
     const v = st.points[i];
     const n = Math.abs(v);
     const seat: Seat = v > 0 ? 0 : 1;
     const step = n <= 1 ? 0 : Math.min(chk, (dim.half - chk) / (n - 1));
+    const came = seat === opp ? arrived(i) : 0;
     return (
       <>
         {Array.from({ length: n }, (_, k) => (
-          <span key={k} className={`tv-chk ${seat === 0 ? "white" : "black"} ${sel === i && k === n - 1 ? "picked" : ""} ${drag?.from === i && k === n - 1 ? "lifted" : ""} ${sources.has(i) && k === n - 1 && sel !== i ? "can" : ""}`}
+          <span key={k} className={`tv-chk ${seat === 0 ? "white" : "black"} ${sel === i && k === n - 1 ? "picked" : ""} ${drag?.from === i && k === n - 1 ? "lifted" : ""} ${sources.has(i) && k === n - 1 && sel !== i ? "can" : ""} ${k >= n - came ? "came" : ""}`}
             style={{ width: chk, height: chk, [top ? "top" : "bottom"]: k * step } as CSSProperties}>
             {k === n - 1 && n > 5 ? <b>{n}</b> : null}
           </span>
         ))}
+        {/* Rakip pulunun kalktığı yer: yığının bir üstünde boş kesik daire */}
+        {arrived(i) < 0 && (seat === opp || !n) && <span className="tv-from" style={{ width: chk, height: chk, [top ? "top" : "bottom"]: Math.min(n * chk, dim.half - chk) } as CSSProperties} aria-hidden />}
       </>
     );
   };
   const point = (i: number, top: boolean, k: number) => (
-    <div key={i} className={`tv-pt ${top ? "top" : "bottom"} ${(k + (top ? 0 : 1)) % 2 ? "dark" : "light"} ${targets.has(i) ? "target" : ""} ${drag?.over === i ? "drop-over" : ""} ${lastTo.has(i) ? "last-to" : ""} ${lastFrom.has(i) ? "last-from" : ""}`}
+    <div key={i} className={`tv-pt ${top ? "top" : "bottom"} ${(k + (top ? 0 : 1)) % 2 ? "dark" : "light"} ${targets.has(i) ? "target" : ""} ${drag?.over === i ? "drop-over" : ""} ${arrived(i) > 0 ? "last-to" : ""}`}
       onClick={() => tapPoint(i)} onPointerDown={(e) => startDrag(e, i)} data-pt={i} data-drop={i}>
       <span className="tv-tri" aria-hidden />
       {stack(i, top)}
@@ -345,8 +431,9 @@ export function Tavla({ settings, onBack, onShop, friend = false }: { settings: 
   const half = (ids: number[], top: boolean) => (
     <>
       {ids.slice(0, 6).map((i, k) => point(i, top, k))}
-      <div className={`tv-bar ${top ? "top" : "bottom"}`} onClick={() => myTurn && st.bar[ME] > 0 && setSel(BAR)} onPointerDown={(e) => !top && startDrag(e, BAR)}>
-        {/* Kırık pullar: rakibinki üstte, bizimki altta */}
+      <div className={`tv-bar ${top ? "top" : "bottom"} ${st.bar[top ? opp : ME] > 0 ? "has-hit" : ""}`} onClick={() => myTurn && st.bar[ME] > 0 && setSel(BAR)} onPointerDown={(e) => !top && startDrag(e, BAR)}>
+        {/* Kırık pullar: rakibinki üstte, bizimki altta; yanında "KIRIK" yazısı */}
+        {st.bar[top ? opp : ME] > 0 && <b className="tv-hit-tag">{t("tavlaHitTag")}{st.bar[top ? opp : ME] > 1 ? ` ×${st.bar[top ? opp : ME]}` : ""}</b>}
         {Array.from({ length: top ? st.bar[opp] : st.bar[ME] }, (_, k) => (
           <span key={k} className={`tv-chk ${top ? "black" : "white"} ${!top && sel === BAR && k === st.bar[ME] - 1 ? "picked" : ""} ${!top && drag?.from === BAR && k === st.bar[ME] - 1 ? "lifted" : ""}`}
             style={{ width: chk, height: chk, [top ? "top" : "bottom"]: k * Math.min(chk, (dim.half - chk) / Math.max(1, (top ? st.bar[opp] : st.bar[ME]) - 1)) } as CSSProperties} />

@@ -49,6 +49,9 @@ Bu dosya her yeni oturumun başında okunur.
   Pişti'nin yanında (Kelimelerin Kök Değeri sol sütuna, liderlik düğmelerinin altına uzun şerit olarak taşındı).
   Şimdilik cihazda bilgisayara karşı oynanır (`src/tavla/engine.ts`).
   Tavla hamle süresi 57 sn (19 × 3; kullanıcının isteği, `TAVLA_TURN_SECONDS`); diğer masalar 38 sn.
+- **Rakibin hamlesi izlenebilir olmalı (kullanıcının isteği, 02.01.2027):** Tavla'da rakip pulu kalkacağı yerde büyüyüp bekler, sonra yavaşça kayar;
+  kalktığı yerde kesik daire, gelen pulda sarı halka kalır (`BOT_MS`, `LIFT_MS`, `SLIDE_MS`, `src/ui/Tavla.tsx`). Çift atınca da iki zar görünür (dört değil). Kırılan pul ortaya fırlar, çubuk kırmızı yanar, "KIRIK" yazar; ne yapılacağı ipucunda söylenir. Tavla sesleri (zar, pul, kırma, toplama) ElevenLabs ile üretildi (`public/audio/tavla-*.m4a`, `tavlaSound`, `src/feedback.ts`); API anahtarı depoya yazılmaz.
+  Okey ve 101 Okey'de bilgisayar 1 sn'de çeker, 1,5 sn'de atar; son atılan taş sarı çerçevelidir (`just-thrown`, `src/ui/NumOkey.tsx`). Bu süreler kısaltılmaz.
 - **Okey ve 101 Okey (kullanıcının kararı, Aralık 2026):** ana menüde Word 101 Masa 1 ve Masa 2 düğmelerinin yerinde
   rakamlı (bildiğimiz) Okey ve 101 Okey; 4 kişi, masalar 100 / 1.000 / 5.000, kazanana giriş × 4, hamle 38 sn, yazılı ve sesli sohbet.
   Masada karşıdaki oyuncu üst çubukta ortada; sohbet ve mikrofon sağda, çıkışın yanında.

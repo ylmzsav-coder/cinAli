@@ -202,6 +202,27 @@ function slide(a: AudioContext, t: number) {
   src.start(t);
 }
 
+/** Tavla sesleri (ElevenLabs ile üretildi, public/audio/tavla-*.m4a; lisans notu LISANS.txt): zar, pul koyma, kırma, toplama. */
+export type TavlaSound = "zar" | "pul" | "kir" | "topla";
+const TAVLA_GAIN: Record<TavlaSound, number> = { zar: 0.9, pul: 0.7, kir: 0.9, topla: 0.6 };
+const tavlaBufs: Partial<Record<TavlaSound, AudioBuffer>> = {};
+/** Tavla açılınca sesleri önceden yükler. */
+export function prepareTavlaSounds() {
+  for (const k of Object.keys(TAVLA_GAIN) as TavlaSound[]) if (!tavlaBufs[k]) void loadRecording(`tavla-${k}`).then((b) => { if (b) tavlaBufs[k] = b; });
+}
+/** Kayıt yüklenemezse kod içi taş sesi çalınır. */
+export function tavlaSound(kind: TavlaSound) {
+  const a = audio(), buf = tavlaBufs[kind];
+  if (!a) return;
+  if (!buf) { tileSound(kind === "zar" ? "open" : kind === "topla" ? "drop" : "discard"); return; }
+  const src = a.createBufferSource(), g = a.createGain();
+  g.gain.value = TAVLA_GAIN[kind];
+  src.buffer = buf;
+  src.playbackRate.value = 0.96 + Math.random() * 0.08;
+  src.connect(g).connect(a.destination);
+  src.start();
+}
+
 export function tileSound(kind: TileSound) {
   const a = audio();
   if (!a) return;

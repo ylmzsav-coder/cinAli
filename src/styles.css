@@ -3535,8 +3535,6 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .tv-pt.dark .tv-tri { background: linear-gradient(#c0563a, #8e3420); }
 .tv-pt.target .tv-tri { background: linear-gradient(#b9f6ca, #43a047) !important; animation: tv-glow 0.9s ease-in-out infinite alternate; }
 .tv-pt.last-to .tv-tri { box-shadow: none; filter: brightness(1.18) saturate(1.2); }
-.tv-pt.last-from::after { content: ""; position: absolute; left: 50%; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; border: 2px dashed rgba(255, 213, 79, 0.9); }
-.tv-pt.top.last-from::after { top: 2px; } .tv-pt.bottom.last-from::after { bottom: 2px; }
 @keyframes tv-glow { from { opacity: 0.75; } to { opacity: 1; } }
 .tv-chk { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 50%; display: grid; place-items: center; box-sizing: border-box; transition: box-shadow 0.12s; pointer-events: none; }
 .tv-chk.white { background: radial-gradient(circle at 35% 30%, #ffffff, #efe6d2 55%, #c9bb98); border: 2px solid #9c8b62; box-shadow: inset 0 0 0 3px rgba(255,255,255,0.6), 0 2px 3px rgba(0,0,0,0.45); }
@@ -3604,6 +3602,18 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .tv-chk.can { box-shadow: 0 0 0 5px #2e7d32, 0 0 0 7px rgba(255, 255, 255, 0.55), 0 2px 4px rgba(0,0,0,0.5); }
 .tv-chk.picked { box-shadow: 0 0 0 6px #00c853, 0 0 0 8px #fff, 0 0 16px 4px rgba(0, 200, 83, 0.85); }
 /* Tavla: sohbet düğmesi üst çubuğun ortasında */
+/* Kırık pul: ortadaki çubuk kırmızı yanar, pul kırmızı halkalı, üstünde "KIRIK" yazar (kullanıcının isteği, 02.01.2027) */
+.tv-bar.has-hit:not([data-wait]) { background: linear-gradient(90deg, #8e1b1b, #e53935 50%, #8e1b1b); animation: tv-bar-hit 0.9s ease-in-out infinite alternate; }
+@keyframes tv-bar-hit { from { box-shadow: 0 0 4px 1px rgba(255, 82, 82, 0.5); } to { box-shadow: 0 0 16px 6px rgba(255, 82, 82, 0.95); } }
+.tv-bar.has-hit:not([data-wait]) .tv-chk:not(.picked) { box-shadow: 0 0 0 3px #fff, 0 0 0 6px #d50000; }
+.tv-hit-tag { position: absolute; left: 50%; transform: translateX(-50%); z-index: 4; padding: 1px 5px; border-radius: 6px; background: #fff; color: #c62828; border: 2px solid #c62828; font-size: clamp(0.55rem, 1.15vw, 0.95rem); font-weight: 900; line-height: 1.2; white-space: nowrap; pointer-events: none; }
+.tv-bar.top .tv-hit-tag { bottom: 4px; } .tv-bar.bottom .tv-hit-tag { top: 4px; }
+.tv-boom { position: absolute; left: 50%; width: 70%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff 0 15%, #ffeb3b 30%, #ff5722 55%, transparent 72%); pointer-events: none; z-index: 18; opacity: 0; }
+.tv-boom.top { top: 0; } .tv-boom.bottom { bottom: 0; }
+@media (prefers-reduced-motion: reduce) { .tv-bar.has-hit { animation: none; } }
+/* Rakibin son oynattığı pullar: sarı halka; çıktığı hane: belirgin kesik çizgili daire (kullanıcının isteği, 02.01.2027) */
+.tv-chk.came { box-shadow: 0 0 0 4px #ffeb3b, 0 0 14px 4px rgba(255, 235, 59, 0.85); }
+.tv-from { position: absolute; left: 50%; transform: translateX(-50%); border-radius: 50%; border: 3px dashed #ffeb3b; background: rgba(0, 0, 0, 0.35); box-shadow: 0 0 8px 2px rgba(255, 235, 59, 0.6); box-sizing: border-box; pointer-events: none; }
 .tavla-game .ct-top { position: relative; }
 .tavla-game .tv-chat { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 2; }
 .tavla-game .tv-chat > * { pointer-events: auto; }
@@ -3634,6 +3644,12 @@ button.primary.feed-follow-toggle { background: linear-gradient(180deg, #1e88e5,
 .nt .nt-okey { position: absolute; left: 2px; top: 1px; font-style: normal; font-size: calc(var(--tile-w, 40px) * 0.2); font-weight: 900; color: #e65100; }
 .nt.small { --tile-w: calc(var(--slot-w) * 0.5); border-radius: 4px; box-shadow: 0 2px 0 var(--tile-shadow); }
 .nt.picked { transform: translateY(-6px); outline: 3px solid #00c853; outline-offset: 1px; }
+/* Rakibin en son attığı taş: büyük belirip yerine iner, yenisi atılana kadar parlak çerçeveli kalır */
+.nt.just-thrown { position: relative; z-index: 5; outline: 3px solid #ffeb3b; outline-offset: 1px; box-shadow: 0 0 12px 4px rgba(255, 235, 59, 0.85); animation: nt-thrown 0.7s ease-out; }
+.ok-seat .nt.small.just-thrown { transform: scale(1.3); }
+.ok-pick .nt.just-thrown { --thrown: 1.45; transform-origin: left center; } /* ekranın sol kenarında kesilmesin */
+@keyframes nt-thrown { 0% { transform: scale(var(--thrown, 2.2)); opacity: 0; } 25% { opacity: 1; } 55% { transform: scale(var(--thrown, 2.2)); } }
+@media (prefers-reduced-motion: reduce) { .nt.just-thrown { animation: none; } }
 .nt-back { --tile-w: calc(var(--slot-w) * 0.8); background: repeating-linear-gradient(45deg, #1565c0 0 4px, #0d47a1 4px 8px); border-color: #90caf9; }
 .nt-empty { display: inline-block; width: calc(var(--slot-w) * 0.8); height: calc(var(--slot-w) * 1.08); border: 2px dashed rgba(255, 255, 255, 0.3); border-radius: 8px; }
 .rack-tile .nt { --tile-w: calc(var(--rs, var(--slot-w)) - 3px); margin-bottom: 2px; }
